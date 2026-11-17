@@ -1,0 +1,202 @@
+# GERADO por `python tools/scripts/audio_livre.py` — não edite à mão (D-139).
+# Áudio gravado, de licença livre: música de Kevin MacLeod (CC BY 4.0, pede o crédito),
+# efeitos e ambientes CC0 ou em domínio público. Tem prioridade sobre audio.yaml (a síntese
+# do M8). Em música, `files` é uma lista de faixas: o jogo sorteia, respira e toca outra.
+
+- id: musica.vila
+  type: music
+  files: [audio/livre/musica/angevin_b.ogg, audio/livre/musica/suonatore_di_liuto.ogg, audio/livre/musica/teller_of_the_tales.ogg, audio/livre/musica/pippin_the_hunchback.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Angevin B', 'Suonatore di Liuto', 'Teller of the Tales', 'Pippin the Hunchback'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.noite
+  type: music
+  files: [audio/livre/musica/evening_fall_harp.ogg, audio/livre/musica/midnight_tale.ogg, audio/livre/musica/decline.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Evening Fall - Harp', 'Midnight Tale', 'Decline'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.casa
+  type: music
+  files: [audio/livre/musica/lord_of_the_land.ogg, audio/livre/musica/village_consort.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Lord of the Land', 'Village Consort'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.taverna
+  type: music
+  files: [audio/livre/musica/master_of_the_feast.ogg, audio/livre/musica/folk_round.ogg, audio/livre/musica/achaidh_cheide.ogg, audio/livre/musica/thatched_villagers.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Master of the Feast', 'Folk Round', 'Achaidh Cheide', 'Thatched Villagers'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.estrada
+  type: music
+  files: [audio/livre/musica/moorland.ogg, audio/livre/musica/skye_cuillin.ogg, audio/livre/musica/dark_times.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Moorland', 'Skye Cuillin', 'Dark Times'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.ruina
+  type: music
+  files: [audio/livre/musica/ossuary_5_rest.ogg, audio/livre/musica/ossuary_6_air.ogg, audio/livre/musica/gathering_darkness.ogg, audio/livre/musica/rites.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Ossuary 5 - Rest', 'Ossuary 6 - Air', 'Gathering Darkness', 'Rites'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.combate
+  type: music
+  files: [audio/livre/musica/crossing_the_chasm.ogg, audio/livre/musica/five_armies.ogg, audio/livre/musica/prelude_and_action.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Crossing the Chasm', 'Five Armies', 'Prelude and Action'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.menu
+  type: music
+  file: audio/livre/musica/heavy_heart.ogg
+  source: "Kevin MacLeod (incompetech.com): 'Heavy Heart'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: sfx.passo.terra
+  type: sound
+  files: [audio/livre/efeitos/passo_terra_1.ogg, audio/livre/efeitos/passo_terra_2.ogg, audio/livre/efeitos/passo_terra_3.ogg, audio/livre/efeitos/passo_terra_4.ogg, audio/livre/efeitos/passo_terra_5.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.passo.pedra
+  type: sound
+  files: [audio/livre/efeitos/passo_pedra_1.ogg, audio/livre/efeitos/passo_pedra_2.ogg, audio/livre/efeitos/passo_pedra_3.ogg, audio/livre/efeitos/passo_pedra_4.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.passo.madeira
+  type: sound
+  files: [audio/livre/efeitos/passo_madeira_1.ogg, audio/livre/efeitos/passo_madeira_2.ogg, audio/livre/efeitos/passo_madeira_3.ogg, audio/livre/efeitos/passo_madeira_4.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.ui.clique
+  type: sound
+  files: [audio/livre/efeitos/ui_clique_1.ogg, audio/livre/efeitos/ui_clique_2.ogg, audio/livre/efeitos/ui_clique_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.ui.pagina
+  type: sound
+  files: [audio/livre/efeitos/ui_pagina_1.ogg, audio/livre/efeitos/ui_pagina_2.ogg, audio/livre/efeitos/ui_pagina_3.ogg, audio/livre/efeitos/ui_pagina_4.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.ui.anotado
+  type: sound
+  file: audio/livre/efeitos/ui_anotado_1.ogg
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.porta
+  type: sound
+  files: [audio/livre/efeitos/porta_1.ogg, audio/livre/efeitos/porta_2.ogg, audio/livre/efeitos/porta_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); artisticdude (opengameart.org/content/rpg-sound-pack, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.moedas
+  type: sound
+  files: [audio/livre/efeitos/moedas_1.ogg, audio/livre/efeitos/moedas_2.ogg, audio/livre/efeitos/moedas_3.ogg, audio/livre/efeitos/moedas_4.ogg, audio/livre/efeitos/moedas_5.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); artisticdude (opengameart.org/content/rpg-sound-pack, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.comer
+  type: sound
+  files: [audio/livre/efeitos/comer_1.ogg, audio/livre/efeitos/comer_2.ogg, audio/livre/efeitos/comer_3.ogg, audio/livre/efeitos/comer_4.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.item
+  type: sound
+  files: [audio/livre/efeitos/item_1.ogg, audio/livre/efeitos/item_2.ogg, audio/livre/efeitos/item_3.ogg, audio/livre/efeitos/item_4.ogg, audio/livre/efeitos/item_5.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.trabalho
+  type: sound
+  files: [audio/livre/efeitos/trabalho_1.ogg, audio/livre/efeitos/trabalho_2.ogg, audio/livre/efeitos/trabalho_3.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.golpe
+  type: sound
+  files: [audio/livre/efeitos/combate_golpe_1.ogg, audio/livre/efeitos/combate_golpe_2.ogg, audio/livre/efeitos/combate_golpe_3.ogg]
+  source: "artisticdude (opengameart.org/content/rpg-sound-pack, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.esquiva
+  type: sound
+  files: [audio/livre/efeitos/combate_esquiva_1.ogg, audio/livre/efeitos/combate_esquiva_2.ogg, audio/livre/efeitos/combate_esquiva_3.ogg]
+  source: "artisticdude (opengameart.org/content/rpg-sound-pack, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.acerto
+  type: sound
+  files: [audio/livre/efeitos/combate_acerto_1.ogg, audio/livre/efeitos/combate_acerto_2.ogg, audio/livre/efeitos/combate_acerto_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.dano
+  type: sound
+  files: [audio/livre/efeitos/combate_dano_1.ogg, audio/livre/efeitos/combate_dano_2.ogg, audio/livre/efeitos/combate_dano_3.ogg, audio/livre/efeitos/combate_dano_4.ogg, audio/livre/efeitos/combate_dano_5.ogg, audio/livre/efeitos/combate_dano_6.ogg]
+  source: "EZduzziteh (opengameart.org/content/hurt-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.lobo
+  type: sound
+  files: [audio/livre/efeitos/combate_lobo_1.ogg, audio/livre/efeitos/combate_lobo_2.ogg, audio/livre/efeitos/combate_lobo_3.ogg, audio/livre/efeitos/combate_lobo_4.ogg]
+  source: "CaveboyTup (opengameart.org/content/wolf-monster-sound, CC0); artisticdude (opengameart.org/content/rpg-sound-pack, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.vulto
+  type: sound
+  files: [audio/livre/efeitos/combate_vulto_1.ogg, audio/livre/efeitos/combate_vulto_2.ogg, audio/livre/efeitos/combate_vulto_3.ogg, audio/livre/efeitos/combate_vulto_4.ogg, audio/livre/efeitos/combate_vulto_5.ogg]
+  source: "artisticdude (opengameart.org/content/rpg-sound-pack, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.uivo
+  type: sound
+  file: audio/livre/efeitos/combate_uivo_1.ogg
+  source: "U.S. National Park Service (commons.wikimedia.org/wiki/File:Wolf_howls.ogg, Domínio público). Recortado e nivelado"
+  license: dominio-publico
+
+- id: amb.vila.dia
+  type: music
+  file: audio/livre/ambiente/vila_dia.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); ezwa (PDSounds) (commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg, Domínio público). Montado em laço"
+  license: CC0
+
+- id: amb.vila.noite
+  type: music
+  file: audio/livre/ambiente/vila_noite.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); Wolfgang_ (opengameart.org/content/crickets-ambient-noise-loopable, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.estrada.dia
+  type: music
+  file: audio/livre/ambiente/estrada_dia.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); ezwa (PDSounds) (commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg, Domínio público). Montado em laço"
+  license: CC0
+
+- id: amb.estrada.noite
+  type: music
+  file: audio/livre/ambiente/estrada_noite.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); Wolfgang_ (opengameart.org/content/crickets-ambient-noise-loopable, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.interior
+  type: music
+  file: audio/livre/ambiente/interior.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.taverna
+  type: music
+  file: audio/livre/ambiente/taverna.ogg
+  source: "stephan (PDSounds) (commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg, Domínio público); PagDev (opengameart.org/content/fireplace-sound-loop, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.ruina
+  type: music
+  file: audio/livre/ambiente/ruina.ogg
+  source: "JaggedStone (opengameart.org/content/loopable-dungeon-ambience, CC0). Montado em laço"
+  license: CC0

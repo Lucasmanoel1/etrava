@@ -20,7 +20,9 @@ import org.slf4j.LoggerFactory;
 
 /**
  * Som do jogo (RF-400–405): uma faixa de música e um ambiente em loop, cada um com
- * transição suave, e efeitos avulsos. Cinco canais de volume (RF-403). Tudo por ID
+ * transição suave, e efeitos avulsos. Uma música com várias faixas no manifesto ({@code files})
+ * é uma lista (D-139): sorteia-se uma, ela toca até o fim, vem um respiro de silêncio (só o
+ * ambiente) e entra outra — o lugar não fica preso a uma melodia em laço. Cinco canais de volume (RF-403). Tudo por ID
  * lógico do manifesto (RF-420); ID ausente ou arquivo quebrado = silêncio e um aviso
  * no log, nunca uma queda (RF-421). Sem dispositivo de áudio, tudo vira silêncio.
  */
@@ -35,6 +37,7 @@ public final class AudioPlayer implements Disposable {
     private final AssetManifest manifest;
     private final Settings settings;
     private final Map<String, Music> streams = new HashMap<>();
+    private final Map<String, List<String>> faixasPorId = new HashMap<>();
     private final Map<String, List<Sound>> sounds = new HashMap<>();
     private final Set<String> warned = new HashSet<>();
     private final Random rnd = new Random();
@@ -114,28 +117,32 @@ public final class AudioPlayer implements Disposable {
         return list;
     }
 
-    private Music stream(String id) {
-        if (!enabled || id == null) return null;
-        if (streams.containsKey(id)) return streams.get(id);
-        Music m = null;
-        AssetManifest.Entry e = manifest.get(id);
-        if (e == null) {
-            warn(id, "ID fora do manifesto");
-        } else {
-            List<String> files = files(e);
-            Path p = files.isEmpty() ? null : existing(files.get(0));
-            if (p == null || !Files.exists(p)) {
-                warn(id, "arquivo ausente");
-            } else {
-                try {
-                    m = Gdx.audio.newMusic(Gdx.files.absolute(p.toString()));
-                    m.setLooping(true);
-                } catch (RuntimeException ex) {
-                    warn(id, "não carregou: " + ex.getMessage());
-                }
+    /** As faixas deste ID que existem em disco (vazio = silêncio, com aviso). */
+    private List<String> faixas(String id) {
+        if (!enabled || id == null) return List.of();
+        return faixasPorId.computeIfAbsent(id, k -> {
+            List<String> ok = new ArrayList<>();
+            AssetManifest.Entry e = manifest.get(k);
+            if (e == null) {
+                warn(k, "ID fora do manifesto");
+                return ok;
             }
+            for (String file : files(e)) if (Files.exists(existing(file))) ok.add(file);
+            if (ok.isEmpty()) warn(k, "arquivo ausente");
+            return ok;
+        });
+    }
+
+    private Music stream(String id, String file) {
+        if (!enabled || file == null) return null;
+        if (streams.containsKey(file)) return streams.get(file);
+        Music m = null;
+        try {
+            m = Gdx.audio.newMusic(Gdx.files.absolute(existing(file).toString()));
+        } catch (RuntimeException ex) {
+            warn(id, "não carregou: " + ex.getMessage());
         }
-        streams.put(id, m);
+        streams.put(file, m);
         return m;
     }
 
@@ -168,40 +175,80 @@ public final class AudioPlayer implements Disposable {
         sounds.clear();
     }
 
-    /** Uma faixa em loop com transição: a que sai some enquanto a que entra cresce. */
+    /**
+     * Um canal de fundo com transição: a faixa que sai some enquanto a que entra cresce. Com uma
+     * faixa só, ela fica em laço; com várias, tocam uma de cada vez, com silêncio entre elas.
+     */
     private final class Loop {
         private final Channel channel;
-        private String currentId, outgoingId;
+        private String currentId, arquivoAtual;
+        private Music cur, old;
         private float in = 0f, out = 0f;
+        /** Segundos de silêncio que faltam até a próxima faixa da lista; negativo = não está esperando. */
+        private float espera = -1f;
 
         Loop(Channel channel) { this.channel = channel; }
 
         void request(String id) {
             if (java.util.Objects.equals(id, currentId)) return;
-            Music old = stream(outgoingId);
-            if (old != null) old.stop(); // terceira troca seguida: a mais antiga para de vez
-            outgoingId = currentId;
-            out = in;
+            if (old != null && old != cur) old.stop(); // terceira troca seguida: a mais antiga para de vez
+            old = cur;
+            out = cur != null && cur.isPlaying() ? in : 0f;
             currentId = id;
+            cur = null;
+            arquivoAtual = null;
+            espera = -1f;
+            tocar();
+        }
+
+        /** Começa uma faixa do ID atual; se há mais de uma, nunca repete a que acabou de tocar. */
+        private void tocar() {
+            List<String> lista = faixas(currentId);
             in = 0f;
-            Music next = stream(id);
-            if (next != null) {
-                next.setVolume(0f);
-                next.play();
+            if (lista.isEmpty()) {
+                cur = null;
+                return;
             }
+            String arquivo = lista.get(0);
+            if (lista.size() > 1) {
+                do arquivo = lista.get(rnd.nextInt(lista.size()));
+                while (arquivo.equals(arquivoAtual));
+            }
+            arquivoAtual = arquivo;
+            cur = stream(currentId, arquivo);
+            if (cur == null) return;
+            if (cur == old) {   // voltou para a faixa que estava saindo: ela só torna a crescer
+                old = null;
+                in = out;
+                out = 0f;
+            } else {
+                cur.setVolume(0f);
+            }
+            cur.setLooping(lista.size() == 1);
+            if (!cur.isPlaying()) cur.play();
         }
 
         void update(float dt) {
             in = Math.min(1f, in + dt / FADE);
             out = Math.max(0f, out - dt / FADE);
             float vol = volume(channel);
-            Music cur = stream(currentId), old = stream(outgoingId);
-            if (cur != null) cur.setVolume(in * vol);
+            if (cur != null) {
+                cur.setVolume(in * vol);
+                if (espera < 0f && !cur.isLooping() && !cur.isPlaying()) {
+                    // a faixa acabou: um respiro antes da próxima (curto no combate)
+                    espera = currentId != null && currentId.contains("combate") ? 1.5f + rnd.nextFloat() * 2f
+                            : 12f + rnd.nextFloat() * 16f;
+                }
+            }
+            if (espera >= 0f) {
+                espera -= dt;
+                if (espera < 0f) tocar();
+            }
             if (old != null) {
                 old.setVolume(out * vol);
                 if (out <= 0f) {
                     old.stop();
-                    outgoingId = null;
+                    old = null;
                 }
             }
         }

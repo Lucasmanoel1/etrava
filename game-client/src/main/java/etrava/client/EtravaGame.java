@@ -726,6 +726,10 @@ public final class EtravaGame extends ApplicationAdapter {
                             scene.particulas.impacto(pos[0], pos[1], !"vulto".equals(tipo), "vulto".equals(tipo), h.heavy());
                         }
                     }
+                    // a voz de quem ataca: o lobo rosna, o vulto geme (D-139)
+                    String atacante = Combat.PLAYER.equals(h.attacker()) ? null : tipoInimigo(h.attacker());
+                    if ("lobo".equals(atacante)) audio.sfx("sfx.combate.lobo", 0.6f, 1f);
+                    else if ("vulto".equals(atacante)) audio.sfx("sfx.combate.vulto", 0.6f, 1f);
                     if (h.damage() <= 0) audio.sfx("sfx.combate.golpe");
                     else audio.sfx(Combat.PLAYER.equals(who) ? "sfx.combate.dano" : "sfx.combate.acerto",
                             h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);

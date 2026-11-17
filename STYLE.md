@@ -130,6 +130,9 @@ Cada asset é um ID no manifesto (`assets/manifest/*.yaml`). A arte nova é gera
 - A hora do dia define a cor do céu que multiplica a cena, a saturação, o contraste e a vinheta (`assets/config/daynight.yaml`).
 - À noite, janelas e lamparinas acendem: mancha de luz âmbar somada à cena, mais o brilho próprio da vidraça (`_brilho`).
 - **Luz de presença** (D-090): personagens nunca recebem menos luz que o céu da hora reforçado; à noite o reforço é azulado.
+- **Tom das sombras** (`lift`, D-138): cor somada só aos valores escuros, por hora. Noite azul e nunca preta; bruma leve na alvorada; sombra violeta sob a luz âmbar do entardecer. Dentro de casa e no subterrâneo não há: a sombra é a do lugar.
+- **O dia em seis tempos:** alvorada fria (5h30), manhã rosada (6h30), dia terroso e claro, tarde dourada (17h30), entardecer âmbar com sombra violeta (18h30), crepúsculo violeta (19h30) e noite azul com poças âmbar.
+- Mexeu na tabela? Rode `gradlew vt03` (o jogador tem de se destacar do chão) e `gradlew :game-client:captures -Proteiro=v8_luz`.
 - No console: `luz off`, `pos-fx off` e `presenca off` desligam cada efeito.
 
 ## 8. Retratos e ilustrações

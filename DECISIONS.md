@@ -1073,3 +1073,37 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   - A trama do pergaminho é ladrilhada dentro da moldura dos painéis.
   - Cursores do tema pelo alvo sob o mouse: falar, entrar, pegar, atacar, esperar (0,6 s ao salvar ou carregar), apontar.
 - **Paralelismo:** menus e HUD foram feitos em cópias isoladas (git worktree) e juntados; as telas de `GameUi`, em sequência na árvore principal. Um conflito só, no `Foco`.
+
+## D-138 — Luz do V8: tom das sombras por hora
+- **Data:** 2026-11-16
+- **Decisão:**
+  - `daynight.yaml` ganhou `lift`: uma cor somada só aos valores escuros, no pós (`post.frag`). A noite volta a ser azul em vez de preta (a arte nova tem médios mais escuros que a do M8 e a multiplicação pelo céu apagava tudo), a alvorada ganha um pouco de bruma e o entardecer, sombra violeta sob a luz âmbar. Não vale dentro de casa nem no subterrâneo.
+  - Tabela refeita: alvorada em dois passos (5h30 fria, 6h24 rosada), tarde dourada às 17h36, entardecer menos laranja (o azul subiu de 0,46 para 0,60: os pinheiros ficavam pretos), crepúsculo violeta às 19h24, noite às 20h24.
+  - Contraste de dia de 1,02 para 1,05 e bruma pequena às 6h30: **medido pelo VT-03**. A bruma tira distância entre as partes escuras do jogador e o chão.
+- **Achado:** com a tabela aprovada no V7 o VT-03 já falhava 1 de 112 (grama, 9h, 0,59). De dia, na grama, a margem é de 0,60 a 0,62 e oscila com o vento. Com a tabela nova passa 112/112 em duas rodadas seguidas, mas a folga continua curta.
+- **Pede aprovação do diretor** (portão final).
+
+## D-139 — Áudio gravado de licença livre no lugar da síntese
+- **Data:** 2026-11-16
+- **Decisão:** a pedido do diretor ("falta música e sons; pode baixar e usar"), no meio do V8:
+  - **Música:** 24 faixas de Kevin MacLeod (incompetech.com, **CC BY 4.0, pede crédito**), várias por lugar: vila (4), noite (3), casa (2), taverna e festa (4), estrada (3), estrutura (4), combate (3), menu (1).
+  - **Tocador:** música com `files` no manifesto é uma lista. Sorteia uma faixa, toca até o fim, deixa 12 a 28 s só com o ambiente e toca outra, sem repetir a anterior (no combate, 1,5 a 3,5 s).
+  - **Efeitos:** 18 IDs com variações, de pacotes CC0 (Kenney, artisticdude, TinySized, EZduzziteh, CaveboyTup) e um uivo em domínio público (U.S. National Park Service). Novos: o lobo rosna e o vulto geme ao atacar (`sfx.combate.lobo` existia e não tocava; `sfx.combate.vulto` é novo).
+  - **Ambientes:** 7 laços montados de gravações CC0 ou em domínio público (pássaros, grilos, vento, lareira, burburinho, masmorra).
+  - Tudo sai de `python tools/scripts/audio_livre.py --baixar` para `assets/audio/livre/` e `assets/manifest/audio_livre.yaml`, que tem prioridade sobre `audio.yaml`. A síntese do M8 fica como reserva e continua valendo para os sons de fenômeno e o da derrota.
+- **Limite:** quem escolheu não escuta. As faixas foram escolhidas por título, gênero e medida (duração, volume, ataques por segundo, brilho) e niveladas por RMS. Trocar uma faixa é mudar uma lista no script.
+- **Custo:** `assets/audio/livre` tem 66 MB.
+- **Alternativa descartada:** melhorar a síntese (ninguém a ouviu e o resultado é pobre); Freesound (pede conta para baixar).
+
+## D-140 — Atlas pronto em disco e páginas no mesmo lote
+- **Data:** 2026-11-16
+- **Decisão:**
+  - Montar o atlas na abertura levava 5,3 s (370 milhões de pixels de árvores). Agora o jogo grava o atlas indexado em `cache/atlas-CHAVE.bin` (21 MB) e, nas aberturas seguintes, lê em 0,4 s. A chave vem do nome, do tamanho e da soma de verificação de cada PNG: arte nova refaz sozinha. O pacote já leva um atlas pronto (`gradlew atlasPronto`, dentro do `distWin`).
+  - As 8 primeiras páginas do atlas indexado saem no mesmo lote: a região aponta para a página 0 e a parte inteira de `u` diz a página (`paleta.frag`). Chamadas de desenho na festa à noite: 161 → 77.
+  - O atlas RGBA (só brilhos) passa de 8192² para 4096²: 256 MB de textura a menos.
+- **Limite:** o atlas pronto do pacote só serve em placa que aceita textura de 8192; nas outras o jogo monta o seu, como antes.
+
+## D-141 — Fim da arte provisória do MVP (VT-06)
+- **Data:** 2026-11-16
+- **Decisão:** apagados `GenerateArt`, `CharacterArt`, `PropArt`, `BuildingArt`, `FurnitureArt`, `TileArt`, `RuinArt`, `ItemIcons`, `ArtKit`, `Canvas`, a tarefa `generateArt`, o `provisorio.yaml` e as pastas `assets/tiles`, `props`, `personagens` e `icones`. Fica `PixelArt` (retratos e ilustrações). `prop.vazio` foi para `assets/manifest/base.yaml`. O validador recusa entrada visual com origem na arte provisória (VT-06).
+- **Achado:** os testes não rodavam de novo quando `content/` mudava (o que o M8 dizia ter feito não estava no Gradle); um teste do `ArcsTest` estava vencido desde o V4. Agora `content/`, `assets/manifest/` e `assets/config/` são entradas dos testes.

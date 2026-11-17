@@ -1,0 +1,32 @@
+# V8 — capturas do portão final (VT-14; docs/visual/V8.md):
+#   gradlew :game-client:captures -Proteiro=v8 -Psaida=docs/capturas/v8
+# Depois: python tools/revisao/lado_a_lado.py  (monta docs/capturas/v8/comparacao/*.png, M8 × V8).
+# As oito primeiras repetem as cenas de docs/capturas/m8/ (mesmo lugar e hora).
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: vila_dia, area: vila, cmds: ["tp 30 33", "hora 10", "zoom 1"]}
+  - {nome: vila_noite, area: vila, cmds: ["tp 30 33", "hora 21", "zoom 1"]}
+  - {nome: taverna, area: taverna, cmds: ["tp 7 5.5", "hora 20", "zoom 1"]}
+  - {nome: posto, area: estrada, cmds: ["tp 63 20", "hora 10", "zoom 1"]}
+  - {nome: estrutura, area: estrutura, cmds: ["dar lamparina", "equipar lamparina", "zoom 1"]}
+  - {nome: menu, tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: conversa, tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira"]}
+  - {nome: mochila, tela: mochila, area: vila, cmds: ["hora 10", "dar pao 2", "dar faca", "dar camisa_linho", "dar papeis_avel", "equipar faca", "mochila"]}
+  # o resto do portão
+  - {nome: vila_entardecer, area: vila, cmds: ["tp 30 33", "hora 18.6", "zoom 1"]}
+  - {nome: vila_alvorada, area: vila, cmds: ["tp 30 33", "hora 5.8", "zoom 1"]}
+  - {nome: vila_longe_dia, area: vila, cmds: ["tp 32 30", "hora 10", "zoom 0"]}
+  - {nome: vila_longe_entardecer, area: vila, cmds: ["tp 32 30", "hora 18.6", "zoom 0"]}
+  - {nome: vila_longe_noite, area: vila, cmds: ["tp 32 30", "hora 22.5", "zoom 0"]}
+  - {nome: festa_noite, area: vila, cmds: ["hora 18", "arco h5_festa festa", "hora 20.5", "tp 31 33", "zoom 1"], quadros: 240}
+  - {nome: posto_noite, area: estrada, cmds: ["tp 63 20", "hora 22.5", "zoom 1"]}
+  - {nome: estrada_entardecer, area: estrada, cmds: ["tp 40 22", "hora 18.6", "zoom 1"]}
+  - {nome: estrutura_camara, area: estrutura, cmds: ["dar lamparina", "equipar lamparina", "encontro vulto_camara", "puxar", "saude 500", "zoom 2"], quadros: 240}
+  - {nome: oficina, area: oficina, cmds: ["tp 6 5", "hora 10", "zoom 1"]}
+  - {nome: curandeira, area: curandeira, cmds: ["tp 4.5 4", "hora 12", "zoom 1"]}
+  - {nome: taverna_dia, area: taverna, cmds: ["tp 7 5.5", "hora 12", "zoom 1"]}
+  - {nome: comercio, tela: comercio, area: taverna, cmds: ["hora 12", "dinheiro 60", "dar faca", "dar pao 2", "comercio taverna"]}
+  - {nome: caderno, tela: caderno, area: vila, cmds: ["hora 10", "vt08 caderno", "caderno 1"]}
+  - {nome: vila_dia_1080, area: vila, tamanho: [1920, 1080], cmds: ["tp 30 33", "hora 10", "zoom 2"]}
+  - {nome: vila_noite_1080, area: vila, tamanho: [1920, 1080], cmds: ["tp 30 33", "hora 21", "zoom 2"]}
