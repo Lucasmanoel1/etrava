@@ -15,9 +15,9 @@ import java.util.stream.Stream;
 
 /**
  * Manifesto de assets: liga cada ID lógico a arquivo(s), origem e licença (RF-420).
- * Lê todos os {@code assets/manifest/*.yaml}. O arquivo {@code provisorio.yaml}
- * (arte gerada por código) é lido primeiro; qualquer outro arquivo que repita um
- * ID o substitui — é assim que a arte definitiva entra sem mexer em código.
+ * Lê todos os {@code assets/manifest/*.yaml}, em ordem alfabética; um arquivo que repita um
+ * ID substitui o anterior. A arte provisória do MVP ({@code provisorio.yaml}, gerada por código)
+ * saiu no fim da Fase V (V8); se um arquivo com esse nome voltar a existir, é lido primeiro.
  */
 public final class AssetManifest {
     public static final String GENERATED_FILE = "provisorio.yaml";

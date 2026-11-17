@@ -369,7 +369,7 @@ public final class RenderArt {
         StringBuilder sb = new StringBuilder();
         sb.append("# GERADO por `gradlew renderArt` / `gradlew pixelize` — não edite à mão.\n");
         sb.append("# Arte da Fase V: Blender (tools/blender) + pixelizador, densidade dobrada (D-086):\n");
-        sb.append("# 1 px de arte = 2×2 px de mundo (scale: 2). Tem prioridade sobre provisorio.yaml.\n\n");
+        sb.append("# 1 px de arte = 2×2 px de mundo (scale: 2).\n\n");
         String corpo = YAML.writeValueAsString(new ArrayList<>(new java.util.TreeMap<>(todas).values()));
         sb.append(corpo.startsWith("---") ? corpo.substring(corpo.indexOf('\n') + 1) : corpo);
         Files.writeString(arq, sb.toString());

@@ -483,8 +483,8 @@ class ArcsTest {
         assertEquals("arcs/a1_nalia.yaml", content.arcFile(A1));
         assertEquals("roubo", content.deedByFact("jogador_roubou").id());
         assertNull(content.deedByFact("arvore_voltou"));
-        assertEquals("prop.toco", content.keyedProp("arvore_nalia").spriteFor("cortada"));
-        assertEquals("prop.arvore_morta", content.keyedProp("arvore_nalia").spriteFor("estado_que_nao_existe"));
+        assertEquals("prop.arvore_nalia_cortada", content.keyedProp("arvore_nalia").spriteFor("cortada"));
+        assertEquals("prop.arvore_nalia_morta", content.keyedProp("arvore_nalia").spriteFor("estado_que_nao_existe"));
         assertEquals("familia", content.npcs().get("nalia").relationWith("moleiro"));
     }
 

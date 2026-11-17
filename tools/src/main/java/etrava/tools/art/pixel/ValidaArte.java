@@ -14,6 +14,7 @@ import javax.imageio.ImageIO;
  * <ul>
  *   <li>VT-04: todo pixel opaco de toda imagem da arte nova (entradas com {@code scale: 2}) está
  *       na paleta v3; o único translúcido aceito é a sombra no chão;</li>
+ *   <li>VT-06: nenhuma entrada visual com origem na arte provisória do MVP ({@code GenerateArt});</li>
  *   <li>VT-05: folha de personagem com as 8 direções, as animações do papel e o número de quadros
  *       da tabela (SPEC-visual §6.2), âncora dentro do quadro.</li>
  * </ul>
@@ -59,6 +60,10 @@ public final class ValidaArte {
         Paleta paleta = Paleta.carregar(paletaYaml);
         AssetManifest man = AssetManifest.load(assets);
         for (AssetManifest.Entry e : man.entries().values()) {
+            // VT-06: nada em uso vem do gerador antigo de arte por código (apagado no V8)
+            boolean som = "sound".equals(e.type()) || "music".equals(e.type());
+            if (!som && e.source() != null && (e.source().contains("GenerateArt") || e.source().contains("provisóri")))
+                erros.add(e.id() + ": ainda vem da arte provisória do MVP (VT-06): " + e.source());
             if (e.scaleOr() != 2) continue;
             for (String f : e.allFiles()) {
                 if (!f.endsWith(".png")) continue;

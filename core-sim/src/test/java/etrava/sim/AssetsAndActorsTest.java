@@ -40,11 +40,13 @@ class AssetsAndActorsTest {
         assertNotNull(house.emissive(), "a casa tem camada de brilho para a noite");
         assertTrue(house.allFiles().size() >= 2);
 
-        // arte da Fase V (V1): arte.yaml substitui a provisória com o mesmo ID e densidade dobrada
+        // arte da Fase V: densidade dobrada (D-086); a provisória do MVP saiu no V8
         AssetManifest.Entry grass = manifest.get("tile.grama");
         assertNotNull(grass.file() != null ? grass.file() : grass.files());
         assertTrue(grass.priority() > manifest.get("tile.pedra").priority(), "grama avança sobre a pedra");
-        assertEquals(4, manifest.get("tile.pedra").scaleOr(), "arte antiga: 4 px de mundo por pixel");
+        assertEquals(2, manifest.get("tile.pedra").scaleOr(), "arte nova: 2 px de mundo por pixel");
+        for (AssetManifest.Entry e : manifest.entries().values())   // VT-06
+            assertFalse(e.source() != null && e.source().contains("GenerateArt"), e.id() + " ainda vem do gerador antigo");
 
         AssetManifest.Entry hero = manifest.get("personagem.aprendiz");
         assertEquals(8, hero.directions());

@@ -1,0 +1,9 @@
+# Entradas fixas, escritas à mão (não são geradas por nenhuma ferramenta).
+
+# Prop sem desenho: estados "ausente"/"fechado" de props que somem do mapa (content/props.yaml).
+- id: prop.vazio
+  type: sprite
+  file: props/vazio.png
+  anchor: [1, 1]
+  source: "Imagem transparente de 1×1"
+  license: proprio

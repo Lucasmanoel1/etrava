@@ -15,16 +15,6 @@ tasks.register<JavaExec>("validateContent") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
-tasks.register<JavaExec>("generateArt") {
-    group = "assets"
-    description = "Gera a arte provisória (feita por código) em assets/ e o manifesto dela."
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass.set("etrava.tools.art.GenerateArt")
-    args(rootProject.file("assets").absolutePath)
-    jvmArgs("-Dstdout.encoding=UTF-8", "-Djava.awt.headless=true")
-    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
-}
-
 tasks.register<JavaExec>("generateEstrutura") {
     group = "assets"
     description = "Gera o mapa da estrutura enterrada (content/areas/estrutura.tmj). Sobrescreve o arquivo."

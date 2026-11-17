@@ -20,11 +20,23 @@ public final class DayNight {
      * {@code ambiente × actor} (com teto); 0 ou ausente = 1, sem reforço.
      */
     public record Key(double hour, double[] ambient, double night, double saturation, double contrast,
-            double vignette, double actor) {
+            double vignette, double actor, double[] lift) {
+        public Key(double hour, double[] ambient, double night, double saturation, double contrast,
+                double vignette, double actor) {
+            this(hour, ambient, night, saturation, contrast, vignette, actor, null);
+        }
+
+        /** V8: cor somada aos valores escuros no pós (tom das sombras da hora); ausente = nada. */
+        public double[] liftOr() {
+            return lift == null || lift.length < 3 ? SEM_LIFT : lift;
+        }
+
         public double actorLift() {
             return actor <= 0 ? 1 : actor;
         }
     }
+
+    private static final double[] SEM_LIFT = {0, 0, 0};
 
     private static final List<Key> FALLBACK = List.of(
             new Key(0, new double[] {1, 1, 1}, 0, 1, 1, 0.25, 1),
@@ -69,9 +81,11 @@ public final class DayNight {
         t = t * t * (3 - 2 * t);
         double[] ambient = new double[3];
         for (int i = 0; i < 3; i++) ambient[i] = lerp(a.ambient()[i], b.ambient()[i], t);
+        double[] lift = new double[3];
+        for (int i = 0; i < 3; i++) lift[i] = lerp(a.liftOr()[i], b.liftOr()[i], t);
         return new Key(hour, ambient, lerp(a.night(), b.night(), t), lerp(a.saturation(), b.saturation(), t),
                 lerp(a.contrast(), b.contrast(), t), lerp(a.vignette(), b.vignette(), t),
-                lerp(a.actorLift(), b.actorLift(), t));
+                lerp(a.actorLift(), b.actorLift(), t), lift);
     }
 
     private static double lerp(double a, double b, double t) {

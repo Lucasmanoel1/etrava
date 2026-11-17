@@ -1,6 +1,6 @@
 # GERADO por `gradlew renderArt` / `gradlew pixelize` — não edite à mão.
 # Arte da Fase V: Blender (tools/blender) + pixelizador, densidade dobrada (D-086):
-# 1 px de arte = 2×2 px de mundo (scale: 2). Tem prioridade sobre provisorio.yaml.
+# 1 px de arte = 2×2 px de mundo (scale: 2).
 
 - id: "deco.amora"
   type: "sprite"

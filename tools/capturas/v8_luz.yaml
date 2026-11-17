@@ -1,0 +1,22 @@
+# V8 — a luz ao longo do dia (gradlew :game-client:captures -Proteiro=v8_luz -Psaida=docs/capturas/v8/luz).
+# A mesma vista da praça em dez horas, e três vistas de longe: é com este roteiro que a tabela
+# assets/config/daynight.yaml é afinada (docs/visual/V8.md, "Luz e pós").
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: praca_0430, area: vila, cmds: ["tp 31 34", "hora 4.5", "zoom 1"]}
+  - {nome: praca_0545, area: vila, cmds: ["tp 31 34", "hora 5.75", "zoom 1"]}
+  - {nome: praca_0630, area: vila, cmds: ["tp 31 34", "hora 6.5", "zoom 1"]}
+  - {nome: praca_0800, area: vila, cmds: ["tp 31 34", "hora 8", "zoom 1"]}
+  - {nome: praca_1200, area: vila, cmds: ["tp 31 34", "hora 12", "zoom 1"]}
+  - {nome: praca_1630, area: vila, cmds: ["tp 31 34", "hora 16.5", "zoom 1"]}
+  - {nome: praca_1800, area: vila, cmds: ["tp 31 34", "hora 18", "zoom 1"]}
+  - {nome: praca_1845, area: vila, cmds: ["tp 31 34", "hora 18.75", "zoom 1"]}
+  - {nome: praca_1930, area: vila, cmds: ["tp 31 34", "hora 19.5", "zoom 1"]}
+  - {nome: praca_2230, area: vila, cmds: ["tp 31 34", "hora 22.5", "zoom 1"]}
+  - {nome: longe_0600, area: vila, cmds: ["tp 32 30", "hora 6", "zoom 0"]}
+  - {nome: longe_1830, area: vila, cmds: ["tp 32 30", "hora 18.5", "zoom 0"]}
+  - {nome: longe_2230, area: vila, cmds: ["tp 32 30", "hora 22.5", "zoom 0"]}
+  - {nome: estrada_0600, area: estrada, cmds: ["tp 40 22", "hora 6", "zoom 1"]}
+  - {nome: estrada_1830, area: estrada, cmds: ["tp 40 22", "hora 18.5", "zoom 1"]}
+  - {nome: campo_1200, area: vila, cmds: ["tp 57 47", "hora 12", "zoom 1"]}

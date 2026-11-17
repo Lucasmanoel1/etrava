@@ -27,6 +27,10 @@ subprojects {
         useJUnitPlatform()
         systemProperty("etrava.content", rootProject.file("content").absolutePath)
         systemProperty("etrava.assets", rootProject.file("assets").absolutePath)
+        // os testes leem os dados: mudou o conteúdo, o manifesto ou a configuração, rodam de novo
+        inputs.dir(rootProject.file("content")).withPropertyName("conteudo")
+        inputs.dir(rootProject.file("assets/manifest")).withPropertyName("manifestos")
+        inputs.dir(rootProject.file("assets/config")).withPropertyName("configuracao")
     }
 }
 

@@ -7,14 +7,21 @@
 #   actor:      luz de presença (D-090): os personagens nunca recebem menos que ambient × actor
 #               (teto 0,88). 1 = sem reforço. À noite o reforço é azulado como o céu: lê-se a
 #               pessoa sem a noite deixar de ser noite. Medido pelo VT-03 (gradlew vt03).
+#   lift:       tom das sombras (V8): cor somada só aos valores escuros, no pós. É o que deixa a
+#               noite azul em vez de preta, põe bruma na alvorada e sombra violeta no entardecer.
+#               Não vale dentro de casa nem no subterrâneo. Ausente = nada.
+# Afinada com `gradlew :game-client:captures -Proteiro=v8_luz` (D-138).
 
-- {hour: 0.0,  ambient: [0.27, 0.32, 0.50], night: 1.0,  saturation: 0.80, contrast: 1.06, vignette: 0.50, actor: 1.5}
-- {hour: 4.5,  ambient: [0.29, 0.34, 0.52], night: 1.0,  saturation: 0.80, contrast: 1.06, vignette: 0.50, actor: 1.5}
-- {hour: 6.0,  ambient: [0.66, 0.56, 0.58], night: 0.45, saturation: 0.92, contrast: 1.03, vignette: 0.38, actor: 1.3}
-- {hour: 7.5,  ambient: [0.96, 0.90, 0.80], night: 0.0,  saturation: 1.00, contrast: 1.02, vignette: 0.28, actor: 1.0}
-- {hour: 12.0, ambient: [1.00, 0.98, 0.93], night: 0.0,  saturation: 1.00, contrast: 1.02, vignette: 0.24, actor: 1.0}
-- {hour: 16.5, ambient: [1.00, 0.92, 0.78], night: 0.0,  saturation: 1.04, contrast: 1.03, vignette: 0.28, actor: 1.0}
-- {hour: 18.5, ambient: [0.92, 0.62, 0.46], night: 0.35, saturation: 1.05, contrast: 1.05, vignette: 0.36, actor: 1.2}
-- {hour: 19.5, ambient: [0.50, 0.40, 0.52], night: 0.85, saturation: 0.90, contrast: 1.06, vignette: 0.45, actor: 1.6}
-- {hour: 21.0, ambient: [0.27, 0.32, 0.50], night: 1.0,  saturation: 0.80, contrast: 1.06, vignette: 0.50, actor: 1.5}
-- {hour: 24.0, ambient: [0.27, 0.32, 0.50], night: 1.0,  saturation: 0.80, contrast: 1.06, vignette: 0.50, actor: 1.5}
+- {hour: 0.0,  ambient: [0.25, 0.33, 0.56], night: 1.0,  saturation: 0.84, contrast: 1.04, vignette: 0.42, actor: 1.5, lift: [0.012, 0.030, 0.075]}
+- {hour: 4.5,  ambient: [0.27, 0.35, 0.57], night: 1.0,  saturation: 0.84, contrast: 1.04, vignette: 0.42, actor: 1.5, lift: [0.014, 0.032, 0.075]}
+- {hour: 5.5,  ambient: [0.46, 0.47, 0.64], night: 0.75, saturation: 0.86, contrast: 1.00, vignette: 0.38, actor: 1.4, lift: [0.050, 0.055, 0.085]}
+- {hour: 6.3,  ambient: [0.80, 0.68, 0.68], night: 0.30, saturation: 0.92, contrast: 0.99, vignette: 0.32, actor: 1.2, lift: [0.065, 0.055, 0.065]}
+- {hour: 7.5,  ambient: [0.98, 0.90, 0.78], night: 0.0,  saturation: 1.00, contrast: 1.02, vignette: 0.27, actor: 1.0, lift: [0.020, 0.018, 0.016]}
+- {hour: 12.0, ambient: [1.00, 0.98, 0.93], night: 0.0,  saturation: 1.00, contrast: 1.03, vignette: 0.24, actor: 1.0}
+- {hour: 16.0, ambient: [1.00, 0.94, 0.82], night: 0.0,  saturation: 1.03, contrast: 1.03, vignette: 0.26, actor: 1.0}
+- {hour: 17.6, ambient: [1.00, 0.84, 0.64], night: 0.0,  saturation: 1.05, contrast: 1.04, vignette: 0.30, actor: 1.0, lift: [0.022, 0.006, 0.040]}
+- {hour: 18.6, ambient: [0.94, 0.66, 0.52], night: 0.35, saturation: 1.02, contrast: 1.05, vignette: 0.36, actor: 1.2, lift: [0.040, 0.012, 0.075]}
+- {hour: 19.4, ambient: [0.58, 0.44, 0.58], night: 0.80, saturation: 0.92, contrast: 1.04, vignette: 0.40, actor: 1.5, lift: [0.035, 0.022, 0.085]}
+- {hour: 20.4, ambient: [0.32, 0.35, 0.57], night: 1.0,  saturation: 0.86, contrast: 1.04, vignette: 0.42, actor: 1.5, lift: [0.016, 0.030, 0.078]}
+- {hour: 21.5, ambient: [0.25, 0.33, 0.56], night: 1.0,  saturation: 0.84, contrast: 1.04, vignette: 0.42, actor: 1.5, lift: [0.012, 0.030, 0.075]}
+- {hour: 24.0, ambient: [0.25, 0.33, 0.56], night: 1.0,  saturation: 0.84, contrast: 1.04, vignette: 0.42, actor: 1.5, lift: [0.012, 0.030, 0.075]}

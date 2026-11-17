@@ -152,6 +152,8 @@ public final class SceneRenderer implements Disposable {
     /** Zoom do quadro (0 = vista de longe): decide se o sprite indexado precisa da média 2x2. */
     private int escala = 1;
     private FrameBuffer sceneFbo, lightFbo, glowFbo, maskFbo;
+    private static final double[] SEM_LIFT = {0, 0, 0};
+
     /** Modos de {@link #drawSorted}: cena, brilho, máscara de todos os personagens, máscara só do jogador. */
     private static final int SCENE = 0, GLOW = 1, MASK_ALL = 2, MASK_PLAYER = 3;
     /** Teto da luz de presença (D-090): o reforço nunca deixa o personagem mais claro que isto. */
@@ -531,6 +533,9 @@ public final class SceneRenderer implements Disposable {
             postShader.setUniformf("u_saturation", (float) light.saturation());
             postShader.setUniformf("u_contrast", (float) light.contrast());
             postShader.setUniformf("u_vignette", (float) light.vignette());
+            // V8: o tom das sombras é do céu; dentro de casa e no subterrâneo não há céu
+            double[] lift = interior || darkArea || !lightingEnabled ? SEM_LIFT : light.liftOr();
+            postShader.setUniformf("u_lift", (float) lift[0], (float) lift[1], (float) lift[2]);
         }
         drawFlipped(sceneFbo.getColorBufferTexture());
         batch.end();
