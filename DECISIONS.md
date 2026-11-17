@@ -1107,3 +1107,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-16
 - **Decisão:** apagados `GenerateArt`, `CharacterArt`, `PropArt`, `BuildingArt`, `FurnitureArt`, `TileArt`, `RuinArt`, `ItemIcons`, `ArtKit`, `Canvas`, a tarefa `generateArt`, o `provisorio.yaml` e as pastas `assets/tiles`, `props`, `personagens` e `icones`. Fica `PixelArt` (retratos e ilustrações). `prop.vazio` foi para `assets/manifest/base.yaml`. O validador recusa entrada visual com origem na arte provisória (VT-06).
 - **Achado:** os testes não rodavam de novo quando `content/` mudava (o que o M8 dizia ter feito não estava no Gradle); um teste do `ArcsTest` estava vencido desde o V4. Agora `content/`, `assets/manifest/` e `assets/config/` são entradas dos testes.
+
+## D-142 — Fase E: plano da expansão (0.1.5 à 1.0)
+- **Data:** 2026-11-16
+- **Decisão:** a pedido do diretor, o que vem depois da Fase V foi planejado em `docs/expansao/` para execução por um orquestrador (Opus) com agentes menores. Versões: 0.1.5 Fundação (Fase P), 0.2 Estrada (R), 0.3 Segunda origem (F), 0.4 Sobrenatural (S), 0.5 Política (G). A versão com a arte e o áudio novos passa a se chamar 0.1.5, para não renumerar o roteiro do PRD §14.
+- **Escolhas de arquitetura que valem registrar:** fluxos de sorteio separados por arco e por sistema (conteúdo novo não muda o Capítulo I de uma semente); lugar conhecido por ouvir falar; viagem trecho a trecho com o mundo simulando; notícia que viaja com as caravanas; epílogo do Capítulo I como carta para quem saiu; gente grande (Torek) como arco de mundo, não como NPC; atlas por conjunto de região; teto de 255 cores com orçamento por cultura.
+- **Pendente:** as decisões de `docs/expansao/DECISOES-DO-DIRETOR.md`; a narrativa da 0.2 é proposta. Os cartões da Fase P e da 0.2 e os agentes não foram escritos (`QUADRO.md`).

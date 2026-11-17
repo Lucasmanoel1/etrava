@@ -5,7 +5,7 @@
 ## Estado atual
 - **Fase atual:** **V — revisão visual** (D-084). Documentos em `docs/visual/`.
 - **Marco atual:** **V8 — Acabamento e entrega** (`docs/visual/V8.md`), o último da fase. V7 aprovado pelo diretor em 2026-11-16 ("continue").
-- **Status:** **PARADO no fim do V8, no portão final (VT-14)**, à espera da aprovação do diretor (seção "Parada do V8", abaixo). Feito em linha, sem subagentes.
+- **Status:** **Fase V aprovada pelo diretor em 2026-11-16** ("ficou perfeito, jogo finalizado por enquanto"). Próxima: **Fase E — expansão**, só planejada: `docs/expansao/` (ler `README.md` e `QUADRO.md`). Nada da Fase E foi implementado.
 - MVP: M0 a M7 concluídos; M8 com o trabalho de máquina concluído e a aprovação humana pendente (seção "Fechamento do M8", abaixo). As pendências do M8 não bloqueiam a Fase V.
 
 ## Fase V — visão rápida
@@ -19,7 +19,7 @@
 | V5 | Arquitetura e exteriores | **concluído** (aprovado) |
 | V6 | Interiores, objetos e itens | **concluído** (aprovado) |
 | V7 | Interfaces | **concluído** (aprovado) |
-| V8 | Acabamento e entrega — **portão final** | **concluído; aguarda o portão final** |
+| V8 | Acabamento e entrega — **portão final** | **concluído** (aprovado) |
 
 ## Feito no V1
 - **Pipeline de ponta a ponta** (`tools/blender/`, `tools/.../art/pixel/`): YAML do objeto → Blender 5.3 em segundo plano (6 processos, cache por hash) → passes PNG 16 bits → pixelizador → folha PNG + JSON em `assets/arte/` → `assets/manifest/arte.yaml` (gerado). Tarefas: `renderArt`, `pixelize`, `sheets`, `importTextures`, `blenderTeste`. Teste do cubo: 1 m cai exatamente num losango, 64×60 px.
@@ -559,7 +559,7 @@ O que olhar agora: `docs/capturas/v1/mata_perto.png`, `oficina_*`, `vila_*`, `vi
 - A interface não acompanha a resolução (VT-09, V7); barras de rolagem lisas (V7).
 
 ## Próximo passo
-Com o ok do diretor no portão final: refazer a sessão de 3 h do M8 com a versão nova e marcar a 0.2.0 (sugestão do `V8.md`). Antes de distribuir: tela de créditos (música CC BY) e os termos da Dreamina para retratos e ilustrações. **Nada de [PÓS] começa sem o diretor mandar.**
+Fase E (`docs/expansao/`). O plano está escrito até a arquitetura e a narrativa; **faltam os cartões** da Fase P e da 0.2 e os agentes (lista em `docs/expansao/QUADRO.md`). Ordem: o diretor responde `DECISOES-DO-DIRETOR.md` §1 e §2 → o orquestrador escreve os cartões da Fase P → executa P0 a P3 → para. **Nenhum código da Fase E começa sem o diretor mandar.**
 
 ---
 

@@ -11,6 +11,7 @@ Você está implementando **ETRAVA**, um RPG dark fantasy isométrico em Java.
 - `DECISIONS.md` — registro de decisões (data, decisão, motivo, alternativa descartada).
 - `docs/visual/` — **Fase V (revisão visual, marcos V0–V8):** `PLANO.md` (escopo, marcos, testes VT, riscos), `SPEC-visual.md` (pipeline Blender, pixelizador, cliente, interface) e um documento por marco (`V0.md` … `V8.md`). Na Fase V, leia o documento do marco atual antes de agir.
 - `STYLE.md` — guia visual (vira v3 no V1).
+- `docs/expansao/` — **Fase E (expansão, da 0.1.5 à 1.0):** `README.md` (ordem de leitura), `ROTEIRO.md`, `ORQUESTRACAO.md` (orquestrador + agentes menores), `ARQUITETURA.md`, `NARRATIVA.md`, `DECISOES-DO-DIRETOR.md`, `QUADRO.md` (estado). Na Fase E: instruções do usuário > `docs/expansao/` > PRD.
 
 Hierarquia em conflito: instruções do usuário > PRD > Ponto Seguro > lore. Na Fase V: instruções do usuário > `docs/visual/PLANO.md` > PRD > `STYLE.md`.
 
