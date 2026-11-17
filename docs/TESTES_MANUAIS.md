@@ -123,3 +123,16 @@ Janela de 1280×720 para o roteiro, e de novo em 3840×2160 onde indicado; `grad
 7. [ ] Salve jogando (não por script): a miniatura do save em Carregar é a cena real daquele momento. A dica do documento diz apenas "Esc para fechar".
 8. [ ] Luta (`gradlew run`, perto de um inimigo): barra de vida do inimigo e números de dano no estilo do tema, na fonte da interface; um balão por cima da barra a cobre, nunca o contrário.
 9. [ ] AT-20 continua valendo: nenhum marcador de missão e nenhum imperativo no caderno nem nos avisos.
+
+## Fase V — V8 (portão final, VT-14)
+Com `docs/capturas/v8/comparacao/todas.png` aberta ao lado e o `STYLE.md` à mão. `gradlew run`, console em F1.
+1. [ ] Vila de dia (`hora 10`), ao entardecer (`hora 18.6`) e à noite (`hora 22`): o dia é terroso e claro, o entardecer é âmbar com sombra violeta, a noite é azul com poças âmbar — nunca preta.
+2. [ ] Alvorada (`hora 5.7`) e crepúsculo (`hora 19.4`): leem-se como horas próprias, não como "meio do caminho".
+3. [ ] Taverna (`area taverna`, `hora 20`) e Posto (`area estrada`, `tp 63 20`).
+4. [ ] Estrutura enterrada (`area estrutura`, `dar lamparina`, `equipar lamparina`).
+5. [ ] Dois interiores: `area oficina` e `area curandeira`, de dia (feixe de sol) e à noite (fogo).
+6. [ ] Cinco telas: menu, conversa, comércio, mochila (I) e caderno (J).
+7. [ ] O jogador se vê em todas as horas, na grama e na praça (o VT-03 mede; aqui é o olho).
+8. [ ] **Som:** a música da vila de dia, a da noite, a de dentro de casa, a da taverna, a da estrada e a da estrutura combinam com o lugar? Depois de uma faixa acabar, entra outra depois de um respiro? Volumes de música, ambiente e efeitos equilibrados (Opções)?
+9. [ ] Luta com lobos (`area estrada`, `encontro lobos_estrada`, `puxar`): uivo ao aparecerem, rosnado no ataque; com o vulto (`area estrutura`, `encontro vulto_camara`), o gemido.
+10. [ ] `Etrava.exe` do pacote: abre em menos de 3 s já na primeira vez.

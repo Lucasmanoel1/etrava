@@ -4,7 +4,7 @@ Vale para toda arte do jogo. Direção: **pixel art dark fantasy** — o caprich
 
 **Regra de ouro: nada pode ter cara de "feito por IA" nem de "3D reduzido".** Quem decide cada pixel é o pixelizador do projeto: cor só da paleta, sombreado em faixas de rampa, contorno seletivo, limpeza de pixel solto. O Blender entrega matéria-prima (qual material está em cada ponto, quanta luz, quanta oclusão, quanta textura); a IA entrega referência e textura, nunca sprite.
 
-**Estado da arte hoje (V1):** o jogador, Avel, o carvalho, a bétula, a casa da oficina, o chão da vila (grama, terra, lajota) e a decoração do chão saem do pipeline novo (`assets/arte/`, `assets/manifest/arte.yaml`). O resto ainda é a arte do M8, desenhada ampliada 2× até ser refeita (V2–V6). Retratos e ilustrações seguem da Dreamina (§7).
+**Estado da arte hoje (V8):** tudo o que se vê no mundo e na interface sai do pipeline novo (`assets/arte/`, `assets/ui/`); a arte provisória do MVP e o gerador dela foram apagados (D-141). Retratos e ilustrações continuam os do M7 (Dreamina, convertidos para a paleta).
 
 ---
 
@@ -141,7 +141,11 @@ Retratos: Dreamina, `gradlew importPortraits` (96×128 na paleta). Ilustrações
 
 ## 9. Som
 
-Provisório, por síntese (D-071), OGG Vorbis (D-080). Ver a v2 deste guia no histórico do git para a direção completa; nada mudou na Fase V até aqui.
+Gravado, de licença livre (D-139), em `assets/audio/livre/`, OGG Vorbis; a síntese do M8 (D-071) fica de reserva em `assets/audio/` e vale para os sons de fenômeno e o da derrota.
+- **Música:** instrumentos acústicos (alaúde, harpa, flauta, cordas), nada de sintetizador evidente. Cada lugar tem a sua lista; entre uma faixa e outra há um respiro só com o ambiente. A estrutura enterrada é ambiente escuro, quase sem melodia.
+- **Ambiente:** sempre presente e baixo: pássaros e brisa de dia, grilos à noite, madeira que range dentro de casa, burburinho e lareira na taverna.
+- **Efeitos:** curtos, secos, com variações (nunca o mesmo passo duas vezes seguidas).
+- Tudo sai de `python tools/scripts/audio_livre.py`; origem e licença de cada arquivo em `ASSETS_LICENSES.md`.
 
 ## 10. Interface
 

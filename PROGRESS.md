@@ -4,8 +4,8 @@
 
 ## Estado atual
 - **Fase atual:** **V — revisão visual** (D-084). Documentos em `docs/visual/`.
-- **Marco atual:** **V7 — Interfaces** (`docs/visual/V7.md`). V6 aprovado pelo diretor em 2026-11-16 ("continue").
-- **Status:** **PARADO no fim do V7**, à espera da aprovação do diretor (seção "Parada do V7", abaixo). Feito por subagentes em Sonnet, em ondas, com o orquestrador integrando (D-134).
+- **Marco atual:** **V8 — Acabamento e entrega** (`docs/visual/V8.md`), o último da fase. V7 aprovado pelo diretor em 2026-11-16 ("continue").
+- **Status:** **PARADO no fim do V8, no portão final (VT-14)**, à espera da aprovação do diretor (seção "Parada do V8", abaixo). Feito em linha, sem subagentes.
 - MVP: M0 a M7 concluídos; M8 com o trabalho de máquina concluído e a aprovação humana pendente (seção "Fechamento do M8", abaixo). As pendências do M8 não bloqueiam a Fase V.
 
 ## Fase V — visão rápida
@@ -18,8 +18,8 @@
 | V4 | Natureza e terreno | **concluído** (aprovado) |
 | V5 | Arquitetura e exteriores | **concluído** (aprovado) |
 | V6 | Interiores, objetos e itens | **concluído** (aprovado) |
-| V7 | Interfaces | **concluído; aguarda aprovação** |
-| V8 | Acabamento e entrega — **portão final** | — |
+| V7 | Interfaces | **concluído** (aprovado) |
+| V8 | Acabamento e entrega — **portão final** | **concluído; aguarda o portão final** |
 
 ## Feito no V1
 - **Pipeline de ponta a ponta** (`tools/blender/`, `tools/.../art/pixel/`): YAML do objeto → Blender 5.3 em segundo plano (6 processos, cache por hash) → passes PNG 16 bits → pixelizador → folha PNG + JSON em `assets/arte/` → `assets/manifest/arte.yaml` (gerado). Tarefas: `renderArt`, `pixelize`, `sheets`, `importTextures`, `blenderTeste`. Teste do cubo: 1 m cai exatamente num losango, 64×60 px.
@@ -34,6 +34,73 @@
 - **Dreamina:** 5 referências (aprendiz, Avel, carvalho, bétula, casa) e 10 texturas, **450 créditos** (saldo 7.850). Originais em `arte-bruta/`; texturas pelo funil em `tools/blender/texturas/`.
 - **`STYLE.md` v3**, decisões D-091 a D-097, D-086 atualizada.
 - **Testes:** `gradlew build` com **152 testes** (145 + 7 do pixelizador), validador sem erros; `gradlew vt03` **112/112**; **VT-16**: refazer a fatia inteira do zero (`renderArt -Pforce`) dá os mesmos bytes.
+
+## V8 — Acabamento e entrega (2026-11-16)
+**Feito:**
+- **Luz e pós** (D-138): tabela dia/noite refeita e `lift`, o tom das sombras por hora. Noite azul com poças âmbar (estava quase preta), alvorada em dois passos, tarde dourada, entardecer menos laranja, crepúsculo violeta.
+- **Passe de consistência:** prancha geral (`docs/capturas/v8/prancha_geral.png`, `tools/revisao/prancha_geral.py`) com gente, criaturas, objetos, móveis, natureza, construções, ícones e interface na mesma escala. A saturação média por categoria fica entre 0,36 e 0,41; nenhuma categoria destoa e nada foi refeito.
+- **Limpeza** (D-141): gerador antigo de arte, `provisorio.yaml` e as pastas da arte do M8 apagados. **VT-06** no validador.
+- **Desempenho** (D-140): atlas pronto em disco e páginas do atlas no mesmo lote.
+- **Áudio** (D-139, pedido do diretor no meio do marco): 24 músicas (Kevin MacLeod, CC BY 4.0), 7 ambientes e 18 efeitos com variações (CC0 e domínio público), no lugar da síntese. O tocador sorteia a faixa do lugar, respira e toca outra.
+- **Documentos:** `STYLE.md` (luz, som), `ASSETS_LICENSES.md` refeito, `DECISIONS.md` (D-138 a D-141), `docs/TESTES_MANUAIS.md` (VT-14).
+
+**Números (RX 6650 XT, 1280×720):**
+| Medida | M8 | V7 | V8 |
+|---|---|---|---|
+| Festa à noite, 15 NPCs, luz e pós | 503 FPS | 373 | **428** (1 % pior 231) |
+| Chamadas de desenho por quadro | — | 161 | **77** |
+| Montar o atlas na abertura | — | 5,3 s | **0,4 s** (lido do disco) |
+| Do início ao jogo (`Etrava.exe`) | ~1,7 s | ~8 s | **~2,5 s** |
+| "Detalhes do ambiente: baixo" | — | 372 | 433 (não é o gargalo) |
+| ZIP | 51 MB | — | **155 MB** (66 de áudio, 21 do atlas pronto) |
+| Textura do atlas | — | ~700 MB | ~510 MB (7 páginas indexadas de 64 MB + 1 RGBA de 64 MB) |
+
+**Testes de aceitação da fase:**
+| Teste | Situação |
+|---|---|
+| VT-01 zoom | **passa**: 432 verificações, 0 falhas |
+| VT-02 depuração | passa (teste do cliente, no build) |
+| VT-03 visibilidade | **passa** 112/112, duas rodadas; folga curta na grama (0,60–0,62) |
+| VT-04, VT-05, VT-06, VT-07 | **passam** (validador, no build) |
+| VT-08, VT-09 | passaram no V7; o roteiro v8 deu 24 cenas, 0 problemas de limite |
+| VT-10 desempenho | **passa**: queda de 15 % contra o M8 (o teto é 40 %); abre em ~2,5 s |
+| VT-11 (AT-16) | **passa** com duas sementes |
+| VT-12 regressão | 197 testes verdes (129 + 52 + 16); o formato do save não mudou na fase (o `core-sim` só mudou no manifesto de assets) |
+| VT-13 | aprovado no V1 |
+| **VT-14 portão final** | **com o diretor** |
+| VT-15 | passa (validador) |
+| VT-16 | não refeito no V8: nenhuma arte foi renderizada neste marco |
+| Jogador automático, 40 min a 8× | **sem erro nem aviso**: 2.497 ações, chegou ao dia 32 |
+| `gradlew build` e `gradlew distWin` | **passam** |
+
+- **Dreamina:** nenhum crédito no V8. Na fase inteira: 1.200 (450 + 660 + 90).
+
+## Parada do V8 — portão final (VT-14)
+- **Comparação M8 × V8:** `docs/capturas/v8/comparacao/todas.png` e uma imagem por cena na mesma pasta (vila de dia e à noite, taverna, Posto, estrutura, menu, conversa, mochila).
+- **O resto do portão:** `docs/capturas/v8/` — `vila_alvorada`, `vila_entardecer`, `vila_longe_*`, `festa_noite`, `posto_noite`, `estrada_entardecer`, `estrutura_camara`, `oficina`, `curandeira`, `taverna_dia`, `comercio`, `caderno`, `vila_*_1080`.
+- **A luz em dez horas do dia:** `gradlew :game-client:captures -Proteiro=v8_luz -Psaida=docs/capturas/v8/luz`.
+- **No jogo:** `gradlew run` (IntelliJ: Gradle → ETRAVA → Tasks → application → run). F1 → `hora 5.7`, `hora 18.6`, `hora 19.4`, `hora 22`. **Ouça:** a música muda entre vila, noite, casa, taverna, estrada e estrutura; `encontro lobos_estrada` na estrada para o uivo e o rosnado.
+- **O pacote:** `gradlew distWin` → `game-client/build/package/Etrava-0.1.0-win.zip`.
+- Roteiro manual: `docs/TESTES_MANUAIS.md`, seção "Fase V — V8 (portão final, VT-14)".
+
+**A aprovar:**
+1. **A fase inteira** (VT-14).
+2. **A luz** (D-138): a noite azul e o entardecer.
+3. **O som** (D-139). Eu não escuto: escolhi as faixas por título, gênero e medida. Se alguma destoar do lugar, diga qual; trocar é uma linha em `tools/scripts/audio_livre.py`. A música pede crédito a Kevin MacLeod (já está no `ASSETS_LICENSES.md`; falta uma tela de créditos no jogo antes de distribuir).
+4. D-138 a D-141.
+
+**Problemas conhecidos do V8:**
+- **Som nunca ouvido por quem o montou.** Volume nivelado por número; o caráter de cada faixa é palpite informado. Os passos por tipo de chão (terra, pedra, madeira) foram separados por medida de brilho, não de ouvido.
+- A troca de faixa da lista (fim de uma, respiro, começo da outra) não foi exercitada em teste: as faixas têm de 1,5 a 5,5 min. Os sons de luta do lobo e do vulto também não foram disparados em teste automático.
+- Falta uma tela de créditos no jogo (a licença CC BY pede o crédito visível a quem recebe o jogo).
+- O ZIP passou de 51 para 155 MB (o orçamento do plano falava em 150; D-107 tirou o teto).
+- VT-03 com folga curta na grama; uma rodada azarada pode dar 0,59.
+- A primeira abertura sem atlas pronto (placa que não aceita textura de 8192, ou arte mudada) ainda leva ~5 s a mais.
+- A captura `campo_1200` do roteiro `v8_luz` sai igual à da praça (o `tp 57 47` não pega).
+- O executável ignora `--cmd` sem `--debug`: a festa foi medida pelo `gradlew run`.
+- Sem medida no hardware de referência (GTX 1050) nem no mínimo (Iris Xe), como no M8.
+- Ficou uma cópia de trabalho travada do V7 em `.claude/worktrees/agent-aa355f027c076cabc` (fora do git do projeto); pode apagar com `git worktree remove --force`.
+- As pendências de cada marco (V2 a V7) continuam listadas nas seções deles.
 
 ## V7 — Interfaces (2026-11-16)
 **Feito:**
@@ -492,7 +559,7 @@ O que olhar agora: `docs/capturas/v1/mata_perto.png`, `oficina_*`, `vila_*`, `vi
 - A interface não acompanha a resolução (VT-09, V7); barras de rolagem lisas (V7).
 
 ## Próximo passo
-Com o ok do diretor no V7: V8, Acabamento e entrega (`docs/visual/V8.md`), o portão final.
+Com o ok do diretor no portão final: refazer a sessão de 3 h do M8 com a versão nova e marcar a 0.2.0 (sugestão do `V8.md`). Antes de distribuir: tela de créditos (música CC BY) e os termos da Dreamina para retratos e ilustrações. **Nada de [PÓS] começa sem o diretor mandar.**
 
 ---
 
@@ -565,7 +632,7 @@ Antes desses: três rodadas curtas (40 a 150 s) e as duas do AT-16, todas sem er
 | `gradlew distWin` | gera `game-client/build/package/Etrava-0.1.0-win.zip` (51 MB, Java embutido) |
 | `gradlew at16` | AT-16 automático |
 | `gradlew simulate --args="--dias 30 --semente 42"` | 30 dias sem o jogador: crônica e epílogo |
-| `gradlew generateArt` / `generateRegion` / `generateAudio` | regeneram arte, mapas e som (o som pede Python com `pip install soundfile`) |
+| `gradlew generateRegion` / `generateAudio` | regeneram mapas e o som sintetizado de reserva (`generateArt` saiu no V8; o som gravado vem de `python tools/scripts/audio_livre.py --baixar`) |
 
 No IntelliJ: janela Gradle → `ETRAVA > Tasks > application > run` (ou `verification > at16`, `distribution > distWin`).
 
