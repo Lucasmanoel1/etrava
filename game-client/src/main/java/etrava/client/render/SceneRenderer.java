@@ -755,6 +755,12 @@ public final class SceneRenderer implements Disposable {
             shaderAtual = alvo;
             if (idx) {
                 assets.paleta().bind(1);
+                // V8: as páginas 1 a 7 do atlas indexado nas unidades 2 a 8 (a 0 é a do lote)
+                java.util.List<com.badlogic.gdx.graphics.Texture> pags = assets.paginasIndexadas();
+                for (int k = 1; k < Assets.PAGINAS_NO_LOTE; k++) {
+                    if (k < pags.size()) pags.get(k).bind(1 + k);
+                    paletaShader.setUniformi("u_pag" + k, k < pags.size() ? 1 + k : 0);
+                }
                 Gdx.gl.glActiveTexture(GL20.GL_TEXTURE0);
                 paletaShader.setUniformi("u_paleta", 1);
                 paletaShader.setUniformf("u_texel", 1f / r.getTexture().getWidth(), 1f / r.getTexture().getHeight());

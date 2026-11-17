@@ -7,14 +7,35 @@ precision mediump float;
 #endif
 varying vec4 v_color;
 varying vec2 v_texCoords;
-uniform sampler2D u_texture;
+uniform sampler2D u_texture;   // página 0 do atlas indexado (a que o lote liga)
+// V8: as outras páginas, ligadas nas unidades 2 a 8. A parte inteira de u diz a página; assim
+// sprites de páginas diferentes saem no mesmo lote (a ordem de profundidade intercala todas).
+uniform sampler2D u_pag1;
+uniform sampler2D u_pag2;
+uniform sampler2D u_pag3;
+uniform sampler2D u_pag4;
+uniform sampler2D u_pag5;
+uniform sampler2D u_pag6;
+uniform sampler2D u_pag7;
 uniform sampler2D u_paleta;
 uniform vec2 u_texel;
 uniform float u_reduz;
 uniform float u_silhueta;
 
+float indice(vec2 uv, float pag) {
+    if (pag < 0.5) return texture2D(u_texture, uv).a;
+    if (pag < 1.5) return texture2D(u_pag1, uv).a;
+    if (pag < 2.5) return texture2D(u_pag2, uv).a;
+    if (pag < 3.5) return texture2D(u_pag3, uv).a;
+    if (pag < 4.5) return texture2D(u_pag4, uv).a;
+    if (pag < 5.5) return texture2D(u_pag5, uv).a;
+    if (pag < 6.5) return texture2D(u_pag6, uv).a;
+    return texture2D(u_pag7, uv).a;
+}
+
 vec4 cor(vec2 uv) {
-    float i = texture2D(u_texture, uv).a;
+    float pag = floor(uv.x);
+    float i = indice(vec2(uv.x - pag, uv.y), pag);
     return texture2D(u_paleta, vec2((i * 255.0 + 0.5) / 256.0, 0.5));
 }
 

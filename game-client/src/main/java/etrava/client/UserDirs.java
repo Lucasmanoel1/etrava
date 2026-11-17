@@ -25,6 +25,15 @@ public final class UserDirs {
     public static Path saves() { return ensure(base().resolve("saves")); }
     public static Path screenshots() { return ensure(base().resolve("screenshots")); }
 
+    /**
+     * Arquivos que o jogo refaz sozinho se faltarem (o atlas pronto, V8). {@code ETRAVA_CACHEDIR} ou
+     * {@code -Detrava.cachedir} muda o lugar: as tarefas de teste apagam a pasta de usuário a cada rodada.
+     */
+    public static Path cache() {
+        String override = System.getProperty("etrava.cachedir", System.getenv("ETRAVA_CACHEDIR"));
+        return ensure(override != null && !override.isBlank() ? Path.of(override) : base().resolve("cache"));
+    }
+
     private static Path ensure(Path dir) {
         try {
             Files.createDirectories(dir);

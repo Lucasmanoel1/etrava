@@ -79,7 +79,12 @@ public final class Assets implements Disposable {
      * na ordem de profundidade), senão 2048² (D-099, D-100).
      */
     private static final int PAGINA = paginaDoAtlas();
-    private final PixmapPacker packer = new PixmapPacker(PAGINA, PAGINA, Pixmap.Format.RGBA8888, 2, false);
+    /**
+     * V8: no atlas RGBA só ficam as camadas de brilho e o que não coube na paleta (~5 milhões de
+     * pixels): uma página de 4096² basta. Com 8192² eram 256 MB de textura quase vazia.
+     */
+    private final PixmapPacker packer = new PixmapPacker(Math.min(PAGINA, 4096), Math.min(PAGINA, 4096),
+            Pixmap.Format.RGBA8888, 2, false);
     /**
      * Atlas indexado (D-103): a arte é de paleta única, então cada pixel guarda só o índice da cor
      * (1 byte, textura de alfa) e a cor sai da {@link #paleta()} no shader {@code paleta.frag}. Um
@@ -109,6 +114,23 @@ public final class Assets implements Disposable {
     private final java.util.List<Object[]> pending = new java.util.ArrayList<>();
     private boolean deferUpload;
 
+    /**
+     * Páginas do atlas indexado na ordem em que o shader as enxerga (V8): primeiro as que vieram do
+     * atlas pronto em disco, depois as do empacotador. As {@link #PAGINAS_NO_LOTE} primeiras são
+     * desenhadas no mesmo lote: a região aponta para a textura da página 0 e a parte inteira de
+     * {@code u} diz a página ({@code paleta.frag} escolhe o sampler). Assim árvores, casas e objetos
+     * intercalados na ordem de profundidade não quebram o lote a cada troca de página.
+     */
+    public static final int PAGINAS_NO_LOTE = 8;
+    private final java.util.List<Texture> paginasIdx = new java.util.ArrayList<>();
+    private final AtlasPronto pronto = new AtlasPronto();
+    /** Largura e altura de cada arquivo de sprite já visto (vai para o atlas pronto: não se decodifica de novo). */
+    private final Map<String, int[]> tamanhos = new HashMap<>();
+    private Thread gravador;
+
+    /** As páginas do atlas indexado, na ordem dos samplers de {@code paleta.frag}. */
+    public java.util.List<Texture> paginasIndexadas() { return paginasIdx; }
+
     public Assets(Path assetsDir) {
         this.root = assetsDir;
         this.manifest = AssetManifest.load(assetsDir);
@@ -125,6 +147,7 @@ public final class Assets implements Disposable {
     public void preloadSprites() {
         deferUpload = true;
         int n = 0;
+        long t0 = System.nanoTime();
         // V5: do menor para o maior (pelo tamanho do arquivo). Casas, objetos e decoração ficam juntos
         // na primeira página e só as árvores (192 quadros cada) ocupam as outras: o lote quebra menos
         // na ordem de profundidade (eram 276 chamadas por quadro na vila com as casas novas).
@@ -141,14 +164,37 @@ public final class Assets implements Disposable {
             peso.put(e.id(), t);
         }
         ordem.sort(java.util.Comparator.comparingLong(e -> peso.get(e.id())));
+        // V8: o atlas indexado pronto, se o que está em disco é destes mesmos arquivos
+        String chave = AtlasPronto.chave(root, ordem, PAGINA);
+        Path casa = root.toAbsolutePath().getParent();
+        boolean lido = pronto.ler(chave, PAGINA, casa == null ? null : casa.resolve("cache"));
+        if (lido) {
+            for (int c : pronto.paleta) {
+                paletaCores.add(c);
+                paletaIdx.put(c, paletaCores.size);
+            }
+            paletaSuja = true;
+            arquivoIndexado.putAll(pronto.indexado);
+            tamanhos.putAll(pronto.tamanhos);
+            for (Texture t : pronto.paginas) {
+                paginasIdx.add(t);
+                indexadas.add(t);
+                textures.put("(atlas pronto " + paginasIdx.size() + ")", t);
+            }
+        }
         for (AssetManifest.Entry e : ordem) {
             variants(e.id());
             n++;
         }
         deferUpload = false;
         flushAtlas();
-        LOG.info("Atlas: {} sprites; {} página(s) indexada(s) e {} RGBA de {}×{}; paleta com {} cores",
-                n, packerIdx.getPages().size, packer.getPages().size, PAGINA, PAGINA, paletaIdx.size);
+        LOG.info("Atlas: {} sprites; {} página(s) indexada(s) de {}×{} e {} RGBA; paleta com {} cores; {} em {} ms",
+                n, paginasIdx.size(), PAGINA, PAGINA, packer.getPages().size, paletaIdx.size,
+                lido ? "lido do disco" : "montado", (System.nanoTime() - t0) / 1_000_000);
+        if (!lido && packerIdx.getPages().size > 0) {
+            // grava em segundo plano: a próxima abertura não decodifica nem empacota nada
+            gravador = pronto.gravar(chave, PAGINA, packerIdx, paletaCores, arquivoIndexado, tamanhos);
+        }
     }
 
     private TextureRegion packed(String id, String file, int frame, int frames) {
@@ -160,6 +206,11 @@ public final class Assets implements Disposable {
         String name = file + "#" + frame;
         TextureRegion r = new TextureRegion();
         boolean idx;
+        if (pronto.retangulos.containsKey(name)) {
+            pending.add(new Object[] {r, name});
+            if (!deferUpload) flushAtlas();
+            return r;
+        }
         if (packer.getRect(name) == null && packerIdx.getRect(name) == null) {
             Pixmap whole = pixmap(id, file);
             if (whole == null) return null;
@@ -171,9 +222,17 @@ public final class Assets implements Disposable {
                 one.setBlending(Pixmap.Blending.None);
                 java.nio.ByteBuffer src = whole.getPixels(), dst = one.getPixels();
                 int W = whole.getWidth();
+                int ultima = 0, ultimoIndice = 0;   // vizinhos repetem a cor: poupa a consulta ao mapa
                 for (int y = 0; y < h; y++)
-                    for (int x = 0; x < fw; x++)
-                        dst.put(y * fw + x, (byte) indice(rgba(src, (y * W + frame * fw + x) * 4)));
+                    for (int x = 0; x < fw; x++) {
+                        int p = (y * W + frame * fw + x) * 4;
+                        int c = rgba(src, p);
+                        if (c != ultima) {
+                            ultima = c;
+                            ultimoIndice = indice(c);
+                        }
+                        dst.put(y * fw + x, (byte) ultimoIndice);
+                    }
                 packerIdx.pack(name, one);
             } else {
                 one = new Pixmap(fw, h, Pixmap.Format.RGBA8888);
@@ -273,15 +332,41 @@ public final class Assets implements Disposable {
         packer.updatePageTextures(Texture.TextureFilter.Linear, Texture.TextureFilter.Nearest, false);
         // índice não se filtra (misturaria cores): a média da vista de longe é feita no shader
         packerIdx.updatePageTextures(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest, false);
+        // páginas novas do empacotador entram no fim da lista (depois das do atlas pronto)
+        for (PixmapPacker.Page pg : packerIdx.getPages()) {
+            Texture t = pg.getTexture();
+            if (t != null && indexadas.add(t)) paginasIdx.add(t);
+        }
         for (Object[] p : pending) {
             String name = (String) p[1];
             TextureRegion r = (TextureRegion) p[0];
-            PixmapPacker origem = packerIdx.getRect(name) != null ? packerIdx : packer;
-            PixmapPacker.PixmapPackerRectangle rc = origem.getRect(name);
-            Texture t = origem.getPage(name).getTexture();
-            if (origem == packerIdx) indexadas.add(t);
-            r.setTexture(t);
-            r.setRegion(rc.getX(), rc.getY(), rc.getWidth(), rc.getHeight());
+            int[] rp = pronto.retangulos.get(name);
+            if (rp == null && packerIdx.getRect(name) == null) {
+                PixmapPacker.PixmapPackerRectangle rc = packer.getRect(name);
+                r.setTexture(packer.getPage(name).getTexture());
+                r.setRegion((int) rc.getX(), (int) rc.getY(), (int) rc.getWidth(), (int) rc.getHeight());
+                continue;
+            }
+            int pagina, x, y, w, h;
+            if (rp != null) {
+                pagina = rp[0]; x = rp[1]; y = rp[2]; w = rp[3]; h = rp[4];
+            } else {
+                PixmapPacker.PixmapPackerRectangle rc = packerIdx.getRect(name);
+                pagina = paginasIdx.indexOf(packerIdx.getPage(name).getTexture());
+                x = (int) rc.getX(); y = (int) rc.getY(); w = (int) rc.getWidth(); h = (int) rc.getHeight();
+            }
+            if (pagina < PAGINAS_NO_LOTE) {
+                // mesma textura para o lote; a página vai na parte inteira de u (x/8192 é exato em float)
+                Texture t0 = paginasIdx.get(0);
+                r.setTexture(t0);
+                float tw = t0.getWidth(), th = t0.getHeight();
+                r.setRegion(pagina + x / tw, y / th, pagina + (x + w) / tw, (y + h) / th);
+                r.setRegionWidth(w);
+                r.setRegionHeight(h);
+            } else {
+                r.setTexture(paginasIdx.get(pagina));
+                r.setRegion(x, y, w, h);
+            }
         }
         pending.clear();
         for (Pixmap pm : pixmaps.values()) if (pm != null) pm.dispose();
@@ -305,9 +390,14 @@ public final class Assets implements Disposable {
             java.util.List<Sprite> list = new java.util.ArrayList<>();
             for (int i = 0; i < files.size(); i++) {
                 String file = files.get(i);
-                Pixmap whole = pixmap(key, file);
-                if (whole == null) continue;
-                int tw = whole.getWidth(), th = whole.getHeight();
+                int[] tam = tamanhos.get(file);
+                if (tam == null) {
+                    Pixmap whole = pixmap(key, file);
+                    if (whole == null) continue;
+                    tam = new int[] {whole.getWidth(), whole.getHeight()};
+                    tamanhos.put(file, tam);
+                }
+                int tw = tam[0], th = tam[1];
                 String glowFile = e.emissive() == null ? null : i == 0 ? e.emissive() : file.replace(".png", "_brilho.png");
                 boolean glow = glowFile != null && Files.exists(root.resolve(glowFile));
                 int n = e.frames() != null && e.frames() > 1 ? e.frames() : 1;
@@ -494,6 +584,13 @@ public final class Assets implements Disposable {
 
     @Override
     public void dispose() {
+        if (gravador != null) {   // o gravador lê as páginas do empacotador: espera antes de soltá-las
+            try {
+                gravador.join(20_000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         for (Texture t : textures.values()) if (t != null) t.dispose();
         packer.dispose();
         packerIdx.dispose();

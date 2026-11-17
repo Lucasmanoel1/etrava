@@ -31,7 +31,32 @@ tasks.named<JavaExec>("run") {
 val packageInput = layout.buildDirectory.dir("package/input")
 val packageOut = layout.buildDirectory.dir("package/out")
 
+// O atlas pronto que vai no pacote (V8): o jogo abre uma vez, de janela oculta, monta o atlas e o
+// grava em build/atlas-pronto. A chave vem do conteúdo dos PNG, então vale na máquina de quem instala
+// (se a placa aceitar textura de 8192; senão o jogo monta o seu, como antes). Se falhar, o pacote sai sem ele.
+val atlasProntoDir = layout.buildDirectory.dir("atlas-pronto")
+val atlasPronto = tasks.register<JavaExec>("atlasPronto") {
+    group = "distribution"
+    description = "Monta o atlas dos sprites e grava em build/atlas-pronto, para ir no pacote."
+    val user = layout.buildDirectory.dir("atlas-pronto-user").get().asFile
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set(mainClassName)
+    workingDir = rootDir
+    isIgnoreExitValue = true
+    jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
+        "-Detrava.cachedir=${atlasProntoDir.get().asFile.absolutePath}",
+        "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    args("--hidden", "--area=vila", "--bench=1")
+    doFirst {
+        atlasProntoDir.get().asFile.deleteRecursively()
+        user.deleteRecursively()
+        File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
+    }
+}
+
 val stagePackage = tasks.register<Sync>("stagePackage") {
+    dependsOn(atlasPronto)
+    from(atlasProntoDir) { into("cache"); include("atlas-*.bin") }
     from(tasks.jar)
     from(configurations.runtimeClasspath)
     from(rootProject.file("content")) { into("content") }
@@ -155,6 +180,8 @@ fun captureTask(name: String, script: String, outDir: File, check: Boolean) = ta
     workingDir = rootDir
     jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
         "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    // o atlas pronto (V8) fica fora da pasta de usuário, que é apagada a cada rodada
+    jvmArgs("-Detrava.cachedir=" + layout.buildDirectory.dir("atlas-cache").get().asFile.absolutePath)
     // -Pso=tela1,tela2: só essas telas do roteiro (campo "tela" da cena)
     (findProperty("so") as String?)?.let { jvmArgs("-Detrava.capturas.so=$it") }
     args("--hidden", "--roteiro=" + rootProject.file("tools/capturas/$script.yaml").absolutePath,
