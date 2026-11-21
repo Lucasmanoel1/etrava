@@ -155,7 +155,7 @@ final class NarrativeValidator {
     /** Epílogo: espaços e fragmentos coerentes; todo arco maior tem texto mesmo sem o jogador (RF-163). */
     private void epilogue() {
         EpilogueDef e = db.epilogue();
-        String file = ContentDb.EPILOGUE_FILE;
+        String file = db.epilogueFile(etrava.sim.content.ChapterDef.CAP1);
         Set<String> covered = new HashSet<>();
         if (e != null) {
             if (e.fragments().size() < MIN_EPILOGUE_FRAGMENTS)

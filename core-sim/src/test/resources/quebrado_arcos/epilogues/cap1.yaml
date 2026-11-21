@@ -1,4 +1,3 @@
-endDay: 30
 slots:
   - {id: circulo, arc: em_circulo}
   - {id: outro, arc: arco_fantasma}
