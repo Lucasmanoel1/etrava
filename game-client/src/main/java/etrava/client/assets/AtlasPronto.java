@@ -42,7 +42,7 @@ import org.slf4j.LoggerFactory;
 final class AtlasPronto {
     private static final Logger LOG = LoggerFactory.getLogger(AtlasPronto.class);
     private static final int MAGIA = 0x45544154;   // "ETAT"
-    private static final int VERSAO = 1;
+    private static final int VERSAO = 3;
 
     /** Nome do quadro ({@code arquivo#n}) → página, x, y, largura, altura. */
     final Map<String, int[]> retangulos = new HashMap<>();

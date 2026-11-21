@@ -39,7 +39,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class SceneRenderer implements Disposable {
     private static final Logger LOG = LoggerFactory.getLogger(SceneRenderer.class);
-    private static final float OCCLUDED_ALPHA = 0.42f;
+    private static final float OCCLUDED_ALPHA = 0.28f;
     /** Chão por máscara (Fase V); null se o shader não compilou (cai no desenho antigo). */
     private GroundMasks ground;
 
@@ -416,6 +416,7 @@ public final class SceneRenderer implements Disposable {
         batch.setColor(1f, 1f, 1f, 0.55f);
         for (ActorDraw a : actors) batch.draw(shadowTexture, sx(a.x, a.y) - 26, sy(a.x, a.y, 0) - 13, 52, 26);
         batch.setColor(1f, 1f, 1f, 1f);
+        drawPropShadows(bounds, animTime);   // P2-07: sombra dos objetos no chão, antes de qualquer personagem
         drawSorted(actors, player, bounds, animTime, SCENE);
         usarShader(null, 0, false);
         particulas.atualizar(Gdx.graphics.getDeltaTime());
@@ -657,6 +658,46 @@ public final class SceneRenderer implements Disposable {
         if (cx + w / 2 < bounds[0] || cx - w / 2 > bounds[2] || cy + h / 2 < bounds[1] || cy - h / 2 > bounds[3]) return;
         batch.setColor(r, g, b, intensity);
         batch.draw(lightTexture, cx - w / 2, cy - h / 2, w, h);
+    }
+
+    /**
+     * P2-07: a sombra projetada dos objetos (pixels de sombra separados do corpo no atlas) é parte
+     * do chão: sai antes de todo personagem, nunca corta uma figura que está diante do objeto.
+     */
+    private void drawPropShadows(float[] b, float animTime) {
+        if (shaderAtual != null) {
+            batch.setShader(null);
+            shaderAtual = null;
+        }
+        // duas voltas: as sombras da página do lote (0 a 7) juntas, depois as das páginas altas;
+        // alternar de textura a cada objeto quebraria o lote
+        java.util.List<com.badlogic.gdx.graphics.Texture> pags = assets.paginasIndexadas();
+        com.badlogic.gdx.graphics.Texture lote = pags.isEmpty() ? null : pags.get(0);
+        for (int volta = 0; volta < 2; volta++)
+        for (Static s : statics) {
+            Assets.Sprite sp = s.sprite();
+            if (s.stateKey() != null) {
+                String state = propState.apply(s.stateKey());
+                if (state != null) sp = assets.sprite(s.def().spriteFor(state));
+            }
+            if (sp.sombra() == null) continue;
+            int f = sp.frameAt(animTime, s.phase());
+            Assets.Sombra sm = sp.sombra()[f];
+            if (sm == null) continue;
+            TextureRegion region = sm.regiao();
+            if ((region.getTexture() == lote) != (volta == 0)) continue;
+            int px = sp.px();
+            float hq = sp.frames()[f].getRegionHeight() * px;   // altura do quadro inteiro
+            float w = region.getRegionWidth() * px, h = region.getRegionHeight() * px;
+            float left = snap(sx(s.x(), s.y()) - sp.anchorX() * px + sm.dx() * px);
+            float bottom = snap(sy(s.x(), s.y(), 0) - (hq - sp.anchorY() * px) + hq - sm.dy() * px - h);
+            if (left + w < b[0] || left > b[2] || bottom + h < b[1] || bottom > b[3]) continue;
+            usarShader(region, px, false);
+            batch.setColor(s.shade(), s.shade(), s.shade(), 1f);
+            batch.draw(region, left, bottom, w, h);
+        }
+        batch.setColor(1f, 1f, 1f, 1f);
+        usarShader(null, 0, false);
     }
 
     /**
