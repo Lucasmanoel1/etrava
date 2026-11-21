@@ -11,9 +11,12 @@ import etrava.sim.story.Arcs;
 import etrava.sim.knowledge.Rumores;
 import etrava.sim.story.Story;
 import etrava.sim.world.ActorState;
+import etrava.sim.world.ArcState;
 import etrava.sim.world.Scheduled;
 import etrava.sim.world.World;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /** O avanço do relógio: fronteiras de 10 minutos e de hora, fim de capítulo e saltos de tempo. */
 public final class Avanco {
@@ -95,7 +98,16 @@ public final class Avanco {
         if (story.takeAgendaDirty()) apoio.updateAgendas(snap);
     }
 
-    /** No fim do último dia do capítulo, monta o epílogo e avisa a apresentação (RF-163, PRD 8.6). */
+    /** Carta de fim do Cap. I para quem está fora da comarca (entregue pelo R3-06). */
+    public static final String CARTA_CAP1 = "carta_cap1";
+    /** Opinião de Avel a partir da qual é ele quem escreve a carta. */
+    private static final int OPINIAO_AVEL_CARTA = 20;
+
+    /**
+     * No fim do último dia do Capítulo I ({@code endsAfterDay} de chapters.yaml × ritmo), o mundo
+     * monta o epílogo e vira a página ({@code chapter = cap2}). O jogador na comarca vê a tela,
+     * como antes (RF-163, PRD 8.6); fora dela, fica uma carta pendente (ARQUITETURA §4.2).
+     */
     private boolean endChapterIfDue() {
         ChapterDef cap = content.chapters().get(ChapterDef.CAP1);
         // no ritmo contemplativo os arcos levam o dobro; o capítulo espera por eles na mesma proporção (RF-145)
@@ -104,9 +116,47 @@ public final class Avanco {
         if ( world.flag(Simulation.CHAPTER_ENDED) || world.clock.day() <= lastDay) return false;
         world.flags.put(Simulation.CHAPTER_ENDED, true);
         world.epilogue.addAll(story.composeEpilogue());
+        world.chapter = proximoCapitulo(cap.id());
         apoio.chronicle("capitulo", "1", "Fim do Capítulo I");
-        buffered.add(new SimEvent.ChapterEnded(List.copyOf(world.epilogue)));
-        return true;
+        if (naComarcaDoCap1()) {
+            buffered.add(new SimEvent.ChapterEnded(List.copyOf(world.epilogue)));
+            return true;
+        }
+        Map<String, String> carta = new LinkedHashMap<>();
+        carta.put("letterId", CARTA_CAP1);
+        carta.put("capId", cap.id());
+        carta.put("fromNpc", remetenteDaCarta());
+        world.pendingLetters.add(carta);
+        return false;
+    }
+
+    /** O capítulo seguinte na ordem de chapters.yaml; o mesmo, se for o último. */
+    private String proximoCapitulo(String capId) {
+        boolean achou = false;
+        for (String id : content.chapters().keySet()) {
+            if (achou) return id;
+            achou = id.equals(capId);
+        }
+        return capId;
+    }
+
+    /** A área do jogador é de um lugar da comarca do Cap. I; área sem lugar conta como dentro. */
+    private boolean naComarcaDoCap1() {
+        if (world.lugares == null) return true;
+        String comarca = world.lugares.comarca(world.lugares.doJogador());
+        return comarca == null || ChapterDef.COMARCA_CAP1.equals(comarca);
+    }
+
+    /**
+     * Quem escreve a carta: Avel, se gosta do jogador e ainda está por lá (A2 não fechou com
+     * ele indo embora); senão a taberneira; ninguém (só rumor) se o jogador saiu brigado com ela.
+     */
+    private String remetenteDaCarta() {
+        ArcState a2 = world.arcs.get("a2_avel");
+        boolean avelFoiEmbora = a2 != null && ("partiu".equals(a2.stage()) || "averiguacao".equals(a2.stage()));
+        if (world.opinion("avel") >= OPINIAO_AVEL_CARTA && !avelFoiEmbora) return "avel";
+        if (world.opinion("taberneira") >= 0) return "taberneira";
+        return null;
     }
 
     public boolean skipTime(long ticks, boolean interruptible) {
