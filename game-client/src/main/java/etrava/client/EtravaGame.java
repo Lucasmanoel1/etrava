@@ -1666,6 +1666,21 @@ public final class EtravaGame extends ApplicationAdapter {
                 menu.showMain(!saveSlots(false).isEmpty());
                 Gdx.input.setInputProcessor(menuInput);
                 return "";
+            case "creditos": { // P0-03: a tela de créditos, do menu principal ou ("creditos epilogo") do epílogo
+                if (p.length > 1 && p[1].equals("epilogo")) {
+                    List<String> lines = v.epilogue().isEmpty() ? sim.previewEpilogue() : v.epilogue();
+                    if (lines.isEmpty()) return "sem epílogo no conteúdo";
+                    ui.showEpilogue(lines);
+                    ui.abrirCreditos(lines);
+                    return "";
+                }
+                fecharTudo();
+                boolean continuar = !saveSlots(false).isEmpty();
+                menu.showMain(continuar);
+                menu.showCredits(() -> menu.showMain(continuar));
+                Gdx.input.setInputProcessor(menuInput);
+                return "";
+            }
             case "novo":
                 fecharTudo();
                 menu.showMain(!saveSlots(false).isEmpty());

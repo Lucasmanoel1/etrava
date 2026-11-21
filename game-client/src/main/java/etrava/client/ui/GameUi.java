@@ -208,7 +208,7 @@ public final class GameUi implements Disposable {
     }
 
     /** Créditos por cima do epílogo; "Voltar" (ou Esc) refaz o epílogo, não volta ao jogo. */
-    private void abrirCreditos(List<String> epilogo) {
+    public void abrirCreditos(List<String> epilogo) {
         pagina.esconder();
         Runnable voltar = () -> {
             refazerCreditos = null;
