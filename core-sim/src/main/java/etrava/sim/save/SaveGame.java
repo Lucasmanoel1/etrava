@@ -13,6 +13,7 @@ import etrava.sim.world.ActorState;
 import etrava.sim.world.ArcState;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.EnemyState;
+import etrava.sim.world.Journey;
 import etrava.sim.world.MemoryEntry;
 import etrava.sim.world.MerchantState;
 import etrava.sim.world.Scheduled;
@@ -41,7 +42,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 7;
+    public static final int SCHEMA_VERSION = 8;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -314,8 +315,25 @@ public final class SaveGame {
                         .put("place", m.place());
             }
         }
-        ArrayNode epilogue = root.putArray("epilogue");
-        w.epilogue.forEach(epilogue::add);
+        ObjectNode epilogues = root.putObject("epilogues");
+        for (Map.Entry<String, List<String>> e : w.epilogues.entrySet()) {
+            ArrayNode lines = epilogues.putArray(e.getKey());
+            e.getValue().forEach(lines::add);
+        }
+        root.put("chapter", w.chapter).put("playerChapter", w.playerChapter);
+        ArrayNode letters = root.putArray("pendingLetters");
+        for (Map<String, String> l : w.pendingLetters) {
+            letters.addObject().put("letterId", l.get("letterId")).put("capId", l.get("capId"))
+                    .put("fromNpc", l.get("fromNpc"));
+        }
+        if (w.journey == null) {
+            root.putNull("journey");
+        } else {
+            root.putObject("journey").put("route", w.journey.route()).put("leg", w.journey.leg())
+                    .put("hoursDone", w.journey.hoursDone()).put("mode", w.journey.mode());
+        }
+        ObjectNode scheduleSets = root.putObject("npcScheduleSet");
+        w.npcScheduleSet.forEach(scheduleSets::put);
 
         ObjectNode life = root.putObject("life");
         life.put("money", w.money).put("hunger", w.hunger).put("pendingContainer", w.pendingContainer);
@@ -463,7 +481,28 @@ public final class SaveGame {
             }
             w.memories.put(e.getKey(), list);
         });
-        for (JsonNode n : root.path("epilogue")) w.epilogue.add(n.asText());
+        // save 8: tudo opcional na leitura (ausente = padrão)
+        root.path("epilogues").properties().forEach(e -> {
+            List<String> lines = new ArrayList<>();
+            for (JsonNode n : e.getValue()) lines.add(n.asText());
+            w.epilogues.put(e.getKey(), lines);
+        });
+        w.chapter = root.path("chapter").asText(World.CAPITULO_INICIAL);
+        w.playerChapter = root.path("playerChapter").asText(World.CAPITULO_INICIAL);
+        for (JsonNode n : root.path("pendingLetters")) {
+            Map<String, String> l = new java.util.LinkedHashMap<>();
+            l.put("letterId", text(n, "letterId"));
+            l.put("capId", text(n, "capId"));
+            l.put("fromNpc", text(n, "fromNpc"));
+            w.pendingLetters.add(l);
+        }
+        JsonNode journey = root.path("journey");
+        if (journey.isObject()) {
+            w.journey = new Journey(text(journey, "route"), journey.path("leg").asInt(),
+                    journey.path("hoursDone").asDouble(), text(journey, "mode"));
+        }
+        root.path("npcScheduleSet").properties()
+                .forEach(e -> w.npcScheduleSet.put(e.getKey(), e.getValue().asText()));
 
         JsonNode life = root.path("life");
         w.money = life.path("money").asInt();
