@@ -43,4 +43,7 @@ public final class Contexto {
     public final List<Object[]> balloons = new ArrayList<>();
     /** V7: o HUD no tema novo e o cursor do mouse. */
     public Hud hud;
+    public etrava.client.assets.Assets assets;
+    public etrava.client.Settings settings;
+    public etrava.client.audio.AudioPlayer audio;
 }

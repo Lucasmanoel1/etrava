@@ -1,0 +1,224 @@
+package etrava.client.app;
+
+import etrava.client.render.SceneRenderer.ActorDraw;
+import etrava.sim.api.SimEvent;
+import etrava.sim.combat.Combat;
+import etrava.sim.save.SaveGame;
+import etrava.sim.world.EnemyState;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * Traduz os eventos da simulação em apresentação (avisos, números de dano, lampejos, balões,
+ * golpes, corpos no chão). O estado só de apresentação mora aqui; o {@code EtravaGame} lê e desenha.
+ */
+public final class Apresentador {
+    private static final Logger LOG = LoggerFactory.getLogger(Apresentador.class);
+    public static final float STRIKE_TIME = 0.32f;
+    public static final float CORPO_DURA = 25f, QUEDA = 0.6f;
+
+    private final Contexto ctx;
+    private final AcoesDoJogo acoes;
+
+    /** Quem está no meio de um golpe → segundos que faltam da animação. */
+    public final Map<String, Float> strikes = new HashMap<>();
+    /** Números de dano subindo da cabeça de quem apanhou: {id, texto, segundos, cor (0 = jogador)}. */
+    public final List<Object[]> floaters = new ArrayList<>();
+    /** Personagem → segundos de lampejo depois de um golpe. */
+    public final Map<String, Float> flashes = new HashMap<>();
+    /** V3: o último golpe de cada um foi o pesado (escolhe a animação do golpe). */
+    public final Map<String, Boolean> pesados = new HashMap<>();
+    /** V3: o último desenho de cada inimigo, para deixar o corpo no chão quando ele é abatido. */
+    public final Map<String, ActorDraw> ultimoInimigo = new HashMap<>();
+    /** V3: corpos no chão (só apresentação): o desenho, o tempo desde a queda e quanto dura. */
+    public final List<Object[]> corpos = new ArrayList<>();
+    /** V3: inimigos que estão armando o golpe (o brilho do aviso sai uma vez, no começo). */
+    public final java.util.Set<String> armandoAntes = new java.util.HashSet<>();
+    /** V3: o jogador acabou de perder e vai se levantar quando a página da derrota fechar. */
+    public boolean levantarPendente;
+
+    public Apresentador(Contexto ctx, AcoesDoJogo acoes) {
+        this.ctx = ctx;
+        this.acoes = acoes;
+    }
+
+    public void aplicar(List<SimEvent> events) {
+        for (SimEvent e : events) {
+            switch (e) {
+                case SimEvent.AreaChanged a -> {
+                    acoes.rebuildScene();
+                    corpos.clear();
+                    ultimoInimigo.clear();
+                    ctx.audio.sfx("sfx.porta", 0.7f, 1f);
+                    acoes.autosave();
+                }
+                case SimEvent.PlaceDiscovered p -> showNotice(ctx.texts.get("lugar.novo", p.place()));
+                case SimEvent.PropChanged p -> {
+                    if ("arvore_nalia".equals(p.key()) && "viva".equals(p.state())) ctx.audio.sfx("sfx.fenomeno.arvore");
+                }
+                case SimEvent.ItemUsed u -> {
+                    var item = ctx.content.items().get(u.itemId());
+                    if (item != null && item.document()) {
+                        ctx.audio.ui("sfx.ui.pagina");
+                        ctx.ui.showDocument(item.displayName(), item.text() != null ? item.text() : item.description());
+                    } else if (item != null && item.food() > 0) {
+                        ctx.audio.sfx("sfx.comer");
+                    } else {
+                        ctx.audio.sfx("sfx.item");
+                    }
+                }
+                case SimEvent.TimeSkipped t -> {
+                    acoes.comecarEspera();
+                    ctx.previous.clear(); // todo mundo mudou de lugar: nada de deslizar pela tela
+                    acoes.capturePrevious(ctx.sim.view());
+                    if (t.interrupted()) showNotice("Algo interrompeu " + (t.slept() ? "o sono." : "a espera."));
+                    if (t.slept()) acoes.autosave();
+                }
+                case SimEvent.AmbientLine l -> {
+                    ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
+                    ctx.balloons.add(new Object[] {l.npcId(), l.text(), (2.2f + l.text().length() * 0.045f) * ctx.settings.velocidadeTexto});
+                }
+                case SimEvent.FactLearned f -> {
+                    showNotice(ctx.texts.get("caderno.atualizado"));
+                    ctx.audio.ui("sfx.ui.anotado");
+                }
+                case SimEvent.JobFinished j -> {
+                    var job = ctx.content.jobs().get(j.jobId());
+                    String hours = String.format(Locale.ROOT, "%.1f", j.hours()).replace('.', ',');
+                    showNotice(ctx.texts.get(j.interrupted() ? "trabalho.interrompido" : "trabalho.feito",
+                            job != null ? job.displayName() : j.jobId(), hours, ctx.ui.coins(j.pay())));
+                    if (j.pay() > 0) ctx.audio.sfx("sfx.moedas");
+                    if (j.heard() != null) {
+                        var giver = ctx.content.npcs().get(j.giver());
+                        ctx.balloons.add(new Object[] {"jogador", ctx.texts.get("trabalho.ouviu",
+                                giver != null ? giver.displayName() : j.giver(), j.heard()), 7f});
+                    }
+                    ctx.previous.clear();
+                    acoes.capturePrevious(ctx.sim.view());
+                }
+                case SimEvent.JobRefused r -> showNotice(ctx.texts.get("trabalho.recusado"));
+                case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
+                case SimEvent.Hit h -> {
+                    String who = h.target();
+                    floaters.add(new Object[] {who, h.damage() <= 0 ? ctx.texts.get("combate.errou")
+                            : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1});
+                    if (h.damage() > 0) flashes.put(who, 0.25f);
+                    strikes.put(h.attacker(), STRIKE_TIME);
+                    pesados.put(h.attacker(), h.heavy());
+                    if (h.damage() > 0 && ctx.scene != null) {
+                        double[] pos = acoes.posicao(who);
+                        if (pos != null) {
+                            String tipo = tipoInimigo(who);
+                            ctx.scene.particulas.impacto(pos[0], pos[1], !"vulto".equals(tipo), "vulto".equals(tipo), h.heavy());
+                        }
+                    }
+                    // a voz de quem ataca: o lobo rosna, o vulto geme (D-139)
+                    String atacante = Combat.PLAYER.equals(h.attacker()) ? null : tipoInimigo(h.attacker());
+                    if ("lobo".equals(atacante)) ctx.audio.sfx("sfx.combate.lobo", 0.6f, 1f);
+                    else if ("vulto".equals(atacante)) ctx.audio.sfx("sfx.combate.vulto", 0.6f, 1f);
+                    if (h.damage() <= 0) ctx.audio.sfx("sfx.combate.golpe");
+                    else ctx.audio.sfx(Combat.PLAYER.equals(who) ? "sfx.combate.dano" : "sfx.combate.acerto",
+                            h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);
+                }
+                case SimEvent.EnemiesAppeared a -> {
+                    showNotice(ctx.texts.get("combate.apareceram"));
+                    if (a.encounterId().startsWith("lobos")) ctx.audio.sfx("sfx.combate.uivo");
+                    if (a.encounterId().startsWith("vulto")) ctx.audio.sfx("sfx.fenomeno.eco");
+                }
+                case SimEvent.EnemyChanged c -> {
+                    if ("morreu".equals(c.what()) || "executado".equals(c.what())) deixarCorpo(c.enemyId());
+                    if (c.line() != null) {
+                        ctx.balloons.removeIf(b -> b[0].equals(c.enemyId()));
+                        ctx.balloons.add(new Object[] {c.enemyId(), c.line(), 2.2f + c.line().length() * 0.045f});
+                    }
+                    if ("desistiu".equals(c.what()) || "fugiu".equals(c.what())) showNotice(ctx.texts.get("combate." + c.what()));
+                    if ("rendeu".equals(c.what())) showNotice(ctx.texts.get("combate.rendeu"));
+                }
+                case SimEvent.Looted l -> {
+                    showNotice(ctx.texts.get("combate.pegou", acoes.itemNames(l.items()), ctx.ui.coins(l.money())));
+                    ctx.audio.sfx("sfx.moedas");
+                }
+                case SimEvent.Refused r -> showNotice(ctx.texts.get(r.reason()));
+                case SimEvent.PlayerSurrendered s -> showNotice(ctx.texts.get("combate.rendicao", ctx.ui.coins(s.moneyLost())));
+                case SimEvent.PlayerDefeated d -> {
+                    acoes.pararAtaque();
+                    levantarPendente = true;
+                    ctx.audio.sfx("sfx.derrota");
+                    ctx.previous.clear();
+                    acoes.capturePrevious(ctx.sim.view());
+                    List<String> lines = new ArrayList<>();
+                    long hours = Math.round((d.toTick() - d.fromTick()) / (double) ctx.sim.view().clock().ticksPerHour());
+                    lines.add(ctx.texts.get("derrota.acorda", hours));
+                    if (d.moneyLost() > 0) lines.add(ctx.texts.get("derrota.dinheiro", ctx.ui.coins(d.moneyLost())));
+                    if (!d.itemsLost().isEmpty()) lines.add(ctx.texts.get("derrota.itens", acoes.itemNames(d.itemsLost())));
+                    if (d.finder() != null) {
+                        var finder = ctx.content.npcs().get(d.finder());
+                        lines.add(ctx.texts.get("derrota.achou", finder != null ? finder.displayName() : d.finder()));
+                    }
+                    ctx.ui.showWake(lines);
+                }
+                case SimEvent.PlayerDied d -> {
+                    acoes.pararAtaque();
+                    Map<String, String> saves = new java.util.LinkedHashMap<>();
+                    for (String name : List.of("rapido", "auto_1", "auto_2", "auto_3")) {
+                        SaveGame.Meta meta = SaveGame.readMeta(acoes.savePath(name));
+                        if (meta != null) saves.put(name, ctx.texts.get("morte.save." + (name.startsWith("auto") ? "auto" : name),
+                                meta.day(), meta.time()));
+                    }
+                    List<String> lines = new ArrayList<>();
+                    lines.add(ctx.texts.get("morte.texto"));
+                    lines.addAll(d.summary());
+                    ctx.ui.showDeath(lines, saves);
+                }
+                case SimEvent.ChapterEnded c -> {
+                    ctx.ui.showEpilogue(c.epilogue());
+                    acoes.autosave();
+                }
+                default -> { /* nada a fazer na apresentação */ }
+            }
+        }
+    }
+
+    /** O tipo do inimigo pelo id (lobo, saqueador, vulto), ou null se não for inimigo. */
+    private String tipoInimigo(String id) {
+        if (ctx.sim == null) return null;
+        for (var e : ctx.sim.view().enemies()) if (e.id().equals(id) && e instanceof EnemyState s) return s.type;
+        return null;
+    }
+
+    /** O inimigo abatido fica no chão (V3): cai, morre ou se desfaz, conforme a folha dele. */
+    private void deixarCorpo(String id) {
+        ActorDraw u = ultimoInimigo.remove(id);
+        if (u == null || u.sprite == null) return;
+        var sheet = ctx.assets.sheet(u.sprite);
+        ActorDraw d = new ActorDraw();
+        d.id = id + "#corpo";
+        d.sprite = u.sprite;
+        d.x = u.x;
+        d.y = u.y;
+        d.facing = u.facing;
+        float dura = CORPO_DURA;
+        if (sheet != null && sheet.has("morrer")) {
+            d.unica = "morrer";
+            d.fim = "morto";
+        } else if (sheet != null && sheet.has("cair")) {
+            d.unica = "cair";
+            d.fim = "caido";
+        } else if (sheet != null && sheet.has("desfazer")) {
+            d.unica = "desfazer";                 // o vulto não deixa corpo: some ao se desfazer
+            dura = QUEDA * 1.05f;
+        } else return;
+        corpos.add(new Object[] {d, 0f, dura});
+        if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
+    }
+
+    public void showNotice(String message) {
+        ctx.hud.aviso(message);
+        LOG.info(message);
+    }
+}

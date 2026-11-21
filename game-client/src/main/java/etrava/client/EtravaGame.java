@@ -81,7 +81,13 @@ public final class EtravaGame extends ApplicationAdapter {
         @Override public void captureThumb() { EtravaGame.this.captureThumb(); }
         @Override public void writeThumb(String name) { EtravaGame.this.writeThumb(name); }
         @Override public void despausar() { paused = false; }
+        @Override public void rebuildScene() { EtravaGame.this.rebuildScene(); }
+        @Override public void autosave() { EtravaGame.this.autosave(); }
+        @Override public void comecarEspera() { esperaT = 0.6f; }
+        @Override public void pararAtaque() { attacking = false; }
+        @Override public double[] posicao(String id) { return EtravaGame.this.posicao(id); }
     };
+    private final etrava.client.app.Apresentador apres = new etrava.client.app.Apresentador(ctx, acoes);
     private final etrava.client.app.ComandosDeConsole comandos = new etrava.client.app.ComandosDeConsole(ctx, acoes);
     private Assets assets;
     /** Roupa e chapéu do jogador → folha e camada (V2, assets/config/jogador.yaml). */
@@ -109,9 +115,6 @@ public final class EtravaGame extends ApplicationAdapter {
     private boolean uiDirty;
     /** Tempo real de jogo desta partida, em segundos (vai no cabeçalho do save). */
     private double playedSeconds;
-    /** Quem está no meio de um golpe → segundos que faltam da animação. */
-    private final Map<String, Float> strikes = new HashMap<>();
-    private static final float STRIKE_TIME = 0.32f;
     private etrava.client.app.Automatico automatico;
 
     private float accumulator;
@@ -139,26 +142,11 @@ public final class EtravaGame extends ApplicationAdapter {
     private String hoverEnemy;
     /** O botão está apertado sobre um inimigo: continua atacando até soltar (RF-220). */
     private boolean attacking;
-    /** Números de dano subindo da cabeça de quem apanhou: {id, texto, segundos, cor (0 = jogador)}. */
-    private final List<Object[]> floaters = new ArrayList<>();
-    /** Personagem → segundos de lampejo depois de um golpe. */
-    private final Map<String, Float> flashes = new HashMap<>();
     /** Segundos de ampulheta no cursor depois de salvar, carregar ou deixar o tempo passar. */
     private float esperaT;
     private final com.badlogic.gdx.math.Vector2 mouseTmp = new com.badlogic.gdx.math.Vector2();
     private int autosaveCount;
     private final List<ActorDraw> draws = new ArrayList<>();
-    /** V3: o último golpe de cada um foi o pesado (escolhe a animação do golpe). */
-    private final Map<String, Boolean> pesados = new HashMap<>();
-    /** V3: o último desenho de cada inimigo, para deixar o corpo no chão quando ele é abatido. */
-    private final Map<String, ActorDraw> ultimoInimigo = new HashMap<>();
-    /** V3: corpos no chão (só apresentação): o desenho, o tempo desde a queda e quanto dura. */
-    private final List<Object[]> corpos = new ArrayList<>();
-    private static final float CORPO_DURA = 25f, QUEDA = 0.6f;
-    /** V3: inimigos que estão armando o golpe (o brilho do aviso sai uma vez, no começo). */
-    private final java.util.Set<String> armandoAntes = new java.util.HashSet<>();
-    /** V3: o jogador acabou de perder e vai se levantar quando a página da derrota fechar. */
-    private boolean levantarPendente;
     private float levantarT = -1f;
     /** Por personagem: última posição desenhada, metros andados e velocidade suavizada. */
     private final java.util.Map<String, double[]> motion = new java.util.HashMap<>();
@@ -181,11 +169,14 @@ public final class EtravaGame extends ApplicationAdapter {
             for (String p : report.errors()) LOG.warn("Validador: {}", p);
         }
         assets = new Assets(options.assetsDir());
+        ctx.assets = assets;
         vestimenta = etrava.client.render.Vestimenta.carregar(options.assetsDir());
         animacoesCfg = etrava.client.render.Animacoes.carregar(options.assetsDir());
         assets.preloadSprites();
         settings = Settings.load();
+        ctx.settings = settings;
         audio = new etrava.client.audio.AudioPlayer(options.assetsDir(), assets.manifest(), settings);
+        ctx.audio = audio;
         dayNight = DayNight.load(options.assetsDir());
         ctx.camera = new IsoCameraRig();
         ctx.camera.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -306,13 +297,13 @@ public final class EtravaGame extends ApplicationAdapter {
     private void startGame(Simulation s) {
         ctx.sim = s;
         playedSeconds = 0;
-        strikes.clear();
+        apres.strikes.clear();
         rebuildScene();
         lastDirX = lastDirY = 0;
         paused = false;
         attacking = false;
         ctx.balloons.clear();
-        floaters.clear();
+        apres.floaters.clear();
         ctx.ui.closeWindows();
         ctx.ui.closeNotebook();
         ctx.ui.closeDeath();
@@ -639,6 +630,10 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     /** Monta o cenário da área atual (novo jogo, troca de área, jogo carregado). */
+    private void handleEvents(List<SimEvent> events) {
+        apres.aplicar(events);
+    }
+
     private void rebuildScene() {
         if (ctx.scene != null) ctx.scene.dispose();
         var here = ctx.content.areaEntry(ctx.sim.view().areaId());
@@ -654,143 +649,6 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.previous.clear();
         capturePrevious(v);
         accumulator = 0;
-    }
-
-    private void handleEvents(List<SimEvent> events) {
-        for (SimEvent e : events) {
-            switch (e) {
-                case SimEvent.AreaChanged a -> {
-                    rebuildScene();
-                    corpos.clear();
-                    ultimoInimigo.clear();
-                    audio.sfx("sfx.porta", 0.7f, 1f);
-                    autosave();
-                }
-                case SimEvent.PlaceDiscovered p -> showNotice(ctx.texts.get("lugar.novo", p.place()));
-                case SimEvent.PropChanged p -> {
-                    if ("arvore_nalia".equals(p.key()) && "viva".equals(p.state())) audio.sfx("sfx.fenomeno.arvore");
-                }
-                case SimEvent.ItemUsed u -> {
-                    var item = ctx.content.items().get(u.itemId());
-                    if (item != null && item.document()) {
-                        audio.ui("sfx.ui.pagina");
-                        ctx.ui.showDocument(item.displayName(), item.text() != null ? item.text() : item.description());
-                    } else if (item != null && item.food() > 0) {
-                        audio.sfx("sfx.comer");
-                    } else {
-                        audio.sfx("sfx.item");
-                    }
-                }
-                case SimEvent.TimeSkipped t -> {
-                    esperaT = 0.6f;
-                    ctx.previous.clear(); // todo mundo mudou de lugar: nada de deslizar pela tela
-                    capturePrevious(ctx.sim.view());
-                    if (t.interrupted()) showNotice("Algo interrompeu " + (t.slept() ? "o sono." : "a espera."));
-                    if (t.slept()) autosave();
-                }
-                case SimEvent.AmbientLine l -> {
-                    ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
-                    ctx.balloons.add(new Object[] {l.npcId(), l.text(), (2.2f + l.text().length() * 0.045f) * settings.velocidadeTexto});
-                }
-                case SimEvent.FactLearned f -> {
-                    showNotice(ctx.texts.get("caderno.atualizado"));
-                    audio.ui("sfx.ui.anotado");
-                }
-                case SimEvent.JobFinished j -> {
-                    var job = ctx.content.jobs().get(j.jobId());
-                    String hours = String.format(Locale.ROOT, "%.1f", j.hours()).replace('.', ',');
-                    showNotice(ctx.texts.get(j.interrupted() ? "trabalho.interrompido" : "trabalho.feito",
-                            job != null ? job.displayName() : j.jobId(), hours, ctx.ui.coins(j.pay())));
-                    if (j.pay() > 0) audio.sfx("sfx.moedas");
-                    if (j.heard() != null) {
-                        var giver = ctx.content.npcs().get(j.giver());
-                        ctx.balloons.add(new Object[] {"jogador", ctx.texts.get("trabalho.ouviu",
-                                giver != null ? giver.displayName() : j.giver(), j.heard()), 7f});
-                    }
-                    ctx.previous.clear();
-                    capturePrevious(ctx.sim.view());
-                }
-                case SimEvent.JobRefused r -> showNotice(ctx.texts.get("trabalho.recusado"));
-                case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
-                case SimEvent.Hit h -> {
-                    String who = h.target();
-                    floaters.add(new Object[] {who, h.damage() <= 0 ? ctx.texts.get("combate.errou")
-                            : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1});
-                    if (h.damage() > 0) flashes.put(who, 0.25f);
-                    strikes.put(h.attacker(), STRIKE_TIME);
-                    pesados.put(h.attacker(), h.heavy());
-                    if (h.damage() > 0 && ctx.scene != null) {
-                        double[] pos = posicao(who);
-                        if (pos != null) {
-                            String tipo = tipoInimigo(who);
-                            ctx.scene.particulas.impacto(pos[0], pos[1], !"vulto".equals(tipo), "vulto".equals(tipo), h.heavy());
-                        }
-                    }
-                    // a voz de quem ataca: o lobo rosna, o vulto geme (D-139)
-                    String atacante = Combat.PLAYER.equals(h.attacker()) ? null : tipoInimigo(h.attacker());
-                    if ("lobo".equals(atacante)) audio.sfx("sfx.combate.lobo", 0.6f, 1f);
-                    else if ("vulto".equals(atacante)) audio.sfx("sfx.combate.vulto", 0.6f, 1f);
-                    if (h.damage() <= 0) audio.sfx("sfx.combate.golpe");
-                    else audio.sfx(Combat.PLAYER.equals(who) ? "sfx.combate.dano" : "sfx.combate.acerto",
-                            h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);
-                }
-                case SimEvent.EnemiesAppeared a -> {
-                    showNotice(ctx.texts.get("combate.apareceram"));
-                    if (a.encounterId().startsWith("lobos")) audio.sfx("sfx.combate.uivo");
-                    if (a.encounterId().startsWith("vulto")) audio.sfx("sfx.fenomeno.eco");
-                }
-                case SimEvent.EnemyChanged c -> {
-                    if ("morreu".equals(c.what()) || "executado".equals(c.what())) deixarCorpo(c.enemyId());
-                    if (c.line() != null) {
-                        ctx.balloons.removeIf(b -> b[0].equals(c.enemyId()));
-                        ctx.balloons.add(new Object[] {c.enemyId(), c.line(), 2.2f + c.line().length() * 0.045f});
-                    }
-                    if ("desistiu".equals(c.what()) || "fugiu".equals(c.what())) showNotice(ctx.texts.get("combate." + c.what()));
-                    if ("rendeu".equals(c.what())) showNotice(ctx.texts.get("combate.rendeu"));
-                }
-                case SimEvent.Looted l -> {
-                    showNotice(ctx.texts.get("combate.pegou", itemNames(l.items()), ctx.ui.coins(l.money())));
-                    audio.sfx("sfx.moedas");
-                }
-                case SimEvent.Refused r -> showNotice(ctx.texts.get(r.reason()));
-                case SimEvent.PlayerSurrendered s -> showNotice(ctx.texts.get("combate.rendicao", ctx.ui.coins(s.moneyLost())));
-                case SimEvent.PlayerDefeated d -> {
-                    attacking = false;
-                    levantarPendente = true;
-                    audio.sfx("sfx.derrota");
-                    ctx.previous.clear();
-                    capturePrevious(ctx.sim.view());
-                    List<String> lines = new ArrayList<>();
-                    long hours = Math.round((d.toTick() - d.fromTick()) / (double) ctx.sim.view().clock().ticksPerHour());
-                    lines.add(ctx.texts.get("derrota.acorda", hours));
-                    if (d.moneyLost() > 0) lines.add(ctx.texts.get("derrota.dinheiro", ctx.ui.coins(d.moneyLost())));
-                    if (!d.itemsLost().isEmpty()) lines.add(ctx.texts.get("derrota.itens", itemNames(d.itemsLost())));
-                    if (d.finder() != null) {
-                        var finder = ctx.content.npcs().get(d.finder());
-                        lines.add(ctx.texts.get("derrota.achou", finder != null ? finder.displayName() : d.finder()));
-                    }
-                    ctx.ui.showWake(lines);
-                }
-                case SimEvent.PlayerDied d -> {
-                    attacking = false;
-                    Map<String, String> saves = new java.util.LinkedHashMap<>();
-                    for (String name : List.of("rapido", "auto_1", "auto_2", "auto_3")) {
-                        SaveGame.Meta meta = SaveGame.readMeta(savePath(name));
-                        if (meta != null) saves.put(name, ctx.texts.get("morte.save." + (name.startsWith("auto") ? "auto" : name),
-                                meta.day(), meta.time()));
-                    }
-                    List<String> lines = new ArrayList<>();
-                    lines.add(ctx.texts.get("morte.texto"));
-                    lines.addAll(d.summary());
-                    ctx.ui.showDeath(lines, saves);
-                }
-                case SimEvent.ChapterEnded c -> {
-                    ctx.ui.showEpilogue(c.epilogue());
-                    autosave();
-                }
-                default -> { /* nada a fazer na apresentação */ }
-            }
-        }
     }
 
     /**
@@ -852,10 +710,10 @@ public final class EtravaGame extends ApplicationAdapter {
         jogador.camadas = vestimenta.camadas(v.equipment(), assets::temEntrada);
         // V3: o golpe pela arma na mão principal; o pesado quando foi o golpe forte
         jogador.golpe = jogador.attack >= 0 ? animacoesCfg.golpe(v.equipment() == null ? null
-                : v.equipment().get("mainHand"), pesados.getOrDefault(Combat.PLAYER, false)) : null;
+                : v.equipment().get("mainHand"), apres.pesados.getOrDefault(Combat.PLAYER, false)) : null;
         // V3: depois da derrota, quando a página fecha, ele se levanta do chão
-        if (levantarPendente && !ctx.ui.pageOpen()) {
-            levantarPendente = false;
+        if (apres.levantarPendente && !ctx.ui.pageOpen()) {
+            apres.levantarPendente = false;
             levantarT = 0f;
         }
         jogador.unica = null;
@@ -874,20 +732,20 @@ public final class EtravaGame extends ApplicationAdapter {
             ActorDraw d = draws.get(base + i);
             fill(d, v.enemies().get(i), alpha);
             d.sprite = animacoesCfg.variante(d.sprite, d.id, assets::temEntrada);
-            ActorDraw copia = ultimoInimigo.computeIfAbsent(d.id, k -> new ActorDraw());
+            ActorDraw copia = apres.ultimoInimigo.computeIfAbsent(d.id, k -> new ActorDraw());
             copia.id = d.id;
             copia.sprite = d.sprite;
             copia.x = d.x;
             copia.y = d.y;
             copia.facing = d.facing;
         }
-        // os corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
+        // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
         float dt = Gdx.graphics.getDeltaTime();
-        corpos.removeIf(c -> (float) c[1] > (float) c[2]);
-        for (Object[] c : corpos) {
+        apres.corpos.removeIf(c -> (float) c[1] > (float) c[2]);
+        for (Object[] c : apres.corpos) {
             c[1] = (float) c[1] + dt;
             ActorDraw d = (ActorDraw) c[0];
-            d.unicaT = (float) c[1] / QUEDA;
+            d.unicaT = (float) c[1] / etrava.client.app.Apresentador.QUEDA;
             draws.add(d);
         }
     }
@@ -896,39 +754,6 @@ public final class EtravaGame extends ApplicationAdapter {
     private double[] posicao(String id) {
         for (ActorDraw d : draws) if (id.equals(d.id)) return new double[] {d.x, d.y};
         return null;
-    }
-
-    /** O tipo do inimigo pelo id (lobo, saqueador, vulto), ou null se não for inimigo. */
-    private String tipoInimigo(String id) {
-        if (ctx.sim == null) return null;
-        for (var e : ctx.sim.view().enemies()) if (e.id().equals(id) && e instanceof EnemyState s) return s.type;
-        return null;
-    }
-
-    /** O inimigo abatido fica no chão (V3): cai, morre ou se desfaz, conforme a folha dele. */
-    private void deixarCorpo(String id) {
-        ActorDraw u = ultimoInimigo.remove(id);
-        if (u == null || u.sprite == null) return;
-        var sheet = assets.sheet(u.sprite);
-        ActorDraw d = new ActorDraw();
-        d.id = id + "#corpo";
-        d.sprite = u.sprite;
-        d.x = u.x;
-        d.y = u.y;
-        d.facing = u.facing;
-        float dura = CORPO_DURA;
-        if (sheet != null && sheet.has("morrer")) {
-            d.unica = "morrer";
-            d.fim = "morto";
-        } else if (sheet != null && sheet.has("cair")) {
-            d.unica = "cair";
-            d.fim = "caido";
-        } else if (sheet != null && sheet.has("desfazer")) {
-            d.unica = "desfazer";                 // o vulto não deixa corpo: some ao se desfazer
-            dura = QUEDA * 1.05f;
-        } else return;
-        corpos.add(new Object[] {d, 0f, dura});
-        if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
     }
 
     private void fill(ActorDraw d, ActorView a, float alpha) {
@@ -955,37 +780,36 @@ public final class EtravaGame extends ApplicationAdapter {
             ctx.scene.particulas.passo(d.x, d.y, d.facing);
         d.travel = m[2];
         d.speed = d.moving ? m[3] : 0;
-        d.flash = Math.min(1f, flashes.getOrDefault(a.id(), 0f) * 4f);
-        d.dano = Math.min(1f, flashes.getOrDefault(a.id(), 0f) / 0.25f);   // o recuo dura o lampejo
+        d.flash = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) * 4f);
+        d.dano = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) / 0.25f);   // o recuo dura o lampejo
         d.unica = null;
         d.golpe = null;
         // golpe (D-078): o inimigo ergue o braço enquanto anuncia (primeira metade) e desce quando o golpe sai;
         // o do jogador é imediato, então a animação inteira passa depois do golpe
-        Float strike = strikes.get(a.id());
+        Float strike = apres.strikes.get(a.id());
         d.attack = -1f;
         if (a instanceof EnemyState e) {
             boolean armando = EnemyState.WINDUP.equals(e.state);
-            if (armando && !armandoAntes.contains(e.id) && ctx.scene != null) ctx.scene.particulas.aviso(d.x, d.y, 1.9);
-            if (armando) armandoAntes.add(e.id);
-            else armandoAntes.remove(e.id);
+            if (armando && !apres.armandoAntes.contains(e.id) && ctx.scene != null) ctx.scene.particulas.aviso(d.x, d.y, 1.9);
+            if (armando) apres.armandoAntes.add(e.id);
+            else apres.armandoAntes.remove(e.id);
             if (EnemyState.WINDUP.equals(e.state)) {
                 var def = ctx.content.enemies().get(e.type);
                 double total = Math.max(1, (def != null ? def.windupOr() : 0.45) / Simulation.DT);
                 double left = e.hitTick - ctx.sim.view().clock().tick() - alpha;
                 d.attack = (float) Math.max(0, Math.min(0.499, 0.5 * (1 - left / total)));
             } else if (strike != null) {
-                d.attack = 0.5f + 0.499f * (1f - strike / STRIKE_TIME);
+                d.attack = 0.5f + 0.499f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
             }
         } else if (strike != null) {
-            d.attack = 0.25f + 0.749f * (1f - strike / STRIKE_TIME);
+            d.attack = 0.25f + 0.749f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
         }
     }
 
     // ---------------------------------------------------------------- salvar e carregar
 
     private void showNotice(String message) {
-        ctx.hud.aviso(message);
-        LOG.info(message);
+        apres.showNotice(message);
     }
 
     private Path savePath(String name) {
@@ -1088,10 +912,10 @@ public final class EtravaGame extends ApplicationAdapter {
      * vida sobre os inimigos à vista (que acende quando o golpe deles vem) e os números de dano.
      */
     private void drawCombatOverlay(WorldView v, float dt) {
-        flashes.replaceAll((k, t) -> t - dt);
-        flashes.values().removeIf(t -> t <= 0);
-        strikes.replaceAll((k, t) -> t - dt);
-        strikes.values().removeIf(t -> t <= 0);
+        apres.flashes.replaceAll((k, t) -> t - dt);
+        apres.flashes.values().removeIf(t -> t <= 0);
+        apres.strikes.replaceAll((k, t) -> t - dt);
+        apres.strikes.values().removeIf(t -> t <= 0);
         // inimigos: vida, e o aviso do golpe (pelo Hud, na mesma passada dos balões, que ficam por cima)
         double light = ctx.sim.combat().lightRadius();
         ActorDraw me = draws.get(0);
@@ -1110,11 +934,11 @@ public final class EtravaGame extends ApplicationAdapter {
             }
         }
         // números de dano
-        for (int i = floaters.size() - 1; i >= 0; i--) {
-            Object[] f = floaters.get(i);
+        for (int i = apres.floaters.size() - 1; i >= 0; i--) {
+            Object[] f = apres.floaters.get(i);
             f[2] = (float) f[2] - dt;
             if ((float) f[2] <= 0) {
-                floaters.remove(i);
+                apres.floaters.remove(i);
                 continue;
             }
             ActorDraw d = drawOf((String) f[0]);
