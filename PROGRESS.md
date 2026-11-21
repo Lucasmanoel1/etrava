@@ -4,8 +4,25 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P3 — Ferramentas de leitura: em andamento** (2026-11-21). P2 concluído (parada abaixo; itens a aprovar continuam valendo).
+- **Marco atual:** **P3 — Ferramentas de leitura: concluído. Fase P inteira concluída, PARADA** (2026-11-21). Próximo: escrever `docs/expansao/v0.2/PLANO.md` e os cartões de R0 a R8 (conferindo `ARQUITETURA.md` §2 a §6 contra o código partido), quando o diretor mandar continuar.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do P3 (fim da Fase P)
+**Feito:**
+- **`gradlew :tools:roteiro [-Pnpc=avel]`** → `build/roteiro/<npc>.md`: a conversa inteira de cada NPC em texto corrido, as escolhas numeradas, condição e efeito em português ("só se: …", "faz: …"), fatos pelo texto, `goto` como link. 23 NPCs + `indice.md`.
+- **`gradlew :tools:relatorio`** → `build/relatorio/conteudo.md`: contagens (23 NPCs, 204 falas, 89 fatos, 16 arcos, 68 estágios, 10 documentos, 50 conversas ambientes, 6 trabalhos, 43 itens), cada fato com as suas fontes, cada arco como diagrama Mermaid com o desfecho padrão marcado, agendas (todas cobrem 24 h) e nomes fora do glossário (0). A coluna "meta" lê `content/metas.yaml` quando existir.
+- **`gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado]`** → `build/relatorio/desfechos.md`: por arco, cada desfecho com frequência e dia; 50 sementes em 2,5 s.
+- Glossário: Rusk, Tarso, Tobiel, Ivo e Trovão (já estavam no jogo, faltavam no glossário).
+
+**Testes:** `gradlew verificar` verde em 10 min 28 s (build 21 s, fumaça 7/7 áreas nas 3 sementes, VT-01 431 verificações 0 falhas, VT-03 112/112, AT-16 passa).
+
+**Como ver:** abra `build/roteiro/avel.md` (depois de `gradlew :tools:roteiro`; IntelliJ: Gradle → ETRAVA → tools → Tasks → verification → roteiro). O relatório e os desfechos ficam em `build/relatorio/`. Os diagramas Mermaid aparecem desenhados na pré-visualização de Markdown do IntelliJ.
+
+**A aprovar:**
+1. Os 5 nomes novos no glossário (provisórios).
+2. O jeito de ler o roteiro: leia o Avel e diga se falta ou sobra algo (ex.: o título de cada seção é o ID do nó).
+3. **Achado para a 0.2:** sem o jogador, quase todo arco cai sempre no mesmo desfecho; só Nalia e a divisa variam, e só a divisa chega a "leve". D-148.
+4. Os itens ainda abertos das paradas P0–P2 (DD-60 a DD-67, meta do VT-03, oclusão 0,28).
 
 ## Parada do P2
 **Feito:**

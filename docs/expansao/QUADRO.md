@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-21. **P0, P1 e P2 da Fase P concluídos. P3 (ferramentas de leitura) em andamento.**
+Atualizado em 2026-11-21. **Fase P concluída (P0 a P3); parada para aprovação.** Próximo: `v0.2/PLANO.md` e os cartões de R0 a R8.
 
 ## O que está escrito
 
@@ -77,8 +77,8 @@ Atualizado em 2026-11-21. **P0, P1 e P2 da Fase P concluídos. P3 (ferramentas d
 | P2-05 | `gradlew verificar` | feito | etrava-codigo | verde em 10 min 43 s (build 16 s, fumaça 5 min 40 s, vt01 2 min 39 s, vt03 56 s, at16 1 min 10 s) |
 | P2-06 | Conteúdo em pastas | feito | etrava-codigo | regra de ID repetido ficou no `ContentDb` (o validador já repassa os problemas); cópia nasceu no V7 de novo, agente fez reset |
 | P2-07 | Sombra projetada no passe do chão | feito | etrava-codigo + orquestrador | sombra separada (atlas v3, +1 chamada, FPS igual, 24 capturas v8 iguais); o VT-03 não subiu: a causa era a copa translúcida por cima do jogador. Orquestrador baixou `OCCLUDED_ALPHA` 0,42 → 0,28: menor 0,63 (meta 0,65 retirada, ver DECISIONS) |
-| P3-01 | `gradlew roteiro` | em andamento | etrava-codigo |  |
-| P3-02 | `gradlew relatorio` | em andamento | etrava-codigo |  |
+| P3-01 | `gradlew roteiro` | feito | etrava-codigo | 23 roteiros + índice; voltou uma vez por português (contração, nome do NPC, chaves cruas) |
+| P3-02 | `gradlew relatorio` | feito | etrava-codigo + orquestrador | refez a coleta de fontes (a do validador é estado privado); na junção: condições em português, 5 nomes no glossário, 4 exceções |
 | P3-03 | `gradlew desfechos` | feito | etrava-codigo | 50 sementes em 2,5 s; saída idêntica em duas rodadas; 0 de 16 arcos trágicos em mais da metade |
 
 Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.

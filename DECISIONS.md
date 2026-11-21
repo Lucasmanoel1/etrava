@@ -1158,3 +1158,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   6. **Fumaça:** `visitar tudo` fecha conversa e comércio antes de trocar de área (a semente 3 pegava o jogador automático numa conversa e a troca era recusada calada). O jogador automático fica parado durante a visita.
 - **Achado de processo:** de novo, todas as cópias de trabalho nasceram em `5e06ed1`; a conferência de base segurou. Cartão que deixa testes vermelhos de propósito (P2-01 até o P2-02) não vai sozinho ao `main`: os seguintes partem do branch dele e a junção é em bloco.
 - **Alternativa descartada:** baixar a opacidade de oclusão até a medida dar 0,65 — a figura já se lê bem em 0,28, e abaixo disso a copa some e quem cobre o jogador deixa de existir na tela.
+
+## D-148 — P3: ferramentas de leitura; fim da Fase P
+- **Data:** 2026-11-21
+- **Decisão:** `gradlew :tools:roteiro [-Pnpc=…]`, `:tools:relatorio` e `:tools:desfechos` prontos. Frases de condição e efeito num só lugar (`tools/LeituraDeRegras`), usadas pelo roteiro e pelos diagramas de arco do relatório.
+- **Glossário:** entram Rusk, Tarso, Tobiel, Ivo e Trovão (provisórios, já estavam no conteúdo aprovado no M7). Cadastro, Escritório, Traçado e República ficam como exceção do relatório (cabeçalhos do edital de Caldris).
+- **Desvio aceito:** o relatório refaz a coleta de fontes de um fato em vez de chamar o validador (lá a coleta é estado privado montado durante a conferência). Risco: as duas contagens divergirem; hoje batem (nenhuma ramificação com menos de 2 fontes, nas duas).
+- **Achado de conteúdo (para a 0.2):** sem o jogador, quase todo arco do Capítulo I cai sempre no mesmo desfecho — só `a1_nalia` (ambíguo 78 %, trágico 22 %) e `h2_divisa` (ambíguo 66 %, leve 34 %) variam. O ET-11 da 0.2 (≥ 2 desfechos padrão leves) hoje só teria `h2_divisa`.
+- **Alternativa descartada:** abrir `NarrativeValidator` para expor as fontes — mudar o validador só para servir a um relatório, dentro da fase que prometia não mexer em regra.
