@@ -22,6 +22,45 @@ public final class LeituraDeRegras {
         return cond(c, db, false);
     }
 
+    /** Como {@link #condicao(Condition, ContentDb)}, mas "o NPC" vira o nome do NPC dono da conversa. */
+    public static String condicao(Condition c, ContentDb db, String npcDono) {
+        return comDono(npcDono, () -> condicao(c, db));
+    }
+
+    /** Como {@link #efeito(Effect, ContentDb)}, mas "o NPC" vira o nome do NPC dono da conversa. */
+    public static String efeito(Effect e, ContentDb db, String npcDono) {
+        return comDono(npcDono, () -> efeito(e, db));
+    }
+
+    /** Como {@link #efeitos(List, ContentDb)}, com o NPC dono da conversa. */
+    public static String efeitos(List<Effect> es, ContentDb db, String npcDono) {
+        return comDono(npcDono, () -> efeitos(es, db));
+    }
+
+    private static final ThreadLocal<String> DONO = new ThreadLocal<>();
+
+    private static String comDono(String npcDono, java.util.function.Supplier<String> f) {
+        String antes = DONO.get();
+        DONO.set(npcDono);
+        try {
+            return f.get();
+        } finally {
+            DONO.set(antes);
+        }
+    }
+
+    /** "de" + quem, com a contração: "do jogador", "do NPC", "de Avel". */
+    private static String de(String id, ContentDb db) {
+        String q = quem(id, db);
+        return q.startsWith("o ") ? "d" + q : "de " + q;
+    }
+
+    /** Alvo de uma lembrança: "player", "npc", "npc:id" ou um ID de NPC, sempre por nome. */
+    private static String alvo(String id, ContentDb db) {
+        if (id.startsWith("npc:")) return quem(id.substring(4), db);
+        return quem(id, db);
+    }
+
     /** Frase do efeito, sem o "faz:" na frente. */
     public static String efeito(Effect e, ContentDb db) {
         return switch (e) {
@@ -31,7 +70,7 @@ public final class LeituraDeRegras {
                     + num(Math.abs(x.value()));
             case Effect.Learn x -> quem(x.who(), db) + " aprende " + fato(x.fact(), x.version(), db)
                     + " (" + certeza(x.certainty()) + ")";
-            case Effect.Opinion x -> "a opinião de " + quem(x.npc(), db) + " sobre o jogador "
+            case Effect.Opinion x -> "a opinião " + de(x.npc(), db) + " sobre o jogador "
                     + (x.add() >= 0 ? "sobe " : "cai ") + Math.abs(x.add());
             case Effect.Chronicle x -> "escreve na crônica: \"" + x.text() + "\"";
             case Effect.Schedule x -> "daqui a " + num(x.hours()) + " h" + (x.interrupts() ? " (interrompe a cena)" : "")
@@ -40,7 +79,7 @@ public final class LeituraDeRegras {
             case Effect.Arc x -> "leva o arco " + arco(x.id(), db) + " ao estágio \"" + x.to() + "\"";
             case Effect.NpcStatus x -> quem(x.npc(), db) + " " + situacao(x.status(), true);
             case Effect.Remember x -> quem(x.npc(), db) + " guarda na memória \"" + x.type() + "\""
-                    + (x.subject() != null ? " (sobre " + x.subject() + ")" : "");
+                    + (x.subject() != null ? " (sobre " + alvo(x.subject(), db) + ")" : "");
             case Effect.Deed x -> {
                 var d = db.deeds().get(x.id());
                 yield "o jogador comete o ato \"" + (d != null ? d.name() : x.id()) + "\"";
@@ -78,7 +117,7 @@ public final class LeituraDeRegras {
             case Condition.Flag x -> "a marca \"" + x.name() + "\" está " + (x.value() ? "ligada" : "desligada");
             case Condition.Var x -> "a variável \"" + x.name() + "\" " + faixa(x.min(), x.max());
             case Condition.Knows x -> quem(x.who(), db) + " sabe " + fato(x.fact(), null, db);
-            case Condition.Opinion x -> "a opinião de " + quem(x.npc(), db) + " sobre o jogador "
+            case Condition.Opinion x -> "a opinião " + de(x.npc(), db) + " sobre o jogador "
                     + faixa(x.min() == null ? null : (double) x.min(), x.max() == null ? null : (double) x.max());
             case Condition.Time x -> tempo(x);
             case Condition.NpcIn x -> quem(x.npc(), db) + " está em " + area(x.area(), db);
@@ -93,7 +132,7 @@ public final class LeituraDeRegras {
             }
             case Condition.Prop x -> "o objeto \"" + x.key() + "\" está no estado \"" + x.state() + "\"";
             case Condition.Remembers x -> quem(x.npc(), db) + " guarda na memória \"" + x.type() + "\""
-                    + (x.subject() != null ? " (sobre " + x.subject() + ")" : "");
+                    + (x.subject() != null ? " (sobre " + alvo(x.subject(), db) + ")" : "");
             case Condition.Chance x -> "com " + num(x.probability() * 100) + "% de chance";
             case Condition.Has x -> {
                 List<String> p = new ArrayList<>();
@@ -142,7 +181,12 @@ public final class LeituraDeRegras {
     static String quem(String id, ContentDb db) {
         if (id == null) return "alguém";
         if (id.equals("player")) return "o jogador";
-        if (id.equals("npc")) return "o NPC";
+        if (id.equals("npc")) {
+            String dono = DONO.get();
+            if (dono == null) return "o NPC";
+            var d = db.npcs().get(dono);
+            return d != null ? d.displayName() : dono;
+        }
         var n = db.npcs().get(id);
         return n != null ? n.displayName() : id;
     }
