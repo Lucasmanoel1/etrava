@@ -39,7 +39,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class SceneRenderer implements Disposable {
     private static final Logger LOG = LoggerFactory.getLogger(SceneRenderer.class);
-    private static final float OCCLUDED_ALPHA = 0.42f;
+    private static final float OCCLUDED_ALPHA = 0.28f;
     /** Chão por máscara (Fase V); null se o shader não compilou (cai no desenho antigo). */
     private GroundMasks ground;
 
