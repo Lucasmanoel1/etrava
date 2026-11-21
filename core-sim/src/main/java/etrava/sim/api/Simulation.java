@@ -19,6 +19,7 @@ import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.rules.Effect;
 import etrava.sim.save.SaveGame;
 import etrava.sim.story.Arcs;
+import etrava.sim.knowledge.Rumores;
 import etrava.sim.story.Story;
 import etrava.sim.time.Avanco;
 import etrava.sim.time.GameClock;
@@ -91,7 +92,7 @@ public final class Simulation {
         this.arcs = new Arcs(content, world, story);
         this.economy = new Economy(content, world, story);
         this.combat = new Combat(content, world, story, economy, this::navDaTroca, this::areaDaTroca);
-        this.avanco = new Avanco(content, world, story, arcs, economy, combat, buffered, new ApoioDoAvanco());
+        this.avanco = new Avanco(content, world, story, new Rumores(content, world, story), arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
         this.agendas = new Agendas(content, world, story, troca);
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());

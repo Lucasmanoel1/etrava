@@ -8,6 +8,7 @@ import etrava.sim.content.EpilogueDef;
 import etrava.sim.economy.Economy;
 import etrava.sim.rules.Effect;
 import etrava.sim.story.Arcs;
+import etrava.sim.knowledge.Rumores;
 import etrava.sim.story.Story;
 import etrava.sim.world.ActorState;
 import etrava.sim.world.Scheduled;
@@ -34,17 +35,19 @@ public final class Avanco {
     private final ContentDb content;
     private final World world;
     private final Story story;
+    private final Rumores rumores;
     private final Arcs arcs;
     private final Economy economy;
     private final Combat combat;
     private final List<SimEvent> buffered;
     private final Apoio apoio;
 
-    public Avanco(ContentDb content, World world, Story story, Arcs arcs, Economy economy, Combat combat,
+    public Avanco(ContentDb content, World world, Story story, Rumores rumores, Arcs arcs, Economy economy, Combat combat,
                   List<SimEvent> buffered, Apoio apoio) {
         this.content = content;
         this.world = world;
         this.story = story;
+        this.rumores = rumores;
         this.arcs = arcs;
         this.economy = economy;
         this.combat = combat;
@@ -67,7 +70,7 @@ public final class Avanco {
             apoio.updateAgendas(snap);
         }
         if (target % world.clock.ticksPerHour() == 0) {
-            story.spreadRumors();
+            rumores.spreadRumors();
             arcs.evaluate(buffered); // prazos e transições, uma vez por hora (SPEC 3.2)
             interrupted |= combat.checkEncounters(buffered); // um ataque interrompe sono e espera (RF-323)
         }

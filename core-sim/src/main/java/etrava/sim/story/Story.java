@@ -40,16 +40,12 @@ public final class Story {
     public static final double SKILL_CHOICE_GAIN = 1.0, OBSERVATION_GAIN = 0.5;
     /** NPCs a esta distância uns dos outros estão "juntos": conversam e trocam rumores. */
     public static final double GROUP_RANGE = 6.0;
-    /** Chance de um NPC passar um rumor a outro a cada hora juntos, e de ele sair distorcido. */
-    public static final double RUMOR_CHANCE = 0.5, DISTORT_CHANCE = 0.15;
     /** Até onde alguém vê o que o jogador faz (RF-089). */
     public static final double WITNESS_RANGE = 10.0;
     /** Quantas lembranças um NPC guarda; as mais antigas somem (RF-084). */
     public static final int MEMORY_LIMIT = 20;
     /** Com opinião daqui para baixo, o NPC se recusa a conversar (RF-089). */
     public static final int REFUSE_OPINION = -40;
-    /** Parentes e amigos contam mais um ao outro; rivais, menos (RF-086). */
-    public static final double CLOSE_FACTOR = 1.5, RIVAL_FACTOR = 0.4;
     /** Fonte do conhecimento que vem de arcos e eventos, não de uma pessoa. */
     public static final String WORLD = "mundo";
     /** Flag de quem o jogador já conversou: {@code conheceu.<npc>} (aba Pessoas do caderno). */
@@ -352,49 +348,6 @@ public final class Story {
         for (String ref : def.knowsList()) {
             learn(def.id(), AmbientDef.factId(ref), AmbientDef.factVersion(ref), "witnessed", "inicio", null);
         }
-    }
-
-    // ---------------------------------------------------------------- rumores
-
-    /**
-     * Uma vez por hora de jogo: NPCs que estão juntos (e acordados) contam uns aos
-     * outros o que sabem. Às vezes a história chega torta (RF-122).
-     */
-    public void spreadRumors() {
-        List<ActorState> npcs = new ArrayList<>(world.npcs.values());
-        for (int i = 0; i < npcs.size(); i++) {
-            for (int j = i + 1; j < npcs.size(); j++) {
-                ActorState a = npcs.get(i), b = npcs.get(j);
-                if (!a.present() || !b.present() || !together(a, b)
-                        || SLEEPING.equals(a.activity) || SLEEPING.equals(b.activity)) continue;
-                tell(a, b);
-                tell(b, a);
-            }
-        }
-    }
-
-    private static boolean together(ActorState a, ActorState b) {
-        return a.areaId != null && a.areaId.equals(b.areaId) && Math.hypot(a.x - b.x, a.y - b.y) <= GROUP_RANGE;
-    }
-
-    private void tell(ActorState speaker, ActorState listener) {
-        NpcDef speakerDef = content.npcs().get(speaker.id);
-        String bond = speakerDef == null ? null : speakerDef.relationWith(listener.id);
-        double chance = RUMOR_CHANCE * (bond == null ? 1 : bond.equals("rivalidade") ? RIVAL_FACTOR : CLOSE_FACTOR);
-        if (!world.rng.chance(chance)) return;
-        List<KnowledgeEntry> news = new ArrayList<>();
-        for (KnowledgeEntry k : world.npcKnowledge(speaker.id).values()) {
-            FactDef fact = content.facts().get(k.fact());
-            if (fact != null && fact.spreads() && !knows(listener.id, k.fact())) news.add(k);
-        }
-        if (news.isEmpty()) return;
-        KnowledgeEntry told = news.get(world.rng.nextInt(news.size()));
-        FactDef fact = content.facts().get(told.fact());
-        String version = told.version();
-        if (fact.versionList().size() > 1 && world.rng.chance(DISTORT_CHANCE)) {
-            version = fact.versionList().get(world.rng.nextInt(fact.versionList().size())).id();
-        }
-        learn(listener.id, told.fact(), version, "rumor", "npc:" + speaker.id, null);
     }
 
     // ---------------------------------------------------------------- diálogos
