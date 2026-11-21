@@ -2,6 +2,7 @@ package etrava.sim.world;
 
 import etrava.sim.api.ActorView;
 import etrava.sim.api.WorldView;
+import etrava.sim.rng.Fluxos;
 import etrava.sim.rng.SplitMix64;
 import etrava.sim.time.GameClock;
 import java.util.ArrayList;
@@ -21,7 +22,9 @@ public final class World implements WorldView {
     public static final String PLAYER_SPRITE = "personagem.aprendiz";
 
     public final long seed;
-    public final SplitMix64 rng;
+    public final Fluxos fluxos;
+    /** Só para o SaveGame até o P2-02; aponta para o fluxo "legado". */
+    @Deprecated public final SplitMix64 rng;
     public final GameClock clock;
     public final ActorState player = new ActorState("jogador", PLAYER_SPRITE);
     /** Todos os NPCs do mundo, na ordem do conteúdo. */
@@ -132,7 +135,8 @@ public final class World implements WorldView {
 
     public World(long seed, long ticksPerDay) {
         this.seed = seed;
-        this.rng = new SplitMix64(seed);
+        this.fluxos = new Fluxos(seed);
+        this.rng = fluxos.de("legado");
         this.clock = new GameClock(ticksPerDay);
     }
 
