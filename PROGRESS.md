@@ -4,7 +4,19 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P0 — Entrega da 0.1.5: concluído, PARADO** (2026-11-20). Próximo: P1 (Monólitos), quando o diretor mandar continuar.
+- **Marco atual:** **P1 — Monólitos: concluído, PARADO** (2026-11-20). Próximo: P2 (Rede de segurança: fluxos de sorteio, save 7, `gradlew verificar`, conteúdo em pastas, sombra no passe do chão), quando o diretor mandar continuar.
+- Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do P1
+**Feito:** `EtravaGame` 2.292 → **836** linhas e `Simulation` 984 → **501**, sem mudar o que o jogo faz (D-146). Cliente em `etrava.client.app` (9 classes, de 51 a 531 linhas); núcleo em `api.AcoesDoJogador`, `world.TrocaDeArea`, `time.Avanco`, `npc.Agendas`, `knowledge.Rumores`. Rede de prova criada no começo: crônicas de referência (`gradlew :core-sim:atualizarReferencia` regrava; `ReferenciaTest` compara) e `tools/revisao/comparar_capturas.py`.
+
+**Testes no `main` depois do último cartão:** `gradlew build` verde (validador sem avisos); `ReferenciaTest` 10/10; `ChaosTest` verde; capturas `v8` **24 iguais, 0 diferentes** contra a base de antes da P1; AT-16 passa; VT-01 427 verificações, 0 falhas; VT-03 112/112; `--bench=10 --area=vila` em 1920×1080: 365 FPS de média, 1 % pior 197, 74 chamadas por quadro (antes da P1, na mesma condição: 325 / 92 / 74).
+
+**Como ver:** não há nada novo para o jogador. Para conferir: `gradlew build`; `gradlew :core-sim:test --tests "*ReferenciaTest*"`; o código em `game-client/src/main/java/etrava/client/app/` e `core-sim/src/main/java/etrava/sim/{api,world,time,npc,knowledge}/`.
+
+**A aprovar:** a meta de 800 linhas do `EtravaGame` ficou em 836 (o que sobra é desenho de HUD e montagem de telas; vira cartão quando a 0.2 mexer no HUD).
+
+**Não testado:** jogar à mão depois da P1 (tudo foi provado por crônica, captura e jogador automático). Sugestão: abrir o jogo e dar uma volta de 5 minutos — salvar, carregar, conversar, lutar.
 
 ## Parada do P0
 **Feito:**

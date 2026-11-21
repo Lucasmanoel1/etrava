@@ -69,7 +69,7 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-09 | `Avanco` | feito | etrava-codigo | `Simulation` 680 → 622; ordem das fronteiras conferida |
 | P1-10 | `Agendas` | feito | etrava-codigo | `Simulation` 622 → 500 (alvo ≤ 600 cumprido); métodos renomeados para português ao mover (aceito; regra esclarecida) |
 | P1-11 | `Rumores` | feito | etrava-codigo | o agente não mandou relatório; aceitação rodada pelo orquestrador. Ficou uma constante `SLEEPING` duplicada em `Rumores` e `Story` |
-| P1-12 | `Sessao` | em andamento | etrava-codigo |  |
+| P1-12 | `Sessao` | feito | etrava-codigo | `EtravaGame` 959 → 836 (meta 800 não atingida: sobra HUD e montagem da interface, sem dono nos cartões) |
 | P2-01 | Fluxos de sorteio | livre | etrava-codigo | regrava as crônicas |
 | P2-02 | Save 7 | livre | etrava-codigo |  |
 | P2-03 | Teste de independência | livre | etrava-codigo |  |
