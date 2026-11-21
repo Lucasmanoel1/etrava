@@ -103,8 +103,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
 | R1-11 | `recarregar` (conteúdo sem reiniciar) | feito | etrava-codigo | telas guardam itens e textos antigos até reiniciar |
 | R1-12 | Validador do mundo e dos capítulos | livre | etrava-codigo |  |
-| R2-01 | Rampas da cidade e o STYLE da cultura | em andamento | etrava-arte |  |
-| R2-02 | O kit de construção da cidade (e duas casas) | livre | etrava-arte |  |
+| R2-01 | Rampas da cidade e o STYLE da cultura | feito | etrava-arte | 11 cores; 90 créditos; chapa.png repete a mancha escura (ver no R2-02) |
+| R2-02 | O kit de construção da cidade (e duas casas) | em andamento | etrava-arte |  |
 | R2-02b | Quatro construções do quarteirão | livre | etrava-arte |  |
 | R2-03 | A Velha e o forno morto | livre | etrava-arte |  |
 | R2-04 | O chão da cidade | livre | etrava-arte |  |
