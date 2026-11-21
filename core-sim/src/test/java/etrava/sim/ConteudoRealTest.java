@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.LocationDef;
 import etrava.sim.content.TravelDef;
+import etrava.sim.rules.Condition;
+import etrava.sim.rules.Effect;
+import etrava.sim.rules.Rules;
 import java.nio.file.Path;
 import java.util.List;
 import org.junit.jupiter.api.BeforeAll;
@@ -41,6 +44,22 @@ class ConteudoRealTest {
         assertTrue(content.routes().isEmpty());
         assertTrue(content.dangers().isEmpty());
         assertEquals(TravelDef.PADRAO, content.travel());
+    }
+
+    @Test
+    void vocabularioDoMundoLe() throws Exception {
+        var yaml = new com.fasterxml.jackson.databind.ObjectMapper(
+                new com.fasterxml.jackson.dataformat.yaml.YAMLFactory());
+        assertEquals(new Condition.Location("pedra_mansa", null),
+                Rules.condition(yaml.readTree("{location: {id: pedra_mansa}}")));
+        assertEquals(new Condition.Location(null, "pedra_mansa"),
+                Rules.condition(yaml.readTree("{location: {comarca: pedra_mansa}}")));
+        assertEquals(new Condition.KnowsPlace("posto_encruzilhada"),
+                Rules.condition(yaml.readTree("{knowsPlace: {id: posto_encruzilhada}}")));
+        for (Effect e : List.of(new Effect.NpcSchedule("avel", "estrada"), new Effect.Travel("r", "pedra_mansa"),
+                new Effect.Travel("r", null))) {
+            assertEquals(e, Rules.effect(Rules.toJson(e)));
+        }
     }
 
     @Test

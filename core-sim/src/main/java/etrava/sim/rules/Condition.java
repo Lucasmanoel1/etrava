@@ -68,4 +68,13 @@ public sealed interface Condition {
 
     /** O jogador está nesta área agora ({@code {here: estrada}}). */
     record Here(String area) implements Condition {}
+
+    /**
+     * O jogador está num lugar ({@code {location: {id: pedra_mansa}}}) ou numa comarca
+     * ({@code {location: {comarca: pedra_mansa}}}). Um dos dois campos vem preenchido.
+     */
+    record Location(String id, String comarca) implements Condition {}
+
+    /** O jogador conhece o lugar (content/world/locations.yaml): começa conhecido ou sabe um fato de {@code known}. */
+    record KnowsPlace(String id) implements Condition {}
 }

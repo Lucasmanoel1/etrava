@@ -159,6 +159,8 @@ public final class Story {
             }
             case Condition.Job j -> economy.canWork(content.jobs().get(j.id()));
             case Condition.Here h -> h.area().equals(world.areaId);
+            case Condition.Location l -> false; // R1-03: o lugar do jogador (derivado da área)
+            case Condition.KnowsPlace k -> false; // R1-03: lugar conhecido
         };
     }
 
@@ -225,6 +227,8 @@ public final class Story {
             case Effect.Encounter en -> {
                 if (combat != null) combat.forceEncounter(en.id(), events);
             }
+            case Effect.NpcSchedule ns -> { /* R1-04: troca do conjunto de agenda */ }
+            case Effect.Travel tr -> { /* R1-05: viagem */ }
         }
     }
 

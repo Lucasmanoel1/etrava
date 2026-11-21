@@ -33,6 +33,27 @@ public sealed interface SimEvent {
     /** Primeira vez num lugar nomeado (RF-007): vai para o caderno e para o mapa. */
     record PlaceDiscovered(String place, String areaId) implements SimEvent {}
 
+    /** Um fato revelou um lugar: ele passa a existir no mapa da região sem o jogador ter ido lá. */
+    record PlaceKnown(String location, String byFact) implements SimEvent {}
+
+    // ---- viagem (0.2)
+
+    /** O jogador chegou a uma saída de viagem: a apresentação abre a tela de viagem com estes destinos. */
+    record TravelOffered(String exitSpot, java.util.List<String> destinos) implements SimEvent {}
+
+    /**
+     * A viagem andou (passo de uma hora).
+     *
+     * @param leg        trecho atual da rota (0 = o primeiro)
+     * @param hoursDone  horas já andadas na viagem
+     * @param hoursTotal horas previstas da viagem inteira
+     * @param line       linha curta do que se vê na estrada, ou null
+     */
+    record TravelProgress(int leg, double hoursDone, double hoursTotal, String line) implements SimEvent {}
+
+    /** A viagem terminou: chegou ao lugar ou foi interrompida no caminho. */
+    record TravelEnded(String location, boolean interrupted) implements SimEvent {}
+
     /** Um objeto do cenário mudou de variante (a árvore brotou, foi cortada…). */
     record PropChanged(String key, String state) implements SimEvent {}
 

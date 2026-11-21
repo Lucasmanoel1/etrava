@@ -94,6 +94,16 @@ public sealed interface Command {
     /** Agredir um NPC (ato "agressao"): um empurrão, não uma luta. */
     record Strike(String npcId) implements Command {}
 
+    // ---- viagem (0.2)
+
+    /**
+     * Viajar a partir da saída de viagem oferecida ({@link SimEvent.TravelOffered}).
+     *
+     * @param destino lugar de destino (content/world/locations.yaml)
+     * @param mode    {@code a_pe} ou {@code caravana:<id>}
+     */
+    record Travel(String destino, String mode) implements Command {}
+
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 

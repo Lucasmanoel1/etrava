@@ -67,4 +67,10 @@ public sealed interface Effect {
 
     /** Inicia um encontro de content/encounters.yaml (RF-102, "iniciar combate"), se o jogador estiver na área dele. */
     record Encounter(String id) implements Effect {}
+
+    /** Troca o conjunto de agenda em vigor de um NPC ({@code schedules:} do NPC; {@code padrao} = a lista {@code schedule:}). */
+    record NpcSchedule(String npc, String set) implements Effect {}
+
+    /** Põe o jogador em viagem por uma rota de content/world/routes.yaml, rumo ao lugar {@code to} (null = o fim da rota). */
+    record Travel(String route, String to) implements Effect {}
 }
