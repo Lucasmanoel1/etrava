@@ -1146,3 +1146,15 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Desvios aceitos:** o `EtravaGame` fica em 836 (meta 800): o que sobra é montagem da interface (`create`, `buildUi`) e desenho do HUD (`drawHud`, `drawBalloons`, `drawAvisos`), que viram cartão próprio quando um cartão de HUD da 0.2 precisar. O P1-10 renomeou os métodos movidos para português (aceito; a regra do agente agora manda manter o nome em cartão de mover). Ficou uma constante `SLEEPING` duplicada em `Rumores` e `Story`.
 - **Achado de processo:** toda cópia de trabalho de agente nasceu do commit do V7 (`5e06ed1`); a regra de conferir a base (D-145) funcionou em todos os 13 cartões. Um agente (P1-11) terminou sem relatório; a aceitação foi rodada pelo orquestrador.
 - **Alternativa descartada:** forçar o `EtravaGame` abaixo de 800 com uma classe "Interface" sem contrato escrito.
+
+## D-147 — P2: rede de segurança
+- **Data:** 2026-11-21
+- **Decisão:**
+  1. **Fluxos de sorteio** (`rng/Fluxos`): `arco:<id>`, `rumores`, `dialogo`, `trabalho`, `encontros:<area>`, `combate`, `derrota`. A condição `chance` cai em `dialogo` mesmo quando aparece numa agenda (hoje só existe em `dialogues/lauro.yaml`); se um arco passar a usar `chance` numa transição, ela não fica no fluxo do arco — rever quando acontecer. As crônicas de referência mudaram de história uma vez, no P2-01 (9 desfechos em 7 das 10).
+  2. **Save 7**: `meta.rngStreams` no lugar de `rngState`. O modo legado de um save migrado é a **presença** do fluxo `legado`: nome ainda não criado devolve o gerador `legado` sem se registrar, então salvar e carregar não parte o fluxo. Partida nova não tem `legado`. O cartão foi ampliado para tocar `World.java` (sai o `rng`) e `Fluxos.java`.
+  3. **Segunda regravação das crônicas**, só a linha `hash:`: o `stateHash` serializa o save, que mudou de formato. Estágios, horários e desfechos idênticos (conferido no diff). O plano dizia "regravadas uma vez".
+  4. **Oclusão mais leve:** `SceneRenderer.OCCLUDED_ALPHA` 0,42 → 0,28. Na grama, o que lavava o jogador era a copa translúcida desenhada por cima, não a sombra assada (o diagnóstico do P0-05 estava errado). A sombra de prop separada (P2-07) entrou mesmo assim: é a ordem certa e custa 1 chamada por quadro.
+  5. **Meta do VT-03 de 0,65 retirada:** 112/112 em duas rodadas, menor 0,63 (era 0,60). O piso agora é a roupa contra o chão (a oficina às 21h, sem árvore, dá o mesmo 0,63); subir pede arte, não é da Fase P. O mínimo do teste não mudou.
+  6. **Fumaça:** `visitar tudo` fecha conversa e comércio antes de trocar de área (a semente 3 pegava o jogador automático numa conversa e a troca era recusada calada). O jogador automático fica parado durante a visita.
+- **Achado de processo:** de novo, todas as cópias de trabalho nasceram em `5e06ed1`; a conferência de base segurou. Cartão que deixa testes vermelhos de propósito (P2-01 até o P2-02) não vai sozinho ao `main`: os seguintes partem do branch dele e a junção é em bloco.
+- **Alternativa descartada:** baixar a opacidade de oclusão até a medida dar 0,65 — a figura já se lê bem em 0,28, e abaixo disso a copa some e quem cobre o jogador deixa de existir na tela.
