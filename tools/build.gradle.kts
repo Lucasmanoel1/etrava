@@ -187,3 +187,15 @@ tasks.register<JavaExec>("generateUi") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Djava.awt.headless=true")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// P3-01: roteiro
+tasks.register<JavaExec>("roteiro") {
+    group = "verification"
+    description = "Roteiro de leitura dos diálogos em build/roteiro (um .md por NPC e indice.md). -Pnpc=avel limita a um NPC."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.Roteiro")
+    args(rootProject.file("content").absolutePath, rootProject.file("build/roteiro").absolutePath,
+        (project.findProperty("npc") as String?) ?: "")
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
