@@ -585,18 +585,39 @@ public final class ComandosDeConsole {
             String alvo = alvos.get(indice);
             tempo += dt;
             if (!enviado) {
+                // o núcleo recusa calado a troca de área com conversa ou comércio abertos: fecha pelo caminho normal do jogo
+                WorldView v = ctx.sim.view();
+                if (v.dialogue() != null && tempo < LIMITE_CHEGADA) {
+                    ctx.sim.submit(new Command.LeaveDialogue());
+                    return false;
+                }
+                if (v.trade() != null && tempo < LIMITE_CHEGADA) {
+                    ctx.sim.submit(new Command.CloseTrade());
+                    return false;
+                }
+                if (v.dialogue() != null || v.trade() != null) {
+                    proxima(alvo, motivoDaRecusa(v));
+                    return false;
+                }
                 enviado = true;
                 tempo = 0;
-                if (!alvo.equals(ctx.sim.view().areaId())) ctx.sim.submit(new Command.EnterArea(alvo, null));
+                if (!alvo.equals(v.areaId())) ctx.sim.submit(new Command.EnterArea(alvo, null));
                 return false;
             }
             boolean la = alvo.equals(ctx.sim.view().areaId());
             if (!la) {
-                if (tempo > LIMITE_CHEGADA) proxima(alvo, "não chegou à área em " + LIMITE_CHEGADA + " s (estava em " + ctx.sim.view().areaId() + ")");
+                if (tempo > LIMITE_CHEGADA) proxima(alvo, motivoDaRecusa(ctx.sim.view()) + " (estava em " + ctx.sim.view().areaId() + ")");
             } else if (tempo >= ESPERA) {
                 proxima(alvo, null);
             }
             return false;
+        }
+
+        private static String motivoDaRecusa(WorldView v) {
+            if (v.dialogue() != null) return "em conversa, que não fechou";
+            if (v.trade() != null) return "comércio ou contêiner aberto, que não fechou";
+            if (v.dead()) return "jogador morto";
+            return "a troca de área foi recusada ou não aconteceu em " + LIMITE_CHEGADA + " s";
         }
 
         private void proxima(String alvo, String falha) {
