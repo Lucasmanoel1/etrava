@@ -19,6 +19,7 @@ import etrava.sim.rules.Effect;
 import etrava.sim.save.SaveGame;
 import etrava.sim.story.Arcs;
 import etrava.sim.story.Story;
+import etrava.sim.time.Avanco;
 import etrava.sim.time.GameClock;
 import etrava.sim.world.ActorState;
 import etrava.sim.world.ChronicleEntry;
@@ -77,6 +78,7 @@ public final class Simulation {
     private final Economy economy;
     private final Combat combat;
     private final AcoesDoJogador acoes;
+    private final Avanco avanco;
     /** Eventos gerados fora de um comando (efeitos agendados); saem no fim do próximo passo. */
     private final List<SimEvent> buffered = new ArrayList<>();
 
@@ -87,6 +89,7 @@ public final class Simulation {
         this.arcs = new Arcs(content, world, story);
         this.economy = new Economy(content, world, story);
         this.combat = new Combat(content, world, story, economy, this::navDaTroca, this::areaDaTroca);
+        this.avanco = new Avanco(content, world, story, arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());
         story.setArcs(arcs);
@@ -227,7 +230,7 @@ public final class Simulation {
             skipped |= apply(c, events);
         }
         pending.clear();
-        react(events, false);
+        avanco.react(events, false);
         skipped |= acoes.startPending(events);
         // durante uma conversa com o jogador, ou com o comércio aberto, o mundo fica parado (RF-105, RF-324)
         if (!skipped && world.dialogue == null && world.trade == null) { // um salto de tempo já consumiu este passo
@@ -250,7 +253,7 @@ public final class Simulation {
             acoes.approachStrike(events);
             troca.takeExit(events);
             if (world.dialogue == null && world.trade == null) {
-                advanceTo(world.clock.tick() + 1, false);
+                avanco.advanceTo(world.clock.tick() + 1, false);
                 story.tickAmbient(events);
             }
         }
@@ -271,7 +274,7 @@ public final class Simulation {
             apply(c, events);
         }
         pending.clear();
-        react(events, false);
+        avanco.react(events, false);
         events.addAll(buffered);
         buffered.clear();
         troca.refreshVisible();
@@ -284,7 +287,7 @@ public final class Simulation {
      */
     public void fastForward(long ticks) {
         if (ticks < 0) throw new IllegalArgumentException("ticks negativo");
-        skipTime(ticks, false);
+        avanco.skipTime(ticks, false);
         troca.refreshVisible();
     }
 
@@ -294,7 +297,7 @@ public final class Simulation {
      */
     public void applyNow(List<Effect> effects) {
         for (Effect e : effects) applyEffect(e);
-        react(buffered, false);
+        avanco.react(buffered, false);
         acoes.startPending(buffered);
         troca.refreshVisible();
     }
@@ -319,78 +322,6 @@ public final class Simulation {
     }
 
     // ---------------------------------------------------------------- tempo
-
-    /** Leva o relógio até {@code target}, disparando o que estiver marcado. Devolve true se algo interrompe. */
-    private boolean advanceTo(long target, boolean snap) {
-        world.clock.setTick(target);
-        boolean interrupted = false;
-        while (!world.scheduled.isEmpty() && world.scheduled.get(0).tick() <= target) {
-            Scheduled s = world.scheduled.remove(0);
-            for (Effect e : s.effects()) applyEffect(e);
-            interrupted |= s.interrupts();
-        }
-        if (target % agendaInterval() == 0) {
-            economy.tenMinutes();
-            combat.tenMinutes();
-            updateAgendas(snap);
-        }
-        if (target % world.clock.ticksPerHour() == 0) {
-            story.spreadRumors();
-            arcs.evaluate(buffered); // prazos e transições, uma vez por hora (SPEC 3.2)
-            interrupted |= combat.checkEncounters(buffered); // um ataque interrompe sono e espera (RF-323)
-        }
-        react(buffered, snap);
-        if (target % world.clock.ticksPerDay() == 0) {
-            chronicle("dia", "", "Dia " + world.clock.day());
-            economy.daily(); // reposição dos comerciantes (SPEC 3.2: economia uma vez por dia)
-            interrupted |= endChapterIfDue();
-        }
-        return interrupted;
-    }
-
-    /**
-     * Depois de qualquer efeito: os arcos conferem na hora se algo que observam
-     * mudou (SPEC 4.5), e as agendas se ajustam ao novo estágio ou à ausência de alguém.
-     */
-    private void react(List<SimEvent> events, boolean snap) {
-        if (story.takeDirty()) {
-            arcs.evaluate(events);
-            story.takeDirty(); // os efeitos dos próprios arcos já foram considerados
-        }
-        if (story.takeAgendaDirty()) updateAgendas(snap);
-    }
-
-    /** No fim do último dia do capítulo, monta o epílogo e avisa a apresentação (RF-163, PRD 8.6). */
-    private boolean endChapterIfDue() {
-        EpilogueDef def = content.epilogue();
-        // no ritmo contemplativo os arcos levam o dobro; o capítulo espera por eles na mesma proporção (RF-145)
-        if (def == null) return false;
-        long lastDay = Math.round(def.endDay() * Math.max(1.0, world.pace));
-        if ( world.flag(CHAPTER_ENDED) || world.clock.day() <= lastDay) return false;
-        world.flags.put(CHAPTER_ENDED, true);
-        world.epilogue.addAll(story.composeEpilogue());
-        chronicle("capitulo", "1", "Fim do Capítulo I");
-        buffered.add(new SimEvent.ChapterEnded(List.copyOf(world.epilogue)));
-        return true;
-    }
-
-    private boolean skipTime(long ticks, boolean interruptible) {
-        stopPlayer();
-        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) arriveAtTarget(npc);
-        long end = world.clock.tick() + ticks;
-        while (world.clock.tick() < end) {
-            long now = world.clock.tick();
-            long next = Math.min(end, (now / agendaInterval() + 1) * agendaInterval());
-            if (!world.scheduled.isEmpty()) next = Math.min(next, Math.max(now + 1, world.scheduled.get(0).tick()));
-            if (advanceTo(next, true) && interruptible) return true;
-        }
-        return false;
-    }
-
-    /** As agendas são conferidas a cada 10 minutos de jogo. */
-    private long agendaInterval() {
-        return world.clock.ticksPerDay() / 144;
-    }
 
     private void applyEffect(Effect effect) {
         story.apply(effect, null, "mundo", buffered);
@@ -464,7 +395,7 @@ public final class Simulation {
             troca.placePlayer(AreaDef.PLAYER_SPAWN);
         }
         int hours = DEFEAT_MIN_HOURS + world.rng.nextInt(DEFEAT_MAX_HOURS - DEFEAT_MIN_HOURS + 1);
-        skipTime(hours * world.clock.ticksPerHour(), false);
+        avanco.skipTime(hours * world.clock.ticksPerHour(), false);
         combat.leaveArea(); // ninguém ataca quem acabou de acordar
         world.health = Math.max(1, Math.round(combat.maxHealth() * DEFEAT_HEALTH));
         world.stamina = combat.maxStamina();
@@ -657,7 +588,7 @@ public final class Simulation {
         @Override public NavGrid nav() { return troca.nav(); }
         @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
         @Override public boolean skipTime(long ticks, boolean interruptible) {
-            return Simulation.this.skipTime(ticks, interruptible);
+            return avanco.skipTime(ticks, interruptible);
         }
         @Override public boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
             return troca.enterArea(areaId, spawn, events);
@@ -665,7 +596,7 @@ public final class Simulation {
         @Override public void chronicle(String type, String ref, String text) {
             Simulation.this.chronicle(type, ref, text);
         }
-        @Override public void react(List<SimEvent> events, boolean snap) { Simulation.this.react(events, snap); }
+        @Override public void react(List<SimEvent> events, boolean snap) { avanco.react(events, snap); }
         @Override public Point spot(String areaId, String name) { return Simulation.this.spot(areaId, name); }
     }
 
@@ -673,6 +604,17 @@ public final class Simulation {
     private final class ApoioDaTroca implements TrocaDeArea.Apoio {
         @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
         @Override public void arriveAtTarget(ActorState npc) { Simulation.this.arriveAtTarget(npc); }
+        @Override public void chronicle(String type, String ref, String text) {
+            Simulation.this.chronicle(type, ref, text);
+        }
+    }
+
+    /** O que o avanço do tempo pede à simulação (não é API pública). */
+    private final class ApoioDoAvanco implements Avanco.Apoio {
+        @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
+        @Override public void arriveAtTarget(ActorState npc) { Simulation.this.arriveAtTarget(npc); }
+        @Override public void updateAgendas(boolean snap) { Simulation.this.updateAgendas(snap); }
+        @Override public void applyEffect(Effect effect) { Simulation.this.applyEffect(effect); }
         @Override public void chronicle(String type, String ref, String text) {
             Simulation.this.chronicle(type, ref, text);
         }
