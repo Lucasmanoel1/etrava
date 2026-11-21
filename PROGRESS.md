@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P2 — Rede de segurança: concluído, PARADO** (2026-11-21). Próximo: P3 (ferramentas de leitura: `roteiro`, `relatorio`, `desfechos`), quando o diretor mandar continuar.
+- **Marco atual:** **P3 — Ferramentas de leitura: em andamento** (2026-11-21). P2 concluído (parada abaixo; itens a aprovar continuam valendo).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do P2
