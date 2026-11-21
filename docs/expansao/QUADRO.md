@@ -88,10 +88,10 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | Cartão | Título | Estado | Agente | Observação |
 |---|---|---|---|---|
 | R0-01 | Saves de exemplo antes de mexer no save | feito | orquestrador | 5 saves (6: dia 12, dia 31 com epílogo; 7: dias 3, 15, 31) |
-| R0-02 | Decisões do diretor da 0.2 | livre | orquestrador | **[trava] DD-10, DD-13** |
-| R0-03 | Prancha de estilo de Brasa-Velha | livre | orquestrador | depende do DD-10 |
+| R0-02 | Decisões do diretor da 0.2 | feito | orquestrador | D-150 (delegadas: DD-10 A, DD-13 A; resto padrão) |
+| R0-03 | Prancha de estilo de Brasa-Velha | em andamento | orquestrador |  |
 | R0-04 | Notas da conferência na arquitetura | feito | orquestrador |  |
-| R1-01 | Save 8 | livre | etrava-codigo |  |
+| R1-01 | Save 8 | em andamento | etrava-codigo | onda R1-a |
 | R1-02 | Vocabulário e dados do mundo | livre | etrava-codigo |  |
 | R1-03 | Lugar conhecido | livre | etrava-codigo |  |
 | R1-04 | Agendas por lugar | livre | etrava-codigo |  |
@@ -101,7 +101,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-08 | Mapa da região | livre | etrava-codigo |  |
 | R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
-| R1-11 | `recarregar` (conteúdo sem reiniciar) | livre | etrava-codigo |  |
+| R1-11 | `recarregar` (conteúdo sem reiniciar) | em andamento | etrava-codigo | onda R1-a |
 | R1-12 | Validador do mundo e dos capítulos | livre | etrava-codigo |  |
 | R2-01 | Rampas da cidade e o STYLE da cultura | livre | etrava-arte |  |
 | R2-02 | O kit de construção da cidade (e duas casas) | livre | etrava-arte |  |
@@ -118,7 +118,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R3-05 | Ir com a caravana | livre | etrava-codigo |  |
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | livre | etrava-codigo |  |
 | R3-07 | Cliente: caravanas na tela | livre | etrava-codigo |  |
-| R4-01 | `gradlew lutas`: a linha de base do MVP | livre | etrava-codigo | pode andar já no R1 |
+| R4-01 | `gradlew lutas`: a linha de base do MVP | em andamento | etrava-codigo | onda R1-a |
 | R4-02 | Vocabulário do grupo | livre | etrava-codigo |  |
 | R4-03 | Seguir o jogador | livre | etrava-codigo |  |
 | R4-04a | Combate com lados: alvo por inimigo | livre | etrava-codigo | sem mudar resultado |

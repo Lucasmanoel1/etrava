@@ -1181,3 +1181,26 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **R0 feito em parte:** R0-01 (5 saves de exemplo: esquema 6 dia 12 e dia 31 com epílogo, da `v0.1.5`; esquema 7 dias 3, 15, 31) e R0-04 (notas na arquitetura). Falta: DD-10 e DD-13 ([trava]) e a prancha (R0-03, depende do DD-10).
 - **Processo:** sem o Fable, o planejamento foi partido em etapas e subagentes Opus (conferência em 3 leituras; cartões do R2 e do R3/R4 escritos por cópias do orquestrador e revisados: as ondas R3-c e R4-b tinham arquivo em comum e foram separadas).
 - **Alternativa descartada:** escrever os cartões de R5 a R8 já — dependem do portão visual e das respostas do diretor.
+
+## D-150 — Decisões do diretor da 0.2 (R0-02)
+- **Data:** 2026-11-21
+- **Decisão:** o diretor delegou as decisões ("pode ir tomando as decisões"). Respostas:
+
+| DD | Resposta | Como |
+|---|---|---|
+| DD-10 [trava] | **A** — Brasa-Velha: cidade das Terras de Ferrugem dentro de uma fundição morta, com entreposto dos Cantões | delegada ao orquestrador |
+| DD-11 | A — nome provisório | padrão do plano |
+| DD-12 | A — Vessa | padrão do plano |
+| DD-13 [trava] | **A** — quatro crianças na carroça de Avel; uma é Mina, em Brasa-Velha | delegada ao orquestrador |
+| DD-14 | A — Avel não é alcançado | padrão do plano |
+| DD-15 | A — Torek só pelos cobradores | padrão do plano |
+| DD-16 | A — epílogo por carta para quem saiu | padrão do plano |
+| DD-17 | A — pode sair antes do dia 30 | padrão do plano |
+| DD-18 | A — lugar só no mapa depois de ouvir falar | padrão do plano |
+| DD-19 | A — a companheira pode morrer (área letal, vulto) | padrão do plano |
+| DD-20 | A — Dreamina até 1.200 créditos | padrão do plano |
+| DD-21 | A — música nova livre | padrão do plano |
+
+- **Motivo:** DD-10 A é o lugar que a `NARRATIVA.md` §2 já desenha por inteiro (arcos, NPCs, notícias); trocar pediria reescrever a narrativa e parar R2 e R6. DD-13 A dá ao B2 um rastro de Avel sem alcançá-lo (coerente com DD-14) e não confirma nada de camada V2: as quatro crianças são um fato de camada A/V1, dito por gente, nunca verificado no Cap. II.
+- **Consequência:** a Mina volta ao R2-05 só como pessoa do R5 (a fatia segue com as quatro pessoas do cartão); nenhum marco para.
+- **Alternativa descartada:** C no DD-13 (adiar o B2) — tiraria o único arco que liga a cidade nova à história do protagonista.
