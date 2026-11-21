@@ -1113,3 +1113,16 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** a pedido do diretor, o que vem depois da Fase V foi planejado em `docs/expansao/` para execução por um orquestrador (Opus) com agentes menores. Versões: 0.1.5 Fundação (Fase P), 0.2 Estrada (R), 0.3 Segunda origem (F), 0.4 Sobrenatural (S), 0.5 Política (G). A versão com a arte e o áudio novos passa a se chamar 0.1.5, para não renumerar o roteiro do PRD §14.
 - **Escolhas de arquitetura que valem registrar:** fluxos de sorteio separados por arco e por sistema (conteúdo novo não muda o Capítulo I de uma semente); lugar conhecido por ouvir falar; viagem trecho a trecho com o mundo simulando; notícia que viaja com as caravanas; epílogo do Capítulo I como carta para quem saiu; gente grande (Torek) como arco de mundo, não como NPC; atlas por conjunto de região; teto de 255 cores com orçamento por cultura.
 - **Pendente:** as decisões de `docs/expansao/DECISOES-DO-DIRETOR.md`; a narrativa da 0.2 é proposta. Os cartões da Fase P e da 0.2 e os agentes não foram escritos (`QUADRO.md`).
+
+## D-143 — Fase P: plano e cartões; a arquitetura conferida contra o código
+- **Data:** 2026-11-20
+- **Decisão:** escritos `docs/expansao/fase-p/PLANO.md` e os 27 cartões de P0 a P3, e os agentes em `.claude/agents/etrava-*.md`. Valem os padrões do plano para DD-01 (0.1.5), DD-02 (créditos no menu e no fim do epílogo), DD-03 (D-063, D-069, D-073, D-074 aprovadas) e DD-04 (nenhuma troca de faixa) — "padrão do plano, sem resposta do diretor".
+- **Correções da `ARQUITETURA.md` §1 pelo código do dia:**
+  1. A P1 não se prova pelo `stateHash` do jogador automático: o `Bot` usa `java.util.Random` e o passo de cada quadro, então o estado final depende da máquina. O núcleo se prova pelas crônicas de referência; o cliente, por comparação pixel a pixel do roteiro de capturas `v8` antes e depois (`tools/revisao/comparar_capturas.py`), mais `at16`, `vt01` e `vt03`.
+  2. As crônicas de referência (§1.4) vêm para o começo da P1 (P1-00), com o gerador único de hoje, porque a P1 precisa delas; o P2-01 as regrava uma vez, de propósito, ao separar os fluxos.
+  3. A troca de rumores está em `Story`, não em `Simulation`: `knowledge.Rumores` sai de `Story`. O `Caderno` fica para quando a 0.2 precisar.
+  4. Fluxos acrescentados: `derrota` (horas desacordado), `trabalho` (fofoca do trabalho), `encontros:<area>` separado de `combate`.
+  5. Teto de linhas depois da P1: `EtravaGame` ≤ 800 (não 600) e `Simulation` ≤ 600 — o que sobra (HUD, balões, ciclo de vida) não tem dono melhor.
+  6. Créditos com regra no validador (VT-17): todo título CC BY do manifesto tem de estar em `content/creditos.yaml`.
+- **Motivo:** cartão escrito em cima de uma suposição errada sobre o código volta duas vezes (`ORQUESTRACAO.md` §6).
+- **Alternativa descartada:** tornar o `Bot` determinístico para usar o hash dele — é mudar comportamento do cliente dentro de uma fase que promete não mudar nada.

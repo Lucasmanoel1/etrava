@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-16. Nada da Fase E foi implementado.
+Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; cartões esperando o ok do diretor.**
 
 ## O que está escrito
 
@@ -12,14 +12,18 @@ Atualizado em 2026-11-16. Nada da Fase E foi implementado.
 | `DECISOES-DO-DIRETOR.md` | pronto |
 | `modelos/CARTAO.md`, `modelos/CONFERENCIA.md` | prontos |
 
-## O que faltou escrever (a sessão acabou antes)
+## O que já foi escrito para executar
 
-O orquestrador escreve, nesta ordem, seguindo `modelos/CARTAO.md`:
+| Item | Estado |
+|---|---|
+| `fase-p/PLANO.md` (escopo, conferência da arquitetura contra o código, ondas, PT-01 a PT-08, ordem de corte) | pronto (2026-11-20), **a aprovar** |
+| `fase-p/P0.md` a `P3.md` (27 cartões) | prontos, **a aprovar** |
+| Agentes em `.claude/agents/etrava-*.md` (código, conteúdo, arte, mapa, mecânico, verificador; o orquestrador é a sessão principal) | prontos |
 
-1. **`fase-p/PLANO.md` e os cartões de P0 a P3.** A lista do que cada marco entrega está em `ROTEIRO.md` §3; o contrato técnico, em `ARQUITETURA.md` §1.1 a §1.7 (uma seção por cartão, quase direto).
-2. **`v0.2/PLANO.md`** (escopo, testes ET-01 a ET-16, orçamentos, ordem de corte) e os cartões de R0 a R8. Marcos em `ROTEIRO.md` §4; contratos em `ARQUITETURA.md` §2 a §6 e §11; conteúdo em `NARRATIVA.md` §2.
-3. **Os agentes** em `.claude/agents/etrava-*.md` (sete papéis, modelo e limites em `ORQUESTRACAO.md` §1).
-4. `v0.3/PLANO.md`, `v0.4/PLANO.md`, `v0.5/PLANO.md`, `v0.6-a-v1.0.md`: só ao abrir cada versão.
+## O que falta escrever
+
+1. **`v0.2/PLANO.md`** (escopo, testes ET-01 a ET-16, orçamentos, ordem de corte) e os cartões de R0 a R8 — ao fim da Fase P, depois de conferir `ARQUITETURA.md` §2 a §6 contra o código partido. Marcos em `ROTEIRO.md` §4; conteúdo em `NARRATIVA.md` §2.
+2. `v0.3/PLANO.md`, `v0.4/PLANO.md`, `v0.5/PLANO.md`, `v0.6-a-v1.0.md`: só ao abrir cada versão.
 
 ### Testes de aceitação da 0.2 (resumo, para o `v0.2/PLANO.md`)
 | ID | Critério |
@@ -43,8 +47,35 @@ O orquestrador escreve, nesta ordem, seguindo `modelos/CARTAO.md`:
 
 ## Cartões
 
-| Cartão | Estado | Agente | Observação |
-|---|---|---|---|
-| (nenhum cartão escrito ainda) | | | |
+| Cartão | Título | Estado | Agente | Observação |
+|---|---|---|---|---|
+| P0-02 | Créditos: dado e regra VT-17 | livre | etrava-codigo |  |
+| P0-03 | Tela de créditos | livre | etrava-codigo | depende do P0-02 na junção |
+| P0-04 | `tp` que não falha calado | livre | etrava-codigo |  |
+| P0-05 | Folga do VT-03 na grama | livre | orquestrador |  |
+| P0-01 | Versão 0.1.5 | livre | etrava-mecanico | último do P0 |
+| P1-00 | Crônicas de referência | livre | etrava-codigo |  |
+| P1-00b | Comparador de capturas e base "antes" | livre | etrava-codigo |  |
+| P1-01 | `Contexto` + `ComandosDeConsole` | livre | etrava-codigo |  |
+| P1-02 | `Automatico` | livre | etrava-codigo |  |
+| P1-03 | `Apresentador` | livre | etrava-codigo |  |
+| P1-04 | `Som` | livre | etrava-codigo |  |
+| P1-05 | `Atores` | livre | etrava-codigo |  |
+| P1-06 | `Entrada` | livre | etrava-codigo |  |
+| P1-07 | `AcoesDoJogador` | livre | etrava-codigo |  |
+| P1-08 | `TrocaDeArea` | livre | etrava-codigo |  |
+| P1-09 | `Avanco` | livre | etrava-codigo |  |
+| P1-10 | `Agendas` | livre | etrava-codigo |  |
+| P1-11 | `Rumores` | livre | etrava-codigo |  |
+| P1-12 | `Sessao` | livre | etrava-codigo |  |
+| P2-01 | Fluxos de sorteio | livre | etrava-codigo | regrava as crônicas |
+| P2-02 | Save 7 | livre | etrava-codigo |  |
+| P2-03 | Teste de independência | livre | etrava-codigo |  |
+| P2-04 | `visitar tudo` + fumaça | livre | etrava-codigo |  |
+| P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
+| P2-06 | Conteúdo em pastas | livre | etrava-codigo |  |
+| P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
+| P3-02 | `gradlew relatorio` | livre | etrava-codigo |  |
+| P3-03 | `gradlew desfechos` | livre | etrava-codigo |  |
 
 Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.

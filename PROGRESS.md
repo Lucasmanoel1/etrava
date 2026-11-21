@@ -1,12 +1,25 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-16
+Última atualização: 2026-11-20
 
 ## Estado atual
-- **Fase atual:** **V — revisão visual** (D-084). Documentos em `docs/visual/`.
-- **Marco atual:** **V8 — Acabamento e entrega** (`docs/visual/V8.md`), o último da fase. V7 aprovado pelo diretor em 2026-11-16 ("continue").
-- **Status:** **Fase V aprovada pelo diretor em 2026-11-16** ("ficou perfeito, jogo finalizado por enquanto"). Próxima: **Fase E — expansão**, só planejada: `docs/expansao/` (ler `README.md` e `QUADRO.md`). Nada da Fase E foi implementado.
-- MVP: M0 a M7 concluídos; M8 com o trabalho de máquina concluído e a aprovação humana pendente (seção "Fechamento do M8", abaixo). As pendências do M8 não bloqueiam a Fase V.
+- **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
+- **Marco atual:** **Fase P (0.1.5 Fundação) — planejamento.** Plano e cartões escritos em 2026-11-20 (`docs/expansao/fase-p/`, D-143). **Parado esperando o ok do diretor** para despachar a primeira onda (P0-a: P0-02, P0-03, P0-04).
+- **Próximo passo depois do ok:** onda P0-a (três agentes `etrava-codigo` em cópias isoladas) e P0-05 pelo orquestrador; depois P0-01, parada do P0.
+- Fase V aprovada em 2026-11-16. MVP: M0 a M7 concluídos; M8 com aprovação humana pendente (seção "Fechamento do M8").
+- `gradlew build` verde em 2026-11-20 (commit `8191a6f`), validador sem avisos.
+
+## Fase P — o que foi planejado (2026-11-20)
+- `fase-p/PLANO.md`: escopo, **conferência da arquitetura contra o código** (7 diferenças, corrigidas no plano), 4 marcos, ondas, testes PT-01 a PT-08, orçamento, ordem de corte, riscos.
+- Cartões: `P0.md` (5: créditos com regra VT-17 no validador, tela de créditos, `tp` da captura, folga do VT-03, versão), `P1.md` (13: crônicas de referência, comparador de capturas, 6 extrações do `EtravaGame`, 5 da `Simulation`/`Story`), `P2.md` (6: fluxos, save 7, independência, fumaça, `verificar`, conteúdo em pastas), `P3.md` (3: `roteiro`, `relatorio`, `desfechos`).
+- Agentes: `.claude/agents/etrava-{codigo,conteudo,arte,mapa,mecanico,verificador}.md`.
+- DD-01 a DD-04 seguem o padrão do plano (D-143).
+
+**A aprovar:**
+1. Os cartões da Fase P (sobretudo a troca de prova da P1: crônicas de referência + capturas idênticas, no lugar do hash do jogador automático — D-143 item 1).
+2. DD-01 a DD-04 (padrões: 0.1.5; créditos no menu e no fim do epílogo; propostas do M7 aprovadas; nenhuma faixa trocada). O crédito de criação diz só "Lucas": complete se quiser.
+
+**Não testado:** nada foi implementado; os números de linha dos cartões são do commit `8191a6f`.
 
 ## Fase V — visão rápida
 | Marco | Nome | Situação |
