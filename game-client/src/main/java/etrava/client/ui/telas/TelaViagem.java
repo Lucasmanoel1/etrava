@@ -60,7 +60,7 @@ public final class TelaViagem {
     /** Segundos entre uma linha da estrada e a seguinte; hora sem linha anda mais depressa. */
     private static final float PASSO_LINHA = 0.9f, PASSO_HORA = 0.2f, SEGURA_FIM = 1.4f, FADE = 0.6f;
     private static final int LINHAS_VISIVEIS = 8;
-    private static final float ESCURO = 0.9f;
+    private static final float ESCURO = 0.96f;
 
     private final Ui ui;
     private final Tema tema;

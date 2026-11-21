@@ -1,0 +1,29 @@
+# R1-07 — a tela de viagem, antes da máquina de viagem (R1-05): o comando "viagem" do console injeta os eventos.
+# Os destinos com ID:HORAS:PORHORA:NOITE[:Nome] são de mentira, só da captura (o risco sai do mesmo cálculo da tela).
+# gradlew :game-client:captures -Proteiro=r1 [-Pso=viagem_painel,viagem_estrada]
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - nome: viagem_painel
+    tela: viagem_painel
+    area: estrada
+    tamanhos: [[1280, 720], [1920, 1080]]
+    cmds:
+      - "hora 17"
+      - "viagem oferta posto_encruzilhada:4:0.01:3 pedagio_do_vau:6:0.005:2:Pedágio_do_Vau brasa_velha:13:0.035:2.5:Brasa-Velha charneca:20:0.06:2:A_Charneca_Funda"
+  - nome: viagem_estrada
+    tela: viagem_estrada
+    area: estrada
+    tamanhos: [[1280, 720], [1920, 1080]]
+    quadros: 420
+    cmds:
+      - "hora 17"
+      - "viagem oferta brasa_velha:13:0.035:2.5:Brasa-Velha"
+      - "viagem passo 1 13 A poeira da estrada gruda na boca antes da primeira curva."
+      - "viagem passo 2 13"
+      - "viagem passo 3 13 Um carroceiro vem no sentido contrário e não levanta os olhos."
+      - "viagem passo 4 13"
+      - "viagem passo 5 13 Marcas de roda antigas, fundas, de quando passava mais gente."
+      - "viagem passo 6 13 Um poste de pedágio sem ninguém. A corrente está no chão."
+      - "viagem passo 7 13"
+      - "viagem passo 8 13 Escurece. Lá longe, um fogo que se apaga quando você olha."

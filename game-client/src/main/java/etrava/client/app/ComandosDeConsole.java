@@ -448,6 +448,57 @@ public final class ComandosDeConsole {
                 ctx.balloons.removeIf(b -> b[0].equals(p[1]));
                 ctx.balloons.add(new Object[] {p[1], line.trim().substring(line.trim().indexOf(p[1]) + p[1].length()).trim(), 60f});
                 return "";
+            case "viagem": { // R1-07 (depuração, capturas): a tela de viagem sem a máquina de viagem
+                // viagem oferta [ID ...]                        → TravelOffered pelo Apresentador (rotas do conteúdo)
+                // viagem oferta ID:HORAS:PORHORA:NOITE[:Nome_X] → painel com um destino de mentira (só captura)
+                // viagem passo FEITAS TOTAL [linha]             → TravelProgress
+                // viagem fim | viagem esc
+                if (p.length < 2) return "use: viagem oferta|passo|fim|esc";
+                switch (p[1]) {
+                    case "oferta" -> {
+                        List<String> ids = new ArrayList<>();
+                        List<etrava.client.ui.telas.TelaViagem.Destino> falsos = new ArrayList<>();
+                        for (int i = 2; i < p.length; i++) {
+                            String[] f = p[i].split(":");
+                            if (f.length < 4) {
+                                ids.add(p[i]);
+                                continue;
+                            }
+                            var lugar = ctx.content.locations().get(f[0]);
+                            String nome = lugar != null ? lugar.displayName() : f.length > 4 ? f[4].replace('_', ' ') : f[0];
+                            double horas = Double.parseDouble(f[1]);
+                            String risco = etrava.client.ui.telas.TelaViagem.chaveDeRisco(List.of(new etrava.client.ui.telas.TelaViagem.Perna(
+                                    horas, Double.parseDouble(f[2]), Double.parseDouble(f[3]))));
+                            falsos.add(new etrava.client.ui.telas.TelaViagem.Destino(f[0], nome, horas, risco));
+                        }
+                        if (!falsos.isEmpty()) ctx.apres.viagem().oferecer(falsos);
+                        else {
+                            if (ids.isEmpty()) ids.addAll(ctx.content.locations().keySet());
+                            ctx.apres.aplicar(List.of(new SimEvent.TravelOffered(v.areaId() + "/saida", ids)));
+                        }
+                    }
+                    case "passo" -> {
+                        if (p.length < 4) return "use: viagem passo FEITAS TOTAL [linha]";
+                        String resto = p.length > 4 ? line.trim().split("\\s+", 5)[4] : null;
+                        double feitas = Double.parseDouble(p[2]);
+                        // sem a máquina o relógio não anda: a tela recebe o relógio de quando a hora acabaria
+                        var agora = new etrava.sim.time.GameClock(v.clock().ticksPerDay());
+                        agora.setTick(v.clock().tick() + Math.round(feitas * v.clock().ticksPerHour()));
+                        ctx.apres.viagem().andar(new SimEvent.TravelProgress(0, feitas, Double.parseDouble(p[3]), resto), agora);
+                    }
+                    case "fim" -> {
+                        var area = ctx.content.areaEntry(v.areaId());
+                        ctx.apres.aplicar(List.of(new SimEvent.TravelEnded(area != null ? area.location() : null, false)));
+                    }
+                    case "esc" -> {
+                        return ctx.apres.escViagem() ? "" : "nada de viagem na tela";
+                    }
+                    default -> {
+                        return "use: viagem oferta|passo|fim|esc";
+                    }
+                }
+                return "";
+            }
             case "cursor": // depuração (V7): o cursor atual e se o mouse está sobre a interface
                 return ctx.hud.ui().cursorAtual() + (acoes.overInterface() ? " (sobre a interface)" : "");
             case "sair":
