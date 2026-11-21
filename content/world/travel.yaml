@@ -1,0 +1,10 @@
+# Números da viagem (ARQUITETURA §2.3). Campo ausente = o padrão.
+#   loadFactor:          a viagem dura isso vezes mais com o personagem sobrecarregado
+#   nightFactor:         a viagem dura isso vezes mais à noite
+#   awakeHoursLimit:     mais que isso de horas acordado na estrada e se chega exausto
+#   exhaustedStaminaCut: exausto perde esta fração do fôlego máximo até dormir
+
+loadFactor: 1.25
+nightFactor: 1.2
+awakeHoursLimit: 16
+exhaustedStaminaCut: 0.3

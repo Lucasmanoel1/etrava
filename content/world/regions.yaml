@@ -1,0 +1,10 @@
+# Regiões do mundo (ARQUITETURA §2.1). Uma região é o mapa grande onde ficam os lugares.
+#   civilization: civilização a que a região pertence
+#   art:          conjunto de arte da região
+#   map:          ilustração do mapa da região (ID de asset)
+
+- id: ferrugem_interior
+  name: Interior das Terras de Ferrugem
+  civilization: terras_ferrugem
+  art: ferrugem
+  map: ilustracao.mapa

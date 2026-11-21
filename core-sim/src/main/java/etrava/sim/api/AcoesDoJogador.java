@@ -184,6 +184,7 @@ final class AcoesDoJogador {
                 }
             }
             case Command.EnterArea e -> motor.enterArea(e.areaId(), e.spawn(), events);
+            case Command.Travel tr -> { /* R1-05: viagem */ }
         }
         return false;
     }

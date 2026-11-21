@@ -58,8 +58,24 @@ public final class Rules {
             case "reputation" -> new Condition.Reputation(text(v, "faction"), integer(v, "min"), integer(v, "max"));
             case "job" -> new Condition.Job(v.isTextual() ? v.asText() : text(v, "id"));
             case "here" -> new Condition.Here(v.isTextual() ? v.asText() : text(v, "area"));
+            case "location" -> location(v);
+            case "knowsPlace" -> new Condition.KnowsPlace(v.isTextual() ? v.asText() : text(v, "id"));
             default -> throw new IllegalArgumentException("condição desconhecida: '" + key + "'");
         };
+    }
+
+    /** {@code {location: pedra_mansa}}, {@code {location: {id: …}}} ou {@code {location: {comarca: …}}}. */
+    private static Condition location(JsonNode v) {
+        if (v.isTextual()) return new Condition.Location(text(v), null);
+        String id = optional(v, "id"), comarca = optional(v, "comarca");
+        if ((id == null) == (comarca == null))
+            throw new IllegalArgumentException("location precisa de 'id' ou de 'comarca' (só um): " + v);
+        return new Condition.Location(id, comarca);
+    }
+
+    private static String text(JsonNode v) {
+        if (v.asText().isBlank()) throw new IllegalArgumentException("valor vazio: " + v);
+        return v.asText();
     }
 
     private static List<Condition> conditions(JsonNode array) {
@@ -108,6 +124,8 @@ public final class Rules {
             case "startJob" -> new Effect.StartJob(v.isTextual() ? v.asText() : text(v, "id"));
             case "startTrade" -> new Effect.StartTrade(v.isTextual() ? v.asText() : text(v, "id"));
             case "encounter" -> new Effect.Encounter(v.isTextual() ? v.asText() : text(v, "id"));
+            case "npcSchedule" -> new Effect.NpcSchedule(text(v, "npc"), text(v, "set"));
+            case "travel" -> new Effect.Travel(text(v, "route"), optional(v, "to"));
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
     }
@@ -145,6 +163,11 @@ public final class Rules {
             case Effect.StartJob j -> root.putObject("startJob").put("id", j.id());
             case Effect.StartTrade t -> root.putObject("startTrade").put("id", t.id());
             case Effect.Encounter en -> root.putObject("encounter").put("id", en.id());
+            case Effect.NpcSchedule ns -> root.putObject("npcSchedule").put("npc", ns.npc()).put("set", ns.set());
+            case Effect.Travel tr -> {
+                ObjectNode n = root.putObject("travel").put("route", tr.route());
+                if (tr.to() != null) n.put("to", tr.to());
+            }
         }
         return root;
     }

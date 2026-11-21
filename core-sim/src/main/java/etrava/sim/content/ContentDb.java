@@ -23,6 +23,7 @@ public final class ContentDb {
     public static final String EPILOGUE_FILE = "epilogues/cap1.yaml";
     /** A única origem do MVP (PRD 8.4). */
     public static final String ORIGIN_FILE = "origins/pedra_mansa.yaml";
+    public static final String TRAVEL_FILE = "world/travel.yaml";
 
     /**
      * Entrada de areas/areas.yaml.
@@ -37,10 +38,11 @@ public final class ContentDb {
      * @param mapPos onde a área fica no mapa ilustrado, de 0 a 1 em cada eixo (RF-385)
      * @param music  faixa de música da área (ID de asset); ausente = a da exploração
      * @param ambience som ambiente da área; o cliente acrescenta {@code .dia}/{@code .noite} se existir
+     * @param location ID do lugar (content/world/locations.yaml) a que a área pertence
      */
     public record AreaEntry(String id, String name, String map, boolean dark, boolean lethal, List<Exit> exits,
             String wakeAt, String finder, boolean interior, String place, List<Double> mapPos, String music,
-            String ambience) {
+            String ambience, String location) {
         public List<Exit> exitList() { return exits != null ? exits : List.of(); }
         public String displayName() { return name != null ? name : id; }
     }
@@ -48,8 +50,10 @@ public final class ContentDb {
     /**
      * Saída de uma área: o ponto do mapa e para onde leva (área e ponto de chegada em {@code spawns}).
      * Com {@code when}, só leva enquanto a condição valer (o buraco que se abre, a porta trancada).
+     * Com {@code travel}, é uma saída de viagem: abre as rotas em vez de trocar de área.
      */
-    public record Exit(String spot, String to, String spawn, com.fasterxml.jackson.databind.JsonNode when) {
+    public record Exit(String spot, String to, String spawn, com.fasterxml.jackson.databind.JsonNode when,
+            boolean travel) {
         public etrava.sim.rules.Condition condition() { return etrava.sim.rules.Rules.condition(when); }
     }
 
@@ -74,6 +78,11 @@ public final class ContentDb {
     private final Map<String, EncounterDef> encounters = new LinkedHashMap<>();
     private SkillsDef skills = SkillsDef.EMPTY;
     private OriginDef origin = OriginDef.EMPTY;
+    private final Map<String, RegionDef> regions = new LinkedHashMap<>();
+    private final Map<String, LocationDef> locations = new LinkedHashMap<>();
+    private final Map<String, RouteDef> routes = new LinkedHashMap<>();
+    private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
+    private TravelDef travel = TravelDef.PADRAO;
     private final List<String> problems = new ArrayList<>();
 
     public static ContentDb load(Path contentDir) {
@@ -106,6 +115,7 @@ public final class ContentDb {
         db.loadNpcs(contentDir.resolve("npcs"));
         db.loadNarrative(contentDir);
         db.loadWorld(contentDir);
+        db.loadMap(contentDir);
         db.loadEconomy(contentDir);
         db.list(contentDir, "enemies", new TypeReference<List<EnemyDef>>() {}, EnemyDef::id, db.enemies, "inimigo");
         db.list(contentDir, "encounters", new TypeReference<List<EncounterDef>>() {}, EncounterDef::id,
@@ -193,6 +203,24 @@ public final class ContentDb {
                 epilogue = EpilogueDef.parse(YAML.readTree(epilogueFile.toFile()));
             } catch (Exception e) {
                 problem(EPILOGUE_FILE, "não foi possível ler: " + e.getMessage());
+            }
+        }
+    }
+
+    /** Regiões, lugares, rotas, perigos e números da viagem (content/world/). Arquivo ausente = lista vazia. */
+    private void loadMap(Path contentDir) {
+        list(contentDir, "world/regions", new TypeReference<List<RegionDef>>() {}, RegionDef::id, regions, "região");
+        list(contentDir, "world/locations", new TypeReference<List<LocationDef>>() {}, LocationDef::id, locations,
+                "lugar");
+        list(contentDir, "world/routes", new TypeReference<List<RouteDef>>() {}, RouteDef::id, routes, "rota");
+        list(contentDir, "world/dangers", new TypeReference<List<DangerDef>>() {}, DangerDef::id, dangers, "perigo");
+        Path travelFile = contentDir.resolve(TRAVEL_FILE);
+        if (Files.exists(travelFile)) {
+            try {
+                TravelDef lido = YAML.readValue(travelFile.toFile(), TravelDef.class);
+                if (lido != null) travel = lido;
+            } catch (Exception e) {
+                problem(TRAVEL_FILE, "não foi possível ler: " + e.getMessage());
             }
         }
     }
@@ -321,6 +349,16 @@ public final class ContentDb {
     public Map<String, EnemyDef> enemies() { return enemies; }
     /** Encontros por área (M6). */
     public Map<String, EncounterDef> encounters() { return encounters; }
+    /** Regiões do mundo (content/world/regions). */
+    public Map<String, RegionDef> regions() { return regions; }
+    /** Lugares nomeados (content/world/locations). */
+    public Map<String, LocationDef> locations() { return locations; }
+    /** Rotas de viagem (content/world/routes). */
+    public Map<String, RouteDef> routes() { return routes; }
+    /** Perigos de estrada (content/world/dangers). */
+    public Map<String, DangerDef> dangers() { return dangers; }
+    /** Números da viagem (content/world/travel.yaml); o padrão se o arquivo faltar. */
+    public TravelDef travel() { return travel; }
     /** Áreas declaradas em areas.yaml (com ou sem mapa carregado). */
     public Map<String, AreaEntry> areaEntries() { return areaEntries; }
     /** Problemas encontrados durante o carregamento (arquivo: mensagem). */

@@ -62,7 +62,7 @@ public final class TrocaDeArea {
             String place = entry == null ? null : entry.place();
             if (place != null && !world.flag(Simulation.VISITED_PLACE + place)) {
                 world.flags.put(Simulation.VISITED_PLACE + place, true);
-                buffered.add(new SimEvent.PlaceDiscovered(place, areaId));
+                buffered.add(new SimEvent.PlaceDiscovered(entry.location(), areaId));
             }
         }
     }

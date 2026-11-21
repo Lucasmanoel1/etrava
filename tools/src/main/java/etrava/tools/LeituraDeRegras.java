@@ -94,6 +94,12 @@ public final class LeituraDeRegras {
             }
             case Effect.StartTrade x -> "abre o comércio \"" + x.id() + "\" ao fim da conversa";
             case Effect.Encounter x -> "inicia o encontro \"" + x.id() + "\"";
+            case Effect.NpcSchedule x -> quem(x.npc(), db) + " passa a seguir a agenda \"" + x.set() + "\"";
+            case Effect.Travel x -> {
+                var r = db.routes().get(x.route());
+                yield "o jogador viaja pela rota \"" + (r != null && r.name() != null ? r.name() : x.route()) + "\""
+                        + (x.to() != null ? " até " + lugar(x.to(), db) : "");
+            }
         };
     }
 
@@ -148,7 +154,15 @@ public final class LeituraDeRegras {
                 yield "o trabalho \"" + (j != null ? j.name() : x.id()) + "\" pode começar agora";
             }
             case Condition.Here x -> "o jogador está em " + area(x.area(), db);
+            case Condition.Location x -> x.id() != null ? "o jogador está em " + lugar(x.id(), db)
+                    : "o jogador está na comarca \"" + x.comarca() + "\"";
+            case Condition.KnowsPlace x -> "o jogador conhece " + lugar(x.id(), db);
         };
+    }
+
+    private static String lugar(String id, ContentDb db) {
+        var l = db.locations().get(id);
+        return l != null ? l.displayName() : id;
     }
 
     private static String tempo(Condition.Time t) {

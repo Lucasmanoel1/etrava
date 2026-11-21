@@ -57,7 +57,10 @@ public final class Apresentador {
                     ctx.audio.sfx("sfx.porta", 0.7f, 1f);
                     acoes.autosave();
                 }
-                case SimEvent.PlaceDiscovered p -> showNotice(ctx.texts.get("lugar.novo", p.place()));
+                case SimEvent.PlaceDiscovered p -> {
+                    var lugar = p.location() == null ? null : ctx.content.locations().get(p.location());
+                    if (lugar != null) showNotice(ctx.texts.get("lugar.novo", lugar.displayName()));
+                }
                 case SimEvent.PropChanged p -> {
                     if ("arvore_nalia".equals(p.key()) && "viva".equals(p.state())) ctx.audio.sfx("sfx.fenomeno.arvore");
                 }

@@ -1,0 +1,20 @@
+# Lugares nomeados (ARQUITETURA §2.1, PLANO v0.2 §2.2). Cada área de areas/areas.yaml aponta
+# para um lugar pelo campo `location`.
+#   region:  região em que o lugar fica (world/regions.yaml)
+#   mapPos:  onde o lugar fica no mapa da região (0 a 1 em x e y)
+#   comarca: grupo de lugares vizinhos
+#   known:   start (conhecido desde o início) ou lista de fatos: saber qualquer um revela o lugar
+
+- id: pedra_mansa
+  name: Pedra-Mansa
+  region: ferrugem_interior
+  mapPos: [0.23, 0.43]
+  comarca: pedra_mansa
+  known: start
+
+- id: posto_encruzilhada
+  name: Posto da Encruzilhada
+  region: ferrugem_interior
+  mapPos: [0.78, 0.30]
+  comarca: pedra_mansa
+  known: start

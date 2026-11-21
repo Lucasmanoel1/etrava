@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.JsonNode;
 import etrava.sim.rules.Condition;
 import etrava.sim.rules.Rules;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Predicate;
 
 /**
@@ -21,10 +23,15 @@ import java.util.function.Predicate;
  * @param relations laços com outros NPCs: mudam com quem ele troca rumores (RF-086)
  * @param faction   comunidade a que pertence; a reputação nela é a média das opiniões dos membros (RF-280)
  * @param about     uma linha para a aba Pessoas do caderno: quem o personagem acha que essa pessoa é
+ * @param schedules conjuntos de agenda com nome (opcional); {@code schedule} é o conjunto {@code padrao}
+ * @param scheduleStart conjunto de agenda em vigor no início; ausente = {@code padrao}
  */
 public record NpcDef(String id, String name, String layer, String sprite, String portrait, String dialogue,
         int opinion, List<String> knows, List<Block> schedule, String status, List<Relation> relations,
-        String faction, String about) {
+        String faction, String about, Map<String, List<Block>> schedules, String scheduleStart) {
+
+    /** Nome do conjunto de agenda que a lista {@code schedule:} define. */
+    public static final String DEFAULT_SCHEDULE = "padrao";
 
     public static final List<String> STATUSES = List.of("present", "away", "departed", "dead");
     public static final List<String> RELATION_KINDS = List.of("familia", "amizade", "rivalidade");
@@ -80,6 +87,17 @@ public record NpcDef(String id, String name, String layer, String sprite, String
     }
 
     public List<Block> blocks() { return schedule != null ? schedule : List.of(); }
+
+    /** Conjunto de agenda inicial: {@code scheduleStart}, ou {@code padrao}. */
+    public String initialScheduleSet() { return scheduleStart != null ? scheduleStart : DEFAULT_SCHEDULE; }
+
+    /** Todos os conjuntos de agenda, em ordem: {@code padrao} (a lista {@code schedule:}) e depois os de {@code schedules:}. */
+    public Map<String, List<Block>> scheduleSets() {
+        Map<String, List<Block>> sets = new LinkedHashMap<>();
+        if (schedule != null) sets.put(DEFAULT_SCHEDULE, schedule);
+        if (schedules != null) schedules.forEach((k, v) -> sets.put(k, v != null ? v : List.of()));
+        return sets;
+    }
     public List<String> knowsList() { return knows != null ? knows : List.of(); }
     public String portraitId() { return portrait != null ? portrait : "retrato." + id; }
     public String displayName() { return name != null ? name : id; }
