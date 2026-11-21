@@ -8,6 +8,8 @@ Cada seção diz: **o problema**, **o dado**, **o código**, **o save**, **o val
 
 Estado do código em 2026-11-16: `core-sim` 7.300 linhas (pacotes `api`, `combat`, `content`, `economy`, `nav`, `rng`, `rules`, `save`, `story`, `time`, `validation`, `world`); `game-client` 11.400 linhas; save no esquema 6.
 
+**Atualização de 2026-11-21 (fim da Fase P):** save no esquema 7 (`rngStreams`, fluxos de sorteio em `rng/Fluxos`); `Simulation` partida em `api.AcoesDoJogador`, `api.MotorDaSimulacao`, `world.TrocaDeArea`, `time.Avanco`, `npc.Agendas`, `knowledge.Rumores`; cliente partido em `client.app` (`Contexto`, `ComandosDeConsole`, `Sessao`, `Entrada`, `Atores`, `Apresentador`, `Automatico`, `Som`); listas de conteúdo em arquivo ou pasta; `gradlew verificar`, `roteiro`, `relatorio`, `desfechos`.
+
 ---
 
 ## 1. Fundação (Fase P)
@@ -100,6 +102,8 @@ Listas únicas viram pasta **ou** arquivo, à escolha: `content/facts.yaml` **e*
 ---
 
 ## 2. Mundo em regiões, lugares e rotas (0.2)
+
+> **Conferido contra o código em 2026-11-21: onde divergir, vale `v0.2/PLANO.md` §2.2 (e §2.1 para o save).**
 
 ### 2.1 O dado
 A SPEC previa `content/world/`; ele não existe. Nasce agora.
@@ -199,6 +203,8 @@ Efeito novo `npcSchedule: {npc: vessa, set: brasa_velha}`. `schedule:` como list
 
 ## 3. Caravanas e economia de rota (0.2)
 
+> **Conferido contra o código em 2026-11-21: onde divergir, vale `v0.2/PLANO.md` §2.4.**
+
 ### 3.1 O dado
 ```yaml
 # content/world/caravans.yaml
@@ -261,6 +267,8 @@ Com `k = 1,2` para `sal`: duas caravanas roubadas seguidas e o sal medicinal dob
 
 ## 4. Capítulos (0.2)
 
+> **Conferido contra o código em 2026-11-21: onde divergir, vale `v0.2/PLANO.md` §2.3.**
+
 ### 4.1 O dado
 ```yaml
 # content/chapters.yaml
@@ -294,6 +302,8 @@ A partir do Capítulo II não há epílogo de fim: a cada 30 dias o mundo fecha 
 ---
 
 ## 5. Grupo e companheira (0.2)
+
+> **Conferido contra o código em 2026-11-21: onde divergir, vale `v0.2/PLANO.md` §2.5.**
 
 ### 5.1 O dado
 ```yaml
@@ -355,6 +365,8 @@ Ela é um ator como os outros (sprite, camadas, animações de luta do papel `sa
 ---
 
 ## 6. Presenças: gente grande que o jogador não vê (0.2 em diante)
+
+> **Conferido contra o código em 2026-11-21: onde divergir, vale `v0.2/PLANO.md` §2.5 (A8, A9).**
 
 Torek Vann, Ramil Dorsa, Mara Voss e os outros motores do mundo **não são NPCs** enquanto o jogador não puder estar na sala deles. São **arcos de mundo** (o motor que já roda E1 a E5) com três saídas visíveis:
 
@@ -537,13 +549,16 @@ Se um dia faltar cor: dois bytes por pixel só para os conjuntos de região (o `
 
 ## 13. Save: caminho das versões
 
+> **Renumerado em 2026-11-21:** o esquema 7 foi usado pela Fase P; a 0.2 é o 8.
+
 | Esquema | Versão | Entra |
 |---|---|---|
-| 6 | 0.1.0–0.1.5 | (hoje) |
-| 7 | 0.1.5 (P2) → 0.2 | `rngStreams`; depois `journey`, `caravans`, `party`, `allies`, `chapter`/`playerChapter`, `epilogues`, `priceMods` por lugar, `npcScheduleSet` |
-| 8 | 0.3 | `origin` por partida, `crowds` (nada: não se salva), `news` em trânsito, moedas |
-| 9 | 0.4 | `afflictions`, práticas conhecidas |
-| 10 | 0.5 | recursos de facção, arcos gerados com parâmetro, sucessão |
+| 6 | 0.1.0–0.1.5 | (o que foi distribuído) |
+| 7 | Fase P (P2) | `rngStreams` |
+| 8 | 0.2 | `journey`, `caravans`, `party`, `allies`, `chapter`/`playerChapter`, `epilogues`, `pendingLetters`, `priceMods` por lugar, `npcScheduleSet`, alvo de inimigo (um esquema só para a versão inteira; campos com padrão quando ausentes — `v0.2/PLANO.md` G1) |
+| 9 | 0.3 | `origin` por partida, `crowds` (nada: não se salva), `news` em trânsito, moedas |
+| 10 | 0.4 | `afflictions`, práticas conhecidas |
+| 11 | 0.5 | recursos de facção, arcos gerados com parâmetro, sucessão |
 
 Regras de sempre: migração em cadeia, uma por versão; save de versão mais nova é recusado com mensagem; **todo marco que mexe no save entrega um save de exemplo da versão anterior em `core-sim/src/test/resources/saves/` e o teste que o carrega.** A 0.1.5 guarda três saves do esquema 6 (dia 3, dia 15, dia 31 com epílogo) para servirem de teste para sempre.
 
