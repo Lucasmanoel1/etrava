@@ -67,7 +67,7 @@ public final class Simulation {
     /** Distância de um ponto de saída que leva a outra área. */
     public static final double EXIT_RANGE = 0.9;
     /** Flags que marcam as áreas e os lugares nomeados por onde o personagem já passou (RF-007). */
-    public static final String VISITED = "visitou.", VISITED_PLACE = "visitou.lugar.";
+    public static final String VISITED = "visitou.";
 
     private final ContentDb content;
     private final World world;

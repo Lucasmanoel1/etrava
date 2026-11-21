@@ -1,0 +1,9 @@
+# Fato só de teste (R1-03): saber dele põe o lugar `remoto` no mapa.
+- id: remoto_existe
+  layer: V0
+  truth: true
+  spread: none
+  tags: [teste]
+  versions:
+    - {id: base, text: "Há um lugar remoto além da estrada."}
+    - {id: outra, text: "Dizem que existe um lugar remoto, longe daqui."}

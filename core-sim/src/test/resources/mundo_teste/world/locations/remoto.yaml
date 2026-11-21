@@ -1,0 +1,7 @@
+# Lugar só de teste (R1-03, LugarConhecidoTest): ninguém começa sabendo dele.
+- id: remoto
+  name: Lugar Remoto
+  region: ferrugem_interior
+  mapPos: [0.5, 0.9]
+  comarca: remota
+  known: [remoto_existe]

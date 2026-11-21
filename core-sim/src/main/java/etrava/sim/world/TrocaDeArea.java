@@ -43,6 +43,7 @@ public final class TrocaDeArea {
         this.combat = combat;
         this.buffered = buffered;
         this.apoio = apoio;
+        world.lugares = new Lugares(content, world);
     }
 
     public AreaDef area() { return area; }
@@ -55,15 +56,13 @@ public final class TrocaDeArea {
         this.nav = def.buildNavGrid(content.props());
         world.areaId = areaId;
         world.player.areaId = areaId;
-        // primeira vez num lugar nomeado: vai para o caderno e para o mapa (RF-007)
-        if (!world.flag(Simulation.VISITED + areaId)) {
-            world.flags.put(Simulation.VISITED + areaId, true);
-            ContentDb.AreaEntry entry = content.areaEntry(areaId);
-            String place = entry == null ? null : entry.place();
-            if (place != null && !world.flag(Simulation.VISITED_PLACE + place)) {
-                world.flags.put(Simulation.VISITED_PLACE + place, true);
-                buffered.add(new SimEvent.PlaceDiscovered(entry.location(), areaId));
-            }
+        // primeira vez num lugar: vai para o caderno e para o mapa (RF-007), uma vez por lugar
+        if (!world.flag(Simulation.VISITED + areaId)) world.flags.put(Simulation.VISITED + areaId, true);
+        ContentDb.AreaEntry entry = content.areaEntry(areaId);
+        String loc = entry == null ? null : entry.location();
+        if (loc != null && !world.flag(Lugares.VISITADO + loc)) {
+            world.flags.put(Lugares.VISITADO + loc, true);
+            buffered.add(new SimEvent.PlaceDiscovered(loc, areaId));
         }
     }
 

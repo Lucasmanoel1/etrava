@@ -97,7 +97,8 @@ public final class SaveGame {
     }, new Migration() {
         /**
          * 7 → 8 (R1-01): o epílogo único vira {@code epilogues.cap1}; a flag de fim do Cap. I dá
-         * {@code chapter: cap2} (a flag fica, porque o conteúdo a usa em condições). Os demais campos
+         * {@code chapter: cap2} (a flag fica, porque o conteúdo a usa em condições). R1-03: {@code visitou.lugar.<NomeTexto>}
+         * vira {@code visitou.local.<locId>}. Os demais campos
          * novos do 8 ficam ausentes e são lidos com o padrão.
          */
         @Override public int from() { return 7; }
@@ -108,6 +109,23 @@ public final class SaveGame {
                 epilogues.set(World.CAPITULO_INICIAL, linhas);
             if (state.path("flags").path(etrava.sim.api.Simulation.CHAPTER_ENDED).asBoolean())
                 state.put("chapter", "cap2");
+            // R1-03: a flag de primeira visita passa do texto do lugar ao id (visitou.local.<locId>)
+            Map<String, String> lugarDoTexto = Map.of(
+                    "Pedra-Mansa", "pedra_mansa",
+                    "Posto da Encruzilhada", "posto_encruzilhada",
+                    "O buraco no campo", "pedra_mansa");
+            if (state.path("flags") instanceof ObjectNode flags) {
+                List<String> nomes = new ArrayList<>();
+                flags.fieldNames().forEachRemaining(nomes::add);
+                for (String nome : nomes) {
+                    if (!nome.startsWith("visitou.lugar.")) continue;
+                    String loc = lugarDoTexto.get(nome.substring("visitou.lugar.".length()));
+                    if (loc == null) continue;
+                    boolean visitou = flags.path(nome).asBoolean();
+                    flags.remove(nome);
+                    if (visitou) flags.put("visitou.local." + loc, true);
+                }
+            }
         }
     });
 

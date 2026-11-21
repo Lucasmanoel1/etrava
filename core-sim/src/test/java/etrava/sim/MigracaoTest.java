@@ -4,10 +4,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import etrava.sim.api.Command;
+import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.content.ContentDb;
 import etrava.sim.rng.Fluxos;
 import etrava.sim.save.SaveGame;
+import etrava.sim.world.Lugares;
 import etrava.sim.world.World;
 import java.io.InputStream;
 import java.nio.file.Path;
@@ -164,5 +167,32 @@ class MigracaoTest {
         assertTrue(w.epilogues.isEmpty());
         assertTrue(w.epilogue.isEmpty());
         assertTrue(w.pendingLetters.isEmpty());
+    }
+
+    /** R1-03: as flags visitou.lugar.<NomeTexto> do 7 viram visitou.local.<locId>; nada é redescoberto. */
+    @ParameterizedTest
+    @ValueSource(strings = {"esquema6_dia12", "esquema7_dia3", "esquema7_dia15", "esquema7_dia31_epilogo"})
+    void flagsDeLugarVisitadoViramIdDoLugar(String nome) throws Exception {
+        Path antigo = Path.of("src/test/resources/saves/" + nome + ".json");
+        JsonNode flagsAntigas = entrada(antigo, "state.json").path("flags");
+        assertTrue(flagsAntigas.path("visitou.lugar.Pedra-Mansa").asBoolean(), "o save de exemplo visitou Pedra-Mansa");
+        assertTrue(flagsAntigas.path("visitou.lugar.Posto da Encruzilhada").asBoolean());
+
+        World w = SaveGame.read(antigo).world();
+        assertTrue(w.flag(Lugares.VISITADO + "pedra_mansa"));
+        assertTrue(w.flag(Lugares.VISITADO + "posto_encruzilhada"));
+        assertFalse(w.flags.keySet().stream().anyMatch(f -> f.startsWith("visitou.lugar.")),
+                "nenhuma flag de lugar por texto sobra: " + w.flags.keySet());
+        assertTrue(w.flag("visitou.vila"), "as flags por área ficam como estão");
+
+        // carregar e andar pelos lugares já visitados não anuncia nenhum deles de novo
+        Simulation sim = Simulation.fromWorld(content, w);
+        assertTrue(sim.stepPaused().stream().noneMatch(e -> e instanceof SimEvent.PlaceDiscovered));
+        for (String area : List.of("estrada", "vila", "estrada")) {
+            if (area.equals(sim.view().areaId())) continue;
+            sim.submit(new Command.EnterArea(area, null));
+            assertTrue(sim.step().stream().noneMatch(e -> e instanceof SimEvent.PlaceDiscovered), area);
+        }
+        assertTrue(sim.view().knownLocations().containsAll(List.of("pedra_mansa", "posto_encruzilhada")));
     }
 }
