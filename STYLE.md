@@ -154,3 +154,28 @@ Papel e tinta (PRD 10.1) até o V7: fundo `#D8CCB0`, tinta `#241C18`, destaques 
 ## 11. Referências internas
 
 Capturas da fatia nova: `docs/capturas/v1/` (antes × depois, dia, entardecer, noite, zoom 1 e 2; folhas de contato e GIFs). Linha de base: `docs/capturas/v0/`. Referências da Dreamina: `arte-bruta/referencias/` (fora do git).
+
+## 12. Terras de Ferrugem — a cidade (0.2)
+
+Brasa-Velha cresceu **dentro da casca de uma fundição morta**: vermelho-escuro embaixo (tijolo), frio em cima (chapa e lousa), chão preto (escória); o único quente vivo é a boca do forno aceso. Prancha aprovada: `docs/visual/ferrugem_cidade/` (D-151).
+
+| Material | Rampa | Onde |
+|---|---|---|
+| tijolo queimado | `tijolo` (nova) | paredes, empenas, a Velha; recozido e fuligem em `tijolo_queimado` (tons de `pele_escura`) |
+| chapa ondulada | `chapa` (nova) e `ferrugem` | telhados; ~2/3 ferrugem em placas remendadas, 1/3 chapa crua; `9A9E9E` só na crista das ondas |
+| lousa | `lousa` (nova) | telhados das casas de mais posses (Cadinho, prático) |
+| escória | `escoria` (nova) | chão da rua (`tile.escoria`), montes com horta |
+| ferro, trilho | `ferro`, `ferrugem` | esteios, escadas, cintas, paliçada de trilho |
+| cobre | tons de pele (`cobre` da prancha) e `azinhavre` (tons de `agua`) | só objeto pequeno (bacia, cadinho); área grande pede 2 cores próprias |
+| tábua, pano, sal | `madeira*`, `tecido_azul` (Cantões), `linho`, `fogo` | portas, sacada, o pano do entreposto, a boca do forno |
+
+**Silhueta.** Nenhuma casa é caixa com telhado: cada uma encosta num pedaço da fundição velha (arco de tijolo, empena alta quebrada, contraforte) e tem ao menos um acréscimo fora da caixa (puxado de chapa, escada de ferro externa, alpendre). Telhado de chapa **de uma água**, inclinado, com o caimento visível do ângulo do jogo; empena de tijolo; chaminés curtas. A **Velha** (18 m) fica acima de tudo, sem fumaça e sem luz, com saturação baixa (≤ 0,42): fuligem escorrendo do topo, tijolo nos tons baixos, uma ou duas cintas de ferro; não rouba o olho da brasa do forno de todos.
+
+**Não pode parecer Pedra-Mansa:** nada de colmo, enxaimel, meia-madeira nem reboco claro; nada de telhado claro sobre parede clara nem beiral grosso e arredondado.
+
+**Por que cada rampa nova (11 cores, teto 14):**
+- `tijolo` (4): é o material de maior área; `ferrugem` e `tecido_vermelho` acendem demais numa parede e se confundem com o telhado enferrujado; a pele é clara e rosada.
+- `lousa` (4): a `ardosia` é igual à `ferro`, e lousa e chapa sairiam da mesma cor; o roxo frio também afasta o telhado do colmo dourado.
+- `escoria` (2): só com cinzas, o chão de escória fica igual à chapa e à lousa; dois escuros oliva separam o chão do que está em cima.
+- `chapa` (1): a crista da onda precisa de um claro metálico acima de `7A808A`; o `A39A8A` é pedra.
+Nenhuma é mais saturada que `C47A48` (a maior, `82483A`, S ≈ 0,55). Texturas (Dreamina, só luminância): `tijolo.png`, `chapa.png`, `escoria.png` (`tools/dreamina/texturas_r2.sh`).
