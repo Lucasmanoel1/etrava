@@ -227,3 +227,20 @@ tasks.register<JavaExec>("relatorio") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// R4-01: lutas
+tasks.register<JavaExec>("lutas") {
+    group = "verification"
+    description = "Linha de base do combate: N lutas por configuração em build/relatorio/lutas.md. gradlew :tools:lutas [-Pconfig=padrao] [-Plutas=200]"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.Lutas")
+    workingDir = rootDir
+    args(
+        // gradleProperty, não findProperty: sem -Plutas, findProperty("lutas") acharia esta tarefa
+        "--config", providers.gradleProperty("config").getOrElse("padrao"),
+        "--lutas", providers.gradleProperty("lutas").getOrElse("200"),
+        "--saida", rootProject.file("build/relatorio/lutas.md").absolutePath
+    )
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
