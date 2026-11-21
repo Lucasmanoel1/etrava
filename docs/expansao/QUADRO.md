@@ -92,12 +92,12 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R0-03 | Prancha de estilo de Brasa-Velha | em andamento | orquestrador |  |
 | R0-04 | Notas da conferência na arquitetura | feito | orquestrador |  |
 | R1-01 | Save 8 | feito | etrava-codigo | migração 7→8; `chapter` só muda no R1-06 |
-| R1-02 | Vocabulário e dados do mundo | em andamento | etrava-codigo | onda R1-b |
-| R1-03 | Lugar conhecido | livre | etrava-codigo |  |
-| R1-04 | Agendas por lugar | livre | etrava-codigo |  |
+| R1-02 | Vocabulário e dados do mundo | feito | etrava-codigo |  |
+| R1-03 | Lugar conhecido | em andamento | etrava-codigo |  |
+| R1-04 | Agendas por lugar | feito | etrava-codigo |  |
 | R1-05 | Viagem | livre | etrava-codigo |  |
 | R1-06 | Capítulos | livre | etrava-codigo |  |
-| R1-07 | Tela de viagem | livre | etrava-codigo |  |
+| R1-07 | Tela de viagem | em andamento | etrava-codigo |  |
 | R1-08 | Mapa da região | livre | etrava-codigo |  |
 | R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
