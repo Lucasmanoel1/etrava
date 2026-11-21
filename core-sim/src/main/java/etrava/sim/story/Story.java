@@ -146,7 +146,7 @@ public final class Story {
                 }
                 yield found;
             }
-            case Condition.Chance ch -> world.rng.chance(ch.probability());
+            case Condition.Chance ch -> world.fluxos.de("dialogo").chance(ch.probability());
             case Condition.Has h -> (h.item() == null || economy.count(h.item()) >= h.qty())
                     && (h.money() == null || world.money >= h.money());
             case Condition.Skill sk -> {
