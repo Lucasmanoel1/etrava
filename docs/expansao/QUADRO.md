@@ -96,7 +96,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-03 | Lugar conhecido | feito | etrava-codigo | crônicas: só `hash:` (flag renomeada) |
 | R1-04 | Agendas por lugar | feito | etrava-codigo |  |
 | R1-05 | Viagem | em andamento | etrava-codigo |  |
-| R1-06 | Capítulos | em andamento | etrava-codigo |  |
+| R1-06 | Capítulos | feito | etrava-codigo | carta congelada no dia 30 (D-152) |
 | R1-07 | Tela de viagem | feito | etrava-codigo | pendente p/ R1-09: esconder o HUD na estrada; trocar destinos inventados da captura por reais |
 | R1-08 | Mapa da região | feito | etrava-codigo | papel em branco até a ilustração do R5 |
 | R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |

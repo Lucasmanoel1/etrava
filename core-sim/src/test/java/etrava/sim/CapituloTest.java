@@ -202,6 +202,8 @@ class CapituloTest {
         assertEquals(ChapterDef.CAP1, carta.get("capId"));
         assertEquals("taberneira", carta.get("fromNpc"));
         assertEquals(List.of("letterId", "capId", "fromNpc"), List.copyOf(carta.keySet()));
+        // D-152: o texto da carta fica congelado no dia 30, com os letter: da cópia
+        assertFalse(w.epilogues.getOrDefault(Avanco.CARTA_CAP1, List.of()).isEmpty(), "o texto da carta fica gravado");
     }
 
     @Test

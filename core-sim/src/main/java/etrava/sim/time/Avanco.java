@@ -122,6 +122,8 @@ public final class Avanco {
             buffered.add(new SimEvent.ChapterEnded(List.copyOf(world.epilogue)));
             return true;
         }
+        // o texto da carta é o mundo do dia 30, congelado aqui; o R3-06 só entrega (D-152)
+        world.epilogues.put(CARTA_CAP1, story.composeEpilogue(true));
         Map<String, String> carta = new LinkedHashMap<>();
         carta.put("letterId", CARTA_CAP1);
         carta.put("capId", cap.id());
