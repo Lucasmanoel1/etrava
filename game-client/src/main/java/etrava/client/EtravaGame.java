@@ -69,20 +69,20 @@ public final class EtravaGame extends ApplicationAdapter {
     private final etrava.client.app.AcoesDoJogo acoes = new etrava.client.app.AcoesDoJogo() {
         @Override public void chooseDialogue(int index) { EtravaGame.this.chooseDialogue(index); }
         @Override public void openPause() { EtravaGame.this.openPause(); }
-        @Override public List<MenuUi.Slot> saveSlots(boolean saving) { return EtravaGame.this.saveSlots(saving); }
-        @Override public String saveGame(String name) { return EtravaGame.this.saveGame(name); }
-        @Override public String loadGame(String name) { return EtravaGame.this.loadGame(name); }
+        @Override public List<MenuUi.Slot> saveSlots(boolean saving) { return sessao.saveSlots(saving); }
+        @Override public String saveGame(String name) { return sessao.saveGame(name); }
+        @Override public String loadGame(String name) { return sessao.loadGame(name); }
         @Override public String itemNames(List<String> ids) { return EtravaGame.this.itemNames(ids); }
         @Override public void handleEvents(List<SimEvent> events) { EtravaGame.this.handleEvents(events); }
         @Override public void capturePrevious(WorldView v) { atores.capturePrevious(v); }
         @Override public boolean overInterface() { return entrada.overInterface(); }
         @Override public MenuUi.Actions menuActions() { return new MenuActions(); }
-        @Override public Path savePath(String name) { return EtravaGame.this.savePath(name); }
-        @Override public void captureThumb() { EtravaGame.this.captureThumb(); }
-        @Override public void writeThumb(String name) { EtravaGame.this.writeThumb(name); }
+        @Override public Path savePath(String name) { return sessao.savePath(name); }
+        @Override public void captureThumb() { sessao.captureThumb(); }
+        @Override public void writeThumb(String name) { sessao.writeThumb(name); }
         @Override public void despausar() { ctx.paused = false; }
         @Override public void rebuildScene() { EtravaGame.this.rebuildScene(); }
-        @Override public void autosave() { EtravaGame.this.autosave(); }
+        @Override public void autosave() { sessao.autosave(); }
         @Override public void comecarEspera() { entrada.esperaT = 0.6f; }
         @Override public void pararAtaque() { entrada.attacking = false; }
         @Override public double[] posicao(String id) { return atores.posicao(id); }
@@ -112,20 +112,16 @@ public final class EtravaGame extends ApplicationAdapter {
     private BitmapFont menuOverlayFont;
     /** As opções pediram outro tamanho de texto: as telas são refeitas no começo do próximo quadro. */
     private boolean uiDirty;
-    /** Tempo real de jogo desta partida, em segundos (vai no cabeçalho do save). */
-    private double playedSeconds;
     private etrava.client.app.Automatico automatico;
 
-    private float accumulator;
     private int frame;
     private final InputMultiplexer gameInput = new InputMultiplexer();
-    private final Map<String, Texture> thumbs = new HashMap<>();
-    private Pixmap thumbPending;
+    /** A partida: a simulação atual (em {@code ctx.sim}), salvar, carregar, tempo jogado e acumulador de ticks. */
+    private final etrava.client.app.Sessao sessao = new etrava.client.app.Sessao(ctx, apres, entrada, this::rebuildScene, gameInput);
     private Settings settings;
     private etrava.client.audio.AudioPlayer audio;
     private Texture whitePx;
     private final float[] px = new float[2];
-    private int autosaveCount;
 
     public EtravaGame(LaunchOptions options) {
         this.options = options;
@@ -188,11 +184,11 @@ public final class EtravaGame extends ApplicationAdapter {
                 LOG.warn("Área '{}' não existe; abrindo '{}'", areaId, fallback);
                 areaId = fallback;
             }
-            startGame(Simulation.newGame(ctx.content, seed, areaId));
+            sessao.startGame(Simulation.newGame(ctx.content, seed, areaId));
             LOG.info("Novo jogo: semente={}, área={}", seed, areaId);
             if (ctx.console != null) for (String cmd : options.commands()) ctx.console.run(cmd);
         } else {
-            ctx.menu.showMain(!saveSlots(false).isEmpty());
+            ctx.menu.showMain(!sessao.saveSlots(false).isEmpty());
             Gdx.input.setInputProcessor(ctx.menuInput);
         }
     }
@@ -238,7 +234,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.ui.onToggleMark(f -> ctx.sim.submit(new Command.MarkFact(f, !ctx.sim.view().markedFacts().contains(f))));
         ctx.ui.onCommand(c -> ctx.sim.submit(c));
         ctx.ui.onLoad(name -> {
-            String result = loadGame(name);
+            String result = sessao.loadGame(name);
             showNotice(result);
             if (!ctx.sim.view().dead()) ctx.ui.closeDeath();
         });
@@ -263,29 +259,12 @@ public final class EtravaGame extends ApplicationAdapter {
             ctx.menu.showPause();
             ctx.menu.showOptions(ctx.menu::showPause);
         } else if (reopen) {
-            boolean canContinue = !saveSlots(false).isEmpty();
+            boolean canContinue = !sessao.saveSlots(false).isEmpty();
             ctx.menu.showMain(canContinue);
             ctx.menu.showOptions(() -> ctx.menu.showMain(canContinue));
         }
     }
 
-    /** Põe uma simulação em jogo (novo jogo ou carregado) e fecha os menus. */
-    private void startGame(Simulation s) {
-        ctx.sim = s;
-        playedSeconds = 0;
-        apres.strikes.clear();
-        rebuildScene();
-        entrada.lastDirX = entrada.lastDirY = 0;
-        ctx.paused = false;
-        entrada.attacking = false;
-        ctx.balloons.clear();
-        apres.floaters.clear();
-        ctx.ui.closeWindows();
-        ctx.ui.closeNotebook();
-        ctx.ui.closeDeath();
-        ctx.menu.close();
-        Gdx.input.setInputProcessor(gameInput);
-    }
 
     /** Vale as opções na hora (RF-383). */
     private void applySettings() {
@@ -307,67 +286,9 @@ public final class EtravaGame extends ApplicationAdapter {
 
     // ---------------------------------------------------------------- menus
 
-    /** Lista de saves para o menu: os três manuais, o rápido e os automáticos. */
-    private List<MenuUi.Slot> saveSlots(boolean saving) {
-        List<MenuUi.Slot> out = new ArrayList<>();
-        for (String name : MenuUi.slotNames(saving)) {
-            SaveGame.Meta meta = SaveGame.readMeta(savePath(name));
-            if (meta == null && !saving) continue;
-            String title = ctx.texts.get("slot." + name.replaceAll("_\\d", ""), name.replaceAll("\\D", ""));
-            String detail;
-            if (meta == null) {
-                detail = ctx.texts.get("slot.livre");
-            } else {
-                var area = ctx.content.areaEntry(meta.areaId());
-                String when = meta.savedAt().length() >= 16 ? meta.savedAt().substring(0, 16).replace('T', ' ') : meta.savedAt();
-                detail = ctx.texts.get("slot.detalhe", meta.day(), meta.time(), area != null ? area.displayName() : meta.areaId(), when);
-                if (meta.playedSeconds() >= 60) detail += " · " + ctx.texts.get("slot.tempo",
-                        meta.playedSeconds() / 3600, String.format("%02d", meta.playedSeconds() / 60 % 60));
-            }
-            out.add(new MenuUi.Slot(name, title, detail, thumbnail(name)));
-        }
-        return out;
-    }
-
-    private Texture thumbnail(String name) {
-        Texture old = thumbs.remove(name);
-        if (old != null) old.dispose();
-        Path file = UserDirs.saves().resolve(name + ".png");
-        if (!java.nio.file.Files.exists(file)) return null;
-        try {
-            Texture t = new Texture(new FileHandle(file.toFile()));
-            thumbs.put(name, t);
-            return t;
-        } catch (RuntimeException e) {
-            return null;
-        }
-    }
-
-    /** Guarda o quadro de agora, pequeno, para virar a miniatura do próximo save. */
-    private void captureThumb() {
-        if (thumbPending != null) thumbPending.dispose();
-        int w = Gdx.graphics.getBackBufferWidth(), h = Gdx.graphics.getBackBufferHeight();
-        Pixmap full = Pixmap.createFromFrameBuffer(0, 0, w, h);
-        thumbPending = new Pixmap(192, 108, Pixmap.Format.RGBA8888);
-        thumbPending.setFilter(Pixmap.Filter.BiLinear);
-        thumbPending.drawPixmap(full, 0, 0, w, h, 0, 0, 192, 108);
-        full.dispose();
-    }
-
-    private void writeThumb(String name) {
-        if (thumbPending == null) return;
-        try {
-            ByteBuffer pixels = thumbPending.getPixels();
-            for (int i = 3; i < 192 * 108 * 4; i += 4) pixels.put(i, (byte) 0xFF);
-            PixmapIO.writePNG(new FileHandle(UserDirs.saves().resolve(name + ".png").toFile()), thumbPending,
-                    Deflater.DEFAULT_COMPRESSION, true);
-        } catch (RuntimeException e) {
-            LOG.warn("Miniatura do save não gravada: {}", e.getMessage());
-        }
-    }
 
     private void openPause() {
-        captureThumb();
+        sessao.captureThumb();
         ctx.menu.showPause();
     }
 
@@ -376,7 +297,7 @@ public final class EtravaGame extends ApplicationAdapter {
             Simulation s = Simulation.newGame(ctx.content, System.nanoTime(), null,
                     contemplative ? Simulation.PACE_CONTEMPLATIVE : Simulation.PACE_NORMAL);
             s.stateWorld().playerName = name == null ? "" : name;
-            startGame(s);
+            sessao.startGame(s);
             LOG.info("Novo jogo: semente={}, nome='{}', ritmo={}", s.view().seed(), name, contemplative ? "contemplativo" : "normal");
         }
 
@@ -385,7 +306,7 @@ public final class EtravaGame extends ApplicationAdapter {
             if (name == null) { // "continuar": o save mais recente
                 long best = -1;
                 for (String n : MenuUi.slotNames(false)) {
-                    java.io.File f = savePath(n).toFile();
+                    java.io.File f = sessao.savePath(n).toFile();
                     if (f.exists() && f.lastModified() > best) {
                         best = f.lastModified();
                         name = n;
@@ -393,13 +314,13 @@ public final class EtravaGame extends ApplicationAdapter {
                 }
                 if (name == null) return;
             }
-            String result = loadGame(name);
+            String result = sessao.loadGame(name);
             showNotice(result);
         }
 
         @Override public void save(String slot) {
-            String result = saveGame(slot);
-            writeThumb(slot);
+            String result = sessao.saveGame(slot);
+            sessao.writeThumb(slot);
             showNotice(result);
             ctx.menu.close();
         }
@@ -407,13 +328,13 @@ public final class EtravaGame extends ApplicationAdapter {
         @Override public void resume() { ctx.menu.close(); }
 
         @Override public void toMainMenu() {
-            ctx.menu.showMain(!saveSlots(false).isEmpty());
+            ctx.menu.showMain(!sessao.saveSlots(false).isEmpty());
             Gdx.input.setInputProcessor(ctx.menuInput);
         }
 
         @Override public void quit() { Gdx.app.exit(); }
         @Override public void settingsChanged() { applySettings(); }
-        @Override public List<MenuUi.Slot> slots(boolean forSaving) { return saveSlots(forSaving); }
+        @Override public List<MenuUi.Slot> slots(boolean forSaving) { return sessao.saveSlots(forSaving); }
         @Override public String originName() { return ctx.content.origin().name(); }
         @Override public String originDescription() {
             return ctx.content.origin().description() != null ? ctx.content.origin().description() : "";
@@ -484,7 +405,7 @@ public final class EtravaGame extends ApplicationAdapter {
             return;
         }
         WorldView v = ctx.sim.view();
-        if (!ctx.menu.isOpen()) playedSeconds += dt;
+        if (!ctx.menu.isOpen()) sessao.playedSeconds += dt;
 
         if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) {
             // mundo parado (pausa, epílogo, mochila, ficha): só os comandos de mochila valem, sem gastar tempo
@@ -492,17 +413,17 @@ public final class EtravaGame extends ApplicationAdapter {
             if (!events.isEmpty()) handleEvents(events);
         } else {
             entrada.pollMovementKeys();
-            accumulator += dt * ctx.timeScale;
-            while (accumulator >= Simulation.DT) {
+            sessao.accumulator += dt * ctx.timeScale;
+            while (sessao.accumulator >= Simulation.DT) {
                 atores.capturePrevious(v);
                 List<SimEvent> events = ctx.sim.step();
-                accumulator -= (float) Simulation.DT;
+                sessao.accumulator -= (float) Simulation.DT;
                 if (!events.isEmpty()) handleEvents(events);
                 v = ctx.sim.view();
             }
         }
         v = ctx.sim.view();
-        float alpha = ctx.paused ? 1f : (float) (accumulator / Simulation.DT);
+        float alpha = ctx.paused ? 1f : (float) (sessao.accumulator / Simulation.DT);
         atores.buildDraws(v, alpha);
         ActorDraw player = atores.draws.get(0);
         crashContext = "semente=" + v.seed() + ", " + v.clock().format() + ", área=" + v.areaId();
@@ -550,7 +471,7 @@ public final class EtravaGame extends ApplicationAdapter {
     /** O que o roteiro de capturas pode fazer no jogo (V0). */
     private final class CaptureHost implements etrava.client.debug.CaptureScript.Host {
         @Override public void newGame(long seed, String area) {
-            startGame(Simulation.newGame(ctx.content, seed, area));
+            sessao.startGame(Simulation.newGame(ctx.content, seed, area));
         }
 
         @Override public String console(String command) {
@@ -624,7 +545,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.camera.snapTo(v.playerX(), v.playerY());
         ctx.previous.clear();
         atores.capturePrevious(v);
-        accumulator = 0;
+        sessao.accumulator = 0;
     }
 
     // ---------------------------------------------------------------- salvar e carregar
@@ -633,49 +554,6 @@ public final class EtravaGame extends ApplicationAdapter {
         apres.showNotice(message);
     }
 
-    private Path savePath(String name) {
-        return UserDirs.saves().resolve(name + SaveGame.EXTENSION);
-    }
-
-    private String saveGame(String name) {
-        try {
-            long t0 = System.nanoTime();
-            ctx.sim.save(savePath(name), LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME),
-                    Math.round(playedSeconds));
-            LOG.info("Save '{}' gravado em {} ms", name, (System.nanoTime() - t0) / 1_000_000); // RNF-022
-            return "Jogo salvo: " + name;
-        } catch (SaveGame.SaveException e) {
-            LOG.warn("Falha ao salvar '{}'", name, e);
-            return e.getMessage();
-        }
-    }
-
-    /** Carrega um save. Se der errado, o jogo atual continua como estava (RF-365). */
-    private String loadGame(String name) {
-        entrada.esperaT = 0.6f;
-        try {
-            SaveGame.Meta meta = SaveGame.readMeta(savePath(name));
-            long t0 = System.nanoTime();
-            startGame(Simulation.load(ctx.content, savePath(name)));
-            LOG.info("Save '{}' carregado em {} ms", name, (System.nanoTime() - t0) / 1_000_000); // RNF-021
-            playedSeconds = meta != null ? meta.playedSeconds() : 0;
-            return "Jogo carregado: " + name + " (" + ctx.sim.view().clock().format() + ")";
-        } catch (SaveGame.SaveException e) {
-            LOG.warn("Falha ao carregar '{}'", name, e);
-            return e.getMessage();
-        } catch (RuntimeException e) {
-            LOG.warn("Falha ao carregar '{}'", name, e);
-            return "Não foi possível carregar o jogo: " + e.getMessage();
-        }
-    }
-
-    /** Salvamento automático rotativo em 3 arquivos, ao dormir e ao trocar de área (RF-361). */
-    private void autosave() {
-        entrada.esperaT = 0.6f;
-        String name = "auto_" + (autosaveCount++ % 3 + 1);
-        String result = saveGame(name);
-        LOG.info("Salvamento automático: {}", result);
-    }
 
     private void drawHud(WorldView v) {
         float dt = Gdx.graphics.getDeltaTime();
@@ -897,13 +775,13 @@ public final class EtravaGame extends ApplicationAdapter {
                     return true;
                 }
                 case Input.Keys.F5 -> {
-                    captureThumb();
-                    showNotice(saveGame("rapido"));
-                    writeThumb("rapido");
+                    sessao.captureThumb();
+                    showNotice(sessao.saveGame("rapido"));
+                    sessao.writeThumb("rapido");
                     return true;
                 }
                 case Input.Keys.F9 -> {
-                    showNotice(loadGame("rapido"));
+                    showNotice(sessao.loadGame("rapido"));
                     return true;
                 }
                 case Input.Keys.F12 -> {
@@ -952,8 +830,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (consoleFont != null) consoleFont.dispose();
         if (audio != null) audio.dispose();
         if (ctx.menu != null) ctx.menu.dispose();
-        for (Texture t : thumbs.values()) t.dispose();
-        if (thumbPending != null) thumbPending.dispose();
+        sessao.dispose();
         if (ctx.console != null) ctx.console.dispose();
     }
 }
