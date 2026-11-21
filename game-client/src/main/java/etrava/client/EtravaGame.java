@@ -108,7 +108,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private final Map<String, Float> strikes = new HashMap<>();
     private static final float STRIKE_TIME = 0.32f;
     private Bot bot;
-    private Bench bench;
+    private etrava.client.app.Automatico automatico;
 
     private float accumulator;
     private boolean paused;
@@ -198,7 +198,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.massa = new etrava.client.debug.MassaVt08(ctx.content);
         debug = new etrava.client.debug.DebugMode(options.dev());
         buildUi();
-        if (options.bench() > 0) bench = new Bench();
+        automatico = new etrava.client.app.Automatico(ctx, acoes);
         applySettings();
         ctx.timeScale = options.speed();
         if (options.bot() > 0) bot = new Bot();
@@ -323,7 +323,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (settings.telaCheia && !Gdx.graphics.isFullscreen()) Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode());
         else if (!settings.telaCheia && Gdx.graphics.isFullscreen()) Gdx.graphics.setWindowedMode(1280, 720);
         if (settings.tamanhoTexto != fontScale) uiDirty = true; // refeito fora do clique que pediu a mudança
-        if (bench != null) { // medindo: sem nada que segure os quadros
+        if (automatico.medindo()) { // medindo: sem nada que segure os quadros
             Gdx.graphics.setVSync(false);
             Gdx.graphics.setForegroundFPS(0);
         }
@@ -560,7 +560,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (ctx.showHud) drawAvisos();
         ctx.menu.render(dt);
         if (ctx.console != null) ctx.console.render(dt);
-        if (bench != null) bench.frame();
+        automatico.frame();
 
         frame++;
         if (ctx.console != null) {
@@ -1487,47 +1487,6 @@ public final class EtravaGame extends ApplicationAdapter {
         }
 
         private float wheel;
-    }
-
-    // ---------------------------------------------------------------- medição e teste de resistência
-
-    /**
-     * Medição de desempenho (AT-17, {@code --bench=SEGUNDOS}): sem V-Sync nem limite, descarta os
-     * três primeiros segundos, mede os seguintes e grava no log a média, o 1% pior e a memória.
-     */
-    private final class Bench {
-        private static final float WARMUP = 3f;
-        private final float[] times = new float[1 << 20];
-        private int count, calls0;
-        private float elapsed;
-
-        void frame() {
-            float raw = Gdx.graphics.getDeltaTime();
-            elapsed += raw;
-            if (elapsed < WARMUP) return;
-            if (count == 0) calls0 = ctx.scene.totalRenderCalls();
-            if (count < times.length) times[count++] = raw;
-            if (elapsed < WARMUP + options.bench()) return;
-            float[] sorted = java.util.Arrays.copyOf(times, count);
-            java.util.Arrays.sort(sorted);
-            double sum = 0;
-            for (float t : sorted) sum += t;
-            int worst = Math.max(1, count / 100);
-            double low = 0;
-            for (int i = count - worst; i < count; i++) low += sorted[i];
-            Runtime rt = Runtime.getRuntime();
-            String result = String.format(Locale.ROOT,
-                    "BENCH área=%s %s NPCs=%d inimigos=%d %dx%d luz=%s pós=%s | média %.0f FPS | 1%% pior %.0f FPS | "
-                            + "pior quadro %.1f ms | %d chamadas/quadro | heap %d MB | %s",
-                    ctx.sim.view().areaId(), ctx.sim.view().clock().format(), ctx.sim.view().actors().size(),
-                    ctx.sim.view().enemies().size(), Gdx.graphics.getBackBufferWidth(), Gdx.graphics.getBackBufferHeight(),
-                    ctx.scene.lightingEnabled, ctx.scene.postEnabled, count / sum, worst / low, sorted[count - 1] * 1000,
-                    (ctx.scene.totalRenderCalls() - calls0) / Math.max(1, count),
-                    (rt.totalMemory() - rt.freeMemory()) >> 20, Gdx.gl.glGetString(GL20.GL_RENDERER));
-            LOG.info(result);
-            System.out.println(result);
-            Gdx.app.exit();
-        }
     }
 
     /**
