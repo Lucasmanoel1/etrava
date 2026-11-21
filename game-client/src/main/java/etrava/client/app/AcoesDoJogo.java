@@ -36,4 +36,17 @@ public interface AcoesDoJogo {
 
     /** Tira o jogo da pausa. */
     void despausar();
+
+    void rebuildScene();
+
+    void autosave();
+
+    /** Ampulheta no cursor por um instante. */
+    void comecarEspera();
+
+    /** Solta o botão de ataque (o jogador deixou de atacar). */
+    void pararAtaque();
+
+    /** Onde está alguém agora, pelo desenho do quadro anterior, ou null. */
+    double[] posicao(String id);
 }
