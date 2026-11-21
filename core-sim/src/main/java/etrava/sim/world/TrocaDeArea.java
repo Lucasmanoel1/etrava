@@ -4,6 +4,7 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.combat.Combat;
 import etrava.sim.content.AreaDef;
+import etrava.sim.content.ChapterDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.nav.NavGrid;
 import etrava.sim.nav.Pathfinder.Point;
@@ -82,6 +83,10 @@ public final class TrocaDeArea {
         for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) apoio.arriveAtTarget(npc);
         combat.leaveArea();
         loadArea(areaId);
+        // fora da comarca do Cap. I, o jogador passa ao Cap. II, antes ou depois do dia 30 (C5)
+        String comarca = world.lugares.comarca(world.lugares.daArea(areaId));
+        if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
+            world.playerChapter = ChapterDef.CAP2;
         placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
         apoio.chronicle("jogador.area", areaId, "Foi para " + areaId);
         events.add(new SimEvent.AreaChanged(from, areaId));

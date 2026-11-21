@@ -350,8 +350,14 @@ public final class Story {
      * Monta o epílogo do capítulo (RF-163): em cada espaço, o fragmento de maior
      * prioridade cuja condição passa. Espaço sem fragmento válido fica de fora.
      */
-    public List<String> composeEpilogue() {
-        EpilogueDef def = content.epilogue();
+    public List<String> composeEpilogue() { return composeEpilogue(false); }
+
+    /**
+     * O epílogo do Capítulo I; com {@code carta}, cada fragmento usa o seu {@code letter:} (a mesma
+     * coisa contada por carta, para quem está fora da comarca) e, sem ele, o {@code text}.
+     */
+    public List<String> composeEpilogue(boolean carta) {
+        EpilogueDef def = content.epilogue(etrava.sim.content.ChapterDef.CAP1);
         List<String> lines = new ArrayList<>();
         if (def == null) return lines;
         for (EpilogueDef.Slot slot : def.slots()) {
@@ -360,7 +366,7 @@ public final class Story {
             candidates.sort((a, b) -> Integer.compare(b.priority(), a.priority())); // estável: empate = ordem do arquivo
             for (EpilogueDef.Fragment f : candidates) {
                 if (test(f.when(), null)) {
-                    lines.add(f.text());
+                    lines.add(carta && f.letter() != null ? f.letter() : f.text());
                     break;
                 }
             }
