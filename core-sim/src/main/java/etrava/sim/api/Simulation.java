@@ -13,6 +13,7 @@ import etrava.sim.content.NpcDef;
 import etrava.sim.content.AmbientDef;
 import etrava.sim.content.OriginDef;
 import etrava.sim.nav.NavGrid;
+import etrava.sim.npc.Agendas;
 import etrava.sim.nav.Pathfinder;
 import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.rules.Effect;
@@ -70,6 +71,7 @@ public final class Simulation {
     private final ContentDb content;
     private final World world;
     private final TrocaDeArea troca;
+    private final Agendas agendas;
 
     private final List<Command> pending = new ArrayList<>();
     private final List<Command.Timed> commandLog = new ArrayList<>();
@@ -91,6 +93,7 @@ public final class Simulation {
         this.combat = new Combat(content, world, story, economy, this::navDaTroca, this::areaDaTroca);
         this.avanco = new Avanco(content, world, story, arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
+        this.agendas = new Agendas(content, world, story, troca);
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());
         story.setArcs(arcs);
         story.setEconomy(economy);
@@ -131,7 +134,7 @@ public final class Simulation {
         sim.arcs.init(sim.buffered);
         sim.story.takeDirty();
         sim.story.takeAgendaDirty();
-        sim.updateAgendas(true);
+        sim.agendas.atualizar(true);
         sim.troca.refreshVisible();
         return sim;
     }
@@ -158,10 +161,10 @@ public final class Simulation {
         if (sim.troca.nav().isBlockedAt(world.player.x, world.player.y)) sim.troca.placePlayer(AreaDef.PLAYER_SPAWN);
         // só os recém-chegados são posicionados: mexer nos demais mudaria o estado carregado
         for (ActorState npc : world.npcs.values()) {
-            NpcDef.Block block = sim.block(npc);
+            NpcDef.Block block = sim.agendas.bloco(npc);
             if (npc.areaId == null && npc.present() && block != null) {
                 npc.target = block.at();
-                sim.arriveAtTarget(npc);
+                sim.agendas.chegarAoAlvo(npc);
             }
         }
         sim.troca.refreshVisible();
@@ -237,7 +240,7 @@ public final class Simulation {
             if (!combat.playerTick(events)) movePlayer(events); // esquivando, o combate já moveu o personagem
             for (ActorState npc : world.npcs.values()) {
                 if (!npc.path.isEmpty() && troca.area().id().equals(npc.areaId)) {
-                    if (followPath(npc, STROLL_SPEED * DT)) arrive(npc);
+                    if (Agendas.seguirCaminho(npc, STROLL_SPEED * DT)) agendas.chegou(npc);
                 }
             }
             EnemyState winner = combat.enemiesTick(events);
@@ -383,7 +386,7 @@ public final class Simulation {
         }
         if (!wakeArea.equals(troca.area().id()) && content.area(wakeArea) != null) {
             String fromArea = world.areaId;
-            for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) arriveAtTarget(npc);
+            for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) agendas.chegarAoAlvo(npc);
             troca.loadArea(wakeArea);
             events.add(new SimEvent.AreaChanged(fromArea, wakeArea));
         }
@@ -450,136 +453,11 @@ public final class Simulation {
             return;
         }
         boolean wasWalking = !player.path.isEmpty();
-        boolean arrived = followPath(player, step);
+        boolean arrived = Agendas.seguirCaminho(player, step);
         if (wasWalking && arrived) {
             world.hasDestination = false;
             events.add(new SimEvent.PlayerArrived(player.x, player.y));
         }
-    }
-
-    /** Anda pelo caminho do personagem. Devolve true quando não há mais caminho. */
-    private static boolean followPath(ActorState actor, double step) {
-        double remaining = step;
-        while (remaining > 0 && !actor.path.isEmpty()) {
-            Point target = actor.path.peekFirst();
-            double dx = target.x() - actor.x, dy = target.y() - actor.y;
-            double dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist > 1e-9) actor.facing = Math.atan2(dy, dx);
-            if (dist <= remaining) {
-                actor.x = target.x();
-                actor.y = target.y();
-                remaining -= dist;
-                actor.path.pollFirst();
-            } else {
-                actor.x += dx / dist * remaining;
-                actor.y += dy / dist * remaining;
-                remaining = 0;
-            }
-        }
-        actor.moving = !actor.path.isEmpty();
-        return actor.path.isEmpty();
-    }
-
-    // ---------------------------------------------------------------- NPCs e agendas
-
-    /**
-     * Confere a agenda de todos os NPCs. Na área carregada eles andam até o
-     * novo lugar; fora dela (ou com {@code snap}) são postos direto lá.
-     */
-    private void updateAgendas(boolean snap) {
-        for (ActorState npc : world.npcs.values()) {
-            if (!npc.present()) continue; // partiu, morreu ou está fora: não segue agenda (RF-087)
-            NpcDef.Block block = block(npc); // null também para NPC do save que saiu do conteúdo
-            if (block == null) continue;
-            boolean placed = npc.areaId != null;
-            if (placed && block.at().equals(npc.target)) {
-                // mesmo lugar, mas o bloco pode ter mudado (dormir → trabalhar à porta de casa)
-                if (snap && !npc.path.isEmpty()) arriveAtTarget(npc);
-                else if (npc.path.isEmpty()) settle(npc);
-                continue;
-            }
-            npc.target = block.at();
-            boolean here = placed && troca.area().id().equals(npc.areaId);
-            boolean goingHere = troca.area().id().equals(block.area());
-            if (snap || !placed || (!here && !goingHere)) {
-                arriveAtTarget(npc);
-            } else if (here && goingHere) {
-                Point p = spot(block.area(), block.spot());
-                walk(npc, p, false);
-            } else if (here) { // sai desta área pela porta que leva aonde vai, ou pelo ponto de entrada
-                Point exit = troca.doorway(block.area());
-                if (exit == null) arriveAtTarget(npc);
-                else walk(npc, exit, true);
-            } else { // chega de outra área, pela porta que vem de lá
-                Point entry = troca.doorway(npc.areaId);
-                if (entry == null) {
-                    arriveAtTarget(npc);
-                } else {
-                    npc.areaId = troca.area().id();
-                    npc.x = entry.x();
-                    npc.y = entry.y();
-                    walk(npc, spot(block.area(), block.spot()), false);
-                }
-            }
-        }
-    }
-
-    private void walk(ActorState npc, Point to, boolean leaving) {
-        npc.path.clear();
-        npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, to.x(), to.y()));
-        npc.leaving = leaving;
-        npc.hidden = false;
-        npc.activity = WALKING;
-        if (npc.path.isEmpty()) arrive(npc);
-    }
-
-    /** O NPC chegou ao fim do caminho. */
-    private void arrive(ActorState npc) {
-        if (npc.leaving) {
-            arriveAtTarget(npc);
-            return;
-        }
-        npc.moving = false;
-        settle(npc);
-    }
-
-    /** Põe o NPC direto no destino da agenda, sem andar. */
-    private void arriveAtTarget(ActorState npc) {
-        npc.path.clear();
-        npc.moving = false;
-        npc.leaving = false;
-        if (npc.target == null) return;
-        int slash = npc.target.indexOf('/');
-        String areaId = npc.target.substring(0, slash);
-        Point p = spot(areaId, npc.target.substring(slash + 1));
-        npc.areaId = areaId;
-        npc.x = p.x();
-        npc.y = p.y();
-        settle(npc);
-    }
-
-    /** Assume a atividade do bloco atual, se o NPC estiver onde o bloco manda. */
-    private void settle(ActorState npc) {
-        NpcDef.Block block = block(npc);
-        boolean inPlace = block != null && block.at().equals(npc.target);
-        npc.activity = inPlace ? block.activity() : "";
-        npc.hidden = inPlace && block.hidden();
-    }
-
-    /**
-     * Bloco de agenda em vigor para o NPC agora: blocos com condição (estágio de
-     * arco, flag…) têm prioridade sobre a rotina normal (RF-083).
-     */
-    private NpcDef.Block block(ActorState npc) {
-        NpcDef def = content.npcs().get(npc.id);
-        return def == null ? null : def.blockAt(world.clock.minuteOfDay(), c -> story.test(c, npc.id));
-    }
-
-    private Point spot(String areaId, String name) {
-        AreaDef def = content.area(areaId);
-        if (def == null) return new Point(0, 0);
-        Point p = def.spots().get(name);
-        return p != null ? p : new Point(def.width() / 2.0, def.height() / 2.0);
     }
 
     /** O que o tratamento de comandos pede à simulação (não é API pública). */
@@ -597,13 +475,13 @@ public final class Simulation {
             Simulation.this.chronicle(type, ref, text);
         }
         @Override public void react(List<SimEvent> events, boolean snap) { avanco.react(events, snap); }
-        @Override public Point spot(String areaId, String name) { return Simulation.this.spot(areaId, name); }
+        @Override public Point spot(String areaId, String name) { return agendas.ponto(areaId, name); }
     }
 
     /** O que a troca de área pede à simulação (não é API pública). */
     private final class ApoioDaTroca implements TrocaDeArea.Apoio {
         @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
-        @Override public void arriveAtTarget(ActorState npc) { Simulation.this.arriveAtTarget(npc); }
+        @Override public void arriveAtTarget(ActorState npc) { agendas.chegarAoAlvo(npc); }
         @Override public void chronicle(String type, String ref, String text) {
             Simulation.this.chronicle(type, ref, text);
         }
@@ -612,8 +490,8 @@ public final class Simulation {
     /** O que o avanço do tempo pede à simulação (não é API pública). */
     private final class ApoioDoAvanco implements Avanco.Apoio {
         @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
-        @Override public void arriveAtTarget(ActorState npc) { Simulation.this.arriveAtTarget(npc); }
-        @Override public void updateAgendas(boolean snap) { Simulation.this.updateAgendas(snap); }
+        @Override public void arriveAtTarget(ActorState npc) { agendas.chegarAoAlvo(npc); }
+        @Override public void updateAgendas(boolean snap) { agendas.atualizar(snap); }
         @Override public void applyEffect(Effect effect) { Simulation.this.applyEffect(effect); }
         @Override public void chronicle(String type, String ref, String text) {
             Simulation.this.chronicle(type, ref, text);
