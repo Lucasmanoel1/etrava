@@ -54,7 +54,7 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P0-02 | Créditos: dado e regra VT-17 | livre | etrava-codigo |  |
 | P0-03 | Tela de créditos | livre | etrava-codigo | depende do P0-02 na junção |
 | P0-04 | `tp` que não falha calado | livre | etrava-codigo |  |
-| P0-05 | Folga do VT-03 na grama | livre | orquestrador |  |
+| P0-05 | Folga do VT-03 na grama | feito | orquestrador | causa achada (sombra assada no sprite da árvore); correção vira P2-07 |
 | P0-01 | Versão 0.1.5 | livre | etrava-mecanico | último do P0 |
 | P1-00 | Crônicas de referência | livre | etrava-codigo |  |
 | P1-00b | Comparador de capturas e base "antes" | livre | etrava-codigo |  |
@@ -76,6 +76,7 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P2-04 | `visitar tudo` + fumaça | livre | etrava-codigo |  |
 | P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
 | P2-06 | Conteúdo em pastas | livre | etrava-codigo |  |
+| P2-07 | Sombra projetada no passe do chão | livre | etrava-codigo | nasce do P0-05 |
 | P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
 | P3-02 | `gradlew relatorio` | livre | etrava-codigo |  |
 | P3-03 | `gradlew desfechos` | livre | etrava-codigo |  |
