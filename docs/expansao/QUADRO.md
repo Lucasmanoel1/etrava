@@ -70,13 +70,13 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-10 | `Agendas` | feito | etrava-codigo | `Simulation` 622 → 500 (alvo ≤ 600 cumprido); métodos renomeados para português ao mover (aceito; regra esclarecida) |
 | P1-11 | `Rumores` | feito | etrava-codigo | o agente não mandou relatório; aceitação rodada pelo orquestrador. Ficou uma constante `SLEEPING` duplicada em `Rumores` e `Story` |
 | P1-12 | `Sessao` | feito | etrava-codigo | `EtravaGame` 959 → 836 (meta 800 não atingida: sobra HUD e montagem da interface, sem dono nos cartões) |
-| P2-01 | Fluxos de sorteio | livre | etrava-codigo | regrava as crônicas |
-| P2-02 | Save 7 | livre | etrava-codigo |  |
+| P2-01 | Fluxos de sorteio | em andamento | etrava-codigo | regrava as crônicas |
+| P2-02 | Save 7 | livre | etrava-codigo | passo 1 feito pelo orquestrador (`cadf03c`): save do esquema 6, semente 4, trabalhador, dia 12 |
 | P2-03 | Teste de independência | livre | etrava-codigo |  |
-| P2-04 | `visitar tudo` + fumaça | livre | etrava-codigo |  |
+| P2-04 | `visitar tudo` + fumaça | em andamento | etrava-codigo |  |
 | P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
-| P2-06 | Conteúdo em pastas | livre | etrava-codigo |  |
-| P2-07 | Sombra projetada no passe do chão | livre | etrava-codigo | nasce do P0-05 |
+| P2-06 | Conteúdo em pastas | em andamento | etrava-codigo |  |
+| P2-07 | Sombra projetada no passe do chão | em andamento | etrava-codigo | nasce do P0-05 |
 | P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
 | P3-02 | `gradlew relatorio` | livre | etrava-codigo |  |
 | P3-03 | `gradlew desfechos` | livre | etrava-codigo |  |
