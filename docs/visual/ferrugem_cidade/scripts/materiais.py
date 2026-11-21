@@ -143,7 +143,7 @@ def escoria(P, n, u, v, info, luz):
     jardim = info.get('jardim', 0.0)
     if jardim and n[2] > 0.82 and P[2] > info.get('jardim_z', 0.4) and h(gx // 2, gy // 2, s + 5) < jardim:
         return 'grama', luz * 0.8 + (r - 0.5) * 0.3
-    val = luz * 0.85 + (r - 0.5) * 0.4
+    val = luz * 0.6 + (r - 0.5) * 0.45
     if r > 0.96: val = 0.95                         # brilho de vidro
     return 'escoria', val
 
@@ -165,17 +165,19 @@ def chapa_rebitada(P, n, u, v, info, luz):
     if (abs(fu - 0.06) < PX_U or abs(fu - pu + 0.06) < PX_U) and int(fv / PX_Z) % 4 == 2:
         return 'ferrugem', luz + 0.3
     r = h(cu, cv, s)
-    m = h(math.floor(u * 10), math.floor(v * 9), s + 2)
-    if m < 0.25 + r * 0.3: return 'ferrugem', luz - 0.1 + (m - 0.3) * 0.4
-    return 'ferro', luz * 0.9 + (r - 0.5) * 0.2
+    m = h(math.floor(u * 6), math.floor(v * 5), s + 2) * 0.6 + h(math.floor(u * 16), math.floor(v * 14), s) * 0.4
+    if m > 0.72 - r * 0.15: return 'ferro', luz * 0.85 + (r - 0.5) * 0.2     # ferro aparecendo onde a crosta caiu
+    return 'ferrugem', luz * 0.8 - 0.05 + (m - 0.4) * 0.3
 
 
 def cobre(P, n, u, v, info, luz):
+    """Cobre batido: martelado em células de 3 px (valor alterna), reflexo forte; azinhavre em manchas."""
     s = info.get('semente', 0)
-    m = h(math.floor(u * 9), math.floor(v * 9), s)
-    if m < info.get('azinhavre', 0.22) and v < 0.6 + 0.4 * h(math.floor(u * 9), 4): return 'azinhavre', luz * 0.9
-    val = luz ** 1.6 * 1.05                         # metal: contraste forte
-    if 0.62 < luz < 0.75: val += 0.2                 # faixa de reflexo
+    gu, gv = math.floor(u / (3 * PX_U)), math.floor(v / (3 * PX_Z))
+    mancha = h(math.floor(u * 2.5), math.floor(v * 2.5), s) * 0.6 + h(gu, gv, s + 1) * 0.4
+    if mancha < info.get('azinhavre', 0.22) * 1.2: return 'azinhavre', luz * 0.85 + (h(gu, gv, 5) - 0.5) * 0.3
+    val = luz ** 1.4 - 0.12 + (h(gu, gv, s + 2) - 0.5) * 0.35
+    if 0.6 < luz < 0.72: val += 0.2                  # faixa de reflexo
     return 'cobre', val
 
 

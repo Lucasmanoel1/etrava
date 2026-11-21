@@ -15,12 +15,14 @@ mkdir -p "$OUT"
 gasto=0
 for id in "${IDS[@]}"; do
   out="$OUT/$id.png"
-  [ -f "$out" ] && { echo "já existe: $id"; continue; }
+  [ -f "$OUT/$id.jpg" ] && { echo "já existe: $id"; continue; }
   json=$(dreamina-canvas node create image --format json --non-interactive --model seedream_5.5 --mode t2i \
     --ratio 4:3 --resolution 1.5K --title "R0-03 ref_$id" --prompt "${P[$id]}" --run --wait --credit-ceiling 35 2>&1)
   rid=$(echo "$json" | grep -o '"resourceId":"[^"]*"' | head -1 | cut -d'"' -f4)
   cred=$(echo "$json" | grep -o '"credit[A-Za-z]*":[0-9.]*' | head -3 | tr '\n' ' ')
   if [ -z "$rid" ]; then echo "FALHOU: $id"; echo "$json" | head -c 600; echo; continue; fi
   dreamina-canvas resource download "$rid" -o "$out" --format json > /dev/null && { echo "ok: $id ($cred)"; gasto=$((gasto + 30)); }
+  # guarda em JPG (o PNG de 1,5K pesa ~5 MB; é só referência)
+  [ -f "$out" ] && python -c "import sys,os;from PIL import Image;Image.open(sys.argv[1]).convert('RGB').save(sys.argv[2],quality=90);os.remove(sys.argv[1])" "$out" "$OUT/$id.jpg"
 done
 echo "gasto estimado nesta rodada: $gasto créditos"
