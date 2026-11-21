@@ -343,7 +343,7 @@ public final class Relatorio {
 
     /** Condição escrita pelo nome do tipo (a troca pela leitura em português é nesta linha). */
     private String condicao(Condition c) {
-        return nomeDoTipo(c);
+        return LeituraDeRegras.condicao(c, db);
     }
 
     private static String nomeDoTipo(Condition c) {
