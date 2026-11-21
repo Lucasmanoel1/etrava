@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-21. **Fase P concluída (P0 a P3); parada para aprovação.** Próximo: `v0.2/PLANO.md` e os cartões de R0 a R8.
+Atualizado em 2026-11-21. **Fase P concluída. 0.2 planejada** (`v0.2/PLANO.md`, cartões R0 a R4); **R0 parado** esperando DD-10 e DD-13.
 
 ## O que está escrito
 
@@ -24,7 +24,7 @@ Atualizado em 2026-11-21. **Fase P concluída (P0 a P3); parada para aprovação
 
 ## O que falta escrever
 
-1. **`v0.2/PLANO.md`** (escopo, testes ET-01 a ET-16, orçamentos, ordem de corte) e os cartões de R0 a R8 — ao fim da Fase P, depois de conferir `ARQUITETURA.md` §2 a §6 contra o código partido. Marcos em `ROTEIRO.md` §4; conteúdo em `NARRATIVA.md` §2.
+1. ~~`v0.2/PLANO.md` e os cartões de R0 a R4~~ — escritos em 2026-11-21 (D-149). Cartões de R5 a R8: ao abrir cada marco (contrato resumido em `v0.2/PLANO.md` §6).
 2. `v0.3/PLANO.md`, `v0.4/PLANO.md`, `v0.5/PLANO.md` e os planos da 0.6 em diante: só ao abrir cada versão, a partir de `v0.6-a-v1.0.md`, `CRONOLOGIA.md` e `GANCHOS.md`.
 
 ### Testes de aceitação da 0.2 (resumo, para o `v0.2/PLANO.md`)
@@ -82,3 +82,48 @@ Atualizado em 2026-11-21. **Fase P concluída (P0 a P3); parada para aprovação
 | P3-03 | `gradlew desfechos` | feito | etrava-codigo | 50 sementes em 2,5 s; saída idêntica em duas rodadas; 0 de 16 arcos trágicos em mais da metade |
 
 Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
+
+### Versão 0.2 (Fase R)
+
+| Cartão | Título | Estado | Agente | Observação |
+|---|---|---|---|---|
+| R0-01 | Saves de exemplo antes de mexer no save | feito | orquestrador | 5 saves (6: dia 12, dia 31 com epílogo; 7: dias 3, 15, 31) |
+| R0-02 | Decisões do diretor da 0.2 | livre | orquestrador | **[trava] DD-10, DD-13** |
+| R0-03 | Prancha de estilo de Brasa-Velha | livre | orquestrador | depende do DD-10 |
+| R0-04 | Notas da conferência na arquitetura | feito | orquestrador |  |
+| R1-01 | Save 8 | livre | etrava-codigo |  |
+| R1-02 | Vocabulário e dados do mundo | livre | etrava-codigo |  |
+| R1-03 | Lugar conhecido | livre | etrava-codigo |  |
+| R1-04 | Agendas por lugar | livre | etrava-codigo |  |
+| R1-05 | Viagem | livre | etrava-codigo |  |
+| R1-06 | Capítulos | livre | etrava-codigo |  |
+| R1-07 | Tela de viagem | livre | etrava-codigo |  |
+| R1-08 | Mapa da região | livre | etrava-codigo |  |
+| R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
+| R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
+| R1-11 | `recarregar` (conteúdo sem reiniciar) | livre | etrava-codigo |  |
+| R1-12 | Validador do mundo e dos capítulos | livre | etrava-codigo |  |
+| R2-01 | Rampas da cidade e o STYLE da cultura | livre | etrava-arte |  |
+| R2-02 | O kit de construção da cidade (e duas casas) | livre | etrava-arte |  |
+| R2-02b | Quatro construções do quarteirão | livre | etrava-arte |  |
+| R2-03 | A Velha e o forno morto | livre | etrava-arte |  |
+| R2-04 | O chão da cidade | livre | etrava-arte |  |
+| R2-05 | Quatro pessoas da cidade | livre | etrava-arte |  |
+| R2-06 | O mapa da fatia | livre | etrava-mapa |  |
+| R2-07 | Capturas da fatia e a parada | livre | etrava-arte |  |
+| R3-01 | Vocabulário das caravanas e a máquina | livre | etrava-codigo |  |
+| R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |
+| R3-03 | A notícia viaja com gente | livre | etrava-codigo |  |
+| R3-04 | Pedágio e furar o pedágio | livre | etrava-codigo |  |
+| R3-05 | Ir com a caravana | livre | etrava-codigo |  |
+| R3-06 | A carta de Pedra-Mansa chega com a caravana | livre | etrava-codigo |  |
+| R3-07 | Cliente: caravanas na tela | livre | etrava-codigo |  |
+| R4-01 | `gradlew lutas`: a linha de base do MVP | livre | etrava-codigo | pode andar já no R1 |
+| R4-02 | Vocabulário do grupo | livre | etrava-codigo |  |
+| R4-03 | Seguir o jogador | livre | etrava-codigo |  |
+| R4-04a | Combate com lados: alvo por inimigo | livre | etrava-codigo | sem mudar resultado |
+| R4-04b | Combate com lados: aliados | livre | etrava-codigo | depois do R4-04a |
+| R4-05 | Cair, morrer, arrastar | livre | etrava-codigo |  |
+| R4-06 | Salário, limites, testemunha, comentários | livre | etrava-codigo |  |
+| R4-07 | Cliente: a companheira na tela | livre | etrava-codigo |  |
+| R4-08 | Calibragem | livre | etrava-codigo |  |

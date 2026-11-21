@@ -1166,3 +1166,18 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Desvio aceito:** o relatório refaz a coleta de fontes de um fato em vez de chamar o validador (lá a coleta é estado privado montado durante a conferência). Risco: as duas contagens divergirem; hoje batem (nenhuma ramificação com menos de 2 fontes, nas duas).
 - **Achado de conteúdo (para a 0.2):** sem o jogador, quase todo arco do Capítulo I cai sempre no mesmo desfecho — só `a1_nalia` (ambíguo 78 %, trágico 22 %) e `h2_divisa` (ambíguo 66 %, leve 34 %) variam. O ET-11 da 0.2 (≥ 2 desfechos padrão leves) hoje só teria `h2_divisa`.
 - **Alternativa descartada:** abrir `NarrativeValidator` para expor as fontes — mudar o validador só para servir a um relatório, dentro da fase que prometia não mexer em regra.
+
+## D-149 — 0.2 planejada; arquitetura conferida contra o código
+- **Data:** 2026-11-21
+- **Decisão:** `docs/expansao/v0.2/PLANO.md` (escopo, conferência, marcos R0–R8, ondas, ET-01 a ET-16, orçamento, corte, riscos) e 41 cartões (`R0.md` a `R4.md`); R5 a R8 com contrato resumido, detalhados ao abrir. Conferência feita por três leituras independentes (subagentes Opus, só leitura): 66 pontos; os que mudam o plano estão em `PLANO.md` §2 (G1–G5, M1–M12, C1–C6, E1–E10, A1–A9), e `ARQUITETURA.md` ganhou uma nota no topo das seções 2–6 e 13.
+- **As escolhas que pesam:**
+  1. **Save 8 = a 0.2 inteira** (o 7 foi da Fase P); campos novos sempre com padrão quando ausentes, sem salto de esquema dentro da versão. A tabela da §13 desloca (0.3 = 9, 0.4 = 10, 0.5 = 11).
+  2. **Campo novo de YAML entra no record no mesmo commit** (o Jackson recusa campo desconhecido e apaga o arquivo inteiro sem erro visível); `ConteudoRealTest` exige zero problemas no conteúdo real.
+  3. **Fim do Cap. I tem uma fonte só** (`chapters.yaml`, × ritmo como hoje). A regra de camada do Cap. I não endurece (`claim` não entra: mudaria conteúdo aprovado).
+  4. **A carta de Pedra-Mansa é um documento entregue na chegada da caravana**, sem o efeito `approach` (que não existe).
+  5. **Escassez vale para compra e venda** (senão abre lucro de ida e volta); `priceMods` ficam em duas camadas (global, política × por lugar).
+  6. **`gradlew lutas` antes de mexer no combate**; o combate com lados parte em R4-04a (sem mudar resultado: tabela idêntica) e R4-04b (aliados).
+  7. **Conjuntos de atlas (R2-08) condicionais**: na 0.2 só há a região de arte `ferrugem`; entra só se passar de 8 páginas.
+- **R0 feito em parte:** R0-01 (5 saves de exemplo: esquema 6 dia 12 e dia 31 com epílogo, da `v0.1.5`; esquema 7 dias 3, 15, 31) e R0-04 (notas na arquitetura). Falta: DD-10 e DD-13 ([trava]) e a prancha (R0-03, depende do DD-10).
+- **Processo:** sem o Fable, o planejamento foi partido em etapas e subagentes Opus (conferência em 3 leituras; cartões do R2 e do R3/R4 escritos por cópias do orquestrador e revisados: as ondas R3-c e R4-b tinham arquivo em comum e foram separadas).
+- **Alternativa descartada:** escrever os cartões de R5 a R8 já — dependem do portão visual e das respostas do diretor.

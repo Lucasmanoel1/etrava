@@ -4,8 +4,25 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P3 — Ferramentas de leitura: concluído. Fase P inteira concluída, PARADA** (2026-11-21). Próximo: escrever `docs/expansao/v0.2/PLANO.md` e os cartões de R0 a R8 (conferindo `ARQUITETURA.md` §2 a §6 contra o código partido), quando o diretor mandar continuar.
+- **Marco atual:** **R0 — Portões da 0.2: em andamento, PARADO** (2026-11-21) esperando **DD-10 e DD-13** ([trava]). A 0.2 está planejada: `docs/expansao/v0.2/PLANO.md` e cartões `R0.md` a `R4.md`.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R0 (0.2 planejada)
+**Feito:**
+- **Plano da 0.2** (`docs/expansao/v0.2/PLANO.md`): escopo, conferência da arquitetura contra o código (66 pontos, os que mudam o plano na §2), 9 marcos, ondas, 17 testes de aceitação, orçamento, ordem de corte, riscos.
+- **41 cartões** prontos para despachar: R0 (4), R1 mundo e viagem (12), R2 fatia de Brasa-Velha (9), R3 caravanas (7), R4 companheira (9, com o combate partido em dois). R5 a R8 com contrato resumido.
+- **R0-01:** saves de exemplo do esquema 6 (dia 12; dia 31 com epílogo, da `v0.1.5`) e do 7 (dias 3, 15, 31), para provar a migração ao save 8.
+- **R0-04:** `ARQUITETURA.md` com notas apontando a conferência; save renumerado (0.2 = esquema 8).
+
+**Como ver:** `docs/expansao/v0.2/PLANO.md` (comece pela §1 e §3), depois os cartões. D-149.
+
+**A responder ([trava], sem padrão):**
+1. **DD-10:** o lugar novo é uma cidade das Terras de Ferrugem crescida dentro de uma fundição morta (12 fornos, um aceso e de todos; a chaminé morta "a Velha"), com um entreposto dos Cantões dentro (`NARRATIVA.md` §2.1). A: aprovado · B: outro lugar.
+2. **DD-13:** no arco B2, havia **quatro** crianças na carroça de Avel, e uma delas é **Mina**, fundidora em Brasa-Velha. A: aprovado · B: outro número ou outra pessoa · C: adiar o B2.
+
+**Com padrão (vale se não responder):** DD-11 a DD-21 (`DECISOES-DO-DIRETOR.md` §2): nome Brasa-Velha provisório; Vessa como companheira; Avel não alcançado; Torek só pelos cobradores; epílogo por carta para quem saiu; pode sair antes do dia 30; lugar só no mapa depois de ouvir falar; a companheira pode morrer em área letal; Dreamina até 1.200 créditos; música nova livre.
+
+**Depois das respostas:** R0-03 (prancha de estilo de Brasa-Velha, Dreamina ≤ 150 créditos) → parada para você aprovar a prancha → R1 (código) e R2 (arte) andam juntos.
 
 ## Parada do P3 (fim da Fase P)
 **Feito:**
