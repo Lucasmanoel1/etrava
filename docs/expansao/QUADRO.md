@@ -118,7 +118,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R3-05 | Ir com a caravana | livre | etrava-codigo |  |
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | livre | etrava-codigo |  |
 | R3-07 | Cliente: caravanas na tela | livre | etrava-codigo |  |
-| R4-01 | `gradlew lutas`: a linha de base do MVP | em andamento | etrava-codigo | onda R1-a |
+| R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |
 | R4-02 | Vocabulário do grupo | livre | etrava-codigo |  |
 | R4-03 | Seguir o jogador | livre | etrava-codigo |  |
 | R4-04a | Combate com lados: alvo por inimigo | livre | etrava-codigo | sem mudar resultado |
