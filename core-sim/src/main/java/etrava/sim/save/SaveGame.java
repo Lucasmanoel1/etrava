@@ -94,6 +94,21 @@ public final class SaveGame {
             meta.remove("rngState");
             meta.putObject("rngStreams").put(etrava.sim.rng.Fluxos.LEGADO, antigo);
         }
+    }, new Migration() {
+        /**
+         * 7 → 8 (R1-01): o epílogo único vira {@code epilogues.cap1}; a flag de fim do Cap. I dá
+         * {@code chapter: cap2} (a flag fica, porque o conteúdo a usa em condições). Os demais campos
+         * novos do 8 ficam ausentes e são lidos com o padrão.
+         */
+        @Override public int from() { return 7; }
+        @Override public void apply(ObjectNode state) {
+            JsonNode antigo = state.remove("epilogue");
+            ObjectNode epilogues = state.putObject("epilogues");
+            if (antigo instanceof ArrayNode linhas && !linhas.isEmpty())
+                epilogues.set(World.CAPITULO_INICIAL, linhas);
+            if (state.path("flags").path(etrava.sim.api.Simulation.CHAPTER_ENDED).asBoolean())
+                state.put("chapter", "cap2");
+        }
     });
 
     /** Troca, em qualquer texto do estado, os ids e os "area/ponto" das áreas que mudaram de nome no M7. */
