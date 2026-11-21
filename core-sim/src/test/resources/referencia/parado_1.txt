@@ -1,0 +1,78 @@
+# ETRAVA crônica de referência — parado, semente 1, 30 dias
+hash: ea26e4845e28ea6c2c8e44f18ec8fe9cee81946efd8e04e69c84b7d9f7bf2fcc
+arco a1_nalia: antes d1 06:00 → restauracao d2 17:00 → insonia d5 02:00 → vozes d8 13:00 → impasse d11 15:00 → estabilizada d23 03:00 → desfecho ambiguo
+arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d9 06:00 → carta d20 13:00 → partiu d22 04:00 → desfecho ambiguo
+arco a3_estrutura: antes d1 06:00 → desabamento d12 04:00 → registrado d20 07:00 → desfecho ambiguo
+arco a3_deducao: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
+arco a3_eco: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
+arco h1_frutas: sumindo d1 06:00 → celi_descobre d8 14:00 → desfecho leve
+arco h2_divisa: disputa d1 06:00 → demarcada d10 06:00 → piorou d13 12:00 → desfecho ambiguo
+arco h3_apostas: rotina d1 06:00 → briga d15 08:00 → as_pazes d17 19:00 → desfecho leve
+arco h4_posto: normal d1 06:00 → rastros d20 02:00 → ataque d20 21:00 → roubado d20 23:00 → desfecho ambiguo
+arco h5_festa: antes d1 06:00 → anuncio d9 07:00 → vespera d10 07:00 → festa d10 18:00 → acabou d11 00:00 → desfecho leve
+arco e1_ferrovia: projeto d1 06:00 → aprovada d9 07:00 → desfecho neutro
+arco e2_sal: estavel d1 06:00 → subiu d5 09:00 → desfecho neutro
+arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 08:00 → desfecho neutro
+arco e4_berta: antes d1 06:00 → milagre d6 16:00 → vizinhos d16 08:00 → memorial d27 17:00 → desfecho neutro
+arco e5_estrada: boato d1 06:00 → cobranca d14 17:00 → desfecho neutro
+arco estudioso: longe d1 06:00 → no_posto d12 12:00 → desfecho neutro
+cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
+cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
+cronica: d1 06:00 [arco] A estrutura enterrada: o campo de Bento está encharcado; ele quer abrir valas
+cronica: d1 06:00 [arco] O ladrão de frutas: somem maçãs do pomar de Celi, toda tarde
+cronica: d1 06:00 [arco] A divisa: Bento e Gil discutem por uma faixa de terra entre os campos
+cronica: d1 06:00 [arco] Os apostadores da taverna: Lauro e Ciro jogam dados na taverna toda noite
+cronica: d1 06:00 [arco] O trabalho no Posto: Ibbo, do Posto, procura braço para carga e vigia
+cronica: d1 06:00 [arco] A festa da colheita: o trigo está quase todo no celeiro
+cronica: d2 09:00 [arco] A comitiva e o segredo de Avel: um homem de fora chegou ao vilarejo perguntando por gente de Mir
+cronica: d2 09:00 [npc] Oren, o homem de fora: present
+cronica: d2 17:00 [arco] Nalia e a árvore: Nalia fez a árvore brotar de novo
+cronica: d2 17:00 [prop] arvore_nalia agora está: viva
+cronica: d5 02:00 [arco] Nalia e a árvore: Nalia deixou de dormir
+cronica: d5 09:00 [arco] O preço do sal medicinal: o preço do sal medicinal subiu [desfecho neutro]
+cronica: d5 09:00 [preco] preço de 'sal' agora ×1.50
+cronica: d6 16:00 [arco] A mulher que atravessou o incêndio: chega a história da mulher que atravessou o incêndio
+cronica: d8 13:00 [arco] Nalia e a árvore: Nalia ouve vozes à noite, perto da árvore
+cronica: d8 14:00 [arco] O ladrão de frutas: Celi pegou Pipo no flagra dando maçã a um cachorro manco; o cachorro agora dorme na porta dela [desfecho leve]
+cronica: d9 06:00 [arco] A comitiva e o segredo de Avel: chegou a comitiva de Caldris, para medir as terras e atualizar os registros
+cronica: d9 06:00 [npc] Aurel Dask, registrador: present
+cronica: d9 06:00 [npc] Sena, agrimensora: present
+cronica: d9 06:00 [prop] tenda_comitiva agora está: montada
+cronica: d9 07:00 [arco] A festa da colheita: Marta anunciou a festa da colheita para a noite seguinte
+cronica: d9 07:00 [arco] A ferrovia de Caldris: Caldris aprovou os primeiros projetos da ferrovia [desfecho neutro]
+cronica: d10 06:00 [prop] estacas_divisa agora está: fincada
+cronica: d10 06:00 [arco] A divisa: as estacas de Caldris passaram pela divisa e deram a faixa a Gil
+cronica: d10 07:00 [arco] A festa da colheita: o vilarejo arruma a praça para a festa
+cronica: d10 18:00 [arco] A festa da colheita: a festa da colheita na praça, com música, sopa de graça e Lauro dançando mal
+cronica: d11 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
+cronica: d11 15:00 [arco] Nalia e a árvore: a família procurou a curandeira; o ferreiro quer cortar a árvore; Nalia se recusa
+cronica: d12 04:00 [arco] A estrutura enterrada: a terra cedeu no campo de Bento; lá embaixo há pedra trabalhada
+cronica: d12 04:00 [prop] buraco_campo agora está: aberto
+cronica: d12 12:00 [arco] O estudioso de passagem: um estudioso parou no Posto [desfecho neutro]
+cronica: d13 12:00 [arco] A divisa: Bento arrancou as estacas de noite; Gil foi reclamar com o registrador; os dois não se falam mais [desfecho ambiguo]
+cronica: d13 12:00 [prop] estacas_divisa agora está: arrancada
+cronica: d14 17:00 [arco] O homem que cobra pela estrada: alguém passou a cobrar pela segurança da estrada [desfecho neutro]
+cronica: d15 08:00 [arco] Os apostadores da taverna: Ciro virou a mesa da taverna e chamou Lauro de ladrão; Marta pôs os dois para fora
+cronica: d16 06:00 [prop] estacas_cemiterio agora está: fincada
+cronica: d16 08:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
+cronica: d17 19:00 [arco] Os apostadores da taverna: Lauro e Ciro voltaram a jogar dois dias depois, como se nada fosse [desfecho leve]
+cronica: d20 02:00 [arco] O trabalho no Posto: Vessa achou rastros de gente acampada na curva da estrada
+cronica: d20 07:00 [arco] A estrutura enterrada: o registrador de Caldris anotou o achado e mandou tapar o buraco; o relatório seguiu para o norte [desfecho ambiguo]
+cronica: d20 07:00 [prop] buraco_campo agora está: tapado
+cronica: d20 08:00 [arco] O sacerdote de Orra: um sacerdote importante de Orra desapareceu em viagem [desfecho neutro]
+cronica: d20 13:00 [arco] A comitiva e o segredo de Avel: Avel recebeu uma carta pela estrada e queimou o envelope na lareira
+cronica: d20 21:00 [arco] O trabalho no Posto: saqueadores vieram ao Posto de noite
+cronica: d20 23:00 [arco] O trabalho no Posto: os saqueadores levaram dois fardos de sal do Posto; Vessa ficou com um corte no braço [desfecho ambiguo]
+cronica: d22 04:00 [arco] A comitiva e o segredo de Avel: Avel foi embora de noite, sem avisar ninguém; deixou um bilhete no bolso do avental do aprendiz [desfecho ambiguo]
+cronica: d22 04:00 [npc] Avel: departed
+cronica: d23 03:00 [arco] Nalia e a árvore: um estudioso de passagem ficou uns dias no moinho; a árvore vive e Nalia voltou a dormir, pouco [desfecho ambiguo]
+cronica: d23 03:00 [npc] Halden, homem de livros: present
+cronica: d23 10:00 [npc] Oren, o homem de fora: departed
+cronica: d23 13:00 [npc] Aurel Dask, registrador: departed
+cronica: d23 13:00 [npc] Sena, agrimensora: departed
+cronica: d23 13:00 [prop] tenda_comitiva agora está: ausente
+cronica: d26 03:00 [npc] Halden, homem de livros: departed
+cronica: d27 17:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
+cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
+cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]
+cronica: d31 00:00 [capitulo] Fim do Capítulo I

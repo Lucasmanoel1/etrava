@@ -25,7 +25,7 @@ final class Cronica {
 
         GameClock stamp = new GameClock(v.clock().ticksPerDay());
         StringBuilder out = new StringBuilder();
-        out.append(String.format(Locale.ROOT, "# ETRAVA crônica de referência — %s, semente %d, %d dias%n",
+        out.append(String.format(Locale.ROOT, "# ETRAVA crônica de referência — %s, semente %d, %d dias\n",
                 politica, semente, DIAS));
         out.append("hash: ").append(sim.stateHash()).append('\n');
         for (ArcDef def : content.arcs().values()) {
@@ -36,11 +36,11 @@ final class Cronica {
                 String estagio = c.ref().substring(def.id().length() + 1);
                 if (primeiro == null) {
                     primeiro = estagio;
-                    if (!estagio.equals(def.start())) partes.add(def.start() + " " + quando(stamp, 0));
+                    if (!estagio.equals(def.start())) partes.add(def.start() + " " + quando(stamp, GameClock.START_HOUR * stamp.ticksPerHour()));
                 }
                 partes.add(estagio + " " + quando(stamp, c.tick()));
             }
-            if (primeiro == null) partes.add(def.start() + " " + quando(stamp, 0));
+            if (primeiro == null) partes.add(def.start() + " " + quando(stamp, GameClock.START_HOUR * stamp.ticksPerHour()));
             String desfecho = sim.arcOutcome(def.id());
             out.append("arco ").append(def.id()).append(": ").append(String.join(" → ", partes))
                     .append(desfecho != null ? " → desfecho " + desfecho : " (em andamento)").append('\n');
