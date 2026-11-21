@@ -669,6 +669,11 @@ public final class SceneRenderer implements Disposable {
             batch.setShader(null);
             shaderAtual = null;
         }
+        // duas voltas: as sombras da página do lote (0 a 7) juntas, depois as das páginas altas;
+        // alternar de textura a cada objeto quebraria o lote
+        java.util.List<com.badlogic.gdx.graphics.Texture> pags = assets.paginasIndexadas();
+        com.badlogic.gdx.graphics.Texture lote = pags.isEmpty() ? null : pags.get(0);
+        for (int volta = 0; volta < 2; volta++)
         for (Static s : statics) {
             Assets.Sprite sp = s.sprite();
             if (s.stateKey() != null) {
@@ -677,12 +682,15 @@ public final class SceneRenderer implements Disposable {
             }
             if (sp.sombra() == null) continue;
             int f = sp.frameAt(animTime, s.phase());
-            TextureRegion region = sp.sombra()[f];
-            if (region == null) continue;
+            Assets.Sombra sm = sp.sombra()[f];
+            if (sm == null) continue;
+            TextureRegion region = sm.regiao();
+            if ((region.getTexture() == lote) != (volta == 0)) continue;
             int px = sp.px();
+            float hq = sp.frames()[f].getRegionHeight() * px;   // altura do quadro inteiro
             float w = region.getRegionWidth() * px, h = region.getRegionHeight() * px;
-            float left = snap(sx(s.x(), s.y()) - sp.anchorX() * px);
-            float bottom = snap(sy(s.x(), s.y(), 0) - (h - sp.anchorY() * px));
+            float left = snap(sx(s.x(), s.y()) - sp.anchorX() * px + sm.dx() * px);
+            float bottom = snap(sy(s.x(), s.y(), 0) - (hq - sp.anchorY() * px) + hq - sm.dy() * px - h);
             if (left + w < b[0] || left > b[2] || bottom + h < b[1] || bottom > b[3]) continue;
             usarShader(region, px, false);
             batch.setColor(s.shade(), s.shade(), s.shade(), 1f);

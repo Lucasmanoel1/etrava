@@ -26,13 +26,19 @@ public final class Assets implements Disposable {
     private static final Logger LOG = LoggerFactory.getLogger(Assets.class);
 
     /**
+     * Sombra projetada de um quadro de prop (P2-07): só a caixa que tem pixels de sombra, a
+     * {@code dx} pixels de arte da borda esquerda e {@code dy} do topo do quadro.
+     */
+    public record Sombra(TextureRegion regiao, int dx, int dy) {}
+
+    /**
      * Sprite com ponto de apoio no chão, em pixels de arte; {@code glow} (opcional) acende à noite.
      * {@code px}: pixels de mundo por pixel de arte (4 na arte do M8, 2 na da Fase V, D-086).
      * Com mais de um quadro, é um laço (vento, fogo) a {@code fps}. {@code world} (V5): pontos em metros a
      * partir do centro da base, vindos do JSON da folha (luzN = janela acesa, fumacaN = boca da chaminé).
      */
     public record Sprite(TextureRegion[] frames, TextureRegion[] glow, float anchorX, float anchorY, int px, float fps,
-            Map<String, double[]> world, TextureRegion[] sombra) {
+            Map<String, double[]> world, Sombra[] sombra) {
         /** Sprite sem sombra projetada à parte. */
         public Sprite(TextureRegion[] frames, TextureRegion[] glow, float anchorX, float anchorY, int px, float fps,
                 Map<String, double[]> world) {
@@ -232,14 +238,30 @@ public final class Assets implements Disposable {
         return corpo == null ? new int[][] {quadro, null} : new int[][] {corpo, sombra};
     }
 
-    /** Região da sombra do quadro, ou null se o quadro não tem sombra (ver {@link #partirSombra}). */
-    private TextureRegion sombraDe(String file, int frame) {
+    /** Caixa dos pixels não vazios de um quadro de {@code fw}×{@code h}: {x, y, largura, altura} (o quadro não é vazio). */
+    public static int[] caixa(int[] quadro, int fw, int h) {
+        int x0 = fw, y0 = h, x1 = -1, y1 = -1;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < fw; x++)
+                if (quadro[y * fw + x] != 0) {
+                    if (x < x0) x0 = x;
+                    if (x > x1) x1 = x;
+                    if (y < y0) y0 = y;
+                    y1 = y;
+                }
+        return new int[] {x0, y0, x1 - x0 + 1, y1 - y0 + 1};
+    }
+
+    /** A sombra do quadro, ou null se o quadro não tem sombra (ver {@link #partirSombra}). */
+    private Sombra sombraDe(String file, int frame) {
         String nome = file + "#" + frame + SUFIXO_SOMBRA;
+        int[] desloc = tamanhos.get(nome);
+        if (desloc == null) return null;
         if (!pronto.retangulos.containsKey(nome) && packer.getRect(nome) == null && packerIdx.getRect(nome) == null)
             return null;
         TextureRegion r = new TextureRegion();
         pending.add(new Object[] {r, nome});
-        return r;
+        return new Sombra(r, desloc[0], desloc[1]);
     }
 
     /** @param indexar pode ir para o atlas indexado (só sprites do mundo; a interface usa o shader padrão) */
@@ -264,7 +286,13 @@ public final class Assets implements Disposable {
                 for (int x = 0; x < fw; x++) quadro[y * fw + x] = rgba(src, (y * W + frame * fw + x) * 4);
             int[][] partes = prop ? partirSombra(quadro) : new int[][] {quadro, null};
             empacotar(name, partes[0], fw, h, idx);
-            if (partes[1] != null) empacotar(name + SUFIXO_SOMBRA, partes[1], fw, h, idx);
+            if (partes[1] != null) {
+                int[] c = caixa(partes[1], fw, h);
+                int[] corte = new int[c[2] * c[3]];
+                for (int y = 0; y < c[3]; y++) System.arraycopy(partes[1], (c[1] + y) * fw + c[0], corte, y * c[2], c[2]);
+                empacotar(name + SUFIXO_SOMBRA, corte, c[2], c[3], idx);
+                tamanhos.put(name + SUFIXO_SOMBRA, new int[] {c[0], c[1]});   // viaja no atlas pronto
+            }
         }
         pending.add(new Object[] {r, name});
         if (!deferUpload) flushAtlas();
@@ -460,7 +488,7 @@ public final class Assets implements Disposable {
                 TextureRegion[] fr = new TextureRegion[n];
                 TextureRegion[] gl = glow ? new TextureRegion[n] : null;
                 boolean prop = key.startsWith("prop.");
-                TextureRegion[] sb = null;
+                Sombra[] sb = null;
                 boolean defer = deferUpload;
                 deferUpload = true; // um sprite inteiro antes de subir
                 // só a arte nova do mundo vai para o atlas indexado; ícones são desenhados pela interface
@@ -469,9 +497,9 @@ public final class Assets implements Disposable {
                     fr[f] = packed(key, file, f, n, indexar, prop);
                     if (gl != null) gl[f] = packed(key, glowFile, f, n, indexar, false);
                     if (prop && fr[f] != null) {
-                        TextureRegion rs = sombraDe(file, f);
+                        Sombra rs = sombraDe(file, f);
                         if (rs != null) {
-                            if (sb == null) sb = new TextureRegion[n];
+                            if (sb == null) sb = new Sombra[n];
                             sb[f] = rs;
                         }
                     }

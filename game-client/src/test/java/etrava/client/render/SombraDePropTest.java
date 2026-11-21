@@ -28,4 +28,11 @@ class SombraDePropTest {
         assertSame(quadro, partes[0]);
         assertNull(partes[1]);
     }
+
+    @Test
+    void sombraRecortadaNaCaixaDosSeusPixels() {
+        // quadro 4x3: a sombra ocupa as colunas 1 a 2 das linhas 1 a 2
+        int[] sombra = {0, 0, 0, 0,  0, S, 0, 0,  0, 0, S, 0};
+        assertArrayEquals(new int[] {1, 1, 2, 2}, Assets.caixa(sombra, 4, 3));
+    }
 }
