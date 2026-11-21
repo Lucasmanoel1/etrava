@@ -70,11 +70,11 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-10 | `Agendas` | feito | etrava-codigo | `Simulation` 622 → 500 (alvo ≤ 600 cumprido); métodos renomeados para português ao mover (aceito; regra esclarecida) |
 | P1-11 | `Rumores` | feito | etrava-codigo | o agente não mandou relatório; aceitação rodada pelo orquestrador. Ficou uma constante `SLEEPING` duplicada em `Rumores` e `Story` |
 | P1-12 | `Sessao` | feito | etrava-codigo | `EtravaGame` 959 → 836 (meta 800 não atingida: sobra HUD e montagem da interface, sem dono nos cartões) |
-| P2-01 | Fluxos de sorteio | conferido, espera o P2-02 | etrava-codigo | branch `3bc95ed`; 9 desfechos mudaram em 7 das 10 crônicas; deixa 4 testes de save vermelhos, por isso entra no `main` junto com o P2-02 |
-| P2-02 | Save 7 | em andamento | etrava-codigo | passo 1 feito pelo orquestrador (`cadf03c`): save do esquema 6, semente 4, trabalhador, dia 12 |
-| P2-03 | Teste de independência | conferido, espera o P2-02 | etrava-codigo | branch `6bfbabc`; `zz_ruido` entra ≥ 228 vezes por semente; prova ao contrário falha na linha 82 |
-| P2-04 | `visitar tudo` + fumaça | em andamento | etrava-codigo |  |
-| P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
+| P2-01 | Fluxos de sorteio | feito | etrava-codigo | branch `3bc95ed`; 9 desfechos mudaram em 7 das 10 crônicas; deixa 4 testes de save vermelhos, por isso entra no `main` junto com o P2-02 |
+| P2-02 | Save 7 | feito | etrava-codigo | passo 1 pelo orquestrador (`cadf03c`); modo legado = presença do fluxo `legado`; parou certo no `ReferenciaTest`: só a linha `hash:` mudou (formato do save), regravada na junção |
+| P2-03 | Teste de independência | feito | etrava-codigo | branch `6bfbabc`; `zz_ruido` entra ≥ 228 vezes por semente; prova ao contrário falha na linha 82 |
+| P2-04 | `visitar tudo` + fumaça | feito | etrava-codigo | 7 áreas por semente, 0 falhas; 342 s nas três; o bot para durante a visita |
+| P2-05 | `gradlew verificar` | em andamento | etrava-codigo |  |
 | P2-06 | Conteúdo em pastas | feito | etrava-codigo | regra de ID repetido ficou no `ContentDb` (o validador já repassa os problemas); cópia nasceu no V7 de novo, agente fez reset |
 | P2-07 | Sombra projetada no passe do chão | em andamento | etrava-codigo | nasce do P0-05 |
 | P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
