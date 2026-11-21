@@ -766,6 +766,7 @@ public final class EtravaGame extends ApplicationAdapter {
                     if (ctx.menu.isOpen()) ctx.menu.escape();
                     else if (ctx.console != null && ctx.console.isOpen()) ctx.console.toggle();
                     else if (ctx.ui.deathOpen()) return true; // só sai carregando um jogo
+                    else if (apres.escViagem()) return true; // R1-07: fecha o painel de viagem sem viajar
                     else if (ctx.ui.epilogueOpen()) ctx.ui.closeEpilogue();
                     else if (ctx.sim.view().dialogue() != null) ctx.sim.submit(new Command.LeaveDialogue());
                     else if (ctx.sim.view().trade() != null) ctx.sim.submit(new Command.CloseTrade());
