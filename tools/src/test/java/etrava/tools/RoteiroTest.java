@@ -80,6 +80,45 @@ class RoteiroTest {
     }
 
     @Test
+    void roteiroDeTodoNpcComDialogoNaoTemYamlCru() {
+        int n = 0;
+        for (var npc : db.npcs().values()) {
+            var d = npc.dialogue() == null ? null : db.dialogues().get(npc.dialogue());
+            if (d == null) continue;
+            String md = Roteiro.gerar(npc, d, db);
+            n++;
+            assertTrue(md.startsWith("# " + npc.displayName()), npc.id());
+            assertFalse(md.contains("when:") || md.contains("goto:") || md.contains("effects:"), npc.id());
+            for (var no : d.nodes().values()) assertTrue(md.contains("## " + no.id() + "\n"), npc.id() + "#" + no.id());
+        }
+        assertTrue(n > 0);
+    }
+
+    @Test
+    void taberneiraTemNotasEmPortugues() {
+        var npc = db.npcs().get("taberneira");
+        String md = Roteiro.gerar(npc, db.dialogues().get(npc.dialogue()), db);
+        assertTrue(md.contains("só se: "), md);
+        assertTrue(md.contains("faz: "), md);
+        assertTrue(md.contains("(aprendiz_desceu"), md);
+        assertTrue(md.contains("(#novidades)"), md);
+    }
+
+    @Test
+    void noInalcancavelVaiParaOFim() {
+        var d = new etrava.sim.content.DialogueDef("t",
+                List.of(new etrava.sim.content.DialogueDef.Start(Condition.ALWAYS, "a")),
+                new java.util.LinkedHashMap<>(java.util.Map.of(
+                        "a", new etrava.sim.content.DialogueDef.Node("a", null, "oi", List.of(), List.of(), null,
+                                List.of(), null, List.of()),
+                        "b", new etrava.sim.content.DialogueDef.Node("b", null, "perdido", List.of(), List.of(), null,
+                                List.of(), null, List.of()))));
+        String md = Roteiro.gerar(db.npcs().get("avel"), d, db);
+        assertTrue(md.indexOf("## b") > md.indexOf("Nunca é alcançado"), md);
+        assertTrue(md.contains("nunca é alcançado"), md);
+    }
+
+    @Test
     void npcAparecePeloNome() {
         String f = LeituraDeRegras.condicao(new Condition.NpcStatus("avel", "dead"), db);
         assertEquals(db.npcs().get("avel").displayName() + " morreu", f);
