@@ -236,8 +236,9 @@ tasks.register<JavaExec>("lutas") {
     mainClass.set("etrava.tools.Lutas")
     workingDir = rootDir
     args(
-        "--config", (project.findProperty("config") ?: "padrao").toString(),
-        "--lutas", (project.findProperty("lutas") ?: "200").toString(),
+        // gradleProperty, não findProperty: sem -Plutas, findProperty("lutas") acharia esta tarefa
+        "--config", providers.gradleProperty("config").getOrElse("padrao"),
+        "--lutas", providers.gradleProperty("lutas").getOrElse("200"),
         "--saida", rootProject.file("build/relatorio/lutas.md").absolutePath
     )
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
