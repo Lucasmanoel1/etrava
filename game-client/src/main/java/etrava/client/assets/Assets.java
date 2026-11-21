@@ -32,7 +32,13 @@ public final class Assets implements Disposable {
      * partir do centro da base, vindos do JSON da folha (luzN = janela acesa, fumacaN = boca da chaminé).
      */
     public record Sprite(TextureRegion[] frames, TextureRegion[] glow, float anchorX, float anchorY, int px, float fps,
-            Map<String, double[]> world) {
+            Map<String, double[]> world, TextureRegion[] sombra) {
+        /** Sprite sem sombra projetada à parte. */
+        public Sprite(TextureRegion[] frames, TextureRegion[] glow, float anchorX, float anchorY, int px, float fps,
+                Map<String, double[]> world) {
+            this(frames, glow, anchorX, anchorY, px, fps, world, null);
+        }
+
         public TextureRegion region() { return frames[0]; }
 
         public TextureRegion emissive() { return glow == null ? null : glow[0]; }
@@ -198,11 +204,46 @@ public final class Assets implements Disposable {
     }
 
     private TextureRegion packed(String id, String file, int frame, int frames) {
-        return packed(id, file, frame, frames, false);
+        return packed(id, file, frame, frames, false, false);
+    }
+
+    /** Sufixo do nome da região da sombra projetada de um quadro de prop (P2-07). */
+    static final String SUFIXO_SOMBRA = "~sombra";
+
+    /** O pixel da sombra assada pelo pixelizador (preto com alfa 0x5A), em RGBA8888 empacotado. */
+    static final int PIXEL_SOMBRA = 0x0000005A;
+
+    /**
+     * P2-07: parte um quadro (RGBA8888 empacotado em int) em corpo e sombra. O corpo é o quadro sem os
+     * pixels de sombra; a sombra tem só eles. Devolve {corpo, sombra} com {@code sombra == null} se o
+     * quadro não tem nenhum pixel de sombra.
+     */
+    public static int[][] partirSombra(int[] quadro) {
+        int[] corpo = null, sombra = null;
+        for (int i = 0; i < quadro.length; i++) {
+            if (quadro[i] != PIXEL_SOMBRA) continue;
+            if (corpo == null) {
+                corpo = quadro.clone();
+                sombra = new int[quadro.length];
+            }
+            corpo[i] = 0;
+            sombra[i] = PIXEL_SOMBRA;
+        }
+        return corpo == null ? new int[][] {quadro, null} : new int[][] {corpo, sombra};
+    }
+
+    /** Região da sombra do quadro, ou null se o quadro não tem sombra (ver {@link #partirSombra}). */
+    private TextureRegion sombraDe(String file, int frame) {
+        String nome = file + "#" + frame + SUFIXO_SOMBRA;
+        if (!pronto.retangulos.containsKey(nome) && packer.getRect(nome) == null && packerIdx.getRect(nome) == null)
+            return null;
+        TextureRegion r = new TextureRegion();
+        pending.add(new Object[] {r, nome});
+        return r;
     }
 
     /** @param indexar pode ir para o atlas indexado (só sprites do mundo; a interface usa o shader padrão) */
-    private TextureRegion packed(String id, String file, int frame, int frames, boolean indexar) {
+    private TextureRegion packed(String id, String file, int frame, int frames, boolean indexar, boolean prop) {
         String name = file + "#" + frame;
         TextureRegion r = new TextureRegion();
         boolean idx;
@@ -216,35 +257,49 @@ public final class Assets implements Disposable {
             if (whole == null) return null;
             idx = indexar && indexavel(file, whole);
             int fw = whole.getWidth() / frames, h = whole.getHeight();
-            Pixmap one;
-            if (idx) {
-                one = new Pixmap(fw, h, Pixmap.Format.Alpha);
-                one.setBlending(Pixmap.Blending.None);
-                java.nio.ByteBuffer src = whole.getPixels(), dst = one.getPixels();
-                int W = whole.getWidth();
-                int ultima = 0, ultimoIndice = 0;   // vizinhos repetem a cor: poupa a consulta ao mapa
-                for (int y = 0; y < h; y++)
-                    for (int x = 0; x < fw; x++) {
-                        int p = (y * W + frame * fw + x) * 4;
-                        int c = rgba(src, p);
-                        if (c != ultima) {
-                            ultima = c;
-                            ultimoIndice = indice(c);
-                        }
-                        dst.put(y * fw + x, (byte) ultimoIndice);
-                    }
-                packerIdx.pack(name, one);
-            } else {
-                one = new Pixmap(fw, h, Pixmap.Format.RGBA8888);
-                one.setBlending(Pixmap.Blending.None);
-                one.drawPixmap(whole, 0, 0, frame * fw, 0, fw, h);
-                packer.pack(name, one);
-            }
-            one.dispose();
+            int[] quadro = new int[fw * h];
+            java.nio.ByteBuffer src = whole.getPixels();
+            int W = whole.getWidth();
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < fw; x++) quadro[y * fw + x] = rgba(src, (y * W + frame * fw + x) * 4);
+            int[][] partes = prop ? partirSombra(quadro) : new int[][] {quadro, null};
+            empacotar(name, partes[0], fw, h, idx);
+            if (partes[1] != null) empacotar(name + SUFIXO_SOMBRA, partes[1], fw, h, idx);
         }
         pending.add(new Object[] {r, name});
         if (!deferUpload) flushAtlas();
         return r;
+    }
+
+    /** Empacota um quadro (RGBA8888 empacotado): índices da paleta no atlas indexado, RGBA no outro. */
+    private void empacotar(String nome, int[] cores, int fw, int h, boolean idx) {
+        Pixmap one;
+        if (idx) {
+            one = new Pixmap(fw, h, Pixmap.Format.Alpha);
+            one.setBlending(Pixmap.Blending.None);
+            java.nio.ByteBuffer dst = one.getPixels();
+            int ultima = 0, ultimoIndice = 0;   // vizinhos repetem a cor: poupa a consulta ao mapa
+            for (int i = 0; i < cores.length; i++) {
+                int c = cores[i];
+                if (c != ultima) {
+                    ultima = c;
+                    ultimoIndice = indice(c);
+                }
+                dst.put(i, (byte) ultimoIndice);
+            }
+            packerIdx.pack(nome, one);
+        } else {
+            one = new Pixmap(fw, h, Pixmap.Format.RGBA8888);
+            one.setBlending(Pixmap.Blending.None);
+            java.nio.ByteBuffer dst = one.getPixels();
+            for (int i = 0; i < cores.length; i++) {
+                int c = cores[i];
+                dst.put(i * 4, (byte) (c >>> 24)).put(i * 4 + 1, (byte) (c >>> 16))
+                        .put(i * 4 + 2, (byte) (c >>> 8)).put(i * 4 + 3, (byte) c);
+            }
+            packer.pack(nome, one);
+        }
+        one.dispose();
     }
 
     private static int rgba(java.nio.ByteBuffer b, int i) {
@@ -404,20 +459,29 @@ public final class Assets implements Disposable {
                 int fw = tw / n;
                 TextureRegion[] fr = new TextureRegion[n];
                 TextureRegion[] gl = glow ? new TextureRegion[n] : null;
+                boolean prop = key.startsWith("prop.");
+                TextureRegion[] sb = null;
                 boolean defer = deferUpload;
                 deferUpload = true; // um sprite inteiro antes de subir
                 // só a arte nova do mundo vai para o atlas indexado; ícones são desenhados pela interface
                 boolean indexar = e.scaleOr() == 2 && !key.startsWith("icone.");
                 for (int f = 0; f < n; f++) {
-                    fr[f] = packed(key, file, f, n, indexar);
-                    if (gl != null) gl[f] = packed(key, glowFile, f, n, indexar);
+                    fr[f] = packed(key, file, f, n, indexar, prop);
+                    if (gl != null) gl[f] = packed(key, glowFile, f, n, indexar, false);
+                    if (prop && fr[f] != null) {
+                        TextureRegion rs = sombraDe(file, f);
+                        if (rs != null) {
+                            if (sb == null) sb = new TextureRegion[n];
+                            sb[f] = rs;
+                        }
+                    }
                 }
                 deferUpload = defer;
                 if (!defer) flushAtlas();
                 float ax = e.anchor() != null ? (float) e.anchor()[0] : fw / 2f;
                 float ay = e.anchor() != null ? (float) e.anchor()[1] : th;
                 list.add(new Sprite(fr, gl, ax, ay, e.scaleOr(), e.fps() != null ? e.fps().floatValue() : 6f,
-                        key.startsWith("prop.") ? worldPoints(file) : Map.of()));
+                        key.startsWith("prop.") ? worldPoints(file) : Map.of(), sb));
             }
             if (list.isEmpty()) list.add(placeholderSprite());
             return list.toArray(new Sprite[0]);
