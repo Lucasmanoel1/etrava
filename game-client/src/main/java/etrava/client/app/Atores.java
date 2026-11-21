@@ -1,0 +1,151 @@
+package etrava.client.app;
+
+import com.badlogic.gdx.Gdx;
+import etrava.client.render.SceneRenderer.ActorDraw;
+import etrava.sim.api.ActorView;
+import etrava.sim.api.Simulation;
+import etrava.sim.api.WorldView;
+import etrava.sim.combat.Combat;
+import etrava.sim.world.EnemyState;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Os atores na tela: guarda a posição do tick anterior, interpola e monta a lista de desenhos
+ * (jogador, personagens, inimigos e corpos no chão).
+ */
+public final class Atores {
+    private final Contexto ctx;
+    private final Apresentador apres;
+    /** Roupa e chapéu do jogador → folha e camada (V2, assets/config/jogador.yaml). */
+    public etrava.client.render.Vestimenta vestimenta;
+    /** V3: o golpe pela arma (assets/config/animacoes.yaml). */
+    public etrava.client.render.Animacoes animacoesCfg;
+    public final List<ActorDraw> draws = new ArrayList<>();
+    private float levantarT = -1f;
+    /** Por personagem: última posição desenhada, metros andados e velocidade suavizada. */
+    private final java.util.Map<String, double[]> motion = new java.util.HashMap<>();
+
+    public Atores(Contexto ctx, Apresentador apres) {
+        this.ctx = ctx;
+        this.apres = apres;
+    }
+
+    public void capturePrevious(WorldView v) {
+        store(v.player());
+        for (ActorView a : v.actors()) store(a);
+        for (ActorView a : v.enemies()) store(a);
+    }
+
+    private void store(ActorView a) {
+        double[] slot = ctx.previous.computeIfAbsent(a.id(), id -> new double[2]);
+        slot[0] = a.x();
+        slot[1] = a.y();
+    }
+
+    public void buildDraws(WorldView v, float alpha) {
+        int n = 1 + v.actors().size() + v.enemies().size();
+        while (draws.size() < n) draws.add(new ActorDraw());
+        while (draws.size() > n) draws.remove(draws.size() - 1);
+        fill(draws.get(0), v.player(), alpha);
+        ActorDraw jogador = draws.get(0);
+        jogador.sprite = vestimenta.corpo(v.equipment(), jogador.sprite, ctx.assets::temEntrada);
+        jogador.camadas = vestimenta.camadas(v.equipment(), ctx.assets::temEntrada);
+        // V3: o golpe pela arma na mão principal; o pesado quando foi o golpe forte
+        jogador.golpe = jogador.attack >= 0 ? animacoesCfg.golpe(v.equipment() == null ? null
+                : v.equipment().get("mainHand"), apres.pesados.getOrDefault(Combat.PLAYER, false)) : null;
+        // V3: depois da derrota, quando a página fecha, ele se levanta do chão
+        if (apres.levantarPendente && !ctx.ui.pageOpen()) {
+            apres.levantarPendente = false;
+            levantarT = 0f;
+        }
+        jogador.unica = null;
+        if (levantarT >= 0) {
+            levantarT += Gdx.graphics.getDeltaTime();
+            if (levantarT > 0.9f || jogador.moving) levantarT = -1f;
+            else {
+                jogador.unica = "levantar";
+                jogador.unicaT = levantarT / 0.8f;
+                jogador.fim = null;
+            }
+        }
+        for (int i = 0; i < v.actors().size(); i++) fill(draws.get(i + 1), v.actors().get(i), alpha);
+        int base = 1 + v.actors().size();
+        for (int i = 0; i < v.enemies().size(); i++) {
+            ActorDraw d = draws.get(base + i);
+            fill(d, v.enemies().get(i), alpha);
+            d.sprite = animacoesCfg.variante(d.sprite, d.id, ctx.assets::temEntrada);
+            ActorDraw copia = apres.ultimoInimigo.computeIfAbsent(d.id, k -> new ActorDraw());
+            copia.id = d.id;
+            copia.sprite = d.sprite;
+            copia.x = d.x;
+            copia.y = d.y;
+            copia.facing = d.facing;
+        }
+        // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
+        float dt = Gdx.graphics.getDeltaTime();
+        apres.corpos.removeIf(c -> (float) c[1] > (float) c[2]);
+        for (Object[] c : apres.corpos) {
+            c[1] = (float) c[1] + dt;
+            ActorDraw d = (ActorDraw) c[0];
+            d.unicaT = (float) c[1] / etrava.client.app.Apresentador.QUEDA;
+            draws.add(d);
+        }
+    }
+
+    /** Onde está alguém agora (jogador, NPC ou inimigo), pelo desenho do quadro anterior. */
+    public double[] posicao(String id) {
+        for (ActorDraw d : draws) if (id.equals(d.id)) return new double[] {d.x, d.y};
+        return null;
+    }
+
+    private void fill(ActorDraw d, ActorView a, float alpha) {
+        double[] prev = ctx.previous.get(a.id());
+        double px = prev != null ? prev[0] : a.x(), py = prev != null ? prev[1] : a.y();
+        d.id = a.id();
+        d.sprite = a.sprite();
+        d.x = px + (a.x() - px) * alpha;
+        d.y = py + (a.y() - py) * alpha;
+        d.facing = a.facing();
+        d.moving = a.moving();
+        d.activity = a.activity() == null ? "" : a.activity();
+        // distância andada e velocidade (arte da Fase V: o quadro do andar sai da distância)
+        double[] m = motion.computeIfAbsent(a.id(), id -> new double[] {d.x, d.y, 0, 0});
+        double step = Math.hypot(d.x - m[0], d.y - m[1]);
+        float dt = Math.max(1e-4f, Gdx.graphics.getDeltaTime());
+        if (step > 2.0) step = 0; // teleporte, troca de área
+        m[2] += step;
+        m[3] += (step / dt - m[3]) * Math.min(1.0, dt * 6.0);
+        m[0] = d.x;
+        m[1] = d.y;
+        // poeira da corrida: um punhado a cada ~0,9 m (V3)
+        if (d.moving && m[3] > 2.4 && ctx.scene != null && Math.floor(m[2] / 0.9) != Math.floor((m[2] - step) / 0.9))
+            ctx.scene.particulas.passo(d.x, d.y, d.facing);
+        d.travel = m[2];
+        d.speed = d.moving ? m[3] : 0;
+        d.flash = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) * 4f);
+        d.dano = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) / 0.25f);   // o recuo dura o lampejo
+        d.unica = null;
+        d.golpe = null;
+        // golpe (D-078): o inimigo ergue o braço enquanto anuncia (primeira metade) e desce quando o golpe sai;
+        // o do jogador é imediato, então a animação inteira passa depois do golpe
+        Float strike = apres.strikes.get(a.id());
+        d.attack = -1f;
+        if (a instanceof EnemyState e) {
+            boolean armando = EnemyState.WINDUP.equals(e.state);
+            if (armando && !apres.armandoAntes.contains(e.id) && ctx.scene != null) ctx.scene.particulas.aviso(d.x, d.y, 1.9);
+            if (armando) apres.armandoAntes.add(e.id);
+            else apres.armandoAntes.remove(e.id);
+            if (EnemyState.WINDUP.equals(e.state)) {
+                var def = ctx.content.enemies().get(e.type);
+                double total = Math.max(1, (def != null ? def.windupOr() : 0.45) / Simulation.DT);
+                double left = e.hitTick - ctx.sim.view().clock().tick() - alpha;
+                d.attack = (float) Math.max(0, Math.min(0.499, 0.5 * (1 - left / total)));
+            } else if (strike != null) {
+                d.attack = 0.5f + 0.499f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
+            }
+        } else if (strike != null) {
+            d.attack = 0.25f + 0.749f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
+        }
+    }
+}
