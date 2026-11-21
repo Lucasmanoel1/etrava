@@ -1,7 +1,7 @@
 package etrava.sim;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 import etrava.sim.rng.Fluxos;
 import org.junit.jupiter.api.Test;
@@ -36,5 +36,24 @@ class FluxosTest {
         Fluxos b = new Fluxos(9);
         b.restaurar("trabalho", estado);
         assertEquals(proximo, b.de("trabalho").nextLong());
+    }
+
+    @Test
+    void modoLegadoDevolveOMesmoGeradorParaNomesAusentes() {
+        Fluxos f = new Fluxos(9);
+        f.restaurar(Fluxos.LEGADO, 123L);
+        f.restaurar("rumores", 55L);
+        assertSame(f.de(Fluxos.LEGADO), f.de("combate"));
+        assertSame(f.de("combate"), f.de("dialogo"));
+        assertNotSame(f.de("rumores"), f.de(Fluxos.LEGADO));
+        assertEquals(55L, f.estados().get("rumores"));
+        assertFalse(f.estados().containsKey("combate"));
+    }
+
+    @Test
+    void semLegadoCadaNomeTemSeuFluxo() {
+        Fluxos f = new Fluxos(9);
+        assertNotSame(f.de("a"), f.de("b"));
+        assertFalse(f.estados().containsKey(Fluxos.LEGADO));
     }
 }

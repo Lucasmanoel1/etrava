@@ -17,8 +17,24 @@ public final class Fluxos {
         this.sementeDoMundo = sementeDoMundo;
     }
 
-    /** O fluxo do nome; criado na primeira vez com semente = mix(semente do mundo, fnv1a64(nome)). */
+    /** Nome do fluxo único dos saves antigos (esquema 6 e anteriores). */
+    public static final String LEGADO = "legado";
+
+    /**
+     * O fluxo do nome; criado na primeira vez com semente = mix(semente do mundo, fnv1a64(nome)).
+     * Modo legado: se existe o fluxo {@value #LEGADO} (save migrado do esquema 6), todo nome ainda não
+     * criado devolve esse mesmo gerador, como era antes dos fluxos separados. O modo é só a presença do
+     * fluxo, então sobrevive a salvar e carregar.
+     */
     public SplitMix64 de(String nome) {
+        SplitMix64 f = fluxos.get(nome);
+        if (f != null) return f;
+        SplitMix64 legado = fluxos.get(LEGADO);
+        if (legado != null) return legado;
+        return criar(nome);
+    }
+
+    private SplitMix64 criar(String nome) {
         return fluxos.computeIfAbsent(nome, n -> new SplitMix64(mix(sementeDoMundo ^ fnv1a64(n))));
     }
 
@@ -31,7 +47,7 @@ public final class Fluxos {
 
     /** Põe o fluxo no estado salvo, criando-o se preciso. */
     public void restaurar(String nome, long estado) {
-        de(nome).restore(estado);
+        criar(nome).restore(estado);
     }
 
     static long fnv1a64(String nome) {
