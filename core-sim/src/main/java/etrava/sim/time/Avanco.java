@@ -4,7 +4,7 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.combat.Combat;
 import etrava.sim.content.ContentDb;
-import etrava.sim.content.EpilogueDef;
+import etrava.sim.content.ChapterDef;
 import etrava.sim.economy.Economy;
 import etrava.sim.rules.Effect;
 import etrava.sim.story.Arcs;
@@ -97,10 +97,10 @@ public final class Avanco {
 
     /** No fim do último dia do capítulo, monta o epílogo e avisa a apresentação (RF-163, PRD 8.6). */
     private boolean endChapterIfDue() {
-        EpilogueDef def = content.epilogue();
+        ChapterDef cap = content.chapters().get(ChapterDef.CAP1);
         // no ritmo contemplativo os arcos levam o dobro; o capítulo espera por eles na mesma proporção (RF-145)
-        if (def == null) return false;
-        long lastDay = Math.round(def.endDay() * Math.max(1.0, world.pace));
+        if (cap == null || cap.endsAfterDay() == null || content.epilogue(cap.id()) == null) return false;
+        long lastDay = Math.round(cap.endsAfterDay() * Math.max(1.0, world.pace));
         if ( world.flag(Simulation.CHAPTER_ENDED) || world.clock.day() <= lastDay) return false;
         world.flags.put(Simulation.CHAPTER_ENDED, true);
         world.epilogue.addAll(story.composeEpilogue());

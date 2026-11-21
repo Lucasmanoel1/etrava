@@ -1,0 +1,18 @@
+# Capítulos (ARQUITETURA §4, PLANO v0.2 §2.3).
+#   layers:       até onde o caderno do jogador pode chegar (max; v1: notVerified | verified; v2: hint)
+#   endsAfterDay: último dia do capítulo do mundo; no ritmo contemplativo, o dobro (RF-145)
+#   season:       balanço periódico (everyDays) a partir deste capítulo
+#   epilogue:     arquivo do epílogo, relativo a content/
+#
+# Fonte única do fim do Capítulo I: `endsAfterDay` (o epílogo não traz mais `endDay`).
+
+- id: cap1
+  name: As coisas pequenas
+  layers: {max: V1, v1: notVerified}
+  endsAfterDay: 30
+  epilogue: epilogues/cap1.yaml
+
+- id: cap2
+  name: As fronteiras dos homens
+  layers: {max: V1, v1: verified, v2: hint}
+  season: {everyDays: 30}

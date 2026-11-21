@@ -20,7 +20,6 @@ import org.slf4j.LoggerFactory;
 public final class ContentDb {
     private static final Logger LOG = LoggerFactory.getLogger(ContentDb.class);
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
-    public static final String EPILOGUE_FILE = "epilogues/cap1.yaml";
     /** A única origem do MVP (PRD 8.4). */
     public static final String ORIGIN_FILE = "origins/pedra_mansa.yaml";
     public static final String TRAVEL_FILE = "world/travel.yaml";
@@ -69,7 +68,8 @@ public final class ContentDb {
     private final Map<String, ArcDef> arcs = new LinkedHashMap<>();
     private final Map<String, String> arcFiles = new LinkedHashMap<>();
     private final Map<String, DeedDef> deeds = new LinkedHashMap<>();
-    private EpilogueDef epilogue;
+    private final Map<String, ChapterDef> chapters = new LinkedHashMap<>();
+    private final Map<String, EpilogueDef> epilogues = new LinkedHashMap<>();
     private final Map<String, ItemDef> items = new LinkedHashMap<>();
     private final Map<String, MerchantDef> merchants = new LinkedHashMap<>();
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
@@ -197,12 +197,18 @@ public final class ContentDb {
             }
         }
         list(contentDir, "deeds", new TypeReference<List<DeedDef>>() {}, DeedDef::id, deeds, "ato");
-        Path epilogueFile = contentDir.resolve(EPILOGUE_FILE);
-        if (Files.exists(epilogueFile)) {
+        list(contentDir, "chapters", new TypeReference<List<ChapterDef>>() {}, ChapterDef::id, chapters, "capítulo");
+        for (ChapterDef cap : chapters.values()) {
+            if (cap.epilogue() == null) continue;
+            Path epilogueFile = contentDir.resolve(cap.epilogue());
+            if (!Files.exists(epilogueFile)) {
+                problem("chapters.yaml", "capítulo '" + cap.id() + "': epílogo não encontrado: " + cap.epilogue());
+                continue;
+            }
             try {
-                epilogue = EpilogueDef.parse(YAML.readTree(epilogueFile.toFile()));
+                epilogues.put(cap.id(), EpilogueDef.parse(YAML.readTree(epilogueFile.toFile())));
             } catch (Exception e) {
-                problem(EPILOGUE_FILE, "não foi possível ler: " + e.getMessage());
+                problem(cap.epilogue(), "não foi possível ler: " + e.getMessage());
             }
         }
     }
@@ -319,8 +325,17 @@ public final class ContentDb {
         for (DeedDef d : deeds.values()) if (factId.equals(d.fact())) return d;
         return null;
     }
+    /** Capítulos (content/chapters.yaml), na ordem do arquivo. */
+    public Map<String, ChapterDef> chapters() { return chapters; }
+    /** Epílogo de um capítulo, ou null se o capítulo não tiver um. */
+    public EpilogueDef epilogue(String capId) { return epilogues.get(capId); }
     /** Epílogo do Capítulo I, ou null se o conteúdo não tiver um. */
-    public EpilogueDef epilogue() { return epilogue; }
+    public EpilogueDef epilogue() { return epilogue(ChapterDef.CAP1); }
+    /** Arquivo do epílogo de um capítulo (para mensagens do validador); "chapters.yaml" se não declarar. */
+    public String epilogueFile(String capId) {
+        ChapterDef cap = chapters.get(capId);
+        return cap != null && cap.epilogue() != null ? cap.epilogue() : "chapters.yaml";
+    }
     /** A definição do prop posicionado no mapa com esta chave, ou null se a chave não existe. */
     public PropDef keyedProp(String key) {
         for (AreaDef area : areas.values()) {
