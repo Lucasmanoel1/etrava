@@ -13,6 +13,7 @@ import etrava.client.ui.telas.TelaComercio;
 import etrava.client.ui.telas.TelaConversa;
 import etrava.client.ui.telas.TelaMapa;
 import etrava.client.ui.telas.TelaMochila;
+import etrava.client.ui.telas.TelaCreditos;
 import etrava.client.ui.telas.TelaPagina;
 import etrava.sim.api.Command;
 import etrava.sim.api.DialogueView;
@@ -53,6 +54,10 @@ public final class GameUi implements Disposable {
     private final TelaCaderno caderno;
     private final TelaMapa mapa;
     private final TelaPagina pagina;
+    /** Créditos abertos a partir do epílogo (P0-03): uma folha por cima; "Voltar" devolve ao epílogo. */
+    private final Table creditosRoot = new Table();
+    private final java.nio.file.Path creditsAssets;
+    private Runnable refazerCreditos;
     private boolean mapOpen;
     private String mapShown = "";
     private boolean inventoryOpen, characterOpen;
@@ -81,6 +86,7 @@ public final class GameUi implements Disposable {
         this.stage = stage;
         this.donoDoTema = compartilhado == null;
         this.content = content;
+        this.creditsAssets = assets.root();
         this.texts = texts;
         tema = compartilhado != null ? compartilhado : new Tema(assets.root(), assets.manifest(), font);
         ui = new Ui(tema);
@@ -105,6 +111,10 @@ public final class GameUi implements Disposable {
         stage.addActor(comercio.raiz());
         stage.addActor(mapa.raiz());
         stage.addActor(pagina.raiz());
+        creditosRoot.setFillParent(true);
+        creditosRoot.center();
+        Ui.esconder(creditosRoot);
+        stage.addActor(creditosRoot);
     }
 
     public Stage stage() { return stage; }
@@ -172,6 +182,8 @@ public final class GameUi implements Disposable {
     public void closeEpilogue() {
         if (deathOpen) return;
         epilogueOpen = false;
+        refazerCreditos = null;
+        Ui.esconder(creditosRoot);
         pagina.esconder();
     }
 
@@ -189,8 +201,27 @@ public final class GameUi implements Disposable {
     /** Tela do fim do capítulo (RF-163): os trechos do epílogo, um por parágrafo. O jogo continua depois. */
     public void showEpilogue(List<String> lines) {
         // painéis ilustrados entre os parágrafos (PRD 10.2): a vila no começo, a árvore no meio
-        abrirPagina(texts.get("epilogo.titulo"), lines, texts.get("epilogo.dica"), List.of(fechar("pagina.continuar")), null,
+        abrirPagina(texts.get("epilogo.titulo"), lines, texts.get("epilogo.dica"),
+                List.of(fechar("pagina.continuar"),
+                        new TelaPagina.Opcao(texts.get("menu.creditos"), () -> abrirCreditos(lines))), null,
                 List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore"), false);
+    }
+
+    /** Créditos por cima do epílogo; "Voltar" (ou Esc) refaz o epílogo, não volta ao jogo. */
+    private void abrirCreditos(List<String> epilogo) {
+        pagina.esconder();
+        Runnable voltar = () -> {
+            refazerCreditos = null;
+            Ui.esconder(creditosRoot);
+            showEpilogue(epilogo);
+        };
+        refazerCreditos = () -> {
+            creditosRoot.clearChildren();
+            Table painel = new TelaCreditos(ui, texts, TelaCreditos.arquivoDe(creditsAssets)).montar(voltar);
+            creditosRoot.add(painel).width(ui.largura(stage, 0.92f, 30)).height(ui.altura(stage, 0.92f, 34));
+            creditosRoot.setVisible(true);
+        };
+        refazerCreditos.run();
     }
 
     /** Derrota não letal (RF-340): o que se perdeu e onde se acordou. */
@@ -242,6 +273,7 @@ public final class GameUi implements Disposable {
         comercio.invalidar();
         caderno.invalidar();
         pagina.remontar();
+        if (refazerCreditos != null) refazerCreditos.run();
         mapShown = "";
         inventoryShown = characterShown = "";
     }
