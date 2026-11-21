@@ -168,6 +168,57 @@ public final class Sessao {
         }
     }
 
+    /**
+     * R1-11 (RF-427): relê {@code content/} sem reiniciar. Salva a partida num arquivo temporário, carrega o
+     * conteúdo de novo e, se ele não tiver problema, recria a simulação a partir desse save com o conteúdo novo
+     * e reconstrói a área atual. Conteúdo com problema (ou save que não abre com ele): nada é trocado e a
+     * resposta lista o porquê. O tempo jogado e o acumulador da sessão não mudam.
+     */
+    public static String recarregarConteudo(Contexto ctx, Path contentDir, Runnable reconstruirCena) {
+        Path temp = null;
+        try {
+            temp = java.nio.file.Files.createTempFile("etrava-recarregar-", SaveGame.EXTENSION);
+            ctx.sim.save(temp, LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+            long t0 = System.nanoTime();
+            etrava.sim.content.ContentDb novo = etrava.sim.content.ContentDb.load(contentDir);
+            if (!novo.problems().isEmpty()) {
+                LOG.warn("Recarregar: conteúdo com {} problema(s); nada foi trocado", novo.problems().size());
+                return "conteúdo com " + novo.problems().size() + " problema(s); nada foi trocado:\n"
+                        + String.join("\n", novo.problems());
+            }
+            Simulation s = Simulation.load(novo, temp);
+            etrava.sim.content.ContentDb antigoConteudo = ctx.content;
+            Simulation antigaSim = ctx.sim;
+            ctx.content = novo;
+            ctx.sim = s;
+            try {
+                reconstruirCena.run();
+            } catch (RuntimeException e) { // a cena nova não montou: volta tudo como estava
+                ctx.content = antigoConteudo;
+                ctx.sim = antigaSim;
+                reconstruirCena.run();
+                throw e;
+            }
+            ctx.balloons.clear();
+            LOG.info("Conteúdo recarregado em {} ms", (System.nanoTime() - t0) / 1_000_000);
+            return "conteúdo recarregado (" + s.view().areaId() + ", " + s.view().clock().format() + ")";
+        } catch (SaveGame.SaveException e) {
+            LOG.warn("Recarregar: falhou", e);
+            return "não recarregado; nada foi trocado: " + e.getMessage();
+        } catch (java.io.IOException | RuntimeException e) {
+            LOG.warn("Recarregar: falhou", e);
+            return "não recarregado; nada foi trocado: " + e;
+        } finally {
+            if (temp != null) {
+                try {
+                    java.nio.file.Files.deleteIfExists(temp);
+                } catch (java.io.IOException e) {
+                    LOG.warn("Arquivo temporário do recarregar não apagado: {}", temp);
+                }
+            }
+        }
+    }
+
     /** Salvamento automático rotativo em 3 arquivos, ao dormir e ao trocar de área (RF-361). */
     public void autosave() {
         entrada.esperaT = 0.6f;

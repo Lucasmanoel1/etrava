@@ -40,7 +40,7 @@ public final class ComandosDeConsole {
                         + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro N\n"
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
-                        + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | sair\n"
+                        + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse)";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
@@ -434,6 +434,8 @@ public final class ComandosDeConsole {
                 List<String> out = new ArrayList<>(report.errors());
                 for (String w : report.warnings()) out.add("aviso: " + w);
                 return out.isEmpty() ? "conteúdo válido" : String.join("\n", out);
+            case "recarregar": // R1-11: relê content/ sem reiniciar, mantendo a partida
+                return Sessao.recarregarConteudo(ctx, ctx.options.contentDir(), acoes::rebuildScene);
             case "console":
                 if (ctx.console == null) return "o console só existe com --debug";
                 ctx.console.toggle();
