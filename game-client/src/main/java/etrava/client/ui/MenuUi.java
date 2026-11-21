@@ -24,6 +24,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import etrava.client.Settings;
 import etrava.client.assets.Assets;
+import etrava.client.ui.telas.TelaCreditos;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntConsumer;
@@ -58,6 +59,8 @@ public final class MenuUi implements Disposable {
     private final Texture white;
     private final BitmapFont font;
     private final Texts texts;
+    /** A pasta de assets; os créditos ficam na pasta {@code content/} vizinha. */
+    private final java.nio.file.Path creditsAssets;
     private final Settings settings;
     private final Actions actions;
     private final Tema tema;
@@ -88,6 +91,7 @@ public final class MenuUi implements Disposable {
     public MenuUi(Tema compartilhado, BitmapFont font, BitmapFont overlayFont, BitmapFont titleFont, Assets assets, Texts texts,
             Settings settings, Actions actions) {
         this.font = font;
+        this.creditsAssets = assets.root();
         this.texts = texts;
         this.settings = settings;
         this.actions = actions;
@@ -166,6 +170,7 @@ public final class MenuUi implements Disposable {
         menuButton(box, foco, texts.get("menu.novo"), this::showNewGame, w);
         menuButton(box, foco, texts.get("menu.carregar"), () -> showSlots(false, () -> showMain(canContinue)), w);
         menuButton(box, foco, texts.get("menu.opcoes"), () -> showOptions(() -> showMain(canContinue)), w);
+        menuButton(box, foco, texts.get("menu.creditos"), () -> showCredits(() -> showMain(canContinue)), w);
         menuButton(box, foco, texts.get("menu.sair"), actions::quit, w);
         box.addActor(foco);
         root.add(box).left().bottom();
@@ -362,6 +367,19 @@ public final class MenuUi implements Disposable {
         painel.addActor(foco);
         root.add(painel).width(ui.largura(stage, 0.92f, 30)).maxHeight(ui.altura(stage, 0.92f, 34));
         back = voltar;
+    }
+
+    /** Créditos (P0-03), lidos de {@code content/creditos.yaml}; "Voltar" e Esc chamam {@code onBack}. */
+    public void showCredits(Runnable onBack) {
+        open(() -> buildCredits(onBack));
+    }
+
+    private void buildCredits(Runnable onBack) {
+        root.clearChildren();
+        root.center().pad(0);
+        Table painel = new TelaCreditos(ui, texts, TelaCreditos.arquivoDe(creditsAssets)).montar(onBack);
+        root.add(painel).width(ui.largura(stage, 0.92f, 30)).height(ui.altura(stage, 0.92f, 34));
+        back = onBack;
     }
 
     /** Esc no meio do jogo (o mundo para enquanto o menu está aberto, RF-324). */
