@@ -98,7 +98,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-05 | Viagem | em andamento | etrava-codigo |  |
 | R1-06 | Capítulos | em andamento | etrava-codigo |  |
 | R1-07 | Tela de viagem | feito | etrava-codigo | pendente p/ R1-09: esconder o HUD na estrada; trocar destinos inventados da captura por reais |
-| R1-08 | Mapa da região | em andamento | etrava-codigo |  |
+| R1-08 | Mapa da região | feito | etrava-codigo | papel em branco até a ilustração do R5 |
 | R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
 | R1-11 | `recarregar` (conteúdo sem reiniciar) | feito | etrava-codigo | telas guardam itens e textos antigos até reiniciar |
