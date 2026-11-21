@@ -1,0 +1,293 @@
+package etrava.sim.api;
+
+import etrava.sim.combat.Combat;
+import etrava.sim.content.ContainerDef;
+import etrava.sim.content.ContentDb;
+import etrava.sim.content.ItemDef;
+import etrava.sim.content.JobDef;
+import etrava.sim.economy.Economy;
+import etrava.sim.nav.Pathfinder;
+import etrava.sim.nav.Pathfinder.Point;
+import etrava.sim.story.Story;
+import etrava.sim.world.ActorState;
+import etrava.sim.world.World;
+import java.util.List;
+
+/**
+ * Tratamento dos comandos do jogador e das ações que eles deixam pendentes (ir falar,
+ * agredir, abrir contêiner, trabalhar). O que só a {@link Simulation} faz (trocar de
+ * área, pular tempo) vem pelo {@link MotorDaSimulacao}.
+ */
+final class AcoesDoJogador {
+    private static final int SLEEP_UNTIL_HOUR = 6;
+
+    private final World world;
+    private final ContentDb content;
+    private final Story story;
+    private final Economy economy;
+    private final Combat combat;
+    private final MotorDaSimulacao motor;
+
+    AcoesDoJogador(World world, ContentDb content, Story story, Economy economy, Combat combat,
+            MotorDaSimulacao motor) {
+        this.world = world;
+        this.content = content;
+        this.story = story;
+        this.economy = economy;
+        this.combat = combat;
+        this.motor = motor;
+    }
+
+    /** Aplica um comando. Devolve true se ele fez o tempo saltar. */
+    boolean apply(Command c, List<SimEvent> events) {
+        ActorState player = world.player;
+        boolean talking = world.dialogue != null, trading = world.trade != null;
+        boolean talkCommand = c instanceof Command.Choose || c instanceof Command.Advance
+                || c instanceof Command.LeaveDialogue || c instanceof Command.AskAbout;
+        boolean tradeCommand = c instanceof Command.Buy || c instanceof Command.Sell || c instanceof Command.TakeItem
+                || c instanceof Command.CloseTrade;
+        // valem a qualquer hora, até com o jogo parado: caderno e mochila
+        boolean anytime = c instanceof Command.MarkFact || c instanceof Command.UseItem || c instanceof Command.Equip
+                || c instanceof Command.Unequip;
+        if (!anytime && (talking != talkCommand || trading != tradeCommand)) return false; // comando fora de hora
+        if (!anytime && !talkCommand && !tradeCommand) {
+            if (!(c instanceof Command.Talk)) world.pendingTalk = null;
+            if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
+        }
+        boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
+                || c instanceof Command.Work || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+        if (needsPeace && combat.inCombat()) {
+            events.add(new SimEvent.Refused("combate.agora_nao"));
+            return false;
+        }
+        if (c instanceof Command.MoveTo || (c instanceof Command.MoveDir && !isStop(c)) || c instanceof Command.Talk
+                || c instanceof Command.OpenContainer || c instanceof Command.Teleport) {
+            world.attackTarget = null; // andar para outro lugar é parar de atacar
+        }
+        if (!(c instanceof Command.Strike)) world.pendingStrike = null;
+        switch (c) {
+            case Command.Talk t -> {
+                ActorState npc = world.npcs.get(t.npcId());
+                if (npc == null || npc.hidden || !npc.present() || !motor.area().id().equals(npc.areaId)) return false;
+                if (Math.hypot(npc.x - player.x, npc.y - player.y) <= Story.TALK_RANGE) {
+                    beginTalk(npc, events);
+                } else {
+                    world.dirX = world.dirY = 0;
+                    world.hasDestination = false;
+                    player.path.clear();
+                    player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, npc.x, npc.y));
+                    world.pendingTalk = player.path.isEmpty() ? null : npc.id;
+                }
+            }
+            case Command.Choose ch -> story.choose(ch.index(), events);
+            case Command.Advance a -> story.advance(events);
+            case Command.LeaveDialogue l -> story.leave(events);
+            case Command.AskAbout a -> story.askAbout(a.factId(), events);
+            case Command.MarkFact m -> {
+                if (m.marked() && world.knows(m.factId())) world.marked.add(m.factId());
+                else world.marked.remove(m.factId());
+            }
+            case Command.MoveTo m -> {
+                world.dirX = world.dirY = 0;
+                player.path.clear();
+                player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, m.x(), m.y()));
+                if (player.path.isEmpty()) {
+                    world.hasDestination = false;
+                } else {
+                    Point end = player.path.peekLast();
+                    world.hasDestination = true;
+                    world.destinationX = end.x();
+                    world.destinationY = end.y();
+                    if (Math.abs(end.x() - m.x()) > 1e-9 || Math.abs(end.y() - m.y()) > 1e-9)
+                        events.add(new SimEvent.DestinationAdjusted(end.x(), end.y()));
+                }
+            }
+            case Command.MoveDir m -> {
+                double len = Math.sqrt(m.dx() * m.dx() + m.dy() * m.dy());
+                if (len < 1e-9) {
+                    world.dirX = world.dirY = 0;
+                } else {
+                    world.dirX = m.dx() / len;
+                    world.dirY = m.dy() / len;
+                    player.path.clear();
+                    world.hasDestination = false;
+                }
+            }
+            case Command.Teleport t -> {
+                motor.stopPlayer();
+                if (!motor.nav().isBlockedAt(t.x(), t.y())) {
+                    player.x = t.x();
+                    player.y = t.y();
+                }
+            }
+            case Command.Wait w -> {
+                long from = world.clock.tick();
+                int hours = Math.max(1, Math.min(12, w.hours()));
+                boolean interrupted = motor.skipTime(hours * world.clock.ticksPerHour(), true);
+                events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+                return true;
+            }
+            case Command.Sleep s -> {
+                long from = world.clock.tick(), day = world.clock.ticksPerDay();
+                long wake = day * SLEEP_UNTIL_HOUR / 24;
+                long delta = Math.floorMod(wake - from % day, day);
+                boolean interrupted = motor.skipTime(delta == 0 ? day : delta, true);
+                motor.chronicle("jogador.dormiu", "", interrupted ? "Sono interrompido" : "Dormiu até de manhã");
+                events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), true, interrupted));
+                return true;
+            }
+            case Command.UseItem u -> {
+                ItemDef item = content.items().get(u.itemId());
+                if (economy.use(u.itemId(), events) && item != null && item.stat("cura") > 0) combat.heal(item.stat("cura"));
+            }
+            case Command.Attack a -> combat.attack(a.enemyId(), a.hold(), events);
+            case Command.ReleaseAttack r -> combat.release();
+            case Command.Ability a -> combat.ability(a.ability(), events);
+            case Command.Dodge d -> combat.dodge(d.dx(), d.dy(), events);
+            case Command.Resolve r -> combat.resolve(r.enemyId(), r.action(), events);
+            case Command.Surrender x -> combat.surrender(events);
+            case Command.Strike st -> {
+                ActorState npc = world.npcs.get(st.npcId());
+                if (npc == null || npc.hidden || !npc.present() || !motor.area().id().equals(npc.areaId)) return false;
+                if (Math.hypot(npc.x - player.x, npc.y - player.y) <= Combat.STRIKE_RANGE) {
+                    motor.stopPlayer();
+                    combat.strikeNpc(npc.id, events);
+                } else {
+                    world.dirX = world.dirY = 0;
+                    world.hasDestination = false;
+                    player.path.clear();
+                    player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, npc.x, npc.y));
+                    world.pendingStrike = player.path.isEmpty() ? null : npc.id;
+                }
+            }
+            case Command.Equip e -> economy.equip(e.itemId());
+            case Command.Unequip u -> economy.unequip(u.slot());
+            case Command.Work w -> world.pendingJob = w.jobId();
+            case Command.OpenTrade o -> economy.openTrade(o.merchantId(), events);
+            case Command.Buy b -> economy.buy(b.itemId());
+            case Command.Sell s -> economy.sell(s.itemId());
+            case Command.TakeItem t -> economy.takeFromContainer(t.itemId(), events);
+            case Command.CloseTrade x -> economy.closeTrade(events);
+            case Command.OpenContainer o -> {
+                ContainerDef def = content.containers().get(o.containerId());
+                double[] p = def == null ? null : economy.containerPoint(def);
+                if (p == null) return false;
+                if (economy.nearContainer(def)) {
+                    motor.stopPlayer();
+                    economy.openContainer(def.id(), events);
+                } else {
+                    world.dirX = world.dirY = 0;
+                    world.hasDestination = false;
+                    player.path.clear();
+                    player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, p[0], p[1]));
+                    world.pendingContainer = player.path.isEmpty() ? null : def.id();
+                }
+            }
+            case Command.EnterArea e -> motor.enterArea(e.areaId(), e.spawn(), events);
+        }
+        return false;
+    }
+
+    private static boolean isStop(Command c) {
+        return c instanceof Command.MoveDir m && Math.abs(m.dx()) < 1e-9 && Math.abs(m.dy()) < 1e-9;
+    }
+
+    /** O jogador ia agredir alguém: chegando perto, agride. */
+    void approachStrike(List<SimEvent> events) {
+        if (world.pendingStrike == null) return;
+        ActorState npc = world.npcs.get(world.pendingStrike);
+        if (npc == null || npc.hidden || !motor.area().id().equals(npc.areaId)) {
+            world.pendingStrike = null;
+        } else if (Math.hypot(npc.x - world.player.x, npc.y - world.player.y) <= Combat.STRIKE_RANGE) {
+            world.pendingStrike = null;
+            motor.stopPlayer();
+            combat.strikeNpc(npc.id, events);
+        } else if (world.player.path.isEmpty()) {
+            world.pendingStrike = null;
+        }
+    }
+
+    /**
+     * Trabalho ou comércio pedido por uma conversa (efeitos {@code startJob}/{@code startTrade})
+     * ou por comando: começa assim que não houver conversa aberta. Devolve true se o tempo saltou.
+     */
+    boolean startPending(List<SimEvent> events) {
+        if (world.dialogue != null) return false;
+        if (world.pendingTrade != null) {
+            String id = world.pendingTrade;
+            world.pendingTrade = null;
+            if (world.trade == null) economy.openTrade(id, events);
+        }
+        if (world.pendingJob == null) return false;
+        String id = world.pendingJob;
+        world.pendingJob = null;
+        return world.trade == null && runJob(id, events);
+    }
+
+    /**
+     * Trabalhar (RF-264): uma ação temporizada, sem minijogo (PRD 7.2). O tempo salta
+     * como numa espera — o mundo segue — e pode ser interrompido por um evento.
+     */
+    private boolean runJob(String jobId, List<SimEvent> events) {
+        JobDef job = content.jobs().get(jobId);
+        if (!economy.canWork(job)) {
+            events.add(new SimEvent.JobRefused(jobId));
+            return false;
+        }
+        motor.stopPlayer();
+        if (job.area().equals(motor.area().id())) { // o personagem vai para o posto de trabalho
+            Point p = motor.spot(job.area(), job.spot());
+            if (!motor.nav().isBlockedAt(p.x(), p.y())) {
+                world.player.x = p.x();
+                world.player.y = p.y();
+            }
+        }
+        long from = world.clock.tick();
+        boolean hungry = economy.starving();
+        boolean interrupted = motor.skipTime(Math.round(job.hours() * world.clock.ticksPerHour()), true);
+        double worked = (world.clock.tick() - from) / (double) world.clock.ticksPerHour();
+        events.add(economy.finishJob(job, worked, hungry, interrupted, events));
+        motor.react(events, false);
+        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+        return true;
+    }
+
+    /** O jogador está indo até um contêiner: abre ao chegar perto. */
+    void approachContainer(List<SimEvent> events) {
+        if (world.pendingContainer == null) return;
+        ContainerDef def = content.containers().get(world.pendingContainer);
+        if (def == null || economy.containerPoint(def) == null) {
+            world.pendingContainer = null;
+        } else if (economy.nearContainer(def)) {
+            world.pendingContainer = null;
+            motor.stopPlayer();
+            economy.openContainer(def.id(), events);
+        } else if (world.player.path.isEmpty()) {
+            world.pendingContainer = null; // chegou o mais perto que dava e não alcançou
+        }
+    }
+
+    /** O jogador está indo falar com alguém: começa a conversa ao chegar perto. */
+    void approachTalk(List<SimEvent> events) {
+        if (world.pendingTalk == null) return;
+        ActorState npc = world.npcs.get(world.pendingTalk), player = world.player;
+        if (npc == null || npc.hidden || !motor.area().id().equals(npc.areaId)) {
+            world.pendingTalk = null;
+            return;
+        }
+        if (Math.hypot(npc.x - player.x, npc.y - player.y) <= Story.TALK_RANGE) {
+            beginTalk(npc, events);
+        } else if (player.path.isEmpty()) { // o NPC andou: tenta de novo, ou desiste
+            player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, npc.x, npc.y));
+            if (player.path.isEmpty()) world.pendingTalk = null;
+        }
+    }
+
+    private void beginTalk(ActorState npc, List<SimEvent> events) {
+        motor.stopPlayer();
+        world.pendingTalk = null;
+        world.player.facing = Math.atan2(npc.y - world.player.y, npc.x - world.player.x);
+        if (npc.path.isEmpty()) npc.facing = Math.atan2(world.player.y - npc.y, world.player.x - npc.x);
+        story.startDialogue(npc.id, events);
+    }
+}
