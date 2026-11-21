@@ -41,7 +41,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 6;
+    public static final int SCHEMA_VERSION = 7;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -239,10 +239,12 @@ public final class SaveGame {
         ObjectNode root = JSON.createObjectNode();
         root.put("schemaVersion", SCHEMA_VERSION);
         ObjectNode meta = root.putObject("meta");
-        meta.put("seed", w.seed).put("rngState", w.rng.state()).put("tick", w.clock.tick())
+        meta.put("seed", w.seed).put("tick", w.clock.tick())
                 .put("ticksPerDay", w.clock.ticksPerDay()).put("area", w.areaId).put("nextSeq", w.nextSeq)
                 .put("pace", w.pace)
                 .put("playerName", w.playerName);
+        ObjectNode rngStreams = meta.putObject("rngStreams");
+        w.fluxos.estados().forEach(rngStreams::put);
 
         ObjectNode flags = root.putObject("flags");
         w.flags.forEach(flags::put);
@@ -384,7 +386,9 @@ public final class SaveGame {
     public static World fromJson(ObjectNode root) {
         JsonNode meta = root.path("meta");
         World w = new World(meta.path("seed").asLong(), meta.path("ticksPerDay").asLong());
-        w.rng.restore(meta.path("rngState").asLong());
+        meta.path("rngStreams").properties().stream()
+                .sorted(Map.Entry.comparingByKey())
+                .forEach(e -> w.fluxos.restaurar(e.getKey(), e.getValue().asLong()));
         w.clock.setTick(meta.path("tick").asLong());
         w.areaId = meta.path("area").asText();
         w.nextSeq = meta.path("nextSeq").asLong();
