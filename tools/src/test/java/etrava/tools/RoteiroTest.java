@@ -119,6 +119,15 @@ class RoteiroTest {
     }
 
     @Test
+    void contracaoDonoEAlvoPorNome() {
+        assertEquals("a opinião do NPC sobre o jogador cai 2", LeituraDeRegras.efeito(new Effect.Opinion("npc", -2), db));
+        assertEquals("a opinião de Avel sobre o jogador cai 2",
+                LeituraDeRegras.efeito(new Effect.Opinion("npc", -2), db, "avel").replace(db.npcs().get("avel").displayName(), "Avel"));
+        String f = LeituraDeRegras.efeito(new Effect.Remember("npc", "confiou", "player"), db);
+        assertEquals("o NPC guarda na memória \"confiou\" (sobre o jogador)", f);
+    }
+
+    @Test
     void npcAparecePeloNome() {
         String f = LeituraDeRegras.condicao(new Condition.NpcStatus("avel", "dead"), db);
         assertEquals(db.npcs().get("avel").displayName() + " morreu", f);

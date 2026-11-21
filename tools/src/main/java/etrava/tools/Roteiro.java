@@ -76,7 +76,7 @@ public final class Roteiro {
         sb.append("## Como a conversa começa\n\n");
         int i = 1;
         for (DialogueDef.Start s : d.start()) {
-            sb.append(i++).append(". ").append(quando(s.when(), db)).append(" → ").append(link(s.target())).append('\n');
+            sb.append(i++).append(". ").append(quando(s.when(), db, npc.id())).append(" → ").append(link(s.target())).append('\n');
         }
         sb.append('\n');
 
@@ -106,20 +106,20 @@ public final class Roteiro {
                     .append(link(n.gossip())).append("\n\n");
         }
         for (DialogueDef.Start b : n.branch()) {
-            sb.append("> desvia para ").append(link(b.target())).append(" ").append(quando(b.when(), db)).append("\n\n");
+            sb.append("> desvia para ").append(link(b.target())).append(" ").append(quando(b.when(), db, npc.id())).append("\n\n");
         }
-        if (!n.effects().isEmpty()) sb.append("> faz: ").append(LeituraDeRegras.efeitos(n.effects(), db)).append("\n\n");
+        if (!n.effects().isEmpty()) sb.append("> faz: ").append(LeituraDeRegras.efeitos(n.effects(), db, npc.id())).append("\n\n");
         if (!n.choices().isEmpty()) {
             int k = 1;
             for (DialogueDef.Choice c : n.choices()) {
                 sb.append(k++).append(". ");
                 if (c.tag() != null) sb.append("**[").append(c.tag()).append("]** ");
                 sb.append('"').append(c.text()).append("\"\n");
-                if (!isAlways(c.when())) sb.append("   - só se: ").append(LeituraDeRegras.condicao(c.when(), db)).append('\n');
-                for (Effect e : c.effects()) sb.append("   - faz: ").append(LeituraDeRegras.efeito(e, db)).append('\n');
+                if (!isAlways(c.when())) sb.append("   - só se: ").append(LeituraDeRegras.condicao(c.when(), db, npc.id())).append('\n');
+                for (Effect e : c.effects()) sb.append("   - faz: ").append(LeituraDeRegras.efeito(e, db, npc.id())).append('\n');
                 if (c.relevant()) {
                     sb.append("   - escolha relevante: muda o mundo em ")
-                            .append(c.channels().isEmpty() ? "(canais não declarados)" : String.join(", ", c.channels()))
+                            .append(c.channels().isEmpty() ? "(canais não declarados)" : c.channels().stream().map(Roteiro::canal).collect(java.util.stream.Collectors.joining(", ")))
                             .append('\n');
                 }
                 sb.append("   - ").append(c.target() == null ? "encerra a conversa" : "vai para " + link(c.target())).append('\n');
@@ -131,16 +131,27 @@ public final class Roteiro {
             sb.append("→ a conversa termina.\n\n");
         }
         if (!n.onLeave().isEmpty()) {
-            sb.append("> se o jogador sair da conversa aqui, faz: ").append(LeituraDeRegras.efeitos(n.onLeave(), db)).append("\n\n");
+            sb.append("> se o jogador sair da conversa aqui, faz: ").append(LeituraDeRegras.efeitos(n.onLeave(), db, npc.id())).append("\n\n");
         }
     }
 
-    private static String quando(Condition c, ContentDb db) {
-        return isAlways(c) ? "sempre" : "só se: " + LeituraDeRegras.condicao(c, db);
+    private static String quando(Condition c, ContentDb db, String dono) {
+        return isAlways(c) ? "sempre" : "só se: " + LeituraDeRegras.condicao(c, db, dono);
     }
 
     private static boolean isAlways(Condition c) {
         return c instanceof Condition.All a && a.of().isEmpty();
+    }
+
+    private static String canal(String k) {
+        return switch (k) {
+            case "dialogue" -> "conversas";
+            case "npc" -> "gente";
+            case "ambiente" -> "lugar";
+            case "economia" -> "economia";
+            case "caderno" -> "caderno";
+            default -> k;
+        };
     }
 
     private static String link(String id) {
