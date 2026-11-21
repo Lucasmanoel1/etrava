@@ -78,6 +78,7 @@ public final class ContentValidator {
         List<String> warnings = new ArrayList<>();
         List<String> errors = validate(db, warnings);
         errors.addAll(manifest.problems());
+        errors.addAll(creditosFaltando(contentDir, manifest.entries().values()));
 
         for (PropDef prop : db.props().values()) {
             if (prop.stateMap().isEmpty())
@@ -114,6 +115,53 @@ public final class ContentValidator {
                 warnings.add("asset '" + entry.id() + "': sem origem/licença registrada (RF-426)");
         }
         return new Report(errors, warnings);
+    }
+
+    /**
+     * VT-17: toda entrada com licença CC-BY-* precisa ter o autor (texto antes de ':' em source) numa seção de
+     * {@code creditos.yaml} com o mesmo 'autor', e cada título entre aspas simples do source nas 'linhas' dela.
+     */
+    public static List<String> creditosFaltando(Path contentDir, java.util.Collection<AssetManifest.Entry> entradas) {
+        List<String> erros = new ArrayList<>();
+        List<AssetManifest.Entry> ccBy = new ArrayList<>();
+        for (AssetManifest.Entry e : entradas)
+            if (e.license() != null && e.license().toUpperCase(Locale.ROOT).startsWith("CC-BY")) ccBy.add(e);
+        if (ccBy.isEmpty()) return erros;
+        Path arquivo = contentDir.resolve("creditos.yaml");
+        List<Map<String, Object>> secoes;
+        try {
+            if (!Files.exists(arquivo)) {
+                erros.add("creditos.yaml: ausente — créditos obrigatórios pela licença CC BY");
+                return erros;
+            }
+            secoes = new com.fasterxml.jackson.databind.ObjectMapper(new com.fasterxml.jackson.dataformat.yaml.YAMLFactory())
+                    .readValue(arquivo.toFile(), new com.fasterxml.jackson.core.type.TypeReference<>() {});
+        } catch (java.io.IOException ex) {
+            erros.add("creditos.yaml: ilegível (" + ex.getMessage() + ") — créditos obrigatórios pela licença CC BY");
+            return erros;
+        }
+        for (AssetManifest.Entry e : ccBy) {
+            String src = e.source() == null ? "" : e.source();
+            int dois = src.indexOf(':');
+            String autor = (dois < 0 ? src : src.substring(0, dois)).trim();
+            String texto = null;
+            for (Map<String, Object> sec : secoes) {
+                if (!autor.equals(String.valueOf(sec.get("autor")))) continue;
+                Object linhas = sec.get("linhas");
+                texto = (texto == null ? "" : texto) + "\n" + (linhas == null ? "" : linhas.toString());
+            }
+            if (texto == null) {
+                erros.add("creditos.yaml: asset '" + e.id() + "' (" + e.license() + ") sem seção com autor '" + autor + "'");
+                continue;
+            }
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("'([^']+)'")
+                    .matcher(dois < 0 ? "" : src.substring(dois + 1));
+            while (m.find())
+                if (!texto.contains("'" + m.group(1) + "'"))
+                    erros.add("creditos.yaml: asset '" + e.id() + "': título '" + m.group(1)
+                            + "' de " + autor + " (" + e.license() + ") não aparece nos créditos");
+        }
+        return erros;
     }
 
     /** Agenda: blocos bem formados, apontando para pontos que existem, cobrindo as 24 horas. */

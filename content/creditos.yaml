@@ -1,0 +1,26 @@
+# content/creditos.yaml — o que a tela de créditos mostra, na ordem.
+# A regra VT-17 do validador confere esta lista contra os manifestos: toda música/obra CC BY
+# precisa de uma seção com o mesmo "autor" e com todos os títulos nas "linhas".
+- secao: Criação
+  linhas: ["ETRAVA — um jogo de Lucas"]
+- secao: Música
+  autor: Kevin MacLeod (incompetech.com)
+  licenca: CC-BY-4.0
+  linhas:
+    - "'Angevin B', 'Suonatore di Liuto', 'Teller of the Tales', 'Pippin the Hunchback'"
+    - "'Evening Fall - Harp', 'Midnight Tale', 'Decline'"
+    - "'Lord of the Land', 'Village Consort'"
+    - "'Master of the Feast', 'Folk Round', 'Achaidh Cheide', 'Thatched Villagers'"
+    - "'Moorland', 'Skye Cuillin', 'Dark Times'"
+    - "'Heavy Heart'"
+    - "'Crossing the Chasm', 'Five Armies', 'Prelude and Action'"
+    - "'Ossuary 5 - Rest', 'Ossuary 6 - Air', 'Gathering Darkness', 'Rites'"
+    - "Licença Creative Commons Attribution 4.0 (CC BY 4.0)"
+- secao: Sons
+  linhas:
+    - "Kenney, artisticdude, Vehicle (TinySized SFX), JaggedStone, CaveboyTup, EZduzziteh, PagDev, Wolfgang_ e Wikimedia Commons (CC0)"
+    - "ezwa e stephan (PDSounds), U.S. National Park Service (domínio público)"
+- secao: Fontes
+  linhas: ["Alegreya e Alegreya SC — The Alegreya Project Authors, SIL Open Font License 1.1"]
+- secao: Ferramentas
+  linhas: ["libGDX, LWJGL, Blender, Jackson, SnakeYAML", "Retratos e ilustrações com apoio da Dreamina"]
