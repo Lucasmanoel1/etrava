@@ -138,6 +138,49 @@ tasks.register<JavaExec>("at16") {
     }
 }
 
+// ---- fumaça (P2-04): o jogo inteiro em três sementes, visitando todas as áreas ----
+// gradlew :game-client:fumaca: janela oculta, jogador automático (--bot=90 --vel=6) e o comando de console
+// `visitar tudo` no quadro 60; falha com qualquer ERROR no log, qualquer "VISITAR ... FALHOU" ou sem "BOT terminou".
+val temposFumaca = LongArray(4)
+for (semente in 1..3) {
+    tasks.register<JavaExec>("fumacaSemente$semente") {
+        run {
+            val user = layout.buildDirectory.dir("fumaca/user$semente").get().asFile
+            classpath = sourceSets["main"].runtimeClasspath
+            mainClass.set(mainClassName)
+            workingDir = rootDir
+            jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
+                "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+            args("--hidden", "--debug", "--bot=90", "--vel=6", "--seed=$semente", "--cmdat=60:visitar tudo")
+            if (semente > 1) mustRunAfter("fumacaSemente${semente - 1}")
+            doFirst {
+                temposFumaca[semente] = System.nanoTime()
+                user.deleteRecursively()
+                File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
+            }
+            doLast {
+                temposFumaca[semente] = System.nanoTime() - temposFumaca[semente]
+                val linhas = File(user, "logs/etrava.log").readLines()
+                val erros = linhas.filter { it.contains("ERROR") }
+                val falhas = linhas.filter { it.contains("VISITAR") && it.contains("FALHOU") }
+                val ok = linhas.count { it.contains("VISITAR") && it.trim().endsWith(" ok") }
+                println("FUMACA semente $semente: $ok área(s) visitada(s) ok, ${falhas.size} falha(s), ${erros.size} ERROR")
+                linhas.filter { it.contains("VISITAR fim") }.forEach { println(it) }
+                check(erros.isEmpty()) { "ERROR no log (semente $semente): " + erros.first() }
+                check(falhas.isEmpty()) { "visita falhou (semente $semente): " + falhas.first() }
+                check(linhas.any { it.contains("BOT terminou") }) { "sem 'BOT terminou' (semente $semente)" }
+                check(linhas.any { it.contains("VISITAR fim") }) { "a visita não terminou (semente $semente)" }
+            }
+        }
+    }
+}
+tasks.register("fumaca") {
+    group = "verification"
+    description = "Fumaça: sementes 1, 2 e 3 com janela oculta, bot e visitar tudo; falha com ERROR, VISITAR FALHOU ou sem BOT terminou."
+    dependsOn("fumacaSemente1", "fumacaSemente2", "fumacaSemente3")
+    doLast { println("FUMACA: tempo total das três execuções ${(temposFumaca[1] + temposFumaca[2] + temposFumaca[3]) / 1_000_000_000} s") }
+}
+
 // ---- VT-01 (Fase V): o zoom nunca trava depois de abrir e fechar painéis ----
 // gradlew vt01 [-Psemente=N] [-Psegundos=S]: o jogador automático abre, rola e fecha painéis
 // (caderno, mochila, ficha, mapa, conversa, comércio/contêiner, pausa, console) e, a cada

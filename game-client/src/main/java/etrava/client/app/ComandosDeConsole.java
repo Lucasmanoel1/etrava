@@ -334,6 +334,17 @@ public final class ComandosDeConsole {
             case "dormir":
                 ctx.sim.submit(new Command.Sleep());
                 return "dormindo até de manhã";
+            case "visitar": {
+                if (ctx.sim == null) return "sem jogo em andamento";
+                if (p.length < 2) return "visitar tudo | visitar ID_DA_AREA";
+                List<String> alvos = new ArrayList<>();
+                if (p[1].equalsIgnoreCase("tudo")) alvos.addAll(ctx.content.areas().keySet());
+                else if (ctx.content.area(p[1]) != null) alvos.add(p[1]);
+                else return "área inexistente: " + p[1];
+                if (Automatico.visitaAtiva != null) return "uma visita já está em andamento";
+                Automatico.visitaAtiva = new Visita(ctx, alvos);
+                return "visitando " + alvos.size() + " área(s); o resultado vai para o log (VISITAR ...)";
+            }
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
@@ -526,6 +537,77 @@ public final class ComandosDeConsole {
             return Double.parseDouble(parts[index].replace(',', '.'));
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("número inválido: " + parts[index]);
+        }
+    }
+
+    /**
+     * Visita áreas uma a uma, pelo mesmo comando de troca de área do jogo ({@link Command.EnterArea}),
+     * esperando 2 s em cada e escrevendo no log {@code VISITAR <área> ok} ou {@code VISITAR <área> FALHOU: <motivo>}.
+     * Ao fim devolve o jogador à área onde estava. Quem a movimenta a cada quadro é o {@link Automatico}.
+     */
+    static final class Visita {
+        private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(etrava.client.EtravaGame.class);
+        private static final float ESPERA = 2f, LIMITE_CHEGADA = 5f;
+        private final Contexto ctx;
+        private final List<String> alvos;
+        private final String origem;
+        private int indice;
+        private boolean enviado, voltando;
+        private float tempo;
+        private int falhas;
+
+        Visita(Contexto ctx, List<String> alvos) {
+            this.ctx = ctx;
+            this.alvos = alvos;
+            this.origem = ctx.sim.view().areaId();
+        }
+
+        /** Avança um quadro; devolve {@code true} quando terminou. */
+        boolean atualizar(float dt) {
+            if (ctx.sim == null) {
+                LOG.info("VISITAR interrompida: o jogo foi para o menu");
+                return true;
+            }
+            if (voltando) {
+                tempo += dt;
+                if (origem.equals(ctx.sim.view().areaId()) || tempo > LIMITE_CHEGADA) {
+                    LOG.info("VISITAR fim: {} área(s), {} falha(s); jogador de volta em {}", alvos.size(), falhas, ctx.sim.view().areaId());
+                    return true;
+                }
+                return false;
+            }
+            if (indice >= alvos.size()) {
+                voltando = true;
+                tempo = 0;
+                if (!origem.equals(ctx.sim.view().areaId())) ctx.sim.submit(new Command.EnterArea(origem, null));
+                return false;
+            }
+            String alvo = alvos.get(indice);
+            tempo += dt;
+            if (!enviado) {
+                enviado = true;
+                tempo = 0;
+                if (!alvo.equals(ctx.sim.view().areaId())) ctx.sim.submit(new Command.EnterArea(alvo, null));
+                return false;
+            }
+            boolean la = alvo.equals(ctx.sim.view().areaId());
+            if (!la) {
+                if (tempo > LIMITE_CHEGADA) proxima(alvo, "não chegou à área em " + LIMITE_CHEGADA + " s (estava em " + ctx.sim.view().areaId() + ")");
+            } else if (tempo >= ESPERA) {
+                proxima(alvo, null);
+            }
+            return false;
+        }
+
+        private void proxima(String alvo, String falha) {
+            if (falha == null) LOG.info("VISITAR {} ok", alvo);
+            else {
+                falhas++;
+                LOG.info("VISITAR {} FALHOU: {}", alvo, falha);
+            }
+            indice++;
+            enviado = false;
+            tempo = 0;
         }
     }
 }
