@@ -2,6 +2,7 @@
 # gerado por `gradlew generateRegion` (vila, estrada, interiores) e `gradlew generateEstrutura`.
 #   name:     como a área aparece no caderno e no mapa
 #   place:    lugar nomeado a que pertence; entrar a primeira vez anota no caderno (RF-007)
+#   location: ID do lugar (content/world/locations.yaml) a que a área pertence
 #   mapPos:   onde fica no mapa ilustrado (0 a 1 em x e y)
 #   interior: dentro de uma construção — luz própria, sem dia e noite lá fora (D-068)
 #   dark:     escura de dia e de noite; só se vê no raio de luz do personagem (RF-008)
@@ -15,6 +16,7 @@
 - id: vila
   name: Pedra-Mansa
   place: Pedra-Mansa
+  location: pedra_mansa
   map: vila.tmj
   mapPos: [0.23, 0.43]
   music: musica.vila
@@ -33,6 +35,7 @@
 - id: oficina
   name: A oficina de Avel
   place: Pedra-Mansa
+  location: pedra_mansa
   map: oficina.tmj
   mapPos: [0.26, 0.28]
   interior: true
@@ -44,6 +47,7 @@
 - id: taverna
   name: A taverna
   place: Pedra-Mansa
+  location: pedra_mansa
   map: taverna.tmj
   mapPos: [0.34, 0.40]
   interior: true
@@ -55,6 +59,7 @@
 - id: moinho
   name: O moinho
   place: Pedra-Mansa
+  location: pedra_mansa
   map: moinho.tmj
   mapPos: [0.21, 0.74]
   interior: true
@@ -66,6 +71,7 @@
 - id: curandeira
   name: A casa da curandeira
   place: Pedra-Mansa
+  location: pedra_mansa
   map: curandeira.tmj
   mapPos: [0.12, 0.42]
   interior: true
@@ -77,6 +83,7 @@
 - id: estrada
   name: A estrada e o Posto da Encruzilhada
   place: Posto da Encruzilhada
+  location: posto_encruzilhada
   map: estrada.tmj
   mapPos: [0.78, 0.30]
   music: musica.estrada
@@ -90,6 +97,7 @@
 - id: estrutura
   name: A estrutura enterrada
   place: O buraco no campo
+  location: pedra_mansa
   map: estrutura.tmj
   mapPos: [0.36, 0.70]
   dark: true
