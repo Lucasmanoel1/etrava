@@ -227,7 +227,21 @@ public final class Story {
             case Effect.Encounter en -> {
                 if (combat != null) combat.forceEncounter(en.id(), events);
             }
-            case Effect.NpcSchedule ns -> { /* R1-04: troca do conjunto de agenda */ }
+            case Effect.NpcSchedule ns -> {
+                // troca o conjunto de agenda do NPC; conjunto que ele não tem é aviso e não muda nada
+                String alvo = resolve(ns.npc(), npc);
+                NpcDef def = alvo != null ? content.npcs().get(alvo) : null;
+                if (def == null || ns.set() == null || !def.scheduleSets().containsKey(ns.set())) {
+                    org.slf4j.LoggerFactory.getLogger(Story.class).warn(
+                            "npcSchedule: '{}' não tem o conjunto de agenda '{}'; efeito ignorado", alvo, ns.set());
+                } else {
+                    String atual = world.npcScheduleSet.getOrDefault(alvo, def.initialScheduleSet());
+                    if (!atual.equals(ns.set())) {
+                        world.npcScheduleSet.put(alvo, ns.set());
+                        agendaDirty = true;
+                    }
+                }
+            }
             case Effect.Travel tr -> { /* R1-05: viagem */ }
         }
     }
