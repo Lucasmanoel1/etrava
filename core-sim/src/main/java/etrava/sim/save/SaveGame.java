@@ -84,6 +84,15 @@ public final class SaveGame {
         @Override public void apply(ObjectNode state) {
             renameAreas(state);
         }
+    }, new Migration() {
+        /** 6 → 7 (P2-02): o gerador único {@code rngState} vira o fluxo {@code legado} de {@code rngStreams}. */
+        @Override public int from() { return 6; }
+        @Override public void apply(ObjectNode state) {
+            ObjectNode meta = (ObjectNode) state.path("meta");
+            long antigo = meta.path("rngState").asLong();
+            meta.remove("rngState");
+            meta.putObject("rngStreams").put(etrava.sim.rng.Fluxos.LEGADO, antigo);
+        }
     });
 
     /** Troca, em qualquer texto do estado, os ids e os "area/ponto" das áreas que mudaram de nome no M7. */
