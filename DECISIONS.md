@@ -1134,3 +1134,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Achado:** a distribuição de tom das histórias novas deixa a 0.3, 0.5, 0.6, 0.8 e 0.9 sem história leve suficiente; `GANCHOS.md` §6 obriga duas leves novas por versão.
 - **Pendente:** DD-60 a DD-67 (padrões valem se o diretor não responder).
 - **Alternativa descartada:** detalhar já os cartões da 0.6 em diante — nasceriam errados (`README.md`, "Detalhe decrescente").
+
+## D-145 — P0: o que a primeira onda de agentes ensinou
+- **Data:** 2026-11-20
+- **Achados:** (1) as cópias de trabalho dos agentes nasceram de um commit do V7 (`5e06ed1`), não do `main`: faltavam o `v8_luz.yaml` e o áudio livre, e um teste antigo falhava. Os commits vieram para o `main` por cherry-pick. Os agentes passam a conferir a base antes de começar (regra nova em `.claude/agents/etrava-*.md`). (2) O contrato do P0-04 estava errado: mandava usar `irPerto`, que só olha 2 células; o ponto `57 47` fica dentro do celeiro. O `tp` agora procura em anéis de até 12 células e recusa com aviso. (3) O P0-03 parou certo onde o cartão proibia mexer (`EtravaGame`): o comando de console `creditos` foi feito na junção. (4) O P0-05 não era ajuste de luz: a sombra das árvores vem no sprite e cobre quem passa atrás; vira o P2-07.
+- **Decisão:** cartão que precise de um comando de console para a própria captura lista o `EtravaGame` (ou, depois do P1-01, o `ComandosDeConsole`) em "Toca". Na P1 em diante, a conferência passa pelo agente `etrava-verificador` (no P0 o orquestrador rodou a aceitação direto, por ser pequena).

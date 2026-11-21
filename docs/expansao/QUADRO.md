@@ -51,11 +51,11 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 
 | Cartão | Título | Estado | Agente | Observação |
 |---|---|---|---|---|
-| P0-02 | Créditos: dado e regra VT-17 | livre | etrava-codigo |  |
-| P0-03 | Tela de créditos | livre | etrava-codigo | depende do P0-02 na junção |
-| P0-04 | `tp` que não falha calado | livre | etrava-codigo |  |
+| P0-02 | Créditos: dado e regra VT-17 | feito | etrava-codigo | 24 títulos de Kevin MacLeod; VT-17 no validador |
+| P0-03 | Tela de créditos | feito | etrava-codigo | o comando `creditos` e as capturas da tela aberta foram feitos pelo orquestrador na junção |
+| P0-04 | `tp` que não falha calado | feito | etrava-codigo | voltou: o `irPerto` do contrato só olhava 2 células; busca em anéis feita pelo orquestrador |
 | P0-05 | Folga do VT-03 na grama | feito | orquestrador | causa achada (sombra assada no sprite da árvore); correção vira P2-07 |
-| P0-01 | Versão 0.1.5 | livre | etrava-mecanico | último do P0 |
+| P0-01 | Versão 0.1.5 | feito | orquestrador | uma linha; `Etrava-0.1.5-win.zip` |
 | P1-00 | Crônicas de referência | livre | etrava-codigo |  |
 | P1-00b | Comparador de capturas e base "antes" | livre | etrava-codigo |  |
 | P1-01 | `Contexto` + `ComandosDeConsole` | livre | etrava-codigo |  |

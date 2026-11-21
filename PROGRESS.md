@@ -4,8 +4,27 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P0 — Entrega da 0.1.5.** Cartões da Fase P aprovados pelo diretor em 2026-11-20.
-- **Próximo passo:** onda P0-a (P0-02, P0-03, P0-04 por agentes `etrava-codigo` em cópias isoladas) e P0-05 pelo orquestrador; depois P0-01; parada do P0.
+- **Marco atual:** **P0 — Entrega da 0.1.5: concluído, PARADO** (2026-11-20). Próximo: P1 (Monólitos), quando o diretor mandar continuar.
+
+## Parada do P0
+**Feito:**
+- **Créditos** (P0-02, P0-03): `content/creditos.yaml` (criação, os 24 títulos de Kevin MacLeod com a licença, sons CC0 e domínio público, fontes, ferramentas); regra **VT-17** no validador (todo título CC BY do manifesto tem de estar nos créditos); botão "Créditos" no menu principal e opção "Créditos" no epílogo (Voltar devolve ao epílogo); comando de console `creditos` / `creditos epilogo`.
+- **`tp`** (P0-04): ponto bloqueado vai ao chão livre mais perto (até 12 células) e diz; a captura `campo_1200` volta a mostrar o campo.
+- **VT-03** (P0-05): a folga curta (0,61) é a sombra da árvore assada no sprite cobrindo o jogador; correção no P2-07.
+- **Versão 0.1.5** (P0-01): `Etrava-0.1.5-win.zip`, 155 MB.
+- Cópias de trabalho antigas apagadas (inclusive a travada do V7).
+
+**Testes:** `gradlew build` verde (validador sem avisos); `distWin` ok; AT-16 passa; VT-01 433 verificações, 0 falhas; `captures -Proteiro=p0`: 6 cenas, 0 problemas de limite; `captures -Proteiro=v8_luz`: 16 cenas. VT-03 medido: 112/112, menor 0,61.
+
+**Como ver:** `docs/capturas/p0/` (menu, créditos em 720p/1080p/4K, epílogo, créditos sobre o epílogo). No jogo: `gradlew run` (IntelliJ: Gradle → ETRAVA → Tasks → application → run) → "Créditos" no menu; F1 → `creditos epilogo`.
+
+**A aprovar:**
+1. A tela de créditos e o texto dela ("ETRAVA — um jogo de Lucas": complete se quiser).
+2. A etiqueta `v0.1.5` no git (feita depois do seu ok).
+3. DD-60 a DD-67 (o caminho até a 1.0, `docs/expansao/`).
+
+**Não testado:** a tela de créditos rolada até o fim só no teclado (a captura mostra o começo); o `Etrava.exe` aberto à mão.
+
 - **Caminho inteiro até a 1.0** relido contra Ponto Seguro, lore e PRD (D-144): `docs/expansao/LACUNAS.md`, `CRONOLOGIA.md`, `GANCHOS.md`, `TRILHAS.md`, `v0.6-a-v1.0.md`. A aprovar: DD-60 a DD-67.
 - Fase V aprovada em 2026-11-16. MVP: M0 a M7 concluídos; M8 com aprovação humana pendente (seção "Fechamento do M8").
 - `gradlew build` verde em 2026-11-20 (commit `8191a6f`), validador sem avisos.
