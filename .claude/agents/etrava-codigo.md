@@ -21,5 +21,5 @@ Você é o agente de código do ETRAVA, um RPG isométrico em Java 21 + libGDX. 
 - `core-sim` é Java puro: nenhum `import com.badlogic`, nada de relógio do sistema, todo sorteio pelo fluxo nomeado do cartão, coleções percorridas em ordem estável (`TreeMap`, `LinkedHashMap`, lista).
 - O cliente só lê `WorldView` e manda `Command`. Texto de tela vem de `content/textos.yaml` ou `content/i18n`, nunca de literal.
 - Não mude formato de dado, API pública nem esquema de save fora do contrato.
-- "Mover" é mover: corpo do método igual, sem renomear nem "melhorar".
+- "Mover" é mover: corpo do método igual, sem renomear nem "melhorar". Em cartão de mover, **o nome do método movido fica como está** (o português vale para classe e método novos de verdade).
 - Teste novo usa `content/` como entrada, como os testes vizinhos.
