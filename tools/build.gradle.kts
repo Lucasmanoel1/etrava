@@ -187,3 +187,20 @@ tasks.register<JavaExec>("generateUi") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Djava.awt.headless=true")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// P3-03: desfechos
+tasks.register<JavaExec>("desfechos") {
+    group = "verification"
+    description = "Matriz arco x desfecho x frequência: gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado]"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.Desfechos")
+    workingDir = rootDir
+    args(
+        "--dias", (project.findProperty("dias") ?: "30").toString(),
+        "--sementes", (project.findProperty("sementes") ?: "50").toString(),
+        "--politica", (project.findProperty("politica") ?: "parado").toString(),
+        "--saida", rootProject.file("build/relatorio/desfechos.md").absolutePath
+    )
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
