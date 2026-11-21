@@ -23,6 +23,9 @@ interface MotorDaSimulacao {
 
     void chronicle(String type, String ref, String text);
 
+    /** Viaja até um lugar (comando {@code Travel}); devolve true se o tempo andou. */
+    boolean travel(String destino, String mode, List<SimEvent> events);
+
     /** Depois de qualquer efeito: arcos e agendas conferem o que mudou. */
     void react(List<SimEvent> events, boolean snap);
 

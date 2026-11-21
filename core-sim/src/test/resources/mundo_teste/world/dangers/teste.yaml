@@ -1,0 +1,7 @@
+# Perigo só de teste (R1-05, ViagemTest): toda hora há encontro, salvo com protecao_teste > 0.
+- id: perigo_teste
+  perHour: 1.0
+  nightFactor: 1.0
+  encounters: [emboscada_teste]
+  protectedBy: {var: protecao_teste, factor: 0}
+  place: trecho_teste

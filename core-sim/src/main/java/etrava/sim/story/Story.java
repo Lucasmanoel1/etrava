@@ -65,6 +65,7 @@ public final class Story {
     private Arcs arcs;
     private Economy economy;
     private etrava.sim.combat.Combat combat;
+    private etrava.sim.travel.Viagem viagem;
     /** Um efeito mexeu no mundo desde a última vez que os arcos foram conferidos. */
     private boolean dirty;
     /** Algo de que as agendas dependem mudou (estágio de arco, situação de NPC). */
@@ -79,6 +80,7 @@ public final class Story {
     public void setArcs(Arcs arcs) { this.arcs = arcs; }
     public void setEconomy(Economy economy) { this.economy = economy; }
     public void setCombat(etrava.sim.combat.Combat combat) { this.combat = combat; }
+    public void setViagem(etrava.sim.travel.Viagem viagem) { this.viagem = viagem; }
 
     /** Devolve true (uma vez) se algum efeito foi aplicado desde a última consulta. */
     public boolean takeDirty() {
@@ -246,7 +248,9 @@ public final class Story {
                     }
                 }
             }
-            case Effect.Travel tr -> { /* R1-05: viagem */ }
+            case Effect.Travel tr -> {
+                if (viagem != null) viagem.pedir(tr.route(), tr.to());
+            }
         }
     }
 
