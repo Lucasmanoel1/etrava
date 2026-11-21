@@ -58,8 +58,8 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P0-01 | Versão 0.1.5 | feito | orquestrador | uma linha; `Etrava-0.1.5-win.zip` |
 | P1-00 | Crônicas de referência | feito | etrava-codigo | 10 crônicas (5 sementes × parado/trabalhador), 3,7 s; mutação de prazo reprova |
 | P1-00b | Comparador de capturas e base "antes" | feito | etrava-codigo | 24 cenas idênticas entre duas rodadas; base em `build/p1/antes` |
-| P1-01 | `Contexto` + `ComandosDeConsole` | em andamento | etrava-codigo |  |
-| P1-02 | `Automatico` | livre | etrava-codigo |  |
+| P1-01 | `Contexto` + `ComandosDeConsole` | feito | etrava-codigo | `EtravaGame` 2.292 → 1.782; 24 capturas idênticas |
+| P1-02 | `Automatico` | em andamento | etrava-codigo |  |
 | P1-03 | `Apresentador` | livre | etrava-codigo |  |
 | P1-04 | `Som` | livre | etrava-codigo |  |
 | P1-05 | `Atores` | livre | etrava-codigo |  |
