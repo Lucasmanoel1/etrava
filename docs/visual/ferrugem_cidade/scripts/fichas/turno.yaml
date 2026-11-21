@@ -1,0 +1,24 @@
+# R0-03 (prancha de estilo, não vai para o jogo): uma pessoa de turno do forno de todos de Brasa-Velha.
+# Renderizada pelo pipeline de verdade, mas numa raiz falsa em build/r0-03/raiz (render_turno.py):
+# esta ficha fica fora de tools/blender para o renderArt do jogo não achá-la.
+# Roupa de forno: avental de couro longo, lenço na cabeça e no pescoço, luva de cano (`manga_baixo`) no
+# antebraço (o kit não tem luva que cubra a mão; ver PRANCHA.md), camisa de lã crua.
+tipo: personagem
+id: turno
+manifesto: {id: personagem.r0_turno, papel: comum}
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+animacoes:
+  - {nome: parado, quadros: 1, fps: 5}
+corpo: {altura: 1.72, corpo: medio, bracos: 1.15, cabeca: 1.2}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: la_crua}
+  - {peca: manga_baixo, rampa: terra_seca}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: madeira_escura, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: bandana, rampa: tecido_vermelho}
+  - {peca: lenco_pescoco, rampa: linho}
+  - {peca: avental, rampa: couro, comprimento: longo}
