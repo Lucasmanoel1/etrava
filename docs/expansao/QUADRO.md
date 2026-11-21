@@ -91,8 +91,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R0-02 | Decisões do diretor da 0.2 | feito | orquestrador | D-150 (delegadas: DD-10 A, DD-13 A; resto padrão) |
 | R0-03 | Prancha de estilo de Brasa-Velha | em andamento | orquestrador |  |
 | R0-04 | Notas da conferência na arquitetura | feito | orquestrador |  |
-| R1-01 | Save 8 | em andamento | etrava-codigo | onda R1-a |
-| R1-02 | Vocabulário e dados do mundo | livre | etrava-codigo |  |
+| R1-01 | Save 8 | feito | etrava-codigo | migração 7→8; `chapter` só muda no R1-06 |
+| R1-02 | Vocabulário e dados do mundo | em andamento | etrava-codigo | onda R1-b |
 | R1-03 | Lugar conhecido | livre | etrava-codigo |  |
 | R1-04 | Agendas por lugar | livre | etrava-codigo |  |
 | R1-05 | Viagem | livre | etrava-codigo |  |
