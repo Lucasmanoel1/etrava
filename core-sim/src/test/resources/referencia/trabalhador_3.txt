@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 3, 30 dias
-hash: cd47ef5386d80de35c12c366ac99c5e391ccba8b9eb19feabba777d990729b24
+hash: a4012bdf20af76e75114fff3f3665838713df6161b27e2ad3103522ab75a0737
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 08:00 → vozes d9 07:00 → impasse d12 20:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 07:00 → comitiva d8 08:00 → carta d18 12:00 → encontrado d19 22:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d12 03:00 → tapado d19 11:00 → desfecho ambiguo

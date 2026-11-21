@@ -13,6 +13,7 @@ import etrava.sim.world.ActorState;
 import etrava.sim.world.ArcState;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.EnemyState;
+import etrava.sim.world.Journey;
 import etrava.sim.world.MemoryEntry;
 import etrava.sim.world.MerchantState;
 import etrava.sim.world.Scheduled;
@@ -41,7 +42,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 7;
+    public static final int SCHEMA_VERSION = 8;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -92,6 +93,21 @@ public final class SaveGame {
             long antigo = meta.path("rngState").asLong();
             meta.remove("rngState");
             meta.putObject("rngStreams").put(etrava.sim.rng.Fluxos.LEGADO, antigo);
+        }
+    }, new Migration() {
+        /**
+         * 7 → 8 (R1-01): o epílogo único vira {@code epilogues.cap1}; a flag de fim do Cap. I dá
+         * {@code chapter: cap2} (a flag fica, porque o conteúdo a usa em condições). Os demais campos
+         * novos do 8 ficam ausentes e são lidos com o padrão.
+         */
+        @Override public int from() { return 7; }
+        @Override public void apply(ObjectNode state) {
+            JsonNode antigo = state.remove("epilogue");
+            ObjectNode epilogues = state.putObject("epilogues");
+            if (antigo instanceof ArrayNode linhas && !linhas.isEmpty())
+                epilogues.set(World.CAPITULO_INICIAL, linhas);
+            if (state.path("flags").path(etrava.sim.api.Simulation.CHAPTER_ENDED).asBoolean())
+                state.put("chapter", "cap2");
         }
     });
 
@@ -314,8 +330,25 @@ public final class SaveGame {
                         .put("place", m.place());
             }
         }
-        ArrayNode epilogue = root.putArray("epilogue");
-        w.epilogue.forEach(epilogue::add);
+        ObjectNode epilogues = root.putObject("epilogues");
+        for (Map.Entry<String, List<String>> e : w.epilogues.entrySet()) {
+            ArrayNode lines = epilogues.putArray(e.getKey());
+            e.getValue().forEach(lines::add);
+        }
+        root.put("chapter", w.chapter).put("playerChapter", w.playerChapter);
+        ArrayNode letters = root.putArray("pendingLetters");
+        for (Map<String, String> l : w.pendingLetters) {
+            letters.addObject().put("letterId", l.get("letterId")).put("capId", l.get("capId"))
+                    .put("fromNpc", l.get("fromNpc"));
+        }
+        if (w.journey == null) {
+            root.putNull("journey");
+        } else {
+            root.putObject("journey").put("route", w.journey.route()).put("leg", w.journey.leg())
+                    .put("hoursDone", w.journey.hoursDone()).put("mode", w.journey.mode());
+        }
+        ObjectNode scheduleSets = root.putObject("npcScheduleSet");
+        w.npcScheduleSet.forEach(scheduleSets::put);
 
         ObjectNode life = root.putObject("life");
         life.put("money", w.money).put("hunger", w.hunger).put("pendingContainer", w.pendingContainer);
@@ -463,7 +496,28 @@ public final class SaveGame {
             }
             w.memories.put(e.getKey(), list);
         });
-        for (JsonNode n : root.path("epilogue")) w.epilogue.add(n.asText());
+        // save 8: tudo opcional na leitura (ausente = padrão)
+        root.path("epilogues").properties().forEach(e -> {
+            List<String> lines = new ArrayList<>();
+            for (JsonNode n : e.getValue()) lines.add(n.asText());
+            w.epilogues.put(e.getKey(), lines);
+        });
+        w.chapter = root.path("chapter").asText(World.CAPITULO_INICIAL);
+        w.playerChapter = root.path("playerChapter").asText(World.CAPITULO_INICIAL);
+        for (JsonNode n : root.path("pendingLetters")) {
+            Map<String, String> l = new java.util.LinkedHashMap<>();
+            l.put("letterId", text(n, "letterId"));
+            l.put("capId", text(n, "capId"));
+            l.put("fromNpc", text(n, "fromNpc"));
+            w.pendingLetters.add(l);
+        }
+        JsonNode journey = root.path("journey");
+        if (journey.isObject()) {
+            w.journey = new Journey(text(journey, "route"), journey.path("leg").asInt(),
+                    journey.path("hoursDone").asDouble(), text(journey, "mode"));
+        }
+        root.path("npcScheduleSet").properties()
+                .forEach(e -> w.npcScheduleSet.put(e.getKey(), e.getValue().asText()));
 
         JsonNode life = root.path("life");
         w.money = life.path("money").asInt();

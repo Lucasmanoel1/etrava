@@ -4,6 +4,7 @@ import etrava.sim.api.ActorView;
 import etrava.sim.api.WorldView;
 import etrava.sim.rng.Fluxos;
 import etrava.sim.time.GameClock;
+import java.util.AbstractList;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -52,8 +53,34 @@ public final class World implements WorldView {
     public double pace = 1.0;
     /** Nome que o jogador deu ao personagem no novo jogo; vazio = "o aprendiz". */
     public String playerName = "";
-    /** Texto do epílogo do capítulo, depois de montado; vazio enquanto o capítulo corre. */
-    public final List<String> epilogue = new ArrayList<>();
+    /** Epílogo de cada capítulo já encerrado: capítulo → linhas (save 8). */
+    public final Map<String, List<String>> epilogues = new TreeMap<>();
+    /**
+     * Texto do epílogo do Cap. I, depois de montado; vazio enquanto o capítulo corre.
+     * É uma vista de {@code epilogues.get("cap1")}: escrever aqui escreve lá.
+     */
+    public final List<String> epilogue = new AbstractList<>() {
+        private List<String> lido() { return epilogues.getOrDefault(CAPITULO_INICIAL, List.of()); }
+        private List<String> escrito() { return epilogues.computeIfAbsent(CAPITULO_INICIAL, k -> new ArrayList<>()); }
+        @Override public String get(int i) { return lido().get(i); }
+        @Override public int size() { return lido().size(); }
+        @Override public String set(int i, String s) { return escrito().set(i, s); }
+        @Override public void add(int i, String s) { escrito().add(i, s); }
+        @Override public String remove(int i) { return escrito().remove(i); }
+    };
+
+    // ---- capítulos e viagem (save 8, R1-01)
+    public static final String CAPITULO_INICIAL = "cap1";
+    /** Capítulo do mundo. */
+    public String chapter = CAPITULO_INICIAL;
+    /** Capítulo do jogador (pode estar atrás do mundo, longe da comarca). */
+    public String playerChapter = CAPITULO_INICIAL;
+    /** Cartas de fim de capítulo ainda não entregues: {@code letterId}, {@code capId}, {@code fromNpc} (pode ser nulo). */
+    public final List<Map<String, String>> pendingLetters = new ArrayList<>();
+    /** Viagem em andamento; nulo fora de viagem. */
+    public Journey journey;
+    /** NPC → conjunto de agenda ativo; ausente = o conjunto inicial do NPC. */
+    public final Map<String, String> npcScheduleSet = new TreeMap<>();
 
     // ---- vida do personagem (M5): dinheiro, mochila, corpo, habilidades, fome
     public int money;

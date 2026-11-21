@@ -7,14 +7,20 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import etrava.sim.api.Simulation;
 import etrava.sim.content.ContentDb;
 import etrava.sim.rng.Fluxos;
+import etrava.sim.save.SaveGame;
+import etrava.sim.world.World;
 import java.io.InputStream;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.zip.ZipFile;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
-/** P2-02: o save do esquema 6 migra para o 7 e segue determinístico. */
+/** P2-02: o save do esquema 6 migra para o 7 e segue determinístico. R1-01: 6 e 7 migram para o 8. */
 class MigracaoTest {
     private static ContentDb content;
 
@@ -41,7 +47,7 @@ class MigracaoTest {
 
         Path novo = dir.resolve("migrado.etrava");
         sim.save(novo, "2026-01-01");
-        assertEquals(7, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        assertEquals(SaveGame.SCHEMA_VERSION, entrada(novo, "meta.json").path("schemaVersion").asInt());
         JsonNode meta = entrada(novo, "state.json").path("meta");
         assertTrue(meta.path("rngStreams").has(Fluxos.LEGADO), "save migrado leva o fluxo legado");
         assertFalse(meta.has("rngState"));
@@ -64,5 +70,99 @@ class MigracaoTest {
         JsonNode streams = entrada(f, "state.json").path("meta").path("rngStreams");
         assertTrue(streams.size() > 0);
         assertFalse(streams.has(Fluxos.LEGADO));
+    }
+
+    /** R1-01 (ET-06): os saves de exemplo dos esquemas 6 e 7 carregam no 8, avançam, salvam e voltam iguais. */
+    @ParameterizedTest
+    @ValueSource(strings = {"esquema6_dia12", "esquema6_dia31_epilogo", "esquema7_dia3", "esquema7_dia15",
+            "esquema7_dia31_epilogo"})
+    void savesAntigosCarregamNoEsquema8(String nome, @TempDir Path dir) throws Exception {
+        Path antigo = Path.of("src/test/resources/saves/" + nome + ".json");
+        int versao = entrada(antigo, "meta.json").path("schemaVersion").asInt();
+        assertTrue(versao < SaveGame.SCHEMA_VERSION);
+        JsonNode estadoAntigo = entrada(antigo, "state.json");
+        List<String> epilogoAntigo = new ArrayList<>();
+        estadoAntigo.path("epilogue").forEach(n -> epilogoAntigo.add(n.asText()));
+        boolean encerrado = estadoAntigo.path("flags").path(Simulation.CHAPTER_ENDED).asBoolean();
+
+        Simulation sim = Simulation.load(content, antigo);
+        World w = sim.stateWorld();
+        if (nome.endsWith("_epilogo")) {
+            assertFalse(epilogoAntigo.isEmpty(), "o save de exemplo do dia 31 traz o epílogo");
+            assertTrue(encerrado);
+            assertEquals(epilogoAntigo, w.epilogues.get(World.CAPITULO_INICIAL));
+            assertEquals(epilogoAntigo, sim.view().epilogue(), "o epílogo antigo continua visível");
+            assertEquals("cap2", w.chapter);
+            assertTrue(sim.view().flag(Simulation.CHAPTER_ENDED), "a flag continua existindo");
+        } else {
+            assertTrue(w.epilogues.isEmpty());
+            assertEquals(World.CAPITULO_INICIAL, w.chapter);
+        }
+        assertEquals(World.CAPITULO_INICIAL, w.playerChapter);
+        assertNull(w.journey);
+        assertTrue(w.npcScheduleSet.isEmpty());
+        assertTrue(w.pendingLetters.isEmpty());
+
+        long dia = Math.round(sim.view().clock().ticksPerDay());
+        sim.fastForward(3 * dia);
+        Path novo = dir.resolve(nome + ".etrava");
+        sim.save(novo, "2026-01-01");
+        assertEquals(SaveGame.SCHEMA_VERSION, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        JsonNode estado = entrada(novo, "state.json");
+        assertFalse(estado.has("epilogue"), "o 8 não grava mais o epílogo único");
+
+        Simulation volta = Simulation.load(content, novo);
+        assertEquals(sim.stateHash(), volta.stateHash());
+        assertEquals(sim.view().epilogue(), volta.view().epilogue());
+        assertEquals(w.chapter, volta.stateWorld().chapter);
+    }
+
+    @Test
+    void camposNovosDoEsquema8IdaEVolta(@TempDir Path dir) throws Exception {
+        Simulation sim = Simulation.newGame(content, 4, null);
+        sim.fastForward(Math.round(sim.view().clock().ticksPerDay()));
+        World w = sim.stateWorld();
+        w.chapter = "cap2";
+        w.playerChapter = "cap2";
+        w.epilogues.put("cap1", new ArrayList<>(List.of("linha um", "linha dois")));
+        java.util.Map<String, String> carta = new java.util.LinkedHashMap<>();
+        carta.put("letterId", "carta_cap1");
+        carta.put("capId", "cap1");
+        carta.put("fromNpc", null);
+        w.pendingLetters.add(carta);
+        w.journey = new etrava.sim.world.Journey("rota_teste", 1, 2.5, "a_pe");
+        w.npcScheduleSet.put("taberneira", "inverno");
+        assertEquals(List.of("linha um", "linha dois"), sim.view().epilogue(), "epilogue é vista de epilogues.cap1");
+
+        Path f = dir.resolve("oito.etrava");
+        sim.save(f, "2026-01-01");
+        Simulation volta = Simulation.load(content, f);
+        World v = volta.stateWorld();
+        assertEquals(sim.stateHash(), volta.stateHash());
+        assertEquals("cap2", v.chapter);
+        assertEquals("cap2", v.playerChapter);
+        assertEquals(w.epilogues, v.epilogues);
+        assertEquals(w.pendingLetters, v.pendingLetters);
+        assertEquals(w.journey, v.journey);
+        assertEquals(w.npcScheduleSet, v.npcScheduleSet);
+    }
+
+    @Test
+    void esquema8SemOsCamposNovosLeComPadrao() throws Exception {
+        Simulation sim = Simulation.newGame(content, 4, null);
+        com.fasterxml.jackson.databind.node.ObjectNode estado = SaveGame.toJson(sim.stateWorld());
+        for (String campo : List.of("journey", "npcScheduleSet", "chapter", "playerChapter", "epilogues",
+                "pendingLetters")) {
+            assertTrue(estado.has(campo), campo);
+            estado.remove(campo);
+        }
+        World w = SaveGame.fromJson(estado);
+        assertNull(w.journey);
+        assertTrue(w.npcScheduleSet.isEmpty());
+        assertEquals(World.CAPITULO_INICIAL, w.chapter);
+        assertEquals(World.CAPITULO_INICIAL, w.playerChapter);
+        assertTrue(w.epilogues.isEmpty());
+        assertTrue(w.epilogue.isEmpty());
+        assertTrue(w.pendingLetters.isEmpty());
     }
 }
