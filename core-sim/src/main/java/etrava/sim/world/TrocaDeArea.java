@@ -1,0 +1,145 @@
+package etrava.sim.world;
+
+import etrava.sim.api.SimEvent;
+import etrava.sim.api.Simulation;
+import etrava.sim.combat.Combat;
+import etrava.sim.content.AreaDef;
+import etrava.sim.content.ContentDb;
+import etrava.sim.nav.NavGrid;
+import etrava.sim.nav.Pathfinder.Point;
+import etrava.sim.story.Story;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Dona da área carregada e da sua grade de navegação: carrega a área, põe o jogador,
+ * troca de área, toma as saídas e diz quem está à vista.
+ */
+public final class TrocaDeArea {
+    /** O que a troca de área pede à simulação (não é API pública). */
+    public interface Apoio {
+        void stopPlayer();
+
+        /** Põe o NPC direto no destino da agenda, sem andar. */
+        void arriveAtTarget(ActorState npc);
+
+        void chronicle(String type, String ref, String text);
+    }
+
+    private final ContentDb content;
+    private final World world;
+    private final Story story;
+    private final Combat combat;
+    private final List<SimEvent> buffered;
+    private final Apoio apoio;
+    private AreaDef area;
+    private NavGrid nav;
+
+    public TrocaDeArea(ContentDb content, World world, Story story, Combat combat,
+                       List<SimEvent> buffered, Apoio apoio) {
+        this.content = content;
+        this.world = world;
+        this.story = story;
+        this.combat = combat;
+        this.buffered = buffered;
+        this.apoio = apoio;
+    }
+
+    public AreaDef area() { return area; }
+    public NavGrid nav() { return nav; }
+
+    public void loadArea(String areaId) {
+        AreaDef def = content.area(areaId);
+        if (def == null) throw new IllegalArgumentException("área inexistente: " + areaId);
+        this.area = def;
+        this.nav = def.buildNavGrid(content.props());
+        world.areaId = areaId;
+        world.player.areaId = areaId;
+        // primeira vez num lugar nomeado: vai para o caderno e para o mapa (RF-007)
+        if (!world.flag(Simulation.VISITED + areaId)) {
+            world.flags.put(Simulation.VISITED + areaId, true);
+            ContentDb.AreaEntry entry = content.areaEntry(areaId);
+            String place = entry == null ? null : entry.place();
+            if (place != null && !world.flag(Simulation.VISITED_PLACE + place)) {
+                world.flags.put(Simulation.VISITED_PLACE + place, true);
+                buffered.add(new SimEvent.PlaceDiscovered(place, areaId));
+            }
+        }
+    }
+
+    public void placePlayer(String spawn) {
+        Point p = area.spawns().get(spawn);
+        if (p == null) p = area.spawns().get(AreaDef.PLAYER_SPAWN);
+        if (p == null) p = new Point(area.width() / 2.0, area.height() / 2.0);
+        world.player.x = p.x();
+        world.player.y = p.y();
+        apoio.stopPlayer();
+    }
+
+    /** Troca de área: quem estava a caminho termina o trajeto fora de cena; inimigos ficam para trás. */
+    public boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
+        if (content.area(areaId) == null || areaId.equals(world.areaId)) return false;
+        String from = world.areaId;
+        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) apoio.arriveAtTarget(npc);
+        combat.leaveArea();
+        loadArea(areaId);
+        placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
+        apoio.chronicle("jogador.area", areaId, "Foi para " + areaId);
+        events.add(new SimEvent.AreaChanged(from, areaId));
+        combat.checkEncounters(events); // quem chega pode dar de cara com alguém
+        return true;
+    }
+
+    /** Saídas da área (areas.yaml): andar até o ponto leva à outra área. */
+    public void takeExit(List<SimEvent> events) {
+        ContentDb.AreaEntry entry = content.areaEntry(area.id());
+        if (entry == null || !world.player.moving) return;
+        for (ContentDb.Exit exit : entry.exitList()) {
+            Point p = area.spots().get(exit.spot());
+            if (p == null || Math.hypot(p.x() - world.player.x, p.y() - world.player.y) > Simulation.EXIT_RANGE) continue;
+            // seguindo um clique, só entra se o destino era a porta; quem só passa por ela não entra
+            if (!world.player.path.isEmpty() && (!world.hasDestination
+                    || Math.hypot(p.x() - world.destinationX, p.y() - world.destinationY) > Simulation.EXIT_RANGE * 2)) continue;
+            if (!story.test(exit.condition(), null)) continue; // fechada por enquanto
+            if (enterArea(exit.to(), exit.spawn(), events)) return;
+        }
+    }
+
+    /**
+     * Saídas da área carregada que levam a algum lugar agora (a condição passa), com o ponto do
+     * mapa de cada uma — para a apresentação mostrar portas e passagens sob o cursor.
+     */
+    public List<ContentDb.Exit> openExits() {
+        ContentDb.AreaEntry entry = content.areaEntry(area.id());
+        if (entry == null) return List.of();
+        List<ContentDb.Exit> open = new ArrayList<>();
+        for (ContentDb.Exit exit : entry.exitList()) {
+            if (area.spots().containsKey(exit.spot()) && story.test(exit.condition(), null)) open.add(exit);
+        }
+        return open;
+    }
+
+    /**
+     * Por onde se passa, na área carregada, para ir à (ou vir da) área dada: o ponto da saída
+     * que leva até ela; senão, o ponto de entrada geral do mapa; senão, nenhum (null).
+     */
+    public Point doorway(String otherArea) {
+        ContentDb.AreaEntry entry = content.areaEntry(area.id());
+        if (entry != null && otherArea != null) {
+            for (ContentDb.Exit exit : entry.exitList()) {
+                if (otherArea.equals(exit.to()) && exit.when() == null) {
+                    Point p = area.spots().get(exit.spot());
+                    if (p != null) return p;
+                }
+            }
+        }
+        return area.spots().get(Simulation.ENTRY_SPOT);
+    }
+
+    public void refreshVisible() {
+        world.visible.clear();
+        for (ActorState npc : world.npcs.values()) {
+            if (!npc.hidden && npc.present() && area.id().equals(npc.areaId)) world.visible.add(npc);
+        }
+    }
+}
