@@ -24,6 +24,7 @@ import etrava.sim.world.ActorState;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.EnemyState;
 import etrava.sim.world.Scheduled;
+import etrava.sim.world.TrocaDeArea;
 import etrava.sim.world.World;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -67,8 +68,7 @@ public final class Simulation {
 
     private final ContentDb content;
     private final World world;
-    private AreaDef area;
-    private NavGrid nav;
+    private final TrocaDeArea troca;
 
     private final List<Command> pending = new ArrayList<>();
     private final List<Command.Timed> commandLog = new ArrayList<>();
@@ -86,7 +86,8 @@ public final class Simulation {
         this.story = new Story(content, world, this::schedule);
         this.arcs = new Arcs(content, world, story);
         this.economy = new Economy(content, world, story);
-        this.combat = new Combat(content, world, story, economy, () -> nav, () -> area);
+        this.combat = new Combat(content, world, story, economy, this::navDaTroca, this::areaDaTroca);
+        this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());
         story.setArcs(arcs);
         story.setEconomy(economy);
@@ -122,20 +123,20 @@ public final class Simulation {
                     ? origin.startArea() : content.areas().keySet().iterator().next();
             if (origin.startSpawn() != null) spawn = origin.startSpawn();
         }
-        sim.loadArea(areaId);
-        sim.placePlayer(spawn);
+        sim.troca.loadArea(areaId);
+        sim.troca.placePlayer(spawn);
         sim.arcs.init(sim.buffered);
         sim.story.takeDirty();
         sim.story.takeAgendaDirty();
         sim.updateAgendas(true);
-        sim.refreshVisible();
+        sim.troca.refreshVisible();
         return sim;
     }
 
     /** Retoma uma simulação a partir de um estado já montado (carregado de um save). */
     public static Simulation fromWorld(ContentDb content, World world) {
         Simulation sim = new Simulation(content, world);
-        sim.loadArea(world.areaId);
+        sim.troca.loadArea(world.areaId);
         // NPCs que entraram no conteúdo depois do save começam onde a agenda manda
         for (NpcDef def : content.npcs().values()) {
             if (!world.npcs.containsKey(def.id())) {
@@ -151,7 +152,7 @@ public final class Simulation {
         sim.story.takeDirty();
         sim.story.takeAgendaDirty();
         // save de uma versão com outro mapa: quem ficou dentro de uma parede volta ao ponto de chegada
-        if (sim.nav.isBlockedAt(world.player.x, world.player.y)) sim.placePlayer(AreaDef.PLAYER_SPAWN);
+        if (sim.troca.nav().isBlockedAt(world.player.x, world.player.y)) sim.troca.placePlayer(AreaDef.PLAYER_SPAWN);
         // só os recém-chegados são posicionados: mexer nos demais mudaria o estado carregado
         for (ActorState npc : world.npcs.values()) {
             NpcDef.Block block = sim.block(npc);
@@ -160,7 +161,7 @@ public final class Simulation {
                 sim.arriveAtTarget(npc);
             }
         }
-        sim.refreshVisible();
+        sim.troca.refreshVisible();
         return sim;
     }
 
@@ -191,39 +192,13 @@ public final class Simulation {
         return SaveGame.hash(world);
     }
 
-    private void loadArea(String areaId) {
-        AreaDef def = content.area(areaId);
-        if (def == null) throw new IllegalArgumentException("área inexistente: " + areaId);
-        this.area = def;
-        this.nav = def.buildNavGrid(content.props());
-        world.areaId = areaId;
-        world.player.areaId = areaId;
-        // primeira vez num lugar nomeado: vai para o caderno e para o mapa (RF-007)
-        if (!world.flag(VISITED + areaId)) {
-            world.flags.put(VISITED + areaId, true);
-            ContentDb.AreaEntry entry = content.areaEntry(areaId);
-            String place = entry == null ? null : entry.place();
-            if (place != null && !world.flag(VISITED_PLACE + place)) {
-                world.flags.put(VISITED_PLACE + place, true);
-                buffered.add(new SimEvent.PlaceDiscovered(place, areaId));
-            }
-        }
-    }
-
-    private void placePlayer(String spawn) {
-        Point p = area.spawns().get(spawn);
-        if (p == null) p = area.spawns().get(AreaDef.PLAYER_SPAWN);
-        if (p == null) p = new Point(area.width() / 2.0, area.height() / 2.0);
-        world.player.x = p.x();
-        world.player.y = p.y();
-        stopPlayer();
-    }
-
     public WorldView view() { return world; }
     /** O estado mutável em si — só para o save, ferramentas e testes; a apresentação usa {@link #view()}. */
     public World stateWorld() { return world; }
-    public AreaDef area() { return area; }
-    public NavGrid nav() { return nav; }
+    public AreaDef area() { return troca.area(); }
+    public NavGrid nav() { return troca.nav(); }
+    private NavGrid navDaTroca() { return troca.nav(); }
+    private AreaDef areaDaTroca() { return troca.area(); }
     public ContentDb content() { return content; }
     public List<Command.Timed> commandLog() { return Collections.unmodifiableList(commandLog); }
     /** Mochila, preços, habilidades e trabalhos — consultas para a apresentação e as ferramentas. */
@@ -258,7 +233,7 @@ public final class Simulation {
         if (!skipped && world.dialogue == null && world.trade == null) { // um salto de tempo já consumiu este passo
             if (!combat.playerTick(events)) movePlayer(events); // esquivando, o combate já moveu o personagem
             for (ActorState npc : world.npcs.values()) {
-                if (!npc.path.isEmpty() && area.id().equals(npc.areaId)) {
+                if (!npc.path.isEmpty() && troca.area().id().equals(npc.areaId)) {
                     if (followPath(npc, STROLL_SPEED * DT)) arrive(npc);
                 }
             }
@@ -267,13 +242,13 @@ public final class Simulation {
                 defeat(winner, events);
                 events.addAll(buffered);
                 buffered.clear();
-                refreshVisible();
+                troca.refreshVisible();
                 return events;
             }
             acoes.approachTalk(events);
             acoes.approachContainer(events);
             acoes.approachStrike(events);
-            takeExit(events);
+            troca.takeExit(events);
             if (world.dialogue == null && world.trade == null) {
                 advanceTo(world.clock.tick() + 1, false);
                 story.tickAmbient(events);
@@ -281,7 +256,7 @@ public final class Simulation {
         }
         events.addAll(buffered);
         buffered.clear();
-        refreshVisible();
+        troca.refreshVisible();
         return events;
     }
 
@@ -299,7 +274,7 @@ public final class Simulation {
         react(events, false);
         events.addAll(buffered);
         buffered.clear();
-        refreshVisible();
+        troca.refreshVisible();
         return events;
     }
 
@@ -310,7 +285,7 @@ public final class Simulation {
     public void fastForward(long ticks) {
         if (ticks < 0) throw new IllegalArgumentException("ticks negativo");
         skipTime(ticks, false);
-        refreshVisible();
+        troca.refreshVisible();
     }
 
     /**
@@ -321,7 +296,7 @@ public final class Simulation {
         for (Effect e : effects) applyEffect(e);
         react(buffered, false);
         acoes.startPending(buffered);
-        refreshVisible();
+        troca.refreshVisible();
     }
 
     /** O epílogo como sairia agora, sem encerrar o capítulo (depuração). */
@@ -432,47 +407,12 @@ public final class Simulation {
         return acoes.apply(c, events);
     }
 
-    /** Troca de área: quem estava a caminho termina o trajeto fora de cena; inimigos ficam para trás. */
-    private boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
-        if (content.area(areaId) == null || areaId.equals(world.areaId)) return false;
-        String from = world.areaId;
-        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) arriveAtTarget(npc);
-        combat.leaveArea();
-        loadArea(areaId);
-        placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
-        chronicle("jogador.area", areaId, "Foi para " + areaId);
-        events.add(new SimEvent.AreaChanged(from, areaId));
-        combat.checkEncounters(events); // quem chega pode dar de cara com alguém
-        return true;
-    }
-
-    /** Saídas da área (areas.yaml): andar até o ponto leva à outra área. */
-    private void takeExit(List<SimEvent> events) {
-        ContentDb.AreaEntry entry = content.areaEntry(area.id());
-        if (entry == null || !world.player.moving) return;
-        for (ContentDb.Exit exit : entry.exitList()) {
-            Point p = area.spots().get(exit.spot());
-            if (p == null || Math.hypot(p.x() - world.player.x, p.y() - world.player.y) > EXIT_RANGE) continue;
-            // seguindo um clique, só entra se o destino era a porta; quem só passa por ela não entra
-            if (!world.player.path.isEmpty() && (!world.hasDestination
-                    || Math.hypot(p.x() - world.destinationX, p.y() - world.destinationY) > EXIT_RANGE * 2)) continue;
-            if (!story.test(exit.condition(), null)) continue; // fechada por enquanto
-            if (enterArea(exit.to(), exit.spawn(), events)) return;
-        }
-    }
-
     /**
      * Saídas da área carregada que levam a algum lugar agora (a condição passa), com o ponto do
      * mapa de cada uma — para a apresentação mostrar portas e passagens sob o cursor.
      */
     public List<ContentDb.Exit> openExits() {
-        ContentDb.AreaEntry entry = content.areaEntry(area.id());
-        if (entry == null) return List.of();
-        List<ContentDb.Exit> open = new ArrayList<>();
-        for (ContentDb.Exit exit : entry.exitList()) {
-            if (area.spots().containsKey(exit.spot()) && story.test(exit.condition(), null)) open.add(exit);
-        }
-        return open;
+        return troca.openExits();
     }
 
     // ---------------------------------------------------------------- derrota e morte
@@ -485,7 +425,7 @@ public final class Simulation {
      */
     private void defeat(EnemyState winner, List<SimEvent> events) {
         EnemyDef by = winner == null ? null : content.enemies().get(winner.type);
-        ContentDb.AreaEntry entry = content.areaEntry(area.id());
+        ContentDb.AreaEntry entry = content.areaEntry(troca.area().id());
         String byId = by == null ? "" : by.id();
         stopPlayer();
         if ((entry != null && entry.lethal()) || (by != null && by.lethal())) {
@@ -505,23 +445,23 @@ public final class Simulation {
         long from = world.clock.tick();
         combat.leaveArea();
         // acorda num lugar plausível (areas.yaml: wakeAt), horas depois
-        String wakeArea = area.id(), wakeSpot = null;
+        String wakeArea = troca.area().id(), wakeSpot = null;
         if (entry != null && entry.wakeAt() != null && entry.wakeAt().indexOf('/') > 0) {
             wakeArea = entry.wakeAt().substring(0, entry.wakeAt().indexOf('/'));
             wakeSpot = entry.wakeAt().substring(entry.wakeAt().indexOf('/') + 1);
         }
-        if (!wakeArea.equals(area.id()) && content.area(wakeArea) != null) {
+        if (!wakeArea.equals(troca.area().id()) && content.area(wakeArea) != null) {
             String fromArea = world.areaId;
             for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) arriveAtTarget(npc);
-            loadArea(wakeArea);
+            troca.loadArea(wakeArea);
             events.add(new SimEvent.AreaChanged(fromArea, wakeArea));
         }
-        Point p = wakeSpot == null ? null : area.spots().get(wakeSpot);
-        if (p != null && !nav.isBlockedAt(p.x(), p.y())) {
+        Point p = wakeSpot == null ? null : troca.area().spots().get(wakeSpot);
+        if (p != null && !troca.nav().isBlockedAt(p.x(), p.y())) {
             world.player.x = p.x();
             world.player.y = p.y();
         } else {
-            placePlayer(AreaDef.PLAYER_SPAWN);
+            troca.placePlayer(AreaDef.PLAYER_SPAWN);
         }
         int hours = DEFEAT_MIN_HOURS + world.rng.nextInt(DEFEAT_MAX_HOURS - DEFEAT_MIN_HOURS + 1);
         skipTime(hours * world.clock.ticksPerHour(), false);
@@ -563,14 +503,14 @@ public final class Simulation {
             double nx = player.x + dirX * step, ny = player.y + dirY * step;
             boolean moved = false;
             // desliza ao longo de paredes: tenta o movimento inteiro, depois cada eixo
-            if (!nav.isBlockedAt(nx, ny)) {
+            if (!troca.nav().isBlockedAt(nx, ny)) {
                 player.x = nx;
                 player.y = ny;
                 moved = true;
-            } else if (dirX != 0 && !nav.isBlockedAt(nx, player.y)) {
+            } else if (dirX != 0 && !troca.nav().isBlockedAt(nx, player.y)) {
                 player.x = nx;
                 moved = true;
-            } else if (dirY != 0 && !nav.isBlockedAt(player.x, ny)) {
+            } else if (dirY != 0 && !troca.nav().isBlockedAt(player.x, ny)) {
                 player.y = ny;
                 moved = true;
             }
@@ -628,23 +568,23 @@ public final class Simulation {
                 continue;
             }
             npc.target = block.at();
-            boolean here = placed && area.id().equals(npc.areaId);
-            boolean goingHere = area.id().equals(block.area());
+            boolean here = placed && troca.area().id().equals(npc.areaId);
+            boolean goingHere = troca.area().id().equals(block.area());
             if (snap || !placed || (!here && !goingHere)) {
                 arriveAtTarget(npc);
             } else if (here && goingHere) {
                 Point p = spot(block.area(), block.spot());
                 walk(npc, p, false);
             } else if (here) { // sai desta área pela porta que leva aonde vai, ou pelo ponto de entrada
-                Point exit = doorway(block.area());
+                Point exit = troca.doorway(block.area());
                 if (exit == null) arriveAtTarget(npc);
                 else walk(npc, exit, true);
             } else { // chega de outra área, pela porta que vem de lá
-                Point entry = doorway(npc.areaId);
+                Point entry = troca.doorway(npc.areaId);
                 if (entry == null) {
                     arriveAtTarget(npc);
                 } else {
-                    npc.areaId = area.id();
+                    npc.areaId = troca.area().id();
                     npc.x = entry.x();
                     npc.y = entry.y();
                     walk(npc, spot(block.area(), block.spot()), false);
@@ -653,26 +593,9 @@ public final class Simulation {
         }
     }
 
-    /**
-     * Por onde se passa, na área carregada, para ir à (ou vir da) área dada: o ponto da saída
-     * que leva até ela; senão, o ponto de entrada geral do mapa; senão, nenhum (null).
-     */
-    private Point doorway(String otherArea) {
-        ContentDb.AreaEntry entry = content.areaEntry(area.id());
-        if (entry != null && otherArea != null) {
-            for (ContentDb.Exit exit : entry.exitList()) {
-                if (otherArea.equals(exit.to()) && exit.when() == null) {
-                    Point p = area.spots().get(exit.spot());
-                    if (p != null) return p;
-                }
-            }
-        }
-        return area.spots().get(ENTRY_SPOT);
-    }
-
     private void walk(ActorState npc, Point to, boolean leaving) {
         npc.path.clear();
-        npc.path.addAll(Pathfinder.findPath(nav, npc.x, npc.y, to.x(), to.y()));
+        npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, to.x(), to.y()));
         npc.leaving = leaving;
         npc.hidden = false;
         npc.activity = WALKING;
@@ -728,28 +651,30 @@ public final class Simulation {
         return p != null ? p : new Point(def.width() / 2.0, def.height() / 2.0);
     }
 
-    private void refreshVisible() {
-        world.visible.clear();
-        for (ActorState npc : world.npcs.values()) {
-            if (!npc.hidden && npc.present() && area.id().equals(npc.areaId)) world.visible.add(npc);
-        }
-    }
-
     /** O que o tratamento de comandos pede à simulação (não é API pública). */
     private final class Motor implements MotorDaSimulacao {
-        @Override public AreaDef area() { return area; }
-        @Override public NavGrid nav() { return nav; }
+        @Override public AreaDef area() { return troca.area(); }
+        @Override public NavGrid nav() { return troca.nav(); }
         @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
         @Override public boolean skipTime(long ticks, boolean interruptible) {
             return Simulation.this.skipTime(ticks, interruptible);
         }
         @Override public boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
-            return Simulation.this.enterArea(areaId, spawn, events);
+            return troca.enterArea(areaId, spawn, events);
         }
         @Override public void chronicle(String type, String ref, String text) {
             Simulation.this.chronicle(type, ref, text);
         }
         @Override public void react(List<SimEvent> events, boolean snap) { Simulation.this.react(events, snap); }
         @Override public Point spot(String areaId, String name) { return Simulation.this.spot(areaId, name); }
+    }
+
+    /** O que a troca de área pede à simulação (não é API pública). */
+    private final class ApoioDaTroca implements TrocaDeArea.Apoio {
+        @Override public void stopPlayer() { Simulation.this.stopPlayer(); }
+        @Override public void arriveAtTarget(ActorState npc) { Simulation.this.arriveAtTarget(npc); }
+        @Override public void chronicle(String type, String ref, String text) {
+            Simulation.this.chronicle(type, ref, text);
+        }
     }
 }
