@@ -62,7 +62,20 @@ Itens marcados **[trava]** não têm padrão que dispense você: o trabalho para
 | DD-52 | A Crise do Sal pode acabar em guerra numa partida e em acordo noutra | sim |
 | DD-53 | Espécies não humanas (Q-04), antes de Nácre | decidir na 0.6 |
 
-## 6. Em aberto, sem data
+## 6. O caminho inteiro (escrito em 2026-11-20, `LACUNAS.md`)
+
+| # | Pergunta | Opções | Padrão |
+|---|---|---|---|
+| DD-60 | A câmera livre, a 1ª e a 3ª pessoa (PS §5) saem de vez, por causa do 2D (D-018)? | A: sim; fica o "olhar de perto" (zoom, inspeção com ilustração, vista de longe) · B: guardar para depois da 1.0 | **A** |
+| DD-61 | Quando o jogo fica público, e onde? | A: build privada até a 0.3; decidir com a 0.3 nas mãos (itch.io primeiro) · B: build pública já na 0.2 · C: só na 1.0 | **A** |
+| DD-62 | Uma campanha dura ~1 ano de jogo, 4 estações de 90 dias (`CRONOLOGIA.md`) | A: sim · B: outra duração | **A** |
+| DD-63 | Ordem 0.6 Orra → 0.7 Selvar → 0.8 Cantões → 0.9 Nácre | A: sim (a ordem dos capítulos da lore) · B: outra | **A** |
+| DD-64 | Nácre é visitada, não é origem; as 5 origens são as da lore | A: sim · B: Nácre como sexta origem | **A** |
+| DD-65 | ~12 sociedades menores existem só como dado (viajante, objeto, moeda, rumor) até a 1.0 | A: sim · B: nenhuma além das 6 · C: algumas com lugar jogável | **A** |
+| DD-66 | Ritmo "Explorador" (os arcos pessoais esperam o jogador) entra na 0.2 | A: sim · B: depois | **A** |
+| DD-67 | Playtest com 3 a 5 pessoas no fim de cada versão, a partir da 0.2 (`TRILHAS.md` L2) | A: sim, eu escolho as pessoas · B: não | **A** |
+
+## 7. Em aberto, sem data
 
 - Termos de uso comercial da Dreamina para retratos e ilustrações (pendente desde o M8). **Antes de qualquer distribuição pública.**
 - Medida de desempenho numa GTX 1050 e numa Iris Xe.

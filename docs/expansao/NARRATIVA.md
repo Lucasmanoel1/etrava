@@ -223,7 +223,7 @@ A carta conta o que a pessoa **sabe e acha**: Marta não sabe o que Avel disse a
 | C1 — **A máquina que quebra** | a prensa do turno do protagonista para toda semana. O supervisor quer produção; um colega jura sabotagem; outro acha que a máquina "cansa" | conserta-se com peça ruim e alguém perde a mão, ou para-se a linha e o turno perde a semana |
 | C2 — **O irmão transferido** (pessoal) | um colega aceita transferência para "uma instalação distante" e some. O irmão diz que foi preso; a companhia, que pediu demissão | o irmão desiste, ou faz barulho e some também. Indício V2: o papel de transferência tem um carimbo que não é da companhia |
 | C3 — **O traçado** | a ferrovia: assembleia, greve, quem ganha terreno, quem perde casa no Fundo | passa, com ou sem greve; o que muda é quem paga |
-| Menores | o padeiro da escada (lore §10, adaptado), a rifa do turno, o gato do telhado da caldeira, a banda da fábrica, a carta para o interior | três leves |
+| Menores | 20 a negociação fracassada, 25 a ponte fechada, 10 o comerciante silencioso (começa), a rifa do turno, o gato do telhado da caldeira, a banda da fábrica, a carta para o interior | três leves. (O padeiro da escada saiu para a 0.7, Selvar, onde a lore o põe — `GANCHOS.md`) |
 
 **Presença:** Mara Voss, só como assinatura em edital e como assunto de fila.
 

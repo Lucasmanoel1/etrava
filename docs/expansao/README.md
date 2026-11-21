@@ -17,7 +17,11 @@ O MVP (M0–M8) e a revisão visual (V0–V8) estão entregues e aprovados. Este
 | 7 | `fase-p/` | Fase P (preparação, 0.1.5): plano e cartões | quem executa |
 | 8 | `v0.2/` | Versão 0.2 "Estrada": plano e cartões, marco a marco | quem executa |
 | 9 | `v0.3/`, `v0.4/`, `v0.5/` | Planos das versões seguintes (cartões são escritos ao abrir cada versão) | orquestrador |
-| 10 | `v0.6-a-v1.0.md` | O resto do caminho, em esboço | orquestrador, diretor |
+| 10 | `v0.6-a-v1.0.md` | O resto do caminho: 0.6 Orra, 0.7 Selvar, 0.8 Cantões, 0.9 Nácre, 1.0 | orquestrador, diretor |
+| 10a | `LACUNAS.md` | O que o Ponto Seguro, a lore e o PRD pedem e o plano não tinha, com destino | orquestrador, diretor |
+| 10b | `CRONOLOGIA.md` | O ano do mundo sem o jogador, capítulo a capítulo; os personagens-motores como arcos | orquestrador; agentes de conteúdo (só o trecho da versão) |
+| 10c | `GANCHOS.md` | Os 30 ganchos, as histórias da lore, as exceções misteriosas e as cenas de tom, por versão | orquestrador |
+| 10d | `TRILHAS.md` | Sistemas que atravessam versões (clima, cenas em grupo, casa, ofício, ritmo, acesso, ferramentas, lançamento) | orquestrador |
 | 11 | `modelos/` | Modelos de cartão e de relatório | orquestrador, agentes |
 
 Os agentes ficam em `.claude/agents/etrava-*.md`.

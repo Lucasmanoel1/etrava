@@ -11,8 +11,13 @@ Critério de ordem, do PRD §14: **o que mais aumenta a sensação de mundo vivo
 | **0.3** | Segunda origem | "Outra vida, o mesmo mundo, no mesmo mês." | F | F0–F8 |
 | **0.4** | Sobrenatural | "Você pode fazer o impossível. Alguém paga." | S | S0–S6 |
 | **0.5** | Política | "As potências se mexem e a sua rua sente." | G | G0–G7 |
-| **0.6–0.9** | Expansão | Origens III–V, Selvar, Orra, Nácre, Capítulos III e IV | — | por versão |
-| **1.0** | Campanha | Cinco origens, seis potências, cinco capítulos, finais combinatórios | — | — |
+| **0.6** | Os que voltam | "Quem morreu pode voltar. Ninguém perguntou se queria." (Orra, Origem IV, começa o Cap. III) | — | X0–X8 |
+| **0.7** | O Arquivo | "Três versões oficiais do mesmo dia. Todas assinadas." (Selvar, Origem III) | — | X0–X8 |
+| **0.8** | O Sal | "Tudo passa por aqui. Ninguém pergunta de onde veio." (Cantões, Origem V, começa o Cap. IV) | — | X0–X8 |
+| **0.9** | Os Jardins | "O lugar mais horrível do mundo tem o melhor hospital." (Nácre, visitada) | — | X0–X8 |
+| **1.0** | Quando a terra respondeu | Cinco origens, seis potências, cinco capítulos, sete finais combinatórios | — | X0–X8 |
+
+O ano do mundo, dia a dia, está em `CRONOLOGIA.md`; cada gancho e história, com a sua versão, em `GANCHOS.md`; os sistemas que atravessam versões (clima, cenas em grupo, casa, ofício, ritmo, acesso, ferramentas, lançamento), em `TRILHAS.md`; o que a visão pede e o plano não tinha, em `LACUNAS.md`. Da 0.6 à 1.0: `v0.6-a-v1.0.md`.
 
 Letras dos marcos: **P** preparação, **R** rota (a estrada), **F** Fornal, **S** sobrenatural, **G** governo. Um cartão se chama `R3-07` (marco R3, cartão 7).
 
@@ -57,6 +62,8 @@ Detalhe e cartões: `fase-p/`.
 | **R7** | Integração e ritmo | 60 dias em 20 sementes, ritmo, consequências entre os dois lugares, jogador automático | ET-03 com distribuição, ET-10 pelo roteiro |
 | **R8** | Polimento e 0.2.0 | desempenho, capturas, sessão de 3 h, pacote | ET-12, ET-13; `distWin` |
 
+**Trilhas que entram na 0.2** (`TRILHAS.md`): T5, o ritmo Explorador (cartão do R1); T7, recarregar conteúdo sem reiniciar (cartão do R1); L2 e L3, playtest e máquina limpa (R8).
+
 **Em paralelo:** R1 (código) e R2 (arte) não se tocam e andam juntos. R3 e R4 dependem de R1. R5 depende do portão de R2. R6 começa pelos esboços logo depois de R0 e fecha depois de R3 e R4.
 
 Detalhe e cartões: `v0.2/`.
@@ -66,7 +73,7 @@ Detalhe e cartões: `v0.2/`.
 ### 0.3 — Segunda origem (Fase F)
 Fornal, em Caldris: cidade industrial em níveis, vista por um operário. O mesmo calendário do mundo (a ferrovia que em Pedra-Mansa é rumor, aqui é assembleia e greve). Prova que origem é pacote de dados e que as cinco não são a mesma história. O aprendiz de Pedra-Mansa existe como um morador qualquer.
 
-Exige: escolha de origem no novo jogo, segunda cultura visual (tijolo, ferro, vapor, gás), multidão (40–60 figurantes na tela), turnos de fábrica, aluguel, notícia que atravessa regiões com atraso. Plano: `v0.3/PLANO.md`.
+Exige: escolha de origem no novo jogo, segunda cultura visual (tijolo, ferro, vapor, gás), multidão (40–60 figurantes na tela), turnos de fábrica, aluguel, notícia que atravessa regiões com atraso. Trilhas que entram: T1 clima e calendário, T2 cenas em grupo (a assembleia), T3 aluguel, T4 ofício. Plano: `v0.3/PLANO.md`.
 
 ### 0.4 — Sobrenatural (Fase S)
 As primeiras práticas do jogador, com custo. O custo pode ser carregado por quem faz, por quem pede ou **jogado em terceiros** — e aí alguém adoece, esquece, não dorme, e a história circula. É a mecânica central da lore (a troca é real, o custo é redirecionável). Exige: aflições em NPCs, práticas em dados, objetos de transferência, camadas de verdade avançando para V2 como suspeita forte. Plano: `v0.4/PLANO.md`.
@@ -83,10 +90,14 @@ flowchart LR
     R --> S[0.4 Sobrenatural]
     F --> G[0.5 Política]
     S --> G
-    G --> X[0.6+ Expansão]
+    G --> O6[0.6 Orra]
+    O6 --> S7[0.7 Selvar]
+    S7 --> C8[0.8 Cantões]
+    C8 --> N9[0.9 Nácre]
+    N9 --> V1[1.0]
     R -. regiões, rotas, caravanas .-> G
     R -. companheira, aliados .-> S
-    F -. origens, multidão, notícia entre regiões .-> X
+    F -. origens, multidão, notícia entre regiões .-> O6
 ```
 
 A 0.3 e a 0.4 não dependem uma da outra. Se o diretor quiser o sobrenatural antes da segunda origem, troca-se a ordem sem retrabalho; só a 0.5 precisa das duas.
@@ -123,3 +134,7 @@ A 0.3 e a 0.4 não dependem uma da outra. Se o diretor quiser o sobrenatural ant
 | RE7 | Escopo: "já que estamos na estrada, vamos pôr Selvar" | o escopo de cada versão é o da seção dela neste arquivo; o resto é decisão registrada do diretor |
 | RE8 | Combate com aliados desequilibra tudo | números em dados, simulação de 200 lutas por configuração antes de fechar R4 |
 | RE9 | O jogador sai cedo e perde o Capítulo I inteiro sem saber | a carta de Pedra-Mansa; rumores que chegam com as caravanas; nada disso é marcador |
+| RE10 | Um ano de calendário (`CRONOLOGIA.md`) é conteúdo demais: cada versão quer preencher todos os dias | lugar fora de alcance recebe o seu trecho do ano como **notícia**, nunca como cena; o calendário diz o que acontece, não obriga a mostrar |
+| RE11 | Nácre (biomecânica) e Selvar (claridade) não cabem no pixel art escuro e na paleta indexada | prancha de estilo de Nácre feita cedo (pode ser na 0.7, em paralelo); a versão pode atrasar pelo portão, nunca baixar o portão |
+| RE12 | Tom: quatro versões seguidas (0.6–0.9) com tema de morte e memória | `GANCHOS.md` §6 cobra duas histórias leves por versão; ET-11 estendido mede o mundo inteiro |
+| RE13 | Ninguém além do diretor jogou o jogo | trilha L2: playtest a partir da 0.2 |

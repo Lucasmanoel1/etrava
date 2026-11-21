@@ -19,11 +19,13 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | `fase-p/PLANO.md` (escopo, conferência da arquitetura contra o código, ondas, PT-01 a PT-08, ordem de corte) | pronto (2026-11-20), **a aprovar** |
 | `fase-p/P0.md` a `P3.md` (27 cartões) | prontos, **a aprovar** |
 | Agentes em `.claude/agents/etrava-*.md` (código, conteúdo, arte, mapa, mecânico, verificador; o orquestrador é a sessão principal) | prontos |
+| Cartões da Fase P | **aprovados** pelo diretor em 2026-11-20 |
+| `LACUNAS.md`, `CRONOLOGIA.md`, `GANCHOS.md`, `TRILHAS.md`, `v0.6-a-v1.0.md` (o caminho inteiro, relido contra PS, lore e PRD) | prontos (2026-11-20), **a aprovar** (DD-60 a DD-67) |
 
 ## O que falta escrever
 
 1. **`v0.2/PLANO.md`** (escopo, testes ET-01 a ET-16, orçamentos, ordem de corte) e os cartões de R0 a R8 — ao fim da Fase P, depois de conferir `ARQUITETURA.md` §2 a §6 contra o código partido. Marcos em `ROTEIRO.md` §4; conteúdo em `NARRATIVA.md` §2.
-2. `v0.3/PLANO.md`, `v0.4/PLANO.md`, `v0.5/PLANO.md`, `v0.6-a-v1.0.md`: só ao abrir cada versão.
+2. `v0.3/PLANO.md`, `v0.4/PLANO.md`, `v0.5/PLANO.md` e os planos da 0.6 em diante: só ao abrir cada versão, a partir de `v0.6-a-v1.0.md`, `CRONOLOGIA.md` e `GANCHOS.md`.
 
 ### Testes de aceitação da 0.2 (resumo, para o `v0.2/PLANO.md`)
 | ID | Critério |

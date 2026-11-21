@@ -1126,3 +1126,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   6. Créditos com regra no validador (VT-17): todo título CC BY do manifesto tem de estar em `content/creditos.yaml`.
 - **Motivo:** cartão escrito em cima de uma suposição errada sobre o código volta duas vezes (`ORQUESTRACAO.md` §6).
 - **Alternativa descartada:** tornar o `Bot` determinístico para usar o hash dele — é mudar comportamento do cliente dentro de uma fase que promete não mudar nada.
+
+## D-144 — O caminho inteiro até a 1.0, relido contra a visão
+- **Data:** 2026-11-20
+- **Decisão:** a pedido do diretor, relidos inteiros o Ponto Seguro, a lore e o PRD contra o jogo e o plano da Fase E. Novos documentos em `docs/expansao/`: `LACUNAS.md` (o que faltava e para onde vai), `CRONOLOGIA.md` (o ano do mundo sem o jogador, 4 estações de 90 dias, os personagens-motores como arcos de mundo), `GANCHOS.md` (os 30 ganchos, as 6 histórias menores da lore, as exceções misteriosas e as cenas de tom, cada um com versão e tom), `TRILHAS.md` (clima e estações, cenas em grupo, casa, ofício, ritmo Explorador, acesso, ferramentas, lançamento) e `v0.6-a-v1.0.md` reescrito (0.6 Orra, 0.7 Selvar, 0.8 Cantões, 0.9 Nácre visitada, 1.0 com os 7 finais).
+- **Escolhas que valem registrar:** a câmera livre e a 1ª/3ª pessoa do Ponto Seguro saem de vez por causa do 2D (DD-60); as 30 civilizações viram 6 jogáveis + ~12 só como dado até a 1.0 (DD-65); o padeiro dos dezessete degraus sai da 0.3 para a 0.7, em Selvar, onde a lore o põe; o mundo pode agir em camada alta desde o dia 1, mas o jogador só vê o que a camada do capítulo deixa.
+- **Achado:** a distribuição de tom das histórias novas deixa a 0.3, 0.5, 0.6, 0.8 e 0.9 sem história leve suficiente; `GANCHOS.md` §6 obriga duas leves novas por versão.
+- **Pendente:** DD-60 a DD-67 (padrões valem se o diretor não responder).
+- **Alternativa descartada:** detalhar já os cartões da 0.6 em diante — nasceriam errados (`README.md`, "Detalhe decrescente").

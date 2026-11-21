@@ -4,8 +4,9 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **Fase P (0.1.5 Fundação) — planejamento.** Plano e cartões escritos em 2026-11-20 (`docs/expansao/fase-p/`, D-143). **Parado esperando o ok do diretor** para despachar a primeira onda (P0-a: P0-02, P0-03, P0-04).
-- **Próximo passo depois do ok:** onda P0-a (três agentes `etrava-codigo` em cópias isoladas) e P0-05 pelo orquestrador; depois P0-01, parada do P0.
+- **Marco atual:** **P0 — Entrega da 0.1.5.** Cartões da Fase P aprovados pelo diretor em 2026-11-20.
+- **Próximo passo:** onda P0-a (P0-02, P0-03, P0-04 por agentes `etrava-codigo` em cópias isoladas) e P0-05 pelo orquestrador; depois P0-01; parada do P0.
+- **Caminho inteiro até a 1.0** relido contra Ponto Seguro, lore e PRD (D-144): `docs/expansao/LACUNAS.md`, `CRONOLOGIA.md`, `GANCHOS.md`, `TRILHAS.md`, `v0.6-a-v1.0.md`. A aprovar: DD-60 a DD-67.
 - Fase V aprovada em 2026-11-16. MVP: M0 a M7 concluídos; M8 com aprovação humana pendente (seção "Fechamento do M8").
 - `gradlew build` verde em 2026-11-20 (commit `8191a6f`), validador sem avisos.
 
