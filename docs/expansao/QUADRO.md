@@ -61,8 +61,8 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-01 | `Contexto` + `ComandosDeConsole` | feito | etrava-codigo | `EtravaGame` 2.292 → 1.782; 24 capturas idênticas |
 | P1-02 | `Automatico` | feito | etrava-codigo | `EtravaGame` 1.782 → 1.534 |
 | P1-03 | `Apresentador` | feito | etrava-codigo | `EtravaGame` 1.534 → 1.358 |
-| P1-04 | `Som` | em andamento | etrava-codigo |  |
-| P1-05 | `Atores` | livre | etrava-codigo |  |
+| P1-04 | `Som` | feito | etrava-codigo | `EtravaGame` 1.358 → 1.319 |
+| P1-05 | `Atores` | em andamento | etrava-codigo |  |
 | P1-06 | `Entrada` | livre | etrava-codigo |  |
 | P1-07 | `AcoesDoJogador` | feito | etrava-codigo | `Simulation` 984 → 755 linhas; diff conferido: só movimento |
 | P1-08 | `TrocaDeArea` | feito | etrava-codigo | `Simulation` 755 → 680 |
