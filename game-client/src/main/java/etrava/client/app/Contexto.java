@@ -48,4 +48,6 @@ public final class Contexto {
     public etrava.client.assets.Assets assets;
     public etrava.client.Settings settings;
     public etrava.client.audio.AudioPlayer audio;
+    /** R1-07: quem apresenta os eventos (o console de capturas abre a tela de viagem por ele). */
+    public Apresentador apres;
 }

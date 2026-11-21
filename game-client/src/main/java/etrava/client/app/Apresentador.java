@@ -1,6 +1,7 @@
 package etrava.client.app;
 
 import etrava.client.render.SceneRenderer.ActorDraw;
+import etrava.client.ui.telas.TelaViagem;
 import etrava.sim.api.SimEvent;
 import etrava.sim.combat.Combat;
 import etrava.sim.save.SaveGame;
@@ -45,6 +46,24 @@ public final class Apresentador {
     public Apresentador(Contexto ctx, AcoesDoJogo acoes) {
         this.ctx = ctx;
         this.acoes = acoes;
+        ctx.apres = this;
+    }
+
+    /** R1-07: a tela de viagem, criada na primeira vez e refeita se a interface do jogo for refeita. */
+    private TelaViagem viagem;
+
+    public TelaViagem viagem() {
+        var stage = ctx.ui.stage();
+        if (viagem == null || viagem.stage() != stage) {
+            viagem = new TelaViagem(ctx.hud.ui(), ctx.texts, stage, c -> ctx.sim.submit(c));
+            for (var raiz : viagem.raizes()) stage.addActor(raiz);
+        }
+        return viagem;
+    }
+
+    /** Esc com a viagem na tela: fecha o painel sem viajar (ou é engolido na estrada). Devolve se tratou. */
+    public boolean escViagem() {
+        return viagem != null && viagem.esc();
     }
 
     public void aplicar(List<SimEvent> events) {
@@ -178,6 +197,10 @@ public final class Apresentador {
                     lines.addAll(d.summary());
                     ctx.ui.showDeath(lines, saves);
                 }
+                case SimEvent.TravelOffered o -> viagem().oferecer(
+                        TelaViagem.destinos(ctx.content, ctx.sim.view().areaId(), o.exitSpot(), o.destinos()));
+                case SimEvent.TravelProgress p -> viagem().andar(p, ctx.sim.view().clock());
+                case SimEvent.TravelEnded f -> viagem().terminar(f.interrupted());
                 case SimEvent.ChapterEnded c -> {
                     ctx.ui.showEpilogue(c.epilogue());
                     acoes.autosave();
