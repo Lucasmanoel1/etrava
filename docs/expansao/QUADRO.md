@@ -72,7 +72,7 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-12 | `Sessao` | feito | etrava-codigo | `EtravaGame` 959 → 836 (meta 800 não atingida: sobra HUD e montagem da interface, sem dono nos cartões) |
 | P2-01 | Fluxos de sorteio | conferido, espera o P2-02 | etrava-codigo | branch `3bc95ed`; 9 desfechos mudaram em 7 das 10 crônicas; deixa 4 testes de save vermelhos, por isso entra no `main` junto com o P2-02 |
 | P2-02 | Save 7 | em andamento | etrava-codigo | passo 1 feito pelo orquestrador (`cadf03c`): save do esquema 6, semente 4, trabalhador, dia 12 |
-| P2-03 | Teste de independência | em andamento | etrava-codigo | parte do branch do P2-01 |
+| P2-03 | Teste de independência | conferido, espera o P2-02 | etrava-codigo | branch `6bfbabc`; `zz_ruido` entra ≥ 228 vezes por semente; prova ao contrário falha na linha 82 |
 | P2-04 | `visitar tudo` + fumaça | em andamento | etrava-codigo |  |
 | P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
 | P2-06 | Conteúdo em pastas | feito | etrava-codigo | regra de ID repetido ficou no `ContentDb` (o validador já repassa os problemas); cópia nasceu no V7 de novo, agente fez reset |
