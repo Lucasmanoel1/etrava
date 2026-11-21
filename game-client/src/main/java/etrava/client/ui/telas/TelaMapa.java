@@ -1,24 +1,52 @@
 package etrava.client.ui.telas;
 
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable;
 import com.badlogic.gdx.utils.Align;
+import etrava.client.ui.Foco;
 import etrava.client.ui.Ui;
 import etrava.sim.api.WorldView;
+import etrava.sim.content.ContentDb;
+import etrava.sim.content.LocationDef;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * O mapa ilustrado (M, RF-385), no tema do V7: painel de madeira com a ilustração numa moldura, sem deformar, as
- * marcas dos lugares por onde o jogador já passou com o nome numa etiqueta pequena de pergaminho e, no lugar
- * onde ele está, um aro e o nome em ferrugem. Nenhum objetivo, nada que pisca.
+ * O mapa ilustrado (M, RF-385), no tema do V7, em duas abas (R1-08):
+ * <ul>
+ *   <li><b>Comarca</b>: a ilustração numa moldura, sem deformar, as marcas das áreas por onde o jogador já passou
+ *   (o {@code mapPos} da área) com o nome numa etiqueta pequena de pergaminho e, onde ele está, um aro e o nome em
+ *   ferrugem.</li>
+ *   <li><b>Região</b>: o papel da região (ainda sem ilustração: o pergaminho do tema), só os lugares que o jogador
+ *   conhece ({@link WorldView#knownLocations()}) no {@code mapPos} do lugar, com o nome. Lugar não conhecido não
+ *   aparece; onde não há nada, o papel fica em branco.</li>
+ * </ul>
+ * Nenhum objetivo, nada que pisca. Teclado: as setas e o Tab chegam às abas; com o foco numa aba, esquerda e direita
+ * trocam de aba e Enter abre a focada.
  */
 public final class TelaMapa {
+    /** As abas, na ordem. */
+    public static final int COMARCA = 0, REGIAO = 1;
+    private static final String[] NOMES = {"comarca", "regiao"};
+
     private final Contexto c;
     private final Table raiz = new Table();
+    private int aba = COMARCA;
+    private WorldView ultima;
+    private Foco foco;
+
+    private record Marca(double x, double y, String nome, boolean aqui) {}
 
     public TelaMapa(Contexto c) {
         this.c = c;
@@ -31,21 +59,78 @@ public final class TelaMapa {
 
     public void mostrar(boolean visivel) { Ui.mostrar(raiz, visivel); }
 
+    /** A aba atual ({@link #COMARCA} ou {@link #REGIAO}). */
+    public int aba() { return aba; }
+
+    /** Escolhe a aba; a tela é refeita na próxima montagem. */
+    public void aba(int qual) { aba = Math.floorMod(qual, NOMES.length); }
+
+    /** Troca de aba e refaz a tela já (clique e teclado). */
+    private void irParaAba(int qual, boolean focarAba) {
+        aba(qual);
+        if (ultima == null) return;
+        boolean usavaTeclado = foco != null && foco.indice() >= 0;
+        montar(ultima);
+        if (focarAba || usavaTeclado) foco.restaurar(aba);
+    }
+
     public void montar(WorldView view) {
+        ultima = view;
         raiz.clearChildren();
         var tema = c.tema;
         Stage stage = c.stage;
         Texture arte = c.assets.texture("ilustracao.mapa");
         float aspecto = arte == null ? 16f / 9f : (float) arte.getWidth() / arte.getHeight();
 
-        int[] pm = tema.pad("ui.painel_madeira"), pr = tema.pad("ui.moldura_retrato");
+        int[] pm = tema.pad("ui.painel_madeira"), pr = tema.pad("ui.moldura_retrato"), pa = tema.pad("ui.aba");
         float lh = tema.fonte.getLineHeight();
+        float abaA = lh + pa[2] + pa[3];
         float painelMax = c.ui.largura(stage, 0.94f, 80);
         float livreL = painelMax - pm[0] - pm[1] - pr[0] - pr[1];
-        // altura: o painel todo cabe em 94% da tela (título, divisória, dica e recuos incluídos)
-        float livreA = stage.getHeight() * 0.94f - pm[2] - pm[3] - pr[2] - pr[3] - (lh + 12) - (lh + 8);
+        // altura: o painel todo cabe em 94% da tela (título, divisória, abas, dica e recuos incluídos)
+        float livreA = stage.getHeight() * 0.94f - pm[2] - pm[3] - pr[2] - pr[3] - (lh + 12) - (abaA + 4) - (lh + 8);
         float w = Math.max(80, Math.min(livreL, livreA * aspecto)), h = w / aspecto;
 
+        Group mapa = aba == REGIAO ? regiao(view, w, h) : comarca(view, arte, w, h);
+
+        foco = c.ui.foco();
+        Table painel = c.ui.painel(c.texts.get("mapa.titulo"));
+        Table abas = new Table();
+        abas.left().bottom();
+        float textoMax = 0; // as abas com a mesma largura; a atual um pouco mais comprida e mais alta, como no caderno
+        for (String n : NOMES) textoMax = Math.max(textoMax, new GlyphLayout(tema.fonte, c.texts.get("mapa.aba." + n)).width);
+        float abaLarg = (float) Math.ceil(textoMax) + pa[0] + pa[1] + 2;
+        for (int i = 0; i < NOMES.length; i++) {
+            final int destino = i;
+            TextButton b = new TextButton(c.texts.get("mapa.aba." + NOMES[i]), tema.aba);
+            b.setChecked(i == aba);
+            b.addListener(new ChangeListener() {
+                @Override
+                public void changed(ChangeEvent event, Actor actor) {
+                    if (destino != aba) irParaAba(destino, false);
+                    else b.setChecked(true); // clicar na aba atual não a desmarca
+                }
+            });
+            if (i != aba) b.setColor(0.78f, 0.74f, 0.70f, 1f); // a de trás fica mais apagada
+            abas.add(b).left().bottom().padRight(4).width(i == aba ? abaLarg + 12 : abaLarg)
+                    .padTop(i == aba ? 0 : 3);
+            foco.adicionar(b, () -> irParaAba(destino, true), d -> irParaAba(aba + d, true));
+        }
+        painel.add(abas).left().padBottom(4).row();
+        Table moldura = c.ui.fundo("ui.moldura_retrato"); // um Group não tem tamanho preferido: a célula o fixa
+        moldura.add(mapa).size(w, h);
+        painel.add(moldura).center().row();
+        Label dica = new Label(c.texts.get(aba == REGIAO ? "mapa.dica.regiao" : "mapa.dica"), tema.tintaSuave);
+        dica.setWrap(true);
+        dica.setAlignment(Align.right);
+        painel.add(dica).growX().padTop(6);
+        raiz.add(painel).width(w + pm[0] + pm[1] + pr[0] + pr[1]);
+        raiz.addActor(foco);
+        raiz.validate();
+    }
+
+    /** A aba Comarca: a ilustração e as áreas visitadas (o mapa de antes do R1-08). */
+    private Group comarca(WorldView view, Texture arte, float w, float h) {
         Group mapa = new Group();
         mapa.setSize(w, h);
         if (arte != null) {
@@ -54,51 +139,89 @@ public final class TelaMapa {
             img.setTouchable(Touchable.disabled);
             mapa.addActor(img);
         }
-        // as marcas em duas passadas: primeiro todas as marcas, depois as etiquetas por cima
-        var visitadas = new java.util.ArrayList<etrava.sim.content.ContentDb.AreaEntry>();
+        List<Marca> marcas = new ArrayList<>();
         for (var e : c.content.areaEntries().values()) {
             if (e.mapPos() == null || e.mapPos().size() < 2 || !view.flag("visitou." + e.id())) continue;
-            visitadas.add(e);
+            marcas.add(new Marca(e.mapPos().get(0), e.mapPos().get(1), e.displayName(), e.id().equals(view.areaId())));
         }
-        for (var e : visitadas) {
-            float x = (float) (e.mapPos().get(0) * w), y = (float) ((1 - e.mapPos().get(1)) * h);
-            boolean aqui = e.id().equals(view.areaId());
-            if (aqui) {
+        marcar(mapa, marcas, w, h);
+        return mapa;
+    }
+
+    /**
+     * A aba Região: o pergaminho do tema com a trama do papel e, da região onde o jogador está, os lugares conhecidos
+     * no {@code mapPos} do lugar. O nome da região vai no canto de cima, à esquerda.
+     */
+    private Group regiao(WorldView view, float w, float h) {
+        var tema = c.tema;
+        Group mapa = new Group();
+        mapa.setSize(w, h);
+        Image papel = new Image(tema.peca("ui.pergaminho"));
+        papel.setSize(w, h);
+        papel.setTouchable(Touchable.disabled);
+        mapa.addActor(papel);
+        if (tema.peca("ui.papel_trama") instanceof TextureRegionDrawable trama && trama.getRegion().getTexture() != null) {
+            Image t = new Image(new TiledDrawable(trama.getRegion()));
+            t.setBounds(1, 1, w - 2, h - 2);
+            t.setColor(0.94f, 0.90f, 0.84f, 1f); // um papel mais velho que o do painel, para a folha se destacar dele
+            t.setTouchable(Touchable.disabled);
+            mapa.addActor(t);
+        }
+
+        ContentDb.AreaEntry area = c.content.areaEntries().get(view.areaId());
+        String aqui = area == null ? null : area.location();
+        LocationDef local = aqui == null ? null : c.content.locations().get(aqui);
+        String regiaoId = local != null ? local.region()
+                : c.content.regions().isEmpty() ? null : c.content.regions().keySet().iterator().next();
+        var reg = regiaoId == null ? null : c.content.regions().get(regiaoId);
+        if (reg != null) {
+            Label nome = new Label(reg.name() != null ? reg.name() : reg.id(), tema.titulo);
+            nome.pack();
+            nome.setPosition(10, Math.round(h - nome.getHeight() - 6));
+            nome.setTouchable(Touchable.disabled);
+            mapa.addActor(nome);
+        }
+
+        List<Marca> marcas = new ArrayList<>();
+        for (String id : view.knownLocations()) {
+            LocationDef l = c.content.locations().get(id);
+            if (l == null || l.mapPos() == null || l.mapPos().size() < 2) continue;
+            if (regiaoId != null && l.region() != null && !regiaoId.equals(l.region())) continue;
+            marcas.add(new Marca(l.mapPos().get(0), l.mapPos().get(1), l.displayName(), id.equals(aqui)));
+        }
+        marcar(mapa, marcas, w, h);
+        return mapa;
+    }
+
+    /** As marcas em duas passadas: primeiro todos os pontos, depois as etiquetas por cima. */
+    private void marcar(Group mapa, List<Marca> marcas, float w, float h) {
+        var tema = c.tema;
+        for (Marca m : marcas) {
+            float x = (float) (m.x() * w), y = (float) ((1 - m.y()) * h);
+            if (m.aqui()) {
                 Image aro = new Image(tema.peca("ui.moldura_icone_sel"));
                 aro.setBounds(x - 11, y - 11, 22, 22);
                 aro.setTouchable(Touchable.disabled);
                 mapa.addActor(aro);
             }
-            Image ponto = new Image(tema.peca(aqui ? "ui.barra_vida" : "ui.barra_fundo"));
+            Image ponto = new Image(tema.peca(m.aqui() ? "ui.barra_vida" : "ui.barra_fundo"));
             ponto.setBounds(x - 4, y - 4, 8, 8);
             ponto.setTouchable(Touchable.disabled);
             mapa.addActor(ponto);
         }
-        for (var e : visitadas) {
-            float x = (float) (e.mapPos().get(0) * w), y = (float) ((1 - e.mapPos().get(1)) * h);
-            boolean aqui = e.id().equals(view.areaId());
-            Table etiqueta = c.ui.fundo(aqui ? "ui.pergaminho" : "ui.pergaminho_escuro");
+        for (Marca m : marcas) {
+            float x = (float) (m.x() * w), y = (float) ((1 - m.y()) * h);
+            Table etiqueta = c.ui.fundo(m.aqui() ? "ui.pergaminho" : "ui.pergaminho_escuro");
             etiqueta.pad(1, 4, 2, 4);
             etiqueta.setTouchable(Touchable.disabled);
-            String nome = aqui ? c.texts.get("mapa.voce", e.displayName()) : e.displayName();
-            etiqueta.add(new Label(nome, aqui ? tema.ferrugem : tema.tinta));
+            String nome = m.aqui() ? c.texts.get("mapa.voce", m.nome()) : m.nome();
+            etiqueta.add(new Label(nome, m.aqui() ? tema.ferrugem : tema.tinta));
             etiqueta.pack();
             float ex = Math.min(w - etiqueta.getWidth(), Math.max(0, x - etiqueta.getWidth() / 2));
-            float ey = y + (aqui ? 14 : 7);
+            float ey = y + (m.aqui() ? 14 : 7);
             if (ey + etiqueta.getHeight() > h) ey = y - 7 - etiqueta.getHeight(); // sem espaço em cima: vai para baixo
             etiqueta.setPosition(Math.round(ex), Math.round(ey));
             mapa.addActor(etiqueta);
         }
-
-        Table painel = c.ui.painel(c.texts.get("mapa.titulo"));
-        Table moldura = c.ui.fundo("ui.moldura_retrato"); // um Group não tem tamanho preferido: a célula o fixa
-        moldura.add(mapa).size(w, h);
-        painel.add(moldura).center().row();
-        Label dica = new Label(c.texts.get("mapa.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        painel.add(dica).growX().padTop(6);
-        raiz.add(painel).width(w + pm[0] + pm[1] + pr[0] + pr[1]);
-        raiz.validate();
     }
 }
