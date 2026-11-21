@@ -216,3 +216,14 @@ tasks.register<JavaExec>("roteiro") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// P3-02: relatorio
+tasks.register<JavaExec>("relatorio") {
+    group = "verification"
+    description = "Relatório de conteúdo para o diretor: build/relatorio/conteudo.md."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.Relatorio")
+    args(rootProject.file("content").absolutePath, rootProject.file("build/relatorio/conteudo.md").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
