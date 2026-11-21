@@ -41,3 +41,8 @@ pessoas:
   - {nome: Tobias, tipo: carregador do Posto, fonte: M7}
   - {nome: Vessa, tipo: guarda do Posto (H4), fonte: M7}
   - {nome: Halden, tipo: o homem de livros (A1), fonte: M7}
+  - {nome: Rusk, tipo: família de Bento (o avô), no livro de enterros, fonte: M7}
+  - {nome: Tarso, tipo: família de Gil (o avô), no livro de enterros, fonte: M7}
+  - {nome: Tobiel, tipo: um velho enterrado no ano do granizo (livro de enterros), fonte: M7}
+  - {nome: Ivo, tipo: um nome na lista de Oren (casa de máquinas de Mir), fonte: M7}
+  - {nome: Trovão, tipo: o nome que Pipo queria para o cachorro, fonte: M7}

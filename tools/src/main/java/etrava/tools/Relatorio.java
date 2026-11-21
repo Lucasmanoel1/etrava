@@ -40,7 +40,8 @@ public final class Relatorio {
     private static final ObjectMapper YAML = new ObjectMapper(new YAMLFactory());
     private static final Pattern PALAVRA = Pattern.compile("\\p{Lu}[\\p{L}\\p{N}]*(?:['’-][\\p{L}\\p{N}]+)*");
     /** Palavras com inicial maiúscula que não são nomes do glossário (formas de tratamento, calendário, etc.). */
-    private static final Set<String> EXCECOES = Set.of();
+    /** Palavras com maiúscula que não são nomes próprios (cabeçalhos do edital de Caldris). */
+    private static final Set<String> EXCECOES = Set.of("Cadastro", "Escritório", "Traçado", "República");
 
     private final ContentDb db;
     private final Path contentDir;
