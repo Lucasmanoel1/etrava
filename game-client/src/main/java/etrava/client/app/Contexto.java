@@ -33,6 +33,8 @@ public final class Contexto {
     public float timeScale = 1f;
     public boolean showCollision;
     public boolean showHud = true;
+    /** O jogo está pausado pelo jogador (Espaço). */
+    public boolean paused;
     /** Posições do tick anterior, por personagem, para interpolar o desenho. */
     public final Map<String, double[]> previous = new HashMap<>();
     public GameUi ui;
