@@ -1,0 +1,17 @@
+# P2-03: arco de teste. Gira sobre si mesmo com prazo curto e folga alta, sorteando
+# no próprio fluxo (arco:zz_ruido) centenas de vezes. Não é conteúdo do jogo.
+id: zz_ruido
+name: Ruído de teste
+start: gira
+stages:
+  gira:
+    chronicle: o ruído girou
+    timeout:
+      after: {hours: 0.5, jitterHours: 4}
+      choose:
+        - {weight: 100000, to: gira}
+        - {weight: 1, to: fim}
+  fim:
+    terminal: true
+    outcome: neutro
+    chronicle: o ruído parou
