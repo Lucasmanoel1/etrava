@@ -96,5 +96,12 @@ rampas:
   vulto_trapo:      ["1E1A22", "2A2428", "3A3634", "524C46", "6B645A"]
   # --- olhos e boca (decalques)
   olho:             ["14101A", "1E1A22"]
+  # --- 0.2: Terras de Ferrugem, cidade (R2-01, prancha R0-03, D-151). 11 cores novas, teto 14.
+  # tijolo: parede queimada vermelho-marrom fosco; lousa: telhado arroxeado (a ardosia é igual ao ferro);
+  # escoria: chão preto com reflexo oliva; chapa: crista clara da onda acima de 7A808A.
+  tijolo:           ["2E1E1A", "4A2624", "663630", "82483A", "9C5E4A"]
+  lousa:            ["1E1A22", "2E2834", "413A4A", "575066", "736C80"]
+  escoria:          ["14101A", "24261F", "34372C", "3B4048", "565C66"]
+  chapa:            ["1E1A22", "3B4048", "565C66", "7A808A", "9A9E9E"]
 
 soltas: ["9C2A2A", "D4B878", "E8D8A0", "A4A866", "ECC8A4", "EEE6D2", "FFE9A8"]
