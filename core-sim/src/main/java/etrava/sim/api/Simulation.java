@@ -398,7 +398,7 @@ public final class Simulation {
         } else {
             troca.placePlayer(AreaDef.PLAYER_SPAWN);
         }
-        int hours = DEFEAT_MIN_HOURS + world.rng.nextInt(DEFEAT_MAX_HOURS - DEFEAT_MIN_HOURS + 1);
+        int hours = DEFEAT_MIN_HOURS + world.fluxos.de("derrota").nextInt(DEFEAT_MAX_HOURS - DEFEAT_MIN_HOURS + 1);
         avanco.skipTime(hours * world.clock.ticksPerHour(), false);
         combat.leaveArea(); // ninguém ataca quem acabou de acordar
         world.health = Math.max(1, Math.round(combat.maxHealth() * DEFEAT_HEALTH));
