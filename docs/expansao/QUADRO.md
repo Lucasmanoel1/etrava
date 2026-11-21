@@ -56,9 +56,9 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P0-04 | `tp` que não falha calado | feito | etrava-codigo | voltou: o `irPerto` do contrato só olhava 2 células; busca em anéis feita pelo orquestrador |
 | P0-05 | Folga do VT-03 na grama | feito | orquestrador | causa achada (sombra assada no sprite da árvore); correção vira P2-07 |
 | P0-01 | Versão 0.1.5 | feito | orquestrador | uma linha; `Etrava-0.1.5-win.zip` |
-| P1-00 | Crônicas de referência | livre | etrava-codigo |  |
-| P1-00b | Comparador de capturas e base "antes" | livre | etrava-codigo |  |
-| P1-01 | `Contexto` + `ComandosDeConsole` | livre | etrava-codigo |  |
+| P1-00 | Crônicas de referência | em andamento | etrava-codigo |  |
+| P1-00b | Comparador de capturas e base "antes" | feito | etrava-codigo | 24 cenas idênticas entre duas rodadas; base em `build/p1/antes` |
+| P1-01 | `Contexto` + `ComandosDeConsole` | em andamento | etrava-codigo |  |
 | P1-02 | `Automatico` | livre | etrava-codigo |  |
 | P1-03 | `Apresentador` | livre | etrava-codigo |  |
 | P1-04 | `Som` | livre | etrava-codigo |  |
