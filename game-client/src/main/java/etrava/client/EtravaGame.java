@@ -1516,7 +1516,9 @@ public final class EtravaGame extends ApplicationAdapter {
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
             case "tp":
                 if (sim.nav().isBlockedAt(num(p, 1), num(p, 2))) {
-                    irPerto(num(p, 1), num(p, 2), 0);
+                    double[] livre = pontoLivrePerto(num(p, 1), num(p, 2), 12);
+                    if (livre == null) return "teletransporte recusado: nenhum ponto livre a 12 células do pedido";
+                    irPerto(livre[0], livre[1], 0);
                     WorldView w = sim.view();
                     return String.format(Locale.ROOT, "teletransporte para (%.2f, %.2f): o ponto pedido estava bloqueado",
                             w.playerX(), w.playerY());
@@ -1928,6 +1930,30 @@ public final class EtravaGame extends ApplicationAdapter {
                 return;
             }
         }
+    }
+
+    /** O centro de célula livre mais perto de (x, y), em anéis de até {@code raio} células; null se não houver (depuração). */
+    private double[] pontoLivrePerto(double x, double y, int raio) {
+        int cx = (int) Math.floor(x), cy = (int) Math.floor(y);
+        for (int r = 1; r <= raio; r++) {
+            double melhor = Double.MAX_VALUE;
+            double[] achado = null;
+            for (int dy = -r; dy <= r; dy++) {
+                for (int dx = -r; dx <= r; dx++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dy)) != r) continue;
+                    if (!sim.nav().inBounds(cx + dx, cy + dy)) continue;
+                    double tx = cx + dx + 0.5, ty = cy + dy + 0.5;
+                    if (sim.nav().isBlockedAt(tx, ty)) continue;
+                    double d = Math.hypot(tx - x, ty - y);
+                    if (d < melhor) {
+                        melhor = d;
+                        achado = new double[] {tx, ty};
+                    }
+                }
+            }
+            if (achado != null) return achado;
+        }
+        return null;
     }
 
     /** Escreve um tick como "Dia N, HH:MM" (para o console). */
