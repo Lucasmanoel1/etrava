@@ -63,13 +63,13 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-03 | `Apresentador` | feito | etrava-codigo | `EtravaGame` 1.534 → 1.358 |
 | P1-04 | `Som` | feito | etrava-codigo | `EtravaGame` 1.358 → 1.319 |
 | P1-05 | `Atores` | feito | etrava-codigo | `EtravaGame` 1.319 → 1.194 |
-| P1-06 | `Entrada` | em andamento | etrava-codigo |  |
+| P1-06 | `Entrada` | feito | etrava-codigo | `EtravaGame` 1.194 → 959 |
 | P1-07 | `AcoesDoJogador` | feito | etrava-codigo | `Simulation` 984 → 755 linhas; diff conferido: só movimento |
 | P1-08 | `TrocaDeArea` | feito | etrava-codigo | `Simulation` 755 → 680 |
 | P1-09 | `Avanco` | feito | etrava-codigo | `Simulation` 680 → 622; ordem das fronteiras conferida |
 | P1-10 | `Agendas` | feito | etrava-codigo | `Simulation` 622 → 500 (alvo ≤ 600 cumprido); métodos renomeados para português ao mover (aceito; regra esclarecida) |
 | P1-11 | `Rumores` | feito | etrava-codigo | o agente não mandou relatório; aceitação rodada pelo orquestrador. Ficou uma constante `SLEEPING` duplicada em `Rumores` e `Story` |
-| P1-12 | `Sessao` | livre | etrava-codigo |  |
+| P1-12 | `Sessao` | em andamento | etrava-codigo |  |
 | P2-01 | Fluxos de sorteio | livre | etrava-codigo | regrava as crônicas |
 | P2-02 | Save 7 | livre | etrava-codigo |  |
 | P2-03 | Teste de independência | livre | etrava-codigo |  |
