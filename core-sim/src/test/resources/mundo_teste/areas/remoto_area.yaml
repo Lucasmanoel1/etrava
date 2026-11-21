@@ -1,0 +1,9 @@
+
+# Área mínima do lugar `remoto` (R1-03, só de teste; reaproveita um mapa existente).
+# O LugarConhecidoTest acrescenta este trecho ao fim da cópia de areas/areas.yaml.
+- id: remoto_casa
+  name: Lugar Remoto
+  place: Lugar Remoto
+  location: remoto
+  map: curandeira.tmj
+  interior: true
