@@ -175,3 +175,15 @@ trilho), acho que passa; numa casa sozinha, não.
    Para o R2-04/R2-05: uma peça `luva` no `kit_humano/roupa.py`.
 7. A boca do forno de todos é pequena de longe (a brasa tem ~40×40 px de arte). À noite, com a luz e o
    brilho do jogo, deve ler; de dia, é pouco.
+
+## Veredito do orquestrador (2026-11-21, por delegação do diretor — D-151)
+
+**Aprovada com condições.** Material e paleta separam Brasa-Velha de Pedra-Mansa sem dúvida: tijolo, lousa arroxeada e chapa contra colmo, enxaimel e reboco. As 4 rampas (11 cores novas) ficam como propostas. A Velha, o forno de todos e o forno morto já se leem só pela silhueta.
+
+O que o R2 tem de corrigir (vale como contrato dos cartões R2-02, R2-02b e R2-03):
+1. **As casas não podem ser caixa com telhado.** A cidade cresceu **dentro da casca da fundição**: cada casa encosta ou se apoia num pedaço de parede velha da fundição (arco de tijolo, empena alta quebrada, contraforte), e tem pelo menos um acréscimo fora da caixa (puxado de chapa de uma água, escada externa, alpendre de chapa). Telhado de chapa **de uma água**, mais inclinado, com o caimento visível deste ângulo. Ver `referencias/cidade_iso.jpg` (só clima e silhueta).
+2. **A chapa é sobretudo enferrujada**, não cinza clara: a proporção na cidade fica perto de 2/3 ferrugem e 1/3 chapa crua, em placas remendadas. A crista clara (`9A9E9E`) só na beirada das ondas.
+3. **A Velha desce de saturação** (meta ≤ 0,42): fuligem escorrendo do topo, tons baixos do tijolo e uma ou duas cintas de ferro. Não pode roubar o olho da brasa do forno de todos.
+4. **Cobre** fica nos tons de pele em objeto pequeno; se precisar em área grande, entram 2 cores próprias (cabem no teto).
+5. **Luva** que cobre a mão: peça nova em `kit_humano/roupa.py` (cartão R2-05).
+6. Chão da rua: escória escura com trilho velho e paliçada de trilho visíveis na fatia (R2-04/R2-06).

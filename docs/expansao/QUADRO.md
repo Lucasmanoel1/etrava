@@ -89,7 +89,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 |---|---|---|---|---|
 | R0-01 | Saves de exemplo antes de mexer no save | feito | orquestrador | 5 saves (6: dia 12, dia 31 com epílogo; 7: dias 3, 15, 31) |
 | R0-02 | Decisões do diretor da 0.2 | feito | orquestrador | D-150 (delegadas: DD-10 A, DD-13 A; resto padrão) |
-| R0-03 | Prancha de estilo de Brasa-Velha | em andamento | orquestrador |  |
+| R0-03 | Prancha de estilo de Brasa-Velha | feito | orquestrador | D-151: aprovada com condições; 11 cores; 120 créditos |
 | R0-04 | Notas da conferência na arquitetura | feito | orquestrador |  |
 | R1-01 | Save 8 | feito | etrava-codigo | migração 7→8; `chapter` só muda no R1-06 |
 | R1-02 | Vocabulário e dados do mundo | feito | etrava-codigo |  |
@@ -103,7 +103,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
 | R1-11 | `recarregar` (conteúdo sem reiniciar) | feito | etrava-codigo | telas guardam itens e textos antigos até reiniciar |
 | R1-12 | Validador do mundo e dos capítulos | livre | etrava-codigo |  |
-| R2-01 | Rampas da cidade e o STYLE da cultura | livre | etrava-arte |  |
+| R2-01 | Rampas da cidade e o STYLE da cultura | em andamento | etrava-arte |  |
 | R2-02 | O kit de construção da cidade (e duas casas) | livre | etrava-arte |  |
 | R2-02b | Quatro construções do quarteirão | livre | etrava-arte |  |
 | R2-03 | A Velha e o forno morto | livre | etrava-arte |  |

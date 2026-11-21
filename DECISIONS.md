@@ -1204,3 +1204,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Motivo:** DD-10 A é o lugar que a `NARRATIVA.md` §2 já desenha por inteiro (arcos, NPCs, notícias); trocar pediria reescrever a narrativa e parar R2 e R6. DD-13 A dá ao B2 um rastro de Avel sem alcançá-lo (coerente com DD-14) e não confirma nada de camada V2: as quatro crianças são um fato de camada A/V1, dito por gente, nunca verificado no Cap. II.
 - **Consequência:** a Mina volta ao R2-05 só como pessoa do R5 (a fatia segue com as quatro pessoas do cartão); nenhum marco para.
 - **Alternativa descartada:** C no DD-13 (adiar o B2) — tiraria o único arco que liga a cidade nova à história do protagonista.
+
+## D-151 — Prancha de estilo de Brasa-Velha aprovada com condições (R0-03); R0 fechado
+- **Data:** 2026-11-21
+- **Decisão:** por delegação do diretor, o orquestrador aprova `docs/visual/ferrugem_cidade/prancha.png`. Rampas novas: `tijolo`, `lousa`, `escoria`, `chapa` — **11 cores novas** (teto 14). Condições para o R2 (casas presas à casca da fundição e com acréscimo fora da caixa; chapa sobretudo enferrujada; Velha ≤ 0,42 de saturação; luva no kit humano) estão no fim do `PRANCHA.md` e valem como contrato do R2-02, R2-02b, R2-03 e R2-05.
+- **Créditos:** 120 da Dreamina (4 imagens, teto 150).
+- **Desvio aceito:** as construções da prancha saíram de um rasterizador isométrico em Python (`docs/visual/ferrugem_cidade/scripts/iso.py`), não do Blender — o construtor de prédio é contrato do R2-02. Prancha é referência; nenhum sprite do jogo sai desse script.
+- **R0 fechado** (R0-01 a R0-04). Como o diretor delegou as decisões e pediu velocidade, o R0 não para sozinho: a prancha vai junto na parada do R1.
+- **Alternativa descartada:** refazer a prancha até as casas ficarem boas — o defeito é de forma, e o R2-02 é o lugar de resolver forma no Blender.
