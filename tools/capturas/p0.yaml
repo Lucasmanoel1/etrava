@@ -1,0 +1,8 @@
+# P0 — créditos. gradlew :game-client:captures -Proteiro=p0 -Psaida=docs/capturas/p0
+# ATENÇÃO: não há comando de console que abra a tela de créditos (só "menu" e "epilogo", que mostram o botão).
+# Enquanto não houver um (ex.: "creditos", em EtravaGame.runConsoleCommand), as cenas capturam os pontos de entrada.
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - {nome: p0_creditos_menu, tela: creditos, area: vila, cmds: ["menu"]}
+  - {nome: p0_creditos_epilogo, tela: creditos, area: vila, cmds: ["hora 10", "epilogo"]}
