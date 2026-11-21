@@ -75,7 +75,7 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P2-03 | Teste de independência | livre | etrava-codigo |  |
 | P2-04 | `visitar tudo` + fumaça | em andamento | etrava-codigo |  |
 | P2-05 | `gradlew verificar` | livre | etrava-codigo |  |
-| P2-06 | Conteúdo em pastas | em andamento | etrava-codigo |  |
+| P2-06 | Conteúdo em pastas | feito | etrava-codigo | regra de ID repetido ficou no `ContentDb` (o validador já repassa os problemas); cópia nasceu no V7 de novo, agente fez reset |
 | P2-07 | Sombra projetada no passe do chão | em andamento | etrava-codigo | nasce do P0-05 |
 | P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
 | P3-02 | `gradlew relatorio` | livre | etrava-codigo |  |
