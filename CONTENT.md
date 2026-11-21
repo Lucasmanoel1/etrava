@@ -385,3 +385,5 @@ Graus de certeza: `rumor` (ouvi dizer), `claim` (me afirmaram), `witnessed` (vi)
 - `content/textos.yaml` — falas genéricas da simulação. `content/i18n/ui_pt_BR.properties` — textos da interface.
 - `content/glossario.yaml` — todo nome próprio novo entra aqui, como provisório.
 - `content/props.yaml` e `content/areas/` — objetos e mapas (ver `STYLE.md` e SPEC 4.7).
+
+- **Listas em arquivo ou pasta.** Cada lista única (`facts`, `items`, `props`, `jobs`, `containers`, `encounters`, `enemies`, `merchants`, `deeds`) pode morar em `content/<lista>.yaml`, em `content/<lista>/*.yaml` ou nos dois: o jogo lê o arquivo (se existir) e depois os arquivos da pasta em ordem de nome, e soma. ID repetido, mesmo entre arquivos, é erro do validador e aponta os dois arquivos. Assim um arco pode ter os seus fatos em `content/facts/b1_rota.yaml` sem disputar o `facts.yaml`.
