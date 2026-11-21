@@ -24,4 +24,16 @@ public interface AcoesDoJogo {
     void capturePrevious(WorldView v);
 
     boolean overInterface();
+
+    /** As ações do menu (novo jogo, carregar, salvar), as mesmas que os botões chamam. */
+    MenuUi.Actions menuActions();
+
+    java.nio.file.Path savePath(String name);
+
+    void captureThumb();
+
+    void writeThumb(String name);
+
+    /** Tira o jogo da pausa. */
+    void despausar();
 }
