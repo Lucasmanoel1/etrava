@@ -88,6 +88,7 @@ public final class EtravaGame extends ApplicationAdapter {
         @Override public double[] posicao(String id) { return EtravaGame.this.posicao(id); }
     };
     private final etrava.client.app.Apresentador apres = new etrava.client.app.Apresentador(ctx, acoes);
+    private final etrava.client.app.Som som = new etrava.client.app.Som(ctx);
     private final etrava.client.app.ComandosDeConsole comandos = new etrava.client.app.ComandosDeConsole(ctx, acoes);
     private Assets assets;
     /** Roupa e chapéu do jogador → folha e camada (V2, assets/config/jogador.yaml). */
@@ -128,9 +129,6 @@ public final class EtravaGame extends ApplicationAdapter {
     private Pixmap thumbPending;
     private Settings settings;
     private etrava.client.audio.AudioPlayer audio;
-    /** Metros andados desde o último passo (som de passos por superfície, RF-402). */
-    private double stepMeters;
-    private double lastPlayerX = Double.NaN, lastPlayerY = Double.NaN;
     private Texture whitePx;
     private final float[] px = new float[2];
     private String hoverNpc;
@@ -545,7 +543,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.scene.render(ctx.camera, draws, hour, animTime, v.hasDestination(), v.destinationX(), v.destinationY());
 
         if (ctx.showCollision) drawCollisionOverlay();
-        updateAudio(v, hour, dt);
+        som.updateAudio(v, hour, dt);
         updateHover(v);
         updateCursor(dt);
         drawBalloons(v, dt);
@@ -649,43 +647,6 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.previous.clear();
         capturePrevious(v);
         accumulator = 0;
-    }
-
-    /**
-     * Som de fundo e passos (RF-400–402). Música: combate &gt; festa &gt; a da área (à noite, lá fora,
-     * a da noite). Ambiente: o da área, na versão de dia ou de noite.
-     */
-    private void updateAudio(WorldView v, double hour, float dt) {
-        var entry = ctx.content.areaEntry(v.areaId());
-        boolean night = hour >= 20 || hour < 5;
-        String music;
-        if (v.dead()) music = null;
-        else if (ctx.sim.combat().inCombat()) music = "musica.combate";
-        else if (v.flag("festa") && "vila".equals(v.areaId())) music = "musica.taverna";
-        else if (entry != null && entry.music() != null)
-            music = !entry.interior() && night && "musica.vila".equals(entry.music()) ? "musica.noite" : entry.music();
-        else music = "musica.vila";
-        audio.music(music);
-        audio.ambience(entry == null ? null : entry.ambience(), night);
-        audio.update(dt);
-        // passos: um a cada pouco mais de um metro, pelo chão em que se pisa
-        double x = v.playerX(), y = v.playerY();
-        if (!Double.isNaN(lastPlayerX) && v.playerMoving()) {
-            double d = Math.hypot(x - lastPlayerX, y - lastPlayerY);
-            if (d < 2) stepMeters += d; // um salto (troca de área, teleporte) não conta
-            if (stepMeters > 1.15) {
-                stepMeters = 0;
-                String t = ctx.sim.area().terrainAt((int) Math.floor(x), (int) Math.floor(y));
-                String id = switch (t) {
-                    case "pedra", "lajota" -> "sfx.passo.pedra";
-                    case "tabuas" -> "sfx.passo.madeira";
-                    default -> "sfx.passo.terra";
-                };
-                audio.sfx(id, 0.35f, 1f);
-            }
-        }
-        lastPlayerX = x;
-        lastPlayerY = y;
     }
 
     private void capturePrevious(WorldView v) {
