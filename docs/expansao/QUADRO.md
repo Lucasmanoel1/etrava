@@ -64,8 +64,8 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P1-04 | `Som` | livre | etrava-codigo |  |
 | P1-05 | `Atores` | livre | etrava-codigo |  |
 | P1-06 | `Entrada` | livre | etrava-codigo |  |
-| P1-07 | `AcoesDoJogador` | em andamento | etrava-codigo |  |
-| P1-08 | `TrocaDeArea` | livre | etrava-codigo |  |
+| P1-07 | `AcoesDoJogador` | feito | etrava-codigo | `Simulation` 984 → 755 linhas; diff conferido: só movimento |
+| P1-08 | `TrocaDeArea` | em andamento | etrava-codigo |  |
 | P1-09 | `Avanco` | livre | etrava-codigo |  |
 | P1-10 | `Agendas` | livre | etrava-codigo |  |
 | P1-11 | `Rumores` | livre | etrava-codigo |  |
