@@ -1,11 +1,32 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-20
+Última atualização: 2026-11-21
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **P1 — Monólitos: concluído, PARADO** (2026-11-20). Próximo: P2 (Rede de segurança: fluxos de sorteio, save 7, `gradlew verificar`, conteúdo em pastas, sombra no passe do chão), quando o diretor mandar continuar.
+- **Marco atual:** **P2 — Rede de segurança: concluído, PARADO** (2026-11-21). Próximo: P3 (ferramentas de leitura: `roteiro`, `relatorio`, `desfechos`), quando o diretor mandar continuar.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do P2
+**Feito:**
+- **Sorteios separados** (P2-01): cada arco sorteia no próprio fluxo (`arco:<id>`); os outros são `rumores`, `dialogo`, `trabalho`, `encontros:<area>`, `combate`, `derrota`. Um arco novo não muda mais a história dos outros. As crônicas de referência mudaram de história uma vez (9 desfechos em 7 das 10).
+- **Save 7** (P2-02): o save guarda cada fluxo (`meta.rngStreams`). Save antigo (esquema 6) carrega: o sorteio antigo vira o fluxo `legado`. Save de exemplo em `core-sim/src/test/resources/saves/esquema6_dia12.json`.
+- **Teste de independência** (P2-03): um arco de teste que sorteia mais de 200 vezes não muda nenhum outro arco, em 20 sementes. Com um gerador só, o teste falha (provado).
+- **Fumaça** (P2-04): comando de console `visitar tudo` / `visitar <area>`; `gradlew :game-client:fumaca` roda o jogo sozinho em 3 sementes passando pelas 7 áreas.
+- **`gradlew verificar`** (P2-05): build → fumaça → VT-01 → VT-03 → AT-16, com tabela de tempos. É o portão de toda junção daqui em diante.
+- **Conteúdo em pastas** (P2-06): `content/facts/*.yaml` (e `items`, `props`, `jobs`, `containers`, `encounters`, `enemies`, `merchants`, `deeds`) somam com o arquivo único; ID repetido aponta os dois arquivos.
+- **Sombra e oclusão** (P2-07): a sombra pintada nos objetos vai para o chão, antes das pessoas; e quem cobre o jogador ficou mais transparente (0,42 → 0,28).
+
+**Testes no `main`:** `gradlew verificar` verde em 10 min 43 s (build 16 s, fumaça 5 min 40 s com 7/7 áreas nas 3 sementes, VT-01 422 verificações 0 falhas, VT-03 112/112, AT-16 passa). PT-04, PT-05 e PT-06 passam. Bench (medido pelo agente no P2-07, nesta máquina): 333 FPS antes, ≈ 332 depois, 74 → 75 chamadas por quadro.
+
+**Como ver:** `gradlew verificar` (IntelliJ: Gradle → ETRAVA → Tasks → other → verificar). No jogo: F1 → `visitar tudo` (o log mostra `VISITAR <area> ok`). A oclusão mais leve: ande atrás das árvores a oeste da casa perto do ponto 24,42 da vila.
+
+**A aprovar:**
+1. **Meta do VT-03 de 0,65 retirada.** Menor medida 0,63 (era 0,60). A causa na grama era a copa translúcida por cima do jogador, não a sombra (o P0-05 errou); o piso agora é a roupa contra o chão — a oficina às 21h, sem árvore nenhuma, dá o mesmo 0,63. Subir mais pede arte.
+2. **Oclusão 0,28:** objetos na frente do jogador ficam bem mais transparentes. Veja se gosta da copa "fantasma" mais leve.
+3. **Crônicas regravadas duas vezes** (a segunda só na linha `hash:`, porque o formato do save mudou). D-147.
+
+**Não testado:** abrir um save antigo da 0.1.5 à mão no jogo (o teste automático cobre um save de exemplo); jogar à mão depois da P1 e da P2.
 
 ## Parada do P1
 **Feito:** `EtravaGame` 2.292 → **836** linhas e `Simulation` 984 → **501**, sem mudar o que o jogo faz (D-146). Cliente em `etrava.client.app` (9 classes, de 51 a 531 linhas); núcleo em `api.AcoesDoJogador`, `world.TrocaDeArea`, `time.Avanco`, `npc.Agendas`, `knowledge.Rumores`. Rede de prova criada no começo: crônicas de referência (`gradlew :core-sim:atualizarReferencia` regrava; `ReferenciaTest` compara) e `tools/revisao/comparar_capturas.py`.
