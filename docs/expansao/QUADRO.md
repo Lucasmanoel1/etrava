@@ -79,6 +79,6 @@ Atualizado em 2026-11-21. **P0, P1 e P2 da Fase P concluídos. P3 (ferramentas d
 | P2-07 | Sombra projetada no passe do chão | feito | etrava-codigo + orquestrador | sombra separada (atlas v3, +1 chamada, FPS igual, 24 capturas v8 iguais); o VT-03 não subiu: a causa era a copa translúcida por cima do jogador. Orquestrador baixou `OCCLUDED_ALPHA` 0,42 → 0,28: menor 0,63 (meta 0,65 retirada, ver DECISIONS) |
 | P3-01 | `gradlew roteiro` | em andamento | etrava-codigo |  |
 | P3-02 | `gradlew relatorio` | em andamento | etrava-codigo |  |
-| P3-03 | `gradlew desfechos` | em andamento | etrava-codigo |  |
+| P3-03 | `gradlew desfechos` | feito | etrava-codigo | 50 sementes em 2,5 s; saída idêntica em duas rodadas; 0 de 16 arcos trágicos em mais da metade |
 
 Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
