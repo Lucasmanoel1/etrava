@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R0 — Portões da 0.2: em andamento, PARADO** (2026-11-21) esperando **DD-10 e DD-13** ([trava]). A 0.2 está planejada: `docs/expansao/v0.2/PLANO.md` e cartões `R0.md` a `R4.md`.
+- **Marco atual:** **R1 — Mundo em regiões e viagem: em andamento** (R0 fechado, D-150/D-151). Feitos e juntados: R1-01, R1-02, R1-03, R1-04, R1-06, R1-07, R1-08, R1-11, R4-01, R2-01, R0-03. **Pendente na junção:** R1-05 (branch `worktree-agent-aea23cfd1a1e9bf44`, pronto no branch, mas junto com o R1-06 o `ViagemTest` falha: investigar — provável interação de capítulo/comarca com o `mundo_teste`; acrescentar `viagem.desconhecido` em `ui_pt_BR.properties`). Em andamento em worktrees: R1-10, R1-12, R2-02. Falta abrir: R1-09 (depois do R1-05). Ver D-152.
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R0 (0.2 planejada)
