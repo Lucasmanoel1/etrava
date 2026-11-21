@@ -1515,8 +1515,14 @@ public final class EtravaGame extends ApplicationAdapter {
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
             case "tp":
+                if (sim.nav().isBlockedAt(num(p, 1), num(p, 2))) {
+                    irPerto(num(p, 1), num(p, 2), 0);
+                    WorldView w = sim.view();
+                    return String.format(Locale.ROOT, "teletransporte para (%.2f, %.2f): o ponto pedido estava bloqueado",
+                            w.playerX(), w.playerY());
+                }
                 sim.submit(new Command.Teleport(num(p, 1), num(p, 2)));
-                return "teletransporte pedido (ignorado se o ponto estiver bloqueado)";
+                return "teletransporte pedido";
             case "ir":
                 sim.submit(new Command.MoveTo(num(p, 1), num(p, 2)));
                 return "andando";
