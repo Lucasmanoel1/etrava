@@ -78,14 +78,10 @@ public final class ContentDb {
 
     public static ContentDb load(Path contentDir) {
         ContentDb db = new ContentDb();
-        Path propsFile = contentDir.resolve("props.yaml");
-        try {
-            for (PropDef p : YAML.readValue(propsFile.toFile(), new TypeReference<List<PropDef>>() {})) {
-                if (db.props.put(p.id(), p) != null) db.problem("props.yaml", "prop duplicado: " + p.id());
-            }
-        } catch (Exception e) {
-            db.problem("props.yaml", "não foi possível ler: " + e.getMessage());
+        if (!Files.exists(contentDir.resolve("props.yaml")) && !Files.isDirectory(contentDir.resolve("props"))) {
+            db.problem("props.yaml", "não foi possível ler: arquivo ausente");
         }
+        db.list(contentDir, "props", new TypeReference<List<PropDef>>() {}, PropDef::id, db.props, "prop");
 
         Path areasFile = contentDir.resolve("areas/areas.yaml");
         List<AreaEntry> entries = List.of();
@@ -111,8 +107,8 @@ public final class ContentDb {
         db.loadNarrative(contentDir);
         db.loadWorld(contentDir);
         db.loadEconomy(contentDir);
-        db.list(contentDir, "enemies.yaml", new TypeReference<List<EnemyDef>>() {}, EnemyDef::id, db.enemies, "inimigo");
-        db.list(contentDir, "encounters.yaml", new TypeReference<List<EncounterDef>>() {}, EncounterDef::id,
+        db.list(contentDir, "enemies", new TypeReference<List<EnemyDef>>() {}, EnemyDef::id, db.enemies, "inimigo");
+        db.list(contentDir, "encounters", new TypeReference<List<EncounterDef>>() {}, EncounterDef::id,
                 db.encounters, "encontro");
         for (String p : db.problems) LOG.warn("Conteúdo: {}", p);
         return db;
@@ -142,18 +138,7 @@ public final class ContentDb {
 
     /** Fatos, diálogos e conversas ambientes. Pastas ausentes são só conteúdo que ainda não existe. */
     private void loadNarrative(Path contentDir) {
-        Path factsFile = contentDir.resolve("facts.yaml");
-        if (Files.exists(factsFile)) {
-            try {
-                List<FactDef> list = YAML.readValue(factsFile.toFile(), new TypeReference<List<FactDef>>() {});
-                for (FactDef f : list == null ? List.<FactDef>of() : list) {
-                    if (f.id() == null) problem("facts.yaml", "fato sem id");
-                    else if (facts.put(f.id(), f) != null) problem("facts.yaml", "fato duplicado: " + f.id());
-                }
-            } catch (Exception e) {
-                problem("facts.yaml", "não foi possível ler: " + e.getMessage());
-            }
-        }
+        list(contentDir, "facts", new TypeReference<List<FactDef>>() {}, FactDef::id, facts, "fato");
         Path textsFile = contentDir.resolve("textos.yaml");
         if (Files.exists(textsFile)) {
             try {
@@ -201,18 +186,7 @@ public final class ContentDb {
                 problem(name, "não foi possível ler: " + e.getMessage());
             }
         }
-        Path deedsFile = contentDir.resolve("deeds.yaml");
-        if (Files.exists(deedsFile)) {
-            try {
-                List<DeedDef> list = YAML.readValue(deedsFile.toFile(), new TypeReference<List<DeedDef>>() {});
-                for (DeedDef d : list == null ? List.<DeedDef>of() : list) {
-                    if (d.id() == null) problem("deeds.yaml", "ato sem id");
-                    else if (deeds.put(d.id(), d) != null) problem("deeds.yaml", "ato duplicado: " + d.id());
-                }
-            } catch (Exception e) {
-                problem("deeds.yaml", "não foi possível ler: " + e.getMessage());
-            }
-        }
+        list(contentDir, "deeds", new TypeReference<List<DeedDef>>() {}, DeedDef::id, deeds, "ato");
         Path epilogueFile = contentDir.resolve(EPILOGUE_FILE);
         if (Files.exists(epilogueFile)) {
             try {
@@ -225,11 +199,11 @@ public final class ContentDb {
 
     /** Itens, comerciantes, trabalhos, contêineres, habilidades e a origem (M5). Arquivo ausente = lista vazia. */
     private void loadEconomy(Path contentDir) {
-        list(contentDir, "items.yaml", new TypeReference<List<ItemDef>>() {}, ItemDef::id, items, "item");
-        list(contentDir, "merchants.yaml", new TypeReference<List<MerchantDef>>() {}, MerchantDef::id, merchants,
+        list(contentDir, "items", new TypeReference<List<ItemDef>>() {}, ItemDef::id, items, "item");
+        list(contentDir, "merchants", new TypeReference<List<MerchantDef>>() {}, MerchantDef::id, merchants,
                 "comerciante");
-        list(contentDir, "jobs.yaml", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
-        list(contentDir, "containers.yaml", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
+        list(contentDir, "jobs", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
+        list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
                 "contêiner");
         Path skillsFile = contentDir.resolve("skills.yaml");
         if (Files.exists(skillsFile)) {
@@ -249,15 +223,33 @@ public final class ContentDb {
         }
     }
 
-    private <T> void list(Path contentDir, String file, TypeReference<List<T>> type,
+    /**
+     * Lista única em arquivo ou pasta: soma content/&lt;lista&gt;.yaml (se existir) e content/&lt;lista&gt;/*.yaml
+     * (se existir), em ordem de nome de arquivo. ID repetido vira problema apontando os dois arquivos.
+     */
+    private <T> void list(Path contentDir, String name, TypeReference<List<T>> type,
             java.util.function.Function<T, String> id, Map<String, T> into, String what) {
-        Path path = contentDir.resolve(file);
-        if (!Files.exists(path)) return;
+        Map<String, String> origem = new LinkedHashMap<>();
+        Path unico = contentDir.resolve(name + ".yaml");
+        if (Files.exists(unico)) lerLista(unico, name + ".yaml", type, id, into, what, origem);
+        for (Path arquivo : yamlFiles(contentDir.resolve(name), name)) {
+            lerLista(arquivo, name + "/" + arquivo.getFileName(), type, id, into, what, origem);
+        }
+    }
+
+    private <T> void lerLista(Path path, String file, TypeReference<List<T>> type,
+            java.util.function.Function<T, String> id, Map<String, T> into, String what, Map<String, String> origem) {
         try {
             List<T> list = YAML.readValue(path.toFile(), type);
             for (T t : list == null ? List.<T>of() : list) {
-                if (id.apply(t) == null) problem(file, what + " sem id");
-                else if (into.put(id.apply(t), t) != null) problem(file, what + " duplicado: " + id.apply(t));
+                String chave = id.apply(t);
+                if (chave == null) problem(file, what + " sem id");
+                else if (into.containsKey(chave)) {
+                    problem(file, what + " duplicado: " + chave + " (já definido em " + origem.get(chave) + ")");
+                } else {
+                    into.put(chave, t);
+                    origem.put(chave, file);
+                }
             }
         } catch (Exception e) {
             problem(file, "não foi possível ler: " + e.getMessage());
