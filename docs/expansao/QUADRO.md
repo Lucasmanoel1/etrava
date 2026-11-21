@@ -101,7 +101,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-08 | Mapa da região | livre | etrava-codigo |  |
 | R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
 | R1-10 | Ritmo Explorador | livre | etrava-codigo |  |
-| R1-11 | `recarregar` (conteúdo sem reiniciar) | em andamento | etrava-codigo | onda R1-a |
+| R1-11 | `recarregar` (conteúdo sem reiniciar) | feito | etrava-codigo | telas guardam itens e textos antigos até reiniciar |
 | R1-12 | Validador do mundo e dos capítulos | livre | etrava-codigo |  |
 | R2-01 | Rampas da cidade e o STYLE da cultura | livre | etrava-arte |  |
 | R2-02 | O kit de construção da cidade (e duas casas) | livre | etrava-arte |  |
