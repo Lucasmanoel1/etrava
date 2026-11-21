@@ -1,0 +1,27 @@
+package etrava.client.app;
+
+import etrava.client.ui.MenuUi;
+import etrava.sim.api.SimEvent;
+import etrava.sim.api.WorldView;
+import java.util.List;
+
+/** O que as classes extraídas precisam do jogo e não é estado: abrir tela, salvar, tratar eventos. Implementada pelo {@code EtravaGame}. */
+public interface AcoesDoJogo {
+    void chooseDialogue(int index);
+
+    void openPause();
+
+    List<MenuUi.Slot> saveSlots(boolean saving);
+
+    String saveGame(String name);
+
+    String loadGame(String name);
+
+    String itemNames(List<String> ids);
+
+    void handleEvents(List<SimEvent> events);
+
+    void capturePrevious(WorldView v);
+
+    boolean overInterface();
+}

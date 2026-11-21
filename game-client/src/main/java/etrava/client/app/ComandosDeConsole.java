@@ -1,0 +1,531 @@
+package etrava.client.app;
+
+import com.badlogic.gdx.Gdx;
+import etrava.client.UserDirs;
+import etrava.client.camera.IsoCameraRig;
+import etrava.sim.api.ActorView;
+import etrava.sim.api.Command;
+import etrava.sim.api.SimEvent;
+import etrava.sim.api.WorldView;
+import etrava.sim.rules.Effect;
+import etrava.sim.save.SaveGame;
+import etrava.sim.validation.ContentValidator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+/** Os comandos do console de depuração (e do roteiro de capturas, {@code --cmd} e do bot): um texto entra, um texto sai. */
+public final class ComandosDeConsole {
+    private final Contexto ctx;
+    private final AcoesDoJogo acoes;
+
+    public ComandosDeConsole(Contexto ctx, AcoesDoJogo acoes) {
+        this.ctx = ctx;
+        this.acoes = acoes;
+    }
+
+    public String executar(String line) {
+        String[] p = line.trim().split("\\s+");
+        WorldView v = ctx.sim.view();
+        switch (p[0].toLowerCase(Locale.ROOT)) {
+            case "ajuda":
+                return "pos | tp X Y | ir X Y | area ID | hora [H] | avancar HORAS | esperar HORAS | dormir\n"
+                        + "salvar [NOME] | carregar [NOME] | saves | npcs | cronica | agendar HORAS TEXTO\n"
+                        + "falar NPC | escolher N | caderno [ABA 0-4] | sabe NPC\n"
+                        + "telas (depuração): mochila | ficha | caderno [ABA] | mapa | comercio ID | conteiner ID | conversa NPC | pausa\n"
+                        + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
+                        + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
+                        + "arcos | arco ID ESTAGIO | prop CHAVE ESTADO | status NPC SITUACAO | ato ID | epilogo\n"
+                        + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro N\n"
+                        + "fome N | vida | precos\n"
+                        + "encontro ID | saude N | inimigos | equipar ITEM\n"
+                        + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | sair\n"
+                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse)";
+            case "pos":
+                return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
+            case "tp":
+                if (ctx.sim.nav().isBlockedAt(num(p, 1), num(p, 2))) {
+                    double[] livre = pontoLivrePerto(num(p, 1), num(p, 2), 12);
+                    if (livre == null) return "teletransporte recusado: nenhum ponto livre a 12 células do pedido";
+                    irPerto(livre[0], livre[1], 0);
+                    WorldView w = ctx.sim.view();
+                    return String.format(Locale.ROOT, "teletransporte para (%.2f, %.2f): o ponto pedido estava bloqueado",
+                            w.playerX(), w.playerY());
+                }
+                ctx.sim.submit(new Command.Teleport(num(p, 1), num(p, 2)));
+                return "teletransporte pedido";
+            case "ir":
+                ctx.sim.submit(new Command.MoveTo(num(p, 1), num(p, 2)));
+                return "andando";
+            case "hora":
+                if (p.length > 1) { // avança até a próxima vez que o relógio marcar essa hora
+                    double target = num(p, 1) % 24, now = v.clock().minuteOfDay() / 60.0;
+                    double delta = (target - now + 24) % 24;
+                    ctx.sim.fastForward(Math.round(delta * v.clock().ticksPerHour()));
+                }
+                return v.clock().format() + " (tick " + v.clock().tick() + ")";
+            case "falar":
+                if (p.length < 2) return "use: falar NPC";
+                ctx.sim.submit(new Command.Talk(p[1]));
+                return "indo falar com " + p[1];
+            case "escolher":
+                acoes.chooseDialogue((int) num(p, 1) - 1);
+                return "";
+            case "caderno": {
+                boolean was = ctx.ui.notebookOpen();
+                fecharTudo();
+                if (!was || p.length > 1) {
+                    ctx.ui.toggleNotebook();
+                    if (p.length > 1) ctx.ui.notebookTabTo((int) num(p, 1));
+                }
+                return "";
+            }
+            case "arcos": {
+                StringBuilder sb = new StringBuilder();
+                GameClockStamp stamp = new GameClockStamp(v);
+                for (var def : ctx.content.arcs().values()) {
+                    var state = v.arcs().get(def.id());
+                    String outcome = ctx.sim.arcOutcome(def.id());
+                    sb.append(def.id()).append(": ").append(state.stage()).append(outcome != null
+                            ? " (desfecho " + outcome + ")" : " (prazo: " + stamp.format(state.deadline()) + ")").append("\n");
+                }
+                return sb.length() == 0 ? "nenhum arco" : sb.toString().trim();
+            }
+            case "arco":
+                if (p.length < 3) return "use: arco ID ESTAGIO";
+                if (!ctx.content.arcs().containsKey(p[1])) return "arco inexistente: " + p[1];
+                if (ctx.content.arcs().get(p[1]).stage(p[2]) == null)
+                    return "estágios de " + p[1] + ": " + String.join(", ", ctx.content.arcs().get(p[1]).stages().keySet());
+                ctx.sim.applyNow(List.of(new Effect.Arc(p[1], p[2])));
+                return p[1] + " agora em " + v.arcs().get(p[1]).stage();
+            case "prop":
+                if (p.length < 3) return "use: prop CHAVE ESTADO";
+                if (ctx.content.keyedProp(p[1]) == null) return "nenhum prop com a chave " + p[1];
+                if (!ctx.content.keyedProp(p[1]).stateMap().containsKey(p[2]))
+                    return "estados de " + p[1] + ": " + String.join(", ", ctx.content.keyedProp(p[1]).stateMap().keySet());
+                ctx.sim.applyNow(List.of(new Effect.SetProp(p[1], p[2])));
+                return p[1] + ": " + p[2];
+            case "status":
+                if (p.length < 3 || !ctx.content.npcs().containsKey(p[1])) return "use: status NPC present|away|departed|dead";
+                if (!etrava.sim.content.NpcDef.STATUSES.contains(p[2])) return "situação inválida: " + p[2];
+                ctx.sim.applyNow(List.of(new Effect.NpcStatus(p[1], p[2])));
+                return p[1] + ": " + v.npcStatus(p[1]);
+            case "ato": // comete um ato onde o jogador está: só pesa para quem estiver vendo
+                if (p.length < 2 || !ctx.content.deeds().containsKey(p[1]))
+                    return "atos: " + String.join(", ", ctx.content.deeds().keySet());
+                ctx.sim.applyNow(List.of(new Effect.Deed(p[1])));
+                return v.chronicle().get(v.chronicle().size() - 1).text();
+            case "mapa": {
+                boolean was = ctx.ui.mapOpen();
+                fecharTudo();
+                if (!was) ctx.ui.toggleMap();
+                return "";
+            }
+            case "epilogo": {
+                List<String> lines = v.epilogue().isEmpty() ? ctx.sim.previewEpilogue() : v.epilogue();
+                if (lines.isEmpty()) return "sem epílogo no conteúdo";
+                ctx.ui.showEpilogue(lines);
+                return v.epilogue().isEmpty() ? "prévia: o capítulo ainda não terminou" : "";
+            }
+            case "sabe": {
+                if (p.length < 2) return "use: sabe NPC";
+                StringBuilder sb = new StringBuilder("opinião " + v.opinion(p[1]) + " · " + v.npcStatus(p[1]) + "\n");
+                v.memories(p[1]).forEach(m -> sb.append("lembra: ").append(m.type()).append(" (").append(m.subject())
+                        .append(", dia ").append(m.day()).append(")\n"));
+                v.npcKnowledge(p[1]).values().forEach(k -> sb.append(k.fact()).append(" (").append(k.version())
+                        .append(", ").append(k.certainty()).append(", ").append(k.source()).append(")\n"));
+                return sb.toString().trim();
+            }
+            case "trabalhar":
+                if (p.length < 2) return "trabalhos: " + String.join(", ", ctx.content.jobs().keySet());
+                ctx.sim.submit(new Command.Work(p[1]));
+                return ctx.sim.economy().canWork(ctx.content.jobs().get(p[1])) ? "trabalhando" : "agora não dá (hora, quem dá, ou já feito hoje)";
+            case "mochila": {
+                boolean was = ctx.ui.inventoryOpen();
+                fecharTudo();
+                if (!was) ctx.ui.toggleInventory();
+                return "";
+            }
+            case "ficha": {
+                boolean was = ctx.ui.characterOpen();
+                fecharTudo();
+                if (!was) ctx.ui.toggleCharacter();
+                return "";
+            }
+            case "abrir":
+                if (p.length < 2) return "contêineres: " + String.join(", ", ctx.content.containers().keySet());
+                ctx.sim.submit(new Command.OpenContainer(p[1]));
+                return "indo até " + p[1];
+            case "comercio":
+                if (p.length < 2) return "comércios: " + String.join(", ", ctx.content.merchants().keySet());
+                fecharTudo();
+                ctx.sim.submit(new Command.OpenTrade(p[1]));
+                return "abrindo " + p[1];
+            case "conteiner": { // como "abrir", mas põe o jogador ao lado (depuração, capturas)
+                if (p.length < 2 || !ctx.content.containers().containsKey(p[1]))
+                    return "contêineres: " + String.join(", ", ctx.content.containers().keySet());
+                fecharTudo();
+                double[] at = ctx.sim.economy().containerPoint(ctx.content.containers().get(p[1]));
+                if (at == null) return "esse contêiner não está nesta área (" + v.areaId() + ")";
+                irPerto(at[0], at[1], 0);
+                ctx.sim.submit(new Command.OpenContainer(p[1]));
+                return "abrindo " + p[1];
+            }
+            case "conversa": { // como "falar", mas põe o jogador ao lado do NPC (depuração, capturas)
+                if (p.length < 2) return "use: conversa NPC";
+                var npc = ctx.sim.stateWorld().npcs.get(p[1]);
+                if (npc == null || !npc.present() || npc.hidden) return p[1] + " não está presente";
+                if (!v.areaId().equals(npc.areaId)) return p[1] + " está em " + npc.areaId + "; use: area " + npc.areaId;
+                fecharTudo();
+                irPerto(npc.x, npc.y, 1);
+                ctx.sim.submit(new Command.Talk(p[1]));
+                return "falando com " + p[1];
+            }
+            case "pausa":
+                fecharTudo();
+                acoes.openPause();
+                return "";
+            case "opcoes":
+                fecharTudo();
+                ctx.menu.showPause();
+                ctx.menu.showOptions(ctx.menu::showPause);
+                return "";
+            case "menu":
+                fecharTudo();
+                ctx.menu.showMain(!acoes.saveSlots(false).isEmpty());
+                Gdx.input.setInputProcessor(ctx.menuInput);
+                return "";
+            case "creditos": { // P0-03: a tela de créditos, do menu principal ou ("creditos epilogo") do epílogo
+                if (p.length > 1 && p[1].equals("epilogo")) {
+                    List<String> lines = v.epilogue().isEmpty() ? ctx.sim.previewEpilogue() : v.epilogue();
+                    if (lines.isEmpty()) return "sem epílogo no conteúdo";
+                    ctx.ui.showEpilogue(lines);
+                    ctx.ui.abrirCreditos(lines);
+                    return "";
+                }
+                fecharTudo();
+                boolean continuar = !acoes.saveSlots(false).isEmpty();
+                ctx.menu.showMain(continuar);
+                ctx.menu.showCredits(() -> ctx.menu.showMain(continuar));
+                Gdx.input.setInputProcessor(ctx.menuInput);
+                return "";
+            }
+            case "novo":
+                fecharTudo();
+                ctx.menu.showMain(!acoes.saveSlots(false).isEmpty());
+                ctx.menu.showNewGame();
+                Gdx.input.setInputProcessor(ctx.menuInput);
+                return "";
+            case "derrota": {
+                fecharTudo();
+                List<String> lines = new ArrayList<>();
+                lines.add(ctx.texts.get("derrota.acorda", 9L));
+                lines.add(ctx.texts.get("derrota.dinheiro", ctx.ui.coins(12)));
+                lines.add(ctx.texts.get("derrota.itens", acoes.itemNames(List.of("pao", "faca"))));
+                lines.add(ctx.texts.get("derrota.achou", "Avel"));
+                ctx.ui.showWake(lines);
+                return "";
+            }
+            case "morte": {
+                fecharTudo();
+                List<String> lines = new ArrayList<>();
+                lines.add(ctx.texts.get("morte.texto"));
+                var chronicle = v.chronicle();
+                for (int i = Math.max(0, chronicle.size() - 4); i < chronicle.size(); i++) lines.add(chronicle.get(i).text());
+                if (chronicle.isEmpty()) lines.add("Avel fechou a oficina e ninguém perguntou por quê.");
+                Map<String, String> saves = new java.util.LinkedHashMap<>();
+                saves.put("rapido", ctx.texts.get("morte.save.rapido", 3, "14:20"));
+                saves.put("auto_1", ctx.texts.get("morte.save.auto", 2, "08:05"));
+                ctx.ui.showDeath(lines, saves);
+                return "";
+            }
+            case "rendido": { // a folha de decidir sobre um rendido (depuração, capturas); nada acontece com ninguém
+                fecharTudo();
+                ctx.ui.showResolve("teste", "Salteador", "Chega. Eu me rendo, deixa eu ir.");
+                return "";
+            }
+            case "documento": {
+                var docs = ctx.content.items().values().stream().filter(i -> i.document()).map(i -> i.id()).toList();
+                if (p.length < 2 || !docs.contains(p[1])) return "documentos: " + String.join(", ", docs);
+                fecharTudo();
+                var item = ctx.content.items().get(p[1]);
+                ctx.ui.showDocument(item.displayName(), item.text() != null ? item.text() : item.description());
+                return "";
+            }
+            case "fechar":
+                fecharTudo();
+                return "";
+            case "vt08": {
+                String what = p.length > 1 ? p[1] : "tudo";
+                if (!List.of("comercio", "caderno", "conversa", "tudo", "off").contains(what))
+                    return "use: vt08 comercio|caderno|conversa|tudo|off";
+                fecharTudo();
+                if (what.equals("off")) return "massa desligada";
+                ctx.massa.ligar(what);
+                if (what.equals("caderno") || what.equals("tudo")) ctx.ui.toggleNotebook();
+                return "massa do VT-08: " + what + " (só na tela; o jogo não muda)";
+            }
+            case "dar":
+                if (p.length < 2 || !ctx.content.items().containsKey(p[1]))
+                    return "itens: " + String.join(", ", ctx.content.items().keySet());
+                ctx.sim.applyNow(List.of(new Effect.Give(p[1], p.length > 2 ? (int) num(p, 2) : 1, 0)));
+                return "recebeu " + p[1];
+            case "dinheiro":
+                ctx.sim.applyNow(List.of(new Effect.Give(null, 0, (int) num(p, 1))));
+                return v.money() + " moedas";
+            case "encontro": // força um encontro de encounters.yaml, se o jogador estiver na área dele
+                ctx.sim.applyNow(List.of(new Effect.Encounter(p[1])));
+                return v.enemies().size() + " inimigo(s) na área";
+            case "equipar":
+                ctx.sim.submit(new Command.Equip(p[1]));
+                ctx.sim.stepPaused();
+                return "corpo: " + v.equipment();
+            case "saude":
+                ctx.sim.stateWorld().health = Math.max(1, Math.min(ctx.sim.combat().maxHealth(), num(p, 1)));
+                return "vida " + Math.round(v.health());
+            case "inimigos": {
+                StringBuilder sb = new StringBuilder();
+                for (var e : v.enemies())
+                    sb.append(String.format(Locale.ROOT, "%s %s vida %.0f (%.1f, %.1f)%n", e.id, e.state, e.health, e.x, e.y));
+                return sb.length() == 0 ? "ninguém" : sb.toString().trim();
+            }
+            case "puxar": { // depuração (V3, capturas): traz os inimigos da área para 4 m do jogador
+                var w = ctx.sim.stateWorld();
+                int i = 0;
+                for (var e : w.enemies) {
+                    double a = 2 * Math.PI * i++ / Math.max(1, w.enemies.size()) + 0.6;
+                    e.x = w.player.x + 4 * Math.cos(a);
+                    e.y = w.player.y + 4 * Math.sin(a);
+                    e.homeX = e.x;
+                    e.homeY = e.y;
+                    e.path.clear();
+                }
+                ctx.previous.clear();
+                return w.enemies.size() + " inimigo(s) a 4 m";
+            }
+            case "fome":
+                ctx.sim.stateWorld().hunger = Math.max(0, Math.min(100, num(p, 1)));
+                return "fome " + v.hunger();
+            case "vida": {
+                StringBuilder sb = new StringBuilder(String.format(Locale.ROOT, "%d moedas · fome %.0f · carga %.1f/%.1f kg%n",
+                        v.money(), v.hunger(), ctx.sim.economy().weight(), ctx.sim.economy().capacity()));
+                v.skills().forEach((k, val) -> sb.append(String.format(Locale.ROOT, "%s %.1f  ", k, val)));
+                sb.append("\nmochila ").append(v.inventory()).append("\ncorpo ").append(v.equipment());
+                ctx.content.factionsInUse().forEach(f -> sb.append("\nreputação em ").append(f).append(": ")
+                        .append(ctx.sim.economy().reputation(f)));
+                return sb.toString();
+            }
+            case "precos": {
+                StringBuilder sb = new StringBuilder("modificadores: " + ctx.sim.stateWorld().priceMods + "\n");
+                for (var m : ctx.content.merchants().values()) {
+                    sb.append(m.id()).append(": ");
+                    for (var e : m.stockList()) {
+                        var item = ctx.content.items().get(e.item());
+                        sb.append(e.item()).append(" ").append(ctx.sim.economy().buyPrice(m, item)).append("  ");
+                    }
+                    sb.append("\n");
+                }
+                return sb.toString().trim();
+            }
+            case "esperar":
+                ctx.sim.submit(new Command.Wait((int) num(p, 1)));
+                return "esperando";
+            case "dormir":
+                ctx.sim.submit(new Command.Sleep());
+                return "dormindo até de manhã";
+            case "area":
+                if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
+                if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
+                ctx.sim.submit(new Command.EnterArea(p[1], null));
+                return "indo para " + p[1];
+            case "salvar":
+                if (p.length < 2) { // sem nome: a tela de salvar
+                    fecharTudo();
+                    acoes.openPause();
+                    ctx.menu.showSlots(true, ctx.menu::showPause);
+                    return "";
+                }
+                return acoes.saveGame(p[1]);
+            case "carregar":
+                if (p.length < 2) {
+                    fecharTudo();
+                    ctx.menu.showPause();
+                    ctx.menu.showSlots(false, ctx.menu::showPause);
+                    return "";
+                }
+                return acoes.loadGame(p[1]);
+            case "saves": {
+                StringBuilder sb = new StringBuilder();
+                java.io.File[] files = UserDirs.saves().toFile().listFiles((d, n) -> n.endsWith(SaveGame.EXTENSION));
+                if (files != null) {
+                    for (java.io.File f : files) {
+                        SaveGame.Meta m = SaveGame.readMeta(f.toPath());
+                        sb.append(f.getName().replace(SaveGame.EXTENSION, "")).append(": ")
+                                .append(m == null ? "ilegível" : "Dia " + m.day() + ", " + m.time() + ", " + m.areaId())
+                                .append("\n");
+                    }
+                }
+                return sb.length() == 0 ? "nenhum save" : sb.toString().trim();
+            }
+            case "npcs": {
+                StringBuilder sb = new StringBuilder();
+                for (String id : ctx.content.npcs().keySet()) {
+                    ActorView n = v.npc(id);
+                    sb.append(String.format(Locale.ROOT, "%s: %s em %s (%.1f, %.1f)%n", id, n.activity(),
+                            v.npcArea(id), n.x(), n.y()));
+                }
+                return sb.toString().trim();
+            }
+            case "cronica": {
+                StringBuilder sb = new StringBuilder();
+                List<etrava.sim.world.ChronicleEntry> all = v.chronicle();
+                for (int i = Math.max(0, all.size() - 10); i < all.size(); i++) {
+                    sb.append("tick ").append(all.get(i).tick()).append(" [").append(all.get(i).type()).append("] ")
+                            .append(all.get(i).text()).append("\n");
+                }
+                return sb.length() == 0 ? "crônica vazia" : sb.toString().trim();
+            }
+            case "agendar": { // agendar HORAS TEXTO — cria um evento que interrompe sono e espera
+                long at = v.clock().tick() + Math.round(num(p, 1) * v.clock().ticksPerHour());
+                String text = p.length > 2 ? String.join(" ", java.util.Arrays.copyOfRange(p, 2, p.length)) : "evento";
+                ctx.sim.schedule(at, true, List.of(new Effect.Chronicle("depuracao", "", text)));
+                return "agendado para daqui a " + p[1] + " h";
+            }
+            case "avancar":
+                ctx.sim.fastForward((long) (num(p, 1) * v.clock().ticksPerHour()));
+                return "agora: " + v.clock().format();
+            case "vel":
+                ctx.timeScale = (float) Math.max(0, Math.min(20, num(p, 1)));
+                return "velocidade x" + ctx.timeScale;
+            case "zoom":
+                ((IsoCameraRig) ctx.camera).setPixelScale((int) num(p, 1));
+                return "zoom: cada pixel de arte ocupa " + (int) num(p, 1) + " px da tela (0 = vista de longe, 1 a 4)";
+            case "semente":
+                return "semente " + v.seed();
+            case "luz":
+                ctx.scene.lightingEnabled = onOff(p);
+                return "luz " + (ctx.scene.lightingEnabled ? "ligada" : "desligada");
+            case "presenca":
+                if (ctx.scene != null) ctx.scene.presenceEnabled = p.length < 2 || !p[1].equals("off");
+                return "luz de presença " + (ctx.scene != null && ctx.scene.presenceEnabled ? "ligada" : "desligada");
+            case "pos-fx":
+                ctx.scene.postEnabled = onOff(p);
+                return "pós-processamento " + (ctx.scene.postEnabled ? "ligado" : "desligado");
+            case "colisao":
+                ctx.showCollision = !ctx.showCollision;
+                return "";
+            case "hud":
+                ctx.showHud = !ctx.showHud;
+                return "";
+            case "validar":
+                ContentValidator.Report report = ContentValidator.validate(ctx.options.contentDir(), ctx.options.assetsDir());
+                List<String> out = new ArrayList<>(report.errors());
+                for (String w : report.warnings()) out.add("aviso: " + w);
+                return out.isEmpty() ? "conteúdo válido" : String.join("\n", out);
+            case "console":
+                if (ctx.console == null) return "o console só existe com --debug";
+                ctx.console.toggle();
+                return "";
+            case "aviso": // depuração (V7, capturas): um bilhete de aviso com o texto dado
+                ctx.hud.aviso(line.trim().substring(Math.min(line.trim().length(), 5)).trim());
+                return "";
+            case "balao": // depuração (V7, capturas): balão de fala: balao ID texto
+                if (p.length < 3) return "use: balao ID TEXTO (jogador para o jogador)";
+                ctx.balloons.removeIf(b -> b[0].equals(p[1]));
+                ctx.balloons.add(new Object[] {p[1], line.trim().substring(line.trim().indexOf(p[1]) + p[1].length()).trim(), 60f});
+                return "";
+            case "cursor": // depuração (V7): o cursor atual e se o mouse está sobre a interface
+                return ctx.hud.ui().cursorAtual() + (acoes.overInterface() ? " (sobre a interface)" : "");
+            case "sair":
+                Gdx.app.exit();
+                return "";
+            default:
+                return "comando desconhecido: " + p[0] + " (digite 'ajuda')";
+        }
+    }
+
+    /** Fecha toda tela aberta por comando (depuração): janelas, caderno, folhas, comércio, conversa, menu e a massa do VT-08. */
+    private void fecharTudo() {
+        ctx.massa.desligar();
+        ctx.ui.closeWindows();
+        ctx.ui.closeNotebook();
+        ctx.ui.closeDeath();
+        if (ctx.sim != null) {
+            if (ctx.sim.view().trade() != null) ctx.sim.submit(new Command.CloseTrade());
+            if (ctx.sim.view().dialogue() != null) ctx.sim.submit(new Command.LeaveDialogue());
+        }
+        if (ctx.menu.isOpen() && ctx.menu.inGame()) ctx.menu.close();
+    }
+
+    /** Põe o jogador num ponto livre perto de (x, y), a {@code raio} de distância se possível (depuração). */
+    private void irPerto(double x, double y, double raio) {
+        double[][] desvios = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {0.7, 0.7}, {-0.7, 0.7}, {0.7, -0.7}, {-0.7, -0.7},
+                {2, 0}, {-2, 0}, {0, 2}, {0, -2}, {0, 0}};
+        for (double[] d : desvios) {
+            double tx = x + d[0] * Math.max(raio, 0.5), ty = y + d[1] * Math.max(raio, 0.5);
+            ctx.sim.submit(new Command.Teleport(tx, ty));
+            List<SimEvent> events = ctx.sim.stepPaused();
+            if (!events.isEmpty()) acoes.handleEvents(events);
+            WorldView w = ctx.sim.view();
+            if (Math.hypot(w.playerX() - tx, w.playerY() - ty) < 0.01) {
+                ctx.camera.snapTo(w.playerX(), w.playerY());
+                ctx.previous.clear();
+                acoes.capturePrevious(w);
+                return;
+            }
+        }
+    }
+
+    /** O centro de célula livre mais perto de (x, y), em anéis de até {@code raio} células; null se não houver (depuração). */
+    private double[] pontoLivrePerto(double x, double y, int raio) {
+        int cx = (int) Math.floor(x), cy = (int) Math.floor(y);
+        for (int r = 1; r <= raio; r++) {
+            double melhor = Double.MAX_VALUE;
+            double[] achado = null;
+            for (int dy = -r; dy <= r; dy++) {
+                for (int dx = -r; dx <= r; dx++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dy)) != r) continue;
+                    if (!ctx.sim.nav().inBounds(cx + dx, cy + dy)) continue;
+                    double tx = cx + dx + 0.5, ty = cy + dy + 0.5;
+                    if (ctx.sim.nav().isBlockedAt(tx, ty)) continue;
+                    double d = Math.hypot(tx - x, ty - y);
+                    if (d < melhor) {
+                        melhor = d;
+                        achado = new double[] {tx, ty};
+                    }
+                }
+            }
+            if (achado != null) return achado;
+        }
+        return null;
+    }
+
+    /** Escreve um tick como "Dia N, HH:MM" (para o console). */
+    private static final class GameClockStamp {
+        private final etrava.sim.time.GameClock clock;
+
+        GameClockStamp(WorldView v) {
+            clock = new etrava.sim.time.GameClock(v.clock().ticksPerDay());
+        }
+
+        String format(long tick) {
+            clock.setTick(tick);
+            return clock.format();
+        }
+    }
+
+    private static boolean onOff(String[] parts) {
+        if (parts.length < 2) throw new IllegalArgumentException("use on ou off");
+        return parts[1].equalsIgnoreCase("on");
+    }
+
+    private static double num(String[] parts, int index) {
+        if (index >= parts.length) throw new IllegalArgumentException("faltou um número");
+        try {
+            return Double.parseDouble(parts[index].replace(',', '.'));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("número inválido: " + parts[index]);
+        }
+    }
+}
