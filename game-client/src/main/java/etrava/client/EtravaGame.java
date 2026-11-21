@@ -75,20 +75,21 @@ public final class EtravaGame extends ApplicationAdapter {
         @Override public String itemNames(List<String> ids) { return EtravaGame.this.itemNames(ids); }
         @Override public void handleEvents(List<SimEvent> events) { EtravaGame.this.handleEvents(events); }
         @Override public void capturePrevious(WorldView v) { atores.capturePrevious(v); }
-        @Override public boolean overInterface() { return EtravaGame.this.overInterface(); }
+        @Override public boolean overInterface() { return entrada.overInterface(); }
         @Override public MenuUi.Actions menuActions() { return new MenuActions(); }
         @Override public Path savePath(String name) { return EtravaGame.this.savePath(name); }
         @Override public void captureThumb() { EtravaGame.this.captureThumb(); }
         @Override public void writeThumb(String name) { EtravaGame.this.writeThumb(name); }
-        @Override public void despausar() { paused = false; }
+        @Override public void despausar() { ctx.paused = false; }
         @Override public void rebuildScene() { EtravaGame.this.rebuildScene(); }
         @Override public void autosave() { EtravaGame.this.autosave(); }
-        @Override public void comecarEspera() { esperaT = 0.6f; }
-        @Override public void pararAtaque() { attacking = false; }
+        @Override public void comecarEspera() { entrada.esperaT = 0.6f; }
+        @Override public void pararAtaque() { entrada.attacking = false; }
         @Override public double[] posicao(String id) { return atores.posicao(id); }
     };
     private final etrava.client.app.Apresentador apres = new etrava.client.app.Apresentador(ctx, acoes);
     private final etrava.client.app.Atores atores = new etrava.client.app.Atores(ctx, apres);
+    private final etrava.client.app.Entrada entrada = new etrava.client.app.Entrada(ctx, acoes, atores);
     private final etrava.client.app.Som som = new etrava.client.app.Som(ctx);
     private final etrava.client.app.ComandosDeConsole comandos = new etrava.client.app.ComandosDeConsole(ctx, acoes);
     private Assets assets;
@@ -116,11 +117,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private etrava.client.app.Automatico automatico;
 
     private float accumulator;
-    private boolean paused;
-    private double lastDirX, lastDirY;
-    private long lastDragTick = -1;
     private int frame;
-    private final double[] worldPoint = new double[2];
     private final InputMultiplexer gameInput = new InputMultiplexer();
     private final Map<String, Texture> thumbs = new HashMap<>();
     private Pixmap thumbPending;
@@ -128,18 +125,6 @@ public final class EtravaGame extends ApplicationAdapter {
     private etrava.client.audio.AudioPlayer audio;
     private Texture whitePx;
     private final float[] px = new float[2];
-    private String hoverNpc;
-    /** Contêiner sob o cursor (quando não há NPC), ou null. */
-    private String hoverContainer;
-    /** Porta ou passagem sob o cursor (saída de área, D-064). */
-    private etrava.sim.content.ContentDb.Exit hoverExit;
-    /** Inimigo sob o cursor, ou null. */
-    private String hoverEnemy;
-    /** O botão está apertado sobre um inimigo: continua atacando até soltar (RF-220). */
-    private boolean attacking;
-    /** Segundos de ampulheta no cursor depois de salvar, carregar ou deixar o tempo passar. */
-    private float esperaT;
-    private final com.badlogic.gdx.math.Vector2 mouseTmp = new com.badlogic.gdx.math.Vector2();
     private int autosaveCount;
 
     public EtravaGame(LaunchOptions options) {
@@ -268,7 +253,7 @@ public final class EtravaGame extends ApplicationAdapter {
         gameInput.addProcessor(ctx.menu.stage());
         if (ctx.console != null) gameInput.addProcessor(ctx.console.stage());
         gameInput.addProcessor(ctx.ui.stage());
-        gameInput.addProcessor(new GameInput());
+        gameInput.addProcessor(entrada);
         ctx.ui.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         ctx.menu.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         if (ctx.console != null) ctx.console.resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -290,9 +275,9 @@ public final class EtravaGame extends ApplicationAdapter {
         playedSeconds = 0;
         apres.strikes.clear();
         rebuildScene();
-        lastDirX = lastDirY = 0;
-        paused = false;
-        attacking = false;
+        entrada.lastDirX = entrada.lastDirY = 0;
+        ctx.paused = false;
+        entrada.attacking = false;
         ctx.balloons.clear();
         apres.floaters.clear();
         ctx.ui.closeWindows();
@@ -501,12 +486,12 @@ public final class EtravaGame extends ApplicationAdapter {
         WorldView v = ctx.sim.view();
         if (!ctx.menu.isOpen()) playedSeconds += dt;
 
-        if (paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) {
+        if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) {
             // mundo parado (pausa, epílogo, mochila, ficha): só os comandos de mochila valem, sem gastar tempo
             List<SimEvent> events = ctx.sim.stepPaused();
             if (!events.isEmpty()) handleEvents(events);
         } else {
-            pollMovementKeys();
+            entrada.pollMovementKeys();
             accumulator += dt * ctx.timeScale;
             while (accumulator >= Simulation.DT) {
                 atores.capturePrevious(v);
@@ -517,7 +502,7 @@ public final class EtravaGame extends ApplicationAdapter {
             }
         }
         v = ctx.sim.view();
-        float alpha = paused ? 1f : (float) (accumulator / Simulation.DT);
+        float alpha = ctx.paused ? 1f : (float) (accumulator / Simulation.DT);
         atores.buildDraws(v, alpha);
         ActorDraw player = atores.draws.get(0);
         crashContext = "semente=" + v.seed() + ", " + v.clock().format() + ", área=" + v.areaId();
@@ -537,8 +522,8 @@ public final class EtravaGame extends ApplicationAdapter {
 
         if (ctx.showCollision) drawCollisionOverlay();
         som.updateAudio(v, hour, dt);
-        updateHover(v);
-        updateCursor(dt);
+        entrada.updateHover(v);
+        entrada.updateCursor(dt);
         drawBalloons(v, dt);
         if (ctx.showHud) drawHud(v);
         if (ctx.massa.ligada()) ctx.ui.render(ctx.massa.sobre(v), ctx.massa.comercio() != null ? ctx.massa.comercio() : ctx.sim.tradeView(), ctx.sim.economy(), dt);
@@ -667,7 +652,7 @@ public final class EtravaGame extends ApplicationAdapter {
 
     /** Carrega um save. Se der errado, o jogo atual continua como estava (RF-365). */
     private String loadGame(String name) {
-        esperaT = 0.6f;
+        entrada.esperaT = 0.6f;
         try {
             SaveGame.Meta meta = SaveGame.readMeta(savePath(name));
             long t0 = System.nanoTime();
@@ -686,7 +671,7 @@ public final class EtravaGame extends ApplicationAdapter {
 
     /** Salvamento automático rotativo em 3 arquivos, ao dormir e ao trocar de área (RF-361). */
     private void autosave() {
-        esperaT = 0.6f;
+        entrada.esperaT = 0.6f;
         String name = "auto_" + (autosaveCount++ % 3 + 1);
         String result = saveGame(name);
         LOG.info("Salvamento automático: {}", result);
@@ -703,7 +688,7 @@ public final class EtravaGame extends ApplicationAdapter {
             String estado = (v.hunger() >= etrava.sim.economy.Economy.HUNGRY ? ctx.texts.get(v.hunger()
                     >= etrava.sim.economy.Economy.STARVING ? "fome.faminto" : "fome.com_fome") : "")
                     + (ctx.sim.economy().overloaded() ? (v.hunger() >= etrava.sim.economy.Economy.HUNGRY ? " · " : "") + ctx.texts.get("hud.carga") : "")
-                    + (paused ? (estadoVazio(v) ? "" : " · ") + "pausado" : "");
+                    + (ctx.paused ? (estadoVazio(v) ? "" : " · ") + "pausado" : "");
             String depuracao = !debug.panelVisible() ? null : String.format(Locale.ROOT,
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
@@ -764,7 +749,7 @@ public final class EtravaGame extends ApplicationAdapter {
             boolean windup = EnemyState.WINDUP.equals(e.state);
             boolean meek = !e.hostile();
             ctx.hud.barraInimigo(px[0], px[1], frac, windup ? 1 : meek ? 2 : 0);
-            if (e.id.equals(hoverEnemy)) {
+            if (e.id.equals(entrada.hoverEnemy)) {
                 String label = def.displayName() + (EnemyState.SURRENDERED.equals(e.state) ? " " + ctx.texts.get("combate.rendido_rotulo") : "");
                 ctx.hud.rotulo(px[0], px[1] + 22 * escalaK, label, 1f);
             }
@@ -792,82 +777,6 @@ public final class EtravaGame extends ApplicationAdapter {
 
     // ---------------------------------------------------------------- NPCs: apontar, falar, legendas
 
-    /**
-     * O cursor do mouse pelo que o clique faria (V7): atacar, falar, pegar, entrar; ampulheta logo depois de
-     * salvar, carregar ou deixar o tempo passar; apontar sobre a interface e em todo o resto.
-     */
-    private void updateCursor(float dt) {
-        var tipo = etrava.client.ui.Ui.Tipo.APONTAR;
-        if (esperaT > 0) {
-            esperaT -= dt;
-            tipo = etrava.client.ui.Ui.Tipo.ESPERAR;
-        } else if (!overInterface()) {
-            if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
-            else if (hoverNpc != null) tipo = etrava.client.ui.Ui.Tipo.FALAR;
-            else if (hoverContainer != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
-            else if (hoverExit != null) tipo = etrava.client.ui.Ui.Tipo.ENTRAR;
-        }
-        ctx.hud.ui().cursor(tipo);
-    }
-
-    /** O mouse está sobre algum ator tocável da interface (painel, botão, console)? */
-    private boolean overInterface() {
-        int mx = Gdx.input.getX(), my = Gdx.input.getY();
-        return hits(ctx.ui.stage(), mx, my) || ctx.menu.isOpen() && hits(ctx.menu.stage(), mx, my)
-                || ctx.console != null && ctx.console.isOpen() && hits(ctx.console.stage(), mx, my);
-    }
-
-    private boolean hits(com.badlogic.gdx.scenes.scene2d.Stage stage, int mx, int my) {
-        stage.screenToStageCoordinates(mouseTmp.set(mx, my));
-        return stage.hit(mouseTmp.x, mouseTmp.y, true) != null;
-    }
-
-    /** Qual NPC está sob o cursor (RF-004). Compara em pixels de mundo com o retângulo do sprite. */
-    private void updateHover(WorldView v) {
-        hoverNpc = null;
-        hoverContainer = null;
-        hoverEnemy = null;
-        hoverExit = null;
-        if (v.dead() || ctx.ui.epilogueOpen()) return;
-        if (v.dialogue() != null || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen()
-                || (ctx.console != null && ctx.console.isOpen())) return;
-        ctx.camera.screenToWorldPx(Gdx.input.getX(), Gdx.input.getY(), px);
-        double best = Double.MAX_VALUE;
-        double light = ctx.sim.combat().lightRadius();
-        for (ActorDraw d : atores.draws) {
-            if (d == atores.draws.get(0)) continue; // o próprio jogador
-            boolean enemy = ctx.sim.combat().enemy(d.id) != null;
-            // no escuro, só se mira em quem está no raio de luz (RF-008)
-            if (enemy && Math.hypot(d.x - atores.draws.get(0).x, d.y - atores.draws.get(0).y) > light) continue;
-            float fx = IsoProjection.sx(d.x, d.y), fy = IsoProjection.sy(d.x, d.y, 0);
-            if (px[0] < fx - 40 || px[0] > fx + 40 || px[1] < fy - 8 || px[1] > fy + 116) continue;
-            if (enemy) { // inimigo tem prioridade sobre NPC: no meio da luta, o clique é golpe
-                if (hoverEnemy == null || d.x + d.y > best) {
-                    best = d.x + d.y;
-                    hoverEnemy = d.id;
-                }
-            } else if (hoverEnemy == null && (hoverNpc == null || d.x + d.y > best)) { // se houver dois, o da frente
-                best = d.x + d.y;
-                hoverNpc = d.id;
-            }
-        }
-        if (hoverEnemy != null) hoverNpc = null;
-        if (hoverNpc != null || hoverEnemy != null) return;
-        // sem NPC sob o cursor: algum contêiner perto do ponto do chão apontado?
-        ctx.camera.screenToWorld(Gdx.input.getX(), Gdx.input.getY(), worldPoint);
-        for (var c : ctx.content.containers().values()) {
-            double[] p = ctx.sim.economy().containerPoint(c);
-            if (p != null && Math.hypot(p[0] - worldPoint[0], p[1] - worldPoint[1]) <= 0.9) hoverContainer = c.id();
-        }
-        if (hoverContainer != null) return;
-        // portas: o ponto fica no chão, diante da porta; vale apontar para a porta desenhada, logo acima
-        for (var exit : ctx.sim.openExits()) {
-            var p = ctx.sim.area().spots().get(exit.spot());
-            float fx = IsoProjection.sx(p.x(), p.y()), fy = IsoProjection.sy(p.x(), p.y(), 0);
-            if (px[0] > fx - 34 && px[0] < fx + 34 && px[1] > fy - 14 && px[1] < fy + 120) hoverExit = exit;
-        }
-    }
-
     private void drawBalloons(WorldView v, float dt) {
         ctx.hud.inicio(batch, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), escalaK);
         drawCombatOverlay(v, dt); // barras e números primeiro: os balões e rótulos vêm por cima
@@ -881,23 +790,23 @@ public final class EtravaGame extends ApplicationAdapter {
             ActorDraw who = drawOf((String) b[0]);
             if (who != null && headAnchor(who)) ctx.hud.balao(px[0], px[1], (String) b[1], Math.min(1f, (float) b[2] / 0.4f));
         }
-        if (hoverNpc != null && drawOf(hoverNpc) != null && ctx.balloons.stream().noneMatch(b -> b[0].equals(hoverNpc))) {
-            var def = ctx.content.npcs().get(hoverNpc);
-            if (headAnchor(drawOf(hoverNpc))) ctx.hud.rotulo(px[0], px[1], def != null ? def.displayName() : hoverNpc, 1f);
+        if (entrada.hoverNpc != null && drawOf(entrada.hoverNpc) != null && ctx.balloons.stream().noneMatch(b -> b[0].equals(entrada.hoverNpc))) {
+            var def = ctx.content.npcs().get(entrada.hoverNpc);
+            if (headAnchor(drawOf(entrada.hoverNpc))) ctx.hud.rotulo(px[0], px[1], def != null ? def.displayName() : entrada.hoverNpc, 1f);
         }
-        if (hoverExit != null) {
-            var p = ctx.sim.area().spots().get(hoverExit.spot());
-            var to = ctx.content.areaEntry(hoverExit.to());
+        if (entrada.hoverExit != null) {
+            var p = ctx.sim.area().spots().get(entrada.hoverExit.spot());
+            var to = ctx.content.areaEntry(entrada.hoverExit.to());
             var entry = ctx.content.areaEntry(ctx.sim.view().areaId());
             ActorDraw spot = new ActorDraw();
             spot.x = p.x();
             spot.y = p.y();
-            String where = to != null ? to.displayName() : hoverExit.to();
-            boolean leaving = entry != null && entry.interior() || to != null && !to.interior() && !"estrutura".equals(hoverExit.to());
+            String where = to != null ? to.displayName() : entrada.hoverExit.to();
+            boolean leaving = entry != null && entry.interior() || to != null && !to.interior() && !"estrutura".equals(entrada.hoverExit.to());
             if (headAnchor(spot)) ctx.hud.rotulo(px[0], px[1], ctx.texts.get(leaving ? "porta.ir" : "porta.entrar", where), 1f);
         }
-        if (hoverContainer != null) {
-            var c = ctx.content.containers().get(hoverContainer);
+        if (entrada.hoverContainer != null) {
+            var c = ctx.content.containers().get(entrada.hoverContainer);
             double[] p = ctx.sim.economy().containerPoint(c);
             if (p != null) {
                 ActorDraw spot = new ActorDraw();
@@ -962,29 +871,6 @@ public final class EtravaGame extends ApplicationAdapter {
 
     // ---------------------------------------------------------------- entrada
 
-    /** WASD relativo à câmera (RF-002): "cima" na tela é noroeste→(-1,-1) no mundo isométrico. */
-    private void pollMovementKeys() {
-        double dx = 0, dy = 0;
-        boolean busy = ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen()
-                || (ctx.console != null && ctx.console.isOpen());
-        if (!busy) {
-            if (Gdx.input.isKeyPressed(Input.Keys.W)) { dx -= 1; dy -= 1; }
-            if (Gdx.input.isKeyPressed(Input.Keys.S)) { dx += 1; dy += 1; }
-            if (Gdx.input.isKeyPressed(Input.Keys.A)) { dx -= 1; dy += 1; }
-            if (Gdx.input.isKeyPressed(Input.Keys.D)) { dx += 1; dy -= 1; }
-        }
-        if (dx != lastDirX || dy != lastDirY) {
-            ctx.sim.submit(new Command.MoveDir(dx, dy));
-            lastDirX = dx;
-            lastDirY = dy;
-        }
-    }
-
-    private void moveToScreenPoint(int screenX, int screenY) {
-        ctx.camera.screenToWorld(screenX, screenY, worldPoint);
-        ctx.sim.submit(new Command.MoveTo(worldPoint[0], worldPoint[1]));
-    }
-
     /** Teclas que valem mesmo com o console aberto. */
     private final class GlobalKeys extends InputAdapter {
         @Override
@@ -1030,127 +916,6 @@ public final class EtravaGame extends ApplicationAdapter {
                 }
             }
         }
-    }
-
-    private final class GameInput extends InputAdapter {
-        @Override
-        public boolean keyDown(int keycode) {
-            if (ctx.ui.epilogueOpen()) {
-                if (keycode == Input.Keys.SPACE || keycode == Input.Keys.ENTER) ctx.ui.closeEpilogue();
-                return true;
-            }
-            if (ctx.sim.view().dead()) return true;
-            if (ctx.sim.view().dialogue() != null) { // na conversa, o teclado só escolhe falas
-                if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) chooseDialogue(keycode - Input.Keys.NUM_1);
-                else if (keycode == Input.Keys.SPACE || keycode == Input.Keys.ENTER) chooseDialogue(0);
-                return true;
-            }
-            if (ctx.sim.view().trade() != null) return true; // no comércio, só o mouse e o Esc
-            if (keycode == Input.Keys.J || keycode == Input.Keys.N) {
-                ctx.ui.closeWindows();
-                ctx.ui.toggleNotebook();
-                return true;
-            }
-            if (keycode == Input.Keys.I) {
-                ctx.ui.closeNotebook();
-                ctx.ui.toggleInventory();
-                return true;
-            }
-            if (keycode == Input.Keys.C) {
-                ctx.ui.closeNotebook();
-                ctx.ui.toggleCharacter();
-                return true;
-            }
-            if (keycode == Input.Keys.M) {
-                ctx.ui.closeNotebook();
-                ctx.ui.toggleMap();
-                return true;
-            }
-            if (ctx.ui.notebookOpen() && (keycode == Input.Keys.LEFT || keycode == Input.Keys.RIGHT)) {
-                ctx.ui.notebookTab(keycode == Input.Keys.LEFT ? -1 : 1);
-                return true;
-            }
-            if (ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) return true;
-            if (keycode == Input.Keys.SPACE) {
-                paused = !paused;
-                return true;
-            }
-            if (keycode == Input.Keys.T && !paused) { // esperar uma hora
-                ctx.sim.submit(new Command.Wait(1));
-                return true;
-            }
-            if (paused) return false;
-            switch (keycode) { // combate (RF-221, RF-222)
-                case Input.Keys.Q -> ctx.sim.submit(new Command.Ability(Combat.HEAVY));
-                case Input.Keys.E -> ctx.sim.submit(new Command.Ability(Combat.PUSH));
-                case Input.Keys.SHIFT_LEFT, Input.Keys.SHIFT_RIGHT -> ctx.sim.submit(new Command.Dodge(lastDirX, lastDirY));
-                case Input.Keys.R -> ctx.sim.submit(new Command.Surrender());
-                default -> {
-                    return false;
-                }
-            }
-            return true;
-        }
-
-        @Override
-        public boolean touchDown(int screenX, int screenY, int pointer, int button) {
-            if (button != Input.Buttons.LEFT || paused) return false;
-            if (ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.epilogueOpen()
-                    || ctx.ui.inventoryOpen() || ctx.ui.characterOpen()) return true;
-            if (hoverEnemy != null) {
-                EnemyState e = ctx.sim.combat().enemy(hoverEnemy);
-                if (e != null && EnemyState.SURRENDERED.equals(e.state)) {
-                    var def = ctx.content.enemies().get(e.type);
-                    ctx.ui.showResolve(e.id, def != null ? def.displayName() : e.type, def != null ? def.line("rende") : null);
-                } else {
-                    ctx.sim.submit(new Command.Attack(hoverEnemy, true));
-                    attacking = true;
-                }
-            } else if (hoverNpc != null) {
-                boolean ctrl = Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT);
-                ctx.sim.submit(ctrl ? new Command.Strike(hoverNpc) : new Command.Talk(hoverNpc));
-            } else if (hoverContainer != null) ctx.sim.submit(new Command.OpenContainer(hoverContainer));
-            else if (hoverExit != null) { // anda até a porta; chegando, entra
-                var p = ctx.sim.area().spots().get(hoverExit.spot());
-                ctx.sim.submit(new Command.MoveTo(p.x(), p.y()));
-            } else moveToScreenPoint(screenX, screenY);
-            return true;
-        }
-
-        @Override
-        public boolean touchUp(int screenX, int screenY, int pointer, int button) {
-            if (button != Input.Buttons.LEFT || !attacking) return false;
-            attacking = false;
-            ctx.sim.submit(new Command.ReleaseAttack()); // soltou: termina o golpe em curso e para
-            return true;
-        }
-
-        @Override
-        public boolean touchDragged(int screenX, int screenY, int pointer) {
-            if (paused || !Gdx.input.isButtonPressed(Input.Buttons.LEFT)) return false;
-            if (ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen()
-                    || ctx.ui.characterOpen() || hoverNpc != null || hoverContainer != null || attacking) return true;
-            long tick = ctx.sim.view().clock().tick();
-            if (tick - lastDragTick >= 6) { // segurar o botão: recalcula o caminho 5 vezes por segundo
-                lastDragTick = tick;
-                moveToScreenPoint(screenX, screenY);
-            }
-            return true;
-        }
-
-        @Override
-        public boolean scrolled(float amountX, float amountY) {
-            // touchpad manda pedacinhos de passo: acumula até um passo inteiro (D-088)
-            wheel += amountY;
-            float step = Math.abs(amountY) >= 1f ? amountY : wheel; // roda comum: um entalhe, um passo
-            if (Math.abs(step) >= 1f) {
-                ctx.camera.zoomBy(Math.signum(step));
-                wheel = 0;
-            }
-            return true;
-        }
-
-        private float wheel;
     }
 
     // ---------------------------------------------------------------- captura
