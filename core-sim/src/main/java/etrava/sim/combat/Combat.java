@@ -199,7 +199,7 @@ public final class Combat {
         for (EncounterDef enc : content.encounters().values()) {
             if (!world.areaId.equals(enc.area()) || !available(enc)) continue;
             if (!story.test(enc.condition(), null)) continue;
-            if (!world.rng.chance(enc.chance())) continue;
+            if (!world.fluxos.de("encontros:" + enc.area()).chance(enc.chance())) continue;
             started |= spawn(enc, events) > 0;
         }
         return started;
@@ -252,9 +252,9 @@ public final class Combat {
             if (p == null) p = area.get().spawns().get(s);
             if (p != null) options.add(p);
         }
-        if (!options.isEmpty()) return options.get(world.rng.nextInt(options.size()));
+        if (!options.isEmpty()) return options.get(world.fluxos.de("encontros:" + enc.area()).nextInt(options.size()));
         for (int tries = 0; tries < 16; tries++) {
-            double a = world.rng.nextDouble() * Math.PI * 2;
+            double a = world.fluxos.de("encontros:" + enc.area()).nextDouble() * Math.PI * 2;
             double x = world.player.x + Math.cos(a) * 12, y = world.player.y + Math.sin(a) * 12;
             if (!nav.get().isBlockedAt(x, y)) return new Point(x, y);
         }
@@ -263,7 +263,7 @@ public final class Combat {
 
     private Point near(Point p, double spread) {
         for (int tries = 0; tries < 8 && spread > 0; tries++) {
-            double a = world.rng.nextDouble() * Math.PI * 2;
+            double a = world.fluxos.de("encontros:" + world.areaId).nextDouble() * Math.PI * 2;
             double x = p.x() + Math.cos(a) * spread, y = p.y() + Math.sin(a) * spread;
             if (!nav.get().isBlockedAt(x, y)) return new Point(x, y);
         }
@@ -524,11 +524,11 @@ public final class Combat {
         double chance = 0.72 + (luta() - d.skill()) / 200;
         if (darkArea() && !carriesLight()) chance -= 0.2; // no escuro, sem luz, se erra mais
         chance = clamp(chance, 0.15, 0.95);
-        if (!world.rng.chance(chance)) {
+        if (!world.fluxos.de("combate").chance(chance)) {
             events.add(new SimEvent.Hit(PLAYER, e.id, 0, heavy));
             return;
         }
-        double dmg = weaponDamage() * (0.85 + world.rng.nextDouble() * 0.3) * (1 + luta() / 100) * mult;
+        double dmg = weaponDamage() * (0.85 + world.fluxos.de("combate").nextDouble() * 0.3) * (1 + luta() / 100) * mult;
         if (d.fearsLight() && carriesLight() && dist(e) <= lightRadius()) dmg *= 1.5;
         dmg = Math.max(1, dmg - d.protection());
         e.health -= dmg;
@@ -539,7 +539,7 @@ public final class Combat {
             return;
         }
         if (d.flee() > 0 && e.health <= d.health() * d.flee() && e.hostile()) {
-            if (d.human() && world.rng.chance(d.surrender())) {
+            if (d.human() && world.fluxos.de("combate").chance(d.surrender())) {
                 e.state = EnemyState.SURRENDERED;
                 e.path.clear();
                 e.moving = false;
@@ -683,11 +683,11 @@ public final class Combat {
             return false;
         }
         double chance = clamp(0.75 + (d.skill() - luta()) / 200, 0.2, 0.95);
-        if (!world.rng.chance(chance)) {
+        if (!world.fluxos.de("combate").chance(chance)) {
             events.add(new SimEvent.Hit(e.id, PLAYER, 0, false));
             return false;
         }
-        double dmg = Math.max(1, d.damage() * (0.85 + world.rng.nextDouble() * 0.3) - equipped("protecao"));
+        double dmg = Math.max(1, d.damage() * (0.85 + world.fluxos.de("combate").nextDouble() * 0.3) - equipped("protecao"));
         if (lit) dmg *= 0.7;
         world.health = Math.max(0, world.health - dmg);
         economy.train(Economy.VIGOR, 0.1);

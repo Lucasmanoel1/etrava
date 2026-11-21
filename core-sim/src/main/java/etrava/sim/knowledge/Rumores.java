@@ -53,18 +53,18 @@ public final class Rumores {
         NpcDef speakerDef = content.npcs().get(speaker.id);
         String bond = speakerDef == null ? null : speakerDef.relationWith(listener.id);
         double chance = RUMOR_CHANCE * (bond == null ? 1 : bond.equals("rivalidade") ? RIVAL_FACTOR : CLOSE_FACTOR);
-        if (!world.rng.chance(chance)) return;
+        if (!world.fluxos.de("rumores").chance(chance)) return;
         List<KnowledgeEntry> news = new ArrayList<>();
         for (KnowledgeEntry k : world.npcKnowledge(speaker.id).values()) {
             FactDef fact = content.facts().get(k.fact());
             if (fact != null && fact.spreads() && !story.knows(listener.id, k.fact())) news.add(k);
         }
         if (news.isEmpty()) return;
-        KnowledgeEntry told = news.get(world.rng.nextInt(news.size()));
+        KnowledgeEntry told = news.get(world.fluxos.de("rumores").nextInt(news.size()));
         FactDef fact = content.facts().get(told.fact());
         String version = told.version();
-        if (fact.versionList().size() > 1 && world.rng.chance(DISTORT_CHANCE)) {
-            version = fact.versionList().get(world.rng.nextInt(fact.versionList().size())).id();
+        if (fact.versionList().size() > 1 && world.fluxos.de("rumores").chance(DISTORT_CHANCE)) {
+            version = fact.versionList().get(world.fluxos.de("rumores").nextInt(fact.versionList().size())).id();
         }
         story.learn(listener.id, told.fact(), version, "rumor", "npc:" + speaker.id, null);
     }

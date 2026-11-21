@@ -484,7 +484,7 @@ public final class Economy {
         for (Map.Entry<String, Double> t : job.trainMap().entrySet()) train(t.getKey(), t.getValue() * hoursWorked);
         if (fraction >= 0.99) story.applyAll(job.finishEffects(), job.giver(), "npc:" + job.giver(), events);
         String heard = null;
-        if (job.gossipChance() > 0 && world.rng.chance(job.gossipChance())) {
+        if (job.gossipChance() > 0 && world.fluxos.de("trabalho").chance(job.gossipChance())) {
             KnowledgeEntry news = story.news(job.giver());
             if (news != null) {
                 FactDef fact = content.facts().get(news.fact());

@@ -53,7 +53,7 @@ public final class Arcs {
                 }
                 if (to == null && stage.timeout() != null && state.deadline() >= 0
                         && world.clock.tick() >= state.deadline()) {
-                    to = pick(stage.timeout());
+                    to = pick(def.id(), stage.timeout());
                 }
                 if (to != null && def.stage(to) != null) {
                     enter(def, to, events);
@@ -83,7 +83,7 @@ public final class Arcs {
     }
 
     /** O prazo venceu: opção de prioridade cuja condição passa; senão, sorteio por peso. */
-    private String pick(ArcDef.Timeout timeout) {
+    private String pick(String arcId, ArcDef.Timeout timeout) {
         for (ArcDef.Option o : timeout.options()) {
             if (o.weight() <= 0 && story.test(o.when(), null)) return o.to();
         }
@@ -97,7 +97,7 @@ public final class Arcs {
         }
         if (pool.isEmpty()) return null;
         if (pool.size() == 1) return pool.get(0).to();
-        double roll = world.rng.nextDouble() * total;
+        double roll = world.fluxos.de("arco:" + arcId).nextDouble() * total;
         for (ArcDef.Option o : pool) {
             roll -= o.weight();
             if (roll < 0) return o.to();
@@ -118,7 +118,7 @@ public final class Arcs {
             double ticksPerHour = world.clock.ticksPerHour() * world.pace;
             long jitter = Math.round(stage.timeout().jitterHours() * ticksPerHour);
             deadline = now + Math.round(stage.timeout().hours() * ticksPerHour)
-                    + (jitter > 0 ? world.rng.nextInt((int) jitter + 1) : 0);
+                    + (jitter > 0 ? world.fluxos.de("arco:" + def.id()).nextInt((int) jitter + 1) : 0);
         }
         world.arcs.put(def.id(), new ArcState(stageId, now, deadline));
         String text = def.displayName() + ": " + (stage.chronicle() != null ? stage.chronicle() : stageId)
