@@ -74,9 +74,9 @@ Atualizado em 2026-11-20. Nada da Fase E foi implementado. **Fase P planejada; c
 | P2-02 | Save 7 | feito | etrava-codigo | passo 1 pelo orquestrador (`cadf03c`); modo legado = presença do fluxo `legado`; parou certo no `ReferenciaTest`: só a linha `hash:` mudou (formato do save), regravada na junção |
 | P2-03 | Teste de independência | feito | etrava-codigo | branch `6bfbabc`; `zz_ruido` entra ≥ 228 vezes por semente; prova ao contrário falha na linha 82 |
 | P2-04 | `visitar tudo` + fumaça | feito | etrava-codigo | 7 áreas por semente, 0 falhas; 342 s nas três; o bot para durante a visita |
-| P2-05 | `gradlew verificar` | em andamento | etrava-codigo |  |
+| P2-05 | `gradlew verificar` | espera o conserto da fumaça | etrava-codigo | branch `25c41a3`; ordem conferida no `--dry-run`; a fumaça da semente 3 falhou (jogador preso na oficina) e voltou ao agente do P2-04 |
 | P2-06 | Conteúdo em pastas | feito | etrava-codigo | regra de ID repetido ficou no `ContentDb` (o validador já repassa os problemas); cópia nasceu no V7 de novo, agente fez reset |
-| P2-07 | Sombra projetada no passe do chão | em andamento | etrava-codigo | nasce do P0-05 |
+| P2-07 | Sombra projetada no passe do chão | feito | etrava-codigo + orquestrador | sombra separada (atlas v3, +1 chamada, FPS igual, 24 capturas v8 iguais); o VT-03 não subiu: a causa era a copa translúcida por cima do jogador. Orquestrador baixou `OCCLUDED_ALPHA` 0,42 → 0,28: menor 0,63 (meta 0,65 retirada, ver DECISIONS) |
 | P3-01 | `gradlew roteiro` | livre | etrava-codigo |  |
 | P3-02 | `gradlew relatorio` | livre | etrava-codigo |  |
 | P3-03 | `gradlew desfechos` | livre | etrava-codigo |  |
