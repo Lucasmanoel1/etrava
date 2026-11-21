@@ -11,7 +11,23 @@ dependencies {
     testRuntimeOnly("org.slf4j:slf4j-simple:2.0.20")
 }
 
-tasks.test { finalizedBy(tasks.jacocoTestReport) }
+tasks.test {
+    finalizedBy(tasks.jacocoTestReport)
+    // crônicas de referência (P1-00): mudou uma, os testes rodam de novo
+    inputs.dir("src/test/resources/referencia").withPropertyName("referencia").optional()
+}
+
+// Regrava as 10 crônicas de referência depois de uma mudança proposital no mundo.
+tasks.register<Test>("atualizarReferencia") {
+    description = "Regrava src/test/resources/referencia/*.txt"
+    group = "verification"
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+    filter { includeTestsMatching("*ReferenciaTest*") }
+    systemProperty("etrava.referencia.gravar", "true")
+    systemProperty("etrava.referencia", file("src/test/resources/referencia").absolutePath)
+    outputs.upToDateWhen { false }
+}
 
 // Cobertura mínima de 70% no core-sim (RNF-030).
 tasks.jacocoTestCoverageVerification {
