@@ -159,8 +159,12 @@ public final class Story {
             }
             case Condition.Job j -> economy.canWork(content.jobs().get(j.id()));
             case Condition.Here h -> h.area().equals(world.areaId);
-            case Condition.Location l -> false; // R1-03: o lugar do jogador (derivado da área)
-            case Condition.KnowsPlace k -> false; // R1-03: lugar conhecido
+            case Condition.Location l -> {
+                etrava.sim.world.Lugares lugares = new etrava.sim.world.Lugares(content, world);
+                String aqui = lugares.doJogador();
+                yield aqui != null && (l.id() != null ? l.id().equals(aqui) : l.comarca().equals(lugares.comarca(aqui)));
+            }
+            case Condition.KnowsPlace k -> new etrava.sim.world.Lugares(content, world).conhecido(k.id());
         };
     }
 
@@ -247,8 +251,17 @@ public final class Story {
             for (KnowledgeEntry k : world.playerKnowledge) {
                 if (k.fact().equals(factId) && k.version().equals(v) && k.source().equals(source)) return false;
             }
+            // lugares que este fato revela: os que ainda não eram conhecidos antes de saber (PlaceKnown)
+            etrava.sim.world.Lugares lugares = new etrava.sim.world.Lugares(content, world);
+            List<String> revelados = new ArrayList<>();
+            for (etrava.sim.content.LocationDef loc : content.locations().values()) {
+                if (loc.knownFacts().contains(factId) && !lugares.conhecido(loc.id())) revelados.add(loc.id());
+            }
             world.playerKnowledge.add(entry);
-            if (events != null) events.add(new SimEvent.FactLearned(factId, v));
+            if (events != null) {
+                events.add(new SimEvent.FactLearned(factId, v));
+                for (String loc : revelados) events.add(new SimEvent.PlaceKnown(loc, factId));
+            }
             return true;
         }
         if (!world.npcs.containsKey(who)) return false;

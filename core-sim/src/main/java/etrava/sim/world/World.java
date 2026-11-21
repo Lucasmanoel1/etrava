@@ -32,6 +32,8 @@ public final class World implements WorldView {
     /** Efeitos futuros, mantidos em ordem de (tick, seq). */
     public final List<Scheduled> scheduled = new ArrayList<>();
     public final List<ChronicleEntry> chronicle = new ArrayList<>();
+    /** Lugares conhecidos, para {@link #knownLocations()}; montado pela {@link TrocaDeArea}. Não vai para o save. */
+    public Lugares lugares;
     public long nextSeq;
 
     /** O que o jogador sabe; pode haver várias entradas do mesmo fato (fontes e versões diferentes). */
@@ -213,4 +215,5 @@ public final class World implements WorldView {
     @Override public List<EnemyState> enemies() { return enemies; }
     @Override public String attackTarget() { return attackTarget; }
     @Override public boolean dead() { return dead; }
+    @Override public Set<String> knownLocations() { return lugares == null ? Set.of() : lugares.conhecidos(); }
 }

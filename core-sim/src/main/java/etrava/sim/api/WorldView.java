@@ -71,4 +71,6 @@ public interface WorldView {
     String attackTarget();
     /** O personagem morreu (RF-341). */
     boolean dead();
+    /** Lugares que o jogador conhece (start, fato de {@code known} sabido ou visitado), na ordem do conteúdo. */
+    java.util.Set<String> knownLocations();
 }
