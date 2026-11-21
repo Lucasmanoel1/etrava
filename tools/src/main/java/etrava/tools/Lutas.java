@@ -14,9 +14,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.Stream;
 
 /**
@@ -95,7 +99,7 @@ public final class Lutas {
             }
         }
         StringBuilder yaml = new StringBuilder("\n# acrescentado pelo gradlew lutas (R4-01)\n");
-        List<String> feitos = new java.util.ArrayList<>();
+        List<String> feitos = new ArrayList<>();
         for (Configuracao c : configs) {
             if (feitos.contains(c.encontro())) continue;
             feitos.add(c.encontro());
@@ -118,22 +122,121 @@ public final class Lutas {
         }
     }
 
+    /**
+     * Os conjuntos de configurações, fixos no código nesta versão. "4 desertores" usa o
+     * {@code saqueador} até o R6 criar o inimigo desertor.
+     */
+    static List<Configuracao> configuracoes(String nome) {
+        boolean foge = switch (nome) {
+            case "padrao" -> true;
+            case "ate_o_fim" -> false;
+            default -> throw new IllegalArgumentException(
+                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim)");
+        };
+        List<Configuracao> out = new ArrayList<>();
+        for (int luta : new int[] {5, 30, 60}) {
+            out.add(new Configuracao(luta, "lobo", 2, "2 lobos", foge, null));
+            out.add(new Configuracao(luta, "saqueador", 3, "3 saqueadores", foge, null));
+            out.add(new Configuracao(luta, "saqueador", 4, "4 desertores (saqueador)", foge, null));
+        }
+        return out;
+    }
+
     public static void main(String[] args) throws Exception {
-        Configuracao cfg = new Configuracao(30, "lobo", 2, "2 lobos", true, null);
-        Path tmp = conteudoComEncontros(Path.of("content"), List.of(cfg));
+        Path conteudo = Path.of("content");
+        Path saida = Path.of("build/relatorio/lutas.md");
+        String config = "padrao";
+        int lutas = 200;
+        for (int i = 0; i + 1 < args.length; i++) {
+            switch (args[i]) {
+                case "--config" -> config = args[++i];
+                case "--lutas" -> lutas = Integer.parseInt(args[++i]);
+                case "--conteudo" -> conteudo = Path.of(args[++i]);
+                case "--saida" -> saida = Path.of(args[++i]);
+                default -> { /* ignora */ }
+            }
+        }
+        List<Configuracao> configs;
+        try {
+            configs = configuracoes(config);
+        } catch (IllegalArgumentException e) {
+            System.err.println(e.getMessage());
+            System.exit(2);
+            return;
+        }
+        long inicio = System.nanoTime();
+        Path tmp = conteudoComEncontros(conteudo, configs);
+        String md;
         try {
             ContentDb db = ContentDb.load(tmp);
             if (!db.problems().isEmpty()) {
-                System.err.println("Conteúdo com problemas: " + db.problems());
+                System.err.println("Conteúdo com problemas; rode gradlew validateContent. " + db.problems());
                 System.exit(1);
             }
-            for (long s = 1; s <= 5; s++) {
-                Resultado r = lutar(db, cfg, s);
-                System.out.printf(Locale.ROOT, "semente %d: %s, vida %.1f, %.1f s%n", s, r.desfecho(), r.vidaNoFim(),
-                        r.ticks() / (double) GameClock.TICKS_PER_SECOND);
+            int nucleos = Math.max(1, Runtime.getRuntime().availableProcessors());
+            ExecutorService pool = Executors.newFixedThreadPool(nucleos);
+            List<List<Future<Resultado>>> futuros = new ArrayList<>();
+            for (Configuracao cfg : configs) {
+                List<Future<Resultado>> daConfig = new ArrayList<>();
+                for (int s = 1; s <= lutas; s++) {
+                    long semente = s;
+                    daConfig.add(pool.submit(() -> lutar(db, cfg, semente)));
+                }
+                futuros.add(daConfig);
             }
+            // Agrega na ordem das configurações e das sementes, não na ordem de término.
+            List<int[]> contagens = new ArrayList<>();
+            List<double[]> medias = new ArrayList<>();
+            for (List<Future<Resultado>> daConfig : futuros) {
+                int[] n = new int[Desfecho.values().length];
+                double somaVida = 0, somaTicks = 0;
+                for (Future<Resultado> f : daConfig) {
+                    Resultado r = f.get();
+                    n[r.desfecho().ordinal()]++;
+                    somaVida += r.vidaNoFim();
+                    somaTicks += r.ticks();
+                }
+                contagens.add(n);
+                medias.add(new double[] {somaVida / lutas, somaTicks / lutas / GameClock.TICKS_PER_SECOND});
+            }
+            pool.shutdown();
+            md = relatorio(config, lutas, configs, contagens, medias, Simulation.newGame(db, 1, AREA).combat().maxHealth());
         } finally {
             apagar(tmp);
         }
+        Path pai = saida.toAbsolutePath().getParent();
+        if (pai != null) Files.createDirectories(pai);
+        Files.write(saida, md.getBytes(StandardCharsets.UTF_8));
+        System.out.print(md);
+        System.out.printf(Locale.ROOT, "%nRelatório: %s (%.1f s)%n", saida, (System.nanoTime() - inicio) / 1e9);
+    }
+
+    static String relatorio(String config, int lutas, List<Configuracao> configs, List<int[]> contagens,
+                            List<double[]> medias, double vidaMaxima) {
+        StringBuilder md = new StringBuilder();
+        md.append(String.format(Locale.ROOT, "# Lutas — configuração %s, %d lutas por linha (sementes 1..%d)%n%n",
+                config, lutas, lutas));
+        md.append(String.format(Locale.ROOT,
+                "Área `%s`, bando a 12 m, teto de %d s de combate (empate). Política: esquiva o golpe anunciado ao alcance, "
+                        + "cura abaixo de %.0f %% da vida (se tiver item), %s, senão ataca o hostil mais perto. "
+                        + "Equipamento inicial da origem; vida máxima inicial %.1f.%n%n",
+                AREA, TETO_TICKS / GameClock.TICKS_PER_SECOND, PoliticaDeLuta.CURA_ABAIXO * 100,
+                configs.get(0).foge() ? String.format(Locale.ROOT, "foge abaixo de %.0f %%", PoliticaDeLuta.FUGA_ABAIXO * 100)
+                        : "não foge", vidaMaxima));
+        md.append("| Luta | inimigos | vitória | fuga | derrota | empate | vida média no fim | duração média | com aliada |\n");
+        md.append("|---:|---|---:|---:|---:|---:|---:|---:|---|\n");
+        for (int i = 0; i < configs.size(); i++) {
+            Configuracao c = configs.get(i);
+            int[] n = contagens.get(i);
+            double[] m = medias.get(i);
+            md.append(String.format(Locale.ROOT, "| %d | %s | %.1f %% | %.1f %% | %.1f %% | %.1f %% | %.1f | %.1f s | — |%n",
+                    c.luta(), c.bando(),
+                    100.0 * n[Desfecho.VITORIA.ordinal()] / lutas, 100.0 * n[Desfecho.FUGA.ordinal()] / lutas,
+                    100.0 * n[Desfecho.DERROTA.ordinal()] / lutas, 100.0 * n[Desfecho.EMPATE.ordinal()] / lutas,
+                    m[0], m[1]));
+        }
+        md.append("\n\"4 desertores\" usa o inimigo `saqueador` até o R6 criar o desertor. "
+                + "A coluna \"com aliada\" fica vazia até o R4-04. Vida no fim: 0 na derrota.\n");
+        return md.toString();
     }
 }
