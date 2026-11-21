@@ -30,8 +30,13 @@ public sealed interface SimEvent {
     /** O jogador mudou de área; a apresentação precisa recarregar o cenário. */
     record AreaChanged(String fromArea, String toArea) implements SimEvent {}
 
-    /** Primeira vez num lugar nomeado (RF-007): vai para o caderno e para o mapa. */
-    record PlaceDiscovered(String place, String areaId) implements SimEvent {}
+    /**
+     * Primeira vez num lugar nomeado (RF-007): vai para o caderno e para o mapa.
+     *
+     * @param location ID do lugar (content/world/locations.yaml)
+     * @param areaId   área por onde se entrou
+     */
+    record PlaceDiscovered(String location, String areaId) implements SimEvent {}
 
     /** Um fato revelou um lugar: ele passa a existir no mapa da região sem o jogador ter ido lá. */
     record PlaceKnown(String location, String byFact) implements SimEvent {}
