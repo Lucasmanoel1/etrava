@@ -88,6 +88,17 @@ public record NpcDef(String id, String name, String layer, String sprite, String
 
     public List<Block> blocks() { return schedule != null ? schedule : List.of(); }
 
+    /**
+     * Blocos de um conjunto de agenda: {@code padrao} (ou null) é a lista {@code schedule:};
+     * um conjunto que o NPC não tem cai no {@code padrao}.
+     */
+    public List<Block> blocks(String conjunto) {
+        if (conjunto == null || DEFAULT_SCHEDULE.equals(conjunto) || schedules == null) return blocks();
+        List<Block> lista = schedules.get(conjunto);
+        if (lista == null) return schedules.containsKey(conjunto) ? List.of() : blocks();
+        return lista;
+    }
+
     /** Conjunto de agenda inicial: {@code scheduleStart}, ou {@code padrao}. */
     public String initialScheduleSet() { return scheduleStart != null ? scheduleStart : DEFAULT_SCHEDULE; }
 

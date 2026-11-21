@@ -139,7 +139,18 @@ public final class Agendas {
      */
     public NpcDef.Block bloco(ActorState npc) {
         NpcDef def = content.npcs().get(npc.id);
-        return def == null ? null : def.blockAt(world.clock.minuteOfDay(), c -> story.test(c, npc.id));
+        if (def == null) return null;
+        int minuto = world.clock.minuteOfDay();
+        for (NpcDef.Block b : def.blocks(conjuntoAtivo(npc.id, def))) {
+            if (b.contains(minuto) && (!b.conditional() || story.test(b.condition(), npc.id))) return b;
+        }
+        return null;
+    }
+
+    /** Conjunto de agenda em vigor: o que um efeito pôs no mundo, senão o inicial do NPC. */
+    public String conjuntoAtivo(String npcId, NpcDef def) {
+        String conjunto = world.npcScheduleSet.get(npcId);
+        return conjunto != null ? conjunto : def.initialScheduleSet();
     }
 
     public Point ponto(String areaId, String name) {
