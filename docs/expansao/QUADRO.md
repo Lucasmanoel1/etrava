@@ -110,7 +110,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R2-04 | O chão da cidade | feito | etrava-arte | voltou uma vez (escória fria, tijolo sem fiada); procedural, 0 cor nova; contraste da escória a medir no VT-03 |
 | R2-05 | Quatro pessoas da cidade | feito | etrava-arte | voltou uma vez (Juna, caderno de Garran); vara_ferro e caderno no kit |
 | R2-06 | O mapa da fatia | feito | etrava-mapa | voltou duas vezes (espalhado); 44×32, pátio da escória; lugar debug (D-154) |
-| R2-07 | Capturas da fatia e a parada | livre | etrava-arte |  |
+| R2-07 | Capturas da fatia e a parada | em andamento | etrava-arte |  |
 | R3-01 | Vocabulário das caravanas e a máquina | livre | etrava-codigo |  |
 | R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |
 | R3-03 | A notícia viaja com gente | livre | etrava-codigo |  |
