@@ -120,3 +120,15 @@
   ambience: amb.ruina
   exits:
     - {spot: escada, to: vila, spawn: buraco}
+
+# R2-06: a fatia de Brasa-Velha. Provisório até o R5/R6: lugar só de console (known: debug),
+# sem saída (chega-se com `area brasa_velha`), música e ambiente emprestados.
+- id: brasa_velha
+  name: Brasa-Velha
+  place: Brasa-Velha
+  location: brasa_velha
+  map: brasa_velha.tmj
+  mapPos: [0.60, 0.25]
+  music: musica.estrada
+  ambience: amb.vila
+  wakeAt: brasa_velha/rua
