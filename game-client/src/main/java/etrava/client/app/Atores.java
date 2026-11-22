@@ -82,6 +82,7 @@ public final class Atores {
             copia.y = d.y;
             copia.facing = d.facing;
         }
+        draws.addAll(apres.figuras);
         // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
         float dt = Gdx.graphics.getDeltaTime();
         apres.corpos.removeIf(c -> (float) c[1] > (float) c[2]);
