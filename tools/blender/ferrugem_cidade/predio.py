@@ -844,88 +844,194 @@ def _velha(p):
     return {}
 
 
+def _fatia(bm, raio, a0, a1, za, zb, esp):
+    """Como `_anel_conico`, mas para um raio qualquer `raio(z)` (a cúpula do forno)."""
+    def v(a, z, fora):
+        r = raio(z) + fora
+        return bm.verts.new(Vector((r * math.cos(a), r * math.sin(a), z)))
+    ai0, ai1, ao0, ao1 = v(a0, za, 0.0), v(a1, za, 0.0), v(a0, za, esp), v(a1, za, esp)
+    bi0, bi1, bo0, bo1 = v(a0, zb, 0.0), v(a1, zb, 0.0), v(a0, zb, esp), v(a1, zb, esp)
+    for q in ([ao0, ao1, bo1, bo0], [ai1, ai0, bi0, bi1], [ai0, ao0, bo0, bi0],
+              [ao1, ai1, bi1, bo1], [ai0, ai1, ao1, ao0], [bo0, bo1, bi1, bi0]):
+        bm.faces.new(q)
+
+
 def _forno_morto(p):
-    """O forno morto: ruína baixa de tijolo (até 3,9 m), boca escura entupida de entulho e chapa,
-    um toco de chaminé quebrado atrás. Sem porta, alçapão nem degrau: nada sugere passagem."""
+    """O forno morto: forno-garrafa baixo de tijolo (corpo redondo com cúpula) desabado de um lado,
+    cintas de ferro soltas, duas bocas de fogo em arco voltadas para a câmera, escuras e entupidas
+    (entulho e uma chapa torta), toco de chaminé atrás e tijolo solto ao pé. Até 3,9 m. Sem porta,
+    alçapão nem degrau, sem brilho: nada sugere passagem para baixo."""
     rng = random.Random(p.get("semente", 9))
     w, d = p["largura"], p["profundidade"]
     M = _materiais(p)
-    cx0, cx1, cy0, cy1 = -2.4, 2.4, -1.6, 1.6                 # a caixa do forno (Blender)
-    _objeto_de("forno_laje", lambda bm: _bm_caixa(bm, -2.9, 2.9, -2.4, 2.4, 0.0, 0.25), M["base"])
-    boca = p.get("boca", [-0.75, 0.75])
-    boca_alt = p.get("boca_alt", 1.75)
-    fundo_y = cy0 + 0.8
-    nx, ny = 8, 8
-    dx, dy = (cx1 - cx0) / nx, (cy1 - cy0) / ny
-    colunas = []
-    for i in range(nx):
-        for j in range(ny):
-            x0, y0 = cx0 + i * dx, cy0 + j * dy
-            fx, fy = (i + 0.5) / nx, (j + 0.5) / ny
-            h = 3.0 - 1.35 * fx - 0.85 * (1.0 - fy) + rng.uniform(-0.18, 0.18)
-            if i == 0 or j == ny - 1 or (j == ny - 2 and fx < 0.5):
-                h += 0.35                                   # as quinas de trás e do oeste aguentaram
-            h = max(0.9, min(3.4, round(h / CURSO) * CURSO))
-            na_boca = boca[0] < x0 + dx / 2 < boca[1] and y0 < fundo_y
-            if na_boca:
-                if h > boca_alt + 0.1:
-                    colunas.append((x0, x0 + dx, y0, y0 + dy, boca_alt, h))
-            else:
-                colunas.append((x0, x0 + dx, y0, y0 + dy, 0.25, h))
+    R0, esp = 2.2, 0.42          # raio do tambor e espessura da parede
+    zp, zc, hc = 0.25, 1.5, 2.1   # laje, topo do tambor, altura da cúpula
+    cx, cy = -0.2, -0.1
+    _objeto_de("forno_laje", lambda bm: _bm_caixa(bm, -2.9, 2.9, -2.4, 2.4, 0.0, zp), M["base"])
+
+    def R(z):
+        if z <= zc:
+            return R0
+        t = (z - zc) / hc
+        return max(0.5, R0 * math.sqrt(max(0.0, 1.0 - t * t)))
+
+    def Rin(z):
+        return max(0.12, R(z) - esp)
+
+    topo = zc + hc * math.sqrt(1.0 - (0.55 / R0) ** 2)       # ~3,5 m, o óculo da cúpula
+    N = 48
+    MW_BOCA = 17.0
+    bocas = [(math.radians(a), math.radians(MW_BOCA)) for a in p.get("bocas", [-122.0, -52.0])]   # (centro, meia largura)
+    desaba = math.radians(p.get("desaba", -10.0))   # o lado caído (leste, voltado para a câmera)
+    lintel = lambda d_: 1.05 + 0.5 * math.sqrt(max(0.0, 1.0 - (d_ / math.radians(MW_BOCA)) ** 2))
+
+    def dif(a, b):
+        return (a - b + math.pi) % (2 * math.pi) - math.pi
+
+    def altura(a):
+        dd = abs(dif(a, desaba))
+        f = max(0.0, 1.0 - dd / math.radians(100.0))
+        f = f * f * (3 - 2 * f)
+        h = topo - (topo - 1.7) * min(1.0, f * 1.35)
+        h += rng.choice((-2, -1, 0, 1, 2)) * 0.075 * (2 if 0.1 < f < 0.9 else 1)
+        return max(1.6, min(topo, round(h / 0.075) * 0.075))
 
     def corpo(bm):
-        for c in colunas:
-            _bm_caixa(bm, c[0] + 0.01, c[1] - 0.01, c[2] + 0.01, c[3] - 0.01, c[4], c[5])
+        for i in range(N):
+            a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+            am = (a0 + a1) / 2
+            h = altura(am)
+            zlow = zp
+            for ab, mw in bocas:
+                if abs(dif(am, ab)) < mw:
+                    zlow = max(zlow, lintel(abs(dif(am, ab))))
+            zs = [zlow] + [z for z in (zc, zc + 0.3, zc + 0.6, zc + 0.9, zc + 1.2, zc + 1.5, zc + 1.8, zc + 2.0)
+                           if zlow < z < h] + [h]
+            ext = [(R(z), z) for z in zs]
+            interior = [(Rin(z), z) for z in reversed(zs)]
+            perfil = ext + interior
+            va = [bm.verts.new(Vector((cx + r * math.cos(a0), cy + r * math.sin(a0), z))) for r, z in perfil]
+            vb = [bm.verts.new(Vector((cx + r * math.cos(a1), cy + r * math.sin(a1), z))) for r, z in perfil]
+            n = len(perfil)
+            for k in range(n):
+                j = (k + 1) % n
+                bm.faces.new([va[k], vb[k], vb[j], va[j]])
+            bm.faces.new(list(reversed(va)))
+            bm.faces.new(vb)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     _objeto_de("forno_corpo", corpo, M["ruina"])
 
-    def fundo(bm):   # o fundo da boca (fuligem), o teto e as cheias laterais
-        _bm_caixa(bm, boca[0], boca[1], fundo_y, fundo_y + 0.05, 0.25, boca_alt)
-        _bm_caixa(bm, boca[0], boca[1], cy0 + 0.05, fundo_y, boca_alt - 0.05, boca_alt)
-        _bm_caixa(bm, boca[0], boca[0] + 0.05, cy0 + 0.05, fundo_y, 0.25, boca_alt)
-        _bm_caixa(bm, boca[1] - 0.05, boca[1], cy0 + 0.05, fundo_y, 0.25, boca_alt)
-    _objeto_de("forno_fundo", fundo, M["recozido"])
-    S = _sistema("S", cx0, cx1, cy0, cy1)
-    u0, u1 = boca[0] - cx0, boca[1] - cx0
+    Rc = lambda z: R0   # raio do tambor (para as peças coladas na parede)
 
-    def verga(bm):   # arco de tijolo escuro na verga e ombreiras
-        pts = _arco_pts(u0 - 0.1, u1 + 0.1, boca_alt, 0.28, passos=10)
-        for (ua, za), (ub, zb) in zip(pts, pts[1:]):
-            um, zm = (ua + ub) / 2, (za + zb) / 2
-            _caixa_local(bm, S, um - 0.09, um + 0.09, -0.04, 0.05, zm - 0.02, zm + 0.2)
-        for u in (u0 - 0.18, u1 + 0.06):
-            _caixa_local(bm, S, u, u + 0.12, -0.04, 0.05, 0.25, boca_alt)
-    _objeto_de("forno_verga", verga, M["arco"])
+    def deslocado(f):
+        return lambda bm: f(bm)
 
-    def entulho(bm):   # tijolos caídos que entopem a boca
-        for _ in range(26):
-            u = rng.uniform(u0 + 0.05, u1 - 0.2)
-            n = rng.uniform(-0.15, 0.75)
-            alto = rng.choice((1, 2, 3, 4, 5)) * CURSO * (1.7 if n > 0.2 else 1.0)
-            _caixa_local(bm, S, u, u + rng.choice((0.12, 0.24)), n, n + rng.choice((0.12, 0.24)), 0.25,
-                         0.25 + min(1.15, alto + (0.45 if 0.2 < n < 0.6 else 0.0)))
+    def pol(a, r, z):
+        return Vector((cx + r * math.cos(a), cy + r * math.sin(a), z))
+
+    # o fundo escuro das bocas (fuligem) e o arco de tijolo escuro na verga
+    def escuro(bm):
+        for ab, mw in bocas:
+            for k in range(7):
+                a0 = ab - mw + 2 * mw * k / 7
+                a1 = ab - mw + 2 * mw * (k + 1) / 7
+                ak = (a0 + a1) / 2
+                zt = lintel(abs(dif(ak, ab)))
+                q = [bm.verts.new(pol(a, R0 - esp + 0.01 + dr, z)) for a, dr, z in
+                     ((a0, 0, zp), (a1, 0, zp), (a1, 0, zt), (a0, 0, zt))]
+                bm.faces.new(q)
+    _objeto_de("forno_bocas", escuro, M["recozido"])
+
+    def aduelas(bm):
+        for ab, mw in bocas:
+            for k in range(11):
+                a0 = ab - mw - 0.03 + (2 * mw + 0.06) * k / 11
+                a1 = ab - mw - 0.03 + (2 * mw + 0.06) * (k + 1) / 11
+                ak = (a0 + a1) / 2
+                zt = lintel(min(mw, abs(dif(ak, ab))))
+                _fatia(bm, lambda z: R0, a0, a1, zt - 0.02, zt + 0.2, 0.07)
+            for s in (-1, 1):
+                a = ab + s * (mw + 0.03)
+                _fatia(bm, lambda z: R0, a - 0.035, a + 0.035, zp, lintel(mw * 0.98), 0.06)
+    # as aduelas e a fatia saem em coordenadas do centro (0, 0): deslocadas abaixo
+    def aduelas_c(bm):
+        aduelas(bm)
+        for v in bm.verts:
+            v.co.x += cx
+            v.co.y += cy
+    _objeto_de("forno_aduelas", aduelas_c, M["arco"])
+
+    # cintas de ferro: arcos soltos no tambor, com vãos; uma ponta caída no chão
+    def cintas(bm):
+        for zb, falta in ((0.6, (-10.0, 40.0)), (1.3, (-70.0, -45.0))):
+            for i in range(N):
+                a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+                am = math.degrees(dif((a0 + a1) / 2, 0.0))
+                if falta[0] < am < falta[1]:
+                    continue
+                if any(abs(dif((a0 + a1) / 2, ab)) < mw + 0.1 and zb < lintel(0) + 0.1 for ab, mw in bocas):
+                    continue
+                _fatia(bm, lambda z: R0, a0, a1, zb, zb + 0.14, 0.07)
+        for k in range(4):   # a ponta de cinta caída ao pé, voltada para a câmera
+            a0 = math.radians(-160) + k * 0.14
+            _fatia(bm, lambda z: R0 + 0.55, a0, a0 + 0.14, zp, zp + 0.1, 0.06)
+        for v in bm.verts:
+            v.co.x += cx
+            v.co.y += cy
+    _objeto_de("forno_cintas", cintas, M["ferro"])
+
+    # entulho nas bocas e ao pé, e a chapa torta atravessada na primeira boca
+    def entulho(bm):
+        for ab, mw in bocas:
+            for _ in range(22):
+                a = ab + rng.uniform(-mw * 0.95, mw * 0.95)
+                r = rng.uniform(R0 - esp, R0 + 0.7)
+                z = zp
+                alto = rng.choice((1, 2, 3, 4)) * 0.11 * (1.5 if r < R0 + 0.1 else 1.0)
+                c = pol(a, r, z)
+                tam = rng.choice((0.12, 0.24))
+                _bm_caixa(bm, c.x, c.x + tam, c.y, c.y + 0.12, z, z + min(0.8, alto))
+        for _ in range(34):   # tijolo solto ao pé, no lado que a câmera vê
+            a = math.radians(rng.uniform(-170.0, 30.0))
+            r = rng.uniform(R0 + 0.15, R0 + 0.65)
+            c = pol(a, r, zp)
+            if abs(c.x) > 2.75 or abs(c.y) > 2.3:
+                continue
+            tam = rng.choice((0.12, 0.24))
+            _bm_caixa(bm, c.x, c.x + tam, c.y, c.y + 0.12, zp, zp + rng.choice((1, 1, 2)) * 0.075)
+        for _ in range(10):   # monte de entulho dentro do lado caído
+            a = desaba + math.radians(rng.uniform(-50.0, 50.0))
+            r = rng.uniform(0.9, R0 - esp - 0.1)
+            c = pol(a, r, zp)
+            _bm_caixa(bm, c.x, c.x + 0.24, c.y, c.y + 0.12, zp, zp + rng.choice((2, 3, 4)) * 0.075)
     _objeto_de("forno_entulho", entulho, M["ruina"])
-    _objeto_de("forno_chapa", lambda bm: _diagonal(bm, S(u0 + 0.25, 0.25, 0.3), S(u0 + 0.8, 0.05, 1.45), 0.5),
+    ab = bocas[0][0]
+    _objeto_de("forno_chapa", lambda bm: _diagonal(bm, pol(ab - 0.12, R0 + 0.3, 0.3), pol(ab + 0.1, R0 + 0.02, 1.35), 0.55),
                M["ferr2"])
-    _objeto_de("forno_trilho", lambda bm: _diagonal(bm, S(u1 - 0.1, 0.55, 0.28), S(u1 + 0.8, 0.95, 0.9), 0.08),
-               M["trilho"])
+    _objeto_de("forno_trilho", lambda bm: _diagonal(bm, pol(bocas[1][0] + 0.2, R0 + 0.5, 0.3),
+                                                    pol(bocas[1][0] + 0.55, R0 + 0.15, 1.1), 0.08), M["trilho"])
 
-    def toco(bm):   # o toco de chaminé quebrado, atrás à esquerda
-        for k, h in enumerate([3.9, 3.7, 3.45, 3.3]):
-            xa = -1.95 + (k % 2) * 0.5
-            ya = 0.25 + (k // 2) * 0.5
-            _bm_caixa(bm, xa, xa + 0.5, ya, ya + 0.5, 2.0, h)
+    # o toco de chaminé atrás, encostado no tambor, com a boca quebrada
+    def toco(bm):
+        for k, h in enumerate([3.9, 3.7, 3.45, 3.25]):
+            xa = -2.0 + (k % 2) * 0.5
+            ya = 1.1 + (k // 2) * 0.5
+            _bm_caixa(bm, xa, xa + 0.5, ya, ya + 0.5, zp, h)
     _objeto_de("forno_toco", toco, M["ruina"])
-    E = _sistema("E", cx0, cx1, cy0, cy1)
-    _recozidos("forno_recozidos", [(S, 0.0, cx1 - cx0, 0.0, lambda u: 2.0),
-                                   (E, 0.0, cy1 - cy0, 0.0, lambda u: 1.6)], 60, M, rng, 0.85)
-
-    def chao(bm):   # tijolos caídos pela laje
-        for _ in range(16):
-            x, y = rng.uniform(-2.8, 2.7), rng.uniform(-2.3, -1.65)
-            _bm_caixa(bm, x, x + rng.choice((0.12, 0.24)), y, y + 0.12, 0.25, 0.25 + CURSO * rng.choice((1, 1, 2)))
-    _objeto_de("forno_chao", chao, M["ruina"])
+    # fuligem acima das bocas e tijolo recozido
+    def fuligem(bm):
+        for ab, mw in bocas:
+            for k in range(9):
+                a = ab + rng.uniform(-mw, mw)
+                za = lintel(abs(dif(a, ab))) + 0.25
+                _fatia(bm, R, a - 0.04, a + 0.04, za, za + rng.uniform(0.4, 1.1), 0.025)
+        for v in bm.verts:
+            v.co.x += cx
+            v.co.y += cy
+    _objeto_de("forno_fuligem", fuligem, M["recozido"])
     _conferir_pegada("o forno morto", (-2.9, 2.9, -2.4, 2.4), w, d)
     return {}
+
 
 
 # ----------------------------------------------------------------------------- construção

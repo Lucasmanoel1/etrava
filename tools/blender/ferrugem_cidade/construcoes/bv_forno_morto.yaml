@@ -1,6 +1,7 @@
-# O forno morto de Brasa-Velha (R2-03): ruína baixa de tijolo ao pé da Velha. Pegada 6 × 5 m,
-# até 3,9 m (content/props/ferrugem_cidade.yaml). Boca escura entupida de entulho e chapa; toco de
-# chaminé quebrado atrás. Nada que sugira passagem para baixo: sem porta, alçapão nem degrau.
+﻿# O forno morto de Brasa-Velha (R2-03): forno-garrafa baixo desabado de um lado, ao pé da Velha.
+# Pegada 6 × 5 m, até 3,9 m (content/props/ferrugem_cidade.yaml). Duas bocas em arco escuras e
+# entupidas (entulho e uma chapa torta), cintas de ferro soltas, toco de chaminé quebrado atrás.
+# Nada que sugira passagem para baixo: sem porta, alçapão nem degrau; sem brilho.
 # Campos: ferrugem_cidade/predio.py (`_forno_morto`).
 tipo: predio
 sem_porta: true
@@ -12,7 +13,7 @@ semente: 9
 largura: 6.0
 profundidade: 5.0
 forno: true
-boca: [-0.75, 0.75]
-boca_alt: 1.75
+bocas: [-122.0, -52.0]
+desaba: -10.0
 cobertura: chapa
 pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -3105,7 +3105,7 @@
   file: "arte/construcoes/bv_forno_morto.png"
   anchor:
   - 170.0
-  - 153.0
+  - 168.0
   meta: "arte/construcoes/bv_forno_morto.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
