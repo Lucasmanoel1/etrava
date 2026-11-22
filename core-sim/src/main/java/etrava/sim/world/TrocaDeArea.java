@@ -112,6 +112,8 @@ public final class TrocaDeArea {
                         Viagem.destinos(content, world, story, area.id(), exit.spot())));
                 return;
             }
+            List<etrava.sim.rules.Effect> efeitos = exit.effectList();
+            if (!efeitos.isEmpty()) story.applyAll(efeitos, null, "saida:" + area.id() + "/" + exit.spot(), events);
             if (enterArea(exit.to(), exit.spawn(), events)) return;
         }
     }
