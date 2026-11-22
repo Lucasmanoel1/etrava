@@ -3074,30 +3074,14 @@
   license: "proprio"
 - id: "prop.bv_casa_pratico"
   type: "sprite"
-  file: "arte/natureza/bv_casa_pratico.png"
+  file: "arte/construcoes/bv_casa_pratico.png"
   anchor:
   - 146.0
   - 219.0
-  emissive: "arte/natureza/bv_casa_pratico_brilho.png"
-  meta: "arte/natureza/bv_casa_pratico.json"
+  emissive: "arte/construcoes/bv_casa_pratico_brilho.png"
+  meta: "arte/construcoes/bv_casa_pratico.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_pratico.yaml)\
-    \ + pixelizador"
-  license: "proprio"
-- id: "prop.bv_casa_tijolo"
-  type: "sprite"
-  file: "arte/natureza/bv_casa_tijolo_a.png"
-  variants:
-  - "arte/natureza/bv_casa_tijolo_a.png"
-  - "arte/natureza/bv_casa_tijolo_b.png"
-  - "arte/natureza/bv_casa_tijolo_c.png"
-  anchor:
-  - 196.0
-  - 264.0
-  emissive: "arte/natureza/bv_casa_tijolo_a_brilho.png"
-  meta: "arte/natureza/bv_casa_tijolo_a.json"
-  scale: 2
-  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
 - id: "prop.caixote"

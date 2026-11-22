@@ -26,24 +26,36 @@ public final class ValidaConstrucoes {
     /** Distância máxima, em metros, entre a porta desenhada (na borda da pegada) e o ponto do mapa. */
     static final double FOLGA = 1.3;
 
-    public static List<String> validar(Path content, Path fichas) {
+    public static List<String> validar(Path content, Path... pastas) {
         List<String> erros = new ArrayList<>();
-        if (!Files.isDirectory(fichas)) return erros;
         try {
             Map<String, double[]> pegadas = new HashMap<>();
-            for (JsonNode p : RenderArt.YAML.readTree(content.resolve("props.yaml").toFile()))
-                if (p.has("footprint")) pegadas.put(p.path("id").asText(),
-                        new double[] {p.path("footprint").get(0).asDouble(), p.path("footprint").get(1).asDouble()});
+            List<Path> arqProps = new ArrayList<>();
+            arqProps.add(content.resolve("props.yaml"));
+            if (Files.isDirectory(content.resolve("props")))   // content/props/*.yaml (arquivos de junção, P2-06)
+                try (Stream<Path> s = Files.list(content.resolve("props"))) {
+                    arqProps.addAll(s.filter(x -> x.toString().endsWith(".yaml")).sorted().toList());
+                }
+            for (Path ap : arqProps) {
+                if (!Files.exists(ap)) continue;
+                for (JsonNode p : RenderArt.YAML.readTree(ap.toFile()))
+                    if (p.has("footprint")) pegadas.put(p.path("id").asText(),
+                            new double[] {p.path("footprint").get(0).asDouble(), p.path("footprint").get(1).asDouble()});
+            }
             List<JsonNode> mapas = new ArrayList<>();
             try (Stream<Path> s = Files.list(content.resolve("areas"))) {
                 for (Path m : s.filter(f -> f.toString().endsWith(".tmj")).sorted().toList())
                     mapas.add(RenderArt.JSON.readTree(m.toFile()));
             }
-            try (Stream<Path> s = Files.list(fichas)) {
-                for (Path f : s.filter(x -> x.toString().endsWith(".yaml")).sorted().toList()) {
-                    JsonNode d = RenderArt.YAML.readTree(f.toFile());
-                    if (!"casa".equals(d.path("tipo").asText())) continue;
-                    ficha(d, pegadas, mapas, erros);
+            for (Path fichas : pastas) {
+                if (!Files.isDirectory(fichas)) continue;
+                try (Stream<Path> s = Files.list(fichas)) {
+                    for (Path f : s.filter(x -> x.toString().endsWith(".yaml")).sorted().toList()) {
+                        JsonNode d = RenderArt.YAML.readTree(f.toFile());
+                        String tipo = d.path("tipo").asText();
+                        if (!"casa".equals(tipo) && !"predio".equals(tipo)) continue;
+                        ficha(d, pegadas, mapas, erros);
+                    }
                 }
             }
         } catch (IOException e) {
