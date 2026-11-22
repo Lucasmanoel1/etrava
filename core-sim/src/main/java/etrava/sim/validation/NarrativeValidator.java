@@ -838,7 +838,8 @@ final class NarrativeValidator {
 
     private void liga(Map<String, Set<String>> viz, String areaA, String areaB) {
         ContentDb.AreaEntry a = areaA == null ? null : db.areaEntry(areaA), b = areaB == null ? null : db.areaEntry(areaB);
-        if (a == null || b == null || !viz.containsKey(a.location()) || !viz.containsKey(b.location())) return;
+        if (a == null || b == null || a.location() == null || b.location() == null
+                || !viz.containsKey(a.location()) || !viz.containsKey(b.location())) return;
         viz.get(a.location()).add(b.location());
         viz.get(b.location()).add(a.location());
     }
