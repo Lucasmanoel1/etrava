@@ -4277,6 +4277,13 @@
   scale: 2
   source: "Blender (tools/blender/natureza/toco.yaml) + pixelizador"
   license: "proprio"
+- id: "tile.escoria"
+  type: "tile"
+  file: "arte/chao/escoria.png"
+  priority: 5
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
 - id: "tile.grama"
   type: "tile"
   file: "arte/chao/grama.png"
@@ -4358,6 +4365,13 @@
   type: "tile"
   file: "arte/chao/terra.png"
   priority: 2
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
+- id: "tile.tijolo"
+  type: "tile"
+  file: "arte/chao/tijolo.png"
+  priority: 7
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
