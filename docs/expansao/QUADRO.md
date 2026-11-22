@@ -105,11 +105,11 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-12 | Validador do mundo e dos capítulos | feito | etrava-codigo | 8 regras, 8 casos quebrados; conteúdo real 0 aviso |
 | R2-01 | Rampas da cidade e o STYLE da cultura | feito | etrava-arte | 11 cores; 90 créditos; chapa.png repete a mancha escura (ver no R2-02) |
 | R2-02 | O kit de construção da cidade (e duas casas) | feito | etrava-arte | voltou uma vez: contrafortes da `tijolo_c` tampavam a porta; render 18 s; Pedra-Mansa intacta |
-| R2-02b | Quatro construções do quarteirão | em andamento | etrava-arte |  |
-| R2-03 | A Velha e o forno morto | em andamento | etrava-arte |  |
-| R2-04 | O chão da cidade | livre | etrava-arte |  |
-| R2-05 | Quatro pessoas da cidade | em andamento | etrava-arte |  |
-| R2-06 | O mapa da fatia | em andamento | etrava-mapa | começa com os IDs da tabela |
+| R2-02b | Quatro construções do quarteirão | feito | etrava-arte | 3 construções (o título dizia 4); forno com brilho e luz 7; na junção: conflito de posição no predio/props/manifesto, os dois lados mantidos |
+| R2-03 | A Velha e o forno morto | feito | etrava-arte | voltou uma vez (forno morto); Velha 18 m, sombra curta; correção de quadro alto no predio.py |
+| R2-04 | O chão da cidade | feito | etrava-arte | voltou uma vez (escória fria, tijolo sem fiada); procedural, 0 cor nova; contraste da escória a medir no VT-03 |
+| R2-05 | Quatro pessoas da cidade | feito | etrava-arte | voltou uma vez (Juna, caderno de Garran); vara_ferro e caderno no kit |
+| R2-06 | O mapa da fatia | feito | etrava-mapa | voltou duas vezes (espalhado); 44×32, pátio da escória; lugar debug (D-154) |
 | R2-07 | Capturas da fatia e a parada | livre | etrava-arte |  |
 | R3-01 | Vocabulário das caravanas e a máquina | livre | etrava-codigo |  |
 | R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |

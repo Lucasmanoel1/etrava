@@ -1234,3 +1234,16 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **Kit de Brasa-Velha (R2-02):** `Montagem` e `ValidaConstrucoes` passaram a conhecer o tipo `predio` e a pasta `tools/blender/ferrugem_cidade/construcoes` (fora do "Toca", necessário: sem isso o render ia para `natureza/` e o validador não via as fichas). `props.yaml` aceita uma lista de luzes por prop: vale a da variante a.
   6. **`verificar` uma vez para R1-10 + R1-12 + R2-02** juntados em sequência (build verde entre um e outro), para poupar 20 min; se falhasse, separava.
 - **Processo:** os agentes da sessão de 2026-11-21 morreram no meio; foram redespachados com o parcial apontado (diff salvo ou a mesma cópia de trabalho) e terminaram sem perda.
+
+## D-154 — R2: decisões de junção (R2-02b, R2-03, R2-04, R2-05, R2-06)
+- **Data:** 2026-11-22
+- **Decisões:**
+  1. **Brasa-Velha é lugar só de console por enquanto (`known: debug`):** o "sem `location:`" do R2-06 era anterior ao R1 e foi revogado. Lugar `debug` fica fora da regra das duas fontes (D-153) e agora também da de mundo conexo; o R6 dá fontes e rota de verdade. Alternativa descartada: rota provisória até a cidade (o cartão proíbe saída para a estrada).
+  2. **O quarteirão é apertado (44 × 32 m), não 48 × 40:** a primeira versão lia como aldeia espalhada; a cidade "cresceu dentro da casca de uma fundição morta" (NARRATIVA §2.1). Vielas de 1,5–2,5 m, uma rua torta de 2,4 m, o pátio da escória (mercado) ocupando o resto. A "casca" usa as paredes lisas existentes (com enxaimel) como marcador; a definitiva é do R5.
+  3. **Construções mais altas que a tabela:** `bv_casa_pratico` 6,5 m e `bv_casa_tijolo` 7,6 m (tabela: 5 m). Pegadas iguais; vale o `height` do props.
+  4. **Construção sem porta (`sem_porta: true`)** na ficha para a Velha e o forno morto (VT-07); o galpão do forno de todos marca a entrada por uma abertura que o construtor ignora.
+  5. **Quadro alto:** `nucleo/camera.py` calcula o deslocamento pela maior dimensão, mas o Blender mede pela largura; corrigido só no `predio.py` quando o quadro é mais alto que largo. Quem fizer objeto alto fora do `predio` precisa da mesma correção.
+  6. **Sombra curta da Velha (`sombra_tamanho: 6`):** a sombra real de 18 m apagaria a chaminé toda vez que o jogador a pisasse (o cliente esmaece o sprite com o jogador dentro do retângulo).
+  7. **Chão procedural:** escória e tijolo saem de `procedurais.py` (`piso_escoria`, `piso_tijolo`), não da textura da Dreamina; rampa `escoria_quente` só com cores existentes (0 cor nova). Tijolo de ~0,33 × 0,17 m (o cartão pedia 0,2 × 0,1: as juntas sumiam). A escória ainda é mais contrastada que o chão de Pedra-Mansa: o VT-03 do R2-07 decide.
+  8. **Ferramentas sempre à mão:** `vara_ferro` (Juna) e `caderno` (Garran) entram no kit humano e em `SEMPRE_NA_MAO`; invalida o cache de render de toda a gente (o próximo `renderArt` completo refaz todos; Pedra-Mansa conferida igual, salvo ruído).
+- **Voltas:** R2-02 (contrafortes tampando a porta), R2-03 (forno morto não lia como forno), R2-04 (escória lia como asfalto; tijolo sem fiada), R2-05 (Juna lia como criança; caderno invisível), R2-06 (duas: espalhado). Créditos da Dreamina no R2 desde o R2-01: 0.
