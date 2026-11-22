@@ -23,6 +23,7 @@ public final class ContentDb {
     /** A única origem do MVP (PRD 8.4). */
     public static final String ORIGIN_FILE = "origins/pedra_mansa.yaml";
     public static final String TRAVEL_FILE = "world/travel.yaml";
+    public static final String ECONOMY_FILE = "economy.yaml";
 
     /**
      * Entrada de areas/areas.yaml.
@@ -82,6 +83,8 @@ public final class ContentDb {
     private final Map<String, LocationDef> locations = new LinkedHashMap<>();
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
     private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
+    private final Map<String, CaravanDef> caravans = new LinkedHashMap<>();
+    private EconomyDef economy = EconomyDef.PADRAO;
     private TravelDef travel = TravelDef.PADRAO;
     private final List<String> problems = new ArrayList<>();
 
@@ -220,6 +223,8 @@ public final class ContentDb {
                 "lugar");
         list(contentDir, "world/routes", new TypeReference<List<RouteDef>>() {}, RouteDef::id, routes, "rota");
         list(contentDir, "world/dangers", new TypeReference<List<DangerDef>>() {}, DangerDef::id, dangers, "perigo");
+        list(contentDir, "world/caravans", new TypeReference<List<CaravanDef>>() {}, CaravanDef::id, caravans,
+                "caravana");
         Path travelFile = contentDir.resolve(TRAVEL_FILE);
         if (Files.exists(travelFile)) {
             try {
@@ -239,6 +244,15 @@ public final class ContentDb {
         list(contentDir, "jobs", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
         list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
                 "contêiner");
+        Path economyFile = contentDir.resolve(ECONOMY_FILE);
+        if (Files.exists(economyFile)) {
+            try {
+                EconomyDef lido = YAML.readValue(economyFile.toFile(), EconomyDef.class);
+                if (lido != null) economy = lido;
+            } catch (Exception e) {
+                problem(ECONOMY_FILE, "não foi possível ler: " + e.getMessage());
+            }
+        }
         Path skillsFile = contentDir.resolve("skills.yaml");
         if (Files.exists(skillsFile)) {
             try {
@@ -372,6 +386,10 @@ public final class ContentDb {
     public Map<String, RouteDef> routes() { return routes; }
     /** Perigos de estrada (content/world/dangers). */
     public Map<String, DangerDef> dangers() { return dangers; }
+    /** Caravanas (content/world/caravans). */
+    public Map<String, CaravanDef> caravans() { return caravans; }
+    /** Números da economia de rota (content/economy.yaml); o padrão (k = 0) se o arquivo faltar. */
+    public EconomyDef economy() { return economy; }
     /** Números da viagem (content/world/travel.yaml); o padrão se o arquivo faltar. */
     public TravelDef travel() { return travel; }
     /** Áreas declaradas em areas.yaml (com ou sem mapa carregado). */
