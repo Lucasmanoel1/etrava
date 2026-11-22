@@ -85,6 +85,7 @@ public final class Avanco {
         if (target % world.clock.ticksPerDay() == 0) {
             apoio.chronicle("dia", "", "Dia " + world.clock.day());
             economy.daily(); // reposição dos comerciantes (SPEC 3.2: economia uma vez por dia)
+            caravanas.cartasDoDia(buffered); // R3-06: carta sem caravana em 10 dias chega por viajante
             interrupted |= endChapterIfDue();
         }
         return interrupted;
@@ -133,6 +134,8 @@ public final class Avanco {
         carta.put("capId", cap.id());
         carta.put("fromNpc", remetenteDaCarta());
         world.pendingLetters.add(carta);
+        // R3-06: o dia de emissão vai numa flag, porque o save de pendingLetters só guarda três chaves
+        world.flags.put(Caravanas.FLAG_DIA_CARTA + CARTA_CAP1 + "." + world.clock.day(), true);
         return false;
     }
 
