@@ -1,0 +1,23 @@
+# Props de Brasa-Velha (a cidade de ferrugem). Arquivo de junção: o props.yaml principal não muda.
+# Pegadas = fichas de tools/blender/ferrugem_cidade/construcoes (VT-07). As luzes são das janelas;
+# cor de brasa (mais alaranjada que a vela das casas de Pedra-Mansa).
+
+- id: bv_casa_tijolo
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 7.6
+  blocks: true
+  lights:
+    - {offset: [-1.75, 3.6, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [0.75, 3.6, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [2.0, 1.9, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}
+
+- id: bv_casa_pratico
+  category: construcao
+  footprint: [5.0, 5.0]
+  height: 6.5
+  blocks: true
+  lights:
+    - {offset: [-1.15, 2.0, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [1.85, 2.0, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [3.1, 0.2, 1.5], radius: 3.2, color: [1.0, 0.56, 0.28]}

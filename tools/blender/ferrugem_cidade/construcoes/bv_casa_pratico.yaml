@@ -1,0 +1,34 @@
+# A casa do prático de Brasa-Velha (R2-02). Pegada 5 × 5 m (content/props/ferrugem_cidade.yaml).
+# Lousa de duas águas com a cumeeira leste-oeste; o oitão oeste é a empena alta e quebrada da
+# fundição velha, que sobe acima da cumeeira. Alpendre de chapa sobre a porta (face sul) e a
+# bacia de cobre na mão-francesa: a placa do prático. Campos: ferrugem_cidade/predio.py.
+tipo: predio
+id: bv_casa_pratico
+manifesto: {id: prop.bv_casa_pratico}
+quadro: [620, 450]
+ancora: [232, 345]
+semente: 41
+largura: 5.0
+profundidade: 5.0
+corpo: [4.5, 3.9, 0.25, -0.55]
+parede: 2.8
+telhado: 1.8
+aguas: 2
+cumeeira: x
+cobertura: lousa
+beiral: 0.28
+remendos: 0.4
+fuligem: 0.45
+chamine: {x: 1.5, y: -0.1, acima: 0.7}
+aberturas:
+  - {face: S, pos: 2.3, porta: true}
+  - {face: S, pos: 0.85}
+  - {face: S, pos: 3.85}
+  - {face: E, pos: 1.2}
+  - {face: E, pos: 2.9}
+fundicao:
+  - {tipo: empena_quebrada, face: W, altura: 6.5, base: 4.2, quebra: 0.38, caido: 1, resto: 2.6, fuligem: 0.7}
+acrescimos:
+  - {tipo: alpendre, face: S, de: 1.45, ate: 3.35, prof: 1.0, altura: 2.45}
+  - {tipo: bacia, face: S, pos: 4.25, altura: 2.35}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
