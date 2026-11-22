@@ -75,6 +75,9 @@ public sealed interface Condition {
      */
     record Location(String id, String comarca) implements Condition {}
 
+    /** A caravana está nesta fase ({@code esperando|viajando|parada|perdida}) e/ou neste lugar; campo nulo não restringe. */
+    record Caravan(String id, String phase, String at) implements Condition {}
+
     /** O jogador conhece o lugar (content/world/locations.yaml): começa conhecido ou sabe um fato de {@code known}. */
     record KnowsPlace(String id) implements Condition {}
 }

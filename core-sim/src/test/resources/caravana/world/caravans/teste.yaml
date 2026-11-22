@@ -1,0 +1,29 @@
+# Caravanas só de teste (R3-01).
+# A primeira não sofre assalto (perTrip 0): serve ao ciclo completo. A segunda, sem guardas e com 50 %,
+# serve à taxa de assalto com e sem proteção da rota.
+- id: caravana_teste
+  name: A caravana de teste
+  owner: cantoes
+  route: rota_caravana
+  ends: [lugar_a, lugar_b]
+  cycle: {firstDay: 2, departHour: 6, stayHours: 4}
+  members: [zz_caravana_1, zz_caravana_2, zz_caravana_3, zz_caravana_4]
+  guards: 0
+  cargo:
+    - {to: lugar_b, merchant: posto, tags: [sal, remedio]}
+    - {to: lugar_a, merchant: posto, tags: [ferro]}
+  risk: {danger: estrada_cobre, perTrip: 0.0}
+  join: {fare: 4, job: guarda_de_caravana}
+
+- id: caravana_assalto
+  name: A caravana dos assaltos
+  owner: cantoes
+  route: rota_curta
+  ends: [lugar_c, lugar_d]
+  cycle: {firstDay: 1, departHour: 7, stayHours: 1}
+  members: []
+  guards: 0
+  cargo:
+    - {to: lugar_d, merchant: posto, tags: [sal]}
+  risk: {danger: estrada_cobre, perTrip: 0.5}
+  join: {fare: 4, job: guarda_de_caravana}

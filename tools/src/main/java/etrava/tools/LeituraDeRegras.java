@@ -157,6 +157,9 @@ public final class LeituraDeRegras {
             case Condition.Location x -> x.id() != null ? "o jogador está em " + lugar(x.id(), db)
                     : "o jogador está na comarca \"" + x.comarca() + "\"";
             case Condition.KnowsPlace x -> "o jogador conhece " + lugar(x.id(), db);
+            case Condition.Caravan x -> "a caravana \"" + x.id() + "\""
+                    + (x.phase() != null ? " está " + x.phase() : "")
+                    + (x.at() != null ? " em " + lugar(x.at(), db) : "");
         };
     }
 

@@ -11,6 +11,7 @@ import etrava.sim.rules.Rules;
 import etrava.sim.world.KnowledgeEntry;
 import etrava.sim.world.ActorState;
 import etrava.sim.world.ArcState;
+import etrava.sim.world.CaravanState;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.EnemyState;
 import etrava.sim.world.Journey;
@@ -367,6 +368,18 @@ public final class SaveGame {
         }
         ObjectNode scheduleSets = root.putObject("npcScheduleSet");
         w.npcScheduleSet.forEach(scheduleSets::put);
+        if (!w.caravans.isEmpty()) { // R3-01: sem caravana, o save fica como era
+            ObjectNode caravans = root.putObject("caravans");
+            for (Map.Entry<String, CaravanState> e : w.caravans.entrySet()) {
+                CaravanState c = e.getValue();
+                ObjectNode n = caravans.putObject(e.getKey());
+                n.put("fase", c.fase).put("lugar", c.lugar).put("trecho", c.trecho)
+                        .put("horasRestantes", c.horasRestantes).put("saiNoTick", c.saiNoTick);
+                ObjectNode carga = n.putObject("carga");
+                c.carga.forEach(carga::put);
+                n.put("viagens", c.viagens).put("roubadas", c.roubadas);
+            }
+        }
 
         ObjectNode life = root.putObject("life");
         life.put("money", w.money).put("hunger", w.hunger).put("pendingContainer", w.pendingContainer);
@@ -403,6 +416,12 @@ public final class SaveGame {
         ObjectNode economy = root.putObject("economy");
         ObjectNode priceMods = economy.putObject("priceMods");
         w.priceMods.forEach(priceMods::put);
+        if (!w.priceModsLugar.isEmpty()) { // R3-01: lugar → marca → fator
+            ObjectNode porLugar = economy.putObject("priceModsLugar");
+            for (Map.Entry<String, Map<String, Double>> e : w.priceModsLugar.entrySet()) {
+                e.getValue().forEach(porLugar.putObject(e.getKey())::put);
+            }
+        }
         ObjectNode merchants = economy.putObject("merchants");
         for (Map.Entry<String, MerchantState> e : w.merchants.entrySet()) {
             ObjectNode m = merchants.putObject(e.getKey());
@@ -536,6 +555,19 @@ public final class SaveGame {
         }
         root.path("npcScheduleSet").properties()
                 .forEach(e -> w.npcScheduleSet.put(e.getKey(), e.getValue().asText()));
+        root.path("caravans").properties().forEach(e -> { // R3-01: ausente = nenhuma caravana saiu do lugar
+            JsonNode n = e.getValue();
+            CaravanState c = new CaravanState();
+            c.fase = n.path("fase").asText(CaravanState.ESPERANDO);
+            c.lugar = text(n, "lugar");
+            c.trecho = n.path("trecho").asInt();
+            c.horasRestantes = n.path("horasRestantes").asDouble();
+            c.saiNoTick = n.path("saiNoTick").asLong(-1);
+            n.path("carga").properties().forEach(x -> c.carga.put(x.getKey(), x.getValue().asDouble()));
+            c.viagens = n.path("viagens").asInt();
+            c.roubadas = n.path("roubadas").asInt();
+            w.caravans.put(e.getKey(), c);
+        });
 
         JsonNode life = root.path("life");
         w.money = life.path("money").asInt();
@@ -581,6 +613,11 @@ public final class SaveGame {
         }
         JsonNode economy = root.path("economy");
         economy.path("priceMods").properties().forEach(e -> w.priceMods.put(e.getKey(), e.getValue().asDouble()));
+        economy.path("priceModsLugar").properties().forEach(e -> {
+            Map<String, Double> marcas = new java.util.TreeMap<>();
+            e.getValue().properties().forEach(x -> marcas.put(x.getKey(), x.getValue().asDouble()));
+            w.priceModsLugar.put(e.getKey(), marcas);
+        });
         economy.path("merchants").properties().forEach(e -> {
             MerchantState m = new MerchantState();
             m.cash = e.getValue().path("cash").asInt();

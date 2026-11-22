@@ -1,0 +1,209 @@
+package etrava.sim.caravan;
+
+import etrava.sim.api.SimEvent;
+import etrava.sim.content.CaravanDef;
+import etrava.sim.content.ContentDb;
+import etrava.sim.content.RouteDef;
+import etrava.sim.rng.SplitMix64;
+import etrava.sim.rules.Effect;
+import etrava.sim.story.Story;
+import etrava.sim.world.CaravanState;
+import etrava.sim.world.World;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+/**
+ * As caravanas (ARQUITETURA 3.2): uma máquina de fases que anda no bloco de hora, com ou sem o jogador.
+ * {@code esperando → viajando → parada → esperando (no outro extremo)}; um assalto por viagem, sorteado
+ * na chegada, pode deixá-la {@code perdida} por dois ciclos. Único fluxo de sorteio: {@code caravana:<id>}.
+ * Aqui só se mexe em fase, gente e eventos; o que fazer com a carga é do R3-02.
+ */
+public final class Caravanas {
+    private static final Logger LOG = LoggerFactory.getLogger(Caravanas.class);
+
+    /** Variável de 0 a 1 do quanto a rota está protegida (pedágio, arco B1). */
+    public static final String PROTECAO = "protecao_da_rota";
+    /** Um em cada tantos assaltos é perda total. */
+    public static final double CHANCE_PERDIDA = 0.2;
+    /** O que o assalto leva da carga, de 40 a 80 %. */
+    public static final double PERDA_MIN = 0.4, PERDA_MAX = 0.8;
+    /** Quanto cada guarda reduz o risco: {@code 1 / (1 + 0,25 × guardas)}. */
+    public static final double PESO_GUARDA = 0.25;
+    /** Quanto a proteção da rota reduz o risco: {@code 1 − 0,75 × proteção}. */
+    public static final double PESO_PROTECAO = 0.75;
+
+    public static final String INTACTA = "intacta", ROUBADA = "roubada", PERDIDA = "perdida";
+
+    /** Para a crônica: tipo {@code caravana}, ref {@code <id>:<resultado>}. */
+    @FunctionalInterface
+    public interface Cronica {
+        void anotar(String tipo, String ref, String texto);
+    }
+
+    private final ContentDb content;
+    private final World world;
+    private final Story story;
+    private final Cronica cronica;
+
+    public Caravanas(ContentDb content, World world, Story story, Cronica cronica) {
+        this.content = content;
+        this.world = world;
+        this.story = story;
+        this.cronica = cronica;
+    }
+
+    /** Chance de assalto desta viagem agora: {@code perTrip × fatorProtecao × fatorGuardas}. */
+    public double chanceDeAssalto(CaravanDef def) {
+        double protecao = Math.max(0, Math.min(1, world.var(PROTECAO)));
+        double fatorProtecao = 1 - PESO_PROTECAO * protecao;
+        double fatorGuardas = 1 / (1 + PESO_GUARDA * Math.max(0, def.guards()));
+        double base = def.risk() != null ? def.risk().perTrip() : 0;
+        return base * fatorProtecao * fatorGuardas;
+    }
+
+    /** Uma vez por bloco de hora: cada caravana dá, no máximo, o passo da sua fase. */
+    public void hora(List<SimEvent> events) {
+        for (CaravanDef def : content.caravans().values()) {
+            if (!bemFormada(def)) continue;
+            CaravanState s = world.caravans.get(def.id());
+            if (s == null) {
+                s = new CaravanState();
+                s.lugar = def.endList().get(0);
+                s.saiNoTick = primeiraPartida(def);
+                world.caravans.put(def.id(), s);
+            }
+            long agora = world.clock.tick();
+            if (s.emFase(CaravanState.PARADA) && agora >= s.saiNoTick) {
+                s.fase = CaravanState.ESPERANDO; // espera no extremo onde parou; parte para o outro
+                s.saiNoTick = agora;
+            } else if (s.emFase(CaravanState.PERDIDA) && agora >= s.saiNoTick) {
+                chegaGente(def, s.lugar); // gente nova, de volta à origem
+                s.fase = CaravanState.ESPERANDO;
+                s.saiNoTick = agora;
+                continue;
+            }
+            if (s.emFase(CaravanState.ESPERANDO) && agora >= s.saiNoTick) partir(def, s, events);
+            else if (s.emFase(CaravanState.VIAJANDO)) andar(def, s, events);
+        }
+    }
+
+    // ---------------------------------------------------------------- fases
+
+    private void partir(CaravanDef def, CaravanState s, List<SimEvent> events) {
+        List<RouteDef.Leg> legs = trechos(def, s.lugar);
+        String destino = outroExtremo(def, s.lugar);
+        for (String m : def.memberList()) story.apply(new Effect.NpcStatus(m, "away"), null, "caravana", events);
+        s.fase = CaravanState.VIAJANDO;
+        s.trecho = 0;
+        s.horasRestantes = legs.get(0).hours();
+        s.carga.clear();
+        CaravanDef.Cargo cargo = def.cargoFor(destino);
+        if (cargo != null) for (String marca : cargo.tagList()) s.carga.put(marca, 1.0);
+        events.add(new SimEvent.CaravanDeparted(def.id(), s.lugar));
+    }
+
+    private void andar(CaravanDef def, CaravanState s, List<SimEvent> events) {
+        List<RouteDef.Leg> legs = trechos(def, s.lugar);
+        s.horasRestantes -= 1;
+        while (s.horasRestantes <= 0) {
+            if (s.trecho >= legs.size() - 1) {
+                chegar(def, s, legs, events);
+                return;
+            }
+            s.trecho++;
+            s.horasRestantes += legs.get(s.trecho).hours();
+        }
+    }
+
+    /** Fim do último trecho: o sorteio de assalto, uma vez por viagem. */
+    private void chegar(CaravanDef def, CaravanState s, List<RouteDef.Leg> legs, List<SimEvent> events) {
+        SplitMix64 rng = world.fluxos.de("caravana:" + def.id());
+        String resultado = INTACTA;
+        double perda = 0;
+        if (rng.chance(chanceDeAssalto(def))) {
+            if (rng.chance(CHANCE_PERDIDA)) {
+                resultado = PERDIDA;
+            } else {
+                resultado = ROUBADA;
+                perda = PERDA_MIN + (PERDA_MAX - PERDA_MIN) * rng.nextDouble();
+            }
+        }
+        String origem = s.lugar, destino = outroExtremo(def, origem);
+        s.viagens++;
+        if (!INTACTA.equals(resultado)) s.roubadas++;
+        cronica.anotar("caravana", def.id() + ":" + resultado, content.text("caravana.cronica." + resultado,
+                "A caravana " + def.displayName() + " " + frase(resultado) + "."));
+        long agora = world.clock.tick(), porHora = world.clock.ticksPerHour();
+
+        if (PERDIDA.equals(resultado)) {
+            double horas = 0;
+            for (RouteDef.Leg l : legs) horas += l.hours();
+            double ciclo = horas + (def.cycle() != null ? def.cycle().stayHours() : 0);
+            s.fase = CaravanState.PERDIDA; // membros seguem away; volta a esperar na origem em 2 ciclos
+            s.saiNoTick = agora + Math.round(2 * ciclo * porHora);
+            s.carga.clear();
+            events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
+            return;
+        }
+        Map<String, Double> chegou = new TreeMap<>();
+        for (Map.Entry<String, Double> e : s.carga.entrySet()) chegou.put(e.getKey(), e.getValue() * (1 - perda));
+        s.carga.clear();
+        s.lugar = destino;
+        s.fase = CaravanState.PARADA;
+        s.saiNoTick = agora + (def.cycle() != null ? (long) def.cycle().stayHours() * porHora : 0);
+        chegaGente(def, destino);
+        if (ROUBADA.equals(resultado)) events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
+        events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
+    }
+
+    /** Os membros ficam presentes no lugar, com o conjunto de agenda dele. */
+    private void chegaGente(CaravanDef def, String lugar) {
+        List<SimEvent> descartados = new ArrayList<>();
+        for (String m : def.memberList()) {
+            story.apply(new Effect.NpcSchedule(m, lugar), null, "caravana", descartados);
+            story.apply(new Effect.NpcStatus(m, "present"), null, "caravana", descartados);
+        }
+    }
+
+    // ---------------------------------------------------------------- percurso
+
+    private boolean bemFormada(CaravanDef def) {
+        if (def.endList().size() != 2 || def.cycle() == null) return false;
+        RouteDef rota = content.routes().get(def.route());
+        if (rota == null || rota.legList().isEmpty()) {
+            LOG.warn("caravana '{}': rota '{}' ausente ou sem trechos; caravana parada", def.id(), def.route());
+            return false;
+        }
+        return true;
+    }
+
+    private long primeiraPartida(CaravanDef def) {
+        long diaTicks = world.clock.ticksPerDay();
+        return (def.cycle().firstDay() - 1L) * diaTicks + def.cycle().departHour() * world.clock.ticksPerHour();
+    }
+
+    private static String outroExtremo(CaravanDef def, String lugar) {
+        return def.endList().get(0).equals(lugar) ? def.endList().get(1) : def.endList().get(0);
+    }
+
+    /** Os trechos na ordem em que se anda: de {@code ends[0]} a {@code ends[1]}, ou ao contrário. */
+    private List<RouteDef.Leg> trechos(CaravanDef def, String origem) {
+        List<RouteDef.Leg> legs = content.routes().get(def.route()).legList();
+        if (def.endList().get(0).equals(origem)) return legs;
+        List<RouteDef.Leg> invertidos = new ArrayList<>(legs);
+        java.util.Collections.reverse(invertidos);
+        return invertidos;
+    }
+
+    private static String frase(String resultado) {
+        return switch (resultado) {
+            case ROUBADA -> "foi assaltada na estrada";
+            case PERDIDA -> "não chegou ao destino";
+            default -> "chegou sem problemas";
+        };
+    }
+}

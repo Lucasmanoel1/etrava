@@ -1,7 +1,11 @@
 package etrava.sim.content;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import etrava.sim.rules.Condition;
 import etrava.sim.rules.Effect;
 import etrava.sim.rules.Rules;
@@ -24,9 +28,27 @@ import java.util.Map;
  * @param onFinish  efeitos ao terminar
  * @param gossip    chance de, durante o trabalho, quem dá o trabalho contar uma novidade
  */
-public record JobDef(String id, String name, String giver, String at, String from, String to, double hours, int pay,
+public record JobDef(String id, String name, String giver, String at, String from, String to,
+        @JsonDeserialize(using = JobDef.Horas.class) double hours, int pay,
         String paySkill, Map<String, Double> train, JsonNode when, JsonNode onFinish,
         @JsonProperty("gossip") double gossipChance) {
+
+    /** Valor de {@code hours} para {@code hours: trecho}: a duração vem da viagem, não do trabalho (R3-05). */
+    public static final double TRECHO = -1;
+
+    /** As horas deste trabalho vêm da viagem ({@code hours: trecho})? */
+    public boolean porTrecho() { return hours == TRECHO; }
+
+    /** Lê {@code hours}: número em horas, ou o texto {@code trecho}. */
+    public static final class Horas extends JsonDeserializer<Double> {
+        @Override public Double deserialize(JsonParser p, DeserializationContext ctx) throws java.io.IOException {
+            if (p.currentToken().isNumeric()) return p.getDoubleValue();
+            String texto = p.getText();
+            if ("trecho".equals(texto)) return TRECHO;
+            throw com.fasterxml.jackson.databind.exc.InvalidFormatException.from(p,
+                    "esperava número de horas ou 'trecho': " + texto, texto, Double.class);
+        }
+    }
 
     public String displayName() { return name != null ? name : id; }
     public Map<String, Double> trainMap() { return train != null ? train : Map.of(); }
@@ -45,7 +67,7 @@ public record JobDef(String id, String name, String giver, String at, String fro
         try {
             minutes(from, 0);
             minutes(to, 1440);
-            return giver != null && at != null && at.indexOf('/') > 0 && hours > 0 && pay >= 0;
+            return giver != null && at != null && at.indexOf('/') > 0 && (hours > 0 || porTrecho()) && pay >= 0;
         } catch (RuntimeException e) {
             return false;
         }

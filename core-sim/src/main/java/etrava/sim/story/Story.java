@@ -4,6 +4,7 @@ import etrava.sim.api.DialogueView;
 import etrava.sim.api.SimEvent;
 import etrava.sim.content.AmbientDef;
 import etrava.sim.content.ArcDef;
+import etrava.sim.content.CaravanDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.DeedDef;
 import etrava.sim.content.DialogueDef;
@@ -165,6 +166,15 @@ public final class Story {
                 etrava.sim.world.Lugares lugares = new etrava.sim.world.Lugares(content, world);
                 String aqui = lugares.doJogador();
                 yield aqui != null && (l.id() != null ? l.id().equals(aqui) : l.comarca().equals(lugares.comarca(aqui)));
+            }
+            case Condition.Caravan car -> {
+                etrava.sim.world.CaravanState cs = world.caravans.get(car.id());
+                CaravanDef def = content.caravans().get(car.id());
+                // sem estado salvo = ainda esperando no primeiro extremo
+                String fase = cs != null ? cs.fase : etrava.sim.world.CaravanState.ESPERANDO;
+                String lugar = cs != null ? cs.lugar : def != null && !def.endList().isEmpty() ? def.endList().get(0) : null;
+                yield (cs != null || def != null) && (car.phase() == null || car.phase().equals(fase))
+                        && (car.at() == null || car.at().equals(lugar));
             }
             case Condition.KnowsPlace k -> new etrava.sim.world.Lugares(content, world).conhecido(k.id());
         };

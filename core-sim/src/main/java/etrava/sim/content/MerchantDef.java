@@ -15,9 +15,10 @@ import java.util.List;
  * @param buys        categorias ou marcas que ele compra do jogador
  * @param restockDays de quantos em quantos dias repõe o estoque
  * @param when        condição para aceitar negociar (com "npc" = o próprio comerciante); null = sempre
+ * @param supply      de onde vem o estoque: ausente ou {@code local} = reposição local; {@code {caravan: id}} = só o que a caravana traz
  */
 public record MerchantDef(String id, String npc, int cash, List<Entry> stock, List<String> buys, int restockDays,
-        JsonNode when) {
+        JsonNode when, JsonNode supply) {
 
     /** @param min estoque abaixo disso é reposto; @param max teto do estoque (o excedente some na reposição) */
     public record Entry(String item, int min, int max) {}
@@ -26,6 +27,14 @@ public record MerchantDef(String id, String npc, int cash, List<Entry> stock, Li
     public List<String> buysList() { return buys != null ? buys : List.of(); }
     public int restockEvery() { return restockDays > 0 ? restockDays : 3; }
     public Condition condition() { return Rules.condition(when); }
+
+    /** O estoque se repõe localmente (padrão)? */
+    public boolean local() { return caravan() == null; }
+
+    /** A caravana que abastece este comerciante, ou null se o estoque é local. */
+    public String caravan() {
+        return supply != null && supply.isObject() && supply.hasNonNull("caravan") ? supply.get("caravan").asText() : null;
+    }
 
     public Entry entry(String itemId) {
         for (Entry e : stockList()) if (e.item().equals(itemId)) return e;

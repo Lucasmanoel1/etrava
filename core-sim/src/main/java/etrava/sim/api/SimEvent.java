@@ -59,6 +59,22 @@ public sealed interface SimEvent {
     /** A viagem terminou: chegou ao lugar ou foi interrompida no caminho. */
     record TravelEnded(String location, boolean interrupted) implements SimEvent {}
 
+    // ---- caravanas (0.2, R3-01)
+
+    /** Uma caravana saiu de um lugar. */
+    record CaravanDeparted(String id, String de) implements SimEvent {}
+
+    /**
+     * Uma caravana chegou (intacta ou roubada); a carga entra no estoque pelo R3-02.
+     *
+     * @param em    lugar de chegada
+     * @param carga marca → fração da carga normal que chegou (de 0 a 1)
+     */
+    record CaravanArrived(String id, String em, java.util.Map<String, Double> carga) implements SimEvent {}
+
+    /** Houve assalto: {@code resultado} é {@code roubada} ou {@code perdida}. */
+    record CaravanRobbed(String id, String resultado) implements SimEvent {}
+
     /** Um objeto do cenário mudou de variante (a árvore brotou, foi cortada…). */
     record PropChanged(String key, String state) implements SimEvent {}
 
