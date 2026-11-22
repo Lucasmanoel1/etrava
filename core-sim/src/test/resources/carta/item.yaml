@@ -1,0 +1,9 @@
+
+# R3-06, só de teste: o documento da carta (o texto de verdade é do R6)
+- id: carta_cap1
+  name: Carta de Pedra-Mansa
+  description: "Papel dobrado, com o selo da taberna."
+  category: documento
+  weight: 0.05
+  value: 0
+  text: "Carta de Pedra-Mansa (teste)."
