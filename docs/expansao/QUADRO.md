@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 parado no portão visual ET-09** (2026-11-22). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 aberto** (2026-11-22). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -111,7 +111,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R2-05 | Quatro pessoas da cidade | feito | etrava-arte | voltou uma vez (Juna, caderno de Garran); vara_ferro e caderno no kit |
 | R2-06 | O mapa da fatia | feito | etrava-mapa | voltou duas vezes (espalhado); 44×32, pátio da escória; lugar debug (D-154) |
 | R2-07 | Capturas da fatia e a parada | feito | etrava-arte | 22 cenas; VT-03 brasa_rua 32/32 nas 2 rodadas (pior razão 1,78); bench 1173 / 1% 491 FPS, 25 chamadas; comando de debug `figura` |
-| R3-01 | Vocabulário das caravanas e a máquina | livre | etrava-codigo |  |
+| R3-01 | Vocabulário das caravanas e a máquina | em andamento | etrava-codigo | anda sozinho (arquivos de junção) |
 | R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |
 | R3-03 | A notícia viaja com gente | livre | etrava-codigo |  |
 | R3-04 | Pedágio e furar o pedágio | livre | etrava-codigo |  |

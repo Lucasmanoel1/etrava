@@ -1247,3 +1247,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   7. **Chão procedural:** escória e tijolo saem de `procedurais.py` (`piso_escoria`, `piso_tijolo`), não da textura da Dreamina; rampa `escoria_quente` só com cores existentes (0 cor nova). Tijolo de ~0,33 × 0,17 m (o cartão pedia 0,2 × 0,1: as juntas sumiam). A escória ainda é mais contrastada que o chão de Pedra-Mansa: o VT-03 do R2-07 decide.
   8. **Ferramentas sempre à mão:** `vara_ferro` (Juna) e `caderno` (Garran) entram no kit humano e em `SEMPRE_NA_MAO`; invalida o cache de render de toda a gente (o próximo `renderArt` completo refaz todos; Pedra-Mansa conferida igual, salvo ruído).
 - **Voltas:** R2-02 (contrafortes tampando a porta), R2-03 (forno morto não lia como forno), R2-04 (escória lia como asfalto; tijolo sem fiada), R2-05 (Juna lia como criança; caderno invisível), R2-06 (duas: espalhado). Créditos da Dreamina no R2 desde o R2-01: 0.
+
+## D-155 — ET-09 aprovado: a fatia de Brasa-Velha é a direção da arte em massa
+- **Data:** 2026-11-22
+- **Decisão:** o diretor aprovou a fatia ("ficou muito bom"). Os quatro pontos da parada vão para o R5, como sugerido: (1) escória com manchas menores e menos contraste; (2) marco alto (a Velha) esmaece só até ~0,6 quando cobre o jogador; (3) a casca da fundição em parede de tijolo em ruína, no lugar do enxaimel provisório; (4) luz do forno de todos mais larga à noite. Juna estreita e Dalva escura ficam como estão.
+- **Motivo:** nenhum dos quatro impede a leitura (VT-03 32/32); todos são trabalho de arte do R5.
+- **Alternativa descartada:** voltar os cartões do R2 antes de abrir o R3.

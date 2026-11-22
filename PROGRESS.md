@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R2 — Fatia de Brasa-Velha: concluído, parado no portão visual ET-09** (D-154). Sem a aprovação do diretor não há arte em massa (R5). Depois: R3 (caravanas) e R4 (companheira), quando você mandar continuar.
+- **Marco atual:** **R3 — Caravanas e economia: em andamento** (R2 fechado, ET-09 aprovado, D-155). Em andamento: R3-01 (vocabulário, sozinho). Depois: R3-02, R3-04, R3-07; R3-03, R3-06; R3-05.
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R2 (fatia de Brasa-Velha — portão visual ET-09)
