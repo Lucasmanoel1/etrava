@@ -83,6 +83,10 @@ public final class World implements WorldView {
     public Journey journey;
     /** NPC → conjunto de agenda ativo; ausente = o conjunto inicial do NPC. */
     public final Map<String, String> npcScheduleSet = new TreeMap<>();
+    /** Estado das caravanas (R3-01); ausente = ainda não saiu do primeiro extremo. Ordem estável. */
+    public final Map<String, CaravanState> caravans = new TreeMap<>();
+    /** Preço por lugar (R3-02): lugar → marca → fator. Ausente = 1. A camada global é {@link #priceMods}. */
+    public final Map<String, Map<String, Double>> priceModsLugar = new TreeMap<>();
 
     // ---- vida do personagem (M5): dinheiro, mochila, corpo, habilidades, fome
     public int money;
