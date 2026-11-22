@@ -1,4 +1,4 @@
-# PROVISÓRIO R2-06: o lugar de Brasa-Velha para a fatia. `known: debug` até o conteúdo dar
+# R2-06: arquivo para colocar em content/world/locations/brasa_velha.yaml (fora do commit: ConteudoRealTest.mundoDeHoje enumera os lugares). PROVISÓRIO: o lugar de Brasa-Velha para a fatia. `known: debug` até o conteúdo dar
 # ao jogador dois fatos que o revelem (regra das duas fontes); a região e a posição também são provisórias.
 - id: brasa_velha
   name: Brasa-Velha
