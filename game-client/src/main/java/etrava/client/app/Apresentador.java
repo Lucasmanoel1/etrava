@@ -54,10 +54,22 @@ public final class Apresentador {
     /** R1-07: a tela de viagem, criada na primeira vez e refeita se a interface do jogo for refeita. */
     private TelaViagem viagem;
 
+    /** R3-07: a última oferta de viagem, para reabrir o painel depois de esperar a caravana. */
+    private SimEvent.TravelOffered ultimaOferta;
+    private boolean reabrirOferta;
+
+    /** Abre o painel de viagem: destinos a pé e as caravanas que saem do lugar do jogador. */
+    public void ofertarViagem(SimEvent.TravelOffered o) {
+        var v = ctx.sim.view();
+        viagem().oferecer(TelaViagem.destinos(ctx.content, v.areaId(), o.exitSpot(), o.destinos()),
+                TelaViagem.caravanasDaqui(ctx.content, ctx.sim.stateWorld().caravans, v.clock(), lugarDoJogador()));
+    }
+
     public TelaViagem viagem() {
         var stage = ctx.ui.stage();
         if (viagem == null || viagem.stage() != stage) {
             viagem = new TelaViagem(ctx.hud.ui(), ctx.texts, stage, c -> ctx.sim.submit(c));
+            viagem.aoEsperar(() -> reabrirOferta = true);
             for (var raiz : viagem.raizes()) stage.addActor(raiz);
         }
         return viagem;
@@ -108,6 +120,8 @@ public final class Apresentador {
                     acoes.capturePrevious(ctx.sim.view());
                     if (t.interrupted()) showNotice("Algo interrompeu " + (t.slept() ? "o sono." : "a espera."));
                     if (t.slept()) acoes.autosave();
+                    if (reabrirOferta && ultimaOferta != null && !t.interrupted()) ofertarViagem(ultimaOferta); // R3-07: esperou a caravana
+                    reabrirOferta = false;
                 }
                 case SimEvent.AmbientLine l -> {
                     ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
@@ -205,8 +219,10 @@ public final class Apresentador {
                     lines.addAll(d.summary());
                     ctx.ui.showDeath(lines, saves);
                 }
-                case SimEvent.TravelOffered o -> viagem().oferecer(
-                        TelaViagem.destinos(ctx.content, ctx.sim.view().areaId(), o.exitSpot(), o.destinos()));
+                case SimEvent.TravelOffered o -> {
+                    ultimaOferta = o;
+                    ofertarViagem(o);
+                }
                 case SimEvent.TravelProgress p -> viagem().andar(p, ctx.sim.view().clock());
                 case SimEvent.TravelEnded f -> viagem().terminar(f.interrupted());
                 case SimEvent.CaravanDeparted c -> {
