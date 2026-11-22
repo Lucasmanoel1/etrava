@@ -22,3 +22,7 @@
 - id: ilha
   map: a.tmj
   location: ilha
+# Regra 3: lugar de console (known: debug) isolado nao acusa.
+- id: ilha_debug
+  map: a.tmj
+  location: ilha_debug

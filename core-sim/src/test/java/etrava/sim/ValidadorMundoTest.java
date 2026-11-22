@@ -49,6 +49,7 @@ class ValidadorMundoTest {
         tem("world/routes.yaml", "o mundo não é conexo: [ilha]");
         assertFalse(todos.contains("conexo: [aldeia") || todos.contains("[vilarejo"),
                 "só a ilha está solta:\n" + todos);
+        assertFalse(todos.contains("ilha_debug"), "lugar debug isolado não acusa:\n" + todos);
     }
 
     @Test

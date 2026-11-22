@@ -1,0 +1,14 @@
+# R2-06: entrada de área para colar no fim de content/areas/areas.yaml (arquivo de junção).
+# `location:` é obrigatório desde o R1-12 (o cartão previa sem); aponta para o lugar provisório
+# content/world/locations/brasa_velha.yaml (known: debug). Sem `exits`: a viagem é do R1 e
+# da estrada ainda não há saída. Para a fatia, chega-se pelo console: `area brasa_velha`.
+# Música e ambiente provisórios.
+- id: brasa_velha
+  name: Brasa-Velha
+  place: Brasa-Velha
+  location: brasa_velha
+  map: brasa_velha.tmj
+  mapPos: [0.60, 0.25]
+  music: musica.estrada
+  ambience: amb.vila
+  wakeAt: brasa_velha/rua

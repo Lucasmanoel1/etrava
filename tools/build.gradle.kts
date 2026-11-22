@@ -245,3 +245,14 @@ tasks.register<JavaExec>("lutas") {
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// R2-06
+tasks.register<JavaExec>("generateBrasaVelha") {
+    group = "assets"
+    description = "Gera o mapa da fatia de Brasa-Velha (content/areas/brasa_velha.tmj). Sobrescreve o arquivo."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateBrasaVelha")
+    args(rootProject.file("content/areas/brasa_velha.tmj").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
