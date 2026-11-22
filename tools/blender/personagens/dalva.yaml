@@ -1,0 +1,27 @@
+# Dalva, ferreira nova do segundo turno do forno (camada B). Nome provisório (NARRATIVA §7).
+# Alta e magra, trança, lenço no pescoço, luvas grossas até o cotovelo, avental de couro longo, martelo.
+tipo: personagem
+id: dalva
+manifesto: {id: personagem.dalva, papel: comum}
+ficha:
+  idade: 23
+  oficio: ferreira
+  traco: trança + lenço no pescoço + luvas grossas + avental longo + martelo curto
+  postura: ereta, impaciente, balança o martelo
+  trabalho: trabalhar_martelo
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.15, fps: 9.5, balanco: 1.2}
+corpo: {altura: 1.72, corpo: medio, sexo: f, bracos: 1.2, cabeca: 1.2}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
+  - {peca: manga_baixo, rampa: couro}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.26}
+  - {peca: cabelo, rampa: cabelo_ruivo, estilo: tranca}
+  - {peca: lenco_pescoco, rampa: tecido_vermelho}
+  - {peca: avental, rampa: couro, comprimento: longo}
+ferramenta: {mao_d: martelo}

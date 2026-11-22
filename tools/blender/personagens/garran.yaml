@@ -1,0 +1,29 @@
+# Garran, o Meia-Conta, chefe dos cobradores da Rota (camada A). Nome provisório (NARRATIVA §7).
+# Alto e magro, casaco comprido cinza-chumbo, chapéu de aba, caderno na mão: anota tudo.
+tipo: personagem
+id: garran
+manifesto: {id: personagem.garran, papel: comum}
+ficha:
+  idade: 48
+  oficio: chefe dos cobradores
+  traco: casaco longo + chapéu de aba + caderno de couro na mão + lenço azul no pescoço
+  postura: ereta, queixo erguido, olha por cima de quem fala
+  trabalho: nenhum   # anotar = parado
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8.5, balanco: 0.6}
+corpo: {altura: 1.82, corpo: magro, cabeca: 1.15}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
+  - {peca: casaco, rampa: tecido_cinza}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.30}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: chapeu_aba, rampa: quase_preto}
+  - {peca: lenco_pescoco, rampa: tecido_azul}
+  - {peca: cinto, rampa: couro}
+  - {peca: bolsa, rampa: couro}
+ferramenta: {mao_e: livro}

@@ -2026,6 +2026,47 @@
   scale: 2
   source: "Blender (tools/blender/personagens/curandeira.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.dalva"
+  type: "spritesheet"
+  file: "arte/personagens/dalva.png"
+  meta: "arte/personagens/dalva.json"
+  frame:
+  - 64
+  - 73
+  anchor:
+  - 32.0
+  - 69.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.5
+      stride: 1.1635
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_martelo:
+      start: 23
+      frames: 8
+      fps: 8.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/dalva.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.estranho"
   type: "spritesheet"
   file: "arte/personagens/estranho.png"
@@ -2190,6 +2231,43 @@
   scale: 2
   source: "Blender (tools/blender/personagens/firmino.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.garran"
+  type: "spritesheet"
+  file: "arte/personagens/garran.png"
+  meta: "arte/personagens/garran.json"
+  frame:
+  - 46
+  - 67
+  anchor:
+  - 23.0
+  - 63.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.5
+      stride: 1.0706
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/garran.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.gil"
   type: "spritesheet"
   file: "arte/personagens/gil.png"
@@ -2230,6 +2308,84 @@
   role: "comum"
   scale: 2
   source: "Blender (tools/blender/personagens/gil.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.ilda"
+  type: "spritesheet"
+  file: "arte/personagens/ilda.png"
+  meta: "arte/personagens/ilda.json"
+  frame:
+  - 48
+  - 60
+  anchor:
+  - 24.0
+  - 54.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.5
+      stride: 0.8718
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_bancada:
+      start: 23
+      frames: 8
+      fps: 7.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/ilda.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.juna_calder"
+  type: "spritesheet"
+  file: "arte/personagens/juna_calder.png"
+  meta: "arte/personagens/juna_calder.json"
+  frame:
+  - 64
+  - 67
+  anchor:
+  - 32.0
+  - 62.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.77
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/juna_calder.yaml) + pixelizador"
   license: "proprio"
 - id: "personagem.lauro"
   type: "spritesheet"
