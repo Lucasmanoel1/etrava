@@ -14,6 +14,9 @@ public sealed interface Effect {
 
     record AddVar(String name, double value) implements Effect {}
 
+    /** Grava na variável o dia de hoje mais {@code plusDays} (R3-04: "pago até daqui a D dias"). */
+    record SetVarDay(String name, int plusDays) implements Effect {}
+
     /**
      * Alguém passa a conhecer um fato.
      *

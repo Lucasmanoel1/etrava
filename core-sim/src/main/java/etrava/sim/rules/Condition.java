@@ -22,6 +22,12 @@ public sealed interface Condition {
     /** Variável numérica dentro de [min, max]; limites ausentes não restringem. */
     record Var(String name, Double min, Double max) implements Condition {}
 
+    /**
+     * A variável guarda um dia que ainda vale: {@code var(name) >= dia de hoje + offset} (R3-04: pedágio
+     * pago até o dia X). Variável ausente vale 0, então nunca passa.
+     */
+    record VarDay(String name, int offset) implements Condition {}
+
     /** Alguém ("player" ou um NPC) conhece o fato, em qualquer versão. */
     record Knows(String who, String fact) implements Condition {}
 
