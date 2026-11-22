@@ -15,8 +15,15 @@ import java.util.Map;
  *
  * @param major arco maior (A1–A3): precisa de um trecho garantido no epílogo
  * @param start estágio em que o arco começa, no início do jogo
+ * @param presence presença: gente grande que o jogador não vê (ARQUITETURA §6); nulo = arco comum
  */
-public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages) {
+public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages,
+        Presence presence) {
+
+    /** @param nome quem é a presença; @param ids NPCs que agem em nome dela e que não podem falar nem ser vistos */
+    public record Presence(String nome, List<String> ids) {
+        public List<String> idList() { return ids != null ? ids : List.of(); }
+    }
 
     public static final List<String> OUTCOMES = List.of("leve", "ambiguo", "tragico", "neutro");
 
@@ -61,7 +68,14 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
         }
         if (stages.isEmpty()) throw new IllegalArgumentException("arco '" + id + "' sem estágios");
         return new ArcDef(id, text(root, "name"), root.path("major").asBoolean(false),
-                required(root, "start", "arco " + id), stages);
+                required(root, "start", "arco " + id), stages, presence(root.get("presence")));
+    }
+
+    private static Presence presence(JsonNode n) {
+        if (n == null || n.isNull()) return null;
+        List<String> ids = new ArrayList<>();
+        for (JsonNode i : n.path("ids")) ids.add(i.asText());
+        return new Presence(text(n, "nome"), ids);
     }
 
     private static Timeout timeout(JsonNode n, String where) {
