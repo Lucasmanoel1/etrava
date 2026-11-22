@@ -3100,6 +3100,27 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_forno_morto"
+  type: "sprite"
+  file: "arte/construcoes/bv_forno_morto.png"
+  anchor:
+  - 170.0
+  - 168.0
+  meta: "arte/construcoes/bv_forno_morto.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_velha"
+  type: "sprite"
+  file: "arte/construcoes/bv_velha.png"
+  anchor:
+  - 122.0
+  - 521.0
+  meta: "arte/construcoes/bv_velha.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_velha.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.caixote"
   type: "sprite"
   file: "arte/objetos/caixote.png"
