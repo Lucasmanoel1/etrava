@@ -1,0 +1,6 @@
+# Ato de furar o pedágio (R3-04). Quem viu pesa mais que quem ouviu; o fato espalha como rumor.
+- id: furou_pedagio
+  name: Furou o pedágio
+  fact: jogador_furou_pedagio
+  witness: -20
+  hearsay: -8

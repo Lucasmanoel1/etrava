@@ -1,0 +1,38 @@
+
+# Áreas só de teste do pedágio (R3-04, PedagioTest); reaproveitam mapas existentes.
+# O PedagioTest acrescenta este trecho ao fim da cópia de areas/areas.yaml.
+# A cancela: duas saídas de viagem na mesma beira de estrada.
+#   estrada_norte = a passagem normal: só abre com o pedágio pago (var pedagio_pago_ate_dia >= dia de hoje);
+#   estrada_sul   = o mato: só abre de noite, para quem avisou que ia dar a volta (flag pedagio_furando).
+- id: pedagio_teste
+  name: A cancela do pedágio (teste)
+  place: Cancela
+  location: cancela_teste
+  map: estrada.tmj
+  exits:
+    - {spot: saida_vila, to: vila, spawn: estrada}
+    - spot: estrada_norte
+      travel: true
+      when: {varDay: {name: pedagio_pago_ate_dia}}
+    - spot: estrada_sul
+      travel: true
+      when:
+        all:
+          - {flag: pedagio_furando}
+          - {time: {hourFrom: 20, hourTo: 5}}
+
+# Onde o perigo do mato põe o jogador.
+- id: trecho_mato_teste
+  name: O mato da cancela (teste)
+  map: estrada.tmj
+  exits:
+    - {spot: estrada_norte, travel: true}
+    - {spot: estrada_sul, travel: true}
+
+# O outro lado da cancela, conhecido desde o início.
+- id: alem_casa
+  name: Além da cancela
+  place: Além da cancela
+  location: alem_teste
+  map: curandeira.tmj
+  interior: true

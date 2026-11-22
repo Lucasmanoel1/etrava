@@ -1,0 +1,8 @@
+# Fato do ato de furar o pedágio (R3-04): quem viu conta; vira rumor local.
+- id: jogador_furou_pedagio
+  layer: V0
+  truth: true
+  spread: local
+  tags: [jogador, pedagio]
+  versions:
+    - {id: base, text: "Alguém deu a volta na cancela de noite, pelo mato, sem pagar."}

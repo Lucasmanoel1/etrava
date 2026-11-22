@@ -1,0 +1,33 @@
+# O cobrador da cancela (R3-04). Modelo do pedágio: pagar = take + setVarDay; a saída confere com varDay.
+id: zz_cobrador
+start:
+  - {when: {varDay: {name: pedagio_pago_ate_dia}}, goto: livre}
+  - {goto: oi}
+nodes:
+  oi:
+    text: "Cinco moedas. Três dias de estrada livre; o que acontece nela depois não é conta minha."
+    choices:
+      - text: "Pago."
+        when: {has: {money: 5}}
+        effects:
+          - {take: {money: 5}}
+          - {setVarDay: {name: pedagio_pago_ate_dia, plusDays: 3}}
+        goto: pago
+      - text: "Hoje não tenho isso."
+        when: {not: {has: {money: 5}}}
+        goto: sem
+      - text: "Eu dou a volta pelo mato."
+        when: {time: {hourFrom: 20, hourTo: 5}}
+        effects:
+          - {setFlag: pedagio_furando}
+          - {deed: furou_pedagio}
+        goto: mato
+      - {text: "Deixa para lá."}
+  pago:
+    text: "Pode ir. Guarde a ficha: o outro cobrador confere."
+  sem:
+    text: "Então a cancela fica onde está. Ninguém passa de graça, nem eu."
+  mato:
+    text: "Eu ouvi você falar. O mato não cobra imposto, mas cobra de outro jeito."
+  livre:
+    text: "Já está pago. Passe antes que eu mude de ideia."

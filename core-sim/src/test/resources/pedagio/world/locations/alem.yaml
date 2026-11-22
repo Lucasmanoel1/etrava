@@ -1,0 +1,13 @@
+# Lugares só de teste do pedágio (R3-04): a cancela e o que há depois dela.
+- id: cancela_teste
+  name: A cancela
+  region: ferrugem_interior
+  mapPos: [0.7, 0.6]
+  comarca: remota
+  known: start
+- id: alem_teste
+  name: Além da cancela
+  region: ferrugem_interior
+  mapPos: [0.8, 0.5]
+  comarca: remota
+  known: start
