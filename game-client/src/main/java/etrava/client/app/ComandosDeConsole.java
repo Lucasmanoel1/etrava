@@ -88,7 +88,10 @@ public final class ComandosDeConsole {
                     var state = v.arcs().get(def.id());
                     String outcome = ctx.sim.arcOutcome(def.id());
                     sb.append(def.id()).append(": ").append(state.stage()).append(outcome != null
-                            ? " (desfecho " + outcome + ")" : " (prazo: " + stamp.format(state.deadline()) + ")").append("\n");
+                            ? " (desfecho " + outcome + ")"
+                            : state.deadline() == -2 ? " (espera o jogador ouvir falar)" // ritmo Explorador, R1-10
+                            : state.deadline() < 0 ? " (sem prazo)"
+                            : " (prazo: " + stamp.format(state.deadline()) + ")").append("\n");
                 }
                 return sb.length() == 0 ? "nenhum arco" : sb.toString().trim();
             }

@@ -1,0 +1,13 @@
+# Regra 8: a presença `torek` é sujeito de um `learn` com certeza `witnessed`.
+id: motor
+name: O motor
+start: inicio
+presence: {nome: Torek Vann, ids: [torek]}
+stages:
+  inicio:
+    onEnter:
+      - {learn: {who: torek, fact: f_vilarejo, certainty: witnessed}}
+    timeout: {after: {days: 1}, to: fim}
+  fim:
+    terminal: true
+    outcome: leve

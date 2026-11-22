@@ -1,0 +1,7 @@
+# Regra 8: presença que tem diálogo.
+id: torek
+name: Torek
+sprite: s
+dialogue: d_torek
+schedule:
+  - {from: "00:00", to: "23:59", do: ficar, at: aldeia/centro}

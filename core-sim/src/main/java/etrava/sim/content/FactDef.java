@@ -15,7 +15,8 @@ import java.util.Map;
 public record FactDef(String id, String layer, String truth, List<String> tags, String spread,
         List<Version> versions, Map<String, String> interpretations) {
 
-    public record Version(String id, String text) {}
+    /** @param hint só em fato V2 (ARQUITETURA §4.1): uma coisa vista ou dita que não nomeia o que é */
+    public record Version(String id, String text, boolean hint) {}
 
     public static final List<String> LAYERS = List.of("V0", "V1", "V2", "V3");
 

@@ -1,0 +1,8 @@
+# Regra 6: `scheduleStart` que não existe.
+id: bento
+name: Bento
+sprite: s
+dialogue: d_bento
+scheduleStart: noite_que_nao_existe
+schedule:
+  - {from: "00:00", to: "23:59", do: ficar, at: aldeia/centro}

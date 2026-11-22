@@ -1,0 +1,8 @@
+id: d_torek
+start:
+  - {goto: oi}
+nodes:
+  oi:
+    # Regra 8: Torek fala.
+    speaker: torek
+    text: "Eu falo."

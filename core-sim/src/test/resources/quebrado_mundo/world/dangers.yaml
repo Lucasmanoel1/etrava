@@ -1,0 +1,6 @@
+# Regra 5: encontro e área que não existem.
+- id: perigo_ruim
+  perHour: 0.1
+  nightFactor: 1.0
+  encounters: [encontro_fantasma]
+  place: area_do_perigo_fantasma

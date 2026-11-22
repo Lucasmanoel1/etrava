@@ -1,0 +1,12 @@
+id: d_bento
+start:
+  - {goto: oi}
+nodes:
+  oi:
+    text: "Oi."
+    effects:
+      # Regra 6: Bento não tem o conjunto `noturno`.
+      - {npcSchedule: {npc: bento, set: noturno}}
+      - {learn: {who: player, fact: f_vilarejo, certainty: claim}}
+      # Regra 7: fato V1 com o capítulo I limitado a V0.
+      - {learn: {who: player, fact: f_pista_errada, certainty: claim}}

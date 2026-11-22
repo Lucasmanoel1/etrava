@@ -42,8 +42,8 @@ import java.util.TreeSet;
  * desfecho (RF-141) e epílogo sem texto garantido para os arcos maiores (RF-163).
  */
 final class NarrativeValidator {
-    /** Camada mais funda que o jogador pode alcançar no Capítulo I (PRD 8.2): V1, e só como pista. */
-    private static final int MAX_LAYER_CHAPTER_1 = 1;
+    /** Sem declarar o capítulo I em chapters.yaml: camada mais funda que o jogador alcança (PRD 8.2): V1, só como pista. */
+    private static final int DEFAULT_MAX_LAYER_CHAPTER_1 = 1;
     private static final int MIN_EPILOGUE_FRAGMENTS = 15;
     private static final List<String> IMPERATIVES =
             List.of("Vá ", "Vai ", "Fale ", "Procure ", "Encontre ", "Volte ", "Leve ", "Descubra ", "Investigue ");
@@ -57,11 +57,35 @@ final class NarrativeValidator {
     private final Map<String, Set<String>> requiredBy = new LinkedHashMap<>();
     /** O epílogo só descreve o que houve: o que ele consulta não é ramificação a destravar. */
     private boolean trackRequirements = true;
+    /** Camada mais funda que o caderno do jogador alcança no Capítulo I (chapters.yaml, ARQUITETURA §4.1). */
+    private final int maxLayerChapter1;
+    /** O Capítulo I aceita V1 como {@code verified}? (Só se chapters.yaml disser {@code v1: verified}.) */
+    private final boolean v1VerifiedChapter1;
+    /** NPC de presença (arco com {@code presence}) → arco que o declara. */
+    private final Map<String, String> presencas = new LinkedHashMap<>();
 
     private NarrativeValidator(ContentDb db, List<String> errors, List<String> warnings) {
         this.db = db;
         this.errors = errors;
         this.warnings = warnings;
+        etrava.sim.content.ChapterDef cap1 = db.chapters().get(etrava.sim.content.ChapterDef.CAP1);
+        int max = DEFAULT_MAX_LAYER_CHAPTER_1;
+        boolean verified = false;
+        if (cap1 != null && cap1.layers() != null) {
+            if (cap1.layers().hasNonNull("max")) {
+                max = FactDef.LAYERS.indexOf(cap1.layers().get("max").asText());
+                if (max < 0) {
+                    errors.add("chapters.yaml: capítulo 'cap1': camada máxima inválida '"
+                            + cap1.layers().get("max").asText() + "' (use V0 a V3)");
+                    max = DEFAULT_MAX_LAYER_CHAPTER_1;
+                }
+            }
+            verified = "verified".equals(cap1.layers().path("v1").asText());
+        }
+        this.maxLayerChapter1 = max;
+        this.v1VerifiedChapter1 = verified;
+        for (ArcDef a : db.arcs().values())
+            if (a.presence() != null) for (String id : a.presence().idList()) presencas.putIfAbsent(id, a.id());
     }
 
     static void validate(ContentDb db, List<String> errors, List<String> warnings) {
@@ -79,6 +103,8 @@ final class NarrativeValidator {
         }
         v.epilogue();
         v.redundancy();
+        v.presencas();
+        v.mundo();
     }
 
     private void deeds() {
@@ -200,6 +226,9 @@ final class NarrativeValidator {
             Set<String> seen = new HashSet<>();
             for (FactDef.Version v : f.versionList()) {
                 if (v.id() == null || !seen.add(v.id())) errors.add(where + " com versão repetida ou sem id");
+                if (v.hint() && f.layerIndex() != 2)
+                    errors.add(where + ": a versão '" + v.id() + "' tem 'hint', que só vale em fato de camada V2 (o fato é "
+                            + f.layer() + ")");
                 if (v.text() == null || v.text().isBlank()) errors.add(where + " com versão sem texto");
                 else for (String imp : IMPERATIVES) {
                     if (v.text().startsWith(imp))
@@ -223,6 +252,10 @@ final class NarrativeValidator {
                     errors.add(file + ": tipo de relação inválido '" + r.kind() + "' (use "
                             + String.join(", ", NpcDef.RELATION_KINDS) + ")");
             }
+            if (npc.scheduleStart() != null && !NpcDef.DEFAULT_SCHEDULE.equals(npc.scheduleStart())
+                    && !npc.scheduleSets().containsKey(npc.scheduleStart()))
+                errors.add(file + ": 'scheduleStart' aponta para um conjunto de agenda que não existe '"
+                        + npc.scheduleStart() + "' (há " + npc.scheduleSets().keySet() + ")");
             for (NpcDef.Block b : npc.blocks()) {
                 if (!b.conditional()) continue;
                 try {
@@ -363,7 +396,21 @@ final class NarrativeValidator {
     private void effects(String file, String where, List<Effect> effects, String source) {
         for (Effect e : effects) {
             switch (e) {
+                case Effect.NpcSchedule ns -> {
+                    if (!ns.npc().equals("npc")) {
+                        npc(file, where, ns.npc());
+                        NpcDef alvo = db.npcs().get(ns.npc());
+                        if (alvo != null && !NpcDef.DEFAULT_SCHEDULE.equals(ns.set())
+                                && !alvo.scheduleSets().containsKey(ns.set()))
+                            errors.add(file + ": " + where + ": npcSchedule: '" + ns.npc()
+                                    + "' não tem o conjunto de agenda '" + ns.set() + "' (há "
+                                    + alvo.scheduleSets().keySet() + ")");
+                    }
+                }
                 case Effect.Learn l -> {
+                    if (presencas.containsKey(l.who()) && "witnessed".equals(l.certainty()))
+                        errors.add(file + ": " + where + ": '" + l.who() + "' é presença do arco '"
+                                + presencas.get(l.who()) + "' e não pode ser sujeito de 'learn' com certeza 'witnessed'");
                     if (!KnowledgeEntry.CERTAINTIES.contains(l.certainty()))
                         errors.add(file + ": " + where + ": grau de certeza inválido '" + l.certainty() + "'");
                     if (!fact(file + ": " + where, l.fact(), l.version())) continue;
@@ -427,10 +474,10 @@ final class NarrativeValidator {
     /** O jogador não pode receber V2/V3 no Capítulo I, nem V1 como coisa certa (PRD 8.2). */
     private void layer(String where, String factId, String certainty) {
         FactDef f = db.facts().get(factId);
-        if (f.layerIndex() > MAX_LAYER_CHAPTER_1)
+        if (f.layerIndex() > maxLayerChapter1)
             errors.add(where + ": fato '" + factId + "' é de camada " + f.layer()
                     + " e não pode chegar ao jogador no Capítulo I");
-        else if (f.layerIndex() == 1 && certainty.equals("verified"))
+        else if (f.layerIndex() == 1 && certainty.equals("verified") && !v1VerifiedChapter1)
             errors.add(where + ": fato '" + factId + "' é de camada V1 e só pode aparecer como pista, nunca como 'verified'");
     }
 
@@ -660,6 +707,30 @@ final class NarrativeValidator {
         };
     }
 
+    /** Arco com {@code presence}: os ids não falam (diálogo, fala de conversa ambiente). O {@code learn} fica em effects(). */
+    private void presencas() {
+        for (ArcDef a : db.arcs().values()) {
+            if (a.presence() == null) continue;
+            String file = db.arcFile(a.id()), arc = "arco '" + a.id() + "' (presença '" + a.presence().nome() + "')";
+            for (String id : a.presence().idList()) {
+                NpcDef npc = db.npcs().get(id);
+                if (npc == null) errors.add(file + ": " + arc + ": NPC inexistente '" + id + "'");
+                else if (npc.dialogue() != null)
+                    errors.add(file + ": " + arc + ": '" + id + "' tem diálogo ('" + npc.dialogue()
+                            + "'), mas uma presença não fala com o jogador");
+                for (DialogueDef d : db.dialogues().values())
+                    for (DialogueDef.Node n : d.nodes().values())
+                        if (id.equals(n.speaker()))
+                            errors.add("dialogues/" + d.id() + ".yaml: nó '" + n.id() + "': '" + id
+                                    + "' fala, mas é presença do arco '" + a.id() + "'");
+                for (AmbientDef amb : db.ambients().values())
+                    if (amb.participants().contains(id))
+                        errors.add(db.ambientFile(amb.id()) + ": conversa '" + amb.id() + "': '" + id
+                                + "' fala, mas é presença do arco '" + a.id() + "'");
+            }
+        }
+    }
+
     private void npc(String file, String where, String id) {
         if (!db.npcs().containsKey(id)) errors.add(file + ": " + where + ": NPC inexistente '" + id + "'");
     }
@@ -673,5 +744,108 @@ final class NarrativeValidator {
                         + " mas o jogador só tem " + sources.size() + " fonte(s) para ele " + sources
                         + "; são exigidas 2 (RF-123)");
         }
+    }
+
+    /** Mundo: áreas, lugares, regiões, rotas, perigos (ARQUITETURA §2.6). */
+    private void mundo() {
+        String areasFile = "areas/areas.yaml", lugares = "world/locations.yaml", rotas = "world/routes.yaml";
+        for (ContentDb.AreaEntry e : db.areaEntries().values()) {
+            String where = "área '" + e.id() + "'";
+            if (e.location() == null || e.location().isBlank())
+                errors.add(areasFile + ": " + where + " não tem 'location' (todo mapa pertence a um lugar)");
+            else if (!db.locations().containsKey(e.location()))
+                errors.add(areasFile + ": " + where + ": lugar inexistente '" + e.location() + "' (ver world/locations.yaml)");
+        }
+        for (etrava.sim.content.LocationDef l : db.locations().values()) {
+            String where = "lugar '" + l.id() + "'";
+            if (l.region() == null || l.region().isBlank())
+                errors.add(lugares + ": " + where + " não tem região ('region')");
+            else if (!db.regions().containsKey(l.region()))
+                errors.add(lugares + ": " + where + ": região inexistente '" + l.region() + "' (ver world/regions.yaml)");
+        }
+        for (etrava.sim.content.RouteDef r : db.routes().values()) {
+            String rota = "rota '" + r.id() + "'";
+            if (r.legList().isEmpty()) errors.add(rotas + ": " + rota + " não tem nenhum trecho ('legs')");
+            String anterior = null;
+            int n = 0;
+            for (etrava.sim.content.RouteDef.Leg leg : r.legList()) {
+                String where = rota + ", trecho " + (++n);
+                place(rotas, where + " (from)", leg.from());
+                place(rotas, where + " (to)", leg.to());
+                // o trecho parte de uma saída de viagem, ou de onde o anterior chegou
+                if (!java.util.Objects.equals(leg.from(), anterior) && !travelExit(leg.from()))
+                    errors.add(rotas + ": " + where + ": '" + leg.from()
+                            + "' não é uma saída de viagem ('travel: true' em areas/areas.yaml) nem o fim do trecho anterior");
+                if (leg.hours() <= 0) errors.add(rotas + ": " + where + ": duração ('hours') precisa ser maior que 0");
+                if (leg.danger() != null && !db.dangers().containsKey(leg.danger()))
+                    errors.add(rotas + ": " + where + ": perigo inexistente '" + leg.danger() + "' (ver world/dangers.yaml)");
+                anterior = leg.to();
+            }
+        }
+        conexo();
+        for (etrava.sim.content.DangerDef d : db.dangers().values()) {
+            String where = "perigo '" + d.id() + "'";
+            if (d.encounterList().isEmpty()) errors.add("world/dangers.yaml: " + where + " não aponta nenhum encontro");
+            for (String enc : d.encounterList())
+                if (!db.encounters().containsKey(enc))
+                    errors.add("world/dangers.yaml: " + where + ": encontro inexistente '" + enc + "' (ver encounters.yaml)");
+            if (d.place() == null || db.area(d.place()) == null)
+                errors.add("world/dangers.yaml: " + where + ": área inexistente '" + d.place() + "' ('place')");
+        }
+        for (etrava.sim.content.LocationDef l : db.locations().values()) {
+            if (l.start()) continue;
+            int melhor = 0;
+            for (String f : l.knownFacts()) melhor = Math.max(melhor, playerSources.getOrDefault(f, Set.of()).size());
+            if (melhor < 2)
+                errors.add(lugares + ": lugar '" + l.id() + "' não é 'start' e o jogador só tem " + melhor
+                        + " fonte(s) para saber dele (fatos " + l.knownFacts() + "); são exigidas 2 (RF-123)");
+        }
+    }
+
+    /** O ponto é uma saída de viagem da sua área? ({@code area/ponto}) */
+    private boolean travelExit(String at) {
+        String area = areaDe(at);
+        ContentDb.AreaEntry entry = area == null ? null : db.areaEntry(area);
+        if (entry == null) return false;
+        String spot = at.substring(at.indexOf('/') + 1);
+        return entry.exitList().stream().anyMatch(x -> x.travel() && spot.equals(x.spot()));
+    }
+
+    /** Lugares com área ligados entre si por saída a pé ou por rota formam um só mundo. */
+    private void conexo() {
+        Map<String, Set<String>> viz = new java.util.TreeMap<>();
+        for (ContentDb.AreaEntry e : db.areaEntries().values())
+            if (e.location() != null && db.locations().containsKey(e.location()))
+                viz.computeIfAbsent(e.location(), k -> new TreeSet<>());
+        for (ContentDb.AreaEntry e : db.areaEntries().values()) {
+            for (ContentDb.Exit x : e.exitList()) if (!x.travel()) liga(viz, e.id(), x.to());
+        }
+        for (etrava.sim.content.RouteDef r : db.routes().values())
+            for (etrava.sim.content.RouteDef.Leg l : r.legList()) liga(viz, areaDe(l.from()), areaDe(l.to()));
+        if (viz.size() < 2) return;
+        Set<String> visto = new TreeSet<>();
+        Deque<String> fila = new ArrayDeque<>(List.of(viz.keySet().iterator().next()));
+        while (!fila.isEmpty()) {
+            String l = fila.poll();
+            if (visto.add(l)) fila.addAll(viz.get(l));
+        }
+        Set<String> fora = new TreeSet<>(viz.keySet());
+        fora.removeAll(visto);
+        if (!fora.isEmpty())
+            errors.add("world/routes.yaml: o mundo não é conexo: " + fora + " não se liga(m) por saída nem por rota a "
+                    + visto);
+    }
+
+    private void liga(Map<String, Set<String>> viz, String areaA, String areaB) {
+        ContentDb.AreaEntry a = areaA == null ? null : db.areaEntry(areaA), b = areaB == null ? null : db.areaEntry(areaB);
+        if (a == null || b == null || a.location() == null || b.location() == null
+                || !viz.containsKey(a.location()) || !viz.containsKey(b.location())) return;
+        viz.get(a.location()).add(b.location());
+        viz.get(b.location()).add(a.location());
+    }
+
+    private static String areaDe(String at) {
+        int slash = at == null ? -1 : at.indexOf('/');
+        return slash <= 0 ? null : at.substring(0, slash);
     }
 }

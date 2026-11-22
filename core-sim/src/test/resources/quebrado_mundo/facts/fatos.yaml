@@ -1,0 +1,13 @@
+- id: f_vilarejo
+  layer: V0
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Há um vilarejo depois da aldeia."}
+# Regra 7: `hint` numa versão de fato que não é V2.
+- id: f_pista_errada
+  layer: V1
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Alguém mexeu na ponte.", hint: true}

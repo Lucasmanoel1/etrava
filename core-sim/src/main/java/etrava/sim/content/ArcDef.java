@@ -17,8 +17,15 @@ import java.util.Map;
  * @param start estágio em que o arco começa, no início do jogo
  * @param kind  {@value #PESSOAL} (padrão) ou {@value #MUNDO}: no ritmo Explorador, o prazo de um arco
  *              pessoal espera o jogador ouvir falar dele; o de mundo corre como no Normal (R1-10)
+ * @param presence presença: gente grande que o jogador não vê (ARQUITETURA §6); nulo = arco comum
  */
-public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages, String kind) {
+public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages,
+        String kind, Presence presence) {
+
+    /** @param nome quem é a presença; @param ids NPCs que agem em nome dela e que não podem falar nem ser vistos */
+    public record Presence(String nome, List<String> ids) {
+        public List<String> idList() { return ids != null ? ids : List.of(); }
+    }
 
     public static final List<String> OUTCOMES = List.of("leve", "ambiguo", "tragico", "neutro");
     public static final String PESSOAL = "pessoal", MUNDO = "mundo";
@@ -71,7 +78,14 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
         if (!kind.equals(PESSOAL) && !kind.equals(MUNDO))
             throw new IllegalArgumentException("arco '" + id + "': kind '" + kind + "' (use pessoal ou mundo)");
         return new ArcDef(id, text(root, "name"), root.path("major").asBoolean(false),
-                required(root, "start", "arco " + id), stages, kind);
+                required(root, "start", "arco " + id), stages, kind, presence(root.get("presence")));
+    }
+
+    private static Presence presence(JsonNode n) {
+        if (n == null || n.isNull()) return null;
+        List<String> ids = new ArrayList<>();
+        for (JsonNode i : n.path("ids")) ids.add(i.asText());
+        return new Presence(text(n, "nome"), ids);
     }
 
     private static Timeout timeout(JsonNode n, String where) {
