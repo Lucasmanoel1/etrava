@@ -90,7 +90,11 @@ public final class Combat {
     // ---------------------------------------------------------------- números do personagem
 
     public double maxHealth() { return BASE_HEALTH + PER_VIGOR * economy.skill(Economy.VIGOR); }
-    public double maxStamina() { return BASE_STAMINA + PER_VIGOR * economy.skill(Economy.VIGOR); }
+    /** Fôlego máximo; exausto da estrada (R1-05), cai {@code exhaustedStaminaCut} até dormir. */
+    public double maxStamina() {
+        double max = BASE_STAMINA + PER_VIGOR * economy.skill(Economy.VIGOR);
+        return world.flag(etrava.sim.travel.Viagem.EXAUSTO) ? max * (1 - content.travel().exhaustedStaminaCut()) : max;
+    }
 
     private double luta() { return economy.skill(FIGHTING); }
 

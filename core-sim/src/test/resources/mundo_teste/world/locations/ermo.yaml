@@ -1,0 +1,7 @@
+# Lugar só de teste (R1-05, ViagemTest): conhecido desde o início.
+- id: ermo
+  name: O ermo
+  region: ferrugem_interior
+  mapPos: [0.6, 0.8]
+  comarca: remota
+  known: start

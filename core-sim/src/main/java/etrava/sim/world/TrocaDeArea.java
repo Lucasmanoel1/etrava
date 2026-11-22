@@ -9,6 +9,7 @@ import etrava.sim.content.ContentDb;
 import etrava.sim.nav.NavGrid;
 import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.story.Story;
+import etrava.sim.travel.Viagem;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -105,6 +106,12 @@ public final class TrocaDeArea {
             if (!world.player.path.isEmpty() && (!world.hasDestination
                     || Math.hypot(p.x() - world.destinationX, p.y() - world.destinationY) > Simulation.EXIT_RANGE * 2)) continue;
             if (!story.test(exit.condition(), null)) continue; // fechada por enquanto
+            if (exit.travel()) { // saída de viagem: oferece os destinos e não troca de área (M6)
+                apoio.stopPlayer();
+                events.add(new SimEvent.TravelOffered(exit.spot(),
+                        Viagem.destinos(content, world, story, area.id(), exit.spot())));
+                return;
+            }
             if (enterArea(exit.to(), exit.spawn(), events)) return;
         }
     }

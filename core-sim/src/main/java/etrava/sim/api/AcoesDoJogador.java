@@ -132,6 +132,7 @@ final class AcoesDoJogador {
                 long wake = day * SLEEP_UNTIL_HOUR / 24;
                 long delta = Math.floorMod(wake - from % day, day);
                 boolean interrupted = motor.skipTime(delta == 0 ? day : delta, true);
+                if (!interrupted) world.flags.remove(etrava.sim.travel.Viagem.EXAUSTO); // dormir tira o cansaço da estrada
                 motor.chronicle("jogador.dormiu", "", interrupted ? "Sono interrompido" : "Dormiu até de manhã");
                 events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), true, interrupted));
                 return true;
@@ -184,7 +185,9 @@ final class AcoesDoJogador {
                 }
             }
             case Command.EnterArea e -> motor.enterArea(e.areaId(), e.spawn(), events);
-            case Command.Travel tr -> { /* R1-05: viagem */ }
+            case Command.Travel tr -> {
+                return motor.travel(tr.destino(), tr.mode(), events);
+            }
         }
         return false;
     }
