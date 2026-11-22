@@ -60,6 +60,7 @@ public final class Rules {
             case "here" -> new Condition.Here(v.isTextual() ? v.asText() : text(v, "area"));
             case "location" -> location(v);
             case "knowsPlace" -> new Condition.KnowsPlace(v.isTextual() ? v.asText() : text(v, "id"));
+            case "caravan" -> new Condition.Caravan(text(v, "id"), optional(v, "phase"), optional(v, "at"));
             default -> throw new IllegalArgumentException("condição desconhecida: '" + key + "'");
         };
     }

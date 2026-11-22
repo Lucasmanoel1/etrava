@@ -3,6 +3,7 @@ package etrava.sim.time;
 import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.combat.Combat;
+import etrava.sim.caravan.Caravanas;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.ChapterDef;
 import etrava.sim.economy.Economy;
@@ -44,6 +45,7 @@ public final class Avanco {
     private final Combat combat;
     private final List<SimEvent> buffered;
     private final Apoio apoio;
+    private final Caravanas caravanas;
 
     public Avanco(ContentDb content, World world, Story story, Rumores rumores, Arcs arcs, Economy economy, Combat combat,
                   List<SimEvent> buffered, Apoio apoio) {
@@ -56,6 +58,7 @@ public final class Avanco {
         this.combat = combat;
         this.buffered = buffered;
         this.apoio = apoio;
+        this.caravanas = new Caravanas(content, world, story, apoio::chronicle);
     }
 
     /** Leva o relógio até {@code target}, disparando o que estiver marcado. Devolve true se algo interrompe. */
@@ -75,6 +78,7 @@ public final class Avanco {
         if (target % world.clock.ticksPerHour() == 0) {
             rumores.spreadRumors();
             arcs.evaluate(buffered); // prazos e transições, uma vez por hora (SPEC 3.2)
+            caravanas.hora(buffered); // R3-01: fases das caravanas, uma vez por hora; sorteio no fluxo caravana:<id>
             interrupted |= combat.checkEncounters(buffered); // um ataque interrompe sono e espera (RF-323)
         }
         react(buffered, snap);
