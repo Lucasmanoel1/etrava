@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153); parada. Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 aberto** (2026-11-22). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -105,11 +105,11 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-12 | Validador do mundo e dos capítulos | feito | etrava-codigo | 8 regras, 8 casos quebrados; conteúdo real 0 aviso |
 | R2-01 | Rampas da cidade e o STYLE da cultura | feito | etrava-arte | 11 cores; 90 créditos; chapa.png repete a mancha escura (ver no R2-02) |
 | R2-02 | O kit de construção da cidade (e duas casas) | feito | etrava-arte | voltou uma vez: contrafortes da `tijolo_c` tampavam a porta; render 18 s; Pedra-Mansa intacta |
-| R2-02b | Quatro construções do quarteirão | livre | etrava-arte |  |
-| R2-03 | A Velha e o forno morto | livre | etrava-arte |  |
+| R2-02b | Quatro construções do quarteirão | em andamento | etrava-arte |  |
+| R2-03 | A Velha e o forno morto | em andamento | etrava-arte |  |
 | R2-04 | O chão da cidade | livre | etrava-arte |  |
-| R2-05 | Quatro pessoas da cidade | livre | etrava-arte |  |
-| R2-06 | O mapa da fatia | livre | etrava-mapa |  |
+| R2-05 | Quatro pessoas da cidade | em andamento | etrava-arte |  |
+| R2-06 | O mapa da fatia | em andamento | etrava-mapa | começa com os IDs da tabela |
 | R2-07 | Capturas da fatia e a parada | livre | etrava-arte |  |
 | R3-01 | Vocabulário das caravanas e a máquina | livre | etrava-codigo |  |
 | R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |

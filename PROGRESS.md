@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R1 — Mundo em regiões e viagem: concluído, parado para aprovação** (D-152, D-153). Próximo: R2 (fatia de Brasa-Velha: R2-02b, R2-03, R2-04, R2-05, depois R2-06 e R2-07 com o portão visual ET-09) e as ondas do R3/R4, quando você mandar continuar.
+- **Marco atual:** **R2 — Fatia de Brasa-Velha: em andamento** (R1 fechado, D-153). Feitos: R2-01, R2-02. Em andamento: R2-02b, R2-03, R2-05, R2-06. Falta abrir: R2-04 (chão), depois R2-07 (capturas → parada com o portão visual ET-09).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R1 (mundo em regiões e viagem)
