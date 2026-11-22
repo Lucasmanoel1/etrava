@@ -5,9 +5,10 @@
 # (`_velha`). A sombra do chão é um pedaço curto (`sombra_tamanho`): uma sombra de 18 m (~11 m no
 # chão) alargaria o quadro e faria o cliente apagar a Velha toda vez que o jogador andasse na sombra.
 tipo: predio
+sem_porta: true
 id: bv_velha
 manifesto: {id: prop.bv_velha}
-quadro: [340, 640]
+quadro: [380, 640]
 ancora: [136, 560]
 semente: 7
 largura: 4.0
@@ -28,5 +29,5 @@ escada_ang: -72.0
 escada_de: 2.9
 escada_ate: 16.4
 escada_furo: [9.5, 10.6]
-sombra_tamanho: 7.0
+sombra_tamanho: 6.0
 pixelizador: {ambiente: 0.30, difusa: 0.52}

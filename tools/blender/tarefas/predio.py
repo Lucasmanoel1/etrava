@@ -21,6 +21,10 @@ def executar(t):
     ancora = t["ancora"]
     ss = t.get("ss", 4)
     camera.montar(L, A, ancora, ss)
+    if A > L:   # quadro mais alto que largo (a Velha): o deslocamento da câmera é em frações da LARGURA (sensor horizontal)
+        cam = bpy.context.scene.camera.data
+        cam.shift_x = (L / 2.0 - ancora[0]) / L
+        cam.shift_y = (ancora[1] - A / 2.0) / L
     render.montar_luz()
     render.chao_de_sombra(t.get("sombra_tamanho", 60.0))
     bpy.context.scene.cycles.samples = t.get("amostras", 4)

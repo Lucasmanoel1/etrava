@@ -96,6 +96,8 @@ public final class ValidaConstrucoes {
                         : new double[] {w / 2, cy + cd / 2 - pos};
                 break;
             }
+            if (porta == null && (v.path("sem_porta").asBoolean(false) || d.path("sem_porta").asBoolean(false)))
+                continue;   // ruína ou chaminé morta (R2-03): não tem porta nem a quer
             if (porta == null) {
                 erros.add(nome + ": construção sem porta (VT-07)");
                 continue;

@@ -3,6 +3,7 @@
 # chaminé quebrado atrás. Nada que sugira passagem para baixo: sem porta, alçapão nem degrau.
 # Campos: ferrugem_cidade/predio.py (`_forno_morto`).
 tipo: predio
+sem_porta: true
 id: bv_forno_morto
 manifesto: {id: prop.bv_forno_morto}
 quadro: [440, 320]
