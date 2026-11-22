@@ -1,0 +1,2 @@
+# Capítulo I só deixa o caderno chegar a V0: um fato V1 já é fundo demais (regra 7).
+- {id: cap1, endsAfterDay: 30, layers: {max: V0, v1: notVerified}}

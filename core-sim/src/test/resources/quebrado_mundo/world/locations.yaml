@@ -1,0 +1,9 @@
+- {id: aldeia, name: Aldeia, region: norte, mapPos: [0.2, 0.2], comarca: x, known: start}
+# Regra 1: lugar sem região.
+- {id: sem_regiao, name: Sem região, mapPos: [0.3, 0.3], comarca: x, known: start}
+# Regra 1: região que não existe.
+- {id: regiao_fantasma, name: Região fantasma, region: abismo, mapPos: [0.4, 0.4], comarca: x, known: start}
+# Regra 4: só uma fonte (o diálogo) para o único fato que o revela.
+- {id: vilarejo, name: Vilarejo, region: norte, mapPos: [0.5, 0.5], comarca: x, known: [f_vilarejo]}
+# Regra 3: tem área, mas nada o liga ao resto.
+- {id: ilha, name: Ilha, region: norte, mapPos: [0.9, 0.9], comarca: y, known: start}

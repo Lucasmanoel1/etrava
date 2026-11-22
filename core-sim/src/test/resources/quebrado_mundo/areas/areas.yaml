@@ -1,0 +1,24 @@
+# Cada área quebra uma regra do mundo de propósito (ValidadorMundoTest).
+- id: aldeia
+  map: a.tmj
+  location: aldeia
+  exits:
+    - {spot: saida, travel: true}
+    - {spot: centro, to: vilarejo, spawn: jogador}
+# Regra 1: sem `location`.
+- id: sem_lugar
+  map: a.tmj
+# Regra 1: `location` que não existe.
+- id: lugar_fantasma
+  map: a.tmj
+  location: lugar_que_nao_existe
+# Regra 4: uma fonte só para o fato que revela o lugar.
+- id: vilarejo
+  map: a.tmj
+  location: vilarejo
+  exits:
+    - {spot: centro, to: aldeia, spawn: jogador}
+# Regra 3: nenhuma saída nem rota liga a ilha ao resto.
+- id: ilha
+  map: a.tmj
+  location: ilha

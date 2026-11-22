@@ -1,0 +1,12 @@
+# Regra 2: o primeiro trecho parte de um ponto que não é saída de viagem, chega a uma área que não existe,
+# e o segundo trecho cita um perigo que não existe.
+- id: rota_ruim
+  name: A rota ruim
+  legs:
+    - {from: aldeia/centro, to: area_que_nao_existe/porta, hours: 2}
+    - {from: area_que_nao_existe/porta, to: aldeia/saida, hours: 2, danger: perigo_fantasma}
+# Rota boa: não pode gerar erro.
+- id: rota_boa
+  name: A rota boa
+  legs:
+    - {from: aldeia/saida, to: vilarejo/centro, hours: 3}
