@@ -816,7 +816,8 @@ final class NarrativeValidator {
     private void conexo() {
         Map<String, Set<String>> viz = new java.util.TreeMap<>();
         for (ContentDb.AreaEntry e : db.areaEntries().values())
-            if (e.location() != null && db.locations().containsKey(e.location()))
+            if (e.location() != null && db.locations().containsKey(e.location())
+                    && !db.locations().get(e.location()).debug()) // lugar de console fica fora (D-153)
                 viz.computeIfAbsent(e.location(), k -> new TreeSet<>());
         for (ContentDb.AreaEntry e : db.areaEntries().values()) {
             for (ContentDb.Exit x : e.exitList()) if (!x.travel()) liga(viz, e.id(), x.to());

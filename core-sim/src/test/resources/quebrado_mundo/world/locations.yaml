@@ -7,3 +7,5 @@
 - {id: vilarejo, name: Vilarejo, region: norte, mapPos: [0.5, 0.5], comarca: x, known: [f_vilarejo]}
 # Regra 3: tem área, mas nada o liga ao resto.
 - {id: ilha, name: Ilha, region: norte, mapPos: [0.9, 0.9], comarca: y, known: start}
+# Regra 3: lugar de console isolado, fora da checagem de conexao.
+- {id: ilha_debug, name: Ilha debug, region: norte, mapPos: [0.8, 0.8], comarca: y, known: debug}

@@ -37,10 +37,10 @@ class ConteudoRealTest {
     void mundoDeHoje() {
         assertEquals(List.of("ferrugem_interior"), List.copyOf(content.regions().keySet()));
         // PROVISÓRIO R1 (R1-09): estrada_do_cobre_teste, rota e perigo de teste; somem no R5
-        assertEquals(List.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre_teste"),
-                List.copyOf(content.locations().keySet()));
+        assertEquals(java.util.Set.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre_teste", "brasa_velha"),
+                java.util.Set.copyOf(content.locations().keySet()));
         for (LocationDef l : content.locations().values()) {
-            if (l.id().endsWith("_teste")) { // desconhecido até o console `viajar` revelar
+            if (l.id().endsWith("_teste") || l.id().equals("brasa_velha")) { // desconhecido até o console `viajar` revelar
                 assertFalse(l.start(), l.id());
                 assertTrue(l.knownFacts().isEmpty(), l.id());
                 assertTrue(l.debug(), l.id());
