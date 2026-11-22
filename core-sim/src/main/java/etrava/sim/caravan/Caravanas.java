@@ -8,6 +8,7 @@ import etrava.sim.economy.Economy;
 import etrava.sim.rng.SplitMix64;
 import etrava.sim.rules.Effect;
 import etrava.sim.story.Story;
+import etrava.sim.world.ActorState;
 import etrava.sim.world.CaravanState;
 import etrava.sim.world.World;
 import java.util.ArrayList;
@@ -170,6 +171,13 @@ public final class Caravanas {
         for (String m : def.memberList()) {
             story.apply(new Effect.NpcSchedule(m, lugar), null, "caravana", descartados);
             story.apply(new Effect.NpcStatus(m, "present"), null, "caravana", descartados);
+            // R3-03 (E8): sem lugar nem alvo, o ajuste de agenda deste mesmo bloco de hora (react) o põe, com
+            // posição, no ponto do bloco ativo do lugar (o snap de chegarAoAlvo); só ele, ninguém mais se move
+            ActorState ator = world.npcs.get(m);
+            if (ator != null) {
+                ator.areaId = null;
+                ator.target = null;
+            }
         }
     }
 
