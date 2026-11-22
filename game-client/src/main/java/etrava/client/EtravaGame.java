@@ -560,7 +560,8 @@ public final class EtravaGame extends ApplicationAdapter {
         // com painel grande aberto (mochila, ficha, caderno...) o HUD de baixo e do canto não aparece: o painel é o foco
         boolean painel = ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.notebookOpen() || ctx.ui.mapOpen()
                 || ctx.ui.epilogueOpen() || ctx.ui.deathOpen() || ctx.ui.pageOpen() || ctx.menu.isOpen()
-                || v.trade() != null || ctx.massa.ligada() && ctx.massa.comercio() != null;
+                || v.trade() != null || ctx.massa.ligada() && ctx.massa.comercio() != null
+                || ctx.apres.viagemNaEstrada(); // R1-07: na estrada a tela de viagem é o foco, sem HUD por baixo
         ctx.hud.inicio(batch, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), escalaK);
         if (!painel) {
             String estado = (v.hunger() >= etrava.sim.economy.Economy.HUNGRY ? ctx.texts.get(v.hunger()

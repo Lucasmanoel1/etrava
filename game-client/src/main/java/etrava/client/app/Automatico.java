@@ -28,7 +28,7 @@ public final class Automatico {
     private Bench bench;
     private Bot bot;
     /** Visita em andamento ({@code visitar} do console); enquanto dura, o jogador automático fica quieto. */
-    static ComandosDeConsole.Visita visitaAtiva;
+    static ComandosDeConsole.Rotina visitaAtiva;
 
     public Automatico(Contexto ctx, AcoesDoJogo acoes) {
         this.ctx = ctx;
@@ -45,7 +45,7 @@ public final class Automatico {
     /** Começo de cada quadro: o jogador automático age. */
     public void update(float dt) {
         if (visitaAtiva != null) {
-            if (visitaAtiva.atualizar(dt)) visitaAtiva = null;
+            if (visitaAtiva.atualizar(dt)) visitaAtiva = visitaAtiva.seguinte();
             return;
         }
         if (bot != null) bot.update(dt);

@@ -349,6 +349,23 @@ public final class ComandosDeConsole {
                 Automatico.visitaAtiva = new Visita(ctx, alvos);
                 return "visitando " + alvos.size() + " área(s); o resultado vai para o log (VISITAR ...)";
             }
+            case "viajar": { // R1-09: viajar LUGAR - o caminho do jogo (Command.Travel), a partir de uma saída de viagem
+                if (ctx.sim == null) return "sem jogo em andamento";
+                if (p.length < 2) return "viajar ID_DO_LUGAR (de uma área com saída de viagem, ex.: viajar estrada_do_cobre_teste)";
+                if (!ctx.content.locations().containsKey(p[1])) return "lugar inexistente: " + p[1];
+                // o console só existe com --debug: o lugar passa a ser conhecido, como se já se tivesse estado lá
+                ctx.sim.stateWorld().flags.put(etrava.sim.world.Lugares.VISITADO + p[1], true);
+                ctx.sim.submit(new Command.Travel(p[1], etrava.sim.travel.Viagem.A_PE));
+                return "viajando para " + p[1];
+            }
+            case "fumaca": { // R1-09: a fumaça do gradle - visitar tudo e, depois, a viagem de ida e volta
+                if (ctx.sim == null) return "sem jogo em andamento";
+                if (Automatico.visitaAtiva != null) return "uma visita já está em andamento";
+                Visita visita = new Visita(ctx, new ArrayList<>(ctx.content.areas().keySet()));
+                visita.depois(new ViagemDeFumaca(ctx));
+                Automatico.visitaAtiva = visita;
+                return "visitando " + ctx.content.areas().size() + " área(s) e viajando; o resultado vai para o log (VISITAR ..., VIAGEM ...)";
+            }
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
@@ -478,7 +495,10 @@ public final class ComandosDeConsole {
                         if (!falsos.isEmpty()) ctx.apres.viagem().oferecer(falsos);
                         else {
                             if (ids.isEmpty()) ids.addAll(ctx.content.locations().keySet());
-                            ctx.apres.aplicar(List.of(new SimEvent.TravelOffered(v.areaId() + "/saida", ids)));
+                            var entradaDaArea = ctx.content.areaEntry(v.areaId());
+                            var saidaDeViagem = entradaDaArea == null ? null : entradaDaArea.exitList().stream()
+                                    .filter(etrava.sim.content.ContentDb.Exit::travel).findFirst().orElse(null);
+                            ctx.apres.aplicar(List.of(new SimEvent.TravelOffered(saidaDeViagem != null ? saidaDeViagem.spot() : "saida", ids)));
                         }
                     }
                     case "passo" -> {
@@ -602,7 +622,16 @@ public final class ComandosDeConsole {
      * esperando 2 s em cada e escrevendo no log {@code VISITAR <área> ok} ou {@code VISITAR <área> FALHOU: <motivo>}.
      * Ao fim devolve o jogador à área onde estava. Quem a movimenta a cada quadro é o {@link Automatico}.
      */
-    static final class Visita {
+    /** Uma rotina automática do console (visita, viagem de fumaça) que o jogador automático espera acabar. */
+    interface Rotina {
+        /** Avança um quadro; devolve {@code true} quando terminou. */
+        boolean atualizar(float dt);
+
+        /** O que vem depois de esta terminar; null se nada. */
+        default Rotina seguinte() { return null; }
+    }
+
+    static final class Visita implements Rotina {
         private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(etrava.client.EtravaGame.class);
         private static final float ESPERA = 2f, LIMITE_CHEGADA = 5f;
         private final Contexto ctx;
@@ -612,6 +641,7 @@ public final class ComandosDeConsole {
         private boolean enviado, voltando;
         private float tempo;
         private int falhas;
+        private Rotina depois;
 
         Visita(Contexto ctx, List<String> alvos) {
             this.ctx = ctx;
@@ -619,8 +649,11 @@ public final class ComandosDeConsole {
             this.origem = ctx.sim.view().areaId();
         }
 
-        /** Avança um quadro; devolve {@code true} quando terminou. */
-        boolean atualizar(float dt) {
+        void depois(Rotina r) { this.depois = r; }
+
+        @Override public Rotina seguinte() { return depois; }
+
+        @Override public boolean atualizar(float dt) {
             if (ctx.sim == null) {
                 LOG.info("VISITAR interrompida: o jogo foi para o menu");
                 return true;
@@ -686,6 +719,85 @@ public final class ComandosDeConsole {
             indice++;
             enviado = false;
             tempo = 0;
+        }
+    }
+
+    /**
+     * R1-09: a viagem da fumaça. Da estrada, viaja até {@code estrada_do_cobre_teste} (rota provisória) e volta ao
+     * Posto da Encruzilhada, pelo caminho do jogo ({@code Command.Travel}); cada perna vai para o log como
+     * {@code VIAGEM ida ok} ou {@code VIAGEM ida FALHOU: motivo}.
+     */
+    static final class ViagemDeFumaca implements Rotina {
+        private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(etrava.client.EtravaGame.class);
+        private static final float LIMITE = 8f;
+        static final String DESTINO = "estrada_do_cobre_teste", VOLTA = "posto_encruzilhada";
+        private final Contexto ctx;
+        private final String origem;
+        /** 0 vai à estrada, 1 espera a ida, 2 espera a volta, 3 volta ao ponto de origem. */
+        private int fase;
+        private float tempo;
+        private int falhas;
+
+        ViagemDeFumaca(Contexto ctx) {
+            this.ctx = ctx;
+            this.origem = ctx.sim.view().areaId();
+        }
+
+        @Override public boolean atualizar(float dt) {
+            if (ctx.sim == null) {
+                LOG.info("VIAGEM interrompida: o jogo foi para o menu");
+                return true;
+            }
+            WorldView v = ctx.sim.view();
+            tempo += dt;
+            switch (fase) {
+                case 0 -> {
+                    if (v.dialogue() != null) ctx.sim.submit(new Command.LeaveDialogue());
+                    else if (v.trade() != null) ctx.sim.submit(new Command.CloseTrade());
+                    else if (!"estrada".equals(v.areaId())) ctx.sim.submit(new Command.EnterArea("estrada", null));
+                    else {
+                        ctx.sim.stateWorld().flags.put(etrava.sim.world.Lugares.VISITADO + DESTINO, true);
+                        ctx.sim.submit(new Command.Travel(DESTINO, etrava.sim.travel.Viagem.A_PE));
+                        fase = 1;
+                        tempo = 0;
+                    }
+                    if (fase == 0 && tempo > LIMITE) {
+                        falhar("ida", "não chegou à estrada (estava em " + v.areaId() + ")");
+                        return true;
+                    }
+                }
+                case 1 -> {
+                    if ("trecho_estrada".equals(v.areaId()) && ctx.sim.stateWorld().journey == null) {
+                        LOG.info("VIAGEM ida ok");
+                        ctx.sim.submit(new Command.Travel(VOLTA, etrava.sim.travel.Viagem.A_PE));
+                        fase = 2;
+                        tempo = 0;
+                    } else if (tempo > LIMITE) {
+                        falhar("ida", "não chegou ao trecho da estrada em " + LIMITE + " s (estava em " + v.areaId() + ")");
+                        fase = 3;
+                    }
+                }
+                case 2 -> {
+                    if ("estrada".equals(v.areaId()) && ctx.sim.stateWorld().journey == null) {
+                        LOG.info("VIAGEM volta ok");
+                        fase = 3;
+                    } else if (tempo > LIMITE) {
+                        falhar("volta", "não voltou à estrada em " + LIMITE + " s (estava em " + v.areaId() + ")");
+                        fase = 3;
+                    }
+                }
+                default -> {
+                    if (!origem.equals(v.areaId())) ctx.sim.submit(new Command.EnterArea(origem, null));
+                    LOG.info("VIAGEM fim: {} falha(s)", falhas);
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void falhar(String perna, String motivo) {
+            falhas++;
+            LOG.info("VIAGEM {} FALHOU: {}", perna, motivo);
         }
     }
 }

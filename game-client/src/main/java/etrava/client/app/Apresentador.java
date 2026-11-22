@@ -61,6 +61,11 @@ public final class Apresentador {
         return viagem;
     }
 
+    /** A viagem está andando (a tela de estrada cobre o jogo)? Não cria a tela. */
+    public boolean viagemNaEstrada() {
+        return viagem != null && viagem.naEstrada();
+    }
+
     /** Esc com a viagem na tela: fecha o painel sem viajar (ou é engolido na estrada). Devolve se tratou. */
     public boolean escViagem() {
         return viagem != null && viagem.esc();
