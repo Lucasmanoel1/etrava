@@ -35,7 +35,8 @@ class RoteiroTest {
             new Condition.Has("sopa", 2, 5), new Condition.Skill("labia", 3.0, null),
             new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"),
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
-            new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"));
+            new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
+            new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"));
 
     private static final List<Effect> EFEITOS = List.of(
             new Effect.SetFlag("a", true), new Effect.SetVar("v", 2), new Effect.AddVar("v", -1),
