@@ -1,8 +1,2 @@
-# Perigos de estrada (ARQUITETURA §2.3).
-
-# PROVISÓRIO R1: some no R5. Sem risco nenhum (perHour 0): só prova que o trecho aceita um perigo.
-- id: perigo_estrada_teste
-  perHour: 0.0
-  nightFactor: 1.0
-  encounters: []
-  place: trecho_estrada
+# Perigos de estrada (ARQUITETURA §2.3). Vazio até o R5.
+[]

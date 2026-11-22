@@ -4,3 +4,4 @@
   region: ferrugem_interior
   mapPos: [0.9, 0.3]
   comarca: pedra_mansa
+  known: debug   # só o console revela (fora da regra das duas fontes)

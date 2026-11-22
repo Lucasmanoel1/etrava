@@ -43,6 +43,7 @@ class ConteudoRealTest {
             if (l.id().endsWith("_teste")) { // desconhecido até o console `viajar` revelar
                 assertFalse(l.start(), l.id());
                 assertTrue(l.knownFacts().isEmpty(), l.id());
+                assertTrue(l.debug(), l.id());
                 continue;
             }
             assertTrue(l.start(), l.id());
@@ -50,7 +51,7 @@ class ConteudoRealTest {
             assertEquals("ferrugem_interior", l.region(), l.id());
         }
         assertEquals(List.of("estrada_de_teste"), List.copyOf(content.routes().keySet()));
-        assertEquals(List.of("perigo_estrada_teste"), List.copyOf(content.dangers().keySet()));
+        assertTrue(content.dangers().isEmpty());
         assertEquals(TravelDef.PADRAO, content.travel());
     }
 

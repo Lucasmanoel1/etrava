@@ -794,7 +794,7 @@ final class NarrativeValidator {
                 errors.add("world/dangers.yaml: " + where + ": área inexistente '" + d.place() + "' ('place')");
         }
         for (etrava.sim.content.LocationDef l : db.locations().values()) {
-            if (l.start()) continue;
+            if (l.start() || l.debug()) continue;
             int melhor = 0;
             for (String f : l.knownFacts()) melhor = Math.max(melhor, playerSources.getOrDefault(f, Set.of()).size());
             if (melhor < 2)

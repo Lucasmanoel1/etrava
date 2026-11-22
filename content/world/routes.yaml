@@ -4,5 +4,5 @@
 - id: estrada_de_teste
   name: A estrada de teste
   legs:
-    - {from: estrada/saida_leste, to: trecho_estrada/voltar, hours: 4, danger: perigo_estrada_teste}
+    - {from: estrada/saida_leste, to: trecho_estrada/voltar, hours: 4}
   backwards: true
