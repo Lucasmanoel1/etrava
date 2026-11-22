@@ -487,6 +487,46 @@ public final class ComandosDeConsole {
                 ctx.balloons.removeIf(b -> b[0].equals(p[1]));
                 ctx.balloons.add(new Object[] {p[1], line.trim().substring(line.trim().indexOf(p[1]) + p[1].length()).trim(), 60f});
                 return "";
+            case "caravana": { // R3-07 (depuração, capturas): caravana de mentira, sem dado real no content/
+                // caravana teste [HORAS]  → põe uma caravana de teste saindo do lugar do jogador daqui a HORAS horas e abre o painel
+                // caravana evento saiu|chegou|roubada → injeta os eventos da caravana de teste (o Apresentador decide o aviso)
+                if (p.length < 2) return "use: caravana teste [HORAS] | caravana evento saiu|chegou|roubada";
+                var entradaAqui = ctx.content.areaEntry(v.areaId());
+                String aqui = entradaAqui == null ? null : entradaAqui.location();
+                final String idTeste = "caravana_do_sal_teste";
+                switch (p[1]) {
+                    case "teste" -> {
+                        if (aqui == null) return "esta área não pertence a um lugar";
+                        String outro = ctx.content.locations().keySet().stream().filter(k -> !k.equals(aqui)).findFirst().orElse(null);
+                        if (outro == null) return "só há um lugar no conteúdo";
+                        int horas = p.length > 2 ? Integer.parseInt(p[2]) : 20;
+                        long saida = v.clock().tick() + (long) horas * v.clock().ticksPerHour();
+                        int dia = (int) (saida / v.clock().ticksPerDay()) + 1;
+                        int hora = (int) (saida % v.clock().ticksPerDay() / v.clock().ticksPerHour());
+                        ctx.content.caravans().put(idTeste, new etrava.sim.content.CaravanDef(idTeste, "Caravana do sal", "teste",
+                                ctx.content.routes().keySet().stream().findFirst().orElse(null), List.of(aqui, outro), new etrava.sim.content.CaravanDef.Cycle(dia, hora, 6), List.of(), 0,
+                                List.of(), null, new etrava.sim.content.CaravanDef.Join(5, null)));
+                        ctx.sim.stateWorld().caravans.remove(idTeste);
+                        var entradaDaArea = ctx.content.areaEntry(v.areaId());
+                        var saidaDeViagem = entradaDaArea.exitList().stream()
+                                .filter(etrava.sim.content.ContentDb.Exit::travel).findFirst().orElse(null);
+                        ctx.apres.aplicar(List.of(new SimEvent.TravelOffered(saidaDeViagem != null ? saidaDeViagem.spot() : "saida",
+                                List.of(outro))));
+                    }
+                    case "evento" -> {
+                        if (p.length < 3) return "use: caravana evento saiu|chegou|roubada";
+                        switch (p[2]) {
+                            case "saiu" -> ctx.apres.aplicar(List.of(new SimEvent.CaravanDeparted(idTeste, aqui)));
+                            case "chegou" -> ctx.apres.aplicar(List.of(new SimEvent.CaravanArrived(idTeste, aqui, java.util.Map.of())));
+                            case "roubada" -> ctx.apres.aplicar(List.of(new SimEvent.CaravanRobbed(idTeste, "roubada"),
+                                    new SimEvent.CaravanArrived(idTeste, aqui, java.util.Map.of("sal", 0.5))));
+                            default -> { return "use: caravana evento saiu|chegou|roubada"; }
+                        }
+                    }
+                    default -> { return "use: caravana teste [HORAS] | caravana evento saiu|chegou|roubada"; }
+                }
+                return "";
+            }
             case "viagem": { // R1-07 (depuração, capturas): a tela de viagem sem a máquina de viagem
                 // viagem oferta [ID ...]                        → TravelOffered pelo Apresentador (rotas do conteúdo)
                 // viagem oferta ID:HORAS:PORHORA:NOITE[:Nome_X] → painel com um destino de mentira (só captura)

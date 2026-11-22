@@ -1,0 +1,27 @@
+# R3-07 — caravanas na tela. Nenhum dado real de caravana no content/: o comando de console "caravana teste [HORAS]"
+# põe uma "Caravana do sal" de mentira saindo do lugar do jogador daqui a HORAS horas (e abre o painel de viagem),
+# e "caravana evento saiu|chegou|roubada" injeta os eventos para o aviso.
+# gradlew :game-client:captures -Proteiro=r3
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - nome: caravana_espera
+    tela: caravana_espera
+    area: vila
+    tamanhos: [[1280, 720], [1920, 1080]]
+    cmds: ["hora 8", "caravana teste 20"]
+  - nome: caravana_pronta
+    tela: caravana_pronta
+    area: vila
+    tamanhos: [[1280, 720], [1920, 1080]]
+    cmds: ["hora 8", "caravana teste 1"]
+  - nome: caravana_aviso_chegou
+    tela: caravana_aviso_chegou
+    area: vila
+    tamanhos: [[1280, 720], [1920, 1080]]
+    cmds: ["hora 8", "caravana teste 20", "viagem esc", "caravana evento chegou"]
+  - nome: caravana_aviso_roubada
+    tela: caravana_aviso_roubada
+    area: vila
+    tamanhos: [[1280, 720], [1920, 1080]]
+    cmds: ["hora 8", "caravana teste 20", "viagem esc", "caravana evento roubada"]
