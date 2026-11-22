@@ -20,15 +20,18 @@ import etrava.client.ui.Texts;
 import etrava.client.ui.Ui;
 import etrava.sim.api.Command;
 import etrava.sim.api.SimEvent;
+import etrava.sim.content.CaravanDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.DangerDef;
 import etrava.sim.content.RouteDef;
 import etrava.sim.time.GameClock;
+import etrava.sim.world.CaravanState;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Consumer;
 
 /**
@@ -46,6 +49,25 @@ import java.util.function.Consumer;
 public final class TelaViagem {
     /** Um destino do painel: o lugar, o nome, as horas a pé ({@code NaN} = sem rota conhecida) e a chave do risco. */
     public record Destino(String id, String nome, double horas, String chaveRisco) {}
+
+    /**
+     * Uma caravana que sai do lugar do jogador (R3-07). O jogador nunca vê a hora exata: só {@code chaveQuando}
+     * ({@code viagem.caravana.*}) e, quando cabe, {@code dias}.
+     *
+     * @param destino     o outro extremo da caravana
+     * @param destinoNome o nome dele
+     * @param trabalho    trabalho que paga a passagem, ou null
+     */
+    public record CaravanaSaindo(String id, String nome, String destino, String destinoNome, long ticksAteSair,
+            long ticksPorHora, String chaveQuando, int dias, int tarifa, String trabalho) {
+        /** Falta no máximo uma hora: dá para ir com ela. */
+        public boolean podeIr() { return ticksAteSair <= ticksPorHora; }
+
+        /** Horas de espera para chegar a menos de uma hora da partida (0 = já está). */
+        public int horasParaEsperar() {
+            return podeIr() ? 0 : (int) ((ticksAteSair + ticksPorHora - 1) / ticksPorHora) - 1;
+        }
+    }
 
     /** Um trecho, para o risco: horas, chance de encontro por hora e o fator da noite. */
     public record Perna(double horas, double porHora, double fatorNoite) {}
@@ -73,6 +95,8 @@ public final class TelaViagem {
     private final Label.LabelStyle claro, claroSuave, tituloClaro;
 
     private List<Destino> destinos = List.of();
+    private List<CaravanaSaindo> caravanas = List.of();
+    private Runnable aoEsperar = () -> {};
     private int escolhido;
     private boolean painelAberto;
 
@@ -212,6 +236,47 @@ public final class TelaViagem {
         return out;
     }
 
+    /**
+     * As caravanas que saem de {@code lugar} (R3-07): as paradas ali esperando a partida, ou a primeira partida
+     * de quem nunca saiu. Sem hora exata: {@code chaveQuando} em palavras.
+     */
+    public static List<CaravanaSaindo> caravanasDaqui(ContentDb content, Map<String, CaravanState> estados,
+            GameClock agora, String lugar) {
+        List<CaravanaSaindo> out = new ArrayList<>();
+        if (lugar == null) return out;
+        long dia = agora.ticksPerDay(), porHora = agora.ticksPerHour();
+        for (CaravanDef def : content.caravans().values()) {
+            if (def.endList().size() != 2 || !def.endList().contains(lugar) || def.cycle() == null) continue;
+            CaravanState s = estados.get(def.id());
+            long sai;
+            if (s == null) {
+                if (!def.endList().get(0).equals(lugar)) continue;
+                sai = (def.cycle().firstDay() - 1L) * dia + def.cycle().departHour() * porHora;
+            } else if (s.emFase(CaravanState.ESPERANDO) && lugar.equals(s.lugar)) {
+                sai = s.saiNoTick; // -1 (não calculado): já pode sair
+            } else if ((s.emFase(CaravanState.PARADA) || s.emFase(CaravanState.PERDIDA)) && lugar.equals(s.lugar)) {
+                sai = s.saiNoTick;
+            } else {
+                continue; // viajando, ou parada no outro extremo
+            }
+            long falta = Math.max(0, sai - agora.tick());
+            long tickDaSaida = agora.tick() + falta;
+            int dias = (int) (tickDaSaida / dia - agora.tick() / dia);
+            int horaDaSaida = (int) (tickDaSaida % dia / porHora);
+            String chave;
+            if (falta <= porHora) chave = "viagem.caravana.ja";
+            else if (dias == 0) chave = "viagem.caravana.hoje";
+            else if (dias == 1) chave = horaDaSaida < 12 ? "viagem.caravana.amanha_cedo" : "viagem.caravana.amanha";
+            else chave = "viagem.caravana.dias";
+            String outro = def.endList().get(0).equals(lugar) ? def.endList().get(1) : def.endList().get(0);
+            var lugarOutro = content.locations().get(outro);
+            out.add(new CaravanaSaindo(def.id(), def.displayName(), outro, lugarOutro != null ? lugarOutro.displayName() : outro,
+                    falta, porHora, chave, dias, def.join() == null ? 0 : def.join().fare(),
+                    def.join() == null ? null : def.join().job()));
+        }
+        return out;
+    }
+
     /** "6", "6,5". */
     static String horas(double h) {
         if (Math.abs(h - Math.rint(h)) < 0.05) return Long.toString(Math.round(h));
@@ -221,15 +286,22 @@ public final class TelaViagem {
     // ---------------------------------------------------------------- o painel
 
     /** Abre o painel com os destinos oferecidos (o primeiro já escolhido). */
-    public void oferecer(List<Destino> lista) {
+    public void oferecer(List<Destino> lista) { oferecer(lista, List.of()); }
+
+    /** Abre o painel com os destinos a pé e as caravanas que saem dali (R3-07). */
+    public void oferecer(List<Destino> lista, List<CaravanaSaindo> saindo) {
         if (naEstrada) return;
         destinos = List.copyOf(lista);
+        caravanas = List.copyOf(saindo);
         escolhido = 0;
         painelAberto = true;
         montarPainel(-1);
         Ui.mostrar(painelRaiz, true);
         painelRaiz.toFront();
     }
+
+    /** Avisado quando o jogador manda esperar uma caravana (para reabrir o painel depois da espera). */
+    public void aoEsperar(Runnable r) { aoEsperar = r == null ? () -> {} : r; }
 
     public void fecharPainel() {
         painelAberto = false;
@@ -259,13 +331,61 @@ public final class TelaViagem {
         comando.accept(new Command.Travel(d.id(), "a_pe"));
     }
 
+    private void esperarCaravana(CaravanaSaindo c) {
+        int horas = c.horasParaEsperar();
+        fecharPainel();
+        for (int i = 0; i < horas; i += 12) comando.accept(new Command.Wait(Math.min(12, horas - i)));
+        aoEsperar.run();
+    }
+
+    private void irComCaravana(CaravanaSaindo c) {
+        destinoNome = c.destinoNome();
+        fecharPainel();
+        comando.accept(new Command.Travel(c.destino(), "caravana:" + c.id()));
+    }
+
+    private void montarCaravanas(Table painel, Foco foco) {
+        painel.add(ui.divisoria()).growX().padTop(4).padBottom(4).row();
+        painel.add(new Label(texts.get("viagem.caravanas"), tema.ferrugem)).left().padBottom(2).row();
+        for (CaravanaSaindo c : caravanas) {
+            Table linha = new Table();
+            linha.pad(2, 6, 2, 6);
+            linha.add(new Label(texts.get("viagem.caravana.nome", c.nome(), c.destinoNome()), tema.tinta)).left().growX().row();
+            linha.add(new Label(texts.get(c.chaveQuando(), c.dias()), tema.tintaSuave)).left().growX().row();
+            if (c.podeIr()) {
+                String paga = c.tarifa() > 0 ? texts.get("viagem.passagem",
+                        c.tarifa() == 1 ? texts.get("moeda.uma") : texts.get("moeda.varias", c.tarifa())) : null;
+                String ou = c.trabalho() != null ? texts.get("viagem.trabalhando") : null;
+                String detalhe = paga != null && ou != null ? texts.get("viagem.paga_ou", paga, ou) : paga != null ? paga : ou;
+                if (detalhe != null) {
+                    Label l = new Label(detalhe, tema.tintaSuave);
+                    l.setWrap(true);
+                    linha.add(l).left().growX().row();
+                }
+            }
+            Table botoes = new Table();
+            if (c.horasParaEsperar() > 0) {
+                TextButton esperar = ui.botao(texts.get("viagem.esperar_caravana"), () -> esperarCaravana(c));
+                foco.adicionar(esperar);
+                botoes.add(esperar).padRight(8);
+            }
+            if (c.podeIr()) {
+                TextButton ir = ui.botao(texts.get("viagem.ir_com_caravana"), () -> irComCaravana(c));
+                foco.adicionar(ir);
+                botoes.add(ir);
+            }
+            linha.add(botoes).left().padTop(2);
+            painel.add(linha).growX().padBottom(4).row();
+        }
+    }
+
     private void montarPainel(int focoAntes) {
         painelRaiz.clearChildren();
         Table painel = ui.painel(texts.get("viagem.titulo"));
         Foco foco = ui.foco().aoFechar(this::fecharPainel);
         float largura = ui.largura(stage, 0.9f, 30);
 
-        if (destinos.isEmpty()) {
+        if (destinos.isEmpty() && caravanas.isEmpty()) {
             painel.add(ui.paragrafo(texts.get("viagem.nenhum"))).growX().padBottom(6).row();
         }
         for (int i = 0; i < destinos.size(); i++) {
@@ -294,6 +414,7 @@ public final class TelaViagem {
             foco.adicionar(linha, () -> escolher(indice, f));
             painel.add(linha).growX().padBottom(2).row();
         }
+        if (!caravanas.isEmpty()) montarCaravanas(painel, foco);
         painel.add(ui.divisoria()).growX().padTop(4).padBottom(6).row();
         Table botoes = new Table();
         TextButton ir = ui.botao(texts.get("viagem.ir_a_pe"), this::irAPe);
