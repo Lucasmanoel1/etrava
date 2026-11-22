@@ -1,0 +1,13 @@
+# Caravana só de teste (R3-03): sem risco; a notícia é plantada nos membros à mão.
+- id: caravana_noticia
+  name: A caravana da notícia
+  owner: cantoes
+  route: rota_caravana
+  ends: [lugar_a, lugar_b]
+  cycle: {firstDay: 2, departHour: 6, stayHours: 4}
+  members: [zz_viajante_1, zz_viajante_2]
+  guards: 0
+  cargo:
+    - {to: lugar_b, merchant: posto, tags: [sal]}
+  risk: {danger: estrada_cobre, perTrip: 0.0}
+  join: {fare: 4, job: guarda_de_caravana}
