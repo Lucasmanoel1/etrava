@@ -154,10 +154,11 @@ public final class Viagem {
             for (Alvo a : alvosDaJornada(content, world)) if (a.lugar().equals(destino)) { alvo = a; break; }
             if (alvo != null) pos = world.journey.hoursDone();
         }
+        String saida = null; // a saída de viagem por onde parte (não vale para retomar uma viagem parada)
         if (alvo == null) {
             for (String origem : saidasPorPerto()) {
                 for (Alvo a : alvosDe(content, world, story, origem)) if (a.lugar().equals(destino)) { alvo = a; break; }
-                if (alvo != null) break;
+                if (alvo != null) { saida = origem; break; }
             }
             if (alvo != null) pos = alvo.frente() ? 0 : alvo.rota().legList().get(alvo.leg()).hours();
         }
@@ -165,7 +166,18 @@ public final class Viagem {
             events.add(new SimEvent.Refused("viagem.sem_rota"));
             return false;
         }
+        if (saida != null) efeitosDaSaida(saida, events);
         return andar(alvo, pos, mode == null ? A_PE : mode, events);
+    }
+
+    /** Os efeitos da saída {@code area/ponto} por onde o jogador parte (R3-04). */
+    private void efeitosDaSaida(String saida, List<SimEvent> events) {
+        ContentDb.AreaEntry entry = content.areaEntry(world.areaId);
+        if (entry == null) return;
+        for (ContentDb.Exit e : entry.exitList()) {
+            if (!(world.areaId + "/" + e.spot()).equals(saida) || e.effectList().isEmpty()) continue;
+            story.applyAll(e.effectList(), null, "saida:" + saida, events);
+        }
     }
 
     /** Saídas de viagem da área carregada ({@code area/ponto}), da mais perto do jogador à mais longe. */

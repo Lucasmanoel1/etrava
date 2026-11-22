@@ -1,0 +1,6 @@
+# Perigo do mato (R3-04): a estrada normal não tem nenhum. Sai sempre, para o teste medir.
+- id: perigo_mato
+  perHour: 1.0
+  nightFactor: 1.0
+  encounters: [emboscada_mato]
+  place: trecho_mato_teste

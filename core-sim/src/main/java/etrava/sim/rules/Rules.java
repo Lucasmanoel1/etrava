@@ -42,6 +42,7 @@ public final class Rules {
             case "flag" -> v.isTextual() ? new Condition.Flag(v.asText(), true)
                     : new Condition.Flag(text(v, "name"), v.path("value").asBoolean(true));
             case "var" -> new Condition.Var(text(v, "name"), number(v, "min"), number(v, "max"));
+            case "varDay" -> new Condition.VarDay(text(v, "name"), v.path("offset").asInt(0));
             case "knows" -> new Condition.Knows(v.path("who").asText("player"), text(v, "fact"));
             case "opinion" -> new Condition.Opinion(v.path("npc").asText("npc"), integer(v, "min"), integer(v, "max"));
             case "time" -> new Condition.Time(integer(v, "dayMin"), integer(v, "dayMax"),
@@ -105,6 +106,7 @@ public final class Rules {
                     : new Effect.SetFlag(text(v, "name"), v.path("value").asBoolean(true));
             case "setVar" -> new Effect.SetVar(text(v, "name"), v.path("value").asDouble());
             case "addVar" -> new Effect.AddVar(text(v, "name"), v.path("value").asDouble(1));
+            case "setVarDay" -> new Effect.SetVarDay(text(v, "name"), v.path("plusDays").asInt(0));
             case "learn" -> new Effect.Learn(v.path("who").asText("player"), text(v, "fact"),
                     optional(v, "version"), v.path("certainty").asText("claim"));
             case "opinion" -> new Effect.Opinion(v.path("npc").asText("npc"), v.path("add").asInt());
@@ -138,6 +140,7 @@ public final class Rules {
             case Effect.SetFlag f -> root.putObject("setFlag").put("name", f.name()).put("value", f.value());
             case Effect.SetVar v -> root.putObject("setVar").put("name", v.name()).put("value", v.value());
             case Effect.AddVar v -> root.putObject("addVar").put("name", v.name()).put("value", v.value());
+            case Effect.SetVarDay v -> root.putObject("setVarDay").put("name", v.name()).put("plusDays", v.plusDays());
             case Effect.Learn l -> {
                 ObjectNode n = root.putObject("learn").put("who", l.who()).put("fact", l.fact())
                         .put("certainty", l.certainty());

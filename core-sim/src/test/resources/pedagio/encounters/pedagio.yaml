@@ -1,0 +1,7 @@
+# Encontro só de teste do mato (R3-04): só sai forçado pelo perigo.
+- id: emboscada_mato
+  area: trecho_mato_teste
+  enemies:
+    - {enemy: lobo, qty: 1}
+  chance: 0
+  cooldown: 0

@@ -1,1 +1,10 @@
 - {id: a, name: A, map: a.tmj}
+- id: b
+  name: B
+  map: a.tmj
+  exits:
+    - spot: porta
+      to: a
+      effects:
+        - {deed: ato_que_nao_existe}
+        - {learn: {who: player, fact: fato_da_saida_que_nao_existe, certainty: rumor}}

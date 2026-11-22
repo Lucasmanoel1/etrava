@@ -480,6 +480,8 @@ class StoryTest {
         assertHas(e, "dialogues/conversa_ruim.yaml", "nó inalcançável 'ilha'", all);
         assertHas(e, "ambient/ruim.yaml", "'intruso' fala sem estar entre os participantes", all);
         assertHas(e, "ambient/ruim.yaml", "'segredo_v2' é de camada V2", all);
+        assertHas(e, "areas/areas.yaml", "área 'b', saída 'porta': ato inexistente 'ato_que_nao_existe'", all);
+        assertHas(e, "areas/areas.yaml", "área 'b', saída 'porta': fato inexistente 'fato_da_saida_que_nao_existe'", all);
         assertHas(e, "facts.yaml", "'uma_fonte' destrava ramificação", all);
         assertTrue(all.contains("só tem 1 fonte(s)"), all);
         assertTrue(report.warnings().stream().anyMatch(w -> w.contains("'publico'") && w.contains("instrução")),

@@ -52,9 +52,14 @@ public final class ContentDb {
      * Com {@code when}, só leva enquanto a condição valer (o buraco que se abre, a porta trancada).
      * Com {@code travel}, é uma saída de viagem: abre as rotas em vez de trocar de área.
      */
+    /**
+     * @param effects aplicados quando o jogador usa a saída: ao trocar de área ou, numa saída de viagem,
+     *                ao partir por ela (R3-04: furar o pedágio é atravessar o mato, à vista de quem está perto)
+     */
     public record Exit(String spot, String to, String spawn, com.fasterxml.jackson.databind.JsonNode when,
-            boolean travel) {
+            boolean travel, com.fasterxml.jackson.databind.JsonNode effects) {
         public etrava.sim.rules.Condition condition() { return etrava.sim.rules.Rules.condition(when); }
+        public List<etrava.sim.rules.Effect> effectList() { return etrava.sim.rules.Rules.effects(effects); }
     }
 
     private final Map<String, PropDef> props = new LinkedHashMap<>();

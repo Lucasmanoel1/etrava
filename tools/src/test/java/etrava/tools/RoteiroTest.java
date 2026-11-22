@@ -27,6 +27,7 @@ class RoteiroTest {
             new Condition.Any(List.of(new Condition.Flag("a", true), new Condition.Chance(0.5))),
             new Condition.Not(new Condition.Flag("a", true)),
             new Condition.Flag("a", true), new Condition.Var("v", 1.0, null),
+            new Condition.VarDay("pago_ate", 0),
             new Condition.Knows("player", "custo_pode_ser_dividido"),
             new Condition.Opinion("npc", 10, null), new Condition.Time(2, null, 19.5, 6.0),
             new Condition.NpcIn("avel", "vila"), new Condition.NpcStatus("avel", "dead"),
@@ -40,6 +41,7 @@ class RoteiroTest {
 
     private static final List<Effect> EFEITOS = List.of(
             new Effect.SetFlag("a", true), new Effect.SetVar("v", 2), new Effect.AddVar("v", -1),
+            new Effect.SetVarDay("pago_ate", 3),
             new Effect.Learn("npc", "aprendiz_desceu", null, "witnessed"), new Effect.Opinion("npc", -5),
             new Effect.Chronicle("t", "r", "algo aconteceu"),
             new Effect.Schedule(2, true, List.of(new Effect.SetFlag("a", true))),

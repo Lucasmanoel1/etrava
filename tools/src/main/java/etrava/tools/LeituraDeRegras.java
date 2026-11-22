@@ -66,6 +66,8 @@ public final class LeituraDeRegras {
         return switch (e) {
             case Effect.SetFlag x -> "a marca \"" + x.name() + "\" fica " + (x.value() ? "ligada" : "desligada");
             case Effect.SetVar x -> "a variável \"" + x.name() + "\" passa a valer " + num(x.value());
+            case Effect.SetVarDay x -> "a variável \"" + x.name() + "\" guarda o dia de hoje"
+                    + (x.plusDays() != 0 ? " mais " + x.plusDays() : "");
             case Effect.AddVar x -> "a variável \"" + x.name() + "\" " + (x.value() >= 0 ? "sobe " : "desce ")
                     + num(Math.abs(x.value()));
             case Effect.Learn x -> quem(x.who(), db) + " aprende " + fato(x.fact(), x.version(), db)
@@ -122,6 +124,8 @@ public final class LeituraDeRegras {
             case Condition.Not x -> "não (" + cond(x.of(), db, false) + ")";
             case Condition.Flag x -> "a marca \"" + x.name() + "\" está " + (x.value() ? "ligada" : "desligada");
             case Condition.Var x -> "a variável \"" + x.name() + "\" " + faixa(x.min(), x.max());
+            case Condition.VarDay x -> "o dia guardado em \"" + x.name() + "\" ainda não passou"
+                    + (x.offset() != 0 ? " (com " + x.offset() + " dia(s) de folga)" : "");
             case Condition.Knows x -> quem(x.who(), db) + " sabe " + fato(x.fact(), null, db);
             case Condition.Opinion x -> "a opinião " + de(x.npc(), db) + " sobre o jogador "
                     + faixa(x.min() == null ? null : (double) x.min(), x.max() == null ? null : (double) x.max());

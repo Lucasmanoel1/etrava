@@ -95,6 +95,7 @@ final class NarrativeValidator {
         for (DialogueDef d : db.dialogues().values()) v.dialogue(d);
         for (AmbientDef a : db.ambients().values()) v.ambient(a);
         v.deeds();
+        v.saidas();
         v.economy();
         v.combat();
         for (ArcDef a : db.arcs().values()) {
@@ -105,6 +106,15 @@ final class NarrativeValidator {
         v.redundancy();
         v.presencas();
         v.mundo();
+    }
+
+    /** Efeitos das saídas das áreas (areas.yaml): o mesmo percurso dos outros efeitos. */
+    private void saidas() {
+        for (ContentDb.AreaEntry a : db.areaEntries().values())
+            for (ContentDb.Exit x : a.exitList())
+                if (x.effects() != null)
+                    effects("areas/areas.yaml", "área '" + a.id() + "', saída '" + x.spot() + "'", x.effectList(),
+                            "area:" + a.id());
     }
 
     private void deeds() {

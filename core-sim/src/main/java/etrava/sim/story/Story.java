@@ -109,6 +109,7 @@ public final class Story {
             case Condition.Flag f -> world.flag(f.name()) == f.value();
             case Condition.Var v -> (v.min() == null || world.var(v.name()) >= v.min())
                     && (v.max() == null || world.var(v.name()) <= v.max());
+            case Condition.VarDay v -> world.var(v.name()) >= world.clock.day() + v.offset();
             case Condition.Knows k -> knows(resolve(k.who(), npc), k.fact());
             case Condition.Opinion o -> {
                 int value = world.opinion(resolve(o.npc(), npc));
@@ -208,6 +209,7 @@ public final class Story {
             case Effect.SetFlag f -> world.flags.put(f.name(), f.value());
             case Effect.SetVar v -> world.vars.put(v.name(), v.value());
             case Effect.AddVar v -> world.vars.merge(v.name(), v.value(), Double::sum);
+            case Effect.SetVarDay v -> world.vars.put(v.name(), (double) (world.clock.day() + v.plusDays()));
             case Effect.Learn l -> learn(resolve(l.who(), npc), l.fact(), l.version(), l.certainty(), source, events);
             case Effect.Opinion o -> addOpinion(resolve(o.npc(), npc), o.add());
             case Effect.SetProp p -> {

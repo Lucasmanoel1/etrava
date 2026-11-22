@@ -1,0 +1,7 @@
+id: zz_viajante_pedagio
+name: Viajante da cancela
+layer: C
+sprite: personagem.viajante
+about: "Espera a cancela abrir; não viu nada, mas fica ouvindo."
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: pedagio_teste/posto_guarda}

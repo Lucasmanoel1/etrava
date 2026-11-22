@@ -1,0 +1,8 @@
+id: zz_cobrador_1
+name: Cobrador da cancela
+layer: C
+sprite: personagem.viajante
+dialogue: zz_cobrador
+about: "Cobra o pedágio da cancela, de dia e de noite."
+schedule:
+  - {from: "00:00", to: "23:59", do: cobrar, at: pedagio_teste/posto_banca}

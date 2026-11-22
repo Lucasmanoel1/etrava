@@ -1,0 +1,10 @@
+# Mesmo destino, dois caminhos (R3-04): a estrada, sem perigo, e o mato, com perigo.
+- id: rota_pedagio
+  name: A estrada da cancela
+  legs:
+    - {from: pedagio_teste/estrada_norte, to: alem_casa/porta, hours: 8}
+
+- id: rota_mato
+  name: O mato ao redor da cancela
+  legs:
+    - {from: pedagio_teste/posto_carga, to: alem_casa/porta, hours: 8, danger: perigo_mato}
