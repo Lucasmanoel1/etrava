@@ -1,0 +1,8 @@
+# Rotas de viagem (ARQUITETURA §2.3). Cada trecho liga dois pontos `area/ponto`; o `from` é uma saída `travel`.
+
+# PROVISÓRIO R1: some no R5. Rota de teste, ligada só pelo console (`viajar estrada_do_cobre_teste`).
+- id: estrada_de_teste
+  name: A estrada de teste
+  legs:
+    - {from: estrada/saida_leste, to: trecho_estrada/voltar, hours: 4, danger: perigo_estrada_teste}
+  backwards: true

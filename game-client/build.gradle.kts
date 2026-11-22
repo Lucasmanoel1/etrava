@@ -140,7 +140,8 @@ tasks.register<JavaExec>("at16") {
 
 // ---- fumaça (P2-04): o jogo inteiro em três sementes, visitando todas as áreas ----
 // gradlew :game-client:fumaca: janela oculta, jogador automático (--bot=90 --vel=6) e o comando de console
-// `visitar tudo` no quadro 60; falha com qualquer ERROR no log, qualquer "VISITAR ... FALHOU" ou sem "BOT terminou".
+// `fumaca` no quadro 60 (visitar tudo e, depois, a viagem de ida e volta da R1-09); falha com qualquer ERROR no log,
+// qualquer "VISITAR ... FALHOU", qualquer "VIAGEM ... FALHOU", viagem sem as duas pernas ok ou sem "BOT terminou".
 val temposFumaca = LongArray(4)
 for (semente in 1..3) {
     tasks.register<JavaExec>("fumacaSemente$semente") {
@@ -151,7 +152,7 @@ for (semente in 1..3) {
             workingDir = rootDir
             jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
                 "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
-            args("--hidden", "--debug", "--bot=90", "--vel=6", "--seed=$semente", "--cmdat=60:visitar tudo")
+            args("--hidden", "--debug", "--bot=90", "--vel=6", "--seed=$semente", "--cmdat=60:fumaca")
             if (semente > 1) mustRunAfter("fumacaSemente${semente - 1}")
             doFirst {
                 temposFumaca[semente] = System.nanoTime()
@@ -164,10 +165,15 @@ for (semente in 1..3) {
                 val erros = linhas.filter { it.contains("ERROR") }
                 val falhas = linhas.filter { it.contains("VISITAR") && it.contains("FALHOU") }
                 val ok = linhas.count { it.contains("VISITAR") && it.trim().endsWith(" ok") }
+                val viagemFalhas = linhas.filter { it.contains("VIAGEM") && it.contains("FALHOU") }
+                val viagemOk = linhas.filter { it.contains("VIAGEM") && it.trim().endsWith(" ok") }
                 println("FUMACA semente $semente: $ok área(s) visitada(s) ok, ${falhas.size} falha(s), ${erros.size} ERROR")
                 linhas.filter { it.contains("VISITAR fim") }.forEach { println(it) }
+                linhas.filter { it.contains("VIAGEM ") }.forEach { println(it) }
                 check(erros.isEmpty()) { "ERROR no log (semente $semente): " + erros.first() }
                 check(falhas.isEmpty()) { "visita falhou (semente $semente): " + falhas.first() }
+                check(viagemFalhas.isEmpty()) { "viagem falhou (semente $semente): " + viagemFalhas.first() }
+                check(viagemOk.size == 2) { "a viagem de ida e volta não terminou ok (semente $semente): ${viagemOk.size} de 2 pernas" }
                 check(linhas.any { it.contains("BOT terminou") }) { "sem 'BOT terminou' (semente $semente)" }
                 check(linhas.any { it.contains("VISITAR fim") }) { "a visita não terminou (semente $semente)" }
             }

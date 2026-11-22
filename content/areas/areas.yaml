@@ -90,8 +90,22 @@
   ambience: amb.estrada
   exits:
     - {spot: saida_vila, to: vila, spawn: estrada}
+    - {spot: saida_leste, travel: true}
   wakeAt: estrada/beira_estrada
   finder: comerciante_posto
+
+# PROVISÓRIO R1: some no R5. Trecho de estrada de teste, onde termina a rota `estrada_de_teste`.
+- id: trecho_estrada
+  name: Um trecho de estrada (teste)
+  place: Estrada do Cobre (teste)
+  location: estrada_do_cobre_teste
+  map: trecho_estrada.tmj
+  mapPos: [0.9, 0.3]
+  music: musica.estrada
+  ambience: amb.estrada
+  exits:
+    - {spot: voltar, travel: true}
+    - {spot: seguir, travel: true}
 
 # A estrutura enterrada (PRD 6, gancho 03): abre-se no campo de Bento durante um trabalho (A3).
 - id: estrutura

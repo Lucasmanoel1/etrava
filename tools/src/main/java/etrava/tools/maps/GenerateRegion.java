@@ -34,6 +34,7 @@ public final class GenerateRegion {
         taverna().write(dir.resolve("taverna.tmj"));
         moinho().write(dir.resolve("moinho.tmj"));
         curandeira().write(dir.resolve("curandeira.tmj"));
+        trechoEstrada().write(dir.resolve("trecho_estrada.tmj"));
     }
 
     private void building(MapBuilder m, String id, double cx, double cy, double w, double d) {
@@ -297,12 +298,29 @@ public final class GenerateRegion {
         m.spot("encruzilhada", 55.0, 22.0);
         m.spot("estrada_norte", 55.0, 2.0);
         m.spot("estrada_sul", 55.0, 42.0);
+        m.spot("saida_leste", 70.5, 22.0);      // R1-09: saída de viagem para o leste (areas.yaml: travel)
+        m.spawn("saida_leste", 67.5, 22.0);     // onde se chega de volta da estrada leste
         m.spawn("jogador", 60.0, 22.0);
         m.spawn("vila", 3.0, 22.0);
         // bosque ralo dos dois lados da estrada
         trees(m, rnd, 260, 1, 1, 50, 43, "arvore", "arvore_b", "arvore", "arvore_b", "arvore_morta");
         trees(m, rnd, 30, 50, 34, 71, 43, "arvore", "arvore_b"); // longe das bancas: de frente, a copa as tapava
         trees(m, rnd, 30, 50, 1, 71, 9, "arvore", "arvore_b");
+        return m;
+    }
+
+    /**
+     * PROVISÓRIO R1: trecho de estrada de teste (R1-09), onde a viagem de teste termina. Chão de terra,
+     * sem arte nova; some no R5, quando as estradas de verdade (R2) entrarem.
+     */
+    private static MapBuilder trechoEstrada() {
+        MapBuilder m = new MapBuilder(48, 14, TERRA);
+        m.border();
+        m.spot("voltar", 2.5, 7.0);
+        m.spot("seguir", 45.5, 7.0);
+        m.spawn("jogador", 4.5, 7.0);
+        m.spawn("voltar", 4.5, 7.0);
+        m.spawn("seguir", 43.5, 7.0);
         return m;
     }
 

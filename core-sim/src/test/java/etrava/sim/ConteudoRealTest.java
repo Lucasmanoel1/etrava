@@ -1,6 +1,7 @@
 package etrava.sim;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -35,14 +36,21 @@ class ConteudoRealTest {
     @Test
     void mundoDeHoje() {
         assertEquals(List.of("ferrugem_interior"), List.copyOf(content.regions().keySet()));
-        assertEquals(List.of("pedra_mansa", "posto_encruzilhada"), List.copyOf(content.locations().keySet()));
+        // PROVISÓRIO R1 (R1-09): estrada_do_cobre_teste, rota e perigo de teste; somem no R5
+        assertEquals(List.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre_teste"),
+                List.copyOf(content.locations().keySet()));
         for (LocationDef l : content.locations().values()) {
+            if (l.id().endsWith("_teste")) { // desconhecido até o console `viajar` revelar
+                assertFalse(l.start(), l.id());
+                assertTrue(l.knownFacts().isEmpty(), l.id());
+                continue;
+            }
             assertTrue(l.start(), l.id());
             assertEquals("pedra_mansa", l.comarca(), l.id());
             assertEquals("ferrugem_interior", l.region(), l.id());
         }
-        assertTrue(content.routes().isEmpty());
-        assertTrue(content.dangers().isEmpty());
+        assertEquals(List.of("estrada_de_teste"), List.copyOf(content.routes().keySet()));
+        assertEquals(List.of("perigo_estrada_teste"), List.copyOf(content.dangers().keySet()));
         assertEquals(TravelDef.PADRAO, content.travel());
     }
 
