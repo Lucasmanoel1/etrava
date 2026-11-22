@@ -4,7 +4,7 @@
 # -0,5 m nas três (a variante sai pela posição no mapa). Campos: ferrugem_cidade/predio.py.
 #   a: empena alta quebrada atrás (norte); puxado de chapa a leste
 #   b: parede de arcos vazados a oeste (o telhado cai para leste); escada de ferro até a porta de cima
-#   c: contrafortes da fundição na frente (sul); alpendre de chapa a leste
+#   c: dois contrafortes baixos da fundição nos cantos da frente (sul), fora do vão da porta; alpendre de chapa a leste
 tipo: predio
 id: bv_casa_tijolo
 manifesto: {id: prop.bv_casa_tijolo}
@@ -66,7 +66,7 @@ variantes:
       - {face: S, pos: 2.75, largura: 0.5}
       - {face: E, pos: 2.1}
       - {face: E, pos: 4.25}
-    fundicao: {tipo: contraforte, face: S, em: [0.0, 1.75, 3.15], altura: 3.7, prof: 0.8, largura: 0.65}
+    fundicao: {tipo: contraforte, face: S, em: [0.0, 3.15], altura: 2.1, prof: 0.6, largura: 0.6}
     acrescimos:
       - {tipo: alpendre, face: E, de: 0.7, ate: 3.4, prof: 0.9, altura: 2.3}
 pixelizador: {ambiente: 0.30, difusa: 0.52}
