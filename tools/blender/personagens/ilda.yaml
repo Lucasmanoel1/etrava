@@ -1,0 +1,27 @@
+# Ilda, dona do Cadinho (camada B). Nome provisório (NARRATIVA §7).
+# Larga e baixa, lenço azul, camisa de manga arregaçada, avental de couro longo, bandeja.
+tipo: personagem
+id: ilda
+manifesto: {id: personagem.ilda, papel: comum}
+ficha:
+  idade: 54
+  oficio: dona do Cadinho
+  traco: lenço azul na cabeça + avental de couro longo + bandeja + corpo largo e baixo
+  postura: ereta, mão firme; manda sentar antes de perguntar o nome
+  trabalho: trabalhar_bancada   # servir; limpar o balcão
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8.5, balanco: 1.0}
+corpo: {altura: 1.56, corpo: largo, sexo: f, cabeca: 1.2, barriga: 0.5}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_vermelho, manga: arregacada}
+  - {peca: saia, rampa: tecido_cinza, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: sob_lenco}
+  - {peca: lenco_cabeca, rampa: tecido_azul}
+  - {peca: avental, rampa: couro, comprimento: longo}
+  - {peca: cinto, rampa: couro}
+ferramenta: {mao_e: bandeja}
