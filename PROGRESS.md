@@ -4,8 +4,25 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R2 — Fatia de Brasa-Velha: em andamento** (R1 fechado, D-153). Feitos: R2-01, R2-02. Em andamento: R2-02b, R2-03, R2-05, R2-06. Falta abrir: R2-04 (chão), depois R2-07 (capturas → parada com o portão visual ET-09).
+- **Marco atual:** **R2 — Fatia de Brasa-Velha: concluído, parado no portão visual ET-09** (D-154). Sem a aprovação do diretor não há arte em massa (R5). Depois: R3 (caravanas) e R4 (companheira), quando você mandar continuar.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R2 (fatia de Brasa-Velha — portão visual ET-09)
+**Feito (R2-01 a R2-07):** as rampas da cidade (11 cores); o kit `predio` e as 6 construções (duas casas de tijolo e a do prático, o forno de todos com a boca acesa, o Cadinho de dois pisos, o entreposto com o azul dos Cantões); a Velha (18 m) e o forno morto; o chão de escória e de tijolo; Juna, Garran, Ilda e Dalva; o quarteirão de 44 × 32 m (rua torta, vielas, pátio da escória com as bancas); 22 capturas e o lado a lado com a vila.
+
+**Testes:** `gradlew verificar` verde (11 min 10 s no branch do R2-07; 10 min 52 s no `main` antes dele). VT-03 na rua nova (`brasa_rua`, 8 horas × 4 zooms): 32/32 nas duas rodadas; pior razão 1,78 às 5h30 no zoom 1 (regra ≥ 1,6). Bench em 1920 × 1080: média 1173 FPS, 1 % pior 491, 25 chamadas por quadro. Pedra-Mansa sem um pixel mudado. Dreamina no R2 depois do R2-01: 0 créditos (total da 0.2: 210 de 1.200).
+
+**Como ver:** `docs/capturas/r2/` — comece por `comparacao/todas.png` (vila × Brasa-Velha de dia, entardecer e noite), depois `velha_longe_dia.png`, `rua_noite_z1.png`, `forno_noite.png`, `pessoas_dia.png`, `prancha_geral.png`. No jogo (IntelliJ, `--debug`): F1 → `area brasa_velha`; `figura personagem.juna_calder 36 17` põe uma pessoa na rua.
+
+**A aprovar (ET-09, [trava]):** a fatia como direção para a arte em massa do R5. Os quatro pontos que vi e sugiro corrigir no R5 (diga se concorda ou se algum deve voltar já):
+1. **O chão de escória** forma manchas grandes de "camuflagem" que repetem e dominam a imagem no zoom 0 e 1 (o VT-03 passa; é gosto, não leitura). Sugestão: manchas menores e menos contraste, mais perto da calma do chão de Pedra-Mansa.
+2. **A Velha some inteira** quando o jogador passa atrás dela (o esmaecer de 0,28 vale para os 18 m). Sugestão: marco alto esmaece só até ~0,6, ou só a parte de baixo.
+3. **A casca da fundição** usa as paredes de enxaimel de Pedra-Mansa como marcador: destoam. O R5 faz a parede de tijolo em ruína.
+4. **A luz do forno de todos** à noite: a boca brilha, mas pouco chão em volta acende. Sugestão: luz mais larga ou mais forte no R5.
+
+**Também a ver:** Juna continua estreita (a vara de ferro é que a separa); Dalva, de roupa escura, é a que menos destaca do chão.
+
+**Não testado:** andar à mão pela cidade; as quatro pessoas como NPCs (só existem como figura de console até o R6).
 
 ## Parada do R1 (mundo em regiões e viagem)
 **Feito (R1-01 a R1-12, mais R2-01 e R2-02 da arte e R4-01):**
