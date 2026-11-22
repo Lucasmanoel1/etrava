@@ -111,13 +111,13 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R2-05 | Quatro pessoas da cidade | feito | etrava-arte | voltou uma vez (Juna, caderno de Garran); vara_ferro e caderno no kit |
 | R2-06 | O mapa da fatia | feito | etrava-mapa | voltou duas vezes (espalhado); 44×32, pátio da escória; lugar debug (D-154) |
 | R2-07 | Capturas da fatia e a parada | feito | etrava-arte | 22 cenas; VT-03 brasa_rua 32/32 nas 2 rodadas (pior razão 1,78); bench 1173 / 1% 491 FPS, 25 chamadas; comando de debug `figura` |
-| R3-01 | Vocabulário das caravanas e a máquina | em andamento | etrava-codigo | anda sozinho (arquivos de junção) |
-| R3-02 | Estoque que depende de chegada, preço por lugar e escassez | livre | etrava-codigo |  |
+| R3-01 | Vocabulário das caravanas e a máquina | feito | etrava-codigo | crônicas iguais; assalto com proteção 0,20× (faixa 0,18–0,34, semente fixa); chamada depois dos arcos e dos rumores |
+| R3-02 | Estoque que depende de chegada, preço por lugar e escassez | em andamento | etrava-codigo |  |
 | R3-03 | A notícia viaja com gente | livre | etrava-codigo |  |
-| R3-04 | Pedágio e furar o pedágio | livre | etrava-codigo |  |
+| R3-04 | Pedágio e furar o pedágio | em andamento | etrava-codigo |  |
 | R3-05 | Ir com a caravana | livre | etrava-codigo |  |
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | livre | etrava-codigo |  |
-| R3-07 | Cliente: caravanas na tela | livre | etrava-codigo |  |
+| R3-07 | Cliente: caravanas na tela | em andamento | etrava-codigo |  |
 | R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |
 | R4-02 | Vocabulário do grupo | livre | etrava-codigo |  |
 | R4-03 | Seguir o jogador | livre | etrava-codigo |  |
