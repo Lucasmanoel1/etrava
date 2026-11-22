@@ -22,8 +22,8 @@ import java.util.concurrent.Future;
 /**
  * Matriz arco x desfecho x frequência (ARQUITETURA 1.7, teste ET-11): roda N sementes por D dias,
  * uma {@code Simulation} por linha de execução, e escreve {@code build/relatorio/desfechos.md}.
- * Uso: {@code gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado|trabalhador]}.
- * Argumentos: {@code --dias N --sementes N --politica P --conteudo DIR --saida ARQUIVO}.
+ * Uso: {@code gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado|trabalhador] [-Pritmo=normal|contemplativo|explorador]}.
+ * Argumentos: {@code --dias N --sementes N --politica P --ritmo R --conteudo DIR --saida ARQUIVO}.
  */
 public final class Desfechos {
     private static final String EM_ANDAMENTO = "em andamento";
@@ -43,11 +43,13 @@ public final class Desfechos {
         Path saida = Path.of("build/relatorio/desfechos.md");
         int dias = 30, sementes = 50;
         String politica = "parado";
+        double ritmo = Simulation.PACE_NORMAL;
         for (int i = 0; i + 1 < args.length; i++) {
             switch (args[i]) {
                 case "--dias" -> dias = Integer.parseInt(args[++i]);
                 case "--sementes" -> sementes = Integer.parseInt(args[++i]);
                 case "--politica" -> politica = args[++i];
+                case "--ritmo" -> ritmo = ritmoDe(args[++i]);
                 case "--conteudo" -> conteudo = Path.of(args[++i]);
                 case "--saida" -> saida = Path.of(args[++i]);
                 default -> { /* ignora */ }
@@ -71,7 +73,8 @@ public final class Desfechos {
             long semente = s;
             int d = dias;
             String p = politica;
-            futuros.add(pool.submit(() -> rodar(db, semente, d, p)));
+            double r = ritmo;
+            futuros.add(pool.submit(() -> rodar(db, semente, d, p, r)));
         }
         // Agrega na ordem das sementes (não na ordem de término das linhas de execução).
         Map<String, Map<String, Acumulado>> matriz = new LinkedHashMap<>();
@@ -92,8 +95,9 @@ public final class Desfechos {
         pool.shutdown();
 
         StringBuilder md = new StringBuilder();
-        md.append(String.format(Locale.ROOT, "# Desfechos dos arcos — %d dias, %d sementes (1..%d), política %s%n%n",
-                dias, sementes, sementes, politica));
+        md.append(String.format(Locale.ROOT, "# Desfechos dos arcos — %d dias, %d sementes (1..%d), política %s, ritmo %s%n%n",
+                dias, sementes, sementes, politica, ritmo == Simulation.PACE_EXPLORADOR ? "explorador"
+                        : ritmo > Simulation.PACE_NORMAL ? "contemplativo" : "normal"));
         List<String> tragicos = new ArrayList<>();
         for (ArcDef def : db.arcs().values()) {
             md.append("## ").append(def.id()).append("\n\n");
@@ -125,8 +129,15 @@ public final class Desfechos {
         System.out.printf(Locale.ROOT, "Relatório: %s (%.1f s)%n", saida, (System.nanoTime() - inicio) / 1e9);
     }
 
-    private static Map<String, Resultado> rodar(ContentDb db, long semente, int dias, String politica) {
-        Simulation sim = Simulation.newGame(db, semente, null, Simulation.PACE_NORMAL);
+    private static double ritmoDe(String nome) {
+        if (nome.startsWith("contempl")) return Simulation.PACE_CONTEMPLATIVE;
+        if (nome.startsWith("explor")) return Simulation.PACE_EXPLORADOR;
+        return Simulation.PACE_NORMAL;
+    }
+
+    private static Map<String, Resultado> rodar(ContentDb db, long semente, int dias, String politica,
+            double ritmo) {
+        Simulation sim = Simulation.newGame(db, semente, null, ritmo);
         WorldView v = sim.view();
         if (politica.equals("trabalhador")) new WorkerPolicy(sim, "taverna").run(dias);
         else sim.fastForward((long) dias * v.clock().ticksPerDay());

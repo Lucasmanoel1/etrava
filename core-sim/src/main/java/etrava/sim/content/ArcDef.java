@@ -15,10 +15,13 @@ import java.util.Map;
  *
  * @param major arco maior (A1–A3): precisa de um trecho garantido no epílogo
  * @param start estágio em que o arco começa, no início do jogo
+ * @param kind  {@value #PESSOAL} (padrão) ou {@value #MUNDO}: no ritmo Explorador, o prazo de um arco
+ *              pessoal espera o jogador ouvir falar dele; o de mundo corre como no Normal (R1-10)
  */
-public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages) {
+public record ArcDef(String id, String name, boolean major, String start, Map<String, Stage> stages, String kind) {
 
     public static final List<String> OUTCOMES = List.of("leve", "ambiguo", "tragico", "neutro");
+    public static final String PESSOAL = "pessoal", MUNDO = "mundo";
 
     /**
      * @param chronicle   o que a crônica registra quando o arco chega aqui
@@ -45,6 +48,9 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
 
     public String displayName() { return name != null ? name : id; }
 
+    /** Arco pessoal (o padrão): no ritmo Explorador, espera ser ouvido. */
+    public boolean pessoal() { return !MUNDO.equals(kind); }
+
     public static ArcDef parse(JsonNode root) {
         String id = required(root, "id", "arco");
         Map<String, Stage> stages = new LinkedHashMap<>();
@@ -60,8 +66,12 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
                     n.path("terminal").asBoolean(false), text(n, "outcome")));
         }
         if (stages.isEmpty()) throw new IllegalArgumentException("arco '" + id + "' sem estágios");
+        String kind = text(root, "kind");
+        if (kind == null) kind = PESSOAL;
+        if (!kind.equals(PESSOAL) && !kind.equals(MUNDO))
+            throw new IllegalArgumentException("arco '" + id + "': kind '" + kind + "' (use pessoal ou mundo)");
         return new ArcDef(id, text(root, "name"), root.path("major").asBoolean(false),
-                required(root, "start", "arco " + id), stages);
+                required(root, "start", "arco " + id), stages, kind);
     }
 
     private static Timeout timeout(JsonNode n, String where) {

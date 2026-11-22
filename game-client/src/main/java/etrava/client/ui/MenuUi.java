@@ -42,7 +42,12 @@ public final class MenuUi implements Disposable {
 
     /** O que o jogo faz quando o jogador escolhe algo. */
     public interface Actions {
-        void newGame(String name, boolean contemplative);
+        void newGame(String name, double pace);
+
+        /** Atalho de quem só conhece Normal e Contemplativo (o piloto automático). */
+        default void newGame(String name, boolean contemplative) {
+            newGame(name, contemplative ? etrava.sim.api.Simulation.PACE_CONTEMPLATIVE : etrava.sim.api.Simulation.PACE_NORMAL);
+        }
         void load(String slot);
         void save(String slot);
         void resume();
@@ -76,7 +81,8 @@ public final class MenuUi implements Disposable {
     private float fixedStep;
     // o que o jogador já digitou no novo jogo, para sobreviver a um resize
     private String newName = "";
-    private boolean newSlow;
+    /** Ritmo escolhido no novo jogo: 0 Normal, 1 Contemplativo, 2 Explorador (R1-10). */
+    private int newRitmo;
 
     /**
      * @param overlayFont texto claro sobre a ilustração do menu (com sombra)
@@ -186,7 +192,7 @@ public final class MenuUi implements Disposable {
     public void showNewGame() {
         inGame = false;
         newName = settings.nome == null ? "" : settings.nome;
-        newSlow = settings.contemplativo;
+        newRitmo = settings.contemplativo ? 1 : 0;
         open(this::buildNewGame);
     }
 
@@ -226,8 +232,9 @@ public final class MenuUi implements Disposable {
         foco.adicionar(nameField, () -> stage.setKeyboardFocus(nameField));
 
         list.add(new Label(texts.get("novo.ritmo"), tema.tintaSuave)).row();
-        String[] pace = {texts.get("novo.ritmo.normal"), texts.get("novo.ritmo.contemplativo")};
-        Table choice = choice(pace, () -> newSlow ? 1 : 0, i -> newSlow = i == 1);
+        String[] pace = {texts.get("novo.ritmo.normal"), texts.get("novo.ritmo.contemplativo"),
+                texts.get("novo.ritmo.explorador")};
+        Table choice = choice(pace, () -> newRitmo, i -> newRitmo = i);
         foco.adicionar(choice, () -> step(choice).accept(1), step(choice));
         list.add(choice).left().fill(false, false).expand(false, false).padBottom(2).row();
         Label hint = new Label(texts.get("novo.ritmo.dica"), tema.tintaSuave);
@@ -238,9 +245,10 @@ public final class MenuUi implements Disposable {
         Table buttons = new Table();
         buttons.add(button(foco, texts.get("novo.comecar"), () -> {
             settings.nome = newName.trim();
-            settings.contemplativo = newSlow;
+            settings.contemplativo = newRitmo == 1;
             settings.save();
-            actions.newGame(settings.nome, newSlow);
+            actions.newGame(settings.nome, newRitmo == 1 ? etrava.sim.api.Simulation.PACE_CONTEMPLATIVE
+                    : newRitmo == 2 ? etrava.sim.api.Simulation.PACE_EXPLORADOR : etrava.sim.api.Simulation.PACE_NORMAL);
         })).minHeight(font.getLineHeight() * 1.9f).padRight(line(1f));
         buttons.add(button(foco, texts.get("menu.voltar"), voltar)).minHeight(font.getLineHeight() * 1.9f);
         painel.add(buttons).left().padTop(line(0.5f));

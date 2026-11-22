@@ -3,6 +3,7 @@
 # fatos com quem viaja — daí em diante é a rede de rumores que leva a notícia (RF-142, RF-125).
 
 - id: e1_ferrovia
+  kind: mundo
   name: A ferrovia de Caldris
   start: projeto
   stages:
@@ -17,6 +18,7 @@
         - {learn: {who: viajante, fact: ferrovia_aprovada, certainty: rumor}}
 
 - id: e2_sal
+  kind: mundo
   name: O preço do sal medicinal
   start: estavel
   stages:
@@ -33,6 +35,7 @@
         - {priceMod: {tag: sal, factor: 1.5}}      # AT-09: tudo o que leva sal fica 50% mais caro
 
 - id: e3_sacerdote
+  kind: mundo
   name: O sacerdote de Orra
   start: viagem
   stages:
@@ -48,6 +51,7 @@
 
 # E4 evolui em outro lugar: a cada estágio chega uma história diferente sobre a mesma mulher.
 - id: e4_berta
+  kind: mundo
   name: A mulher que atravessou o incêndio
   start: antes
   stages:
@@ -81,6 +85,7 @@
         - {learn: {who: viajante, fact: berta_memorial, certainty: rumor}}
 
 - id: e5_estrada
+  kind: mundo
   name: O homem que cobra pela estrada
   start: boato
   stages:
@@ -96,6 +101,7 @@
 
 # Não é um dos cinco eventos: é a condição de mundo que pode dar a A1 um desfecho sem o jogador.
 - id: estudioso
+  kind: mundo
   name: O estudioso de passagem
   start: longe
   stages:
