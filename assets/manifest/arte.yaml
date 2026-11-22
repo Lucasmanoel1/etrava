@@ -3111,6 +3111,18 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_entreposto"
+  type: "sprite"
+  file: "arte/construcoes/bv_entreposto.png"
+  anchor:
+  - 196.0
+  - 198.0
+  emissive: "arte/construcoes/bv_entreposto_brilho.png"
+  meta: "arte/construcoes/bv_entreposto.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_entreposto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_forno_de_todos"
   type: "sprite"
   file: "arte/construcoes/bv_forno_de_todos.png"

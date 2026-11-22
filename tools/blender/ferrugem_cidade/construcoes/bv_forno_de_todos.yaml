@@ -16,6 +16,11 @@ parede: 4.4
 telhado: 1.45
 remendos: 0.5
 fuligem: 0.7
+# O galpão é aberto: não há porta desenhada. A abertura abaixo só marca por onde se entra (o pátio da
+# boca, face sul, x = -0,6 m) para o VT-07 conferir com o ponto de porta do mapa; o construtor do
+# galpão (`galpao`) não a desenha.
+aberturas:
+  - {face: S, pos: 4.4, porta: true}
 galpao:
   paredes:
     - {tipo: empena_quebrada, face: N, altura: 7.0, base: 6.1, quebra: 0.35, caido: 1, resto: 5.6, fuligem: 0.8}

@@ -719,6 +719,7 @@ def _materiais_extra(M):
                                    linhas=False)
     M["marca"] = materiais.material("marca_cantoes", "linho", k=0.15, oa=0.6, luz_min=0.2, tons=[3, 5],
                                     linhas=False)
+    M["saco"] = materiais.material("saco_sal", "linho", k=0.35, oa=0.7, luz_min=0.15, tons=[2, 4], linhas=False)
     M["agua"] = materiais.material("agua_tina", "agua", k=0.0, oa=0.3, linhas=False)
 
 
@@ -973,7 +974,7 @@ def _sacos(a, bx0, bx1, by0, by1, M, rng):
                 nn = 0.03 + rng.uniform(0.0, 0.05) + 0.03 * f
                 _caixa_local(bm, P, u, u + sw, nn, min(prof, nn + 0.4), f * sh, f * sh + sh * 0.92)
                 u += sw + 0.03
-    _objeto_de("sacos", pilha, M["marca"])
+    _objeto_de("sacos", pilha, M["saco"])
 
 
 def _painel(a, bx0, bx1, by0, by1, M):
