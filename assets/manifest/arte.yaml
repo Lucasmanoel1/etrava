@@ -2356,10 +2356,10 @@
   meta: "arte/personagens/juna_calder.json"
   frame:
   - 64
-  - 67
+  - 76
   anchor:
   - 32.0
-  - 62.0
+  - 70.0
   directions: 8
   animations:
     parado:
@@ -2370,7 +2370,7 @@
       start: 8
       frames: 8
       fps: 8.0
-      stride: 0.77
+      stride: 0.9276
     sentar:
       start: 16
       frames: 3

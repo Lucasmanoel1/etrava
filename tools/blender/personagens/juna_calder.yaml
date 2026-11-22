@@ -6,23 +6,23 @@ manifesto: {id: personagem.juna_calder, papel: comum}
 ficha:
   idade: 66
   oficio: mestra dos fornos
-  traco: lenço na cabeça + xale de chapa nos ombros + avental de couro longo + luvas grossas + bengala de ferro
+  traco: cabelo grisalho preso + faixa vermelha na testa + ombros largos + xale de chapa nos ombros + avental de couro longo + luvas grossas + vara de medir de ferro
   postura: curvada, passo curto e firme de quem conhece o piso do forno
   trabalho: nenhum   # inspeciona; não pega no martelo
 pixelorama: true
 quadro: [64, 80]
 ancora: [32, 72]
 direcoes: 8
-jeito: {passada: 0.85, fps: 8, balanco: 0.7, curvatura: 0.8}
-corpo: {altura: 1.54, corpo: medio, sexo: f, idade: velho, postura: curvada, bracos: 1.1, cabeca: 1.24}
+jeito: {passada: 0.95, fps: 8, balanco: 0.7, curvatura: 0.35}
+corpo: {altura: 1.66, corpo: largo, sexo: f, idade: velho, postura: curvada, bracos: 1.2, cabeca: 1.2}
 cores: {pele: pele_escura}
 roupa:
   - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
   - {peca: manga_baixo, rampa: couro}
   - {peca: calca, rampa: tecido_marrom}
-  - {peca: botas, rampa: couro, altura: 0.22}
-  - {peca: cabelo, rampa: cabelo_grisalho, estilo: sob_lenco}
-  - {peca: lenco_cabeca, rampa: tecido_vermelho}
+  - {peca: botas, rampa: couro, altura: 0.24}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: faixa_testa, rampa: tecido_vermelho}
   - {peca: avental, rampa: tijolo, comprimento: longo}
   - {peca: xale, rampa: chapa}
-ferramenta: {mao_d: bengala}
+ferramenta: {mao_d: vara_ferro}

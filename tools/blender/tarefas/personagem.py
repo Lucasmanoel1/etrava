@@ -20,7 +20,7 @@ VIDA = {"sentar": (3, 6), "sentado": (4, 3), "trabalhar_bancada": (8, 7), "traba
 
 
 # o que a pessoa leva na mão em qualquer animação (o resto, só trabalhando)
-SEMPRE_NA_MAO = {"bengala", "cajado_trouxa", "lanca", "machadinha"}
+SEMPRE_NA_MAO = {"bengala", "cajado_trouxa", "lanca", "machadinha", "vara_ferro", "caderno"}
 
 
 def animacoes(t):

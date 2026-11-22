@@ -6,7 +6,7 @@ manifesto: {id: personagem.garran, papel: comum}
 ficha:
   idade: 48
   oficio: chefe dos cobradores
-  traco: casaco longo + chapéu de aba + caderno de couro na mão + lenço azul no pescoço
+  traco: casaco longo + chapéu de aba + caderno de couro (pasta) à mão + lenço azul no pescoço
   postura: ereta, queixo erguido, olha por cima de quem fala
   trabalho: nenhum   # anotar = parado
 pixelorama: true
@@ -26,4 +26,4 @@ roupa:
   - {peca: lenco_pescoco, rampa: tecido_azul}
   - {peca: cinto, rampa: couro}
   - {peca: bolsa, rampa: couro}
-ferramenta: {mao_e: livro}
+ferramenta: {mao_e: caderno}

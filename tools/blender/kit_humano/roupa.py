@@ -388,6 +388,15 @@ def ferramenta(c, mao_lado, qual):
     elif qual == "machadinha":
         _tubo("machado_cabo", 0.40 * k, 0.030 * k, 0.030 * k, madeira, j, z0=0.05 * k, sub=0, segmentos=10)
         _caixa("machado_lamina", (0.12 * k, 0.03 * k, 0.10 * k), (0.06 * k, 0, -0.30 * k), ferro, j, sub=0)
+    elif qual == "vara_ferro":
+        # R2-05: vara de medir/atiçador de ferro, comprida, com gancho no alto (sempre na mão da mestra)
+        _haste("vara", j, chao, 1.18 * k, 0.030 * k, ferro)
+        _bola("vara_gancho", 0.05 * k, ferro, j, centro=(0.04 * k, 0, 1.22 * k), escala=(1.5, 0.6, 0.6), sub=1, segs=8)
+    elif qual == "caderno":
+        # R2-05: caderno de couro segurado à frente do quadril, com a borda das páginas clara
+        _caixa("caderno_capa", (0.022 * k, 0.15 * k, 0.21 * k), (0.115 * k, 0, 0.0), _mat("ferr_caderno", "couro"), j, sub=0)
+        _caixa("caderno_paginas", (0.03 * k, 0.135 * k, 0.195 * k), (0.092 * k, 0, 0.0),
+               _mat("ferr_paginas", "linho", luz_min=0.4), j, sub=0)
     elif qual == "livro":
         _caixa("livro", (0.17 * k, 0.13 * k, 0.04 * k), (0.06 * k, 0, -0.06 * k), _mat("ferr_livro", "couro"), j, sub=0)
     elif qual == "pasta":
