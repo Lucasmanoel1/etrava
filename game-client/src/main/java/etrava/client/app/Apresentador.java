@@ -74,6 +74,7 @@ public final class Apresentador {
     }
 
     public void aplicar(List<SimEvent> events) {
+        java.util.Set<String> roubadas = new java.util.HashSet<>(); // R3-07: caravanas roubadas neste lote (o assalto vem antes da chegada)
         for (SimEvent e : events) {
             switch (e) {
                 case SimEvent.AreaChanged a -> {
@@ -208,6 +209,17 @@ public final class Apresentador {
                         TelaViagem.destinos(ctx.content, ctx.sim.view().areaId(), o.exitSpot(), o.destinos()));
                 case SimEvent.TravelProgress p -> viagem().andar(p, ctx.sim.view().clock());
                 case SimEvent.TravelEnded f -> viagem().terminar(f.interrupted());
+                case SimEvent.CaravanDeparted c -> {
+                    if (c.de() != null && c.de().equals(lugarDoJogador())) avisoDeCaravana("caravana.saiu", c.id());
+                }
+                case SimEvent.CaravanRobbed r -> {
+                    // o assalto em si ninguém vê: só vira aviso se a caravana chegar roubada onde o jogador está
+                    if ("roubada".equals(r.resultado())) roubadas.add(r.id());
+                }
+                case SimEvent.CaravanArrived c -> {
+                    if (c.em() != null && c.em().equals(lugarDoJogador()))
+                        avisoDeCaravana(roubadas.contains(c.id()) ? "caravana.chegou_roubada" : "caravana.chegou", c.id());
+                }
                 case SimEvent.ChapterEnded c -> {
                     ctx.ui.showEpilogue(c.epilogue());
                     acoes.autosave();
@@ -248,6 +260,20 @@ public final class Apresentador {
         } else return;
         corpos.add(new Object[] {d, 0f, dura});
         if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
+    }
+
+    /** R3-07: o lugar (locations.yaml) onde o jogador está agora, ou null. */
+    private String lugarDoJogador() {
+        var entrada = ctx.content.areaEntry(ctx.sim.view().areaId());
+        return entrada == null ? null : entrada.location();
+    }
+
+    /** R3-07: aviso curto de caravana, com o nome dela em minúscula no meio da frase ("A caravana do sal chegou."). */
+    private void avisoDeCaravana(String chave, String id) {
+        var def = ctx.content.caravans().get(id);
+        String nome = def == null ? id : def.displayName();
+        if (!nome.isEmpty()) nome = Character.toLowerCase(nome.charAt(0)) + nome.substring(1);
+        showNotice(ctx.texts.get(chave, nome));
     }
 
     public void showNotice(String message) {
