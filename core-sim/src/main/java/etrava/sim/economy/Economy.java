@@ -111,7 +111,11 @@ public final class Economy {
         int day = world.clock.day();
         for (MerchantDef m : content.merchants().values()) {
             MerchantState s = world.merchants.get(m.id());
-            if (s == null || !m.local() || day - s.lastRestockDay < m.restockEvery()) continue; // E1: a caravana repõe o dela
+            if (s == null || day - s.lastRestockDay < m.restockEvery()) continue;
+            if (!m.local()) { // E1: a caravana repõe o estoque; o caixa é dinheiro da casa e volta como sempre
+                if (s.cash < m.cash()) s.cash = m.cash();
+                continue;
+            }
             restock(m, s);
             s.lastRestockDay = day;
         }
