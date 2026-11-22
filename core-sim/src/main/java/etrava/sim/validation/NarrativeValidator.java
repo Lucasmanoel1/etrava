@@ -606,6 +606,7 @@ final class NarrativeValidator {
             for (ContentDb.Exit x : e.exitList()) {
                 if (area != null && !area.spots().containsKey(x.spot()))
                     errors.add("areas/areas.yaml: " + where + ": saída num ponto inexistente '" + x.spot() + "'");
+                if (x.travel()) continue; // saída de viagem (R1-09): não tem área de destino; as rotas dizem aonde vai
                 AreaDef to = db.area(x.to());
                 if (to == null) errors.add("areas/areas.yaml: " + where + ": saída para área inexistente '" + x.to() + "'");
                 else if (x.spawn() != null && !to.spawns().containsKey(x.spawn()))
