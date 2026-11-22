@@ -7,4 +7,4 @@
 - id: rota_mato
   name: O mato ao redor da cancela
   legs:
-    - {from: pedagio_teste/estrada_sul, to: alem_casa/porta, hours: 8, danger: perigo_mato}
+    - {from: pedagio_teste/posto_carga, to: alem_casa/porta, hours: 8, danger: perigo_mato}

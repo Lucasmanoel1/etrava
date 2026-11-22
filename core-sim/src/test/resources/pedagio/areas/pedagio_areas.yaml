@@ -3,7 +3,8 @@
 # O PedagioTest acrescenta este trecho ao fim da cópia de areas/areas.yaml.
 # A cancela: duas saídas de viagem na mesma beira de estrada.
 #   estrada_norte = a passagem normal: só abre com o pedágio pago (var pedagio_pago_ate_dia >= dia de hoje);
-#   estrada_sul   = o mato: só abre de noite, para quem avisou que ia dar a volta (flag pedagio_furando).
+#   posto_carga   = o mato, ao lado da carga: só abre de noite; quem parte por ele fura o pedágio, e o ato
+#                   (`effects` da saída, aplicados ao partir) vale para quem estiver perto e acordado.
 - id: pedagio_teste
   name: A cancela do pedágio (teste)
   place: Cancela
@@ -14,12 +15,10 @@
     - spot: estrada_norte
       travel: true
       when: {varDay: {name: pedagio_pago_ate_dia}}
-    - spot: estrada_sul
+    - spot: posto_carga
       travel: true
-      when:
-        all:
-          - {flag: pedagio_furando}
-          - {time: {hourFrom: 20, hourTo: 5}}
+      when: {time: {hourFrom: 20, hourTo: 5}}
+      effects: [{deed: furou_pedagio}]
 
 # Onde o perigo do mato põe o jogador.
 - id: trecho_mato_teste

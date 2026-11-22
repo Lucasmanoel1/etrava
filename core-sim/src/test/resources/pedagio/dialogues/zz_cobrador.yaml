@@ -16,18 +16,10 @@ nodes:
       - text: "Hoje não tenho isso."
         when: {not: {has: {money: 5}}}
         goto: sem
-      - text: "Eu dou a volta pelo mato."
-        when: {time: {hourFrom: 20, hourTo: 5}}
-        effects:
-          - {setFlag: pedagio_furando}
-          - {deed: furou_pedagio}
-        goto: mato
       - {text: "Deixa para lá."}
   pago:
     text: "Pode ir. Guarde a ficha: o outro cobrador confere."
   sem:
     text: "Então a cancela fica onde está. Ninguém passa de graça, nem eu."
-  mato:
-    text: "Eu ouvi você falar. O mato não cobra imposto, mas cobra de outro jeito."
   livre:
     text: "Já está pago. Passe antes que eu mude de ideia."

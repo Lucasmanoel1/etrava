@@ -2,6 +2,6 @@ id: zz_cobrador_2
 name: Segundo cobrador
 layer: C
 sprite: personagem.viajante
-about: "Fica na banca e confere a ficha do primeiro."
+about: "Fica junto da carga e confere a ficha do primeiro."
 schedule:
-  - {from: "00:00", to: "23:59", do: vigiar, at: pedagio_teste/posto_banca}
+  - {from: "00:00", to: "23:59", do: vigiar, at: pedagio_teste/posto_carga}

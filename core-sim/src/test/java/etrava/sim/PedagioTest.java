@@ -2,6 +2,7 @@ package etrava.sim;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -19,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -32,7 +34,7 @@ import org.junit.jupiter.api.io.TempDir;
  */
 class PedagioTest {
     private static final String CANCELA = "pedagio_teste", COBRADOR = "zz_cobrador_1", VIAJANTE = "zz_viajante_pedagio";
-    private static final String FATO = "jogador_furou_pedagio", PAGO_ATE = "pedagio_pago_ate_dia";
+    private static final String FATO = "jogador_furou_pedagio", MATO = "posto_carga", PAGO_ATE = "pedagio_pago_ate_dia";
 
     @TempDir static Path temp;
     private static ContentDb real;
@@ -154,18 +156,19 @@ class PedagioTest {
         assertEquals(estrada.legList().get(0).to(), mato.legList().get(0).to());
     }
 
-    /** Sem pagar e sem furar, a saída normal recusa; a do mato também (é de noite e de quem avisou). */
+    /** Sem pagar, a saída normal recusa, de dia e de noite; o mato só abre de noite. */
     @Test
-    void semPagarENemFurarNaoPassa() {
+    void semPagarNaoPassaPelaEstrada() {
         Simulation sim = naCancela();
         assertNull(andarAte(sim, "estrada_norte"), "sem pagar a passagem fica fechada");
+        assertNull(andarAte(sim, MATO), "de dia o mato fecha");
         assertEquals(CANCELA, sim.view().areaId());
-        assertNull(andarAte(sim, "estrada_sul"), "o mato só abre de noite e para quem avisou");
         as(sim, 22);
         assertNull(andarAte(sim, "estrada_norte"), "de noite também não");
-        assertNull(andarAte(sim, "estrada_sul"), "sem avisar, nem o mato abre");
+        assertNotNull(andarAte(sim, MATO), "de noite o mato abre");
         assertEquals(0, sim.view().var(PAGO_ATE), 1e-9);
     }
+
 
     /** Pagar no dia N com D = 3: passa nos dias N..N+3 e não passa no N+4. */
     @Test
@@ -220,43 +223,73 @@ class PedagioTest {
         assertNull(andarAte(pobre, "estrada_norte"));
     }
 
-    /** Furar: de noite, pelo mato; o ato é testemunhado pelos cobradores perto e o rumor chega a quem não viu. */
+    /** Anda de verdade, a partir de onde o jogador está, até a saída; devolve a oferta de viagem (ou null). */
+    private static SimEvent.TravelOffered caminharAte(Simulation sim, String spot) {
+        Point p = sim.area().spots().get(spot);
+        sim.submit(new Command.MoveTo(p.x(), p.y()));
+        for (int i = 0; i < 20000; i++) {
+            for (SimEvent e : sim.step()) if (e instanceof SimEvent.TravelOffered o) return o;
+        }
+        return null;
+    }
+
+    /** Furar: de noite, partir pelo mato com cobradores acordados perto. Quem viu muda de opinião e conta; quem não viu ouve. */
     @Test
-    void furarDaOAtoETemRumorEmUmDia() {
+    void furarDaOAtoTestemunhadoETemRumorEmUmDia() {
         Simulation sim = naCancela();
         as(sim, 22);
-        int opiniaoCobrador = sim.view().opinion(COBRADOR);
-        double dist = distancia(sim, COBRADOR, "zz_cobrador_2");
-        assertTrue(dist <= 10, "o segundo cobrador está perto (" + dist + ")");
+        int opiniao1 = sim.view().opinion(COBRADOR), opiniao2 = sim.view().opinion("zz_cobrador_2");
+        int viajanteAntes = sim.view().opinion(VIAJANTE);
 
-        conversar(sim, COBRADOR);
-        escolher(sim, "Eu dou a volta pelo mato.");
-        encerrar(sim);
-        assertTrue(sim.view().flag("pedagio_furando"));
-        assertEquals(opiniaoCobrador - 20, sim.view().opinion(COBRADOR));
-        assertTrue(sim.view().npcKnowledge(COBRADOR).containsKey(FATO));
-        assertTrue(sim.view().npcKnowledge("zz_cobrador_2").containsKey(FATO), "os dois cobradores viram");
-        assertTrue(sim.view().chronicle().stream().anyMatch(c -> c.type().equals("ato") && c.ref().equals("furou_pedagio")
-                && c.text().contains(COBRADOR) && c.text().contains("zz_cobrador_2")));
-        assertEquals(0, sim.view().var(PAGO_ATE), 1e-9, "furar não é pagar");
-
-        // o mato abre (de noite, para quem avisou); a estrada normal continua fechada
-        assertNull(andarAte(sim, "estrada_norte"));
-        SimEvent.TravelOffered oferta = andarAte(sim, "estrada_sul");
+        // o jogador anda do começo do mapa até o mato, ao lado da carga; nada de ato só por chegar
+        SimEvent.TravelOffered oferta = caminharAte(sim, MATO);
         assertNotNull(oferta, "o mato abre de noite");
         assertEquals(List.of("alem_teste"), oferta.destinos());
+        assertFalse(sim.view().npcKnowledge(COBRADOR).containsKey(FATO), "oferecer a viagem ainda não é furar");
+        assertEquals(0, sim.view().var(PAGO_ATE), 1e-9, "furar não é pagar");
+        assertTrue(distancia(sim, "zz_cobrador_2") <= 10, "o cobrador está ao alcance da vista");
+        assertTrue(distancia(sim, VIAJANTE) > 10, "o viajante está longe demais para ver");
 
-        // quem não viu não sabe agora, mas sabe em até um dia: o cobrador conta
-        ActorState viajante = sim.stateWorld().npcs.get(VIAJANTE);
-        assertTrue(viajante.present());
-        assertFalse(sim.view().npcKnowledge(VIAJANTE).containsKey(FATO), "o viajante não viu");
+        // partir pelo mato é o ato
+        sim.submit(new Command.Travel("alem_teste", etrava.sim.travel.Viagem.A_PE));
+        List<SimEvent> eventos = sim.step();
+        assertEquals(opiniao1 - 20, sim.view().opinion(COBRADOR));
+        assertEquals(opiniao2 - 20, sim.view().opinion("zz_cobrador_2"));
+        assertEquals("witnessed", sim.view().npcKnowledge(COBRADOR).get(FATO).certainty());
+        assertEquals("witnessed", sim.view().npcKnowledge("zz_cobrador_2").get(FATO).certainty());
+        assertTrue(sim.view().chronicle().stream().anyMatch(c -> c.type().equals("ato") && c.ref().equals("furou_pedagio")
+                && c.text().contains(COBRADOR) && c.text().contains("zz_cobrador_2")));
+
+        // quem não viu não tem o fato de testemunha nem muda de opinião; sabe em até um dia, por rumor: o cobrador conta
+        // (a viagem já gastou uma hora, e ela pode ter bastado para o cobrador contar)
+        assertNotEquals("witnessed", Optional.ofNullable(sim.view().npcKnowledge(VIAJANTE).get(FATO))
+                .map(k -> k.certainty()).orElse(null), "o viajante não viu");
+        assertTrue(sim.view().opinion(VIAJANTE) >= viajanteAntes - 8, "no máximo o peso de ouvir dizer, nunca o de ver");
         sim.fastForward(horas(sim, 24));
         assertTrue(sim.view().npcKnowledge(VIAJANTE).containsKey(FATO), "o cobrador contou ao viajante em até 1 dia");
         assertEquals("rumor", sim.view().npcKnowledge(VIAJANTE).get(FATO).certainty());
+    }
 
-        // de dia, o mato fecha de novo
-        as(sim, 10);
-        assertNull(andarAte(sim, "estrada_sul"));
+    /** Sem cobrador perto (fora da cancela), furar não deixa opinião nem fato. */
+    @Test
+    void furarSemTestemunhaNaoDeixaRastro() {
+        Simulation sim = naCancela();
+        as(sim, 22);
+        sim.applyNow(List.of(new etrava.sim.rules.Effect.NpcStatus("zz_cobrador_1", "away"),
+                new etrava.sim.rules.Effect.NpcStatus("zz_cobrador_2", "away"),
+                new etrava.sim.rules.Effect.NpcStatus(VIAJANTE, "away")));
+        sim.stepPaused();
+        int opiniao = sim.view().opinion(COBRADOR);
+
+        assertNotNull(caminharAte(sim, MATO));
+        sim.submit(new Command.Travel("alem_teste", etrava.sim.travel.Viagem.A_PE));
+        List<SimEvent> eventos = sim.step();
+        assertEquals(opiniao, sim.view().opinion(COBRADOR));
+        assertFalse(sim.view().npcKnowledge(COBRADOR).containsKey(FATO));
+        assertTrue(sim.view().chronicle().stream().anyMatch(c -> c.type().equals("ato") && c.ref().equals("furou_pedagio")
+                && c.text().contains("ninguém viu")));
+        sim.fastForward(horas(sim, 24));
+        assertFalse(sim.view().npcKnowledge(COBRADOR).containsKey(FATO), "sem testemunha, nada vira rumor");
     }
 
     /** O mato é a mesma viagem com perigo: a estrada paga chega inteira; o mato põe o jogador no trecho com inimigo. */
@@ -269,13 +302,11 @@ class PedagioTest {
         List<SimEvent> fim = paga.step();
         assertTrue(fim.contains(new SimEvent.TravelEnded("alem_teste", false)));
         assertEquals("alem_casa", paga.view().areaId());
+        assertTrue(paga.view().npcKnowledge(COBRADOR).get(FATO) == null, "quem pagou não furou nada");
 
         Simulation furada = naCancela();
         as(furada, 22);
-        conversar(furada, COBRADOR);
-        escolher(furada, "Eu dou a volta pelo mato.");
-        encerrar(furada);
-        assertNotNull(andarAte(furada, "estrada_sul"));
+        assertNotNull(andarAte(furada, MATO));
         furada.submit(new Command.Travel("alem_teste", etrava.sim.travel.Viagem.A_PE));
         List<SimEvent> eventos = furada.step();
         assertEquals("trecho_mato_teste", furada.view().areaId(), "o perigo do mato interrompe a viagem");
@@ -283,8 +314,8 @@ class PedagioTest {
         assertEquals(1, furada.stateWorld().enemies.size());
     }
 
-    private static double distancia(Simulation sim, String a, String b) {
-        ActorState x = sim.stateWorld().npcs.get(a), y = sim.stateWorld().npcs.get(b);
-        return Math.hypot(x.x - y.x, x.y - y.y);
+    private static double distancia(Simulation sim, String npc) {
+        ActorState x = sim.stateWorld().npcs.get(npc), p = sim.stateWorld().player;
+        return Math.hypot(x.x - p.x, x.y - p.y);
     }
 }
