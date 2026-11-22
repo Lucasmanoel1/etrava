@@ -75,7 +75,8 @@ public final class ValidaConstrucoes {
         if (Math.abs(pg[0] - w) > 1e-6 || Math.abs(pg[1] - dp) > 1e-6)
             erros.add(String.format("%s: ficha %.1f × %.1f m, pegada do mapa %.1f × %.1f m (VT-07)", id, w, dp, pg[0], pg[1]));
         List<JsonNode> variantes = new ArrayList<>();
-        variantes.add(d);
+        // a ficha do prédio (R2-02) pode ter as aberturas só nas variantes: a base não conta como folha
+        if (d.has("aberturas") || !d.has("variantes")) variantes.add(d);
         d.path("variantes").forEach(variantes::add);
         for (JsonNode v : variantes) {
             String nome = id + (v.has("nome") && v != d ? "_" + v.path("nome").asText() : "");
