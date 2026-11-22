@@ -11,4 +11,4 @@
   mapPos: [0.60, 0.25]
   music: musica.estrada
   ambience: amb.vila
-  wakeAt: brasa_velha/chegada
+  wakeAt: brasa_velha/rua
