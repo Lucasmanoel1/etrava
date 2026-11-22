@@ -23,6 +23,7 @@ import etrava.sim.knowledge.Rumores;
 import etrava.sim.story.Story;
 import etrava.sim.time.Avanco;
 import etrava.sim.time.GameClock;
+import etrava.sim.travel.Viagem;
 import etrava.sim.world.ActorState;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.EnemyState;
@@ -82,6 +83,7 @@ public final class Simulation {
     private final Combat combat;
     private final AcoesDoJogador acoes;
     private final Avanco avanco;
+    private final Viagem viagem;
     /** Eventos gerados fora de um comando (efeitos agendados); saem no fim do próximo passo. */
     private final List<SimEvent> buffered = new ArrayList<>();
 
@@ -95,10 +97,12 @@ public final class Simulation {
         this.avanco = new Avanco(content, world, story, new Rumores(content, world, story), arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
         this.agendas = new Agendas(content, world, story, troca);
+        this.viagem = new Viagem(content, world, story, avanco, troca, combat, economy);
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());
         story.setArcs(arcs);
         story.setEconomy(economy);
         story.setCombat(combat);
+        story.setViagem(viagem);
     }
 
     public static Simulation newGame(ContentDb content, long seed, String areaId) {
@@ -236,6 +240,7 @@ public final class Simulation {
         pending.clear();
         avanco.react(events, false);
         skipped |= acoes.startPending(events);
+        skipped |= viagem.iniciarPendente(events);
         // durante uma conversa com o jogador, ou com o comércio aberto, o mundo fica parado (RF-105, RF-324)
         if (!skipped && world.dialogue == null && world.trade == null) { // um salto de tempo já consumiu este passo
             if (!combat.playerTick(events)) movePlayer(events); // esquivando, o combate já moveu o personagem
@@ -303,6 +308,7 @@ public final class Simulation {
         for (Effect e : effects) applyEffect(e);
         avanco.react(buffered, false);
         acoes.startPending(buffered);
+        viagem.iniciarPendente(buffered);
         troca.refreshVisible();
     }
 
@@ -476,6 +482,9 @@ public final class Simulation {
             Simulation.this.chronicle(type, ref, text);
         }
         @Override public void react(List<SimEvent> events, boolean snap) { avanco.react(events, snap); }
+        @Override public boolean travel(String destino, String mode, List<SimEvent> events) {
+            return viagem.viajar(destino, mode, events);
+        }
         @Override public Point spot(String areaId, String name) { return agendas.ponto(areaId, name); }
     }
 

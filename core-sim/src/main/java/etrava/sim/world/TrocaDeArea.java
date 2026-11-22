@@ -4,10 +4,12 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.combat.Combat;
 import etrava.sim.content.AreaDef;
+import etrava.sim.content.ChapterDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.nav.NavGrid;
 import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.story.Story;
+import etrava.sim.travel.Viagem;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -82,6 +84,10 @@ public final class TrocaDeArea {
         for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) apoio.arriveAtTarget(npc);
         combat.leaveArea();
         loadArea(areaId);
+        // fora da comarca do Cap. I, o jogador passa ao Cap. II, antes ou depois do dia 30 (C5)
+        String comarca = world.lugares.comarca(world.lugares.daArea(areaId));
+        if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
+            world.playerChapter = ChapterDef.CAP2;
         placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
         apoio.chronicle("jogador.area", areaId, "Foi para " + areaId);
         events.add(new SimEvent.AreaChanged(from, areaId));
@@ -100,6 +106,12 @@ public final class TrocaDeArea {
             if (!world.player.path.isEmpty() && (!world.hasDestination
                     || Math.hypot(p.x() - world.destinationX, p.y() - world.destinationY) > Simulation.EXIT_RANGE * 2)) continue;
             if (!story.test(exit.condition(), null)) continue; // fechada por enquanto
+            if (exit.travel()) { // saída de viagem: oferece os destinos e não troca de área (M6)
+                apoio.stopPlayer();
+                events.add(new SimEvent.TravelOffered(exit.spot(),
+                        Viagem.destinos(content, world, story, area.id(), exit.spot())));
+                return;
+            }
             if (enterArea(exit.to(), exit.spawn(), events)) return;
         }
     }

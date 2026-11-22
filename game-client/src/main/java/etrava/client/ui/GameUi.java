@@ -137,6 +137,12 @@ public final class GameUi implements Disposable {
         mapShown = "";
     }
 
+    /** R1-08: escolhe a aba do mapa ({@code TelaMapa.COMARCA} ou {@code TelaMapa.REGIAO}); usado pelo console. */
+    public void abaDoMapa(int aba) {
+        mapa.aba(aba);
+        mapShown = "";
+    }
+
     /** Mochila (I) e ficha (C) param o relógio enquanto abertas, como o caderno não para. */
     public void toggleInventory() {
         inventoryOpen = !inventoryOpen;

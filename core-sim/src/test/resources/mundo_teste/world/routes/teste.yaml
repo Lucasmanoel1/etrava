@@ -1,0 +1,20 @@
+# Rotas só de teste (R1-05, ViagemTest).
+# Segura: 12 h sem perigo até o lugar remoto (ET-01).
+- id: rota_segura
+  name: A rota segura
+  legs:
+    - {from: beira_teste/estrada_norte, to: remoto_casa/porta, hours: 12}
+
+# Perigosa: 6 h até o ermo; o perigo sempre sai, a não ser com a rota protegida.
+- id: rota_perigosa
+  name: A rota perigosa
+  legs:
+    - {from: beira_teste/estrada_sul, to: ermo_casa/porta, hours: 6, danger: perigo_teste}
+
+# Longa: dois trechos de 10 h, passando pelo lugar remoto; vale nos dois sentidos.
+- id: rota_longa
+  name: A rota longa
+  legs:
+    - {from: beira_teste/encruzilhada, to: remoto_casa/porta, hours: 10}
+    - {from: remoto_casa/porta, to: ermo_casa/porta, hours: 10}
+  backwards: true

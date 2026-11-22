@@ -1,0 +1,31 @@
+
+# Áreas só de teste da viagem (R1-05, ViagemTest); reaproveitam mapas existentes.
+# O ViagemTest acrescenta este trecho ao fim da cópia de areas/areas.yaml, depois de remoto_area.yaml.
+# Beira da estrada: três saídas de viagem, uma por rota de teste.
+- id: beira_teste
+  name: Beira da estrada (teste)
+  place: Posto da Encruzilhada
+  location: posto_encruzilhada
+  map: estrada.tmj
+  exits:
+    - {spot: saida_vila, to: vila, spawn: estrada}
+    - {spot: estrada_norte, travel: true}
+    - {spot: estrada_sul, travel: true}
+    - {spot: encruzilhada, travel: true}
+
+# Trecho de estrada mínimo: onde o perigo põe o jogador. As duas saídas retomam a viagem
+# (no mapa de verdade, R2, os pontos se chamarão seguir e voltar).
+- id: trecho_teste
+  name: Um trecho de estrada (teste)
+  map: estrada.tmj
+  exits:
+    - {spot: estrada_norte, travel: true}
+    - {spot: estrada_sul, travel: true}
+
+# Um lugar conhecido desde o início, só de teste.
+- id: ermo_casa
+  name: O ermo
+  place: O ermo
+  location: ermo
+  map: curandeira.tmj
+  interior: true

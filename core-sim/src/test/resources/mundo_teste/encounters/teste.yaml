@@ -1,0 +1,7 @@
+# Encontro só de teste (R1-05, ViagemTest): só sai forçado pelo perigo da estrada (chance 0).
+- id: emboscada_teste
+  area: trecho_teste
+  enemies:
+    - {enemy: lobo, qty: 1}
+  chance: 0
+  cooldown: 0

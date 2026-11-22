@@ -33,7 +33,7 @@ public final class ComandosDeConsole {
                 return "pos | tp X Y | ir X Y | area ID | hora [H] | avancar HORAS | esperar HORAS | dormir\n"
                         + "salvar [NOME] | carregar [NOME] | saves | npcs | cronica | agendar HORAS TEXTO\n"
                         + "falar NPC | escolher N | caderno [ABA 0-4] | sabe NPC\n"
-                        + "telas (depuração): mochila | ficha | caderno [ABA] | mapa | comercio ID | conteiner ID | conversa NPC | pausa\n"
+                        + "telas (depuração): mochila | ficha | caderno [ABA] | mapa [comarca|regiao] | comercio ID | conteiner ID | conversa NPC | pausa\n"
                         + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
                         + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
                         + "arcos | arco ID ESTAGIO | prop CHAVE ESTADO | status NPC SITUACAO | ato ID | epilogo\n"
@@ -116,10 +116,14 @@ public final class ComandosDeConsole {
                     return "atos: " + String.join(", ", ctx.content.deeds().keySet());
                 ctx.sim.applyNow(List.of(new Effect.Deed(p[1])));
                 return v.chronicle().get(v.chronicle().size() - 1).text();
-            case "mapa": {
+            case "mapa": { // "mapa comarca" / "mapa regiao" (R1-08): abre já na aba pedida
                 boolean was = ctx.ui.mapOpen();
                 fecharTudo();
-                if (!was) ctx.ui.toggleMap();
+                if (p.length > 1) {
+                    ctx.ui.abaDoMapa("regiao".equalsIgnoreCase(p[1]) ? etrava.client.ui.telas.TelaMapa.REGIAO
+                            : etrava.client.ui.telas.TelaMapa.COMARCA);
+                    ctx.ui.toggleMap();
+                } else if (!was) ctx.ui.toggleMap();
                 return "";
             }
             case "epilogo": {

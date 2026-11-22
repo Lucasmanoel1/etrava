@@ -1,0 +1,8 @@
+# R1-08 — o mapa em duas abas: Comarca (o mapa de antes, por área) e Região (o papel da região, só os lugares conhecidos).
+# gradlew :game-client:captures -Proteiro=r1_mapa [-Psaida=...]
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - {nome: r1_mapa_comarca, area: vila, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 10", "mapa comarca"]}
+  - {nome: r1_mapa_regiao, area: vila, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 10", "mapa regiao"]}
+  - {nome: r1_mapa_regiao_texto, area: vila, textos: [1.5], cmds: ["hora 10", "mapa regiao"]}

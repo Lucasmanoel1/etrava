@@ -1,4 +1,5 @@
-# Epílogo do Capítulo I (RF-163, PRD 8.7). Aparece ao fim do dia `endDay`; o jogo continua depois.
+# Epílogo do Capítulo I (RF-163, PRD 8.7). Aparece ao fim do dia `endsAfterDay` do
+# capítulo (content/chapters.yaml); o jogo continua depois.
 #
 # `slots` dá a ordem do texto. Em cada espaço entra UM fragmento: o de maior `priority`
 # cuja condição (`when`) passa; empate = o que vem primeiro no arquivo. Espaço que trata de
@@ -6,8 +7,6 @@
 # Espaço sem fragmento válido simplesmente não aparece.
 #
 # Tom: o que ficou, não o que se devia ter feito. Nada de explicar o sobrenatural.
-
-endDay: 30
 
 slots:
   - abertura

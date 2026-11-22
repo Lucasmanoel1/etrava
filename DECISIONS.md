@@ -1212,3 +1212,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Desvio aceito:** as construções da prancha saíram de um rasterizador isométrico em Python (`docs/visual/ferrugem_cidade/scripts/iso.py`), não do Blender — o construtor de prédio é contrato do R2-02. Prancha é referência; nenhum sprite do jogo sai desse script.
 - **R0 fechado** (R0-01 a R0-04). Como o diretor delegou as decisões e pediu velocidade, o R0 não para sozinho: a prancha vai junto na parada do R1.
 - **Alternativa descartada:** refazer a prancha até as casas ficarem boas — o defeito é de forma, e o R2-02 é o lugar de resolver forma no Blender.
+
+## D-152 — R1 em andamento: decisões de junção (R1-01 a R1-08, R1-11, R4-01, R2-01)
+- **Data:** 2026-11-21
+- **Decisões:**
+  1. **Crônicas de referência, só a linha `hash:`, mais duas vezes:** no R1-03 (a flag de lugar visitado mudou de nome, `visitou.lugar.<texto>` → `visitou.local.<id>`, como o contrato pede) e no R1-06 (`chapter = cap2` passa a ser gravado no fim do Cap. I). Estágios, horários e desfechos idênticos nos 10 arquivos, conferido por filtro. O PLANO dizia "crônicas sem mudança no R1"; o que não pode mudar é o mundo, e não mudou.
+  2. **A carta de Pedra-Mansa é congelada no dia 30:** o texto montado com `letter:` fica em `world.epilogues["carta_cap1"]` (o mapa do save 8 já existia; sem campo novo). O R3-06 só entrega. Alternativa descartada: montar na entrega, que contaria o mundo do dia da chegada da caravana e não o fim do capítulo.
+  3. **Remetente da carta:** "A2 em `fugiu`" do cartão não existe; vale `partiu` ou `averiguacao` (Avel fora da vila) → escreve a taberneira. Sem remetente: opinião da taberneira < 0 e Avel sem condição.
+  4. **Migração 7→8 por tabela fixa** dos três textos de `place` do esquema 7 (a migração não tem o conteúdo). `Simulation.VISITED_PLACE` saiu.
+  5. **`lutas` (R4-01):** teto = 5 min de combate (não de relógio do jogo); política padrão foge abaixo de 20 %. Empates de 4–10 % nos bandos humanos são fugas que o critério de 25 m não fecha na estrada — medida, não defeito; a comparação do R4 é sempre contra esta mesma régua.
+  6. **`recarregar` (R1-11):** telas que guardam o `ContentDb` (itens, caderno, comércio) e os textos de interface ficam com o conteúdo antigo até reiniciar; falas, arcos, fatos e mapa trocam. Suficiente para escrever conteúdo; mexer em `EtravaGame.buildUi` não vale o risco agora.
+- **Processo:** cartões em paralelo a partir de branches ainda não juntados (R1-03/R1-04/R1-07 partiram do R1-02) funcionaram; a junção só espera o `verificar` para não mexer na árvore durante o AT-16.
