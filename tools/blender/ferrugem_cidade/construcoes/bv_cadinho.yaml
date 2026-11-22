@@ -1,0 +1,45 @@
+# O Cadinho, a hospedaria de Ilda (R2-02b). Pegada 8 × 6 m (content/props/ferrugem_cidade.yaml).
+# Dois pisos de tijolo, telhado de lousa de duas águas (cumeeira leste-oeste), friso entre os andares.
+# A sacada de tábua do segundo piso fica só em mãos-francesas presas na parede (nenhum esteio desce
+# ao chão) e tem um vão no guarda-corpo diante da porta de cima. A porta de baixo (face sul, perto do
+# canto oeste) fica livre: nada na frente dela, a sacada começa 3 m acima do chão. Um cadinho de
+# ferro na mão-francesa é a placa; uma lanterna ao lado da porta. Campos: ferrugem_cidade/predio.py.
+tipo: predio
+id: bv_cadinho
+manifesto: {id: prop.bv_cadinho}
+quadro: [740, 480]
+ancora: [340, 350]
+semente: 71
+largura: 8.0
+profundidade: 6.0
+corpo: [7.4, 5.0, 0.0, -0.45]
+parede: 5.2
+telhado: 1.9
+aguas: 2
+cumeeira: x
+cobertura: lousa
+beiral: 0.3
+remendos: 0.0
+fuligem: 0.55
+friso_z: 2.95
+chamines:
+  - {x: -1.2, y: -0.9, acima: 0.9}
+  - {x: 2.2, y: -0.9, acima: 0.9}
+aberturas:
+  - {face: S, pos: 1.3, porta: true, largura: 1.1, altura: 2.0}
+  - {face: S, pos: 3.2}
+  - {face: S, pos: 4.6}
+  - {face: S, pos: 6.0}
+  - {face: S, pos: 1.3, peitoril: 3.75, largura: 0.7, altura: 0.95}
+  - {face: S, pos: 3.2, peitoril: 3.75, largura: 0.7, altura: 0.95}
+  - {face: S, pos: 4.6, porta: true, z: 3.0, largura: 0.95, altura: 1.9}
+  - {face: S, pos: 6.0, peitoril: 3.75, largura: 0.7, altura: 0.95}
+  - {face: E, pos: 1.5}
+  - {face: E, pos: 3.4}
+  - {face: E, pos: 1.5, peitoril: 3.75, largura: 0.7, altura: 0.95}
+  - {face: E, pos: 3.4, peitoril: 3.75, largura: 0.7, altura: 0.95}
+acrescimos:
+  - {tipo: sacada, face: S, de: 2.6, ate: 6.8, prof: 0.9, altura: 3.0, vao: [4.1, 5.1]}
+  - {tipo: cadinho, pos: 0.3, altura: 3.95, braco: 0.75}
+  - {tipo: lanterna, pos: 0.2, altura: 1.8}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
