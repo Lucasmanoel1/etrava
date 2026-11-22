@@ -38,6 +38,9 @@ public final class Caravanas {
     /** Quanto a proteção da rota reduz o risco: {@code 1 − 0,75 × proteção}. */
     public static final double PESO_PROTECAO = 0.75;
 
+    /** O fato que os membros de uma caravana assaltada trazem (spreads: true; o dado real é do R6). */
+    public static final String FATO_ASSALTO = "caravana_foi_roubada";
+
     public static final String INTACTA = "intacta", ROUBADA = "roubada", PERDIDA = "perdida";
 
     /** Para a crônica: tipo {@code caravana}, ref {@code <id>:<resultado>}. */
@@ -148,6 +151,7 @@ public final class Caravanas {
             s.fase = CaravanState.PERDIDA; // membros seguem away; volta a esperar na origem em 2 ciclos
             s.saiNoTick = agora + Math.round(2 * ciclo * porHora);
             s.carga.clear();
+            testemunham(def);
             events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
             return;
         }
@@ -158,11 +162,17 @@ public final class Caravanas {
         s.fase = CaravanState.PARADA;
         s.saiNoTick = agora + (def.cycle() != null ? (long) def.cycle().stayHours() * porHora : 0);
         chegaGente(def, destino);
+        if (ROUBADA.equals(resultado)) testemunham(def);
         if (ROUBADA.equals(resultado)) events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
         CaravanDef.Cargo entrega = def.cargoFor(destino);
         if (entrega != null && entrega.merchant() != null)
             new Economy(content, world, story).supplyFromCaravan(entrega.merchant(), chegou); // R3-02
         events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
+    }
+
+    /** Quem estava na caravana assaltada viu: sabe o fato com certeza {@code witnessed}. */
+    private void testemunham(CaravanDef def) {
+        for (String m : def.memberList()) story.learn(m, FATO_ASSALTO, null, "witnessed", "viu", null);
     }
 
     /** Os membros ficam presentes no lugar, com o conjunto de agenda dele. */
