@@ -58,6 +58,11 @@ public final class Simulation {
     public static final String WALKING = "andando";
     /** Ritmo de eventos (RF-145): multiplicador dos prazos dos arcos. */
     public static final double PACE_NORMAL = 1.0, PACE_CONTEMPLATIVE = 2.0;
+    /**
+     * Ritmo Explorador (R1-10, PS §26.1): não é multiplicador. Os prazos correm como no Normal, mas o
+     * de um arco pessoal só corre depois que o jogador ouviu falar dele; o Cap. I fecha no dia 30 × 1.
+     */
+    public static final double PACE_EXPLORADOR = -1.0;
     /** Flag que marca o fim do Capítulo I (o epílogo já foi montado). */
     public static final String CHAPTER_ENDED = "capitulo1_encerrado";
     /** Derrota não letal: acorda entre tantas horas depois, com esta fração da vida. */
@@ -111,11 +116,11 @@ public final class Simulation {
 
     /**
      * @param areaId área inicial; null = a da origem (content/origins), que também diz o ponto de chegada
-     * @param pace   ritmo de eventos: {@link #PACE_NORMAL} ou {@link #PACE_CONTEMPLATIVE} (RF-145)
+     * @param pace   ritmo de eventos: {@link #PACE_NORMAL}, {@link #PACE_CONTEMPLATIVE} ou {@link #PACE_EXPLORADOR} (RF-145)
      */
     public static Simulation newGame(ContentDb content, long seed, String areaId, double pace) {
         World world = new World(seed, GameClock.DEFAULT_TICKS_PER_DAY);
-        world.pace = pace > 0 ? pace : PACE_NORMAL;
+        world.pace = pace > 0 || pace == PACE_EXPLORADOR ? pace : PACE_NORMAL;
         for (NpcDef def : content.npcs().values()) world.npcs.put(def.id(), new ActorState(def.id(), def.sprite()));
         Simulation sim = new Simulation(content, world);
         for (NpcDef def : content.npcs().values()) sim.story.initNpc(def);

@@ -35,7 +35,8 @@ public final class Simulate {
             }
             if (i == args.length - 1) break;
             switch (args[i]) {
-                case "--ritmo" -> pace = args[++i].startsWith("contempl") ? Simulation.PACE_CONTEMPLATIVE
+                case "--ritmo" -> pace = args[++i].startsWith("explor") ? Simulation.PACE_EXPLORADOR
+                        : args[i].startsWith("contempl") ? Simulation.PACE_CONTEMPLATIVE
                         : Simulation.PACE_NORMAL;
                 case "--conteudo" -> content = Path.of(args[++i]);
                 case "--dias" -> days = Integer.parseInt(args[++i]);

@@ -293,12 +293,12 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     private final class MenuActions implements MenuUi.Actions {
-        @Override public void newGame(String name, boolean contemplative) {
-            Simulation s = Simulation.newGame(ctx.content, System.nanoTime(), null,
-                    contemplative ? Simulation.PACE_CONTEMPLATIVE : Simulation.PACE_NORMAL);
+        @Override public void newGame(String name, double pace) {
+            Simulation s = Simulation.newGame(ctx.content, System.nanoTime(), null, pace);
             s.stateWorld().playerName = name == null ? "" : name;
             sessao.startGame(s);
-            LOG.info("Novo jogo: semente={}, nome='{}', ritmo={}", s.view().seed(), name, contemplative ? "contemplativo" : "normal");
+            LOG.info("Novo jogo: semente={}, nome='{}', ritmo={}", s.view().seed(), name,
+                    pace == Simulation.PACE_EXPLORADOR ? "explorador" : pace > Simulation.PACE_NORMAL ? "contemplativo" : "normal");
         }
 
         @Override public void load(String slot) {

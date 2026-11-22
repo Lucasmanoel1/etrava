@@ -199,6 +199,7 @@ tasks.register<JavaExec>("desfechos") {
         "--dias", (project.findProperty("dias") ?: "30").toString(),
         "--sementes", (project.findProperty("sementes") ?: "50").toString(),
         "--politica", (project.findProperty("politica") ?: "parado").toString(),
+        "--ritmo", (project.findProperty("ritmo") ?: "normal").toString(),
         "--saida", rootProject.file("build/relatorio/desfechos.md").absolutePath
     )
     jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
