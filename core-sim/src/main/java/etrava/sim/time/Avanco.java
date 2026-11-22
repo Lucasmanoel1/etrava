@@ -133,9 +133,8 @@ public final class Avanco {
         carta.put("letterId", CARTA_CAP1);
         carta.put("capId", cap.id());
         carta.put("fromNpc", remetenteDaCarta());
+        carta.put("dia", Integer.toString(world.clock.day())); // R3-06: conta os dias até o viajante
         world.pendingLetters.add(carta);
-        // R3-06: o dia de emissão vai numa flag, porque o save de pendingLetters só guarda três chaves
-        world.flags.put(Caravanas.FLAG_DIA_CARTA + CARTA_CAP1 + "." + world.clock.day(), true);
         return false;
     }
 

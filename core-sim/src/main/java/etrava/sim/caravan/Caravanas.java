@@ -171,19 +171,15 @@ public final class Caravanas {
     /** Uma vez por dia: a carta que esperou {@link #DIAS_ATE_VIAJANTE} dias sem caravana chega por um viajante. */
     public void cartasDoDia(List<SimEvent> events) {
         for (Map<String, String> c : new ArrayList<>(world.pendingLetters)) {
-            int emitida = diaDaCarta(c.get("letterId"));
+            int emitida = diaDaCarta(c);
             if (world.clock.day() - emitida >= DIAS_ATE_VIAJANTE) entregar(c, null, events);
         }
     }
 
-    /** Flag {@code carta.dia.<letterId>.<dia>}: o dia em que a carta saiu (o mapa da carta não guarda o dia no save). */
-    public static final String FLAG_DIA_CARTA = "carta.dia.";
-
-    private int diaDaCarta(String letterId) {
-        String pre = FLAG_DIA_CARTA + letterId + ".";
-        for (String f : world.flags.keySet())
-            if (f.startsWith(pre)) return Integer.parseInt(f.substring(pre.length()));
-        return 30; // carta antiga, sem dia: contada do dia 30
+    /** O dia em que a carta saiu (chave {@code dia}); carta de save antigo, sem o dia, conta do fim do Cap. I. */
+    private static int diaDaCarta(Map<String, String> carta) {
+        String dia = carta.get("dia");
+        return dia != null ? Integer.parseInt(dia) : 31;
     }
 
     /** Na chegada ao lugar do jogador, toda carta pendente é entregue ali; em outro lugar, nada. */
