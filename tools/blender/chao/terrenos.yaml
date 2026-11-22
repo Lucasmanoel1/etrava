@@ -13,6 +13,9 @@ manifesto:
   - {id: tile.pedra, folhas: [pedra], prioridade: 1}
   - {id: tile.plantio, folhas: [plantio], prioridade: 8}
   - {id: tile.tabuas, folhas: [tabuas], prioridade: 6}
+  # 0.2 (R2-04): borda tijolo > escória > terra
+  - {id: tile.escoria, folhas: [escoria], prioridade: 5}
+  - {id: tile.tijolo, folhas: [tijolo], prioridade: 7}
 terrenos:
   - {nome: grama, rampa: grama, textura: grama.png, escala: 0.75, escala2: 0.125, peso2: 0.16, k: 1.35}
   - {nome: terra, rampa: terra, textura: terra.png, escala: 0.625, escala2: 0.125, peso2: 0.18, k: 1.15}
@@ -22,3 +25,6 @@ terrenos:
   - {nome: pedra, rampa: pedra, textura: pedra.png, escala: 0.375, escala2: 0.125, peso2: 0.20, k: 1.2}
   - {nome: plantio, rampa: terra, textura: plantio.png, escala: 0.25, escala2: 0.125, peso2: 0.12, k: 1.1}
   - {nome: tabuas, rampa: madeira, textura: tabuas.png, escala: 0.375, escala2: 0.125, peso2: 0.06, k: 1.0, pontilhar: false}
+  # 0.2 (R2-04) — Terras de Ferrugem: escória batida (a rua) e calçada de tijolo (os pátios)
+  - {nome: escoria, rampa: escoria, textura: escoria.png, escala: 0.25, escala2: 0.125, peso2: 0.14, k: 1.7}
+  - {nome: tijolo, rampa: tijolo, textura: tijolo.png, escala: 0.125, escala2: 0.125, peso2: 0.0, k: 1.4}
