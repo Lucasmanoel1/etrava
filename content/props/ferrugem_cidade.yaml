@@ -33,3 +33,36 @@
   footprint: [6.0, 5.0]
   height: 4.0
   blocks: true
+
+# R2-02b: o quarteirão (forno de todos, Cadinho, entreposto do sal)
+- id: bv_forno_de_todos
+  category: construcao
+  footprint: [10.0, 8.0]
+  height: 7.0
+  blocks: true
+  lights:
+    # a boca do forno: a luz mais forte da cidade à noite (raio 7), de cor de brasa
+    - {offset: [1.4, 2.8, 1.05], radius: 7.0, color: [1.0, 0.5, 0.2]}
+
+- id: bv_cadinho
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 7.5
+  blocks: true
+  lights:
+    - {offset: [-0.5, 2.65, 1.54], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [2.3, 2.65, 1.54], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [-2.4, 2.65, 4.2], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [2.3, 2.65, 4.2], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    - {offset: [4.3, 0.55, 1.54], radius: 3.2, color: [1.0, 0.56, 0.28]}
+    # a lanterna ao lado da porta
+    - {offset: [-3.5, 2.55, 1.8], radius: 3.8, color: [1.0, 0.6, 0.3]}
+
+- id: bv_entreposto
+  category: construcao
+  footprint: [7.0, 6.0]
+  height: 5.5
+  blocks: true
+  lights:
+    - {offset: [3.7, 1.1, 2.1], radius: 2.6, color: [1.0, 0.56, 0.28]}
+    - {offset: [3.7, -1.1, 2.1], radius: 2.6, color: [1.0, 0.56, 0.28]}

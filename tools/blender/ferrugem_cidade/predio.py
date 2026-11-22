@@ -34,6 +34,17 @@ Campos da ficha (além de largura, profundidade, quadro, âncora, aberturas e va
                 {tipo: escada, face: S, de, ate, topo}: escada de ferro externa até a porta de cima
                 {tipo: alpendre, face: S|E, de, ate, prof, altura}: cobertura de chapa em esteios de trilho
                 {tipo: bacia, face: S|E, pos, altura}: a bacia de cobre na mão-francesa (placa do prático)
+                {tipo: sacada, face: S, de, ate, prof, altura, vao}: sacada de tábua do segundo piso
+                    (mãos-francesas na parede, sem esteio até o chão; guarda-corpo com `vao` livre)
+                {tipo: cadinho, pos, altura}: placa da hospedaria, um cadinho na mão-francesa
+                {tipo: lanterna, pos, altura}: lanterna de ferro com vidro aceso (vira luz do mundo)
+                {tipo: sacos, de, ate, prof}: pilha de sacos de sal
+                {tipo: painel, de, ate, z0, z1}: painel de tecido azul dos Cantões sobre a porta
+                {tipo: bandeira, pos, altura, larg, comp}: pendão azul numa barra de ferro
+  galpao      (R2-02b) troca o corpo de tijolo por um galpão aberto: a fundição velha ao norte e a
+              oeste, esteios de trilho ao sul e a leste, telhado de chapa de uma água e o forno com
+              a boca acesa virada para o sul. Ver `_galpao`.
+  folhas      numa porta (aberturas): 2 = porta larga de armazém, duas folhas com ferragem em X
 """
 import math
 import random
@@ -342,6 +353,16 @@ def _abertura(a, bx0, bx1, by0, by1, M, idx):
             _caixa_local(bm, P, pos + hl - 0.2, pos + hl - 0.14, 0.006, 0.05, z0 + alt * 0.5, z0 + alt * 0.5 + 0.06)
             _caixa_local(bm, P, pos - hl - 0.1, pos + hl + 0.1, -0.01, 0.045, z0 + alt - 0.02, z0 + alt + 0.04)
         _objeto_de("ferragem_%d" % idx, ferragem, M["ferro"])
+        if a.get("folhas", 1) == 2:   # porta larga de armazém: junta no meio e contraventos em X
+            def folhas(bm):
+                _caixa_local(bm, P, pos - 0.03, pos + 0.03, 0.006, 0.05, z0, z0 + alt + 0.05)
+                for s in (-1, 1):
+                    uc = pos + s * hl / 2
+                    _diagonal(bm, P(uc - hl / 2 + 0.06, 0.03, z0 + 0.25), P(uc + hl / 2 - 0.06, 0.03, z0 + alt - 0.3), 0.07)
+                    _diagonal(bm, P(uc - hl / 2 + 0.06, 0.03, z0 + alt - 0.3), P(uc + hl / 2 - 0.06, 0.03, z0 + 0.25), 0.07)
+                for z in (0.25, alt * 0.5, alt - 0.3):
+                    _caixa_local(bm, P, pos - hl + 0.03, pos + hl - 0.03, 0.006, 0.035, z0 + z, z0 + z + 0.09)
+            _objeto_de("folhas_%d" % idx, folhas, M["ferro"])
         if z0 < 0.1:   # soleira de pedra escura na frente
             _objeto_de("soleira_%d" % idx, lambda bm: _caixa_local(bm, P, pos - hl - 0.15, pos + hl + 0.15, -0.01, 0.38,
                                                                    0.0, 0.09), M["base"])
@@ -1033,6 +1054,329 @@ def _forno_morto(p):
     return {}
 
 
+# ----------------------------------------------------------------------------- R2-02b: extras
+
+def _usa_extras(p):
+    tipos = {a.get("tipo") for a in _lista(p.get("acrescimos"))}
+    return bool(p.get("galpao") or tipos & {"sacada", "cadinho", "lanterna", "sacos", "painel", "bandeira"})
+
+
+def _materiais_extra(M):
+    """Materiais só dos prédios novos: registrados depois dos do kit (as casas do R2-02 não mudam)."""
+    M["boca"] = materiais.material("forno_boca", "fogo", k=0.0, emissivo=True, contorno=False, linhas=False,
+                                   luz_min=0.45, oa=0.0, rampa_brilho="fogo")
+    M["brasa"] = materiais.material("forno_brasa", "ferrugem", k=0.5, ruido=18.0, emissivo=True, contorno=False,
+                                    linhas=False, luz_min=0.4, oa=0.0, rampa_brilho="ferrugem")
+    M["carvao"] = materiais.material("carvao", "quase_preto", k=0.4, ruido=14.0, oa=0.5, linhas=False)
+    M["azul"] = materiais.material("tecido_azul", "tecido_azul", k=0.3, oa=0.8, luz_min=0.15, tons=[1, 4],
+                                   linhas=False)
+    M["marca"] = materiais.material("marca_cantoes", "linho", k=0.15, oa=0.6, luz_min=0.2, tons=[3, 5],
+                                    linhas=False)
+    M["saco"] = materiais.material("saco_sal", "linho", k=0.35, oa=0.7, luz_min=0.15, tons=[2, 4], linhas=False)
+    M["agua"] = materiais.material("agua_tina", "agua", k=0.0, oa=0.3, linhas=False)
+
+
+def _bloco(nome, x0, x1, y0, y1, z0, z1, mat):
+    _objeto_de(nome, lambda bm: _bm_caixa(bm, x0, x1, y0, y1, z0, z1), mat)
+
+
+def _forno_aceso(g, M):
+    """O forno de todos: massa de tijolo com a boca de arco virada para o sul, o capelo escalonado e a
+    chaminé que sobe acima do telhado. `g` em metros do jogo: x, y do centro, w, d, altura, topo."""
+    ox, oy = g.get("x", 1.4), -g.get("y", 0.8)
+    ow, od, oh = g.get("w", 3.2), g.get("d", 2.4), g.get("altura", 2.3)
+    topo = g.get("topo", 6.9)
+    x0, x1, y0, y1 = ox - ow / 2, ox + ow / 2, oy - od / 2, oy + od / 2
+    _bloco("forno_plinto", x0 - 0.12, x1 + 0.12, y0 - 0.12, y1 + 0.12, 0.0, 0.3, M["base"])
+    _bloco("forno_corpo", x0, x1, y0, y1, 0.3, oh, M["tijolo"])
+    _bloco("forno_cornija", x0 - 0.08, x1 + 0.08, y0 - 0.08, y1 + 0.08, oh - 0.14, oh + 0.04, M["arco"])
+    # capelo: dois degraus e a chaminé até o topo
+    _bloco("forno_capelo1", x0 + 0.35, x1 - 0.35, y0 + 0.3, y1 - 0.3, oh + 0.04, oh + 0.95, M["tijolo"])
+    cx = ox
+    _bloco("forno_capelo2", cx - 0.6, cx + 0.6, oy - 0.5, oy + 0.5, oh + 0.95, oh + 1.6, M["tijolo"])
+    _bloco("forno_chamine", cx - 0.45, cx + 0.45, oy - 0.4, oy + 0.4, oh + 1.6, topo, M["tijolo"])
+    _bloco("forno_chamine_capa", cx - 0.55, cx + 0.55, oy - 0.5, oy + 0.5, topo - 0.18, topo - 0.04, M["arco"])
+    _bloco("forno_chamine_boca", cx - 0.32, cx + 0.32, oy - 0.27, oy + 0.27, topo - 0.04, topo + 0.01, M["recozido"])
+    geo.vazio("ponto.fumaca0", local=(cx, oy, topo + 0.1))
+    S = _sistema("S", x0, x1, y0, y1)
+    E = _sistema("E", x0, x1, y0, y1)
+
+    def cintas(bm):   # o forno é amarrado com cintas de ferro
+        for z in (0.75, oh - 0.5):
+            _caixa_local(bm, S, 0.0, ow, -0.02, 0.05, z, z + 0.09)
+            _caixa_local(bm, E, 0.0, od, -0.02, 0.05, z, z + 0.09)
+    _objeto_de("forno_cintas", cintas, M["ferro"])
+    # a boca: arco abatido aceso, aduelas de tijolo escuro, verga de ferro, soleira e brasa na frente
+    c = ow / 2 + g.get("boca_u", 0.0)
+    bl, bz, ba = g.get("boca_larg", 1.15), g.get("boca_z", 0.55), g.get("boca_alt", 0.85)
+    hl = bl / 2
+    fl = 0.34
+
+    def anel(bm):
+        pts = _arco_pts(c - hl - 0.05, c + hl + 0.05, bz + ba, fl + 0.02, passos=10)
+        for (ua, za), (ub, zb) in zip(pts, pts[1:]):
+            um, zm = (ua + ub) / 2, (za + zb) / 2
+            _caixa_local(bm, S, um - 0.08, um + 0.08, -0.02, 0.07, zm - 0.02, zm + 0.2)
+        for s in (-1, 1):
+            uo = c + s * (hl + 0.09)
+            _caixa_local(bm, S, uo - 0.1, uo + 0.1, -0.02, 0.06, bz - 0.12, bz + ba)
+    _objeto_de("forno_boca_anel", anel, M["arco"])
+
+    def fundo(bm):   # a cavidade escura em volta do fogo
+        pts = [(c - hl - 0.02, bz - 0.06), (c + hl + 0.02, bz - 0.06)] + list(
+            reversed(_arco_pts(c - hl - 0.02, c + hl + 0.02, bz + ba + 0.02, fl + 0.02)))
+        _poligono_local(bm, S, pts, 0.004)
+    _objeto_de("forno_boca_fundo", fundo, M["recozido"])
+
+    def fogo(bm):
+        pts = [(c - hl * 0.84, bz), (c + hl * 0.84, bz)] + list(
+            reversed(_arco_pts(c - hl * 0.84, c + hl * 0.84, bz + ba * 0.9, fl * 0.85)))
+        _poligono_local(bm, S, pts, 0.012)
+    _objeto_de("forno_boca_fogo", fogo, M["boca"])
+    _objeto_de("forno_verga", lambda bm: _caixa_local(bm, S, c - hl - 0.34, c + hl + 0.34, -0.02, 0.11,
+                                                      bz + ba + fl + 0.2, bz + ba + fl + 0.32), M["ferro"])
+    _objeto_de("forno_soleira", lambda bm: _caixa_local(bm, S, c - hl - 0.25, c + hl + 0.25, 0.0, 0.62, 0.0, bz - 0.2),
+               M["base"])
+
+    def brasas(bm):
+        for k in range(3):
+            u = c - hl * 0.7 + k * 0.4
+            _caixa_local(bm, S, u, u + 0.3, 0.12 + 0.08 * (k % 2), 0.4 + 0.1 * (k % 2), bz - 0.2, bz - 0.1)
+    _objeto_de("forno_brasa", brasas, M["brasa"])
+    # respiro aceso no capelo
+    _objeto_de("forno_respiro", lambda bm: _poligono_local(
+        bm, S, [(c - 0.25, oh - 0.55), (c + 0.25, oh - 0.55), (c + 0.25, oh - 0.44), (c - 0.25, oh - 0.44)], 0.012),
+        M["boca"])
+    luz = S(c, 0.9, bz + 0.5)
+    return [round(luz.x, 3), round(-luz.y, 3), round(luz.z, 3)], (x0 - 0.12, x1 + 0.12, y0 - 0.12, y1 + 0.12)
+
+
+def _galpao(g, w, d, p, M, rng, ferrugem, remendos):
+    """Galpão aberto da fundição: a parede velha ao norte e a oeste, o telhado de chapa de uma água
+    (alto ao norte) sobre esteios de trilho ao sul e a leste, o forno aceso dentro. Nada em frente da
+    boca do forno: os esteios ficam fora da linha de visão (a câmera olha de sudeste)."""
+    parede, alto = p.get("parede", 4.6), p.get("telhado", 1.3)
+    hx, hy = w / 2, d / 2
+    sul = g.get("telhado_ate", hy - 0.2)   # y do jogo onde o beiral sul termina: o resto da pegada é pátio aberto
+    t = Telhado("meia_agua", None, -hx + 0.2, hx - 0.2, -(sul - 0.2), hy - 0.2, parede, alto, "N")
+    _telhado_chapa("telhado", t, 0.2, 0.0, M, rng, ferrugem, remendos)
+    # a fundição velha: parede norte alta de tijolo com o topo quebrado e a parede oeste em empena caída
+    for i, f in enumerate(_lista(g.get("paredes"))):
+        ext = _fundicao(f, w, d, M, rng, i)
+        _conferir_pegada("a fundição do galpão", ext, w, d)
+    # esteios de trilho (em pé: alma fina e patins) e as vigas de trilho sob o beiral
+    pos = [(x, -y) for x, y in g.get("esteios", [])]
+
+    def postes(bm):
+        for x, y in pos:
+            top = t.z(x, y) - 0.04
+            _bm_caixa(bm, x - 0.04, x + 0.04, y - 0.1, y + 0.1, 0.0, top)
+            _bm_caixa(bm, x - 0.11, x + 0.11, y - 0.035, y + 0.035, 0.0, top)
+            _bm_caixa(bm, x - 0.2, x + 0.2, y - 0.2, y + 0.2, 0.0, 0.12)
+    _objeto_de("esteios", postes, M["trilho"])
+
+    def vigas(bm):
+        # sul: um tramo por vão entre esteios; leste: acompanha a inclinação do telhado
+        ys = sorted(set(round(y, 3) for _x, y in pos))
+        ysul = ys[0]
+        xs = sorted(x for x, y in pos if abs(y - ysul) < 0.05)
+        for xa, xb in zip(xs, xs[1:]):
+            zs = t.z((xa + xb) / 2, ysul) - 0.04
+            _bm_caixa(bm, xa, xb, ysul - 0.07, ysul + 0.07, zs - 0.24, zs)
+        xe = max(x for x, _y in pos)
+        yl = sorted(y for x, y in pos if abs(x - xe) < 0.05)
+        for ya, yb in zip(yl, yl[1:]):
+            za, zb = t.z(xe, ya) - 0.04, t.z(xe, yb) - 0.04
+            _diagonal(bm, Vector((xe, ya, za - 0.12)), Vector((xe, yb, zb - 0.12)), 0.14)
+    _objeto_de("vigas", vigas, M["trilho"])
+    # o forno
+    luz, ext = _forno_aceso(g["forno"], M)
+    _conferir_pegada("o forno", ext, w, d)
+    # o resto do trabalho, todo ao lado ou atrás da linha de visão da boca
+    for e in _lista(g.get("extras")):
+        k = e["tipo"]
+        x, y = e["x"], -e["y"]
+        if k == "bancada":
+            _bloco("bancada_tampo", x - 0.9, x + 0.9, y - 0.35, y + 0.35, 0.78, 0.9, M["tabua"])
+            _bloco("bancada_pes", x - 0.82, x - 0.7, y - 0.28, y + 0.28, 0.0, 0.78, M["caixilho"])
+            _bloco("bancada_pes2", x + 0.7, x + 0.82, y - 0.28, y + 0.28, 0.0, 0.78, M["caixilho"])
+            _objeto_de("bancada_barras", lambda bm, x=x, y=y: [
+                _bm_caixa(bm, x - 0.7 + 0.35 * i, x - 0.7 + 0.35 * i + 0.28, y - 0.1, y + 0.1, 0.9, 0.96)
+                for i in range(3)], M["ferro"])
+        elif k == "bigorna":
+            _bloco("bigorna_toco", x - 0.28, x + 0.28, y - 0.28, y + 0.28, 0.0, 0.55, M["tabua"])
+            _objeto_de("bigorna", lambda bm, x=x, y=y: (
+                _bm_caixa(bm, x - 0.2, x + 0.2, y - 0.12, y + 0.12, 0.55, 0.7),
+                _bm_caixa(bm, x - 0.34, x + 0.34, y - 0.1, y + 0.1, 0.7, 0.8)), M["ferro"])
+        elif k == "tina":
+            _bloco("tina", x - 0.6, x + 0.6, y - 0.4, y + 0.4, 0.0, 0.62, M["tabua"])
+            _bloco("tina_agua", x - 0.52, x + 0.52, y - 0.32, y + 0.32, 0.6, 0.64, M["agua"])
+            _objeto_de("tina_cintas", lambda bm, x=x, y=y: [
+                _bm_caixa(bm, x - 0.62 + 0.52 * i, x - 0.62 + 0.52 * i + 0.07, y - 0.42, y + 0.42, 0.1, 0.5)
+                for i in range(3)], M["ferro"])
+        elif k == "carvao":
+            def monte(bm, x=x, y=y):
+                for _ in range(26):
+                    px, py = x + rng.uniform(-0.8, 0.8), y + rng.uniform(-0.6, 0.6)
+                    h = max(0.1, 0.75 - 0.85 * math.hypot((px - x) / 1.0, (py - y) / 0.8)) * rng.uniform(0.6, 1.0)
+                    s = rng.uniform(0.16, 0.3)
+                    _bm_caixa(bm, px - s, px + s, py - s, py + s, 0.0, h)
+            _objeto_de("carvao", monte, M["carvao"])
+        elif k == "barras":
+            _objeto_de("barras", lambda bm, x=x, y=y: [
+                _bm_caixa(bm, x - 0.7, x + 0.7, y - 0.2 + 0.14 * (i % 3), y - 0.12 + 0.14 * (i % 3),
+                          0.05 + 0.08 * (i // 3), 0.12 + 0.08 * (i // 3)) for i in range(6)], M["ferro"])
+    return {"luz0": luz}
+
+
+def _sacada(a, bx0, bx1, by0, by1, M):
+    """Sacada de tábua do segundo piso, só em mãos-francesas presas na parede (nenhum esteio desce
+    ao chão: a porta de baixo fica livre). `vao` [u0, u1]: trecho do guarda-corpo aberto, em frente
+    da porta de cima."""
+    P = _sistema("S", bx0, bx1, by0, by1)
+    de, ate = a["de"], a["ate"]
+    prof, z, esp = a.get("prof", 0.9), a.get("altura", 3.0), 0.1
+    vao = a.get("vao", [0.0, 0.0])
+
+    def piso(bm):
+        n = int(round((ate - de) / 0.22))
+        for i in range(n):
+            u = de + (ate - de) * i / n
+            _caixa_local(bm, P, u + 0.012, u + (ate - de) / n - 0.012, 0.0, prof, z - esp, z)
+    _objeto_de("sacada_piso", piso, M["tabua"])
+
+    def estrutura(bm):
+        _caixa_local(bm, P, de - 0.04, ate + 0.04, prof - 0.1, prof + 0.02, z - esp - 0.16, z - esp)   # viga de frente
+        for u in (de + 0.15, (de + ate) / 2, ate - 0.15):
+            _diagonal(bm, P(u, 0.02, z - 0.95), P(u, prof - 0.05, z - esp - 0.14), 0.07)
+    _objeto_de("sacada_vigas", estrutura, M["caixilho"])
+
+    def guarda(bm):
+        m = 0.96
+        u = de + 0.05
+        while u <= ate - 0.05 + 1e-6:
+            if not (vao[0] - 0.03 < u < vao[1] + 0.03):
+                _caixa_local(bm, P, u - 0.025, u + 0.025, prof - 0.07, prof - 0.02, z, z + m)
+            u += 0.34
+        trechos = [(de, ate)] if vao[1] <= vao[0] else [(de, vao[0]), (vao[1], ate)]
+        for u0, u1 in trechos:   # corrimão da frente, em dois lances quando há vão
+            if u1 - u0 > 0.2:
+                _caixa_local(bm, P, u0, u1, prof - 0.09, prof, z + m - 0.05, z + m)
+        for u in (de + 0.025, ate - 0.025):    # laterais: dois montantes e corrimão
+            for nn in (0.3, prof - 0.04):
+                _caixa_local(bm, P, u - 0.025, u + 0.025, nn - 0.025, nn + 0.025, z, z + m)
+            _caixa_local(bm, P, u - 0.03, u + 0.03, 0.0, prof, z + m - 0.05, z + m)
+    _objeto_de("sacada_guarda", guarda, M["caixilho"])
+    x0 = P(de, 0, 0).x
+    x1 = P(ate, 0, 0).x
+    return (min(x0, x1), max(x0, x1), by0 - prof, by0)
+
+
+def _cadinho_placa(a, bx0, bx1, by0, by1, M):
+    """A placa da hospedaria: um cadinho de ferro, com o metal aceso na boca, pendurado numa mão-francesa."""
+    pos, z = a.get("pos", 0.5), a.get("altura", 2.6)
+    o = Vector((bx0 + pos, by0, z))
+    dv = Vector((0, -1, 0))
+    comp = a.get("braco", 0.8)
+
+    def braco(bm):
+        _diagonal(bm, o, o + dv * comp, 0.05)
+        _diagonal(bm, o - Vector((0, 0, 0.4)), o + dv * comp * 0.6, 0.04)
+        for k in range(3):   # corrente
+            _diagonal(bm, o + dv * comp * 0.85 - Vector((0, 0, 0.1 * k)),
+                      o + dv * comp * 0.85 - Vector((0, 0, 0.1 * k + 0.07)), 0.025)
+    _objeto_de("cadinho_braco", braco, M["ferro"])
+    c = o + dv * comp * 0.85 - Vector((0, 0, 0.5))
+
+    def vaso(bm):
+        res = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.12, radius2=0.22, depth=0.3)
+        for v in res["verts"]:
+            v.co = c + v.co
+    _objeto_de("cadinho_vaso", vaso, M["ferro"], suave=True)
+
+    def metal(bm):
+        res = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.17, radius2=0.17, depth=0.03)
+        for v in res["verts"]:
+            v.co = c + v.co + Vector((0, 0, 0.145))
+    _objeto_de("cadinho_metal", metal, M["boca"])
+
+
+def _lanterna(a, bx0, bx1, by0, by1, M):
+    P = _sistema(a.get("face", "S"), bx0, bx1, by0, by1)
+    pos, z = a["pos"], a.get("altura", 2.2)
+    _objeto_de("lanterna_braco", lambda bm: (
+        _diagonal(bm, P(pos, 0.0, z + 0.25), P(pos, 0.5, z + 0.25), 0.04),
+        _diagonal(bm, P(pos, 0.0, z - 0.1), P(pos, 0.4, z + 0.22), 0.03),
+        _caixa_local(bm, P, pos - 0.1, pos + 0.1, 0.44, 0.56, z + 0.19, z + 0.24),
+        _caixa_local(bm, P, pos - 0.1, pos + 0.1, 0.44, 0.56, z - 0.17, z - 0.12)), M["ferro"])
+    _objeto_de("lanterna_vidro", lambda bm: _caixa_local(bm, P, pos - 0.075, pos + 0.075, 0.465, 0.535, z - 0.12,
+                                                         z + 0.19), M["vidro"])
+    return P(pos, 0.5, z)
+
+
+def _sacos(a, bx0, bx1, by0, by1, M, rng):
+    """Pilha de sacos de sal ao lado da porta do entreposto: fiadas que encolhem para cima."""
+    P = _sistema("S", bx0, bx1, by0, by1)
+    de, ate, prof = a["de"], a["ate"], a.get("prof", 0.5)
+    sw, sh = 0.62, 0.28
+
+    def pilha(bm):
+        for f in range(int(a.get("fiadas", 3))):
+            u = de + 0.04 * f + rng.uniform(0.0, 0.06)
+            while u + sw < ate - 0.04 * f + 0.02:
+                nn = 0.03 + rng.uniform(0.0, 0.05) + 0.03 * f
+                _caixa_local(bm, P, u, u + sw, nn, min(prof, nn + 0.4), f * sh, f * sh + sh * 0.92)
+                u += sw + 0.03
+    _objeto_de("sacos", pilha, M["saco"])
+
+
+def _painel(a, bx0, bx1, by0, by1, M):
+    """Painel de tecido azul dos Cantões sobre a porta, com a marca (um cristal de sal: losango e traços)."""
+    P = _sistema(a.get("face", "S"), bx0, bx1, by0, by1)
+    de, ate, z0, z1 = a["de"], a["ate"], a["z0"], a["z1"]
+    um, zm = (de + ate) / 2, (z0 + z1) / 2
+    _objeto_de("painel_azul", lambda bm: _caixa_local(bm, P, de, ate, 0.0, 0.05, z0, z1), M["azul"])
+    _objeto_de("painel_ferro", lambda bm: (
+        _caixa_local(bm, P, de - 0.04, ate + 0.04, -0.01, 0.075, z1, z1 + 0.05),
+        _caixa_local(bm, P, de - 0.04, ate + 0.04, -0.01, 0.075, z0 - 0.05, z0)), M["ferro"])
+    h = (z1 - z0) * 0.4
+    _objeto_de("painel_marca", lambda bm: (
+        _poligono_local(bm, P, [(um - h, zm), (um, zm + h), (um + h, zm), (um, zm - h)], 0.058),
+        _caixa_local(bm, P, um - h * 2.4, um - h * 1.35, 0.05, 0.065, zm - 0.03, zm + 0.03),
+        _caixa_local(bm, P, um + h * 1.35, um + h * 2.4, 0.05, 0.065, zm - 0.03, zm + 0.03)), M["marca"])
+
+
+def _bandeira(a, bx0, bx1, by0, by1, M):
+    """Pendão azul dos Cantões: barra de ferro na parede e o pano caído, com a marca no meio."""
+    P = _sistema(a.get("face", "S"), bx0, bx1, by0, by1)
+    pos, z = a["pos"], a.get("altura", 3.1)
+    larg, comp = a.get("larg", 0.85), a.get("comp", 1.7)
+    nn = 0.5
+    _objeto_de("bandeira_barra", lambda bm: (
+        _diagonal(bm, P(pos - larg / 2 - 0.1, 0.0, z + 0.1), P(pos - larg / 2 - 0.1, nn, z + 0.1), 0.04),
+        _diagonal(bm, P(pos + larg / 2 + 0.1, 0.0, z + 0.1), P(pos + larg / 2 + 0.1, nn, z + 0.1), 0.04),
+        _caixa_local(bm, P, pos - larg / 2 - 0.12, pos + larg / 2 + 0.12, nn - 0.03, nn + 0.03, z + 0.07, z + 0.13)),
+        M["ferro"])
+    z1 = z + 0.05
+    z0 = z1 - comp
+
+    def pano(bm):
+        pts = [(pos - larg / 2, z1), (pos + larg / 2, z1), (pos + larg / 2, z0 + 0.3), (pos, z0),
+               (pos - larg / 2, z0 + 0.3)]
+        vs = [bm.verts.new(P(u, nn, zz)) for u, zz in pts]
+        vs2 = [bm.verts.new(P(u, nn + 0.03, zz)) for u, zz in pts]
+        bm.faces.new(vs)
+        bm.faces.new(list(reversed(vs2)))
+        for i in range(len(pts)):
+            j = (i + 1) % len(pts)
+            bm.faces.new([vs[i], vs[j], vs2[j], vs2[i]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    _objeto_de("bandeira_pano", pano, M["azul"])
+    zm = z1 - comp * 0.42
+    h = larg * 0.27
+    _objeto_de("bandeira_marca", lambda bm: _poligono_local(
+        bm, P, [(pos - h, zm), (pos, zm + h * 1.2), (pos + h, zm), (pos, zm - h * 1.2)], nn + 0.04), M["marca"])
+
 
 # ----------------------------------------------------------------------------- construção
 
@@ -1072,7 +1416,16 @@ def construir(p):
     remendos = p.get("remendos", 0.5)
     ferrugem = p.get("ferrugem", 0.67)
     M = _materiais(p)
+    if _usa_extras(p):
+        _materiais_extra(M)
     mundo = {}
+
+    if p.get("galpao"):   # R2-02b: o forno de todos, galpão aberto (sem corpo de tijolo)
+        g = p["galpao"]
+        mundo.update(_galpao(g, w, d, p, M, rng, ferrugem, remendos))
+        f = g["forno"]
+        mundo["fumaca0"] = [round(f.get("x", 1.4), 3), round(f.get("y", 0.8), 3), round(f.get("topo", 6.9) + 0.15, 3)]
+        return mundo
 
     if aguas == 1:
         t = Telhado("meia_agua", None, bx0, bx1, by0, by1, parede, alto, p.get("alto", "N"))
@@ -1088,6 +1441,13 @@ def construir(p):
     # empena de tijolo saliente: o oitão fecha rente à parede (sem recuo) nas faces visíveis
     _objeto_de("empenas_face", lambda bm: _empenas(bm, t, bx0, bx1, by0, by1, parede, recuo=0.05), M["tijolo"])
     _recozidos("recozidos", _faces_visiveis(bx0, bx1, by0, by1, t), 16 + 36 * fuligem, M, rng, fuligem)
+
+    if p.get("friso_z"):   # R2-02b: cornija de tijolo escuro entre os andares (faces visíveis)
+        fz = p["friso_z"]
+        for face, comp in (("S", bx1 - bx0), ("E", by1 - by0)):
+            Pf = _sistema(face, bx0, bx1, by0, by1)
+            _objeto_de("friso_" + face, lambda bm, Pf=Pf, comp=comp: _caixa_local(bm, Pf, -0.02, comp + 0.02, -0.01, 0.07,
+                                                                                  fz - 0.08, fz + 0.1), M["arco"])
 
     # --- aberturas
     k = 0
@@ -1159,6 +1519,25 @@ def construir(p):
             ext = _alpendre(a, bx0, bx1, by0, by1, M, rng, ferrugem, remendos)
         elif tipo == "bacia":
             _bacia(a, bx0, bx1, by0, by1, M)
+            continue
+        elif tipo == "sacada":
+            ext = _sacada(a, bx0, bx1, by0, by1, M)
+        elif tipo == "cadinho":
+            _cadinho_placa(a, bx0, bx1, by0, by1, M)
+            continue
+        elif tipo == "lanterna":
+            v = _lanterna(a, bx0, bx1, by0, by1, M)
+            mundo["luz%d" % k] = [round(v.x, 3), round(-v.y, 3), round(v.z, 3)]
+            k += 1
+            continue
+        elif tipo == "sacos":
+            _sacos(a, bx0, bx1, by0, by1, M, rng)
+            continue
+        elif tipo == "painel":
+            _painel(a, bx0, bx1, by0, by1, M)
+            continue
+        elif tipo == "bandeira":
+            _bandeira(a, bx0, bx1, by0, by1, M)
             continue
         else:
             raise RuntimeError("acréscimo desconhecido: " + tipo)

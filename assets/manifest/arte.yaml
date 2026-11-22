@@ -3072,6 +3072,17 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.bv_cadinho"
+  type: "sprite"
+  file: "arte/construcoes/bv_cadinho.png"
+  anchor:
+  - 205.0
+  - 276.0
+  emissive: "arte/construcoes/bv_cadinho_brilho.png"
+  meta: "arte/construcoes/bv_cadinho.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_cadinho.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.bv_casa_pratico"
   type: "sprite"
   file: "arte/construcoes/bv_casa_pratico.png"
@@ -3098,6 +3109,30 @@
   meta: "arte/construcoes/bv_casa_tijolo_a.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_entreposto"
+  type: "sprite"
+  file: "arte/construcoes/bv_entreposto.png"
+  anchor:
+  - 196.0
+  - 198.0
+  emissive: "arte/construcoes/bv_entreposto_brilho.png"
+  meta: "arte/construcoes/bv_entreposto.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_entreposto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_forno_de_todos"
+  type: "sprite"
+  file: "arte/construcoes/bv_forno_de_todos.png"
+  anchor:
+  - 273.0
+  - 309.0
+  emissive: "arte/construcoes/bv_forno_de_todos_brilho.png"
+  meta: "arte/construcoes/bv_forno_de_todos.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_de_todos.yaml)\
     \ + pixelizador"
   license: "proprio"
 - id: "prop.bv_forno_morto"

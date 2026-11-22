@@ -1,0 +1,33 @@
+# O entreposto do sal, dos Cantões (R2-02b). Pegada 7 × 6 m (content/props/ferrugem_cidade.yaml).
+# Armazém de tijolo com telhado de lousa de duas águas e a cumeeira norte-sul: a empena fica de
+# frente para a rua (sul). A porta larga de duas folhas ocupa o meio da face sul; nada na frente
+# dela (os sacos de sal ficam ao lado, fora do vão). A marca dos Cantões lê-se de longe: o painel
+# azul sobre a porta e o pendão azul (rampa tecido_azul, marca em linho: um cristal de sal).
+# Campos: ferrugem_cidade/predio.py.
+tipo: predio
+id: bv_entreposto
+manifesto: {id: prop.bv_entreposto}
+quadro: [680, 480]
+ancora: [320, 340]
+semente: 81
+largura: 7.0
+profundidade: 6.0
+corpo: [6.2, 4.8, 0.0, 0.0]
+parede: 3.5
+telhado: 1.8
+aguas: 2
+cumeeira: y
+cobertura: lousa
+beiral: 0.3
+remendos: 0.5
+fuligem: 0.5
+chamine: {x: -1.5, y: -1.2, acima: 0.6}
+aberturas:
+  - {face: S, pos: 2.1, porta: true, largura: 2.2, altura: 2.45, folhas: 2}
+  - {face: E, pos: 1.3, peitoril: 1.8, largura: 0.6, altura: 0.6}
+  - {face: E, pos: 3.5, peitoril: 1.8, largura: 0.6, altura: 0.6}
+acrescimos:
+  - {tipo: painel, face: S, de: 0.95, ate: 3.25, z0: 2.95, z1: 3.4}
+  - {tipo: bandeira, pos: 4.95, altura: 3.15, larg: 0.8, comp: 1.65}
+  - {tipo: sacos, de: 3.85, ate: 5.7, prof: 0.55, fiadas: 3}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
