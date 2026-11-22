@@ -19,6 +19,9 @@ LINHAS = [
     ('móveis', ['moveis/' + n for n in ('mesa_a', 'mesa_longa', 'balcao', 'lareira', 'bancada', 'mo', 'cama_a', 'bau', 'ervas')]),
     ('natureza', ['natureza/' + n for n in ('carvalho_adulto', 'pinheiro_alto', 'salgueiro_a', 'betula_adulta', 'macieira_a',
                                             'nalia_morta', 'sabugueiro_a', 'zimbro_a')]),
+    ('Brasa-Velha', ['construcoes/' + n for n in ('bv_cadinho', 'bv_casa_pratico', 'bv_casa_tijolo_a', 'bv_entreposto',
+                                                  'bv_forno_de_todos', 'bv_forno_morto', 'bv_velha')]
+                    + ['personagens/' + n for n in ('juna_calder', 'garran', 'ilda', 'dalva')]),
     ('construções', ['construcoes/' + n for n in ('casa_oficina', 'casa_pequena_a', 'casa_moinho')]),
 ]
 ICONES = ['faca', 'martelo', 'lamparina', 'pao', 'queijo', 'cerveja', 'ervas', 'gibao_couro', 'chapeu_feltro',
