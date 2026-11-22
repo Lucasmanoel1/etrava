@@ -1223,3 +1223,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **`lutas` (R4-01):** teto = 5 min de combate (não de relógio do jogo); política padrão foge abaixo de 20 %. Empates de 4–10 % nos bandos humanos são fugas que o critério de 25 m não fecha na estrada — medida, não defeito; a comparação do R4 é sempre contra esta mesma régua.
   6. **`recarregar` (R1-11):** telas que guardam o `ContentDb` (itens, caderno, comércio) e os textos de interface ficam com o conteúdo antigo até reiniciar; falas, arcos, fatos e mapa trocam. Suficiente para escrever conteúdo; mexer em `EtravaGame.buildUi` não vale o risco agora.
 - **Processo:** cartões em paralelo a partir de branches ainda não juntados (R1-03/R1-04/R1-07 partiram do R1-02) funcionaram; a junção só espera o `verificar` para não mexer na árvore durante o AT-16.
+
+## D-153 — R1 fechado: decisões de junção (R1-05, R1-09, R1-10, R1-12, R2-02)
+- **Data:** 2026-11-22
+- **Decisões:**
+  1. **ET-01 sem `playerChapter` na comparação:** chegar a um lugar fora da comarca abre o Cap. II para o jogador (R1-06). É efeito da chegada, como a área e a flag de visita; o teste confere à parte `cap1` parado e `cap2` na viagem. Alternativa descartada: pôr o destino de teste dentro da comarca (esconderia a interação).
+  2. **Lugar de teste com `known: debug`:** a regra das duas fontes (R1-12) pegou o lugar provisório do R1-09, que só o console revela. Valor novo de `known` (além de `start` e lista de fatos), fora da regra; some com o lugar no R5. Alternativas descartadas: dar duas fontes de verdade (conteúdo que o jogador veria, proibido no R1-09); afrouxar a regra.
+  3. **Perigo vazio removido:** `perigo_estrada_teste` (0 por hora, sem encontro) não provava nada e a regra 5 o recusa; o trecho de teste fica sem perigo. `dangers.yaml` vazio até o R5.
+  4. **Explorador:** o prazo de um arco pessoal "esperando" fica `-2` em `ArcState.deadline` (sem campo novo no save; `pace = -1` já vai e volta em `meta.pace`). Arco pessoal sem fato citado esperaria para sempre: nenhum hoje; vira regra de validador se aparecer. O menu não lembra o Explorador entre jogos (`Settings.contemplativo` é boolean).
+  5. **Kit de Brasa-Velha (R2-02):** `Montagem` e `ValidaConstrucoes` passaram a conhecer o tipo `predio` e a pasta `tools/blender/ferrugem_cidade/construcoes` (fora do "Toca", necessário: sem isso o render ia para `natureza/` e o validador não via as fichas). `props.yaml` aceita uma lista de luzes por prop: vale a da variante a.
+  6. **`verificar` uma vez para R1-10 + R1-12 + R2-02** juntados em sequência (build verde entre um e outro), para poupar 20 min; se falhasse, separava.
+- **Processo:** os agentes da sessão de 2026-11-21 morreram no meio; foram redespachados com o parcial apontado (diff salvo ou a mesma cópia de trabalho) e terminaram sem perda.

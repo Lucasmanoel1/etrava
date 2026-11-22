@@ -4,8 +4,35 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R1 — Mundo em regiões e viagem: em andamento** (R0 fechado, D-150/D-151). Feitos e juntados: R1-01 a R1-08, R1-11, R4-01, R2-01, R0-03. Em andamento (redespachados em 2026-11-22; os agentes da sessão anterior morreram): R1-09, R1-10, R1-12, R2-02. Depois: R2-02b em diante.
+- **Marco atual:** **R1 — Mundo em regiões e viagem: concluído, parado para aprovação** (D-152, D-153). Próximo: R2 (fatia de Brasa-Velha: R2-02b, R2-03, R2-04, R2-05, depois R2-06 e R2-07 com o portão visual ET-09) e as ondas do R3/R4, quando você mandar continuar.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R1 (mundo em regiões e viagem)
+**Feito (R1-01 a R1-12, mais R2-01 e R2-02 da arte e R4-01):**
+- **Save 8** com migração dos esquemas 6 e 7 (ET-06: `MigracaoTest` 13/13).
+- **Lugares, regiões, rotas e perigos** em `content/world/`; um lugar só aparece depois de o jogador ouvir falar dele (ET-02: `LugarConhecidoTest`).
+- **Viagem:** sair por uma saída de estrada abre "Para onde seguir"; a viagem anda o mundo de hora em hora, pode ter emboscada e retomar, cansa depois de 16 h. 12 h de viagem = 12 h parado, mais a chegada (ET-01: `ViagemTest`).
+- **Capítulos:** o Cap. I fecha no dia 30 por `chapters.yaml`; quem está fora da comarca recebe carta (texto congelado no dia 30).
+- **Ritmo Explorador** no novo jogo: um arco pessoal só começa a correr quando você ouve falar dele; os de mundo correm normal. Em 20 sementes paradas, nenhum dos 10 arcos pessoais fecha.
+- **Mapa da região** (aba nova do mapa; papel em branco até a ilustração do R5) e **agendas por lugar**.
+- **Validador do mundo** (ET-07, parte do mundo): 8 regras novas — área com lugar, rotas ligando saídas de viagem, mundo conexo, 2 fontes por lugar, perigos, agendas, camada por capítulo, presença — cada uma com um caso quebrado no teste.
+- **`recarregar`** (F1): relê `content/` sem reiniciar.
+- **Rota de teste provisória** (some no R5) e fumaça com viagem de ida e volta.
+- **Brasa-Velha (arte):** rampas de cor e STYLE §12 (R2-01); o kit de prédio e as duas primeiras casas (R2-02): `bv_casa_pratico` e `bv_casa_tijolo` a/b/c. Pedra-Mansa intacta.
+
+**Testes no `main`:** `gradlew verificar` verde em 10 min 33 s (build 16 s, fumaça 8 áreas + viagem nas 3 sementes, VT-01 429 verificações 0 falhas, VT-03 ok, AT-16 passa). Crônicas de referência: nesta sessão, nenhuma mudança; no R1 inteiro, só a linha `hash:` duas vezes (D-152).
+
+**Como ver:**
+- Prancha das casas: `.claude/worktrees/agent-af43bef23510759fb/build/r2/r2-02.png` (ou `gradlew :tools:renderArt -Pso=bv_casa_tijolo,bv_casa_pratico` e a prancha do R2-02).
+- Tela de viagem: `gradlew :game-client:captures -Proteiro=r1` → `game-client/build/capturas/r1/contato.png`.
+- No jogo (IntelliJ, com `--debug`): vá à estrada, F1 → `viajar estrada_do_cobre_teste`; ou ande até a saída leste da estrada. Novo jogo → ritmo "Explorador"; F1 → `arcos` mostra quem "espera o jogador ouvir falar".
+
+**A aprovar:**
+1. As casas de Brasa-Velha (prancha do R2-02): tijolo, chapa remendada, empena de fundição quebrada; a `tijolo_c` refeita com dois contrafortes baixos.
+2. `known: debug` para lugar de teste e as outras decisões de junção (D-153).
+3. Explorador: o menu não lembra a escolha entre jogos (fica para quando o HUD/menu for mexido).
+
+**Não testado:** jogar à mão uma viagem pela tela (a fumaça viaja pelo console; o bot não anda até a saída); o Explorador numa partida longa à mão.
 
 ## Parada do R0 (0.2 planejada)
 **Feito:**
