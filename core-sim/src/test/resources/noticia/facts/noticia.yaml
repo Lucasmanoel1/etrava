@@ -1,0 +1,8 @@
+# Fato de teste do R3-03 (o do conteúdo real é do R6).
+- id: caravana_foi_roubada
+  layer: V0
+  truth: true
+  spread: local
+  tags: [caravana]
+  versions:
+    - {id: base, text: "A caravana foi assaltada na estrada."}

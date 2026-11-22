@@ -8,6 +8,7 @@ import etrava.sim.economy.Economy;
 import etrava.sim.rng.SplitMix64;
 import etrava.sim.rules.Effect;
 import etrava.sim.story.Story;
+import etrava.sim.world.ActorState;
 import etrava.sim.world.CaravanState;
 import etrava.sim.world.World;
 import java.util.ArrayList;
@@ -36,6 +37,9 @@ public final class Caravanas {
     public static final double PESO_GUARDA = 0.25;
     /** Quanto a proteção da rota reduz o risco: {@code 1 − 0,75 × proteção}. */
     public static final double PESO_PROTECAO = 0.75;
+
+    /** O fato que os membros de uma caravana assaltada trazem (spreads: true; o dado real é do R6). */
+    public static final String FATO_ASSALTO = "caravana_foi_roubada";
 
     public static final String INTACTA = "intacta", ROUBADA = "roubada", PERDIDA = "perdida";
 
@@ -147,6 +151,7 @@ public final class Caravanas {
             s.fase = CaravanState.PERDIDA; // membros seguem away; volta a esperar na origem em 2 ciclos
             s.saiNoTick = agora + Math.round(2 * ciclo * porHora);
             s.carga.clear();
+            testemunham(def);
             events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
             return;
         }
@@ -157,11 +162,17 @@ public final class Caravanas {
         s.fase = CaravanState.PARADA;
         s.saiNoTick = agora + (def.cycle() != null ? (long) def.cycle().stayHours() * porHora : 0);
         chegaGente(def, destino);
+        if (ROUBADA.equals(resultado)) testemunham(def);
         if (ROUBADA.equals(resultado)) events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
         CaravanDef.Cargo entrega = def.cargoFor(destino);
         if (entrega != null && entrega.merchant() != null)
             new Economy(content, world, story).supplyFromCaravan(entrega.merchant(), chegou); // R3-02
         events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
+    }
+
+    /** Quem estava na caravana assaltada viu: sabe o fato com certeza {@code witnessed}. */
+    private void testemunham(CaravanDef def) {
+        for (String m : def.memberList()) story.learn(m, FATO_ASSALTO, null, "witnessed", "viu", null);
     }
 
     /** Os membros ficam presentes no lugar, com o conjunto de agenda dele. */
@@ -170,6 +181,13 @@ public final class Caravanas {
         for (String m : def.memberList()) {
             story.apply(new Effect.NpcSchedule(m, lugar), null, "caravana", descartados);
             story.apply(new Effect.NpcStatus(m, "present"), null, "caravana", descartados);
+            // R3-03 (E8): sem lugar nem alvo, o ajuste de agenda deste mesmo bloco de hora (react) o põe, com
+            // posição, no ponto do bloco ativo do lugar (o snap de chegarAoAlvo); só ele, ninguém mais se move
+            ActorState ator = world.npcs.get(m);
+            if (ator != null) {
+                ator.areaId = null;
+                ator.target = null;
+            }
         }
     }
 
