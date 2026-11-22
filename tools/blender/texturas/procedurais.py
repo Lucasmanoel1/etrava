@@ -119,6 +119,76 @@ def lousa():
     _telhas("lousa.png", 8, 5, 41, fresta=0.14, arred=0.22)
 
 
+def piso_tijolo():
+    """0.2 (R2-04): calçada de tijolo assentado. 16 fiadas de 8 tijolos (a 0,625 rep/m: tijolo de
+    0,2 x 0,1 m), fiadas desencontradas, junta escura, tijolos gastos e alguns faltando."""
+    rng = random.Random(51)
+    grao = _ruido(52, 64)
+    mancha = _ruido(53, 8)
+    fiadas, por = 16, 8
+    h, larg = N // fiadas, N // por
+    tons = [[rng.uniform(-0.15, 0.15) for _ in range(por)] for _ in range(fiadas)]
+    for f in range(fiadas):
+        for k in range(por):
+            r = rng.random()
+            if r < 0.10:
+                tons[f][k] = -0.26          # gasto, escuro
+            elif r < 0.14:
+                tons[f][k] = None           # faltando: vala de terra batida
+    im = Image.new("L", (N, N))
+    px = im.load()
+    junta = 5
+    for y in range(N):
+        f = y // h
+        dy = y % h
+        for x in range(N):
+            xx = (x + (larg // 2 if f % 2 else 0)) % N
+            k = xx // larg
+            dx = xx % larg
+            t = tons[f][k]
+            v = 0.60 + 0.16 * (mancha(x, y) - 0.5) + 0.10 * (grao(x, y) - 0.5)
+            if t is None:
+                v = 0.20 + 0.10 * (grao(x, y) - 0.5)
+            else:
+                v += t
+                if dy >= h - 3:
+                    v -= 0.10               # base do tijolo, na sombra
+                elif dy < 4:
+                    v += 0.08               # aresta de cima, na luz
+            if (t is not None) and (dy < junta // 2 or dy >= h - junta // 2 or dx < junta // 2 or dx >= larg - junta // 2):
+                v = 0.02                    # junta
+            px[x, y] = max(0, min(255, int(v * 255)))
+    im.save(os.path.join(AQUI, "piso_tijolo.png"))
+
+
+def piso_escoria():
+    """0.2 (R2-04): escória batida. Manchas de baixa frequência (mais clara onde se pisa), grão de
+    carvão e cinza, torrões vidrados (claro com aro escuro) e pontos de ferrugem."""
+    rng = random.Random(61)
+    baixo, medio, fino = _ruido(62, 8), _ruido(63, 32), _ruido(64, 64)
+    im = Image.new("L", (N, N))
+    px = im.load()
+    torroes = [(rng.randrange(N), rng.randrange(N), rng.uniform(1.8, 4.5), rng.uniform(0.7, 1.0)) for _ in range(160)]
+    ocres = [(rng.randrange(N), rng.randrange(N), rng.uniform(1.2, 2.4)) for _ in range(140)]
+    for y in range(N):
+        for x in range(N):
+            v = 0.36 + 0.16 * (baixo(x, y) - 0.5) + 0.26 * (medio(x, y) - 0.5) + 0.22 * (fino(x, y) - 0.5)
+            for cx, cy, r, forca in torroes:
+                dx = ((x - cx + N / 2) % N) - N / 2
+                dy = ((y - cy + N / 2) % N) - N / 2
+                d = math.hypot(dx, dy * 1.3)
+                if d < r:
+                    v = max(v, 0.55 + 0.22 * forca * (1 - d / r))
+                elif d < r + 1.2:
+                    v = min(v, 0.14)         # aro escuro do torrão
+            for cx, cy, r in ocres:
+                d = math.hypot(((x - cx + N / 2) % N) - N / 2, ((y - cy + N / 2) % N) - N / 2)
+                if d < r:
+                    v = 0.92                 # ponto de ferrugem/ocre (tom alto da rampa quente)
+            px[x, y] = max(0, min(255, int(v * 255)))
+    im.save(os.path.join(AQUI, "piso_escoria.png"))
+
+
 if __name__ == "__main__":
     plantio()
     tabuas()
