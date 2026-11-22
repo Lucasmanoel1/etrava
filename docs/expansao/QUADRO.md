@@ -95,16 +95,16 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R1-02 | Vocabulário e dados do mundo | feito | etrava-codigo |  |
 | R1-03 | Lugar conhecido | feito | etrava-codigo | crônicas: só `hash:` (flag renomeada) |
 | R1-04 | Agendas por lugar | feito | etrava-codigo |  |
-| R1-05 | Viagem | em andamento | etrava-codigo |  |
+| R1-05 | Viagem | feito | etrava-codigo | na junção: ET-01 tira `playerChapter` da comparação (chegar fora da comarca abre o Cap. II); texto `viagem.desconhecido` |
 | R1-06 | Capítulos | feito | etrava-codigo | carta congelada no dia 30 (D-152) |
 | R1-07 | Tela de viagem | feito | etrava-codigo | pendente p/ R1-09: esconder o HUD na estrada; trocar destinos inventados da captura por reais |
 | R1-08 | Mapa da região | feito | etrava-codigo | papel em branco até a ilustração do R5 |
-| R1-09 | Rota de teste e fumaça com viagem | livre | etrava-mapa |  |
-| R1-10 | Ritmo Explorador | em andamento | etrava-codigo |  |
+| R1-09 | Rota de teste e fumaça com viagem | em andamento | etrava-mapa | leva junto a pendência do R1-07 se couber |
+| R1-10 | Ritmo Explorador | em andamento | etrava-codigo | redespachado em 2026-11-22 (o agente anterior morreu; parcial reaproveitado) |
 | R1-11 | `recarregar` (conteúdo sem reiniciar) | feito | etrava-codigo | telas guardam itens e textos antigos até reiniciar |
-| R1-12 | Validador do mundo e dos capítulos | em andamento | etrava-codigo |  |
+| R1-12 | Validador do mundo e dos capítulos | em andamento | etrava-codigo | redespachado em 2026-11-22 |
 | R2-01 | Rampas da cidade e o STYLE da cultura | feito | etrava-arte | 11 cores; 90 créditos; chapa.png repete a mancha escura (ver no R2-02) |
-| R2-02 | O kit de construção da cidade (e duas casas) | em andamento | etrava-arte |  |
+| R2-02 | O kit de construção da cidade (e duas casas) | em andamento | etrava-arte | redespachado em 2026-11-22 na mesma cópia de trabalho (parcial reaproveitado) |
 | R2-02b | Quatro construções do quarteirão | livre | etrava-arte |  |
 | R2-03 | A Velha e o forno morto | livre | etrava-arte |  |
 | R2-04 | O chão da cidade | livre | etrava-arte |  |
