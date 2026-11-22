@@ -38,6 +38,8 @@ public final class Apresentador {
     public final Map<String, ActorDraw> ultimoInimigo = new HashMap<>();
     /** V3: corpos no chão (só apresentação): o desenho, o tempo desde a queda e quanto dura. */
     public final List<Object[]> corpos = new ArrayList<>();
+    /** Depuração (R2-07, capturas): figuras paradas sem NPC no conteúdo, postas pelo comando {@code figura}. */
+    public final List<ActorDraw> figuras = new ArrayList<>();
     /** V3: inimigos que estão armando o golpe (o brilho do aviso sai uma vez, no começo). */
     public final java.util.Set<String> armandoAntes = new java.util.HashSet<>();
     /** V3: o jogador acabou de perder e vai se levantar quando a página da derrota fechar. */

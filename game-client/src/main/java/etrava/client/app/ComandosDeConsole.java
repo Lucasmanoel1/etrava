@@ -369,6 +369,21 @@ public final class ComandosDeConsole {
                 Automatico.visitaAtiva = visita;
                 return "visitando " + ctx.content.areas().size() + " área(s) e viajando; o resultado vai para o log (VISITAR ..., VIAGEM ...)";
             }
+            case "figura": { // depuração (R2-07, capturas): figura FOLHA X Y [direção]; "figura limpar" tira todas
+                if (p.length >= 2 && p[1].equals("limpar")) {
+                    ctx.apres.figuras.clear();
+                    return "figuras tiradas";
+                }
+                if (p.length < 4) return "use: figura FOLHA X Y [direção em radianos]";
+                var d = new etrava.client.render.SceneRenderer.ActorDraw();
+                d.id = "figura." + p[1] + "." + ctx.apres.figuras.size();
+                d.sprite = p[1];
+                d.x = num(p, 2);
+                d.y = num(p, 3);
+                d.facing = p.length > 4 ? num(p, 4) : 0;
+                ctx.apres.figuras.add(d);
+                return "figura " + p[1] + " em " + d.x + ", " + d.y;
+            }
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
