@@ -1,0 +1,11 @@
+# R3-06, só de teste: a mesma viagem, mas para um lugar onde o jogador não está.
+- id: caravana_longe
+  name: A caravana de outro lugar
+  owner: cantoes
+  route: rota_caravana
+  ends: [lugar_a, lugar_b]
+  cycle: {firstDay: 33, departHour: 6, stayHours: 4}
+  members: [zz_carta_1, zz_carta_2]
+  guards: 0
+  risk: {danger: estrada_cobre, perTrip: 0.0}
+  join: {fare: 4, job: guarda_de_caravana}

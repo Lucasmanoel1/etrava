@@ -1,0 +1,11 @@
+# R3-06, só de teste: sai de lugar_a no dia 33 e chega, 5 h depois, a "remoto" (onde o jogador está).
+- id: caravana_carta
+  name: A caravana da carta
+  owner: cantoes
+  route: rota_caravana
+  ends: [lugar_a, remoto]
+  cycle: {firstDay: 33, departHour: 6, stayHours: 4}
+  members: [zz_carta_1, zz_carta_2]
+  guards: 0
+  risk: {danger: estrada_cobre, perTrip: 0.0}
+  join: {fare: 4, job: guarda_de_caravana}

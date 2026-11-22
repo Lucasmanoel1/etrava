@@ -356,9 +356,9 @@ public final class SaveGame {
         }
         root.put("chapter", w.chapter).put("playerChapter", w.playerChapter);
         ArrayNode letters = root.putArray("pendingLetters");
-        for (Map<String, String> l : w.pendingLetters) {
-            letters.addObject().put("letterId", l.get("letterId")).put("capId", l.get("capId"))
-                    .put("fromNpc", l.get("fromNpc"));
+        for (Map<String, String> l : w.pendingLetters) { // todas as chaves da carta (R3-06: "dia")
+            ObjectNode o = letters.addObject();
+            l.forEach(o::put);
         }
         if (w.journey == null) {
             root.putNull("journey");
@@ -543,9 +543,7 @@ public final class SaveGame {
         w.playerChapter = root.path("playerChapter").asText(World.CAPITULO_INICIAL);
         for (JsonNode n : root.path("pendingLetters")) {
             Map<String, String> l = new java.util.LinkedHashMap<>();
-            l.put("letterId", text(n, "letterId"));
-            l.put("capId", text(n, "capId"));
-            l.put("fromNpc", text(n, "fromNpc"));
+            n.properties().forEach(e -> l.put(e.getKey(), e.getValue().isNull() ? null : e.getValue().asText()));
             w.pendingLetters.add(l);
         }
         JsonNode journey = root.path("journey");

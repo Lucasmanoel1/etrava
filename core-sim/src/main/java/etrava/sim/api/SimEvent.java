@@ -75,6 +75,13 @@ public sealed interface SimEvent {
     /** Houve assalto: {@code resultado} é {@code roubada} ou {@code perdida}. */
     record CaravanRobbed(String id, String resultado) implements SimEvent {}
 
+    /**
+     * Uma carta pendente chegou às mãos do jogador (R3-06): pela primeira caravana que chega aonde ele
+     * está ({@code porQuem} = o primeiro membro dela) ou, sem caravana em 10 dias, por um viajante de
+     * passagem ({@code porQuem} = null).
+     */
+    record LetterArrived(String capId, String porQuem) implements SimEvent {}
+
     /** Um objeto do cenário mudou de variante (a árvore brotou, foi cortada…). */
     record PropChanged(String key, String state) implements SimEvent {}
 

@@ -85,6 +85,7 @@ public final class Avanco {
         if (target % world.clock.ticksPerDay() == 0) {
             apoio.chronicle("dia", "", "Dia " + world.clock.day());
             economy.daily(); // reposição dos comerciantes (SPEC 3.2: economia uma vez por dia)
+            caravanas.cartasDoDia(buffered); // R3-06: carta sem caravana em 10 dias chega por viajante
             interrupted |= endChapterIfDue();
         }
         return interrupted;
@@ -132,6 +133,7 @@ public final class Avanco {
         carta.put("letterId", CARTA_CAP1);
         carta.put("capId", cap.id());
         carta.put("fromNpc", remetenteDaCarta());
+        carta.put("dia", Integer.toString(world.clock.day())); // R3-06: conta os dias até o viajante
         world.pendingLetters.add(carta);
         return false;
     }

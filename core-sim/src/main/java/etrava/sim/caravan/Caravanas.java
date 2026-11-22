@@ -167,12 +167,45 @@ public final class Caravanas {
         CaravanDef.Cargo entrega = def.cargoFor(destino);
         if (entrega != null && entrega.merchant() != null)
             new Economy(content, world, story).supplyFromCaravan(entrega.merchant(), chegou); // R3-02
+        entregarCartas(destino, def.memberList().isEmpty() ? null : def.memberList().get(0), events); // R3-06
         events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
     }
 
     /** Quem estava na caravana assaltada viu: sabe o fato com certeza {@code witnessed}. */
     private void testemunham(CaravanDef def) {
         for (String m : def.memberList()) story.learn(m, FATO_ASSALTO, null, "witnessed", "viu", null);
+    }
+
+    /** Dias sem caravana até a carta chegar por um viajante de passagem (R3-06). */
+    public static final int DIAS_ATE_VIAJANTE = 10;
+
+    /** Uma vez por dia: a carta que esperou {@link #DIAS_ATE_VIAJANTE} dias sem caravana chega por um viajante. */
+    public void cartasDoDia(List<SimEvent> events) {
+        for (Map<String, String> c : new ArrayList<>(world.pendingLetters)) {
+            int emitida = diaDaCarta(c);
+            if (world.clock.day() - emitida >= DIAS_ATE_VIAJANTE) entregar(c, null, events);
+        }
+    }
+
+    /** O dia em que a carta saiu (chave {@code dia}); carta de save antigo, sem o dia, conta do fim do Cap. I. */
+    private static int diaDaCarta(Map<String, String> carta) {
+        String dia = carta.get("dia");
+        return dia != null ? Integer.parseInt(dia) : 31;
+    }
+
+    /** Na chegada ao lugar do jogador, toda carta pendente é entregue ali; em outro lugar, nada. */
+    private void entregarCartas(String lugar, String primeiroMembro, List<SimEvent> events) {
+        if (world.pendingLetters.isEmpty() || world.lugares == null || !lugar.equals(world.lugares.doJogador())) return;
+        for (Map<String, String> c : new ArrayList<>(world.pendingLetters)) entregar(c, primeiroMembro, events);
+    }
+
+    private void entregar(Map<String, String> carta, String porQuem, List<SimEvent> events) {
+        world.pendingLetters.remove(carta);
+        String id = carta.get("letterId");
+        if (content.items().get(id) == null) LOG.warn("carta {} sem item em items.yaml: entregue mesmo assim", id);
+        world.inventory.merge(id, 1, Integer::sum);
+        cronica.anotar("carta", carta.get("capId"), content.text("carta.cronica", "Chegou uma carta de Pedra-Mansa."));
+        events.add(new SimEvent.LetterArrived(carta.get("capId"), porQuem));
     }
 
     /** Os membros ficam presentes no lugar, com o conjunto de agenda dele. */
