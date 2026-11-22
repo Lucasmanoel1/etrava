@@ -22,7 +22,7 @@ def executar(t):
     ss = t.get("ss", 4)
     camera.montar(L, A, ancora, ss)
     render.montar_luz()
-    render.chao_de_sombra(60.0)
+    render.chao_de_sombra(t.get("sombra_tamanho", 60.0))
     bpy.context.scene.cycles.samples = t.get("amostras", 4)
     variantes = t.get("variantes") or [{}]
     folhas, mundo = [], {}

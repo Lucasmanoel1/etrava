@@ -680,6 +680,254 @@ def _bacia(a, bx0, bx1, by0, by1, M):
     _objeto_de("bacia", bacia, M["cobre"], suave=True)
 
 
+# ----------------------------------------------------------------------------- a Velha e o forno morto (R2-03)
+
+def _raio_fuste(p, z):
+    """Raio do fuste afunilado na altura z (m): do pé ao topo, com uma barriga leve (entasis)."""
+    z0, z1 = p.get("fuste_pe", 1.2), p.get("altura", 18.0)
+    f = max(0.0, min(1.0, (z - z0) / (z1 - z0)))
+    return p["raio_pe"] + (p["raio_topo"] - p["raio_pe"]) * f - 0.05 * math.sin(math.pi * f)
+
+
+def _ponto_polar(p, ang, z, fora=0.0):
+    r = _raio_fuste(p, z) + fora
+    return Vector((r * math.cos(ang), r * math.sin(ang), z))
+
+
+def _anel_conico(bm, p, a0, a1, za, zb, esp):
+    """Fatia do fuste entre os ângulos a0..a1 e as alturas za..zb, saliente `esp` da parede."""
+    def v(a, z, fora):
+        return bm.verts.new(_ponto_polar(p, a, z, fora))
+    ai0, ai1, ao0, ao1 = v(a0, za, 0.0), v(a1, za, 0.0), v(a0, za, esp), v(a1, za, esp)
+    bi0, bi1, bo0, bo1 = v(a0, zb, 0.0), v(a1, zb, 0.0), v(a0, zb, esp), v(a1, zb, esp)
+    for q in ([ao0, ao1, bo1, bo0], [ai1, ai0, bi0, bi1], [ai0, ao0, bo0, bi0],
+              [ao1, ai1, bi1, bo1], [ai0, ai1, ao1, ao0], [bo0, bo1, bi1, bi0]):
+        bm.faces.new(q)
+
+
+def _indice_ang(a, n):
+    return int((a % (2 * math.pi)) / (2 * math.pi) * n) % n
+
+
+def _velha(p):
+    """A Velha: chaminé morta de tijolo afunilada, de 18 m, sem luz e sem fumaça. Fuste cônico com a
+    boca quebrada em cima (um dente alto atrás, a falha funda na frente), cintas de ferro, fuligem
+    escorrendo do topo e uma escada de ferro presa à parede que não chega ao chão."""
+    rng = random.Random(p.get("semente", 7))
+    w, d = p["largura"], p["profundidade"]
+    M = _materiais(p)
+    M["velha"] = materiais.material("tijolo_velha", "tijolo", k=0.75, textura="tijolo.png", escala=0.36, oa=0.9,
+                                    linhas=False, tons=[0, 2], escala2=0.06, peso2=0.3)
+    z0 = p.get("fuste_pe", 1.2)
+    alt = p.get("altura", 18.0)
+    N = p.get("lados", 28)
+    parede = p.get("parede", 0.34)        # espessura da boca
+    fundo = p.get("fundo_boca", 15.9)     # altura do fundo entupido dentro da boca
+    ang_dente = math.radians(135.0)       # o dente alto fica a noroeste, a falha a sudeste (câmera)
+    falha = p.get("falha", 1.55)
+    alturas = []
+    for i in range(N):
+        a = 2 * math.pi * (i + 0.5) / N
+        c = math.cos(a - ang_dente)
+        h = alt - falha * (0.5 - 0.5 * c) ** 1.4 + rng.choice((-1, 0, 0, 1)) * CURSO * rng.choice((1, 2))
+        alturas.append(min(alt, round(h / CURSO) * CURSO))
+    alturas[max(range(N), key=lambda i: math.cos(2 * math.pi * (i + 0.5) / N - ang_dente))] = alt
+
+    # --- degraus de pedra e base de tijolo (dentro da pegada)
+    _objeto_de("velha_soco", lambda bm: _bm_caixa(bm, -1.9, 1.9, -1.9, 1.9, 0.0, 0.55), M["base"])
+    _objeto_de("velha_soco2", lambda bm: _bm_caixa(bm, -1.62, 1.62, -1.62, 1.62, 0.55, z0), M["ruina"])
+    _objeto_de("velha_soco_cinta", lambda bm: _bm_caixa(bm, -1.66, 1.66, -1.66, 1.66, z0 - 0.1, z0 + 0.02),
+               M["peitoril"])
+
+    raio_in = lambda z: _raio_fuste(p, z) - parede
+
+    # --- o fuste: colunas em cunha com a boca oca (alturas diferentes por coluna)
+    def fuste(bm):
+        for i in range(N):
+            a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+            h = alturas[i]
+            perfil = [(_raio_fuste(p, z0), z0), (_raio_fuste(p, h), h), (raio_in(h), h), (raio_in(fundo), fundo),
+                      (0.05, fundo), (0.05, z0)]
+            va = [bm.verts.new(Vector((r * math.cos(a0), r * math.sin(a0), z))) for r, z in perfil]
+            vb = [bm.verts.new(Vector((r * math.cos(a1), r * math.sin(a1), z))) for r, z in perfil]
+            n = len(perfil)
+            for k in range(n):
+                j = (k + 1) % n
+                bm.faces.new([va[k], vb[k], vb[j], va[j]])
+            bm.faces.new(list(reversed(va)))
+            bm.faces.new(vb)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    _objeto_de("velha_fuste", fuste, M["velha"])
+
+    # --- o forro escuro da boca (fuligem) e o fundo entupido
+    def forro(bm):
+        for i in range(N):
+            a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+            h = alturas[i] - 0.03
+            r0, rf = raio_in(h) * 0.985, raio_in(fundo) * 0.985
+            q = [bm.verts.new(Vector((rf * math.cos(a0), rf * math.sin(a0), fundo + 0.02))),
+                 bm.verts.new(Vector((rf * math.cos(a1), rf * math.sin(a1), fundo + 0.02))),
+                 bm.verts.new(Vector((r0 * math.cos(a1), r0 * math.sin(a1), h))),
+                 bm.verts.new(Vector((r0 * math.cos(a0), r0 * math.sin(a0), h)))]
+            bm.faces.new(list(reversed(q)))
+            c = [bm.verts.new(Vector((0.05 * math.cos(a), 0.05 * math.sin(a), fundo + 0.02))) for a in (a0, a1)]
+            bm.faces.new([c[0], c[1], q[1], q[0]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    _objeto_de("velha_forro", forro, M["recozido"])
+
+    # --- cintas de ferro (duas) com as orelhas dos parafusos, e a fita partida perto da boca
+    cintas = p.get("cintas", [6.4, 12.2])
+
+    def cinta(bm):
+        for zc in cintas:
+            for i in range(N):
+                a0, a1 = 2 * math.pi * i / N, 2 * math.pi * (i + 1) / N
+                _anel_conico(bm, p, a0, a1, zc, zc + 0.17, 0.07)
+            for i in range(0, N, 4):
+                a = 2 * math.pi * (i + 0.5) / N
+                _anel_conico(bm, p, a - 0.05, a + 0.05, zc - 0.05, zc + 0.22, 0.12)
+        zq = p.get("fita_quebrada", 16.1)   # fita meio solta: só meio círculo
+        for i in range(N // 2):
+            a0, a1 = 2 * math.pi * (i + N * 0.55) / N, 2 * math.pi * (i + N * 0.55 + 1) / N
+            _anel_conico(bm, p, a0, a1, zq, zq + 0.12, 0.05)
+    _objeto_de("velha_cintas", cinta, M["ferro"])
+
+    # --- fuligem escorrendo do topo (na metade visível) e a rachadura na frente
+    def fuligem(bm):
+        for k in range(p.get("fuligem_n", 34)):
+            a = math.radians(rng.uniform(-150.0, 35.0))
+            hh = alturas[_indice_ang(a, N)]
+            comp = rng.choice((0.8, 1.4, 2.2, 3.4, 4.8)) * rng.uniform(0.7, 1.15)
+            larg = rng.uniform(0.05, 0.16)
+            zb = hh - 0.2 - rng.uniform(0.0, 1.2)
+            _anel_conico(bm, p, a - larg / 2, a + larg / 2, zb - comp, zb, 0.025)
+        a = math.radians(-58.0)
+        zb = alturas[_indice_ang(a, N)]
+        for k in range(14):
+            aa = a + math.radians(rng.uniform(-0.9, 0.9)) * (1 + k % 3)
+            za = zb - 0.6 - 0.55 * k
+            _anel_conico(bm, p, aa - 0.012, aa + 0.012, za, za + 0.6, 0.02)
+    _objeto_de("velha_fuligem", fuligem, M["recozido"])
+
+    # --- a escada de ferro presa à parede: sobe de 2,9 m ao topo e falta um trecho
+    ang = math.radians(p.get("escada_ang", -72.0))
+    tang = Vector((-math.sin(ang), math.cos(ang), 0.0))
+    zi, zf = p.get("escada_de", 2.9), p.get("escada_ate", 16.4)
+    meia = 0.21
+    furo = p.get("escada_furo", [9.5, 10.6])
+
+    def trilho(z, lado):
+        r = math.sqrt(max(0.01, _raio_fuste(p, z) ** 2 - meia ** 2)) + 0.1
+        return Vector((r * math.cos(ang), r * math.sin(ang), z)) + tang * (lado * meia)
+
+    def escada(bm):
+        for lado in (-1, 1):
+            trechos = [(zi, zf)] if lado == -1 else [(zi, furo[0]), (furo[1], zf)]
+            for a, b in trechos:
+                z = a
+                while z < b - 0.01:
+                    zn = min(b, z + 1.7)
+                    _diagonal(bm, trilho(z, lado), trilho(zn, lado), 0.07)
+                    z = zn
+        z = zi + 0.2
+        while z < zf - 0.1:
+            if not (furo[0] < z < furo[1]):
+                _diagonal(bm, trilho(z, -1), trilho(z, 1), 0.05)
+            z += 0.34
+        z = zi + 0.9    # grampos até a parede
+        while z < zf - 0.2:
+            for lado in (-1, 1):
+                _diagonal(bm, _ponto_polar(p, ang, z, -0.02) + tang * (lado * meia), trilho(z, lado), 0.05)
+            z += 1.85
+    _objeto_de("velha_escada", escada, M["trilho"])
+    _conferir_pegada("a Velha", (-1.9, 1.9, -1.9, 1.9), w, d)
+    return {}
+
+
+def _forno_morto(p):
+    """O forno morto: ruína baixa de tijolo (até 3,9 m), boca escura entupida de entulho e chapa,
+    um toco de chaminé quebrado atrás. Sem porta, alçapão nem degrau: nada sugere passagem."""
+    rng = random.Random(p.get("semente", 9))
+    w, d = p["largura"], p["profundidade"]
+    M = _materiais(p)
+    cx0, cx1, cy0, cy1 = -2.4, 2.4, -1.6, 1.6                 # a caixa do forno (Blender)
+    _objeto_de("forno_laje", lambda bm: _bm_caixa(bm, -2.9, 2.9, -2.4, 2.4, 0.0, 0.25), M["base"])
+    boca = p.get("boca", [-0.75, 0.75])
+    boca_alt = p.get("boca_alt", 1.75)
+    fundo_y = cy0 + 0.8
+    nx, ny = 8, 8
+    dx, dy = (cx1 - cx0) / nx, (cy1 - cy0) / ny
+    colunas = []
+    for i in range(nx):
+        for j in range(ny):
+            x0, y0 = cx0 + i * dx, cy0 + j * dy
+            fx, fy = (i + 0.5) / nx, (j + 0.5) / ny
+            h = 3.0 - 1.35 * fx - 0.85 * (1.0 - fy) + rng.uniform(-0.18, 0.18)
+            if i == 0 or j == ny - 1 or (j == ny - 2 and fx < 0.5):
+                h += 0.35                                   # as quinas de trás e do oeste aguentaram
+            h = max(0.9, min(3.4, round(h / CURSO) * CURSO))
+            na_boca = boca[0] < x0 + dx / 2 < boca[1] and y0 < fundo_y
+            if na_boca:
+                if h > boca_alt + 0.1:
+                    colunas.append((x0, x0 + dx, y0, y0 + dy, boca_alt, h))
+            else:
+                colunas.append((x0, x0 + dx, y0, y0 + dy, 0.25, h))
+
+    def corpo(bm):
+        for c in colunas:
+            _bm_caixa(bm, c[0] + 0.01, c[1] - 0.01, c[2] + 0.01, c[3] - 0.01, c[4], c[5])
+    _objeto_de("forno_corpo", corpo, M["ruina"])
+
+    def fundo(bm):   # o fundo da boca (fuligem), o teto e as cheias laterais
+        _bm_caixa(bm, boca[0], boca[1], fundo_y, fundo_y + 0.05, 0.25, boca_alt)
+        _bm_caixa(bm, boca[0], boca[1], cy0 + 0.05, fundo_y, boca_alt - 0.05, boca_alt)
+        _bm_caixa(bm, boca[0], boca[0] + 0.05, cy0 + 0.05, fundo_y, 0.25, boca_alt)
+        _bm_caixa(bm, boca[1] - 0.05, boca[1], cy0 + 0.05, fundo_y, 0.25, boca_alt)
+    _objeto_de("forno_fundo", fundo, M["recozido"])
+    S = _sistema("S", cx0, cx1, cy0, cy1)
+    u0, u1 = boca[0] - cx0, boca[1] - cx0
+
+    def verga(bm):   # arco de tijolo escuro na verga e ombreiras
+        pts = _arco_pts(u0 - 0.1, u1 + 0.1, boca_alt, 0.28, passos=10)
+        for (ua, za), (ub, zb) in zip(pts, pts[1:]):
+            um, zm = (ua + ub) / 2, (za + zb) / 2
+            _caixa_local(bm, S, um - 0.09, um + 0.09, -0.04, 0.05, zm - 0.02, zm + 0.2)
+        for u in (u0 - 0.18, u1 + 0.06):
+            _caixa_local(bm, S, u, u + 0.12, -0.04, 0.05, 0.25, boca_alt)
+    _objeto_de("forno_verga", verga, M["arco"])
+
+    def entulho(bm):   # tijolos caídos que entopem a boca
+        for _ in range(26):
+            u = rng.uniform(u0 + 0.05, u1 - 0.2)
+            n = rng.uniform(-0.15, 0.75)
+            alto = rng.choice((1, 2, 3, 4, 5)) * CURSO * (1.7 if n > 0.2 else 1.0)
+            _caixa_local(bm, S, u, u + rng.choice((0.12, 0.24)), n, n + rng.choice((0.12, 0.24)), 0.25,
+                         0.25 + min(1.15, alto + (0.45 if 0.2 < n < 0.6 else 0.0)))
+    _objeto_de("forno_entulho", entulho, M["ruina"])
+    _objeto_de("forno_chapa", lambda bm: _diagonal(bm, S(u0 + 0.25, 0.25, 0.3), S(u0 + 0.8, 0.05, 1.45), 0.5),
+               M["ferr2"])
+    _objeto_de("forno_trilho", lambda bm: _diagonal(bm, S(u1 - 0.1, 0.55, 0.28), S(u1 + 0.8, 0.95, 0.9), 0.08),
+               M["trilho"])
+
+    def toco(bm):   # o toco de chaminé quebrado, atrás à esquerda
+        for k, h in enumerate([3.9, 3.7, 3.45, 3.3]):
+            xa = -1.95 + (k % 2) * 0.5
+            ya = 0.25 + (k // 2) * 0.5
+            _bm_caixa(bm, xa, xa + 0.5, ya, ya + 0.5, 2.0, h)
+    _objeto_de("forno_toco", toco, M["ruina"])
+    E = _sistema("E", cx0, cx1, cy0, cy1)
+    _recozidos("forno_recozidos", [(S, 0.0, cx1 - cx0, 0.0, lambda u: 2.0),
+                                   (E, 0.0, cy1 - cy0, 0.0, lambda u: 1.6)], 60, M, rng, 0.85)
+
+    def chao(bm):   # tijolos caídos pela laje
+        for _ in range(16):
+            x, y = rng.uniform(-2.8, 2.7), rng.uniform(-2.3, -1.65)
+            _bm_caixa(bm, x, x + rng.choice((0.12, 0.24)), y, y + 0.12, 0.25, 0.25 + CURSO * rng.choice((1, 1, 2)))
+    _objeto_de("forno_chao", chao, M["ruina"])
+    _conferir_pegada("o forno morto", (-2.9, 2.9, -2.4, 2.4), w, d)
+    return {}
+
+
 # ----------------------------------------------------------------------------- construção
 
 def _lista(x):
@@ -698,6 +946,10 @@ def _conferir_pegada(nome, ext, w, d):
 
 def construir(p):
     """Monta o prédio e devolve os pontos em metros do jogo: {"luzN": [x, y, z], "fumacaN": …}."""
+    if p.get("fuste"):      # R2-03: a Velha (chaminé morta); as casas não passam por aqui
+        return _velha(p)
+    if p.get("forno"):      # R2-03: o forno morto
+        return _forno_morto(p)
     rng = random.Random(p.get("semente", 3))
     w, d = p["largura"], p["profundidade"]
     corpo = p.get("corpo", [w, d, 0.0, 0.0])

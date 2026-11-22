@@ -1,0 +1,32 @@
+# A Velha de Brasa-Velha (R2-03): a chaminé morta, a mais alta da cidade. Pegada 4 × 4 m, 18 m
+# (content/props/ferrugem_cidade.yaml). Sem luz e sem fumaça. Fuste de tijolo afunilado (raio de
+# 1,35 m no pé a 0,72 m no topo), boca quebrada (dente alto atrás, falha na frente), duas cintas
+# de ferro e uma escada de ferro presa à parede que não chega ao chão. Campos: ferrugem_cidade/predio.py
+# (`_velha`). A sombra do chão é um pedaço curto (`sombra_tamanho`): uma sombra de 18 m (~11 m no
+# chão) alargaria o quadro e faria o cliente apagar a Velha toda vez que o jogador andasse na sombra.
+tipo: predio
+id: bv_velha
+manifesto: {id: prop.bv_velha}
+quadro: [340, 640]
+ancora: [136, 560]
+semente: 7
+largura: 4.0
+profundidade: 4.0
+fuste: true
+altura: 18.0
+fuste_pe: 1.2
+raio_pe: 1.35
+raio_topo: 0.72
+lados: 28
+parede: 0.34
+fundo_boca: 15.9
+falha: 1.55
+cintas: [6.4, 12.2]
+fita_quebrada: 16.1
+fuligem_n: 34
+escada_ang: -72.0
+escada_de: 2.9
+escada_ate: 16.4
+escada_furo: [9.5, 10.6]
+sombra_tamanho: 7.0
+pixelizador: {ambiente: 0.30, difusa: 0.52}
