@@ -1,0 +1,14 @@
+# Rotas só de teste (R3-01, CaravanaTest).
+# A de dois trechos (3 h + 2 h) e a curta (1 h) das 200 viagens.
+- id: rota_caravana
+  name: A rota da caravana de teste
+  legs:
+    - {from: estrada/saida_leste, to: trecho_estrada/voltar, hours: 3}
+    - {from: trecho_estrada/voltar, to: estrada/saida_oeste, hours: 2}
+  backwards: true
+
+- id: rota_curta
+  name: A rota curta
+  legs:
+    - {from: estrada/saida_leste, to: estrada/saida_oeste, hours: 1}
+  backwards: true
