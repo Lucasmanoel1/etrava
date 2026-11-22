@@ -4,6 +4,7 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.content.CaravanDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.RouteDef;
+import etrava.sim.economy.Economy;
 import etrava.sim.rng.SplitMix64;
 import etrava.sim.rules.Effect;
 import etrava.sim.story.Story;
@@ -20,7 +21,7 @@ import org.slf4j.LoggerFactory;
  * As caravanas (ARQUITETURA 3.2): uma máquina de fases que anda no bloco de hora, com ou sem o jogador.
  * {@code esperando → viajando → parada → esperando (no outro extremo)}; um assalto por viagem, sorteado
  * na chegada, pode deixá-la {@code perdida} por dois ciclos. Único fluxo de sorteio: {@code caravana:<id>}.
- * Aqui só se mexe em fase, gente e eventos; o que fazer com a carga é do R3-02.
+ * Aqui só se mexe em fase, gente e eventos; a carga entregue vai ao comerciante por Economy.supplyFromCaravan (R3-02).
  */
 public final class Caravanas {
     private static final Logger LOG = LoggerFactory.getLogger(Caravanas.class);
@@ -157,6 +158,9 @@ public final class Caravanas {
         s.saiNoTick = agora + (def.cycle() != null ? (long) def.cycle().stayHours() * porHora : 0);
         chegaGente(def, destino);
         if (ROUBADA.equals(resultado)) events.add(new SimEvent.CaravanRobbed(def.id(), resultado));
+        CaravanDef.Cargo entrega = def.cargoFor(destino);
+        if (entrega != null && entrega.merchant() != null)
+            new Economy(content, world, story).supplyFromCaravan(entrega.merchant(), chegou); // R3-02
         events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
     }
 

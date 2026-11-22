@@ -1,0 +1,14 @@
+# Caravana só de teste do R3-02: assalta sempre (perTrip 1) e leva sal ao zz_sal nos dois extremos.
+- id: caravana_sal_teste
+  name: A caravana do sal de teste
+  owner: cantoes
+  route: rota_sal
+  ends: [lugar_c, lugar_d]
+  cycle: {firstDay: 1, departHour: 7, stayHours: 1}
+  members: []
+  guards: 0
+  cargo:
+    - {to: lugar_c, merchant: zz_sal, tags: [sal]}
+    - {to: lugar_d, merchant: zz_sal, tags: [sal]}
+  risk: {danger: estrada_cobre, perTrip: 1.0}
+  join: {fare: 4, job: guarda_de_caravana}

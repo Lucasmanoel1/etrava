@@ -111,7 +111,7 @@ public final class Economy {
         int day = world.clock.day();
         for (MerchantDef m : content.merchants().values()) {
             MerchantState s = world.merchants.get(m.id());
-            if (s == null || day - s.lastRestockDay < m.restockEvery()) continue;
+            if (s == null || !m.local() || day - s.lastRestockDay < m.restockEvery()) continue; // E1: a caravana repõe o dela
             restock(m, s);
             s.lastRestockDay = day;
         }
@@ -122,6 +122,25 @@ public final class Economy {
             for (ItemDef.Stack st : c.itemList()) items.merge(st.item(), st.amount(), Math::max);
             world.containerRestock.put(c.id(), day);
         }
+    }
+
+    /**
+     * A carga de uma caravana chegou ao comerciante (E3): cada item do estoque com uma marca da carga sobe
+     * {@code round(max × fração)}, até o {@code max}. Usa a maior fração entre as marcas casadas.
+     */
+    public void supplyFromCaravan(String merchantId, Map<String, Double> carga) {
+        MerchantDef m = content.merchants().get(merchantId);
+        MerchantState s = world.merchants.get(merchantId);
+        if (m == null || s == null || carga == null) return;
+        for (MerchantDef.Entry e : m.stockList()) {
+            ItemDef item = content.items().get(e.item());
+            if (item == null) continue;
+            double fracao = 0;
+            for (String tag : item.tagList()) fracao = Math.max(fracao, carga.getOrDefault(tag, 0.0));
+            if (fracao <= 0) continue;
+            s.stock.put(e.item(), Math.min(e.max(), s.qty(e.item()) + (int) Math.round(e.max() * fracao)));
+        }
+        s.lastRestockDay = world.clock.day();
     }
 
     /** Estoque de volta aos limites: o que caiu abaixo do mínimo volta ao máximo; o que passou do máximo some. */
@@ -287,19 +306,54 @@ public final class Economy {
         return world.opinion(m.npc()) * OPINION_WEIGHT;
     }
 
-    /** Quanto o comerciante cobra: valor × regional × opinião × Comércio (RF-262). */
+    /** Piso e teto da escassez (E5). */
+    public static final double ESCASSEZ_MIN = 0.85, ESCASSEZ_MAX = 2.5;
+
+    /**
+     * Escassez (E5): {@code clamp(1 + k × (1 − estoque/max), 0,85, 2,5)}, com {@code k} o maior da economia de
+     * rota entre as marcas do item; sem k (o padrão) ou item fora do estoque do comerciante, vale 1.
+     */
+    public double escassez(MerchantDef m, ItemDef item) {
+        double k = 0;
+        for (String tag : item.tagList()) k = Math.max(k, content.economy().k(tag));
+        MerchantDef.Entry e = m.entry(item.id());
+        MerchantState s = world.merchants.get(m.id());
+        if (k <= 0 || e == null || s == null || e.max() <= 0) return 1;
+        double f = 1 + k * (1 - (double) s.qty(item.id()) / e.max());
+        return Math.max(ESCASSEZ_MIN, Math.min(ESCASSEZ_MAX, f));
+    }
+
+    /** O lugar onde o comerciante está, pela área do NPC que atende; null se não dá para saber. */
+    private String lugarDe(MerchantDef m) {
+        ActorState npc = world.npcs.get(m.npc());
+        ContentDb.AreaEntry area = npc == null || npc.areaId == null ? null : content.areaEntries().get(npc.areaId);
+        return area == null ? null : area.location();
+    }
+
+    /** Modificador do lugar do comerciante (E4): o produto dos fatores da categoria e das marcas do item. */
+    public double modLugar(MerchantDef m, ItemDef item) {
+        String lugar = lugarDe(m);
+        Map<String, Double> mods = lugar == null ? null : world.priceModsLugar.get(lugar);
+        if (mods == null || mods.isEmpty()) return 1;
+        double mod = mods.getOrDefault(item.category(), 1.0);
+        for (String tag : item.tagList()) mod *= mods.getOrDefault(tag, 1.0);
+        return mod;
+    }
+
+    /** Quanto o comerciante cobra: valor × regional × lugar × escassez × opinião × Comércio (RF-262). */
     public int buyPrice(MerchantDef m, ItemDef item) {
-        double price = item.value() * regional(item) * (1 - opinionFactor(m)) * (1 - skill(COMMERCE) * COMMERCE_WEIGHT);
+        double price = item.value() * regional(item) * modLugar(m, item) * escassez(m, item)
+                * (1 - opinionFactor(m)) * (1 - skill(COMMERCE) * COMMERCE_WEIGHT);
         return Math.max(1, (int) Math.round(price));
     }
 
     /**
      * Quanto o comerciante paga ao jogador. Sempre menos do que cobraria: não há como
-     * lucrar indo e voltando. Coisa barata demais vale 0 — ele não compra.
+     * lucrar indo e voltando (a escassez vale aqui também, E5). Coisa barata demais vale 0 — ele não compra.
      */
     public int sellPrice(MerchantDef m, ItemDef item) {
-        double price = item.value() * regional(item) * SELL_RATIO * (1 + opinionFactor(m))
-                * (1 + skill(COMMERCE) * COMMERCE_WEIGHT);
+        double price = item.value() * regional(item) * modLugar(m, item) * escassez(m, item) * SELL_RATIO
+                * (1 + opinionFactor(m)) * (1 + skill(COMMERCE) * COMMERCE_WEIGHT);
         return Math.max(0, (int) Math.floor(price));
     }
 

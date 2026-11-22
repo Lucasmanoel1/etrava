@@ -491,6 +491,173 @@ class EconomyTest {
         assertThrows(etrava.sim.save.SaveGame.SaveException.class, () -> a.save(dir.resolve("x.etrava"), ""));
     }
 
+    // ---------------------------------------------------------------- R3-02: escassez, lugar, caravana
+
+    /** Cópia do content/ real mais {@code economia/} de teste e um {@code economy.yaml} com k do sal = 1,2. */
+    private static ContentDb mundoComRota(Path temp) throws Exception {
+        Path origem = Path.of(System.getProperty("etrava.content", "../content"));
+        Path copia = temp.resolve("content");
+        try (var walk = java.nio.file.Files.walk(origem)) {
+            for (Path p : (Iterable<Path>) walk::iterator) {
+                Path destino = copia.resolve(origem.relativize(p).toString());
+                if (java.nio.file.Files.isDirectory(p)) java.nio.file.Files.createDirectories(destino);
+                else {
+                    java.nio.file.Files.createDirectories(destino.getParent());
+                    java.nio.file.Files.copy(p, destino);
+                }
+            }
+        }
+        Path extra = Path.of(EconomyTest.class.getResource("/economia").toURI());
+        for (String f : List.of("world/routes/sal.yaml", "world/caravans/sal.yaml", "merchants/zz_sal.yaml")) {
+            java.nio.file.Files.createDirectories(copia.resolve(f).getParent());
+            java.nio.file.Files.copy(extra.resolve(f), copia.resolve(f));
+        }
+        java.nio.file.Files.writeString(copia.resolve("economy.yaml"), "scarcity: {sal: 1.2}\n");
+        return ContentDb.load(copia);
+    }
+
+    /** O preço de antes do R3-02: valor × regional × opinião × Comércio, sem escassez nem lugar. */
+    private static int compraAntiga(Simulation sim, MerchantDef m, ItemDef item) {
+        Economy eco = sim.economy();
+        double op = sim.stateWorld().opinion(m.npc()) * Economy.OPINION_WEIGHT;
+        return Math.max(1, (int) Math.round(item.value() * eco.regional(item) * (1 - op)
+                * (1 - eco.skill(Economy.COMMERCE) * Economy.COMMERCE_WEIGHT)));
+    }
+
+    private static int vendaAntiga(Simulation sim, MerchantDef m, ItemDef item) {
+        Economy eco = sim.economy();
+        double op = sim.stateWorld().opinion(m.npc()) * Economy.OPINION_WEIGHT;
+        return Math.max(0, (int) Math.floor(item.value() * eco.regional(item) * Economy.SELL_RATIO * (1 + op)
+                * (1 + eco.skill(Economy.COMMERCE) * Economy.COMMERCE_WEIGHT)));
+    }
+
+    @Test
+    void r302_comKZeroNenhumPrecoDoCapituloIMuda() {
+        Simulation sim = newSim(3);
+        sim.applyNow(List.of(new Effect.Arc("e2_sal", "subiu"))); // com a camada global mexida também
+        int n = 0;
+        for (MerchantDef m : content.merchants().values()) {
+            for (ItemDef item : content.items().values()) {
+                assertEquals(compraAntiga(sim, m, item), sim.economy().buyPrice(m, item), m.id() + "/" + item.id());
+                assertEquals(vendaAntiga(sim, m, item), sim.economy().sellPrice(m, item), m.id() + "/" + item.id());
+                n++;
+            }
+        }
+        System.out.println("R3-02: " + n + " pares (comerciante x item) com o mesmo preco de antes (k = 0)");
+        assertTrue(content.economy().scarcityMap().isEmpty());
+    }
+
+    @Test
+    void r302_kUmVirgulaDoisComEstoqueEmUmQuartoDaUmPrecoDeUmVirgulaNove(@TempDir Path temp) throws Exception {
+        ContentDb mundo = mundoComRota(temp);
+        Simulation sim = Simulation.newGame(mundo, 3, null);
+        MerchantDef posto = mundo.merchants().get("posto");
+        ItemDef unguento = mundo.items().get("unguento_sal"); // max 4: 1 de 4 = 25 %
+        MerchantState st = sim.stateWorld().merchants.get("posto");
+        st.stock.put("unguento_sal", 1);
+        assertEquals(1.9, sim.economy().escassez(posto, unguento), 1e-9);
+        assertEquals(compraAntiga(sim, posto, unguento) * 1.9, sim.economy().buyPrice(posto, unguento), 1.0);
+        st.stock.put("unguento_sal", 4);
+        assertEquals(1.0, sim.economy().escassez(posto, unguento), 1e-9);
+        st.stock.put("unguento_sal", 9); // sobra: piso de 0,85
+        assertEquals(0.85, sim.economy().escassez(posto, unguento), 1e-9);
+        st.stock.put("unguento_sal", 0);
+        assertEquals(2.2, sim.economy().escassez(posto, unguento), 1e-9);
+        ItemDef corda = mundo.items().get("corda"); // sem marca com k: nada muda
+        st.stock.put("corda", 0);
+        assertEquals(compraAntiga(sim, posto, corda), sim.economy().buyPrice(posto, corda));
+    }
+
+    @Test
+    void r302_idaEVoltaNuncaDaLucro(@TempDir Path temp) throws Exception {
+        ContentDb mundo = mundoComRota(temp);
+        Simulation sim = Simulation.newGame(mundo, 5, null);
+        int pares = 0;
+        for (MerchantDef m : mundo.merchants().values()) {
+            MerchantState st = sim.stateWorld().merchants.get(m.id());
+            for (MerchantDef.Entry e : m.stockList()) {
+                ItemDef item = mundo.items().get(e.item());
+                for (int qtd = 0; qtd <= e.max() + 2; qtd++) {
+                    st.stock.put(e.item(), qtd);
+                    int paga = sim.economy().buyPrice(m, item);
+                    st.stock.put(e.item(), Math.max(0, qtd - 1)); // o jogador levou um
+                    int volta = sim.economy().sellPrice(m, item);
+                    assertTrue(volta <= paga, m.id() + "/" + e.item() + " qtd " + qtd + ": comprou por " + paga
+                            + ", vendeu por " + volta);
+                    pares++;
+                }
+            }
+        }
+        System.out.println("R3-02: " + pares + " idas e voltas sem lucro");
+    }
+
+    @Test
+    void r302_camadaPorLugarMultiplicaSoOMercadoDoLugar(@TempDir Path temp) throws Exception {
+        ContentDb mundo = mundoComRota(temp);
+        Simulation sim = Simulation.newGame(mundo, 3, null);
+        MerchantDef taverna = mundo.merchants().get("taverna"), posto = mundo.merchants().get("posto");
+        String lugarTaverna = mundo.areaEntries().get(sim.stateWorld().npcs.get(taverna.npc()).areaId).location();
+        String lugarPosto = mundo.areaEntries().get(sim.stateWorld().npcs.get(posto.npc()).areaId).location();
+        ItemDef sal = mundo.items().get("sal_medicinal");
+        int antes = sim.economy().buyPrice(posto, sal);
+        sim.stateWorld().priceModsLugar.computeIfAbsent(lugarTaverna, k -> new java.util.TreeMap<>()).put("sal", 2.0);
+        assertEquals(2.0, sim.economy().modLugar(taverna, sal), 1e-9);
+        if (!lugarPosto.equals(lugarTaverna)) assertEquals(antes, sim.economy().buyPrice(posto, sal));
+    }
+
+    @Test
+    void r302_et04_duasCaravanasRoubadasDeixamOSalBaixoEOPrecoAlto(@TempDir Path temp) throws Exception {
+        ContentDb mundo = mundoComRota(temp);
+        MerchantDef zz = mundo.merchants().get("zz_sal");
+        ItemDef sal = mundo.items().get("sal_medicinal");
+        // O sal acaba na vila entre as chegadas (o povo compra tudo); cada chegada roubada traz de 20 a 60 % do max (5).
+        // Procura-se, entre as sementes, uma em que as duas primeiras chegadas foram roubadas e fortes (sem perda total).
+        for (long semente = 1; semente <= 600; semente++) {
+            Simulation sim = Simulation.newGame(mundo, semente, null);
+            var w = sim.stateWorld();
+            MerchantState st = w.merchants.get("zz_sal");
+            int cheio = compraAntiga(sim, zz, sal);
+            int[] depois = new int[2], precoDepois = new int[2];
+            int chegadas = 0, viagens = 0;
+            while (chegadas < 2 && w.clock.day() < 8) {
+                st.stock.put("sal_medicinal", 0);
+                sim.fastForward(w.clock.ticksPerHour());
+                var c = w.caravans.get("caravana_sal_teste");
+                if (c != null && c.viagens > viagens) {
+                    viagens = c.viagens;
+                    if (c.roubadas < viagens || c.fase.equals("perdida")) break; // chegou intacta ou perdida
+                    depois[chegadas] = st.qty("sal_medicinal");
+                    precoDepois[chegadas] = sim.economy().buyPrice(zz, sal);
+                    chegadas++;
+                }
+            }
+            if (chegadas == 2 && depois[1] <= 1) { // < 30 % de max 5
+                System.out.printf("R3-02 ET-04 (semente %d): sal %d/5 e %d/5 do max; preco %d e %d (cheio %d => %.2fx e %.2fx)%n",
+                        semente, depois[0], depois[1], precoDepois[0], precoDepois[1], cheio,
+                        (double) precoDepois[0] / cheio, (double) precoDepois[1] / cheio);
+                assertTrue(depois[1] < 0.3 * 5);
+                assertTrue(precoDepois[1] >= 1.6 * cheio, "preco " + precoDepois[1] + " contra " + cheio);
+                assertEquals(w.clock.day(), st.lastRestockDay);
+                return;
+            }
+        }
+        fail("nenhuma semente deu duas chegadas roubadas fortes");
+    }
+
+    @Test
+    void r302_supplyLocalRepoeEComCaravanaNaoRepoeNaMeiaNoite(@TempDir Path temp) throws Exception {
+        ContentDb mundo = mundoComRota(temp);
+        Simulation sim = Simulation.newGame(mundo, 3, null);
+        MerchantState st = sim.stateWorld().merchants.get("zz_sal");
+        st.stock.put("sal_medicinal", 0);
+        sim.stateWorld().merchants.get("posto").stock.put("sal_medicinal", 0);
+        st.lastRestockDay = -100; // já passou da hora de repor, se repusesse
+        sim.economy().daily();
+        assertEquals(0, st.qty("sal_medicinal"), "comerciante de caravana nao repoe");
+        sim.fastForward(hours(sim, 24 * 4));
+        assertEquals(5, sim.stateWorld().merchants.get("posto").qty("sal_medicinal"), "supply local repoe como antes");
+    }
+
     // ---------------------------------------------------------------- validador
 
     @Test

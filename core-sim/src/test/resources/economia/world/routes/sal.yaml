@@ -1,0 +1,6 @@
+# Rota só de teste do R3-02 (EconomyTest): um trecho de 1 h.
+- id: rota_sal
+  name: A rota do sal de teste
+  legs:
+    - {from: estrada/saida_leste, to: estrada/saida_oeste, hours: 1}
+  backwards: true
