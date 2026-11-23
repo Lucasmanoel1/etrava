@@ -129,7 +129,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-08 | Calibragem | feito | orquestrador | 4 rodadas; média de vitória das lutas de gente 70,8 % (D-158 §5); `lutas` lê a ficha do conteúdo; testes de grupo acrescentam a ficha de teste |
 | R5-01a | A escória mais calma | feito | etrava-arte | `escala` 0,125 → 0,25, `k` 1,1 → 0,7; VT-03 brasa_rua 32/32; antes × depois em `docs/capturas/r5/escoria_antes_depois.png` |
 | R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
-| R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | em andamento | etrava-arte | onda 1 |
+| R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | feito | etrava-arte | VT-07 ok; portão `blocks: false` → colisão dos pilares no mapa (R5-13, centros a ±2,55 m, 0,9 × 1,2); luz do forno 7 → 10 quase não se nota: rever de perto no R5-17 (intensidade) |
 | R5-05 | Gente I | em andamento | etrava-arte | onda 1 |
 | R5-03 | Fornos mortos, casca, paliçada | livre | etrava-arte | depois do R5-02 |
 | R5-04 | Objetos de forno e de escória | livre | etrava-arte |  |
