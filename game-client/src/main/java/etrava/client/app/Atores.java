@@ -69,7 +69,12 @@ public final class Atores {
                 jogador.fim = null;
             }
         }
-        for (int i = 0; i < v.actors().size(); i++) fill(draws.get(i + 1), v.actors().get(i), alpha);
+        for (int i = 0; i < v.actors().size(); i++) {
+            ActorDraw d = draws.get(i + 1);
+            fill(d, v.actors().get(i), alpha);
+            if (v.party().contains(d.id)) aliadoEmLuta(d, v.allyState(d.id));
+            else caidoDesde.remove(d.id);
+        }
         int base = 1 + v.actors().size();
         for (int i = 0; i < v.enemies().size(); i++) {
             ActorDraw d = draws.get(base + i);
@@ -91,6 +96,39 @@ public final class Atores {
             ActorDraw d = (ActorDraw) c[0];
             d.unicaT = (float) c[1] / etrava.client.app.Apresentador.QUEDA;
             draws.add(d);
+        }
+    }
+
+    /** R4-07: a folha de luta do papel do aliado (golpe, dano, cair, caído): o papel saqueador do V3. */
+    private static final String FOLHA_DE_LUTA = "personagem.saqueador";
+    private static final String[] GOLPES = {"golpe_corte", "bote", "golpe", "golpe_estocada", "golpe_pesado"};
+    /** Por aliado caído: segundos desde que caiu (para a animação de queda). */
+    private final java.util.Map<String, Float> caidoDesde = new java.util.HashMap<>();
+
+    /**
+     * R4-07: o aliado luta como um ator qualquer. Golpe, dano e queda vêm da folha do papel dele
+     * (saqueador) quando a folha do próprio NPC não tem a animação; escolhido pelo papel, nunca pelo id.
+     */
+    private void aliadoEmLuta(ActorDraw d, String estado) {
+        var propria = ctx.assets.sheet(d.sprite);
+        boolean caido = "caido".equals(estado) || "morto".equals(estado);
+        if (caido) {
+            float t = caidoDesde.merge(d.id, Gdx.graphics.getDeltaTime(), Float::sum);
+            d.unica = "cair";
+            d.fim = "caido";
+            d.unicaT = t / Apresentador.QUEDA;
+            d.attack = -1f;
+            d.moving = false;
+            if (propria == null || !propria.has("cair")) d.sprite = FOLHA_DE_LUTA;
+            return;
+        }
+        caidoDesde.remove(d.id);
+        if (d.attack >= 0) {
+            boolean tem = false;
+            if (propria != null) for (String g : GOLPES) tem |= propria.has(g);
+            if (!tem) d.sprite = FOLHA_DE_LUTA;
+        } else if (d.dano > 0 && (propria == null || !propria.has("dano"))) {
+            d.sprite = FOLHA_DE_LUTA;
         }
     }
 
