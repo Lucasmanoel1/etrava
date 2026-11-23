@@ -1,0 +1,25 @@
+# O portão da paliçada de Brasa-Velha (R5-02). Pegada 6 × 1,5 m (content/props/ferrugem_cidade.yaml), altura 5 m.
+# Dois pilares de tijolo (0,9 × 1,2 m) com a travessa de trilho atravessando; o vão entre eles tem 4,2 m
+# (passa gente e carroça: a colisão do jogo é só dos pilares, no mapa). A folha de chapa está aberta,
+# presa no pilar oeste e girada 40° para o norte (de frente para a câmera), de modo que sobram ~3 m livres.
+# Um lampião no pilar oeste, acima da folha, voltado para o vão. Sem corpo nem porta (VT-07: sem_porta). Campos: ferrugem_cidade/predio.py (`portao`).
+tipo: predio
+id: bv_portao
+manifesto: {id: prop.bv_portao}
+quadro: [660, 480]
+ancora: [310, 340]
+semente: 91
+largura: 6.0
+profundidade: 1.5
+sem_porta: true
+fuligem: 0.5
+portao:
+  pilar: 0.9
+  pilar_prof: 1.2
+  pilar_alto: 4.75
+  travessa: 4.05
+  folha: 1.6
+  abertura: 40
+  dobradica_y: -0.35
+  lampiao: 3.6
+pixelizador: {ambiente: 0.30, difusa: 0.52}

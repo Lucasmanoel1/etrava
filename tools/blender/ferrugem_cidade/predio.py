@@ -44,6 +44,13 @@ Campos da ficha (além de largura, profundidade, quadro, âncora, aberturas e va
   galpao      (R2-02b) troca o corpo de tijolo por um galpão aberto: a fundição velha ao norte e a
               oeste, esteios de trilho ao sul e a leste, telhado de chapa de uma água e o forno com
               a boca acesa virada para o sul. Ver `_galpao`.
+  portao      (R5-02) troca o corpo por um portão de paliçada: dois pilares de tijolo, travessa de trilho,
+              folha de chapa aberta, lampião no pilar. Sem corpo nem porta (`sem_porta: true`). Ver `_portao`.
+  acrescimos (R5-02, além dos de cima):
+                {tipo: balcao, de, ate, prof, altura, telheiro}: balcão de cobrança na face S, tampo de pedra,
+                    cofre de ferro, telheiro de chapa em dois postes de trilho
+                {tipo: tabua_contas, de, ate, z0, z1}: tábua de contas na parede (riscos de linho)
+                {tipo: sino, pos, altura}: sino de ferro num braço na empena sul
   folhas      numa porta (aberturas): 2 = porta larga de armazém, duas folhas com ferragem em X
 """
 import math
@@ -1058,7 +1065,8 @@ def _forno_morto(p):
 
 def _usa_extras(p):
     tipos = {a.get("tipo") for a in _lista(p.get("acrescimos"))}
-    return bool(p.get("galpao") or tipos & {"sacada", "cadinho", "lanterna", "sacos", "painel", "bandeira"})
+    return bool(p.get("galpao") or tipos & {"sacada", "cadinho", "lanterna", "sacos", "painel", "bandeira",
+                                            "balcao", "tabua_contas", "sino"})
 
 
 def _materiais_extra(M):
@@ -1378,6 +1386,202 @@ def _bandeira(a, bx0, bx1, by0, by1, M):
         bm, P, [(pos - h, zm), (pos, zm + h * 1.2), (pos + h, zm), (pos, zm - h * 1.2)], nn + 0.04), M["marca"])
 
 
+# ----------------------------------------------------------------------------- R5-02: portão, balcão, sino
+
+def _pilar_portao(nome, x0, x1, y0, y1, alto, M):
+    """Pilar de tijolo do portão: base de pedra, fuste, cornija escura e capa. Devolve as faces (S e E)
+    para as fiadas recozidas."""
+    _objeto_de(nome + "_base", lambda bm: _bm_caixa(bm, x0 - 0.05, x1 + 0.05, y0 - 0.05, y1 + 0.05, 0.0, 0.32),
+               M["base"])
+    _objeto_de(nome, lambda bm: _bm_caixa(bm, x0, x1, y0, y1, 0.32, alto), M["tijolo"])
+    _objeto_de(nome + "_cornija", lambda bm: _bm_caixa(bm, x0 - 0.07, x1 + 0.07, y0 - 0.07, y1 + 0.07, alto - 0.22,
+                                                       alto - 0.04), M["arco"])
+    _objeto_de(nome + "_capa", lambda bm: _bm_caixa(bm, x0 - 0.12, x1 + 0.12, y0 - 0.12, y1 + 0.12, alto - 0.04,
+                                                    alto + 0.2), M["peitoril"])
+    S = _sistema("S", x0, x1, y0, y1)
+    E = _sistema("E", x0, x1, y0, y1)
+    return [(S, 0.0, x1 - x0, 0.0, lambda u: alto - 0.2), (E, 0.0, y1 - y0, 0.0, lambda u: alto - 0.2)]
+
+
+def _portao(p, M, rng):
+    """O portão da paliçada (R5-02): pilares de tijolo dos dois lados do vão, travessa de trilho
+    atravessando os dois, folha de chapa aberta numa dobradiça do pilar oeste (girada para o norte,
+    de frente para a câmera) e um lampião no mesmo pilar, para dentro do vão. A colisão do jogo fica só nos pilares (o mapa); o vão passa gente e carroça."""
+    g = p["portao"]
+    w, d = p["largura"], p["profundidade"]
+    pw, pd, alto = g.get("pilar", 0.9), g.get("pilar_prof", 1.2), g.get("pilar_alto", 4.75)
+    hx = w / 2
+    fuligem = p.get("fuligem", 0.5)
+    faces = []
+    pil = {}
+    for lado, (x0, x1) in (("o", (-hx, -hx + pw)), ("l", (hx - pw, hx))):
+        faces += _pilar_portao("pilar_" + lado, x0, x1, -pd / 2, pd / 2, alto, M)
+        pil[lado] = (x0, x1)
+    _recozidos("pilares_recozidos", faces, 16 + 36 * fuligem, M, rng, fuligem)
+    # travessa de trilho: patim, alma e boleto, entrando nos pilares; braçadeiras de ferro nas pontas
+    zt = g.get("travessa", 4.05)
+    xa, xb = -hx - 0.08, hx + 0.08
+
+    def trilho(bm):
+        _bm_caixa(bm, xa, xb, -0.15, 0.15, zt, zt + 0.07)
+        _bm_caixa(bm, xa, xb, -0.05, 0.05, zt + 0.07, zt + 0.36)
+        _bm_caixa(bm, xa, xb, -0.1, 0.1, zt + 0.36, zt + 0.46)
+    _objeto_de("travessa_trilho", trilho, M["trilho"])
+
+    def bracadeiras(bm):
+        for xi in (-hx + 0.12, -hx + pw - 0.12, hx - pw + 0.12, hx - 0.12):
+            _bm_caixa(bm, xi - 0.05, xi + 0.05, -0.2, 0.2, zt - 0.05, zt + 0.5)
+    _objeto_de("travessa_bracadeiras", bracadeiras, M["ferro"])
+    # a folha aberta: dobradiça no pilar oeste, girada `abertura` graus para o sul a partir do vão
+    ang = math.radians(g.get("abertura", 40.0))
+    larg = g.get("folha", 1.6)
+    hx0, hy0 = pil["o"][1], g.get("dobradica_y", -0.35)
+    ca, sa = math.cos(ang), math.sin(ang)
+
+    def F(u, n, z):
+        return Vector((hx0 + u * ca - n * sa, hy0 + u * sa + n * ca, z))
+    za, zb = 0.14, g.get("folha_alto", 3.3)
+    for nome, z0, z1 in (("folha_chapa_a", za + 0.12, 1.2), ("folha_chapa_b", 1.2, 2.25),
+                         ("folha_chapa_c", 2.25, zb - 0.12)):
+        _objeto_de(nome, lambda bm, z0=z0, z1=z1: _caixa_local(bm, F, 0.1, larg - 0.1, -0.025, 0.025, z0 + 0.01,
+                                                               z1 - 0.01), _chapa_material(M, rng, 0.8))
+
+    def quadro(bm):
+        for u0, u1 in ((0.0, 0.1), (larg - 0.1, larg)):
+            _caixa_local(bm, F, u0, u1, -0.05, 0.05, za, zb)
+        for z in (za, 1.15, 2.2, zb - 0.12):
+            _caixa_local(bm, F, 0.0, larg, -0.05, 0.05, z, z + 0.12)
+        _diagonal(bm, F(0.1, 0.06, za + 0.12), F(larg - 0.1, 0.06, zb - 0.12), 0.08)
+    _objeto_de("folha_quadro", quadro, M["trilho"])
+    _objeto_de("folha_dobradicas", lambda bm: [_caixa_local(bm, F, -0.1, 0.22, -0.045, 0.045, z, z + 0.1)
+                                               for z in (0.5, 1.7, 2.9)], M["ferro"])
+    exs = [F(u, n, 0).x for u in (0.0, larg) for n in (-0.05, 0.05)]
+    eys = [F(u, n, 0).y for u in (0.0, larg) for n in (-0.05, 0.05)]
+    _conferir_pegada("a folha do portão", (min(exs), max(exs), min(eys), max(eys)), w, d)
+    # lampião no pilar oeste, na face voltada para o vão (leste), acima da folha, dentro da pegada
+    x0, x1 = pil["o"]
+    v = _lanterna({"face": "E", "pos": pd - 0.25, "altura": g.get("lampiao", 3.6)}, x0, x1, -pd / 2, pd / 2, M)
+    _conferir_pegada("o lampião do portão", (v.x, v.x, v.y, v.y), w, d)
+    return {"luz0": [round(v.x, 3), round(-v.y, 3), round(v.z, 3)]}
+
+
+def _cunha(bm, P, u0, u1, n0, n1, z_n0, z_n1, esp):
+    """Laje inclinada: o topo vai de z_n0 (em n0) a z_n1 (em n1), com espessura `esp`."""
+    pts = ((u0, n0, z_n0), (u1, n0, z_n0), (u1, n1, z_n1), (u0, n1, z_n1))
+    topo = [bm.verts.new(P(u, n, z)) for u, n, z in pts]
+    base = [bm.verts.new(P(u, n, z - esp)) for u, n, z in pts]
+    bm.faces.new(topo)
+    bm.faces.new(list(reversed(base)))
+    for i in range(4):
+        j = (i + 1) % 4
+        bm.faces.new([topo[i], topo[j], base[j], base[i]])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+
+def _balcao(a, bx0, bx1, by0, by1, M, rng, ferrugem):
+    """Balcão de cobrança na face sul: massa de tábuas com ripas, tampo de pedra que sobra para a rua,
+    o cofre de ferro em cima e o telheiro de chapa (placas de idades diferentes) em dois postes de trilho."""
+    P = _sistema("S", bx0, bx1, by0, by1)
+    de, ate, prof = a["de"], a["ate"], a.get("prof", 0.8)
+    h = a.get("altura", 1.05)
+    _objeto_de("balcao_massa", lambda bm: _caixa_local(bm, P, de, ate, 0.0, prof - 0.06, 0.0, h - 0.1), M["tabua"])
+
+    def ripas(bm):
+        n = int(round((ate - de) / 0.5))
+        for i in range(n + 1):
+            u = de + (ate - de - 0.08) * i / n
+            _caixa_local(bm, P, u, u + 0.08, prof - 0.08, prof, 0.05, h - 0.1)
+        _caixa_local(bm, P, de, ate, prof - 0.08, prof, 0.05, 0.14)
+    _objeto_de("balcao_ripas", ripas, M["caixilho"])
+    _objeto_de("balcao_tampo", lambda bm: _caixa_local(bm, P, de - 0.05, ate + 0.05, 0.0, prof + 0.1, h - 0.1, h),
+               M["peitoril"])
+    uc = de + (ate - de) * 0.72
+    _objeto_de("balcao_cofre", lambda bm: (
+        _caixa_local(bm, P, uc, uc + 0.46, 0.18, 0.5, h, h + 0.3),
+        _caixa_local(bm, P, uc - 0.02, uc + 0.48, 0.16, 0.52, h + 0.3, h + 0.35)), M["ferro"])
+    tel = a.get("telheiro", {})
+    zb, zf = tel.get("alto", 2.95), tel.get("baixo", 2.5)
+    nf = prof + tel.get("avanco", 0.2)
+    up = (de - 0.08, ate + 0.08)
+
+    def postes(bm):   # trilho em pé: alma, patim fino e base
+        for u in (de + 0.05, ate - 0.05):
+            _caixa_local(bm, P, u - 0.04, u + 0.04, nf - 0.1, nf + 0.1, 0.0, zf - 0.04)
+            _caixa_local(bm, P, u - 0.11, u + 0.11, nf - 0.035, nf + 0.035, 0.0, zf - 0.04)
+            _caixa_local(bm, P, u - 0.19, u + 0.19, nf - 0.19, nf + 0.19, 0.0, 0.1)
+    _objeto_de("telheiro_postes", postes, M["trilho"])
+
+    def viga(bm):
+        _caixa_local(bm, P, up[0] - 0.05, up[1] + 0.05, nf - 0.07, nf + 0.07, zf - 0.28, zf - 0.04)
+        for u in (de + 0.05, ate - 0.05):   # escoras diagonais até a parede
+            _diagonal(bm, P(u, nf, zf - 0.28), P(u, 0.02, zb - 0.35), 0.07)
+    _objeto_de("telheiro_viga", viga, M["ferro"])
+    n = max(2, int(round((up[1] - up[0]) / 0.9)))
+    for i in range(n):
+        u0 = up[0] + (up[1] - up[0]) * i / n
+        u1 = up[0] + (up[1] - up[0]) * (i + 1) / n
+        _objeto_de("telheiro_chapa%d" % i, lambda bm, u0=u0, u1=u1: _cunha(bm, P, u0 + 0.01, u1 - 0.01, -0.02, nf + 0.1,
+                                                                            zb, zf - 0.02, 0.07),
+                   _chapa_material(M, rng, ferrugem))
+    xs = (P(de - 0.1, 0, 0).x, P(ate + 0.1, 0, 0).x)
+    return (min(xs), max(xs), by0 - nf - 0.1, by0)
+
+
+def _tabua_contas(a, bx0, bx1, by0, by1, M):
+    """A tábua de contas na parede: moldura de madeira escura, tábuas e fileiras de riscos de linho
+    (cinco em cinco, o quinto corta os quatro)."""
+    P = _sistema("S", bx0, bx1, by0, by1)
+    de, ate, z0, z1 = a["de"], a["ate"], a["z0"], a["z1"]
+    _objeto_de("contas_moldura", lambda bm: (
+        _caixa_local(bm, P, de - 0.07, ate + 0.07, 0.0, 0.07, z1, z1 + 0.07),
+        _caixa_local(bm, P, de - 0.07, ate + 0.07, 0.0, 0.07, z0 - 0.07, z0),
+        _caixa_local(bm, P, de - 0.07, de, 0.0, 0.07, z0, z1),
+        _caixa_local(bm, P, ate, ate + 0.07, 0.0, 0.07, z0, z1)), M["caixilho"])
+    _objeto_de("contas_tabuas", lambda bm: _caixa_local(bm, P, de, ate, 0.0, 0.05, z0, z1), M["tabua"])
+    linhas = 4
+    pas = (z1 - z0) / (linhas + 0.6)
+
+    def riscos(bm):
+        for r in range(linhas):
+            zc = z1 - pas * (r + 0.8)
+            _caixa_local(bm, P, de + 0.1, ate - 0.1, 0.05, 0.062, zc - pas * 0.36, zc - pas * 0.36 + 0.025)
+            u = de + 0.14
+            k = 0
+            while u < ate - 0.2:
+                if k % 5 == 4:
+                    _caixa_local(bm, P, u - 0.26, u + 0.02, 0.05, 0.065, zc - 0.015, zc + 0.015)
+                else:
+                    _caixa_local(bm, P, u, u + 0.025, 0.05, 0.065, zc - pas * 0.3, zc + pas * 0.3)
+                u += 0.07 if k % 5 != 4 else 0.12
+                k += 1
+    _objeto_de("contas_riscos", riscos, M["marca"])
+
+
+def _sino(a, bx0, bx1, by0, by1, M):
+    """Sino de ferro na empena sul: mísula de tijolo, braço de ferro com escora e o sino pendurado."""
+    P = _sistema("S", bx0, bx1, by0, by1)
+    pos, z = a["pos"], a.get("altura", 6.5)
+    nb = 0.55
+    _objeto_de("sino_misula", lambda bm: (
+        _caixa_local(bm, P, pos - 0.25, pos + 0.25, 0.0, 0.2, z - 0.55, z - 0.35),
+        _caixa_local(bm, P, pos - 0.18, pos + 0.18, 0.0, 0.14, z - 0.35, z - 0.2)), M["arco"])
+    _objeto_de("sino_braco", lambda bm: (
+        _caixa_local(bm, P, pos - 0.06, pos + 0.06, 0.0, nb + 0.12, z, z + 0.1),
+        _diagonal(bm, P(pos, 0.02, z - 0.22), P(pos, nb, z + 0.02), 0.07),
+        _caixa_local(bm, P, pos - 0.1, pos + 0.1, nb - 0.05, nb + 0.12, z - 0.02, z + 0.12)), M["ferro"])
+
+    def corpo(bm):
+        res = bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.36, radius2=0.14, depth=0.55)
+        c = P(pos, nb, z - 0.42)
+        for v in res["verts"]:
+            v.co = c + v.co
+    _objeto_de("sino_corpo", corpo, M["ferro"], suave=True)
+    _objeto_de("sino_badalo", lambda bm: _caixa_local(bm, P, pos - 0.04, pos + 0.04, nb - 0.04, nb + 0.04,
+                                                       z - 0.82, z - 0.55), M["ferro"])
+    xs = (P(pos - 0.4, 0, 0).x, P(pos + 0.4, 0, 0).x)
+    return (min(xs), max(xs), by0 - nb - 0.4, by0)
+
+
 # ----------------------------------------------------------------------------- construção
 
 def _lista(x):
@@ -1419,6 +1623,9 @@ def construir(p):
     if _usa_extras(p):
         _materiais_extra(M)
     mundo = {}
+
+    if p.get("portao"):   # R5-02: o portão da paliçada (sem corpo)
+        return _portao(p, M, rng)
 
     if p.get("galpao"):   # R2-02b: o forno de todos, galpão aberto (sem corpo de tijolo)
         g = p["galpao"]
@@ -1539,6 +1746,13 @@ def construir(p):
         elif tipo == "bandeira":
             _bandeira(a, bx0, bx1, by0, by1, M)
             continue
+        elif tipo == "balcao":
+            ext = _balcao(a, bx0, bx1, by0, by1, M, rng, ferrugem)
+        elif tipo == "tabua_contas":
+            _tabua_contas(a, bx0, bx1, by0, by1, M)
+            continue
+        elif tipo == "sino":
+            ext = _sino(a, bx0, bx1, by0, by1, M)
         else:
             raise RuntimeError("acréscimo desconhecido: " + tipo)
         _conferir_pegada("o acréscimo (%s)" % tipo, ext, w, d)
