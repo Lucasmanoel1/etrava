@@ -3291,6 +3291,36 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_casca_parede"
+  type: "sprite"
+  file: "arte/construcoes/bv_casca_parede_a.png"
+  variants:
+  - "arte/construcoes/bv_casca_parede_a.png"
+  - "arte/construcoes/bv_casca_parede_b.png"
+  - "arte/construcoes/bv_casca_parede_c.png"
+  anchor:
+  - 78.0
+  - 237.0
+  meta: "arte/construcoes/bv_casca_parede_a.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_casca_parede_y"
+  type: "sprite"
+  file: "arte/construcoes/bv_casca_parede_y_a.png"
+  variants:
+  - "arte/construcoes/bv_casca_parede_y_a.png"
+  - "arte/construcoes/bv_casca_parede_y_b.png"
+  - "arte/construcoes/bv_casca_parede_y_c.png"
+  anchor:
+  - 78.0
+  - 234.0
+  meta: "arte/construcoes/bv_casca_parede_y_a.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede_y.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_entreposto"
   type: "sprite"
   file: "arte/construcoes/bv_entreposto.png"

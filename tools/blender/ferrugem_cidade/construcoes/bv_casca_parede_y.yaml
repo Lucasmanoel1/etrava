@@ -1,0 +1,38 @@
+# A casca da fundição morta correndo no eixo y do mapa (R5-03), a irmã de `bv_casca_parede`: mesmas variantes, mesmo desenho,
+# pegada 0,8 × 4 m (content/props/ferrugem_cidade.yaml). Ver bv_casca_parede.yaml. Campos: ferrugem_cidade/predio.py (`_casca`).
+tipo: predio
+sem_porta: true
+id: bv_casca_parede_y
+manifesto: {id: prop.bv_casca_parede_y}
+quadro: [340, 320]
+ancora: [170, 268]
+largura: 0.8
+profundidade: 4.0
+casca: true
+eixo: y
+fuligem: 0.7
+variantes:
+  - nome: a
+    semente: 61
+    forma: a
+    ponta: 7.0
+    meio: 5.8
+    mato: 16
+    arco: {pos: 2.0, meia: 0.4, peitoril: 4.3, arranque: 4.9}
+  - nome: b
+    semente: 62
+    forma: b
+    ponta: 6.4
+    meio: 5.2
+    mato: 16
+    arco: {pos: 2.0, meia: 0.85, peitoril: 1.6, arranque: 3.3}
+  - nome: c
+    semente: 63
+    forma: c
+    ponta: 4.2
+    meio: 3.4
+    fundo: 1.1
+    falha: [1.0, 3.0]
+    friso: 2.6
+    mato: 16
+pixelizador: {ambiente: 0.30, difusa: 0.52}

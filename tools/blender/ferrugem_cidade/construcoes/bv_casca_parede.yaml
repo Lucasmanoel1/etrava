@@ -1,0 +1,44 @@
+# A casca da fundição morta de Brasa-Velha (R5-03): trecho de parede de tijolo em ruína, 4 m, correndo no eixo x
+# do mapa (o eixo y é `bv_casca_parede_y`). Pegada 4 × 0,8 m (content/props/ferrugem_cidade.yaml). Topo quebrado
+# em degraus, fuligem e mato na base. As três variantes têm as pontas (pilastras de 0,3 m) na mesma posição e
+# espessura, para encaixar ponta com ponta a cada 4 m:
+#   a: inteira, ~7 m, com uma janela de arco alto
+#   b: com um vão grande de arco (janela até o alto), ~6,4 m
+#   c: quebrada, baixa (~4,2 m nas pontas, caída no meio)
+# Colisão (`blocks`) na pegada inteira. Campos: ferrugem_cidade/predio.py (`_casca`).
+tipo: predio
+sem_porta: true
+id: bv_casca_parede
+manifesto: {id: prop.bv_casca_parede}
+quadro: [340, 320]
+ancora: [170, 268]
+largura: 4.0
+profundidade: 0.8
+casca: true
+eixo: x
+fuligem: 0.7
+variantes:
+  - nome: a
+    semente: 61
+    forma: a
+    ponta: 7.0
+    meio: 5.8
+    mato: 16
+    arco: {pos: 2.0, meia: 0.4, peitoril: 4.3, arranque: 4.9}
+  - nome: b
+    semente: 62
+    forma: b
+    ponta: 6.4
+    meio: 5.2
+    mato: 16
+    arco: {pos: 2.0, meia: 0.85, peitoril: 1.6, arranque: 3.3}
+  - nome: c
+    semente: 63
+    forma: c
+    ponta: 4.2
+    meio: 3.4
+    fundo: 1.1
+    falha: [1.0, 3.0]
+    friso: 2.6
+    mato: 16
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -1114,7 +1114,7 @@ def _numero_pintado(numero, pol, R0, ang, z0, M):
     _objeto_de("forno_numero", traco, M["numero"])
 
 
-def _colunas(P, comp, n0, n1, perfil, vazios=None, passo=0.2, ruido=None, rng=None):
+def _colunas(P, comp, n0, n1, perfil, vazios=None, passo=0.2, ruido=None, rng=None, recuo=0.0):
     """Construtor (bm) de uma parede de tijolo em colunas de `passo` m, no sistema P (u ao longo, n para a
     câmera); `perfil(u)` dá o topo; `vazios(u)` lista (za, zb) de vãos. Topo arredondado à fiada."""
     def construir(bm):
@@ -1127,25 +1127,26 @@ def _colunas(P, comp, n0, n1, perfil, vazios=None, passo=0.2, ruido=None, rng=No
                 h += rng.choice((-1, 0, 0, 1)) * CURSO * ruido
             h = max(0.3, round(h / CURSO) * CURSO)
             z = 0.0
+            nf = n1 - (recuo if 0.3 < um < comp - 0.3 else 0.0)   # o miolo recua; as pilastras das pontas, não
             for va, vb in sorted(vazios(um) if vazios else []):
                 if va > z:
-                    _caixa_local(bm, P, u0, u1, n0, n1, z, min(va, h))
+                    _caixa_local(bm, P, u0, u1, n0, nf, z, min(va, h))
                 z = max(z, vb)
             if h > z + 0.05:
-                _caixa_local(bm, P, u0, u1, n0, n1, z, h)
+                _caixa_local(bm, P, u0, u1, n0, nf, z, h)
     return construir
 
 
-def _mato(nome, P, comp, n0, n1, M, rng, qtd, alt):
+def _mato(nome, P, comp, n0, n1, M, rng, qtd, alt, u_ini=0.0):
     """Tufos de mato na base: feixes de lâminas finas inclinadas."""
     def construir(bm):
         for _ in range(qtd):
-            u = rng.uniform(0.08, comp - 0.08)
+            u = u_ini + rng.uniform(0.08, comp - 0.08)
             n = rng.uniform(n0, n1)
             for _k in range(rng.choice((3, 4, 5))):
                 h = rng.uniform(alt * 0.5, alt)
-                du, dn = rng.uniform(-0.1, 0.1), rng.uniform(-0.04, 0.04)
-                _diagonal(bm, P(u + rng.uniform(-0.05, 0.05), n, 0.02), P(u + du, n + dn, h), 0.04)
+                du, dn = rng.uniform(-0.12, 0.12), rng.uniform(-0.05, 0.0)
+                _diagonal(bm, P(u + rng.uniform(-0.05, 0.05), n, 0.02), P(u + du, n + dn, h), 0.1)
     _objeto_de(nome, construir, M["mato"])
 
 
@@ -1188,7 +1189,7 @@ def _casca(p, M, rng):
                 topo = arco["arranque"] + math.sqrt(max(0.0, arco["meia"] ** 2 - dx * dx)) * 0.95
                 v.append((arco["peitoril"], topo))
         return v
-    _objeto_de("casca_tijolo", _colunas(P, comp, -esp, 0.0, perfil, vazios, 0.2, 1.0, rng), M["ruina"])
+    _objeto_de("casca_tijolo", _colunas(P, comp, -esp, 0.0, perfil, vazios, 0.2, 1.0, rng, recuo=0.14), M["ruina"])
     _objeto_de("casca_base", lambda bm: _caixa_local(bm, P, 0.0, comp, -esp, 0.0, 0.0, 0.3), M["base"])
 
     def detalhes(bm):
@@ -1216,7 +1217,7 @@ def _casca(p, M, rng):
             nn = rng.uniform(-esp, -esp + 0.0)
             _caixa_local(bm, P, u, u + rng.choice((0.12, 0.24)), nn, nn + 0.12, 0.0, rng.choice((1, 1, 2, 3)) * CURSO)
     _objeto_de("casca_entulho", entulho, M["ruina"])
-    _mato("casca_mato", P, comp, -0.3, -0.05, M, rng, p.get("mato", 9), 0.5)
+    _mato("casca_mato", P, comp - 0.6, -0.12, -0.03, M, rng, p.get("mato", 9), 0.8, 0.3)
     _conferir_pegada("a casca", ext, p["largura"], p["profundidade"])
     return {}
 
