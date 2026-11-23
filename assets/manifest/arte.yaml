@@ -2562,10 +2562,10 @@
   meta: "arte/personagens/mina.json"
   frame:
   - 64
-  - 68
+  - 72
   anchor:
   - 32.0
-  - 62.0
+  - 67.0
   directions: 8
   animations:
     parado:
@@ -2576,7 +2576,7 @@
       start: 8
       frames: 8
       fps: 8.5
-      stride: 1.0006
+      stride: 0.9759
     sentar:
       start: 16
       frames: 3
@@ -2585,12 +2585,8 @@
       start: 19
       frames: 4
       fps: 3.0
-    trabalhar_bancada:
-      start: 23
-      frames: 8
-      fps: 7.0
     conversar:
-      start: 31
+      start: 23
       frames: 6
       fps: 5.0
   role: "comum"

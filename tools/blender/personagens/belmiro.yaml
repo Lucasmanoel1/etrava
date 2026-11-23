@@ -18,10 +18,12 @@ corpo: {altura: 1.66, corpo: magro, idade: velho, postura: curvada, cabeca: 1.15
 cores: {pele: pele_clara}
 roupa:
   - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
-  - {peca: colete, rampa: tecido_marrom}
-  - {peca: calca, rampa: quase_preto}
+  - {peca: colete, rampa: quase_preto}
+  - {peca: calca, rampa: tecido_marrom}
   - {peca: botas, rampa: couro, altura: 0.18}
   - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
   - {peca: barba, rampa: cabelo_grisalho, estilo: por_fazer}
-  - {peca: bolsa, rampa: couro}
+  - {peca: bolsa, rampa: terra_seca}
+  - {peca: alca, rampa: terra_seca}
+  - {peca: bolsa_oficio, rampa: terra_seca}
 ferramenta: {mao_d: bengala}

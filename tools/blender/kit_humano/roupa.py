@@ -311,6 +311,15 @@ def _mat_linho():
     return materiais.material("tubo_tampa", "linho", k=0.1)
 
 
+def bolsa_oficio(c, r, mat):
+    """R5-05: bolsa de ofício grande, caída no quadril direito (lado da câmera), com aba; some menos que `bolsa`."""
+    k = c.k
+    L = c.largo_quadril
+    _caixa("bolsa_oficio", (0.13 * k, 0.07 * k, 0.17 * k), (0.01 * k, -0.17 * k * L, -0.05 * k), mat, c.j["quadril"], sub=0)
+    _caixa("bolsa_oficio_aba", (0.14 * k, 0.075 * k, 0.05 * k), (0.01 * k, -0.17 * k * L, 0.045 * k),
+           _mat_linho(), c.j["quadril"], sub=0)
+
+
 def ervas(c, r, mat):
     k = c.k
     for i, (x, y) in enumerate(((0.12, 0.10), (0.13, -0.06), (0.06, 0.15))):
@@ -467,5 +476,5 @@ PECAS = {
     "bandana": (bandana, "tecido_vermelho"), "lenco_cabeca": (lenco_cabeca, "linho"),
     "faixa_testa": (faixa_testa, "la_crua"), "lenco_pescoco": (lenco_pescoco, "tecido_vermelho"),
     "cachecol": (cachecol, "la_crua"), "lenco_rosto": (lenco_rosto, "quase_preto"), "corda": (corda, "palha"),
-    "ervas": (ervas, "folha_conifera"), "tubo_mapas": (tubo_mapas, "couro"),
+    "ervas": (ervas, "folha_conifera"), "tubo_mapas": (tubo_mapas, "couro"), "bolsa_oficio": (bolsa_oficio, "terra_seca"),
 }
