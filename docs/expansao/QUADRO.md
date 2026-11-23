@@ -131,8 +131,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
 | R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | feito | etrava-arte | VT-07 ok; portão `blocks: false` → colisão dos pilares no mapa (R5-13, centros a ±2,55 m, 0,9 × 1,2); luz do forno 7 → 10 quase não se nota: rever de perto no R5-17 (intensidade) |
 | R5-05 | Gente I | voltou | etrava-arte | Rede, Teodoro, Quirino ok; voltou 1×: Mina igual à Dalva (lenço lê como cabelo ruivo), bolsa do Belmiro invisível |
-| R5-03 | Fornos mortos, casca, paliçada | voltou | etrava-arte | casca e fornos ok (variantes `_y` para o outro eixo); voltou 1×: paliçada vermelho-tijolo, pede ferro escuro e chapa cinza |
-| R5-04 | Objetos de forno e de escória | livre | etrava-arte |  |
+| R5-03 | Fornos mortos, casca, paliçada | feito | etrava-arte | variantes `_y` para o outro eixo; voltou 1× (paliçada vermelho-tijolo → ferro e chapa); âncora do `bv_forno_morto` a mudou (recorte das 3 variantes): conferir na fatia |
+| R5-04 | Objetos de forno e de escória (+ 4 do vau) | em andamento | etrava-arte | as peças de arte do R5-14 vieram para cá |
 | R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
 | R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
 | R5-08 | Caolho e os desertores | em andamento | etrava-arte |  |
@@ -141,7 +141,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
 | R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-02, 03, 04 |
-| R5-14 | Estrada do cobre e o vau | livre | etrava-mapa + etrava-arte |  |
+| R5-14 | Estrada do cobre e o vau | em andamento | etrava-mapa | só o mapa; a arte do vau está no R5-04 |
 | R5-15 | Retratos de camada A | livre | orquestrador |  |
 | R5-16 | Ilustração do mapa da região | livre | orquestrador |  |
 | R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |
