@@ -77,11 +77,72 @@ public final class TrocaDeArea {
         apoio.stopPlayer();
     }
 
+    /** Atividade de quem está no grupo: a agenda fica suspensa e o NPC segue o jogador (R4-03). */
+    public static final String SEGUINDO = "seguindo";
+    /** Distância do jogador a partir da qual o companheiro reaparece junto em vez de andar. */
+    public static final double DISTANCIA_REAPARECER = 12.0;
+    private static final double[] ANEIS_RAIO = {0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0};
+    private static final int ANEIS_DIRECOES = 16;
+
+    /** O NPC do grupo que ainda existe no mundo (não partiu nem morreu), senão null. */
+    public ActorState membroDoGrupo(String id) {
+        ActorState npc = world.npcs.get(id);
+        if (npc == null || "departed".equals(npc.status) || "dead".equals(npc.status)) return null;
+        return npc;
+    }
+
+    /** Ponto a {@code distancia} atrás do jogador, segundo para onde ele olha. */
+    public Point atrasDoJogador(double distancia) {
+        return new Point(world.player.x - Math.cos(world.player.facing) * distancia,
+                world.player.y - Math.sin(world.player.facing) * distancia);
+    }
+
+    /** Ponto livre mais perto de (x,y), em anéis crescentes e direções em ordem fixa; null se não houver. */
+    public Point pontoLivrePerto(double x, double y) {
+        if (!nav.isBlockedAt(x, y)) return new Point(x, y);
+        for (double r : ANEIS_RAIO) {
+            for (int k = 0; k < ANEIS_DIRECOES; k++) {
+                double a = 2 * Math.PI * k / ANEIS_DIRECOES;
+                double px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+                if (!nav.isBlockedAt(px, py)) return new Point(px, py);
+            }
+        }
+        return null;
+    }
+
+    /** Põe o companheiro no ponto livre mais perto, atrás do jogador, na área do jogador. */
+    public void reaparecer(ActorState npc) {
+        double dist = 1.0;
+        etrava.sim.content.NpcDef def = content.npcs().get(npc.id);
+        if (def != null && def.companion() != null && def.companion().follows() != null)
+            dist = def.companion().follows().distance();
+        Point atras = atrasDoJogador(dist);
+        Point p = pontoLivrePerto(atras.x(), atras.y());
+        if (p == null) p = new Point(world.player.x, world.player.y);
+        npc.areaId = world.areaId;
+        npc.x = p.x();
+        npc.y = p.y();
+        npc.path.clear();
+        npc.moving = false;
+        npc.leaving = false;
+        npc.hidden = false;
+        npc.target = null;
+        npc.activity = SEGUINDO;
+    }
+
+    /** Todo o grupo reaparece junto do jogador (troca de área, viagem, sono, derrota). */
+    public void reaparecerGrupo() {
+        for (String id : world.party) {
+            ActorState npc = membroDoGrupo(id);
+            if (npc != null) reaparecer(npc);
+        }
+    }
+
     /** Troca de área: quem estava a caminho termina o trajeto fora de cena; inimigos ficam para trás. */
     public boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
         if (content.area(areaId) == null || areaId.equals(world.areaId)) return false;
         String from = world.areaId;
-        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) apoio.arriveAtTarget(npc);
+        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty() && !world.noGrupo(npc.id)) apoio.arriveAtTarget(npc);
         combat.leaveArea();
         loadArea(areaId);
         // fora da comarca do Cap. I, o jogador passa ao Cap. II, antes ou depois do dia 30 (C5)
@@ -89,6 +150,7 @@ public final class TrocaDeArea {
         if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
             world.playerChapter = ChapterDef.CAP2;
         placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
+        reaparecerGrupo(); // R4-03: o grupo atravessa a porta junto
         apoio.chronicle("jogador.area", areaId, "Foi para " + areaId);
         events.add(new SimEvent.AreaChanged(from, areaId));
         combat.checkEncounters(events); // quem chega pode dar de cara com alguém

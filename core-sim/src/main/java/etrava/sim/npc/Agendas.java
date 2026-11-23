@@ -55,6 +55,7 @@ public final class Agendas {
      */
     public void atualizar(boolean snap) {
         for (ActorState npc : world.npcs.values()) {
+            if (world.noGrupo(npc.id)) continue; // no grupo a agenda fica suspensa (R4-03)
             if (!npc.present()) continue; // partiu, morreu ou está fora: não segue agenda (RF-087)
             NpcDef.Block block = bloco(npc); // null também para NPC do save que saiu do conteúdo
             if (block == null) continue;
@@ -91,6 +92,62 @@ public final class Agendas {
         }
     }
 
+    /** Tolerância além de {@code follows.distance} em que o companheiro fica parado. */
+    private static final double FOLGA_PARADO = 0.5;
+
+    /**
+     * R4-03, todo passo: o companheiro refaz o caminho até um ponto atrás do jogador quando o destino do
+     * caminho atual já ficou a mais de meio metro de onde deve estar (o caminho é o estado salvo, então
+     * não há relógio próprio), e reaparece junto se está longe ou noutra área. Quem saiu do grupo volta
+     * ao bloco atual da agenda.
+     */
+    public void seguirGrupo() {
+        for (ActorState npc : world.npcs.values()) {
+            if (TrocaDeArea.SEGUINDO.equals(npc.activity) && !world.noGrupo(npc.id)) voltarParaAgenda(npc);
+        }
+        for (String id : world.party) {
+            ActorState npc = troca.membroDoGrupo(id);
+            if (npc == null) continue;
+            if (!troca.area().id().equals(npc.areaId)
+                    || Math.hypot(npc.x - world.player.x, npc.y - world.player.y) > TrocaDeArea.DISTANCIA_REAPARECER) {
+                troca.reaparecer(npc);
+                continue;
+            }
+            NpcDef def = content.npcs().get(id);
+            double distancia = def != null && def.companion() != null && def.companion().follows() != null
+                    ? def.companion().follows().distance() : 1.0;
+            npc.activity = TrocaDeArea.SEGUINDO;
+            npc.hidden = false;
+            npc.target = null;
+            if (Math.hypot(npc.x - world.player.x, npc.y - world.player.y) <= distancia + FOLGA_PARADO) {
+                npc.path.clear();
+                npc.moving = false;
+                continue;
+            }
+            Point alvo = troca.atrasDoJogador(distancia);
+            alvo = troca.pontoLivrePerto(alvo.x(), alvo.y());
+            if (alvo == null) continue;
+            Point fim = npc.path.peekLast();
+            if (fim != null && Math.hypot(fim.x() - alvo.x(), fim.y() - alvo.y()) <= FOLGA_PARADO) continue;
+            npc.path.clear();
+            npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, alvo.x(), alvo.y()));
+            npc.moving = !npc.path.isEmpty();
+        }
+    }
+
+    /** O NPC saiu do grupo: assume o bloco atual da agenda, direto no lugar dele. */
+    private void voltarParaAgenda(ActorState npc) {
+        npc.activity = "";
+        npc.path.clear();
+        NpcDef.Block block = bloco(npc);
+        if (block == null) {
+            npc.moving = false;
+            return;
+        }
+        npc.target = block.at();
+        chegarAoAlvo(npc);
+    }
+
     private void andar(ActorState npc, Point to, boolean leaving) {
         npc.path.clear();
         npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, to.x(), to.y()));
@@ -112,6 +169,10 @@ public final class Agendas {
 
     /** Põe o NPC direto no destino da agenda, sem andar. */
     public void chegarAoAlvo(ActorState npc) {
+        if (world.noGrupo(npc.id)) { // quem é do grupo chega ao lado do jogador, não à agenda
+            troca.reaparecer(npc);
+            return;
+        }
         npc.path.clear();
         npc.moving = false;
         npc.leaving = false;

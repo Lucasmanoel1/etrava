@@ -251,9 +251,14 @@ public final class Simulation {
             if (!combat.playerTick(events)) movePlayer(events); // esquivando, o combate já moveu o personagem
             for (ActorState npc : world.npcs.values()) {
                 if (!npc.path.isEmpty() && troca.area().id().equals(npc.areaId)) {
-                    if (Agendas.seguirCaminho(npc, STROLL_SPEED * DT)) agendas.chegou(npc);
+                    if (world.noGrupo(npc.id)) { // o grupo anda na velocidade do jogador (R4-03)
+                        Agendas.seguirCaminho(npc, WALK_SPEED * DT);
+                    } else if (Agendas.seguirCaminho(npc, STROLL_SPEED * DT)) {
+                        agendas.chegou(npc);
+                    }
                 }
             }
+            agendas.seguirGrupo();
             EnemyState winner = combat.enemiesTick(events);
             if (world.health <= 0) {
                 defeat(winner, events);
@@ -398,7 +403,7 @@ public final class Simulation {
         }
         if (!wakeArea.equals(troca.area().id()) && content.area(wakeArea) != null) {
             String fromArea = world.areaId;
-            for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) agendas.chegarAoAlvo(npc);
+            for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty() && !world.noGrupo(npc.id)) agendas.chegarAoAlvo(npc);
             troca.loadArea(wakeArea);
             events.add(new SimEvent.AreaChanged(fromArea, wakeArea));
         }
@@ -409,6 +414,7 @@ public final class Simulation {
         } else {
             troca.placePlayer(AreaDef.PLAYER_SPAWN);
         }
+        troca.reaparecerGrupo(); // o grupo acorda junto do jogador
         int hours = DEFEAT_MIN_HOURS + world.fluxos.de("derrota").nextInt(DEFEAT_MAX_HOURS - DEFEAT_MIN_HOURS + 1);
         avanco.skipTime(hours * world.clock.ticksPerHour(), false);
         combat.leaveArea(); // ninguém ataca quem acabou de acordar

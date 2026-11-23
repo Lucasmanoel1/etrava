@@ -169,7 +169,8 @@ public final class Avanco {
 
     public boolean skipTime(long ticks, boolean interruptible) {
         apoio.stopPlayer();
-        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty()) apoio.arriveAtTarget(npc);
+        // quem está no grupo não volta à agenda: o arriveAtTarget dele o reaparece junto do jogador (R4-03)
+        for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty() || world.noGrupo(npc.id)) apoio.arriveAtTarget(npc);
         long end = world.clock.tick() + ticks;
         while (world.clock.tick() < end) {
             long now = world.clock.tick();
