@@ -108,6 +108,7 @@ public final class Agendas {
         for (String id : world.party) {
             ActorState npc = troca.membroDoGrupo(id);
             if (npc == null) continue;
+            if (etrava.sim.combat.Aliados.LUTANDO.equals(npc.activity)) continue; // em luta, quem move é o combate (R4-04b)
             if (!troca.area().id().equals(npc.areaId)
                     || Math.hypot(npc.x - world.player.x, npc.y - world.player.y) > TrocaDeArea.DISTANCIA_REAPARECER) {
                 troca.reaparecer(npc);
