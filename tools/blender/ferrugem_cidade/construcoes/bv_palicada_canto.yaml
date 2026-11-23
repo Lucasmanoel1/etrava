@@ -1,0 +1,15 @@
+# Canto da paliçada de Brasa-Velha (R5-03). Pegada 1 × 1 m, altura 3 m (content/props/ferrugem_cidade.yaml).
+# Bastião de quatro trilhos de canto e chapas nas faces sul e leste (as que a câmera vê), com as duas travessas de
+# trilho; vale para qualquer orientação (é igual nas quatro faces). Colisão na pegada. Campos: ferrugem_cidade/predio.py (`_palicada_canto`).
+tipo: predio
+sem_porta: true
+id: bv_palicada_canto
+manifesto: {id: prop.bv_palicada_canto}
+quadro: [200, 220]
+ancora: [100, 170]
+semente: 83
+largura: 1.0
+profundidade: 1.0
+palicada_canto: true
+altura: 3.0
+pixelizador: {ambiente: 0.30, difusa: 0.52}

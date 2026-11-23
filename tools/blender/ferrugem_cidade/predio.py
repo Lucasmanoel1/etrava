@@ -1242,7 +1242,7 @@ def _palicada(p, M, rng):
 
     def postes(bm):
         for u, h in zip(us, hs):
-            _caixa_local(bm, P, u - 0.09, u + 0.09, -0.5, -0.08, 0.0, h)          # alma e patim, de pé
+            _caixa_local(bm, P, u - 0.07, u + 0.07, -0.5, -0.12, 0.0, h)          # alma e patim, de pé
             _caixa_local(bm, P, u - 0.12, u + 0.12, -0.14, -0.04, h - 0.22, h)     # o boleto do trilho no alto
     _objeto_de("palicada_postes", postes, M["trilho"])
     for fi, (za, zb) in enumerate(((0.0, 1.55), (1.45, alt))):
@@ -1253,14 +1253,14 @@ def _palicada(p, M, rng):
                 larg = comp - u
             ha = za if fi == 0 else za + rng.choice((-0.05, 0.0, 0.1))
             hb = zb if fi == 0 else zb - rng.choice((0.0, 0.1, 0.25, 0.4)) * (0 if u < 0.2 or u > comp - 0.7 else 1)
-            Pc = lambda uu, n, z: P(uu, n - 0.42, z)
+            Pc = lambda uu, n, z: P(uu, n - 0.2, z)
             _parede_chapa("palicada_chapa_%d_%d" % (fi, int(u * 100)), Pc, u + 0.02, u + larg - 0.02, ha, hb, M, rng)
             u += larg
     for i in range(p.get("remendos", 6)):
         uu = rng.uniform(0.3, comp - 0.9)
         zz = rng.uniform(0.3, alt - 1.2)
         ww, hh = rng.choice((0.4, 0.5, 0.6)), rng.choice((0.4, 0.5, 0.7))
-        Pc = lambda u_, n, z: P(u_, n - 0.3, z)
+        Pc = lambda u_, n, z: P(u_, n - 0.13, z)
         _parede_chapa("palicada_remendo_%d" % i, Pc, uu, uu + ww, zz, zz + hh, M, rng)
 
     def travessas(bm):
@@ -1276,7 +1276,7 @@ def _palicada(p, M, rng):
                 _caixa_local(bm, P, u - 0.12, u + 0.12, -0.24, 0.0, z - 0.02, z + 0.34)
     _objeto_de("palicada_bracadeiras", ferragem, M["ferro"])
     fu = p.get("fuligem", 0.5)
-    _recozidos("palicada_fuligem", [(lambda u, n, z: P(u, n - 0.42, z), 0.0, comp, 0.0, lambda u: alt - 0.3)],
+    _recozidos("palicada_fuligem", [(lambda u, n, z: P(u, n - 0.2, z), 0.0, comp, 0.0, lambda u: alt - 0.3)],
                10, M, rng, fu)
     _conferir_pegada("a paliçada", ext, p["largura"], p["profundidade"])
     return {}
