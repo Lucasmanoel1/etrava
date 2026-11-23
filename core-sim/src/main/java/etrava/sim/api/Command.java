@@ -104,6 +104,9 @@ public sealed interface Command {
      */
     record Travel(String destino, String mode) implements Command {}
 
+    /** Dispensar o companheiro: sai do grupo e o jogo segue (R4-02). */
+    record DismissCompanion(String npc) implements Command {}
+
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 

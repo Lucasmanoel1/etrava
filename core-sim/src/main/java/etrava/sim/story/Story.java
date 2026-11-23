@@ -178,6 +178,7 @@ public final class Story {
                         && (car.at() == null || car.at().equals(lugar));
             }
             case Condition.KnowsPlace k -> new etrava.sim.world.Lugares(content, world).conhecido(k.id());
+            case Condition.Companion comp -> world.noGrupo(resolve(comp.npc(), npc));
         };
     }
 
@@ -263,6 +264,35 @@ public final class Story {
             case Effect.Travel tr -> {
                 if (viagem != null) viagem.pedir(tr.route(), tr.to());
             }
+            case Effect.Party p -> grupo(resolve(p.npc(), npc), p.add(), events);
+        }
+    }
+
+    /**
+     * O NPC entra ({@code entrar}) ou sai do grupo (R4-02). Só muda {@code party}/{@code allies}: seguir o jogador e
+     * lutar são dos cartões seguintes. Quem não é companheiro (sem {@code companion}) é ignorado com aviso; com o
+     * grupo cheio, {@code Refused("grupo.cheio")}.
+     */
+    public void grupo(String npcId, boolean entrar, List<SimEvent> events) {
+        if (entrar) {
+            NpcDef def = npcId != null ? content.npcs().get(npcId) : null;
+            if (def == null || def.companion() == null) {
+                org.slf4j.LoggerFactory.getLogger(Story.class).warn("party: '{}' não é companheiro; efeito ignorado", npcId);
+                return;
+            }
+            if (world.noGrupo(npcId)) return;
+            if (world.party.size() >= World.MAX_GRUPO) {
+                if (events != null) events.add(new SimEvent.Refused("grupo.cheio"));
+                return;
+            }
+            etrava.sim.content.AllyDef ficha = content.allies().get(def.companion().combat());
+            world.party.add(npcId);
+            world.allies.put(npcId, new World.AllyState(ficha != null ? ficha.health() : 0, World.DE_PE));
+            if (events != null) events.add(new SimEvent.PartyChanged(npcId, true));
+        } else if (world.party.remove(npcId)) {
+            world.allies.remove(npcId);
+            world.diasSemPagar.remove(npcId);
+            if (events != null) events.add(new SimEvent.PartyChanged(npcId, false));
         }
     }
 

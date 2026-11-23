@@ -37,6 +37,8 @@ public final class EnemyState implements ActorView {
     public long pathTick;
     /** Quando começou a fugir (some depois de um tempo). */
     public long fleeSince;
+    /** Quem ele persegue: id de um aliado ou {@code jogador}; nulo = o jogador (R4-02, A5). */
+    public String alvo;
     public final Deque<Point> path = new ArrayDeque<>();
 
     public EnemyState(String id, String type, String sprite) {

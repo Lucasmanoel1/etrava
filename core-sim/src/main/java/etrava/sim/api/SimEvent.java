@@ -149,4 +149,18 @@ public sealed interface SimEvent {
 
     /** O jogador se rendeu; os saqueadores levaram isto. */
     record PlayerSurrendered(int moneyLost) implements SimEvent {}
+
+    // ---- grupo (0.2, R4-02)
+
+    /** O grupo mudou: {@code entrou} = true quando o NPC entrou; false quando saiu. */
+    record PartyChanged(String npc, boolean entrou) implements SimEvent {}
+
+    /** Um aliado caiu (vida zerada, mas vivo). */
+    record AllyDown(String npc) implements SimEvent {}
+
+    /** Um aliado caído se levantou. */
+    record AllyUp(String npc) implements SimEvent {}
+
+    /** Um aliado morreu (só em contexto letal). */
+    record AllyDied(String npc) implements SimEvent {}
 }

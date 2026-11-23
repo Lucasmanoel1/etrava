@@ -185,6 +185,7 @@ final class AcoesDoJogador {
                 }
             }
             case Command.EnterArea e -> motor.enterArea(e.areaId(), e.spawn(), events);
+            case Command.DismissCompanion d -> story.grupo(d.npc(), false, events);
             case Command.Travel tr -> {
                 return motor.travel(tr.destino(), tr.mode(), events);
             }

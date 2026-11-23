@@ -62,6 +62,7 @@ public final class Rules {
             case "location" -> location(v);
             case "knowsPlace" -> new Condition.KnowsPlace(v.isTextual() ? v.asText() : text(v, "id"));
             case "caravan" -> new Condition.Caravan(text(v, "id"), optional(v, "phase"), optional(v, "at"));
+            case "companion" -> new Condition.Companion(v.isTextual() ? v.asText() : text(v, "npc"));
             default -> throw new IllegalArgumentException("condição desconhecida: '" + key + "'");
         };
     }
@@ -73,6 +74,14 @@ public final class Rules {
         if ((id == null) == (comarca == null))
             throw new IllegalArgumentException("location precisa de 'id' ou de 'comarca' (só um): " + v);
         return new Condition.Location(id, comarca);
+    }
+
+    /** {@code {party: {add: vessa}}} ou {@code {party: {remove: vessa}}}: exatamente um dos dois. */
+    private static Effect party(JsonNode v) {
+        String add = optional(v, "add"), remove = optional(v, "remove");
+        if ((add == null) == (remove == null))
+            throw new IllegalArgumentException("party precisa de 'add' ou de 'remove' (só um): " + v);
+        return new Effect.Party(add != null ? add : remove, add != null);
     }
 
     private static String text(JsonNode v) {
@@ -129,6 +138,7 @@ public final class Rules {
             case "encounter" -> new Effect.Encounter(v.isTextual() ? v.asText() : text(v, "id"));
             case "npcSchedule" -> new Effect.NpcSchedule(text(v, "npc"), text(v, "set"));
             case "travel" -> new Effect.Travel(text(v, "route"), optional(v, "to"));
+            case "party" -> party(v);
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
     }
@@ -168,6 +178,7 @@ public final class Rules {
             case Effect.StartTrade t -> root.putObject("startTrade").put("id", t.id());
             case Effect.Encounter en -> root.putObject("encounter").put("id", en.id());
             case Effect.NpcSchedule ns -> root.putObject("npcSchedule").put("npc", ns.npc()).put("set", ns.set());
+            case Effect.Party p -> root.putObject("party").put(p.add() ? "add" : "remove", p.npc());
             case Effect.Travel tr -> {
                 ObjectNode n = root.putObject("travel").put("route", tr.route());
                 if (tr.to() != null) n.put("to", tr.to());

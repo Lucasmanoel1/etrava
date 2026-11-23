@@ -37,7 +37,7 @@ class RoteiroTest {
             new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"),
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
             new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
-            new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"));
+            new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"));
 
     private static final List<Effect> EFEITOS = List.of(
             new Effect.SetFlag("a", true), new Effect.SetVar("v", 2), new Effect.AddVar("v", -1),
@@ -50,7 +50,7 @@ class RoteiroTest {
             new Effect.Deed("x"), new Effect.Give("sopa", 1, 3), new Effect.Take(null, 1, 3),
             new Effect.PriceMod("sal", 2), new Effect.Train("labia", 0.5), new Effect.StartJob("oficina"),
             new Effect.StartTrade("taverna"), new Effect.Encounter("e"), new Effect.NpcSchedule("avel", "estrada"),
-            new Effect.Travel("estrada_do_cobre", "posto_encruzilhada"));
+            new Effect.Travel("estrada_do_cobre", "posto_encruzilhada"), new Effect.Party("avel", true));
 
     @Test
     void todoTipoDeCondicaoTemFrase() {
