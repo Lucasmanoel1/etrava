@@ -1236,6 +1236,162 @@ def livro_enterros(el):
     ob("livro_fecho", fecho, metal)
 
 
+# ================================================================== R5-12: itens da cidade de fundição
+
+def saco_sal(el):
+    saco = mat("saco_sal", "linho", k=0.3, textura="linho.png", escala=12, tons=[1, 4], luz_min=0.12)
+    faixa = mat("saco_sal_faixa", "tecido_azul", k=0.1, tons=[1, 4])
+    no = mat("saco_sal_no", "terra_seca", k=0.0, tons=[1, 4])
+    sal = mat("saco_sal_grao", "flor_branca", k=0.15, ruido=200)
+
+    def corpo(bm):
+        def forma(p):
+            q = quadrado(p, 0.75)
+            pesc = 1.0 - 0.55 * max(0.0, q.z - 0.35) / 0.65     # franze para o pescoço amarrado
+            return Vector((q.x * pesc * (1.0 + 0.1 * (1 - q.z * q.z)), q.y * pesc, q.z))
+        bola(bm, (0, 0, 0.09), 1.0, (0.085, 0.065, 0.1), sub=4, forma=forma)
+        # faixa azul dos Cantões no peito do saco
+        pintar(bm, lambda c, f: 1 if 0.085 < c.z < 0.125 and c.y < 0.0 else 0)
+    ob("saco_sal", corpo, [saco, faixa], suave=True)
+    ob("saco_sal_no", lambda bm: toro(bm, (0, 0, 0.178), 0.026, 0.007, seg=14, segr=4), no)
+
+    def monte(bm):
+        rng = random.Random(9)
+        for _ in range(22):
+            a, r = rng.uniform(0, 2 * math.pi), 0.045 * math.sqrt(rng.random())
+            caixa(bm, (0.12 + r * math.cos(a), -0.075 + r * math.sin(a) * 0.8, 0.012 * (1 - r / 0.05) + 0.006),
+                  (0.012, 0.012, 0.012), giro=rng.uniform(0, 90))
+    ob("saco_sal_grao", monte, sal)
+
+
+def moeda_caldris(el):
+    ouro = mat("caldris_latao", "latao", k=0.15, ruido=90)
+    furo = tinta("quase_preto", "caldris_furo")
+    marca = mat("caldris_marca", "latao", k=0.0, tons=[0, 2], contorno=False, linhas=False)
+
+    def moeda(bm, c, raio):
+        torno(bm, [(raio, 0.0), (raio * 1.02, 0.004), (raio, 0.008)], seg=24, c=c)
+        toro(bm, (c[0], c[1], c[2] + 0.004), raio * 0.92, 0.0045, seg=24, segr=4)
+    ob("caldris_moeda_b", lambda bm: moeda(bm, (-0.03, 0.045, 0.0), 0.062), ouro, suave=True)
+    ob("caldris_moeda_a", lambda bm: moeda(bm, (0.02, -0.01, 0.006), 0.07), ouro, suave=True)
+    # furo quadrado no meio, como nas moedas de Caldris (a local é maciça)
+    ob("caldris_furo", lambda bm: caixa(bm, (0.02, -0.01, 0.0135), (0.03, 0.03, 0.003)), furo)
+    ob("caldris_marca", lambda bm: [caixa(bm, (0.02 + 0.049 * math.cos(a), -0.01 + 0.049 * math.sin(a), 0.0135),
+                                          (0.009, 0.009, 0.003), giro=math.degrees(a))
+                                    for a in (0.4, 1.6, 2.8, 4.0, 5.2)], marca)
+
+
+def mapa_quirino_a(el):
+    """Rolo de mapa, atado com fita vermelha, e a ponta desenrolada com o traçado."""
+    papel = mat("mapa_a", "palha", k=0.1, tons=[2, 5])
+    fita = mat("mapa_a_fita", "tecido_vermelho", k=0.0, tons=[1, 4])
+    tr = tinta("tecido_marrom", "mapa_a_tinta")
+    ob("mapa_a_rolo", lambda bm: tubo(bm, (-0.13, 0, 0.04), (0.13, 0, 0.04), 0.04, seg=14, cima=(0, 1, 0)), papel,
+       suave=True)
+    ob("mapa_a_fita", lambda bm: tubo(bm, (-0.045, 0, 0.04), (-0.02, 0, 0.04), 0.047, seg=14, cima=(0, 1, 0)), fita)
+    ob("mapa_a_laco", lambda bm: [caixa(bm, (-0.032, -0.05, 0.04), (0.01, 0.03, 0.012), giro=20),
+                                  caixa(bm, (-0.032, -0.06, 0.02), (0.01, 0.035, 0.008), giro=-15)], fita)
+    _papel("mapa_a_folha", papel, 0.0, 0.16, -0.1, -0.02, z=lambda x, y: 0.003 + 0.012 * math.exp(-(x * 28)),
+           cor=lambda x, y: 1 if abs(y + 0.06 - 0.012 * math.sin(x * 38)) < 0.0032 or
+           (abs(x - 0.09) < 0.003 and y > -0.08) else 0, extra=(tr,))
+
+
+def mapa_quirino_b(el):
+    """Mapa dobrado em quatro, com fio azul em cruz e a quadra marcada."""
+    papel = mat("mapa_b", "linho", k=0.05, tons=[1, 5], luz_min=0.1)
+    fio = mat("mapa_b_fio", "tecido_azul", k=0.0, tons=[1, 4])
+    tr = tinta("tecido_vermelho", "mapa_b_tinta")
+    dobra = mat("mapa_b_dobra", "linho", k=0.0, tons=[0, 2], contorno=False, linhas=False)
+
+    def cor(x, y):
+        if abs(x) < 0.003 or abs(y) < 0.003:
+            return 2
+        if abs(abs(x) - 0.035) < 0.003 and abs(y) < 0.07 or abs(abs(y) - 0.07) < 0.003 and abs(x) < 0.035:
+            return 1
+        if abs(x - 0.06) + abs(y + 0.03) < 0.014:
+            return 1
+        return 0
+    _papel("mapa_b", papel, -0.09, 0.09, -0.1, 0.1, z=lambda x, y: 0.012 - 0.009 * abs(x) / 0.09 + 0.002 * abs(y) / 0.1,
+           cor=cor, extra=(tr, dobra))
+    ob("mapa_b_fio", lambda bm: [barra(bm, (0.0, -0.103, 0.017), (0.0, 0.103, 0.017), 0.011, 0.003),
+                                 barra(bm, (-0.092, 0.0, 0.019), (0.092, 0.0, 0.019), 0.011, 0.003, cima=(0, 1, 0))],
+       fio)
+
+
+def mapa_quirino_c(el):
+    """Folha aberta, de pontas enroladas, com as ruas traçadas e uma cruz."""
+    papel = mat("mapa_c", "colmo", k=0.05, tons=[2, 5], luz_min=0.1)
+    tr = tinta("quase_preto", "mapa_c_tinta")
+    cruz = tinta("tecido_vermelho", "mapa_c_cruz")
+    peso = mat("mapa_c_peso", "ferro", k=0.2)
+
+    def relevo(x, y):
+        t = max(0.0, (abs(y) - 0.07) / 0.05)      # enrola nas pontas de cima e de baixo
+        return 0.003 + 0.045 * t * t
+
+    def cor(x, y):
+        if abs(x) < 0.0035 and -0.06 < y < 0.07:
+            return 1
+        if abs(y) < 0.0035 and abs(x) < 0.1:
+            return 1
+        if abs((y + 0.02) - 0.3 * (x - 0.03)) < 0.0035 and x > 0.0:
+            return 1
+        if abs(x + 0.055) < 0.003 and abs(y - 0.03) < 0.035 or abs(y - 0.03) < 0.003 and abs(x + 0.055) < 0.03:
+            return 1
+        if (abs(x - 0.06) < 0.004 and abs(y + 0.04) < 0.014) or (abs(y + 0.04) < 0.004 and abs(x - 0.06) < 0.014):
+            return 2
+        return 0
+    _papel("mapa_c", papel, -0.11, 0.11, -0.12, 0.12, z=relevo, cor=cor, extra=(tr, cruz))
+    ob("mapa_c_peso", lambda bm: bola(bm, (-0.085, -0.05, 0.02), 0.022, (1, 1, 0.7), sub=2), peso, suave=True)
+
+
+def lingote_ferro(el):
+    metal = mat("lingote", "ferro", k=0.35, ruido=60)
+    escama = mat("lingote_escama", "ferrugem", k=0.0, tons=[0, 3])
+
+    def lingote(bm, c, giro, comp=0.22):
+        for z, w, h, l in ((0.0, 0.075, 0.03, comp), (0.03, 0.058, 0.024, comp - 0.03)):
+            caixa(bm, (c[0], c[1], c[2] + z + h / 2), (l, w, h), giro=giro)
+
+    def pilha(bm):
+        lingote(bm, (0.0, 0.05, 0.0), 6)
+        lingote(bm, (0.03, -0.045, 0.0), -8)
+        lingote(bm, (0.01, 0.0, 0.054), 3, comp=0.2)
+        pintar(bm, lambda c, f: 1 if noise.noise(c * 55.0 + Vector((1.3, 0.2, 0))) > 0.4 else 0)
+    ob("lingote", pilha, [metal, escama])
+
+
+def carvao(el):
+    pedra = mat("carvao", "escoria", k=0.4, ruido=70, tons=[0, 3])
+    brilho = mat("carvao_brilho", "ardosia", k=0.2, tons=[2, 4])
+    rng = random.Random(14)
+
+    def monte(bm):
+        for i in range(11):
+            a = rng.uniform(0, 2 * math.pi)
+            r = 0.045 * math.sqrt(rng.random())
+            h = 0.05 * (1.0 - r / 0.06)
+            t = rng.uniform(0.02, 0.034)
+            caixa(bm, (r * math.cos(a), r * math.sin(a) * 0.8, h + t * 0.5), (t * 1.3, t * 1.1, t),
+                  giro=rng.uniform(0, 90))
+        pintar(bm, lambda c, f: 1 if f.normal.z > 0.55 and noise.noise(c * 80.0) > 0.25 else 0)
+    ob("carvao", monte, [pedra, brilho])
+
+
+def ficha_turno(el):
+    ferro_ = mat("ficha", "ferro", k=0.3, ruido=80, tons=[1, 4])
+    marca = mat("ficha_marca", "chapa", k=0.0, tons=[2, 4])
+    furo = tinta("quase_preto", "ficha_furo")
+    # retângulo de cantos cortados, com o furo do cordão e o número em talhos
+    pts = [(-0.05, -0.0375), (0.05, -0.0375), (0.055, -0.03), (0.055, 0.03), (0.05, 0.0375), (-0.05, 0.0375),
+           (-0.055, 0.03), (-0.055, -0.03)]
+    ob("ficha", lambda bm: prisma(bm, pts, 0.0, 0.012), ferro_)
+    ob("ficha_marca", lambda bm: [caixa(bm, (-0.012 + k * 0.016, 0.0, 0.0135), (0.007, 0.034, 0.003))
+                                  for k in range(3)] + [caixa(bm, (0.044, 0.0, 0.0135), (0.014, 0.007, 0.003))],
+       marca)
+    ob("ficha_furo", lambda bm: torno(bm, [(0.0075, 0.0), (0.0075, 0.0125)], seg=12, c=(-0.04, 0.0, 0.0)), furo)
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}

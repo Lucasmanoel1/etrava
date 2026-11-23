@@ -1,0 +1,28 @@
+# Ícones dos itens (R5-12) — Cidade de fundição: sal dos Cantões, mapas, ferro, forja, comida e peças de chapa.
+# Um modelo por item (itens/modelos.py, função = id do item); cada elemento vira assets/arte/itens/<id>.png,
+# 32×32 px de arte, e o asset icone.<id>.
+# elev = elevação da câmera do ícone (graus); pose = giro do item [rx, ry, rz] (graus).
+tipo: itens
+id: itens_ferrugem
+lado: 32
+ancora: [16, 31]
+recortar: false
+manifesto:
+  - {id: icone.saco_sal, folhas: [saco_sal]}
+  - {id: icone.moeda_caldris, folhas: [moeda_caldris]}
+  - {id: icone.mapa_quirino_a, folhas: [mapa_quirino_a]}
+  - {id: icone.mapa_quirino_b, folhas: [mapa_quirino_b]}
+  - {id: icone.mapa_quirino_c, folhas: [mapa_quirino_c]}
+  - {id: icone.lingote_ferro, folhas: [lingote_ferro]}
+  - {id: icone.carvao, folhas: [carvao]}
+  - {id: icone.ficha_turno, folhas: [ficha_turno]}
+elementos:
+  - {nome: saco_sal, elev: 30, pose: [0, 0, 0]}
+  - {nome: moeda_caldris, elev: 60, pose: [0, 0, 0]}
+  - {nome: mapa_quirino_a, elev: 50, pose: [0, 0, 20]}
+  - {nome: mapa_quirino_b, elev: 60, pose: [0, 0, -10]}
+  - {nome: mapa_quirino_c, elev: 55, pose: [0, 0, 8]}
+  - {nome: lingote_ferro, elev: 40, pose: [0, 0, 15]}
+  - {nome: carvao, elev: 40, pose: [0, 0, 0]}
+  - {nome: ficha_turno, elev: 60, pose: [0, 0, 10]}
+pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}
