@@ -122,8 +122,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-02 | Vocabulário do grupo | feito | etrava-codigo | limite = `World.MAX_GRUPO` (1); save só grava os campos novos quando não vazios (hash sem grupo igual); `presence` já existia (R1-01, campo `nome`); `diasSemPagar` em `World` |
 | R4-03 | Seguir o jogador | feito | etrava-codigo + orquestrador | refaz o caminho quando o fim dele se afasta 0,5 m (sem relógio próprio); laço de passo do `Simulation` tocado (único gancho); na junção: quem entra no grupo `away` passa a `present` |
 | R4-04a | Combate com lados: alvo por inimigo | feito | etrava-codigo | tabela do `lutas` idêntica (diff vazio); `distJogador` fica onde a distância é sempre do jogador (luz, rendição, fuga, alcance do golpe dele); `Combat` 763 → 786 linhas |
-| R4-04b | Combate com lados: aliados | em andamento | etrava-codigo | depois do R4-04a |
-| R4-05 | Cair, morrer, arrastar | livre | etrava-codigo |  |
-| R4-06 | Salário, limites, testemunha, comentários | em andamento | etrava-codigo |  |
-| R4-07 | Cliente: a companheira na tela | livre | etrava-codigo |  |
+| R4-04b | Combate com lados: aliados | feito | etrava-codigo | sozinho idêntico; histerese pela fase do inimigo (sem estado salvo); aliado em luta = `activity luta_grupo` (1 linha em `Agendas`); aliada de teste forte demais (vitória ~100 %): R4-08 |
+| R4-05 | Cair, morrer, arrastar | em andamento | etrava-codigo |  |
+| R4-06 | Salário, limites, testemunha, comentários | feito | etrava-codigo | estado em `world.vars` (`<npc>_saida_pendente`, `_saindo`, `_ultimo_comentario`); `Story.abrirNo` e gancho em `close`; condição de var no YAML é `{var: {name, min}}` |
+| R4-07 | Cliente: a companheira na tela | em andamento | etrava-codigo |  |
 | R4-08 | Calibragem | livre | etrava-codigo |  |
