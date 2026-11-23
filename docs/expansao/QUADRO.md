@@ -136,10 +136,10 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
 | R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
 | R5-08 | Caolho e os desertores | livre | etrava-arte |  |
-| R5-09 | Vessa com golpe, dano e queda | livre | etrava-arte |  |
+| R5-09 | Vessa com golpe, dano e queda | em andamento | etrava-arte |  |
 | R5-10 | Móveis da cultura | livre | etrava-arte |  |
 | R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
-| R5-12 | Ícones de itens | livre | etrava-arte |  |
+| R5-12 | Ícones de itens | em andamento | etrava-arte |  |
 | R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-02, 03, 04 |
 | R5-14 | Estrada do cobre e o vau | livre | etrava-mapa + etrava-arte |  |
 | R5-15 | Retratos de camada A | livre | orquestrador |  |
