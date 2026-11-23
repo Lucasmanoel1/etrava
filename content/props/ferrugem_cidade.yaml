@@ -109,3 +109,41 @@
     # os dois lampiões da porta
     - {offset: [-1.3, 2.9, 2.35], radius: 3.8, color: [1.0, 0.6, 0.3]}
     - {offset: [1.3, 2.9, 2.35], radius: 3.8, color: [1.0, 0.6, 0.3]}
+
+# R5-03: o forno morto sete, a casca da fundição e a paliçada. Os trechos que correm no eixo y do mapa têm id
+# próprio (`_y`, pegada girada): o pipeline não gira o prop.
+- id: bv_forno_morto_sete
+  category: construcao
+  footprint: [6.0, 5.0]
+  height: 4.0
+  blocks: true
+
+- id: bv_casca_parede
+  category: construcao
+  footprint: [4.0, 0.8]
+  height: 7.0
+  blocks: true
+
+- id: bv_casca_parede_y
+  category: construcao
+  footprint: [0.8, 4.0]
+  height: 7.0
+  blocks: true
+
+- id: bv_palicada
+  category: construcao
+  footprint: [4.0, 0.6]
+  height: 3.0
+  blocks: true
+
+- id: bv_palicada_y
+  category: construcao
+  footprint: [0.6, 4.0]
+  height: 3.0
+  blocks: true
+
+- id: bv_palicada_canto
+  category: construcao
+  footprint: [1.0, 1.0]
+  height: 3.0
+  blocks: true

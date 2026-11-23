@@ -1,0 +1,19 @@
+# Trecho reto da paliçada de Brasa-Velha (R5-03), 4 m correndo no eixo x do mapa (o eixo y é `bv_palicada_y`).
+# Pegada 4 × 0,6 m, altura 3 m (content/props/ferrugem_cidade.yaml). Trilhos velhos fincados de pé a cada ~0,54 m,
+# chapas onduladas remendadas pregadas atrás e duas travessas de trilho de ponta a ponta: a travessa e os
+# postes das pontas (a 0,09 m da borda) se repetem no trecho seguinte, no canto (`bv_palicada_canto`) e no
+# pilar do `bv_portao`. Colisão na pegada toda. Campos: ferrugem_cidade/predio.py (`_palicada`).
+tipo: predio
+sem_porta: true
+id: bv_palicada
+manifesto: {id: prop.bv_palicada}
+quadro: [300, 240]
+ancora: [150, 190]
+semente: 81
+largura: 4.0
+profundidade: 0.6
+palicada: true
+eixo: x
+altura: 3.0
+fuligem: 0.5
+pixelizador: {ambiente: 0.30, difusa: 0.52}

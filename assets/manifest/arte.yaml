@@ -3527,6 +3527,36 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_casca_parede"
+  type: "sprite"
+  file: "arte/construcoes/bv_casca_parede_a.png"
+  variants:
+  - "arte/construcoes/bv_casca_parede_a.png"
+  - "arte/construcoes/bv_casca_parede_b.png"
+  - "arte/construcoes/bv_casca_parede_c.png"
+  anchor:
+  - 78.0
+  - 237.0
+  meta: "arte/construcoes/bv_casca_parede_a.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_casca_parede_y"
+  type: "sprite"
+  file: "arte/construcoes/bv_casca_parede_y_a.png"
+  variants:
+  - "arte/construcoes/bv_casca_parede_y_a.png"
+  - "arte/construcoes/bv_casca_parede_y_b.png"
+  - "arte/construcoes/bv_casca_parede_y_c.png"
+  anchor:
+  - 78.0
+  - 234.0
+  meta: "arte/construcoes/bv_casca_parede_y_a.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede_y.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_entreposto"
   type: "sprite"
   file: "arte/construcoes/bv_entreposto.png"
@@ -3554,12 +3584,60 @@
 - id: "prop.bv_forno_morto"
   type: "sprite"
   file: "arte/construcoes/bv_forno_morto.png"
+  variants:
+  - "arte/construcoes/bv_forno_morto.png"
+  - "arte/construcoes/bv_forno_morto_b.png"
+  - "arte/construcoes/bv_forno_morto_c.png"
   anchor:
   - 170.0
-  - 168.0
+  - 179.0
   meta: "arte/construcoes/bv_forno_morto.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_forno_morto_sete"
+  type: "sprite"
+  file: "arte/construcoes/bv_forno_morto_sete.png"
+  anchor:
+  - 170.0
+  - 168.0
+  meta: "arte/construcoes/bv_forno_morto_sete.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto_sete.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_palicada"
+  type: "sprite"
+  file: "arte/construcoes/bv_palicada.png"
+  anchor:
+  - 75.0
+  - 120.0
+  meta: "arte/construcoes/bv_palicada.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_palicada_canto"
+  type: "sprite"
+  file: "arte/construcoes/bv_palicada_canto.png"
+  anchor:
+  - 35.0
+  - 102.0
+  meta: "arte/construcoes/bv_palicada_canto.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada_canto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_palicada_y"
+  type: "sprite"
+  file: "arte/construcoes/bv_palicada_y.png"
+  anchor:
+  - 71.0
+  - 120.0
+  meta: "arte/construcoes/bv_palicada_y.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada_y.yaml)\
     \ + pixelizador"
   license: "proprio"
 - id: "prop.bv_portao"

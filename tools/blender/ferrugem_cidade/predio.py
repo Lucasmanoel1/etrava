@@ -279,7 +279,7 @@ def _telhado_chapa(nome, t, beiral, beiral_alto, M, rng, ferrugem, remendos, bas
                       mat, rng, giro)
 
 
-def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None):
+def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None, material=None):
     """Parede de chapa ondulada em pé (ondas na vertical), numa face do sistema P. `topo(u)` dá a
     altura do alto quando a parede acompanha um telhado inclinado."""
     def construir(bm):
@@ -297,7 +297,7 @@ def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None):
             a2, b2 = baixo[i], baixo[i + 1]
             bm.faces.new([a2[0], b2[0], b2[1], a2[1]])
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    _objeto_solto(nome, construir, _chapa_material(M, rng, 0.75), rng, giro=0.0)
+    _objeto_solto(nome, construir, material or _chapa_material(M, rng, 0.75), rng, giro=0.0)
 
 
 # ----------------------------------------------------------------------------- tijolo
@@ -892,8 +892,8 @@ def _forno_morto(p):
     rng = random.Random(p.get("semente", 9))
     w, d = p["largura"], p["profundidade"]
     M = _materiais(p)
-    R0, esp = 2.2, 0.42          # raio do tambor e espessura da parede
-    zp, zc, hc = 0.25, 1.5, 2.1   # laje, topo do tambor, altura da cúpula
+    R0, esp = p.get("raio", 2.2), 0.42          # raio do tambor e espessura da parede (R5-03: `raio` muda o tambor)
+    zp, zc, hc = 0.25, p.get("tambor", 1.5), p.get("cupula", 2.1)   # laje, topo do tambor, altura da cúpula
     cx, cy = -0.2, -0.1
     _objeto_de("forno_laje", lambda bm: _bm_caixa(bm, -2.9, 2.9, -2.4, 2.4, 0.0, zp), M["base"])
 
@@ -1036,8 +1036,8 @@ def _forno_morto(p):
     ab = bocas[0][0]
     _objeto_de("forno_chapa", lambda bm: _diagonal(bm, pol(ab - 0.12, R0 + 0.3, 0.3), pol(ab + 0.1, R0 + 0.02, 1.35), 0.55),
                M["ferr2"])
-    _objeto_de("forno_trilho", lambda bm: _diagonal(bm, pol(bocas[1][0] + 0.2, R0 + 0.5, 0.3),
-                                                    pol(bocas[1][0] + 0.55, R0 + 0.15, 1.1), 0.08), M["trilho"])
+    _objeto_de("forno_trilho", lambda bm: _diagonal(bm, pol(bocas[-1][0] + 0.2, R0 + 0.5, 0.3),
+                                                    pol(bocas[-1][0] + 0.55, R0 + 0.15, 1.1), 0.08), M["trilho"])
 
     # o toco de chaminé atrás, encostado no tambor, com a boca quebrada
     def toco(bm):
@@ -1057,7 +1057,390 @@ def _forno_morto(p):
             v.co.x += cx
             v.co.y += cy
     _objeto_de("forno_fuligem", fuligem, M["recozido"])
+    if p.get("irmao"):
+        _forno_irmao(p, M, rng, zp)
+    if p.get("numero"):
+        _numero_pintado(p["numero"], pol, R0, p.get("numero_angulo", -87.0), p.get("numero_z", 0.82), M)
     _conferir_pegada("o forno morto", (-2.9, 2.9, -2.4, 2.4), w, d)
+    return {}
+
+
+# ----------------------------------------------------------------------------- R5-03: fornos mortos, casca, paliçada
+
+def _forno_irmao(p, M, rng, zp):
+    """Um forno menor, quase todo caído, encostado no forno morto (lado da câmera): anel baixo de tijolo
+    de topo irregular e entulho dentro. Fica dentro da laje (x até 2,8; y até -2,35)."""
+    cxi, cyi, r0, esp = 1.8, -1.35, 0.7, 0.3
+    n = 18
+
+    def anel(bm):
+        for i in range(n):
+            a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+            h = round(rng.choice((0.9, 1.05, 1.2, 1.35, 1.5, 0.8)) / CURSO) * CURSO
+            _fatia(bm, lambda z: r0, a0, a1, zp, h, esp)
+        for v in bm.verts:
+            v.co.x += cxi
+            v.co.y += cyi
+    _objeto_de("forno_irmao", anel, M["ruina"])
+
+    def entulho(bm):
+        for _ in range(14):
+            a = rng.uniform(0, 2 * math.pi)
+            r = rng.uniform(0.0, r0 - 0.1)
+            x, y = cxi + r * math.cos(a), cyi + r * math.sin(a)
+            _bm_caixa(bm, x, x + rng.choice((0.12, 0.24)), y, y + 0.12, zp, zp + rng.choice((1, 2, 3)) * CURSO)
+    _objeto_de("forno_irmao_entulho", entulho, M["ruina"])
+
+
+def _numero_pintado(numero, pol, R0, ang, z0, M):
+    """O número pintado (só o 7) na parede do tambor, a giz sujo: uma barra em cima e a diagonal.
+    Fica entre as bocas, virado para a câmera, entre a cinta de baixo e a de cima."""
+    if numero != 7:
+        raise RuntimeError("só o número 7 foi desenhado")
+    M["numero"] = materiais.material("numero_pintado", "reboco", k=0.0, oa=0.7, tons=[2, 3], contorno=False,
+                                     linhas=False)
+    a = math.radians(ang)
+    tx, ty = -math.sin(a), math.cos(a)           # tangente (para a direita da tela)
+    c0 = pol(a, R0 + 0.03, 0.0)
+    meia, alt = 0.17, 0.46
+
+    def P(u, z):
+        return Vector((c0.x + u * tx, c0.y + u * ty, z))
+
+    def traco(bm):
+        _caixa_local(bm, lambda u, n, z: P(u, z) + Vector((math.cos(a) * n, math.sin(a) * n, 0.0)),
+                     -meia, meia, 0.0, 0.03, z0 + alt - 0.07, z0 + alt)
+        _diagonal(bm, P(meia - 0.035, z0 + alt - 0.03), P(-meia * 0.35, z0 + 0.0), 0.07)
+    _objeto_de("forno_numero", traco, M["numero"])
+
+
+def _colunas(P, comp, n0, n1, perfil, vazios=None, passo=0.2, ruido=None, rng=None, recuo=0.0):
+    """Construtor (bm) de uma parede de tijolo em colunas de `passo` m, no sistema P (u ao longo, n para a
+    câmera); `perfil(u)` dá o topo; `vazios(u)` lista (za, zb) de vãos. Topo arredondado à fiada."""
+    def construir(bm):
+        n = max(1, int(round(comp / passo)))
+        for i in range(n):
+            u0, u1 = comp * i / n, comp * (i + 1) / n
+            um = (u0 + u1) / 2
+            h = perfil(um)
+            if rng is not None and ruido:
+                h += rng.choice((-1, 0, 0, 1)) * CURSO * ruido
+            h = max(0.3, round(h / CURSO) * CURSO)
+            z = 0.0
+            nf = n1 - (recuo if 0.3 < um < comp - 0.3 else 0.0)   # o miolo recua; as pilastras das pontas, não
+            for va, vb in sorted(vazios(um) if vazios else []):
+                if va > z:
+                    _caixa_local(bm, P, u0, u1, n0, nf, z, min(va, h))
+                z = max(z, vb)
+            if h > z + 0.05:
+                _caixa_local(bm, P, u0, u1, n0, nf, z, h)
+    return construir
+
+
+def _mato(nome, P, comp, n0, n1, M, rng, qtd, alt, u_ini=0.0):
+    """Tufos de mato na base: feixes de lâminas finas inclinadas."""
+    def construir(bm):
+        for _ in range(qtd):
+            u = u_ini + rng.uniform(0.08, comp - 0.08)
+            n = rng.uniform(n0, n1)
+            for _k in range(rng.choice((3, 4, 5))):
+                h = rng.uniform(alt * 0.5, alt)
+                du, dn = rng.uniform(-0.12, 0.12), rng.uniform(-0.05, 0.0)
+                _diagonal(bm, P(u + rng.uniform(-0.05, 0.05), n, 0.02), P(u + du, n + dn, h), 0.1)
+    _objeto_de(nome, construir, M["mato"])
+
+
+def _casca(p, M, rng):
+    """Trecho de parede de tijolo em ruína da fundição morta (R5-03): 4 m ao longo do eixo `eixo`
+    (x ou y do mapa), 0,8 m de espessura, topo quebrado em degraus, fuligem e mato na base. Formas:
+    a (inteira, ~7 m, com uma janela de arco alto), b (com um vão grande de arco) e c (quebrada, baixa).
+    As pontas têm altura `ponta` (pilastras de 0,3 m)."""
+    M["mato"] = materiais.material("mato", "grama", k=0.5, oa=0.8, tons=[0, 4])
+    eixo = p.get("eixo", "x")
+    comp, esp = (p["largura"], p["profundidade"]) if eixo == "x" else (p["profundidade"], p["largura"])
+    if eixo == "x":
+        P = lambda u, n, z: Vector((-comp / 2 + u, -esp / 2 - n, z))   # face S (a que a câmera vê)
+        ext = (-comp / 2, comp / 2, -esp / 2, esp / 2)
+    else:
+        P = lambda u, n, z: Vector((esp / 2 + n, -comp / 2 + u, z))    # face E
+        ext = (-esp / 2, esp / 2, -comp / 2, comp / 2)
+    forma = p.get("forma", "a")
+    ponta = p.get("ponta", 7.0)
+    meio = p.get("meio", 5.8)
+    f = p.get("falha", [1.2, 3.0])           # trecho do meio mais baixo (forma c)
+    arco = p.get("arco")                      # {pos, meia, peitoril, arranque}
+
+    def perfil(u):
+        if u < 0.3 or u > comp - 0.3:
+            return ponta
+        t = min(u - 0.3, comp - 0.3 - u) / (comp / 2 - 0.3)
+        h = meio + (ponta - meio) * (1.0 - min(1.0, t * 1.15)) ** 1.5
+        if forma == "c" and f[0] < u < f[1]:
+            q = 1.0 - abs((u - f[0]) / (f[1] - f[0]) - 0.5) * 2
+            fundo = p.get("fundo", 1.1)
+            h = fundo + (meio - fundo) * (1 - min(1.0, q * 1.6)) * 0.6
+        return h
+
+    def vazios(u):
+        v = []
+        if arco:
+            dx = u - arco["pos"]
+            if abs(dx) < arco["meia"]:
+                topo = arco["arranque"] + math.sqrt(max(0.0, arco["meia"] ** 2 - dx * dx)) * 0.95
+                v.append((arco["peitoril"], topo))
+        return v
+    _objeto_de("casca_tijolo", _colunas(P, comp, -esp, 0.0, perfil, vazios, 0.2, 1.0, rng, recuo=0.14), M["ruina"])
+    _objeto_de("casca_base", lambda bm: _caixa_local(bm, P, 0.0, comp, -esp, 0.0, 0.0, 0.3), M["base"])
+
+    def detalhes(bm):
+        zf = p.get("friso", 3.4)
+        for i in range(int(round(comp / 0.2))):
+            u0, u1 = 0.2 * i, 0.2 * (i + 1)
+            um = (u0 + u1) / 2
+            if perfil(um) > zf + 0.4 and not any(a <= zf + 0.1 <= b for a, b in vazios(um)):
+                _caixa_local(bm, P, u0, u1, -0.03, 0.0, zf, zf + CURSO * 1.6)
+        if arco:
+            pts = _arco_pts(arco["pos"] - arco["meia"] - 0.04, arco["pos"] + arco["meia"] + 0.04, arco["arranque"],
+                            arco["meia"] * 0.95 + 0.05, passos=10)
+            for (ua, za), (ub, zb) in zip(pts, pts[1:]):
+                um, zm = (ua + ub) / 2, (za + zb) / 2
+                _caixa_local(bm, P, um - 0.08, um + 0.08, -0.03, 0.0, zm - 0.02, zm + 0.2)
+            _caixa_local(bm, P, arco["pos"] - arco["meia"] - 0.15, arco["pos"] + arco["meia"] + 0.15, -0.05, 0.0,
+                         arco["peitoril"] - 0.1, arco["peitoril"])
+    _objeto_de("casca_aduelas", detalhes, M["arco"])
+    fu = p.get("fuligem", 0.7)
+    _recozidos("casca_recozidos", [(P, 0.0, comp - 0.1, 0.0, perfil)], 40 + 50 * fu, M, rng, fu)
+
+    def entulho(bm):
+        for _ in range(int(comp * 4)):
+            u = rng.uniform(0.1, comp - 0.3)
+            nn = rng.uniform(-esp, -esp + 0.0)
+            _caixa_local(bm, P, u, u + rng.choice((0.12, 0.24)), nn, nn + 0.12, 0.0, rng.choice((1, 1, 2, 3)) * CURSO)
+    _objeto_de("casca_entulho", entulho, M["ruina"])
+    _mato("casca_mato", P, comp - 0.6, -0.12, -0.03, M, rng, p.get("mato", 9), 0.8, 0.3)
+    _conferir_pegada("a casca", ext, p["largura"], p["profundidade"])
+    return {}
+
+
+def _materiais_palicada(M):
+    """Paliçada de ferro e chapa (R5-03): trilho em ferro escuro (a ferrugem só em manchas) e chapa cinza."""
+    M["trilho_p"] = materiais.material("trilho_palicada", "ferro", k=0.35, ruido=11.0, oa=0.7, tons=[1, 3])
+    M["mancha_p"] = materiais.material("mancha_palicada", "ferrugem", k=0.3, ruido=14.0, oa=0.7, tons=[0, 2])
+
+
+def _chapa_palicada(M, rng):
+    """Chapa cinza na maior parte; de vez em quando uma placa enferrujada."""
+    return M["ferr2"] if rng.random() < 0.2 else M["crua"]
+
+
+def _palicada(p, M, rng):
+    """Trecho de paliçada de trilho remendada (R5-03): trilhos fincados de pé a cada ~0,54 m, chapas
+    onduladas pregadas atrás deles em duas fiadas, remendos por cima e duas travessas de trilho que
+    correm de ponta a ponta (é o que encaixa com o trecho seguinte, o canto e o portão). `eixo` x ou y."""
+    eixo = p.get("eixo", "x")
+    comp, esp = (p["largura"], p["profundidade"]) if eixo == "x" else (p["profundidade"], p["largura"])
+    if eixo == "x":
+        P = lambda u, n, z: Vector((-comp / 2 + u, -esp / 2 - n, z))
+        ext = (-comp / 2, comp / 2, -esp / 2, esp / 2)
+    else:
+        P = lambda u, n, z: Vector((esp / 2 + n, -comp / 2 + u, z))
+        ext = (-esp / 2, esp / 2, -comp / 2, comp / 2)
+    # n = 0 é a borda da pegada voltada para a câmera; o corpo da paliçada fica em n de -esp a 0
+    _materiais_palicada(M)
+    alt = p.get("altura", 3.0)
+    npostes = p.get("postes", 8)
+    us = [0.09 + (comp - 0.18) * i / (npostes - 1) for i in range(npostes)]
+    hs = [alt if i in (0, npostes - 1) else alt - rng.choice((0.0, 0.1, 0.2, 0.3)) for i in range(npostes)]
+
+    def postes(bm):
+        for u, h in zip(us, hs):
+            _caixa_local(bm, P, u - 0.07, u + 0.07, -0.5, -0.12, 0.0, h)          # alma e patim, de pé
+            _caixa_local(bm, P, u - 0.12, u + 0.12, -0.14, -0.04, h - 0.22, h)     # o boleto do trilho no alto
+    _objeto_de("palicada_postes", postes, M["trilho_p"])
+    for fi, (za, zb) in enumerate(((0.0, 1.55), (1.45, alt))):
+        u = 0.0
+        while u < comp - 0.05:
+            larg = min(comp - u, rng.choice((0.5, 0.6, 0.7)))
+            if comp - u - larg < 0.3:
+                larg = comp - u
+            ha = za if fi == 0 else za + rng.choice((-0.05, 0.0, 0.1))
+            hb = zb if fi == 0 else zb - rng.choice((0.0, 0.1, 0.25, 0.4)) * (0 if u < 0.2 or u > comp - 0.7 else 1)
+            Pc = lambda uu, n, z: P(uu, n - 0.2, z)
+            _parede_chapa("palicada_chapa_%d_%d" % (fi, int(u * 100)), Pc, u + 0.02, u + larg - 0.02, ha, hb, M, rng,
+                          material=_chapa_palicada(M, rng))
+            u += larg
+    for i in range(p.get("remendos", 6)):
+        uu = rng.uniform(0.3, comp - 0.9)
+        zz = rng.uniform(0.3, alt - 1.2)
+        ww, hh = rng.choice((0.4, 0.5, 0.6)), rng.choice((0.4, 0.5, 0.7))
+        Pc = lambda u_, n, z: P(u_, n - 0.13, z)
+        _parede_chapa("palicada_remendo_%d" % i, Pc, uu, uu + ww, zz, zz + hh, M, rng,
+                      material=M["ferr"] if rng.random() < 0.6 else M["ferr2"])
+
+    def travessas(bm):
+        for z in (0.78, alt - 0.55):
+            _caixa_local(bm, P, 0.0, comp, -0.22, -0.02, z, z + 0.06)
+            _caixa_local(bm, P, 0.0, comp, -0.14, -0.06, z + 0.06, z + 0.26)
+            _caixa_local(bm, P, 0.0, comp, -0.2, -0.02, z + 0.26, z + 0.32)
+    _objeto_de("palicada_travessas", travessas, M["trilho_p"])
+
+    def ferragem(bm):   # braçadeiras de ferro onde a travessa pega o poste
+        for u in us[::2]:
+            for z in (0.78, alt - 0.55):
+                _caixa_local(bm, P, u - 0.12, u + 0.12, -0.24, 0.0, z - 0.02, z + 0.34)
+    _objeto_de("palicada_bracadeiras", ferragem, M["ferro"])
+    fu = p.get("fuligem", 0.5)
+    _recozidos("palicada_fuligem", [(lambda u, n, z: P(u, n - 0.2, z), 0.0, comp, 0.0, lambda u: alt - 0.3)],
+               10, M, rng, fu)
+    _conferir_pegada("a paliçada", ext, p["largura"], p["profundidade"])
+    return {}
+
+
+def _palicada_canto(p, M, rng):
+    """Canto da paliçada (R5-03), 1 × 1 m: um bastião de quatro trilhos de canto e chapas nas faces S e E
+    (as que a câmera vê). Serve de canto em qualquer orientação: o trecho vizinho entra por uma das
+    faces escondidas ou cobre a face visível com o seu próprio desenho."""
+    w, d = p["largura"], p["profundidade"]
+    alt = p.get("altura", 3.0)
+    _materiais_palicada(M)
+    hx, hy = w / 2, d / 2
+    S = lambda u, n, z: Vector((-hx + u, -hy - n, z))
+    E = lambda u, n, z: Vector((hx + n, -hy + u, z))
+
+    def postes(bm):
+        for x, y in ((-hx + 0.16, -hy + 0.16), (hx - 0.16, -hy + 0.16), (hx - 0.16, hy - 0.16), (-hx + 0.16, hy - 0.16)):
+            _bm_caixa(bm, x - 0.16, x + 0.16, y - 0.16, y + 0.16, 0.0, alt)
+            _bm_caixa(bm, x - 0.19, x + 0.19, y - 0.19, y + 0.19, alt - 0.2, alt)
+        _caixa_local(bm, S, 0.41, 0.59, -0.3, -0.06, 0.0, alt - 0.15)
+        _caixa_local(bm, E, 0.41, 0.59, -0.3, -0.06, 0.0, alt - 0.15)
+    _objeto_de("canto_postes", postes, M["trilho_p"])
+    for nome, P in (("s", S), ("e", E)):
+        for fi, (za, zb) in enumerate(((0.0, 1.6), (1.5, alt - 0.15))):
+            Pc = lambda uu, n, z, P=P: P(uu, n - 0.1, z)
+            _parede_chapa("canto_chapa_%s_%d" % (nome, fi), Pc, 0.3, 0.7, za, zb, M, rng,
+                          material=M["crua"] if fi == 0 else M["ferr2"])
+
+    def travessas(bm):
+        for P in (S, E):
+            for z in (0.78, alt - 0.55):
+                _caixa_local(bm, P, 0.0, 1.0, -0.2, -0.02, z, z + 0.06)
+                _caixa_local(bm, P, 0.0, 1.0, -0.14, -0.06, z + 0.06, z + 0.26)
+                _caixa_local(bm, P, 0.0, 1.0, -0.2, -0.02, z + 0.26, z + 0.32)
+    _objeto_de("canto_travessas", travessas, M["trilho_p"])
+    _conferir_pegada("o canto da paliçada", (-hx, hx, -hy, hy), w, d)
+    return {}
+
+
+def _forno_camara(p, M, rng):
+    """Forno de câmara em ruína (R5-03, `bv_forno_morto` b): caixa retangular de tijolo (5,4 × 3,8 m) com a
+    abóbada quase toda caída (restam três nervuras do lado oeste), duas bocas em arco entupidas na face
+    sul, o canto leste desabado e um toco de chaminé atrás. Até 3,9 m. Sem porta, alçapão, degrau nem brilho."""
+    w, d = p["largura"], p["profundidade"]
+    zp = 0.25
+    X0, X1, Y0, Y1, e = -2.7, 2.7, -1.9, 1.9, 0.45
+    _objeto_de("camara_laje", lambda bm: _bm_caixa(bm, -2.9, 2.9, -2.4, 2.4, 0.0, zp), M["base"])
+    PS = lambda u, n, z: Vector((X0 + u, Y0 - n, z))        # face sul (n para a câmera)
+    PE = lambda u, n, z: Vector((X1 + n, Y0 + u, z))        # face leste
+    PN = lambda u, n, z: Vector((X0 + u, Y1 - n, z))        # parede norte (n negativo = para dentro)
+    PW = lambda u, n, z: Vector((X0 + n, Y0 + u, z))
+    cs, ce = X1 - X0, Y1 - Y0
+    bocas_u = [1.15, 3.15]
+    meia = 0.5
+
+    def perfil_s(u):    # a parede sul desce para o leste
+        return 2.5 - 1.2 * (u / cs) ** 1.5
+
+    def vz_s(u):
+        v = []
+        for b in bocas_u:
+            dx = u - b
+            if abs(dx) < meia:
+                v.append((zp, 1.1 + 0.4 * math.sqrt(max(0.0, 1.0 - (dx / meia) ** 2))))
+        return v
+
+    def perfil_e(u):    # a parede leste, a mais caída
+        return 1.7 - 0.9 * math.sin(math.pi * min(1.0, u / ce)) + 0.5 * (u / ce)
+
+    def perfil_n(u):
+        return 3.1 - 0.5 * abs(u / cs - 0.35)
+
+    def perfil_w(u):
+        return 2.8 - 0.4 * (u / ce)
+    _objeto_de("camara_sul", _colunas(PS, cs, -e, 0.0, perfil_s, vz_s, 0.2, 1.0, rng), M["ruina"])
+    _objeto_de("camara_leste", _colunas(PE, ce, -e, 0.0, perfil_e, None, 0.2, 1.0, rng), M["ruina"])
+    _objeto_de("camara_norte", _colunas(PN, cs, -e, 0.0, perfil_n, None, 0.2, 1.0, rng), M["ruina"])
+    _objeto_de("camara_oeste", _colunas(PW, ce, 0.0, e, perfil_w, None, 0.2, 1.0, rng), M["ruina"])
+
+    def fundo(bm):   # o fundo escuro e entupido das bocas
+        for b in bocas_u:
+            _caixa_local(bm, PS, b - meia, b + meia, -e - 0.02, -e + 0.02, zp, 1.5)
+    _objeto_de("camara_bocas", fundo, M["recozido"])
+
+    def aduelas(bm):   # o arco de tijolo escuro nas bocas
+        for b in bocas_u:
+            pts = _arco_pts(b - meia - 0.04, b + meia + 0.04, 1.1, 0.4, passos=9)
+            for (ua, za), (ub, zb) in zip(pts, pts[1:]):
+                um, zm = (ua + ub) / 2, (za + zb) / 2
+                _caixa_local(bm, PS, um - 0.07, um + 0.07, -0.04, 0.0, zm - 0.02, zm + 0.2)
+            for s in (-1, 1):
+                _caixa_local(bm, PS, b + s * (meia + 0.05) - 0.06, b + s * (meia + 0.05) + 0.06, -0.04, 0.0, zp, 1.15)
+    _objeto_de("camara_aduelas", aduelas, M["arco"])
+
+    def nervuras(bm):   # três nervuras da abóbada, do lado oeste, de uma parede à outra
+        for xr in (-2.3, -1.45, -0.6):
+            n = 10
+            for k in range(n):
+                t = (k + 0.5) / n
+                y = Y0 + e + (Y1 - Y0 - 2 * e) * t
+                z = 2.35 + 1.15 * math.sin(math.pi * t)
+                _bm_caixa(bm, xr - 0.2, xr + 0.2, y - 0.2, y + 0.2, z - 0.14, z + 0.14)
+    _objeto_de("camara_nervuras", nervuras, M["ruina"])
+
+    def ferro(bm):   # tirantes de ferro e uma cinta que se solta no leste
+        for u in (0.15, 2.15, 4.15, 5.25):
+            h = min(perfil_s(u), 2.4) - 0.05
+            if any(abs(u - b) < meia + 0.15 for b in bocas_u):
+                continue
+            _caixa_local(bm, PS, u - 0.04, u + 0.04, 0.0, 0.05, 0.3, h)
+            _caixa_local(bm, PS, u - 0.12, u + 0.12, 0.0, 0.06, 0.55, 0.65)
+        for u0, u1 in ((0.0, 0.6), (3.7, 5.3)):
+            _caixa_local(bm, PS, u0, u1, 0.0, 0.05, 1.75, 1.87)
+        for u in (0.2, 1.4, 2.8):
+            _caixa_local(bm, PE, u - 0.04, u + 0.04, 0.0, 0.05, 0.3, 0.9 + 0.2 * (u / ce))
+    _objeto_de("camara_ferro", ferro, M["ferro"])
+    _objeto_de("camara_chapa", lambda bm: _diagonal(bm, PS(bocas_u[1] - 0.2, 0.55, 0.3), PS(bocas_u[1] + 0.25, 0.08, 1.25), 0.6),
+               M["ferr2"])
+    _objeto_de("camara_trilho", lambda bm: _diagonal(bm, PS(bocas_u[0] + 0.65, 0.45, 0.3), PS(bocas_u[0] + 0.95, 0.12, 1.45), 0.09),
+               M["trilho"])
+
+    def entulho(bm):   # nas bocas, ao pé, no canto leste caído e dentro
+        for b in bocas_u:
+            for _ in range(18):
+                u = b + rng.uniform(-meia * 0.95, meia * 0.95)
+                n = rng.uniform(-0.1, 0.45)
+                _caixa_local(bm, PS, u, u + rng.choice((0.12, 0.24)), n, n + 0.12, zp, zp + rng.choice((1, 2, 3, 4)) * 0.09)
+        for _ in range(34):
+            u = rng.uniform(0.2, cs - 0.2)
+            n = rng.uniform(0.1, 0.45)
+            _caixa_local(bm, PS, u, u + rng.choice((0.12, 0.24)), n, n + 0.12, zp, zp + rng.choice((1, 1, 2)) * CURSO)
+        for _ in range(26):
+            y = rng.uniform(Y0 + 0.1, Y1 - 1.2)
+            x = rng.uniform(X1 - 0.3, 2.75)
+            _bm_caixa(bm, x, x + rng.choice((0.12, 0.24)), y, y + 0.12, zp, zp + rng.choice((1, 2, 3, 4)) * CURSO)
+        for _ in range(16):
+            x, y = rng.uniform(X0 + 0.6, X1 - 0.6), rng.uniform(Y0 + 0.6, Y1 - 0.6)
+            _bm_caixa(bm, x, x + 0.24, y, y + 0.12, zp, zp + rng.choice((2, 3, 5)) * CURSO)
+    _objeto_de("camara_entulho", entulho, M["ruina"])
+
+    def toco(bm):
+        for k, h in enumerate([3.9, 3.6, 3.4, 3.2]):
+            xa = -2.5 + (k % 2) * 0.5
+            ya = 1.3 + (k // 2) * 0.5
+            _bm_caixa(bm, xa, xa + 0.5, ya, ya + 0.5, zp, h)
+    _objeto_de("camara_toco", toco, M["ruina"])
+    _recozidos("camara_fuligem_s", [(PS, 0.0, cs - 0.1, 0.0, perfil_s)], 40, M, rng, 0.7)
+    _recozidos("camara_fuligem_e", [(PE, 0.0, ce - 0.1, 0.0, perfil_e)], 18, M, rng, 0.7)
+    _conferir_pegada("o forno de câmara", (-2.9, 2.9, -2.4, 2.4), w, d)
     return {}
 
 
@@ -1602,8 +1985,16 @@ def construir(p):
     """Monta o prédio e devolve os pontos em metros do jogo: {"luzN": [x, y, z], "fumacaN": …}."""
     if p.get("fuste"):      # R2-03: a Velha (chaminé morta); as casas não passam por aqui
         return _velha(p)
+    if p.get("forno") == "camara":   # R5-03: forno de câmara em ruína
+        return _forno_camara(p, _materiais(p), random.Random(p.get("semente", 3)))
     if p.get("forno"):      # R2-03: o forno morto
         return _forno_morto(p)
+    if p.get("casca") or p.get("palicada") or p.get("palicada_canto"):   # R5-03
+        rng = random.Random(p.get("semente", 3))
+        M = _materiais(p)
+        if p.get("casca"):
+            return _casca(p, M, rng)
+        return _palicada(p, M, rng) if p.get("palicada") else _palicada_canto(p, M, rng)
     rng = random.Random(p.get("semente", 3))
     w, d = p["largura"], p["profundidade"]
     corpo = p.get("corpo", [w, d, 0.0, 0.0])

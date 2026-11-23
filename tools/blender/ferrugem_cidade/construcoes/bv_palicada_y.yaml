@@ -1,0 +1,16 @@
+# Trecho reto da paliçada de Brasa-Velha correndo no eixo y do mapa (R5-03), irmão de `bv_palicada` (ver lá).
+# Pegada 0,6 × 4 m, altura 3 m. Campos: ferrugem_cidade/predio.py (`_palicada`).
+tipo: predio
+sem_porta: true
+id: bv_palicada_y
+manifesto: {id: prop.bv_palicada_y}
+quadro: [300, 240]
+ancora: [150, 190]
+semente: 82
+largura: 0.6
+profundidade: 4.0
+palicada: true
+eixo: y
+altura: 3.0
+fuligem: 0.5
+pixelizador: {ambiente: 0.30, difusa: 0.52}

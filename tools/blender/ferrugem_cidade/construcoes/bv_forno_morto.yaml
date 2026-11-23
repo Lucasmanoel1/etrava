@@ -3,6 +3,9 @@
 # entupidas (entulho e uma chapa torta), cintas de ferro soltas, toco de chaminé quebrado atrás.
 # Nada que sugira passagem para baixo: sem porta, alçapão nem degrau; sem brilho.
 # Campos: ferrugem_cidade/predio.py (`_forno_morto`).
+# R5-03: variantes. A primeira (sem nome, id bv_forno_morto) é a de sempre, sem mudar nada; b é um forno de
+# câmara retangular com a abóbada caída (`_forno_camara`); c é um forno-garrafa menor, mais baixo, com
+# um irmão caído ao lado. Todas 6 × 5 m, até 3,9 m, sem porta, degrau nem brilho.
 tipo: predio
 sem_porta: true
 id: bv_forno_morto
@@ -16,4 +19,17 @@ forno: true
 bocas: [-122.0, -52.0]
 desaba: -10.0
 cobertura: chapa
+variantes:
+  - {}
+  - nome: b
+    forno: camara
+    semente: 12
+  - nome: c
+    semente: 14
+    raio: 1.9
+    tambor: 1.5
+    cupula: 1.6
+    bocas: [-128.0, -48.0]
+    desaba: 70.0
+    irmao: true
 pixelizador: {ambiente: 0.30, difusa: 0.52}
