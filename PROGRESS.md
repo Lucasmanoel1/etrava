@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R4 — Companheira: concluído, aguardando aprovação** (R4-01 a R4-08 feitos). Próximo: R5 (arte em massa), só com o ok do diretor.
+- **Marco atual:** **R5 — Arte em massa: em andamento** (R4 aprovado, D-159). Cartões em `docs/expansao/v0.2/R5.md`. Onda 1: R5-01a, R5-01b, R5-02, R5-05.
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R4 (companheira)

@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 concluído, aguardando aprovação** (2026-11-23, D-158). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -127,3 +127,21 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-06 | Salário, limites, testemunha, comentários | feito | etrava-codigo | estado em `world.vars` (`<npc>_saida_pendente`, `_saindo`, `_ultimo_comentario`); `Story.abrirNo` e gancho em `close`; condição de var no YAML é `{var: {name, min}}` |
 | R4-07 | Cliente: a companheira na tela | feito | etrava-codigo | 6 capturas r4 vistas; queda usa a folha do saqueador (reserva, D-158 §3: Vessa nasce com `papel: saqueador`); comando `grupo` de depuração |
 | R4-08 | Calibragem | feito | orquestrador | 4 rodadas; média de vitória das lutas de gente 70,8 % (D-158 §5); `lutas` lê a ficha do conteúdo; testes de grupo acrescentam a ficha de teste |
+| R5-01a | A escória mais calma | em andamento | etrava-arte | onda 1 |
+| R5-01b | Marco alto esmaece só até 0,6 | em andamento | etrava-codigo | onda 1 |
+| R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | em andamento | etrava-arte | onda 1 |
+| R5-05 | Gente I | em andamento | etrava-arte | onda 1 |
+| R5-03 | Fornos mortos, casca, paliçada | livre | etrava-arte | depois do R5-02 |
+| R5-04 | Objetos de forno e de escória | livre | etrava-arte |  |
+| R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
+| R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
+| R5-08 | Caolho e os desertores | livre | etrava-arte |  |
+| R5-09 | Vessa com golpe, dano e queda | livre | etrava-arte |  |
+| R5-10 | Móveis da cultura | livre | etrava-arte |  |
+| R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
+| R5-12 | Ícones de itens | livre | etrava-arte |  |
+| R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-02, 03, 04 |
+| R5-14 | Estrada do cobre e o vau | livre | etrava-mapa + etrava-arte |  |
+| R5-15 | Retratos de camada A | livre | orquestrador |  |
+| R5-16 | Ilustração do mapa da região | livre | orquestrador |  |
+| R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |

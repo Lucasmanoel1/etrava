@@ -1286,3 +1286,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **Meta do R4-08:** a frase da arquitetura ("60 a 75 % de vitória ou fuga bem-sucedida" com aliada na Luta 30) não pode ser lida ao pé da letra: sozinho a Luta 30 já tem 78 a 100 % de vitória + fuga, e a aliada pioraria a luta. Leitura adotada: **com aliada, Luta 30, vitória entre 60 e 75 % contra 3 saqueadores e contra 4 desertores** ("perigoso, mas sobrevivido": costuma vencer, nem sempre). Os 2 lobos ficam fora (sozinho já é 100 %); com aliada, só não podem cair abaixo de 95 %. O `lutas` passa a ler a ficha `aliada_lanca` de `content/allies.yaml` quando ela existe (a embutida fica como reserva).
      **Ajuste na calibragem:** nenhuma ficha põe 3 saqueadores e 4 desertores em 60–75 % ao mesmo tempo (o salto de 3 para 4 inimigos é estrutural). Meta final: a média de vitória das duas lutas de gente em 60–75 %, com 4 desertores ≥ 40 %. Ficha final: vida 62, dano 6,5, perícia 24, foge abaixo de 30 % (média 70,8 %; 96,5 % e 45 %). Relatório em `docs/expansao/v0.2/lutas_r4.md`.
 - **Alternativa descartada:** vitória + fuga em 60–75 % (a aliada deixaria o jogador pior do que sozinho); trocar a folha do aliado caído pela própria em pé (parece que ela não caiu).
+
+## D-159 — R4 aprovado; R5 aberto com 18 cartões
+- **Data:** 2026-11-23
+- **Decisão:** o diretor mandou continuar ("continua"): as três decisões da parada do R4 ficam como em D-158. Cartões do R5 escritos em `docs/expansao/v0.2/R5.md` (R5-01a a R5-17, quatro ondas). Pontos de escolha:
+  1. **Vessa continua `papel: comum`** e ganha golpe, dano e queda por `animacoes_extra` (R5-09): o papel saqueador tiraria `sentar`, `conversar` e `dormir`, que ela usa como pessoa. Corrige o que D-158 §3 dizia.
+  2. **As construções do R2 não são refeitas**; "Cadinho, entreposto, casa do prático" do resumo do PLANO §6 já existem. O que falta da cidade: portão, casa da Rota, casa dos fornos, fornos mortos `b`/`c`/sete, casca de tijolo em ruína (D-155 §3), paliçada.
+  3. **O mapa da cidade inteira** (~96 × 72 m, a fatia no mesmo lugar) entra no R5 (R5-13): o resumo do PLANO não o listava, mas sem ele não há onde pôr as construções nem as agendas do R6.
+  4. **Dezenove pessoas** = Mina, Belmiro, Rede, Teodoro, Quirino; Abdon, Silvana, Tisa, Vicente, Rui; Nonô, caravaneira, dois guardas, carroceiro; Caolho; três desertores. Guardas e desertores com `papel: saqueador` (lutam).
+  5. **Itens:** 25 ícones no R5 com IDs provisórios; a entrada em `items.yaml` é do R6, que pode deixar de usar algum.
+  6. Dreamina no R5: teto de 500 créditos (retratos 300, mapa da região 200).
+- **Alternativa descartada:** refazer as construções do R2 junto com a massa (aprovadas no ET-09; refazer só por pedido).
