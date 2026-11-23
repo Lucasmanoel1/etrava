@@ -7,10 +7,13 @@ import etrava.sim.content.EnemyDef;
 import etrava.sim.content.NpcDef;
 import etrava.sim.nav.NavGrid;
 import etrava.sim.nav.Pathfinder;
+import etrava.sim.rules.Effect;
+import etrava.sim.story.Story;
 import etrava.sim.time.GameClock;
 import etrava.sim.world.ActorState;
 import etrava.sim.world.EnemyState;
 import etrava.sim.world.World;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -32,19 +35,28 @@ public final class Aliados {
     public static final double HISTERESE = 2;
     /** O aliado só luta contra inimigos a esta distância do jogador. */
     public static final double RAIO_DA_LUTA = 14;
+    /** O ato (deeds.yaml) da morte de um companheiro; se o conteúdo não o define, só não se dá o ato. */
+    public static final String MORTE_DEED = "companheira_morreu";
 
     private final ContentDb content;
     private final World world;
     private final Supplier<NavGrid> nav;
     private final Combat combat;
+    private final Story story;
+    /** Eventos de quem levantou fora do {@link #tick} (troca de área); saem no próximo tick. */
+    private final List<SimEvent> pendentes = new ArrayList<>();
     private final Map<String, Long> golpeEm = new TreeMap<>();
     private final Map<String, Long> proximoGolpe = new TreeMap<>();
 
-    Aliados(ContentDb content, World world, Supplier<NavGrid> nav, Combat combat) {
+    /** Vida com que o aliado caído se levanta no fim da luta, em fração da vida máxima da ficha. */
+    public static final double VIDA_AO_LEVANTAR = 0.3;
+
+    Aliados(ContentDb content, World world, Supplier<NavGrid> nav, Combat combat, Story story) {
         this.content = content;
         this.world = world;
         this.nav = nav;
         this.combat = combat;
+        this.story = story;
     }
 
     private static long ticks(double segundos) {
@@ -110,13 +122,48 @@ public final class Aliados {
         a.vida = Math.max(0, a.vida - dmg);
         events.add(new SimEvent.Hit(e.id, id, dmg, false));
         if (a.vida <= 0) {
-            a.estado = World.CAIDO; // levantar, morrer e arrastar são do R4-05
             ActorState npc = world.npcs.get(id);
             if (npc != null) npc.activity = "";
             golpeEm.remove(id);
             for (EnemyState o : world.enemies) if (id.equals(o.alvo)) o.alvo = null; // quem caiu é ignorado
-            events.add(new SimEvent.AllyDown(id));
+            ContentDb.AreaEntry area = world.areaId == null ? null : content.areaEntry(world.areaId);
+            boolean letal = (area != null && area.lethal()) || d.lethal() || !f.downs(); // o critério do jogador (defeat)
+            if (letal) morrer(id, d, events);
+            else {
+                a.estado = World.CAIDO;
+                events.add(new SimEvent.AllyDown(id));
+            }
         }
+    }
+
+    /** Zero em contexto letal (ou sem {@code downs}): sai do grupo, morre, vira ato, memória e crônica. */
+    private void morrer(String id, EnemyDef por, List<SimEvent> events) {
+        NpcDef def = content.npcs().get(id);
+        String nome = def != null ? def.displayName() : id;
+        story.grupo(id, false, events);
+        story.applyAll(List.of(new Effect.NpcStatus(id, "dead")), id, "combate", events);
+        if (content.deeds().containsKey(MORTE_DEED)) story.deed(MORTE_DEED);
+        else org.slf4j.LoggerFactory.getLogger(Aliados.class).warn("ato '{}' não existe; a morte de {} fica sem ato", MORTE_DEED, id);
+        for (NpcDef outro : content.npcs().values()) {
+            if (outro.id().equals(id)) continue;
+            boolean conhecia = outro.relationList().stream().anyMatch(r -> id.equals(r.npc()))
+                    || (def != null && def.relationList().stream().anyMatch(r -> outro.id().equals(r.npc())));
+            if (conhecia) story.remember(outro.id(), MORTE_DEED, id);
+        }
+        world.chronicle.add(new etrava.sim.world.ChronicleEntry(world.clock.tick(), "morte", id,
+                nome + " morreu" + (por == null ? "" : " (" + por.displayName() + ")")));
+        events.add(new SimEvent.AllyDied(id));
+    }
+
+    // ---------------------------------------------------------------- levantar
+
+    /** Quem estava caído se levanta com {@link #VIDA_AO_LEVANTAR} da vida máxima da ficha. */
+    private void levantar(String id, List<SimEvent> events) {
+        World.AllyState a = world.allies.get(id);
+        AllyDef f = ficha(id);
+        a.vida = f == null ? 0 : f.health() * VIDA_AO_LEVANTAR;
+        a.estado = World.DE_PE;
+        events.add(new SimEvent.AllyUp(id));
     }
 
     private AllyDef ficha(String id) {
@@ -131,6 +178,8 @@ public final class Aliados {
         golpeEm.clear();
         proximoGolpe.clear();
         for (String id : world.party) {
+            World.AllyState a = world.allies.get(id);
+            if (a != null && World.CAIDO.equals(a.estado)) levantar(id, pendentes);
             ActorState npc = world.npcs.get(id);
             if (npc != null && LUTANDO.equals(npc.activity)) npc.activity = "";
         }
@@ -159,9 +208,17 @@ public final class Aliados {
      * volta a seguir o jogador (o {@code seguirGrupo} o põe atrás dele). Quem luta fica com {@link #LUTANDO}.
      */
     void tick(List<SimEvent> events) {
+        events.addAll(pendentes);
+        pendentes.clear();
         if (world.party.isEmpty()) return;
         long agora = world.clock.tick();
         EnemyState inimigo = escolherInimigo();
+        if (inimigo == null) { // fim da luta: quem caiu se levanta
+            for (String id : new ArrayList<>(world.party)) {
+                World.AllyState a = world.allies.get(id);
+                if (a != null && World.CAIDO.equals(a.estado)) levantar(id, events);
+            }
+        }
         for (String id : world.party) {
             ActorState npc = world.npcs.get(id);
             AllyDef f = ficha(id);
