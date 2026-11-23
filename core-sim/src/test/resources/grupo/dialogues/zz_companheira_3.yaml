@@ -1,0 +1,11 @@
+# Conversa de teste da companheira do R4-06: a fala normal e as duas saídas.
+id: zz_companheira_3
+start:
+  - {goto: oi}
+nodes:
+  oi:
+    text: "Estou com você."
+  vai_embora_zangada:
+    text: "Chega. Eu vou embora."
+  vai_embora_sem_paga:
+    text: "Três dias sem ver um tostão. Eu vou embora."

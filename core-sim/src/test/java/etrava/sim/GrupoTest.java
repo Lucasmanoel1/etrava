@@ -11,6 +11,7 @@ import etrava.sim.api.Command;
 import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.content.ContentDb;
+import etrava.sim.party.Grupo;
 import etrava.sim.rules.Condition;
 import etrava.sim.rules.Effect;
 import etrava.sim.rules.Rules;
@@ -32,7 +33,7 @@ import org.junit.jupiter.api.io.TempDir;
  * mais {@code grupo/} (duas companheiras de teste e a ficha de aliada). Nada disso mora no {@code content/} real.
  */
 class GrupoTest {
-    private static final String A = "zz_companheira", B = "zz_companheira_2";
+    private static final String A = "zz_companheira", B = "zz_companheira_2", C = "zz_companheira_3";
 
     @TempDir static Path temp;
     private static ContentDb real;
@@ -53,7 +54,8 @@ class GrupoTest {
             }
         }
         Path extra = Path.of(GrupoTest.class.getResource("/grupo").toURI());
-        for (String f : List.of("allies.yaml", "npcs/" + A + ".yaml", "npcs/" + B + ".yaml"))
+        for (String f : List.of("allies.yaml", "npcs/" + A + ".yaml", "npcs/" + B + ".yaml", "npcs/" + C + ".yaml",
+                "dialogues/" + C + ".yaml", "ambient/zz_comentarios.yaml"))
             Files.copy(extra.resolve(f), copia.resolve(f));
         real = ContentDb.load(origem);
         mundo = ContentDb.load(copia);
@@ -346,5 +348,160 @@ class GrupoTest {
         passos(a, 400);
         passos(b, 400);
         assertEquals(SaveGame.hash(a.stateWorld()), SaveGame.hash(b.stateWorld()));
+    }
+
+    // ---------------------------------------------------------------- R4-06: salário, saídas, testemunha, comentários
+
+    private static Simulation comC() throws Exception {
+        Simulation sim = novo();
+        sim.applyNow(List.of(efeito("{party: {add: " + C + "}}")));
+        sim.step();
+        passos(sim, 5);
+        return sim;
+    }
+
+    /** Espera de hora em hora até começar o dia {@code dia}; para se um diálogo abrir. */
+    private static void ateODia(Simulation sim, int dia) {
+        while (sim.stateWorld().clock.day() < dia && sim.stateWorld().dialogue == null) {
+            sim.submit(new Command.Wait(1));
+            passos(sim, 2);
+        }
+    }
+
+    private static List<SimEvent> coletar(Simulation sim, int n) {
+        List<SimEvent> todos = new java.util.ArrayList<>();
+        for (int i = 0; i < n; i++) todos.addAll(sim.step());
+        return todos;
+    }
+
+    private static long linhasDeComentario(List<SimEvent> eventos) {
+        return eventos.stream().filter(e -> e instanceof SimEvent.AmbientLine l && l.ambientId() != null
+                && l.ambientId().startsWith("zz_comentario")).count();
+    }
+
+    @Test
+    void et05aSegueTresAreasEPagaDoisDiasEVaiEmboraNoTerceiroSemPagar() throws Exception {
+        Simulation sim = comC();
+        World w = sim.stateWorld();
+        w.money = 4; // paga 2 dias de 2 moedas
+        // 1. segue por três áreas
+        for (String area : List.of("taverna", "vila", "oficina")) {
+            sim.submit(new Command.EnterArea(area, null));
+            passos(sim, 4);
+            assertEquals(area, w.npcs.get(C).areaId);
+            mesmoHashNoSave(sim, "et05a_" + area);
+        }
+        // 2. é paga 2 dias
+        int dia0 = w.clock.day();
+        ateODia(sim, dia0 + 1);
+        assertEquals(2, w.money);
+        assertEquals(0, w.diasSemPagar.getOrDefault(C, 0));
+        mesmoHashNoSave(sim, "et05a_dia1");
+        ateODia(sim, dia0 + 2);
+        assertEquals(0, w.money);
+        assertEquals(0.0, w.var(C + "_dias_sem_pagar"));
+        mesmoHashNoSave(sim, "et05a_dia2");
+        // 3. fica sem pagar: com 1 e 2 dias ela segue (maxUnpaidDays = 2)
+        ateODia(sim, dia0 + 3);
+        assertEquals(1, w.diasSemPagar.get(C));
+        ateODia(sim, dia0 + 4);
+        assertEquals(2, w.diasSemPagar.get(C));
+        assertEquals(2.0, w.var(C + "_dias_sem_pagar"));
+        sim.submit(new Command.Wait(2));
+        passos(sim, 400);
+        assertTrue(w.noGrupo(C), "no 2º dia sem pagar ainda fica");
+        assertNull(w.dialogue);
+        mesmoHashNoSave(sim, "et05a_dia4");
+        // 4. passa de maxUnpaidDays: a conversa certa abre e, ao fim dela, sai do grupo
+        ateODia(sim, dia0 + 5);
+        assertEquals(3, w.diasSemPagar.get(C));
+        sim.submit(new Command.Wait(1));
+        passos(sim, 2);
+        passos(sim, 600); // o próximo momento livre (a cada 10 minutos de jogo)
+        assertNotNull(w.dialogue, "abriu a conversa de saída");
+        assertEquals("vai_embora_sem_paga", w.dialogue.nodeId);
+        assertTrue(w.noGrupo(C), "ainda no grupo durante a conversa");
+        mesmoHashNoSave(sim, "et05a_conversa");
+        sim.submit(new Command.Advance());
+        List<SimEvent> eventos = sim.step();
+        assertTrue(eventos.contains(new SimEvent.PartyChanged(C, false)), eventos.toString());
+        assertFalse(w.noGrupo(C));
+        assertNull(w.dialogue);
+        assertEquals(0.0, w.var(C + "_dias_sem_pagar"));
+        mesmoHashNoSave(sim, "et05a_saiu");
+    }
+
+    @Test
+    void atoFeitoLongeDelaMudaAOpiniaoEAOpiniaoBaixaLevaAConversaDeSaida() throws Exception {
+        Simulation sim = comC();
+        World w = sim.stateWorld();
+        w.npcs.get(C).x += 50; // longe: fora do alcance de qualquer testemunha comum
+        int antes = w.opinion(C);
+        sim.applyNow(List.of(efeito("{deed: roubo}")));
+        sim.step();
+        assertEquals(antes - 30, w.opinion(C), "ela vê o ato de qualquer distância");
+        // a hora vira, a saída por opinião fica pendente e abre quando o jogador está livre
+        sim.submit(new Command.Wait(1));
+        passos(sim, 2);
+        passos(sim, 600);
+        assertNotNull(w.dialogue);
+        assertEquals("vai_embora_zangada", w.dialogue.nodeId);
+        mesmoHashNoSave(sim, "zangada");
+        sim.submit(new Command.Advance());
+        sim.step();
+        assertFalse(w.noGrupo(C));
+    }
+
+    @Test
+    void foraDoGrupoNaoViuOAto() throws Exception {
+        Simulation sim = novo();
+        World w = sim.stateWorld();
+        int antes = w.opinion(C);
+        w.npcs.get(C).x += 50;
+        sim.applyNow(List.of(efeito("{deed: roubo}")));
+        sim.step();
+        assertEquals(antes, w.opinion(C));
+    }
+
+    @Test
+    void dormindoNaoViuOAto() throws Exception {
+        Simulation sim = comC();
+        World w = sim.stateWorld();
+        int antes = w.opinion(C);
+        w.npcs.get(C).activity = "dormir";
+        sim.applyNow(List.of(efeito("{deed: roubo}")));
+        sim.step();
+        assertEquals(antes, w.opinion(C));
+    }
+
+    @Test
+    void conversaDeAteQuatroMetrosNoGrupo() throws Exception {
+        Simulation sim = comC();
+        World w = sim.stateWorld();
+        w.npcs.get(C).x = sim.view().playerX() + 3.5;
+        w.npcs.get(C).y = sim.view().playerY();
+        sim.submit(new Command.Talk(C));
+        sim.step();
+        assertNotNull(w.dialogue, "a 3,5 m ela conversa sem o jogador andar");
+        assertEquals(C, w.dialogue.npcId);
+    }
+
+    @Test
+    void comentarioNaoRepeteAntesDe90Segundos() throws Exception {
+        Simulation sim = comC();
+        World w = sim.stateWorld();
+        long inicio = w.clock.tick();
+        assertEquals(2, linhasDeComentario(coletar(sim, 2600)), "um comentário (2 falas) nos primeiros 2600 ticks");
+        long ultimo = (long) w.var(C + "_ultimo_comentario");
+        assertTrue(ultimo > inicio && ultimo <= inicio + 300, "guardado numa var de mundo: " + (ultimo - inicio));
+        mesmoHashNoSave(sim, "comentario1");
+        assertEquals(2, linhasDeComentario(coletar(sim, 1500)), "o segundo só depois dos 90 s");
+        assertTrue((long) w.var(C + "_ultimo_comentario") - ultimo >= Grupo.INTERVALO_COMENTARIO);
+        mesmoHashNoSave(sim, "comentario2");
+    }
+
+    @Test
+    void comentarioNaoSaiSemGrupo() throws Exception {
+        assertEquals(0, linhasDeComentario(coletar(novo(), 3000)));
     }
 }

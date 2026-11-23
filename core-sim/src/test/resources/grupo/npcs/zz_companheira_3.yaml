@@ -1,0 +1,17 @@
+id: zz_companheira_3
+name: Companheira de teste (saídas e comentários)
+layer: B
+sprite: personagem.viajante
+dialogue: zz_companheira_3
+status: away
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: vila/praca}
+companion:
+  wage: {perDay: 2, maxUnpaidDays: 2}
+  combat: zz_aliada_lanca
+  follows: {distance: 1.6}
+  leaves:
+    - {when: {opinion: {npc: zz_companheira_3, max: -15}}, node: vai_embora_zangada}
+    - {when: {var: {name: zz_companheira_3_dias_sem_pagar, min: 3}}, node: vai_embora_sem_paga}
+  remarks: ambient/zz_comentarios.yaml
+  witnesses: true
