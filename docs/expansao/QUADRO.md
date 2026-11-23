@@ -128,7 +128,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-07 | Cliente: a companheira na tela | feito | etrava-codigo | 6 capturas r4 vistas; queda usa a folha do saqueador (reserva, D-158 §3: Vessa nasce com `papel: saqueador`); comando `grupo` de depuração |
 | R4-08 | Calibragem | feito | orquestrador | 4 rodadas; média de vitória das lutas de gente 70,8 % (D-158 §5); `lutas` lê a ficha do conteúdo; testes de grupo acrescentam a ficha de teste |
 | R5-01a | A escória mais calma | em andamento | etrava-arte | onda 1 |
-| R5-01b | Marco alto esmaece só até 0,6 | em andamento | etrava-codigo | onda 1 |
+| R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
 | R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | em andamento | etrava-arte | onda 1 |
 | R5-05 | Gente I | em andamento | etrava-arte | onda 1 |
 | R5-03 | Fornos mortos, casca, paliçada | livre | etrava-arte | depois do R5-02 |
