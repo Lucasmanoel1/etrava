@@ -1,0 +1,34 @@
+# A casa da Rota de Brasa-Velha (R5-02), junto ao portão: onde os cobradores de Torek contam quem entra.
+# Pegada 6 × 5 m (content/props/ferrugem_cidade.yaml), altura 5,5 m. Guarita de tijolo de um piso, telhado
+# de chapa de uma água (alto ao norte). Lê-se como lugar de cobrar: o balcão de cobrança vira para a rua
+# (sul) sob um telheiro de chapa em postes de trilho, o cofre de ferro em cima do tampo, uma tábua de contas
+# na parede acima do telheiro e o lampião ao lado da porta. A janela larga atrás do balcão acende. A porta
+# (face sul, canto leste) fica livre: o balcão acaba antes dela. Campos: ferrugem_cidade/predio.py.
+tipo: predio
+id: bv_casa_rota
+manifesto: {id: prop.bv_casa_rota}
+quadro: [700, 480]
+ancora: [320, 340]
+semente: 101
+largura: 6.0
+profundidade: 5.0
+corpo: [5.6, 3.9, 0.0, -0.55]
+parede: 3.9
+telhado: 1.6
+aguas: 1
+alto: N
+cobertura: chapa
+beiral: 0.3
+beiral_alto: 0.0
+remendos: 0.5
+fuligem: 0.45
+chamine: {x: -1.6, y: -1.8, acima: 0.7}
+aberturas:
+  - {face: S, pos: 1.95, peitoril: 1.3, largura: 1.7, altura: 0.95}
+  - {face: S, pos: 4.75, porta: true, largura: 0.95, altura: 2.1}
+  - {face: E, pos: 1.5, peitoril: 1.4, largura: 0.6, altura: 0.8}
+acrescimos:
+  - {tipo: balcao, de: 0.4, ate: 3.6, prof: 0.8, altura: 1.05, telheiro: {alto: 2.95, baixo: 2.5, avanco: 0.2}}
+  - {tipo: tabua_contas, de: 0.75, ate: 3.25, z0: 3.1, z1: 3.75}
+  - {tipo: lanterna, pos: 3.95, altura: 2.3}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

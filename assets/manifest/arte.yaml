@@ -3239,6 +3239,18 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_cadinho.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.bv_casa_fornos"
+  type: "sprite"
+  file: "arte/construcoes/bv_casa_fornos.png"
+  anchor:
+  - 231.0
+  - 298.0
+  emissive: "arte/construcoes/bv_casa_fornos_brilho.png"
+  meta: "arte/construcoes/bv_casa_fornos.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_fornos.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_casa_pratico"
   type: "sprite"
   file: "arte/construcoes/bv_casa_pratico.png"
@@ -3250,6 +3262,18 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_pratico.yaml)\
     \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_casa_rota"
+  type: "sprite"
+  file: "arte/construcoes/bv_casa_rota.png"
+  anchor:
+  - 165.0
+  - 245.0
+  emissive: "arte/construcoes/bv_casa_rota_brilho.png"
+  meta: "arte/construcoes/bv_casa_rota.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_rota.yaml) +\
+    \ pixelizador"
   license: "proprio"
 - id: "prop.bv_casa_tijolo"
   type: "sprite"
@@ -3301,6 +3325,17 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
     \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_portao"
+  type: "sprite"
+  file: "arte/construcoes/bv_portao.png"
+  anchor:
+  - 124.0
+  - 201.0
+  emissive: "arte/construcoes/bv_portao_brilho.png"
+  meta: "arte/construcoes/bv_portao.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_portao.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.bv_velha"
   type: "sprite"
