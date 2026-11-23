@@ -1,0 +1,29 @@
+# Mestre Abdon, mestre dos fornos, da idade da Juna Calder (camada A). Nome provisório (NARRATIVA §7).
+# "Só fala de dinheiro": gordo, bolsa de moedas à vista no cinto, corrente de relógio no colete.
+tipo: personagem
+id: abdon
+manifesto: {id: personagem.abdon, papel: comum}
+ficha:
+  idade: 66
+  oficio: mestre dos fornos
+  traco: corpo gordo + colete vinho com corrente de relógio dourada + bolsa de moedas cheia no cinto + avental curto + bigode
+  postura: ereta de barriga, polegares no cinto; conta o que as pessoas valem
+  trabalho: nenhum   # inspeciona; não pega no martelo
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.9, fps: 8, balanco: 0.65}
+corpo: {altura: 1.68, corpo: largo, idade: velho, barriga: 0.7, bracos: 1.1, cabeca: 1.2}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: colete, rampa: tecido_vermelho}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: bigode}
+  - {peca: avental, rampa: couro, comprimento: curto}
+  - {peca: cinto, rampa: couro}
+  - {peca: corrente_relogio, rampa: latao}
+  - {peca: bolsa_moedas, rampa: couro}

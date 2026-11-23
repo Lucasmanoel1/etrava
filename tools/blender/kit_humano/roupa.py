@@ -468,6 +468,49 @@ def ferramenta(c, mao_lado, qual):
               segmentos=10)
 
 
+def faixa_rota(c, r, mat):
+    """R5-06: faixa da Rota, de ombro a quadril, atravessada no peito (farda dos cobradores)."""
+    k = c.k
+    ob = _tubo("faixa_rota", 0.07 * k, 0.185 * k, 0.185 * k, mat, c.j["peito"], prof=0.78, z0=c.tronco * 0.55, sub=1,
+               segmentos=14)
+    ob.rotation_euler = (math.radians(32), 0.0, 0.0)
+
+
+def fita_braco(c, r, mat):
+    """R5-06: fita de luto no braço esquerdo, acima do cotovelo."""
+    k = c.k
+    _tubo("fita_braco", 0.075 * k, 0.074 * k, 0.072 * k, mat, c.j["braco_e"], z0=-0.07 * k, sub=1, segmentos=10)
+
+
+def corrente_relogio(c, r, mat):
+    """R5-06: corrente de relógio em arco no colete, com o relógio pendendo."""
+    k = c.k
+    T = c.tronco
+    for i, y in enumerate((-0.06, -0.02, 0.02, 0.06)):
+        _bola("corrente_%d" % i, 0.016 * k, mat, c.j["tronco"], centro=(0.125 * k, y * k, T * (0.20 - 0.03 * (1 - abs(y) / 0.06))),
+              sub=0, segs=6)
+    _bola("relogio", 0.034 * k, mat, c.j["tronco"], centro=(0.13 * k, -0.07 * k, T * 0.12), escala=(0.5, 1.0, 1.0),
+          sub=0, segs=8)
+
+
+def bolsa_moedas(c, r, mat):
+    """R5-06: bolsa de moedas cheia, pendurada no cinto, na frente e à vista."""
+    k = c.k
+    L = c.largo_quadril
+    _bola("bolsa_moedas", 0.075 * k, mat, c.j["quadril"], centro=(0.15 * k * L, 0.07 * k * L, -0.06 * k),
+          escala=(0.9, 0.9, 1.1), sub=1, segs=10)
+    _tubo("bolsa_moedas_boca", 0.03 * k, 0.03 * k, 0.04 * k, _mat_linho(), c.j["quadril"], z0=0.045 * k, sub=0, segmentos=8
+          ).location = (0.15 * k * L, 0.07 * k * L, 0.0)
+
+
+def fardo(c, r, mat):
+    """R5-06: fardo de sal às costas, alto e largo, preso por duas tiras aos ombros."""
+    k = c.k
+    T = c.tronco
+    _bola("fardo", 0.17 * k, mat, c.j["peito"], centro=(-0.22 * k, 0, T * 0.30), escala=(0.75, 1.05, 1.15), sub=1, segs=12)
+    _caixa("fardo_tira", (0.04 * k, 0.28 * k, 0.04 * k), (-0.10 * k, 0, T * 0.60), _mat_linho(), c.j["peito"], sub=0)
+
+
 PECAS = {
     "saia": (saia, "tecido_marrom"), "corpete": (corpete, "tecido_marrom"), "colete": (colete, "tecido_marrom"),
     "gibao": (gibao, "couro"), "casaco": (casaco, "tecido_cinza"), "capa": (capa, "tecido_marrom"),
@@ -476,5 +519,7 @@ PECAS = {
     "bandana": (bandana, "tecido_vermelho"), "lenco_cabeca": (lenco_cabeca, "linho"),
     "faixa_testa": (faixa_testa, "la_crua"), "lenco_pescoco": (lenco_pescoco, "tecido_vermelho"),
     "cachecol": (cachecol, "la_crua"), "lenco_rosto": (lenco_rosto, "quase_preto"), "corda": (corda, "palha"),
-    "ervas": (ervas, "folha_conifera"), "tubo_mapas": (tubo_mapas, "couro"), "bolsa_oficio": (bolsa_oficio, "terra_seca"),
+    "ervas": (ervas, "folha_conifera"), "faixa_rota": (faixa_rota, "tecido_vermelho"),
+    "fita_braco": (fita_braco, "quase_preto"), "corrente_relogio": (corrente_relogio, "latao"),
+    "bolsa_moedas": (bolsa_moedas, "couro"), "fardo": (fardo, "linho"), "tubo_mapas": (tubo_mapas, "couro"), "bolsa_oficio": (bolsa_oficio, "terra_seca"),
 }

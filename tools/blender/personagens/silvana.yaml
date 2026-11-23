@@ -1,0 +1,26 @@
+# Mestra Silvana, mestra dos fornos, da idade da Juna Calder (camada A). Nome provisório (NARRATIVA §7).
+# "Fala de quem morreu no forno": magra e reta, de luto: lenço escuro na cabeça, fita preta no braço.
+tipo: personagem
+id: silvana
+manifesto: {id: personagem.silvana, papel: comum}
+ficha:
+  idade: 66
+  oficio: mestra dos fornos
+  traco: magra e reta + lenço escuro de luto + fita preta no braço + camisa clara + saia longa escura + xale de chapa
+  postura: reta como vara, mãos juntas; diz os nomes dos mortos sem baixar a voz
+  trabalho: nenhum   # inspeciona
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.9, fps: 8, balanco: 0.5}
+corpo: {altura: 1.74, corpo: magro, sexo: f, idade: velho, cabeca: 1.1}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: saia, rampa: ardosia, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: sob_lenco}
+  - {peca: lenco_cabeca, rampa: ardosia}
+  - {peca: xale, rampa: chapa}
+  - {peca: fita_braco, rampa: quase_preto}

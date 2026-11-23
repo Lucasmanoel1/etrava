@@ -1,0 +1,27 @@
+# Rui, cobrador de Garran na casa da Rota (camada A). Nome provisório (NARRATIVA §7).
+# A mesma farda do Vicente (gibão + faixa de latão); magro, cansado, curvado.
+tipo: personagem
+id: rui
+manifesto: {id: personagem.rui, papel: comum}
+ficha:
+  idade: 31
+  oficio: cobrador da Rota
+  traco: gibão de couro + faixa da Rota em latão no peito + magro e curvado + boné caído
+  postura: curvada, ombros caídos; cobra olhando para o chão
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.9, fps: 8, balanco: 0.5, curvatura: 0.3}
+corpo: {altura: 1.70, corpo: magro, postura: curvada, cabeca: 1.15}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: gibao, rampa: couro}
+  - {peca: faixa_rota, rampa: latao}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.26}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: baguncado}
+  - {peca: bone, rampa: tecido_marrom}
+  - {peca: barba, rampa: cabelo_preto, estilo: por_fazer}
