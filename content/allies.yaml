@@ -1,0 +1,3 @@
+# Fichas de combate dos aliados (R4): o mesmo formato dos inimigos, mais "downs" (cai em vez de morrer).
+# aliada_lanca: a companheira de lança (Vessa, R6). Calibrada no R4-08 (docs/expansao/v0.2/lutas_r4.md).
+- {id: aliada_lanca, health: 62, damage: 6.5, protection: 0, skill: 24, speed: 3.2, reach: 2.2, attackTime: 1.4, windup: 0.55, flee: 0.3, downs: true}

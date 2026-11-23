@@ -118,9 +118,14 @@ public final class Lutas {
                     .append("  cooldown: 0\n");
         }
         Files.writeString(tmp.resolve("encounters.yaml"), yaml, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
-        Files.writeString(tmp.resolve("allies.yaml"), "# acrescentado pelo gradlew lutas (R4-04b)\n"
+        // R4-08: a ficha de verdade (content/allies.yaml) vale quando existe; a embutida é só reserva
+        Path aliados = tmp.resolve("allies.yaml");
+        boolean temFicha = Files.exists(aliados)
+                && Files.readString(aliados, StandardCharsets.UTF_8).contains("id: aliada_lanca");
+        if (!temFicha) Files.writeString(aliados, "\n# acrescentado pelo gradlew lutas (R4-04b)\n"
                 + "- {id: aliada_lanca, health: 90, damage: 8.5, protection: 0, skill: 30, speed: 3.2, reach: 2.2,"
-                + " attackTime: 1.3, windup: 0.55, flee: 0.25, downs: true}\n", StandardCharsets.UTF_8);
+                + " attackTime: 1.3, windup: 0.55, flee: 0.25, downs: true}\n", StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         Files.createDirectories(tmp.resolve("npcs"));
         Files.writeString(tmp.resolve("npcs/" + ALIADA + ".yaml"), "id: " + ALIADA + "\nname: Aliada de teste\nlayer: B\n"
                 + "sprite: personagem.viajante\nstatus: away\nschedule:\n"
@@ -261,7 +266,7 @@ public final class Lutas {
                     ma[0], ma[1]));
         }
         md.append("\n\"4 desertores\" usa o inimigo `saqueador` até o R6 criar o desertor. "
-                + "A coluna \"com aliada\" repete a luta com a aliada de teste `aliada_lanca` (vida 90, dano 8,5, alcance 2,2, foge abaixo de 25 %) no grupo. Vida no fim: 0 na derrota.\n");
+                + "A coluna \"com aliada\" repete a luta com a aliada `aliada_lanca` (de `content/allies.yaml`; sem ela, uma ficha de teste embutida) no grupo. Vida no fim: 0 na derrota.\n");
         return md.toString();
     }
 }
