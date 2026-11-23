@@ -40,6 +40,9 @@ import org.slf4j.LoggerFactory;
 public final class SceneRenderer implements Disposable {
     private static final Logger LOG = LoggerFactory.getLogger(SceneRenderer.class);
     private static final float OCCLUDED_ALPHA = 0.28f;
+    /** Marco alto (mais de 12 m acima da âncora) que cobre o jogador esmaece só até aqui, para continuar presente (R5-01b). */
+    private static final float OCCLUDED_ALPHA_MARCO_ALTO = 0.6f;
+    private static final float MARCO_ALTO_METROS = 12f;
     /** Chão por máscara (Fase V); null se o shader não compilou (cai no desenho antigo). */
     private GroundMasks ground;
 
@@ -756,7 +759,9 @@ public final class SceneRenderer implements Disposable {
             if (playerDrawn && player != null) { // objeto na frente do jogador e cobrindo-o (RF-023)
                 float ppx = sx(player.x, player.y), ppy = sy(player.x, player.y, 0.9);
                 if (ppx > left + w * 0.12f && ppx < left + w * 0.88f && ppy > bottom + 8 && ppy < bottom + h * 0.92f) {
-                    alpha = OCCLUDED_ALPHA;
+                    // altura em metros = pixels do quadro acima da âncora (altura do manifesto) / Z_PX
+                    boolean marcoAlto = sp.anchorY() * px / IsoProjection.Z_PX > MARCO_ALTO_METROS;
+                    alpha = marcoAlto ? OCCLUDED_ALPHA_MARCO_ALTO : OCCLUDED_ALPHA;
                 }
             }
             usarShader(region, px, mask);
