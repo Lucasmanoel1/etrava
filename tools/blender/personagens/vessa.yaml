@@ -2,7 +2,7 @@
 # ombro, gibão de couro com ombreiras e capa escura.
 tipo: personagem
 id: vessa
-manifesto: {id: personagem.vessa, papel: comum, animacoes_extra: [correr]}
+manifesto: {id: personagem.vessa, papel: comum, animacoes_extra: [correr, golpe_estocada, dano, cair, caido]}
 ficha:
   idade: 32
   oficio: guarda

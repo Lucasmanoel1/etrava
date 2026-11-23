@@ -41,6 +41,12 @@ def animacoes(t):
         for n in ("golpe_corte", "dano", "cair", "caido"):
             q, fps = combate.QUADROS[n]
             lista.append({"nome": n, "quadros": q, "fps": fps})
+    if papel != "saqueador":
+        # R5-09: quem luta sem ser saqueador (a companheira) pede os golpes por animacoes_extra
+        for n in extra:
+            if n in combate.QUADROS:
+                q, fps = combate.QUADROS[n]
+                lista.append({"nome": n, "quadros": q, "fps": fps})
     if papel == "comum":
         nomes = ["sentar", "sentado"]
         trabalho = t.get("ficha", {}).get("trabalho", "nenhum")
