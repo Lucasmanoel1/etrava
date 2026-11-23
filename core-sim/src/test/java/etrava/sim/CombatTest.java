@@ -521,9 +521,10 @@ class CombatTest {
             }
         }
         Path extra = Path.of(CombatTest.class.getResource("/grupo").toURI());
-        for (String f : List.of("allies.yaml", "npcs/" + ALIADA + ".yaml", "npcs/zz_conhecida.yaml"))
+        for (String f : List.of("npcs/" + ALIADA + ".yaml", "npcs/zz_conhecida.yaml"))
             Files.copy(extra.resolve(f), copia.resolve(f));
-        for (String[] par : new String[][] {{"deeds_extra.yaml", "deeds.yaml"}, {"textos_extra.yaml", "textos.yaml"}})
+        // allies.yaml: acrescentada à do conteúdo (que já tem a aliada_lanca do R4-08)
+        for (String[] par : new String[][] {{"allies.yaml", "allies.yaml"}, {"deeds_extra.yaml", "deeds.yaml"}, {"textos_extra.yaml", "textos.yaml"}})
             Files.writeString(copia.resolve(par[1]), "\n" + Files.readString(extra.resolve(par[0])),
                     java.nio.file.StandardOpenOption.APPEND);
         return mundoComAliada = ContentDb.load(copia);

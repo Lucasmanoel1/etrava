@@ -54,7 +54,10 @@ class GrupoTest {
             }
         }
         Path extra = Path.of(GrupoTest.class.getResource("/grupo").toURI());
-        for (String f : List.of("allies.yaml", "npcs/" + A + ".yaml", "npcs/" + B + ".yaml", "npcs/" + C + ".yaml",
+        // allies.yaml: acrescentada à do conteúdo (que já tem a aliada_lanca do R4-08)
+        Files.writeString(copia.resolve("allies.yaml"), "\n" + Files.readString(extra.resolve("allies.yaml")),
+                java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+        for (String f : List.of("npcs/" + A + ".yaml", "npcs/" + B + ".yaml", "npcs/" + C + ".yaml",
                 "dialogues/" + C + ".yaml", "ambient/zz_comentarios.yaml"))
             Files.copy(extra.resolve(f), copia.resolve(f));
         real = ContentDb.load(origem);
@@ -77,8 +80,8 @@ class GrupoTest {
     // ---------------------------------------------------------------- vocabulário
 
     @Test
-    void contentRealNaoTemAliadoNemCompanheira() {
-        assertTrue(real.allies().isEmpty(), "allies.yaml ausente = lista vazia");
+    void contentRealTemSoAFichaDaAliadaENenhumaCompanheira() {
+        assertEquals(java.util.Set.of("aliada_lanca"), real.allies().keySet(), "só a ficha calibrada no R4-08");
         assertTrue(real.npcs().values().stream().noneMatch(n -> n.companion() != null));
     }
 

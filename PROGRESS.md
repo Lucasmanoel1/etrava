@@ -1,11 +1,35 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-22
+Última atualização: 2026-11-23
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R4 — Companheira: em andamento** (R3 aprovado, D-157). Em andamento: R4-02 (vocabulário, sozinho). Depois: R4-03, R4-04a; R4-04b, R4-06, R4-07; R4-05; R4-08.
+- **Marco atual:** **R4 — Companheira: concluído, aguardando aprovação** (R4-01 a R4-08 feitos). Próximo: R5 (arte em massa), só com o ok do diretor.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R4 (companheira)
+**Feito (R4-01 a R4-08):**
+- **Grupo:** uma companheira por vez (`World.MAX_GRUPO`). Ela segue o jogador de área em área, refazendo o caminho quando ele se afasta.
+- **Combate com lados:** cada inimigo escolhe o alvo hostil mais perto (jogador ou aliada), com histerese para não ficar trocando; ela ataca o alvo do jogador e recua quando a vida baixa.
+- **Cair, morrer, arrastar (R4-05):** a zero ela cai e levanta com 30 % da vida quando a luta acaba. Em área letal, contra inimigo letal ou com ficha sem `downs`, morre: sai do grupo, ato `companheira_morreu`, memória em quem a conhecia, crônica de morte. Jogador derrotado com ela de pé: ela o arrasta. Sem roubo, no mesmo lugar, 1 a 2 h depois. Sem ela, a derrota é a de antes.
+- **Salário, saídas, testemunha, comentários (R4-06):** paga por dia; sem pagamento, ela vai embora pela conversa certa; vê os atos do jogador a qualquer distância; comenta de vez em quando (90 s de intervalo); conversa até 4 m.
+- **Tela (R4-07):** golpe, dano e queda; retrato e barra de vida acima das do jogador (cinza quando caída); avisos "vai com você", "seguiu o próprio caminho", "caiu", "morreu".
+- **Calibragem (R4-08):** ficha `aliada_lanca` em `content/allies.yaml` (vida 62, dano 6,5, perícia 24, foge abaixo de 30 %). Na Luta 30 com ela: 3 saqueadores 96,5 % de vitória, 4 desertores 45 % (sozinho: 15,5 % e 0 %). Sozinho, a tabela é idêntica à do MVP.
+- Nenhuma companheira real no `content/` ainda: a Vessa é do R6.
+
+**Testes:** `gradlew verificar` verde no `main` depois do R4-05 + R4-07 (11 min 24 s); VERIFICAR2. `CombatTest` 23/23; `GrupoTest` (ET-05a: entra, 3 áreas, luta, paga 2 dias, 3 sem pagar, vai embora; mesmo hash a cada passo) verde; `gradlew :tools:lutas`: coluna "sozinho" idêntica à `lutas_mvp.md` (ET-16).
+
+**Como ver:**
+- `gradlew :game-client:captures -Proteiro=r4` → `game-client/build/capturas/r4/` (`aliada_seguindo`, `aliada_luta`, `aliada_caida`).
+- No jogo (IntelliJ, `--debug`): F1 → `grupo teste avel` põe Avel no grupo como aliada de mentira; `encontro saqueadores_posto` na estrada para lutar ao lado dela; `grupo cair` / `grupo levantar`.
+- Calibragem: `docs/expansao/v0.2/lutas_r4.md` (as 4 rodadas e a tabela).
+
+**A aprovar (D-158):**
+1. **A meta da calibragem mudou.** A arquitetura pedia 60–75 % "de vitória ou fuga" com aliada na Luta 30; ao pé da letra, a aliada deixaria o jogador pior do que sozinho. E nenhuma ficha põe 3 saqueadores e 4 desertores na faixa ao mesmo tempo (o salto de 3 para 4 inimigos é grande demais). Fiquei com: média de vitória das duas lutas de gente em 60–75 % (deu 70,8 %), 4 desertores ≥ 40 %. Consequência: com ela, 3 saqueadores viram luta quase ganha (96,5 %). Se quiser que 3 saqueadores continue perigoso com ela junto, o ajuste é nos inimigos, não nela (fora do R4).
+2. **Quem morre:** também a aliada com ficha `downs: false`, além do critério do jogador.
+3. **Queda de NPC sem animação de luta** usa a folha do saqueador (o corpo caído fica com cara de bandido). Só acontece com NPC de teste: a Vessa nasce no R5 com `papel: saqueador` na ficha do Blender e tem golpe, dano e queda próprios.
+
+**Não testado:** ET-05b (ela junto numa viagem a pé e de caravana) é do R7; jogar à mão com ela pela tela; a morte dela vista na tela (só por teste).
 
 ## Parada do R3 (caravanas e economia de rota)
 **Feito (R3-01 a R3-07):**
