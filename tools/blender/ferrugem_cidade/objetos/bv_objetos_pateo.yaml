@@ -1,0 +1,16 @@
+# R5-04 (3/4): o pátio. Sem luz.
+tipo: objetos_ferrugem
+id: bv_objetos_pateo
+quadro: [220, 200]
+ancora: [110, 150]
+manifesto:
+  - {id: prop.bv_fole, folhas: [bv_fole]}
+  - {id: prop.bv_trilho_solto, folhas: [bv_trilho_solto]}
+  - {id: prop.bv_quadro_turnos, folhas: [bv_quadro_turnos]}
+  - {id: prop.bv_banca_escoria, folhas: [bv_banca_escoria]}
+elementos:
+  - {nome: bv_fole, forma: fole}
+  - {nome: bv_trilho_solto, forma: trilho_solto}
+  - {nome: bv_quadro_turnos, forma: quadro_turnos}
+  - {nome: bv_banca_escoria, forma: banca_escoria}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
