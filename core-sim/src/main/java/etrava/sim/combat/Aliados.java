@@ -114,6 +114,7 @@ public final class Aliados {
             ActorState npc = world.npcs.get(id);
             if (npc != null) npc.activity = "";
             golpeEm.remove(id);
+            for (EnemyState o : world.enemies) if (id.equals(o.alvo)) o.alvo = null; // quem caiu é ignorado
             events.add(new SimEvent.AllyDown(id));
         }
     }

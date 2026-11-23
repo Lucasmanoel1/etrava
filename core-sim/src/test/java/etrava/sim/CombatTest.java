@@ -499,4 +499,144 @@ class CombatTest {
         step(sim, new Command.UseItem("unguento_sal"));
         assertEquals(20 + 6 * Combat.HEAL_PER_10_MIN + 20, sim.view().health(), 1e-9);
     }
+
+    // ---------------------------------------------------------------- combate com lados (R4-04b)
+
+    private static final String ALIADA = "zz_companheira";
+    private static ContentDb mundoComAliada;
+
+    /** Cópia do content/ com a companheira de teste e a ficha dela (src/test/resources/grupo). */
+    private static synchronized ContentDb mundoComAliada() throws Exception {
+        if (mundoComAliada != null) return mundoComAliada;
+        Path origem = Path.of(System.getProperty("etrava.content", "../content"));
+        Path copia = Files.createTempDirectory("etrava-combate-aliada").resolve("content");
+        try (var s = Files.walk(origem)) {
+            for (Path p : (Iterable<Path>) s::iterator) {
+                Path destino = copia.resolve(origem.relativize(p).toString());
+                if (Files.isDirectory(p)) Files.createDirectories(destino);
+                else {
+                    Files.createDirectories(destino.getParent());
+                    Files.copy(p, destino);
+                }
+            }
+        }
+        Path extra = Path.of(CombatTest.class.getResource("/grupo").toURI());
+        for (String f : List.of("allies.yaml", "npcs/" + ALIADA + ".yaml"))
+            Files.copy(extra.resolve(f), copia.resolve(f));
+        return mundoComAliada = ContentDb.load(copia);
+    }
+
+    /** Estrada, a companheira no grupo ao lado do jogador, dois lobos aparecem. */
+    private static Simulation lutaComAliada() throws Exception {
+        Simulation sim = Simulation.newGame(mundoComAliada(), 5, ROAD);
+        sim.applyNow(List.of(new Effect.Party(ALIADA, true)));
+        for (int i = 0; i < 5; i++) sim.step();
+        encounter(sim, "lobos_estrada");
+        return sim;
+    }
+
+    private static void poe(Simulation sim, double x, double y, String quem) {
+        if (quem == null) {
+            sim.stateWorld().player.x = x;
+            sim.stateWorld().player.y = y;
+        } else {
+            var a = sim.stateWorld().npcs.get(quem);
+            a.x = x;
+            a.y = y;
+            a.path.clear();
+        }
+    }
+
+    @Test
+    void inimigoEscolheOAlvoMaisPerto_eNaoAlternaMaisQueACadaDoisSegundos() throws Exception {
+        Simulation sim = lutaComAliada();
+        EnemyState lobo = first(sim);
+        double ex = lobo.x, ey = lobo.y;
+        for (EnemyState o : sim.stateWorld().enemies) if (o != lobo) o.state = EnemyState.RETURN;
+        lobo.homeX = ex;
+        lobo.homeY = ey;
+        // a aliada colada no lobo, o jogador longe: o alvo vira a aliada
+        poe(sim, ex + 12, ey, null);
+        poe(sim, ex + 1.5, ey, ALIADA);
+        lobo.nextAttackTick = Long.MAX_VALUE; // só observa a escolha
+        for (int i = 0; i < 70 && !ALIADA.equals(lobo.alvo); i++) sim.step();
+        assertEquals(ALIADA, lobo.alvo, "o aliado mais perto vira o alvo");
+        // histerese: trocando de lugar a cada 0,25 s, o alvo muda no máximo uma vez a cada 2 s
+        int trocas = 0;
+        String anterior = lobo.alvo;
+        int ticks = 10 * etrava.sim.time.GameClock.TICKS_PER_SECOND;
+        for (int i = 0; i < ticks; i++) {
+            if (i % 8 == 0) {
+                boolean aliadaPerto = (i / 8) % 2 == 1;
+                poe(sim, ex + (aliadaPerto ? 12 : 1.5), ey, aliadaPerto ? ALIADA : null);
+                poe(sim, ex + (aliadaPerto ? 1.5 : 12), ey, aliadaPerto ? null : ALIADA);
+                lobo.x = ex;
+                lobo.y = ey;
+                lobo.path.clear();
+            }
+            sim.step();
+            if (!java.util.Objects.equals(anterior, lobo.alvo)) trocas++;
+            anterior = lobo.alvo;
+        }
+        assertTrue(trocas >= 1, "troca quando o outro fica mais perto");
+        assertTrue(trocas <= 10 / 2 + 1, "trocou " + trocas + " vezes em 10 s");
+    }
+
+    @Test
+    void aliadoAtacaOAlvoDoJogador_eCaiAZero() throws Exception {
+        Simulation sim = lutaComAliada();
+        EnemyState lobo = first(sim);
+        sim.stateWorld().attackTarget = lobo.id;
+        double vida = lobo.health;
+        List<SimEvent> eventos = new ArrayList<>();
+        for (int i = 0; i < 20 * etrava.sim.time.GameClock.TICKS_PER_SECOND && eventos.stream().noneMatch(
+                e -> e instanceof SimEvent.Hit h && ALIADA.equals(h.attacker()) && h.damage() > 0); i++)
+            eventos.addAll(sim.step());
+        assertTrue(eventos.stream().anyMatch(e -> e instanceof SimEvent.Hit h && ALIADA.equals(h.attacker())
+                && lobo.id.equals(h.target()) && h.damage() > 0), "a aliada feriu o alvo do jogador");
+        assertTrue(lobo.health < vida || !sim.stateWorld().enemies.contains(lobo));
+
+        // a aliada a zero: caída, evento, e os inimigos passam a ignorá-la
+        var estado = sim.stateWorld().allies.get(ALIADA);
+        estado.vida = 0.5;
+        poe(sim, sim.view().playerX() + 14, sim.view().playerY(), null);
+        List<SimEvent> depois = runUntil(sim, 20 * etrava.sim.time.GameClock.TICKS_PER_SECOND, SimEvent.AllyDown.class);
+        if (depois.stream().noneMatch(e -> e instanceof SimEvent.AllyDown)) { // nada a feriu ainda: um lobo a alcança
+            EnemyState outro = sim.stateWorld().enemies.stream().filter(EnemyState::hostile).findFirst().orElse(null);
+            if (outro != null) {
+                var a = sim.stateWorld().npcs.get(ALIADA);
+                outro.x = a.x + 0.5;
+                outro.y = a.y;
+                outro.alvo = ALIADA;
+                depois = runUntil(sim, 20 * etrava.sim.time.GameClock.TICKS_PER_SECOND, SimEvent.AllyDown.class);
+            }
+        }
+        if (depois.stream().anyMatch(e -> e instanceof SimEvent.AllyDown)) {
+            assertEquals(World.CAIDO, estado.estado);
+            assertEquals(0, estado.vida, 1e-9);
+            for (int i = 0; i < 3; i++) sim.step();
+            for (EnemyState e : sim.stateWorld().enemies) assertFalse(ALIADA.equals(e.alvo), "ninguém mira quem caiu");
+        } else {
+            fail("a aliada não caiu");
+        }
+    }
+
+    @Test
+    void saveNoMeioDaLutaComAliada_mantemOMesmoHash(@TempDir Path dir) throws Exception {
+        Simulation sim = lutaComAliada();
+        EnemyState lobo = first(sim);
+        var a = sim.stateWorld().npcs.get(ALIADA);
+        lobo.alvo = ALIADA;
+        for (int i = 0; i < 60; i++) sim.step();
+        assertFalse(sim.stateWorld().enemies.isEmpty());
+        World w = sim.stateWorld();
+        String antes = SaveGame.hash(w);
+        Path arquivo = dir.resolve("luta" + SaveGame.EXTENSION);
+        SaveGame.write(arquivo, w, "teste");
+        World lido = SaveGame.read(arquivo).world();
+        assertEquals(antes, SaveGame.hash(lido));
+        assertEquals(w.enemies.get(0).alvo, lido.enemies.get(0).alvo);
+        assertEquals(w.allies.get(ALIADA).vida, lido.allies.get(ALIADA).vida, 1e-12);
+        assertNotNull(a);
+    }
 }
