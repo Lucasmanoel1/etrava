@@ -617,11 +617,11 @@ public final class EtravaGame extends ApplicationAdapter {
             float bx = rx + retrato + 4 * s, by = y + pad[3] + (retrato - bh) / 2f;
             tema.peca("ui.barra_fundo").draw(batch, bx, by, bw, bh);
             float e = 3 * s, fw = (bw - 2 * e) * (caido ? 1f : frac);   // caída: a barra inteira, cinza
-            if (caido || frac > 0f) {
-                if (caido) batch.setColor(0.6f, 0.6f, 0.6f, 1f);
-                tema.peca("ui.barra_vida").draw(batch, bx + e, by + e, Math.max(4f, fw), bh - 2 * e);
+            if (caido) {   // cinza de verdade (a barra de vida é vermelha: tingir não tira o vermelho)
+                batch.setColor(0.52f, 0.5f, 0.48f, 1f);
+                batch.draw(whitePx, bx + e, by + e, fw, bh - 2 * e);
                 batch.setColor(1, 1, 1, 1);
-            }
+            } else if (frac > 0f) tema.peca("ui.barra_vida").draw(batch, bx + e, by + e, Math.max(4f, fw), bh - 2 * e);
             y += ph + 4;
         }
     }
