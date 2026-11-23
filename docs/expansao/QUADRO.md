@@ -135,7 +135,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-04 | Objetos de forno e de escória | livre | etrava-arte |  |
 | R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
 | R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
-| R5-08 | Caolho e os desertores | livre | etrava-arte |  |
+| R5-08 | Caolho e os desertores | em andamento | etrava-arte |  |
 | R5-09 | Vessa com golpe, dano e queda | voltou | etrava-arte | juntado; voltou 1×: o cabelo some nos quadros deitados de `cair`/`caido`. Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | livre | etrava-arte |  |
 | R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
