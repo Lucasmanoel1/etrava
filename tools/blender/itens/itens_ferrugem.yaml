@@ -16,6 +16,14 @@ manifesto:
   - {id: icone.lingote_ferro, folhas: [lingote_ferro]}
   - {id: icone.carvao, folhas: [carvao]}
   - {id: icone.ficha_turno, folhas: [ficha_turno]}
+  - {id: icone.recibo_rota, folhas: [recibo_rota]}
+  - {id: icone.convite_despedida, folhas: [convite_despedida]}
+  - {id: icone.estaca_agrimensor, folhas: [estaca_agrimensor]}
+  - {id: icone.luvas_forja, folhas: [luvas_forja]}
+  - {id: icone.lenco_fuligem, folhas: [lenco_fuligem]}
+  - {id: icone.pinca_forja, folhas: [pinca_forja]}
+  - {id: icone.unguento_queimadura, folhas: [unguento_queimadura]}
+  - {id: icone.atadura, folhas: [atadura]}
 elementos:
   - {nome: saco_sal, elev: 30, pose: [0, 0, 0]}
   - {nome: moeda_caldris, elev: 60, pose: [0, 0, 0]}
@@ -25,4 +33,12 @@ elementos:
   - {nome: lingote_ferro, elev: 40, pose: [0, 0, 15]}
   - {nome: carvao, elev: 40, pose: [0, 0, 0]}
   - {nome: ficha_turno, elev: 60, pose: [0, 0, 10]}
+  - {nome: recibo_rota, elev: 60, pose: [0, 0, 12]}
+  - {nome: convite_despedida, elev: 60, pose: [0, 0, -10]}
+  - {nome: estaca_agrimensor, elev: 45, pose: [0, 0, 35]}
+  - {nome: luvas_forja, elev: 60, pose: [0, 0, 0]}
+  - {nome: lenco_fuligem, elev: 60, pose: [0, 0, 5]}
+  - {nome: pinca_forja, elev: 55, pose: [0, 0, 30]}
+  - {nome: unguento_queimadura, elev: 40, pose: [0, 0, 0]}
+  - {nome: atadura, elev: 55, pose: [0, 0, 0]}
 pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

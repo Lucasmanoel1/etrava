@@ -1392,6 +1392,142 @@ def ficha_turno(el):
     ob("ficha_furo", lambda bm: torno(bm, [(0.0075, 0.0), (0.0075, 0.0125)], seg=12, c=(-0.04, 0.0, 0.0)), furo)
 
 
+def recibo_rota(el):
+    papel = mat("recibo", "linho", k=0.05, tons=[2, 5], luz_min=0.15)
+    escrita = tinta("tecido_marrom", "recibo_tinta")
+    cera = mat("recibo_cera", "tecido_vermelho", k=0.1, tons=[1, 4])
+    rng = random.Random(31)
+    linhas = faixas([0.075 - 0.014 * i for i in range(6)], 0.005, -0.07, 0.07, rng, var=0.3)
+
+    def cor(x, y):
+        if abs(y - 0.105) < 0.007 and -0.05 < x < 0.03:
+            return 1
+        return 1 if linhas(x, y) else 0
+    _papel("recibo", papel, -0.085, 0.085, -0.12, 0.12, z=lambda x, y: 0.003 * noise.noise(Vector((x * 8, y * 8, 2))),
+           cor=cor, extra=(escrita,))
+
+    def selo(bm):
+        torno(bm, [(0.03, 0.0), (0.033, 0.006), (0.027, 0.011), (0.015, 0.012), (0.0, 0.012)], seg=14,
+              c=(0.03, -0.08, 0.004))
+        cano(bm, [(0.03, -0.08, 0.01), (0.07, -0.115, 0.007), (0.1, -0.12, 0.003)], 0.006, seg=4)
+    ob("recibo_selo", selo, cera, suave=True)
+
+
+def convite_despedida(el):
+    papel = mat("convite", "tecido_cinza", k=0.05, tons=[1, 4], luz_min=0.2)
+    escrita = tinta("la_crua", "convite_tinta")
+    fita = mat("convite_fita", "tecido_vermelho", k=0.0, tons=[0, 3])
+    rng = random.Random(40)
+    linhas = faixas([0.03 - 0.014 * i for i in range(4)], 0.005, -0.04, 0.04, rng, var=0.3)
+
+    def cor(x, y):
+        if abs(x) < 0.006 and 0.065 < y < 0.1 or abs(y - 0.082) < 0.006 and abs(x) < 0.02:
+            return 1       # cruz estreita no alto
+        return 1 if linhas(x, y) else 0
+    _papel("convite", papel, -0.065, 0.065, -0.1, 0.1, z=lambda x, y: 0.004, cor=cor, extra=(escrita,))
+    # fita de luto atravessando a folha de ponta a ponta, com laço
+    ob("convite_fita", lambda bm: barra(bm, (-0.07, -0.05, 0.007), (0.07, -0.05, 0.007), 0.02, 0.004),
+       fita)
+    ob("convite_laco", lambda bm: [caixa(bm, (-0.015, -0.05, 0.012), (0.026, 0.022, 0.012), giro=25),
+                                   caixa(bm, (0.017, -0.05, 0.012), (0.026, 0.022, 0.012), giro=-25),
+                                   caixa(bm, (0.0, -0.05, 0.014), (0.012, 0.014, 0.016)),
+                                   caixa(bm, (0.0, -0.075, 0.009), (0.012, 0.03, 0.005), giro=15)], fita)
+
+
+def estaca_agrimensor(el):
+    madeira = mat("estaca", "madeira_clara", k=0.2, ruido=1.0, ruido_eixos=(4, 80, 80))
+    ponta = mat("estaca_ponta", "madeira_escura", k=0.1)
+    fita1 = mat("estaca_fita1", "flor_amarela", k=0.0, tons=[0, 2])
+    fita2 = mat("estaca_fita2", "tecido_vermelho", k=0.0, tons=[1, 4])
+    ob("estaca_corpo", lambda bm: tubo(bm, (-0.2, 0, 0.043), (0.2, 0, 0.043), 0.04, 0.043, seg=8), madeira, suave=True)
+    ob("estaca_ponta", lambda bm: tubo(bm, (-0.3, 0, 0.043), (-0.2, 0, 0.043), 0.005, 0.04, seg=8), ponta)
+    ob("estaca_fita1", lambda bm: tubo(bm, (0.09, 0, 0.043), (0.14, 0, 0.043), 0.05, seg=8), fita1)
+    ob("estaca_fita2", lambda bm: tubo(bm, (0.14, 0, 0.043), (0.19, 0, 0.043), 0.05, seg=8), fita2)
+
+    def aba(bm):      # ponta solta da fita, caída para fora
+        cano(bm, [(0.16, -0.04, 0.043), (0.2, -0.08, 0.02), (0.24, -0.1, 0.006)], 0.008, seg=4)
+    ob("estaca_aba", aba, fita2)
+
+
+def luvas_forja(el):
+    couro_ = mat("luva", "couro", k=0.25, textura="couro.png", escala=6, tons=[1, 4])
+    punho = mat("luva_punho", "terra", k=0.2, textura="couro.png", escala=5)
+
+    def luva(bm, x0, giro):
+        R = Matrix.Rotation(math.radians(giro), 3, "Z")
+        # (pontos locais: dedos para +Y)
+        def P(x, y, z):
+            return Vector((x0, 0, 0)) + R @ Vector((x, y, z))
+        bola(bm, (0, 0, 0), 1.0, sub=3,
+             forma=lambda p: P(p.x * 0.048, p.y * 0.055 - 0.0, p.z * 0.02 + 0.02))
+        for x, comp, rr in ((-0.033, 0.06, 0.0125), (-0.011, 0.075, 0.013), (0.011, 0.07, 0.0125),
+                            (0.032, 0.052, 0.0115)):
+            tubo(bm, P(x, 0.045, 0.02), P(x, 0.045 + comp, 0.018), rr, rr * 0.9, seg=7)
+        tubo(bm, P(0.05, 0.0, 0.02), P(0.1, 0.05, 0.02), 0.014, 0.012, seg=7)
+    ob("luva_a", lambda bm: luva(bm, -0.075, 8), couro_, suave=True)
+    ob("luva_b", lambda bm: luva(bm, 0.085, -12), couro_, suave=True)
+
+    def punhos(bm):
+        for x0, g in ((-0.075, 8), (0.085, -12)):
+            R = Matrix.Rotation(math.radians(g), 3, "Z")
+            a = Vector((x0, 0, 0.02)) + R @ Vector((0, -0.03, 0))
+            b = Vector((x0, 0, 0.02)) + R @ Vector((0, -0.13, 0))
+            tubo(bm, a, b, 0.05, 0.06, seg=12, cima=(1, 0, 0))
+    ob("luva_punho", punhos, punho, suave=True)
+
+
+def lenco_fuligem(el):
+    pano = mat("lenco", "la_crua", k=0.25, textura="linho.png", escala=14, luz_min=0.12, tons=[1, 4])
+    fuligem = mat("lenco_fuligem", "quase_preto", k=0.1, ruido=100, tons=[0, 2], contorno=False, linhas=False)
+    contorno = [(-0.13, 0.1), (0.13, 0.1), (0.0, -0.13)]
+
+    def cor(x, y):
+        n = noise.noise(Vector((x * 22, y * 22, 1.7)))
+        return 1 if n > 0.16 or (y > 0.075 and n > -0.1) else 0
+    _pano("lenco", contorno, pano, passo=0.007, ondas=0.008, cor=cor, mats_extra=(fuligem,))
+    nos = mat("lenco_no", "la_crua", k=0.1, tons=[1, 3])
+    ob("lenco_no", lambda bm: bola(bm, (0.0, 0.1, 0.012), 0.022, (1.4, 0.8, 0.7), sub=2), nos, suave=True)
+
+
+def pinca_forja(el):
+    metal = mat("pinca", "ferro", k=0.3, ruido=60, tons=[1, 4])
+    rebite = mat("pinca_rebite", "chapa", k=0.0, tons=[2, 4])
+    # dois braços cruzados no pino; bocas curvas de um lado, argolas de pegar do outro
+    for nome, s, z in (("pinca_a", 1, 0.012), ("pinca_b", -1, 0.03)):
+        pts = [(-0.27, s * 0.075, z), (-0.19, s * 0.04, z), (-0.07, s * 0.012, z), (0.0, 0.0, z),
+               (0.08, -s * 0.014, z), (0.17, -s * 0.04, z), (0.215, -s * 0.026, z)]
+        ob(nome, lambda bm, pts=pts: cano(bm, pts, [0.011, 0.01, 0.011, 0.014, 0.011, 0.012, 0.009], seg=6), metal,
+           suave=True)
+    ob("pinca_rebite", lambda bm: bola(bm, (0.0, 0.0, 0.043), 0.015, (1, 1, 0.5), sub=2), rebite, suave=True)
+
+
+def unguento_queimadura(el):
+    barro = mat("pote_barro", "terra_seca", k=0.25, ruido=90)
+    pasta = mat("unguento_q", "grama", k=0.2, ruido=120, tons=[2, 4])
+    pano = mat("pote_pano", "linho", k=0.1, tons=[1, 4])
+    # pote de barro baixo e largo, aberto, a pasta verde-musgo e um pano de tampa dobrado ao lado
+    ob("pote_barro", lambda bm: torno(bm, [(0.035, 0.0), (0.05, 0.012), (0.056, 0.03), (0.05, 0.047), (0.054, 0.052),
+                                           (0.052, 0.056), (0.044, 0.052), (0.044, 0.045)], seg=20), barro, suave=True)
+    ob("unguento_q", lambda bm: bola(bm, (0, 0, 0.046), 0.043, (1, 1, 0.22), sub=3), pasta, suave=True)
+    _papel("pote_pano", pano, 0.07, 0.15, -0.06, 0.02, z=lambda x, y: 0.005 + 0.004 * math.sin(x * 60))
+
+
+def atadura(el):
+    faixa = mat("atadura", "linho", k=0.2, textura="linho.png", escala=12, tons=[1, 5], luz_min=0.15)
+    sombra = mat("atadura_volta", "la_crua", k=0.1, tons=[1, 3])
+    def rolo(bm):
+        torno(bm, [(0.012, 0.0), (0.05, 0.0), (0.053, 0.03), (0.05, 0.06), (0.012, 0.06)], seg=18)
+        pintar(bm, lambda c, f: 1 if int(c.z / 0.011) % 2 else 0)
+    ob("atadura_rolo", rolo, [faixa, sombra], suave=True)
+
+    def ponta(bm):     # ponta solta, ondulada, que sai do rolo para o chão
+        grade(bm, 0.0, 0.12, -0.03, 0.03, 0.008,
+              z=lambda x, y: Vector((0.05 + x, y, max(0.003, 0.058 - x * 0.7) + 0.004 * math.sin(x * 40))))
+    ob("atadura_ponta", ponta, faixa, suave=True)
+    ob("atadura_alfinete", lambda bm: tubo(bm, (0.15, -0.015, 0.006), (0.15, 0.015, 0.006), 0.0035, seg=5),
+       mat("alfinete", "latao", k=0.0))
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}
