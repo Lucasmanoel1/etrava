@@ -115,7 +115,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R3-02 | Estoque que depende de chegada, preço por lugar e escassez | feito | etrava-codigo | 86 pares iguais ao Cap. I; sal 20 %, 1,9×; na junção: caixa de comerciante de caravana repõe como sempre. ET-04 depende da semente (perda 40–80 %): calibrar no R7 |
 | R3-03 | A notícia viaja com gente | feito | etrava-codigo | membros chegam com posição no bloco ativo (E8); assaltada → `caravana_foi_roubada` (witnessed); `NoticiaTest` (ET-08) |
 | R3-04 | Pedágio e furar o pedágio | feito | etrava-codigo | parou certo 1×: varDay/setVarDay pelo orquestrador; voltou 1×: furar por fala → efeitos de saída (Exit.effects, orquestrador) |
-| R3-05 | Ir com a caravana | em andamento | etrava-codigo |  |
+| R3-05 | Ir com a caravana | feito | etrava-codigo | `caravana:<id>` paga, `:trabalho` trabalha; parada que sai em ≤ 1 h conta como espera; perdida com o jogador = encontro (D-156); textos das recusas na junção |
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | feito | etrava-codigo + orquestrador | dia de emissão no mapa da carta (orquestrador); sem caravana em 10 dias chega por viajante; conflito em `Caravanas.chegar` resolvido na junção |
 | R3-07 | Cliente: caravanas na tela | feito | etrava-codigo | painel "Caravanas que saem daqui", avisos; comando de debug `caravana teste`; passagem é do R3-05 |
 | R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |

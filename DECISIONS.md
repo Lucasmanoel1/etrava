@@ -1253,3 +1253,19 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** o diretor aprovou a fatia ("ficou muito bom"). Os quatro pontos da parada vão para o R5, como sugerido: (1) escória com manchas menores e menos contraste; (2) marco alto (a Velha) esmaece só até ~0,6 quando cobre o jogador; (3) a casca da fundição em parede de tijolo em ruína, no lugar do enxaimel provisório; (4) luz do forno de todos mais larga à noite. Juna estreita e Dalva escura ficam como estão.
 - **Motivo:** nenhum dos quatro impede a leitura (VT-03 32/32); todos são trabalho de arte do R5.
 - **Alternativa descartada:** voltar os cartões do R2 antes de abrir o R3.
+
+## D-156 — R3: decisões de junção (R3-01 a R3-07)
+- **Data:** 2026-11-22
+- **Decisões:**
+  1. **Ordem no bloco de hora (R3-01):** `caravanas.hora` roda depois de `spreadRumors` e de `arcs.evaluate`, não "antes dos rumores" como dizia o cartão. A ordem que já existia (rumor, arcos) fica intocada; quem chega numa hora troca rumor na hora seguinte, o que não pesa no ET-08 (2 dias de folga; `NoticiaTest` verde).
+  2. **Caixa do comerciante de caravana (R3-02):** só o estoque depende da chegada; o dinheiro do comerciante repõe como sempre. O contrato só falava de estoque; o caixa ficou como era.
+  3. **ET-04 depende da semente:** a perda sorteada (40–80 %) faz duas chegadas `roubada` às vezes deixarem o sal pouco acima de 30 %. O teste usa semente fixa; a calibragem (faixa da perda ou `k`) fica para o R7, com a caravana real.
+  4. **Pedágio (R3-04):** o cartão dizia "nenhum efeito nem condição", mas faltava comparar uma variável com o dia atual. O orquestrador acrescentou a condição `varDay` e o efeito `setVarDay` (arquivos de junção). Furar o pedágio não é fala nem flag: é atravessar a saída do mato, que agora tem `effects` (`Exit.effects`), e o ato `furou_pedagio` é visto por quem está perto. O validador confere ato e fato desses efeitos.
+  5. **Carta (R3-06):** o dia em que a carta foi escrita vai no próprio mapa da carta pendente, não numa marca à parte. Sem caravana em 10 dias, a carta chega por um viajante: nunca fica pendente para sempre e nunca chega duas vezes.
+  6. **Ir com a caravana (R3-05):**
+     - `caravana:<id>` paga a passagem na partida; `caravana:<id>:trabalho` trabalha a viagem (`hours: trecho`, paga na chegada pelo `finishJob`, proporcional se interrompida). Sem dinheiro e com trabalho, o modo pago vira trabalho. A tela (R3-07) só manda o modo pago; trabalhar por escolha, com dinheiro no bolso, fica para quando a tela for mexida (R6 ou R8).
+     - A caravana `parada` que sai em até 1 h conta como esperando: a máquina passa de `parada` a `viajando` no mesmo bloco de hora, então `esperando` nunca seria vista no extremo onde ela parou.
+     - **Caravana perdida com o jogador junto:** igual ao roubo. O jogador cai no encontro no trecho e segue a pé; para o mundo a caravana continua `perdida` (2 ciclos). Motivo: o jogador estava lá, o assalto aconteceu com ele; sumir junto com a caravana tiraria o jogador do jogo por dias.
+     - Interrupção no caminho segue a viagem a pé: o jogador fica onde está, com o `journey` guardado.
+     - Textos das três recusas (`viagem.caravana_nao_esta`, `_sem_dinheiro`, `_sem_trabalho`) postos pelo orquestrador na junção (arquivo fora do "Toca").
+- **Alternativa descartada:** voltar o R3-04 para o agente sem a condição de dia (o contrato mandava parar, e ele parou).
