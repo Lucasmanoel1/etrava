@@ -500,10 +500,6 @@ PECAS = {
     "bandana": (bandana, "tecido_vermelho"), "lenco_cabeca": (lenco_cabeca, "linho"),
     "faixa_testa": (faixa_testa, "la_crua"), "lenco_pescoco": (lenco_pescoco, "tecido_vermelho"),
     "cachecol": (cachecol, "la_crua"), "lenco_rosto": (lenco_rosto, "quase_preto"), "corda": (corda, "palha"),
-<<<<<<< HEAD
     "ervas": (ervas, "folha_conifera"), "tubo_mapas": (tubo_mapas, "couro"), "bolsa_oficio": (bolsa_oficio, "terra_seca"),
-=======
-    "ervas": (ervas, "folha_conifera"),
     "capacete_velho": (capacete_velho, "ferro"), "faixa_braco": (faixa_braco, "tecido_vermelho"),
->>>>>>> worktree-agent-af8fdb2e5536c2d42
 }
