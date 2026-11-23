@@ -4,8 +4,30 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R3 — Caravanas e economia: em andamento** (R2 fechado, ET-09 aprovado, D-155). Em andamento: R3-01 (vocabulário, sozinho). Depois: R3-02, R3-04, R3-07; R3-03, R3-06; R3-05.
+- **Marco atual:** **R3 — Caravanas e economia: concluído, aguardando o diretor** (D-156). Próximo: R4 (grupo e companheira), só com ordem do diretor.
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R3 (caravanas e economia de rota)
+**Feito (R3-01 a R3-07):**
+- **Caravanas** andam sozinhas de hora em hora: esperam, viajam pela rota, param no outro extremo e voltam. Um sorteio de assalto por viagem (fluxo próprio): intacta, roubada (perde 40–80 % da carga) ou perdida (some 2 ciclos). Proteção da rota e guardas reduzem o risco: com a rota protegida, o assalto cai a 0,20× (meta: perto de um quarto).
+- **Economia:** comerciante abastecido por caravana só repõe estoque quando ela chega; preço por lugar e por escassez (vale para compra e venda, sem lucro de ida e volta). Sem dado novo, nenhum preço do Cap. I mudou.
+- **A notícia viaja com gente (ET-08):** quem chegou numa caravana assaltada conta; ninguém do destino sabe antes da chegada.
+- **Pedágio** feito só com dado: pagar libera a passagem até um dia; furar pelo mato dá um ato que os cobradores contam (condição `varDay`, efeito `setVarDay` e efeitos de saída, pelo orquestrador).
+- **Carta de Pedra-Mansa** chega com a caravana ao lugar onde o jogador está, ou por viajante em 10 dias.
+- **Ir com a caravana:** pagando a passagem ou trabalhando de guarda (pago na chegada); sem sorteio de perigo a pé; se ela for assaltada com o jogador junto, ele cai no encontro na estrada.
+- **Tela:** "Caravanas que saem daqui" na tela de viagem, com "sai amanhã cedo" etc.; avisos de chegada e de chegada roubada.
+- Nenhuma caravana real no `content/` ainda: a do sal é do R6.
+
+**Testes:** `gradlew verificar` verde no `main` em 11 min 42 s (build 42 s, fumaça 5 min 54 s, vt01 2 min 39 s, vt03 1 min 16 s, at16 1 min 10 s). Crônicas de referência do Cap. I sem mudança. `CaravanaTest`, `EconomyTest` (ET-04), `NoticiaTest` (ET-08), `PedagioTest`, `CartaTest` verdes.
+
+**Como ver:** `docs/capturas/r3/` (`caravana_pronta`, `caravana_espera`, `caravana_aviso_chegou`, `caravana_aviso_roubada`). No jogo (IntelliJ, `--debug`): F1 → `caravana teste` põe uma caravana de teste na vila.
+
+**A aprovar (decisões em D-156):**
+1. Caravana perdida com o jogador junto = emboscada na estrada (ele não some com ela).
+2. A tela só oferece ir pagando; quem não tem dinheiro vai trabalhando automaticamente. Escolher trabalhar com dinheiro no bolso fica para quando a tela for mexida.
+3. ET-04 passa com semente fixa; em algumas sementes duas chegadas roubadas deixam o sal pouco acima de 30 %. Calibrar no R7 com a caravana real.
+
+**Não testado:** viajar com a caravana pela tela à mão; nenhuma caravana real ainda (R6).
 
 ## Parada do R2 (fatia de Brasa-Velha — portão visual ET-09)
 **Feito (R2-01 a R2-07):** as rampas da cidade (11 cores); o kit `predio` e as 6 construções (duas casas de tijolo e a do prático, o forno de todos com a boca acesa, o Cadinho de dois pisos, o entreposto com o azul dos Cantões); a Velha (18 m) e o forno morto; o chão de escória e de tijolo; Juna, Garran, Ilda e Dalva; o quarteirão de 44 × 32 m (rua torta, vielas, pátio da escória com as bancas); 22 capturas e o lado a lado com a vila.

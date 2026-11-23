@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 aberto** (2026-11-22). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aguardando o diretor). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
