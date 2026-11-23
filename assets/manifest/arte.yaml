@@ -2119,6 +2119,40 @@
   scale: 2
   source: "Blender (tools/blender/personagens/bento.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.caolho"
+  type: "spritesheet"
+  file: "arte/personagens/caolho.png"
+  meta: "arte/personagens/caolho.json"
+  frame:
+  - 70
+  - 46
+  anchor:
+  - 35.0
+  - 31.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.0
+      stride: 0.84
+    correr:
+      start: 16
+      frames: 8
+      fps: 13.0
+      stride: 1.68
+    deitado:
+      start: 24
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/caolho.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.ciro"
   type: "spritesheet"
   file: "arte/personagens/ciro.png"
