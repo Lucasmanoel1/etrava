@@ -134,7 +134,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-03 | Fornos mortos, casca, paliçada | feito | etrava-arte | variantes `_y` para o outro eixo; voltou 1× (paliçada vermelho-tijolo → ferro e chapa); âncora do `bv_forno_morto` a mudou (recorte das 3 variantes): conferir na fatia |
 | R5-04 | Objetos de forno e de escória (+ 4 do vau) | em andamento | etrava-arte | as peças de arte do R5-14 vieram para cá |
 | R5-06 | Gente II | em andamento | etrava-arte |  |
-| R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
+| R5-07 | Gente III | em andamento | etrava-arte |  |
 | R5-08 | Caolho e os desertores | feito | etrava-arte | Caolho em papel `camada` (some das folhas de revisão): papel `cao` no R5-17 ou R8; desertores com lança curta, machadinha, espada curta (peças novas: `capacete_velho`, `faixa_braco`, `espada_curta`); lobo idêntico |
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | livre | etrava-arte |  |
