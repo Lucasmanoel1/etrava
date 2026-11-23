@@ -294,6 +294,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.atadura"
+  type: "sprite"
+  file: "arte/itens/atadura.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/atadura.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.avental_couro"
   type: "sprite"
   file: "arte/itens/avental_couro.png"
@@ -354,6 +364,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.cantil_chapa"
+  type: "sprite"
+  file: "arte/itens/cantil_chapa.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/cantil_chapa.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.canto_carta"
   type: "sprite"
   file: "arte/itens/canto_carta.png"
@@ -394,6 +414,26 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.carta_selada"
+  type: "sprite"
+  file: "arte/itens/carta_selada.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/carta_selada.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.carvao"
+  type: "sprite"
+  file: "arte/itens/carvao.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/carvao.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.cerveja"
   type: "sprite"
   file: "arte/itens/cerveja.png"
@@ -423,6 +463,16 @@
   meta: "arte/itens/chapeu_feltro.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.convite_despedida"
+  type: "sprite"
+  file: "arte/itens/convite_despedida.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/convite_despedida.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.corda"
   type: "sprite"
@@ -474,6 +524,26 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.escoria_vidrada"
+  type: "sprite"
+  file: "arte/itens/escoria_vidrada.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/escoria_vidrada.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.estaca_agrimensor"
+  type: "sprite"
+  file: "arte/itens/estaca_agrimensor.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/estaca_agrimensor.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.faca"
   type: "sprite"
   file: "arte/itens/faca.png"
@@ -504,6 +574,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.ficha_turno"
+  type: "sprite"
+  file: "arte/itens/ficha_turno.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/ficha_turno.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.gibao_couro"
   type: "sprite"
   file: "arte/itens/gibao_couro.png"
@@ -523,6 +603,16 @@
   meta: "arte/itens/lamparina.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.lampiao_chapa"
+  type: "sprite"
+  file: "arte/itens/lampiao_chapa.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/lampiao_chapa.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.lanca_curta"
   type: "sprite"
@@ -554,6 +644,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.lenco_fuligem"
+  type: "sprite"
+  file: "arte/itens/lenco_fuligem.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/lenco_fuligem.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.lenha"
   type: "sprite"
   file: "arte/itens/lenha.png"
@@ -563,6 +663,16 @@
   meta: "arte/itens/lenha.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.lingote_ferro"
+  type: "sprite"
+  file: "arte/itens/lingote_ferro.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/lingote_ferro.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.lista_oren"
   type: "sprite"
@@ -584,6 +694,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.luvas_forja"
+  type: "sprite"
+  file: "arte/itens/luvas_forja.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/luvas_forja.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.maca"
   type: "sprite"
   file: "arte/itens/maca.png"
@@ -604,6 +724,36 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.mapa_quirino_a"
+  type: "sprite"
+  file: "arte/itens/mapa_quirino_a.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/mapa_quirino_a.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.mapa_quirino_b"
+  type: "sprite"
+  file: "arte/itens/mapa_quirino_b.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/mapa_quirino_b.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.mapa_quirino_c"
+  type: "sprite"
+  file: "arte/itens/mapa_quirino_c.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/mapa_quirino_c.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.martelo"
   type: "sprite"
   file: "arte/itens/martelo.png"
@@ -613,6 +763,16 @@
   meta: "arte/itens/martelo.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.moeda_caldris"
+  type: "sprite"
+  file: "arte/itens/moeda_caldris.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/moeda_caldris.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.oleo"
   type: "sprite"
@@ -634,6 +794,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.pao_preto"
+  type: "sprite"
+  file: "arte/itens/pao_preto.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/pao_preto.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.papeis_avel"
   type: "sprite"
   file: "arte/itens/papeis_avel.png"
@@ -653,6 +823,16 @@
   meta: "arte/itens/pele_lobo.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.pinca_forja"
+  type: "sprite"
+  file: "arte/itens/pinca_forja.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/pinca_forja.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.placa_simbolos"
   type: "sprite"
@@ -684,6 +864,26 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.recibo_rota"
+  type: "sprite"
+  file: "arte/itens/recibo_rota.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/recibo_rota.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.saco_sal"
+  type: "sprite"
+  file: "arte/itens/saco_sal.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/saco_sal.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.sal_medicinal"
   type: "sprite"
   file: "arte/itens/sal_medicinal.png"
@@ -704,6 +904,16 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+- id: "icone.sopa_cadinho"
+  type: "sprite"
+  file: "arte/itens/sopa_cadinho.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/sopa_cadinho.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.tracado_agrimensora"
   type: "sprite"
   file: "arte/itens/tracado_agrimensora.png"
@@ -713,6 +923,16 @@
   meta: "arte/itens/tracado_agrimensora.json"
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.unguento_queimadura"
+  type: "sprite"
+  file: "arte/itens/unguento_queimadura.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/unguento_queimadura.json"
+  scale: 2
+  source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.unguento_sal"
   type: "sprite"
