@@ -306,6 +306,8 @@ public final class SaveGame {
             n.put("sprite", e.getValue().sprite).put("target", e.getValue().target)
                     .put("activity", e.getValue().activity).put("hidden", e.getValue().hidden)
                     .put("leaving", e.getValue().leaving).put("status", e.getValue().status);
+            int semPagar = w.diasSemPagar.getOrDefault(e.getKey(), 0);
+            if (semPagar > 0) n.put("diasSemPagar", semPagar); // R4-02: ausente = 0
             npcs.set(e.getKey(), n);
         }
 
@@ -366,6 +368,13 @@ public final class SaveGame {
             root.putObject("journey").put("route", w.journey.route()).put("leg", w.journey.leg())
                     .put("hoursDone", w.journey.hoursDone()).put("mode", w.journey.mode());
         }
+        if (!w.party.isEmpty()) { // R4-02: sem grupo, o save fica como era
+            ArrayNode party = root.putArray("party");
+            w.party.forEach(party::add);
+            ObjectNode allies = root.putObject("allies");
+            for (Map.Entry<String, World.AllyState> e : w.allies.entrySet())
+                allies.putObject(e.getKey()).put("vida", e.getValue().vida).put("estado", e.getValue().estado);
+        }
         ObjectNode scheduleSets = root.putObject("npcScheduleSet");
         w.npcScheduleSet.forEach(scheduleSets::put);
         if (!w.caravans.isEmpty()) { // R3-01: sem caravana, o save fica como era
@@ -409,6 +418,7 @@ public final class SaveGame {
                     .put("health", e.health).put("state", e.state).put("homeX", e.homeX).put("homeY", e.homeY)
                     .put("nextAttackTick", e.nextAttackTick).put("hitTick", e.hitTick)
                     .put("staggerUntil", e.staggerUntil).put("pathTick", e.pathTick).put("fleeSince", e.fleeSince);
+            if (e.alvo != null) n.put("alvo", e.alvo); // R4-02: ausente = o jogador
             ArrayNode path = n.putArray("path");
             for (Point p : e.path) path.addArray().add(p.x()).add(p.y());
         }
@@ -494,6 +504,8 @@ public final class SaveGame {
             npc.hidden = n.path("hidden").asBoolean();
             npc.leaving = n.path("leaving").asBoolean();
             npc.status = n.path("status").asText("present");
+            int semPagar = n.path("diasSemPagar").asInt(0);
+            if (semPagar > 0) w.diasSemPagar.put(e.getKey(), semPagar);
             w.npcs.put(e.getKey(), npc);
         });
 
@@ -551,6 +563,9 @@ public final class SaveGame {
             w.journey = new Journey(text(journey, "route"), journey.path("leg").asInt(),
                     journey.path("hoursDone").asDouble(), text(journey, "mode"));
         }
+        for (JsonNode n : root.path("party")) w.party.add(n.asText()); // R4-02: ausente = grupo vazio
+        root.path("allies").properties().forEach(e -> w.allies.put(e.getKey(),
+                new World.AllyState(e.getValue().path("vida").asDouble(), e.getValue().path("estado").asText(World.DE_PE))));
         root.path("npcScheduleSet").properties()
                 .forEach(e -> w.npcScheduleSet.put(e.getKey(), e.getValue().asText()));
         root.path("caravans").properties().forEach(e -> { // R3-01: ausente = nenhuma caravana saiu do lugar
@@ -606,6 +621,7 @@ public final class SaveGame {
             e.staggerUntil = n.path("staggerUntil").asLong();
             e.pathTick = n.path("pathTick").asLong();
             e.fleeSince = n.path("fleeSince").asLong();
+            e.alvo = text(n, "alvo");
             for (JsonNode p : n.path("path")) e.path.add(new Point(p.get(0).asDouble(), p.get(1).asDouble()));
             w.enemies.add(e);
         }
