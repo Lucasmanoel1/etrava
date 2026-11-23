@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R3 — Caravanas e economia: concluído, aguardando o diretor** (D-156). Próximo: R4 (grupo e companheira), só com ordem do diretor.
+- **Marco atual:** **R4 — Companheira: em andamento** (R3 aprovado, D-157). Em andamento: R4-02 (vocabulário, sozinho). Depois: R4-03, R4-04a; R4-04b, R4-06, R4-07; R4-05; R4-08.
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R3 (caravanas e economia de rota)

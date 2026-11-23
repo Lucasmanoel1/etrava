@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aguardando o diretor). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 aberto** (2026-11-22). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -119,7 +119,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | feito | etrava-codigo + orquestrador | dia de emissão no mapa da carta (orquestrador); sem caravana em 10 dias chega por viajante; conflito em `Caravanas.chegar` resolvido na junção |
 | R3-07 | Cliente: caravanas na tela | feito | etrava-codigo | painel "Caravanas que saem daqui", avisos; comando de debug `caravana teste`; passagem é do R3-05 |
 | R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |
-| R4-02 | Vocabulário do grupo | livre | etrava-codigo |  |
+| R4-02 | Vocabulário do grupo | em andamento | etrava-codigo |  |
 | R4-03 | Seguir o jogador | livre | etrava-codigo |  |
 | R4-04a | Combate com lados: alvo por inimigo | livre | etrava-codigo | sem mudar resultado |
 | R4-04b | Combate com lados: aliados | livre | etrava-codigo | depois do R4-04a |

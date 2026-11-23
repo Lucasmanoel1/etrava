@@ -1269,3 +1269,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
      - Interrupção no caminho segue a viagem a pé: o jogador fica onde está, com o `journey` guardado.
      - Textos das três recusas (`viagem.caravana_nao_esta`, `_sem_dinheiro`, `_sem_trabalho`) postos pelo orquestrador na junção (arquivo fora do "Toca").
 - **Alternativa descartada:** voltar o R3-04 para o agente sem a condição de dia (o contrato mandava parar, e ele parou).
+
+## D-157 — R3 aprovado; R4 aberto
+- **Data:** 2026-11-22
+- **Decisão:** o diretor mandou seguir e delegou as decisões ("qualquer decisão você toma"). As três decisões da parada do R3 ficam como propostas em D-156: caravana perdida com o jogador = emboscada; a tela só oferece ir pagando por enquanto; o ET-04 é calibrado no R7. R4 aberto: R4-02 (vocabulário) anda sozinho; depois R4-03 e R4-04a; depois R4-04b, R4-06, R4-07; depois R4-05; por fim R4-08.
+- **Motivo:** o R4-02 toca todos os arquivos de junção; o R4-04a só pode ler `EnemyState.alvo` depois dele.
+- **Alternativa descartada:** R4-02 e R4-04a juntos (o R4-04a depende do campo `alvo`).
