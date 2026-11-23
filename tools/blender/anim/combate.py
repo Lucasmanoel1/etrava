@@ -110,7 +110,7 @@ def _no_chao(c, u):
     q.location.x = (-0.10 * joelho * (1 - v) + 0.14 * v) * k
     q.location.z = (c.quadril_h - 0.28 * k * joelho) * (1 - v) + 0.13 * k * v
     _coluna(c, 6.0 * joelho * (1 - v) + 10.0 * v, 0.0, 0.0)
-    balanco(c.j["pescoco"], math.radians(22 * v))                 # o rosto ainda vira para cima
+    balanco(c.j["pescoco"], math.radians(-18 * v))                # R5-09: queixo ao peito, a testa e o cabelo aparecem
     for lado, s in (("e", 1), ("d", -1)):
         if v < 0.05:
             canela = _ik_perna(c, lado, 0.05 * k * joelho, c.tornozelo)
