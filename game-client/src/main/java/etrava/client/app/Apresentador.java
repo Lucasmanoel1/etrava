@@ -236,6 +236,9 @@ public final class Apresentador {
                     if (c.em() != null && c.em().equals(lugarDoJogador()))
                         avisoDeCaravana(roubadas.contains(c.id()) ? "caravana.chegou_roubada" : "caravana.chegou", c.id());
                 }
+                case SimEvent.PartyChanged g -> showNotice(ctx.texts.get(g.entrou() ? "grupo.entrou" : "grupo.saiu", nomeDoNpc(g.npc())));
+                case SimEvent.AllyDown g -> showNotice(ctx.texts.get("grupo.caiu", nomeDoNpc(g.npc())));
+                case SimEvent.AllyDied g -> showNotice(ctx.texts.get("grupo.morreu", nomeDoNpc(g.npc())));
                 case SimEvent.ChapterEnded c -> {
                     ctx.ui.showEpilogue(c.epilogue());
                     acoes.autosave();
@@ -276,6 +279,12 @@ public final class Apresentador {
         } else return;
         corpos.add(new Object[] {d, 0f, dura});
         if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
+    }
+
+    /** R4-07: o nome do NPC para os avisos do grupo. */
+    private String nomeDoNpc(String id) {
+        var def = ctx.content.npcs().get(id);
+        return def == null ? id : def.name();
     }
 
     /** R3-07: o lugar (locations.yaml) onde o jogador está agora, ou null. */
