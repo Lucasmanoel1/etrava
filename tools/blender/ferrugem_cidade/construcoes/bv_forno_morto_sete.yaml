@@ -1,0 +1,21 @@
+# O forno morto número sete de Brasa-Velha (R5-03): irmão dos outros fornos mortos, 6 × 5 m, até 3,9 m
+# (content/props/ferrugem_cidade.yaml). Mesma construção do forno-garrafa de bv_forno_morto, com bocas e
+# queda em outros ângulos, e um `7` pintado a giz sujo na parede entre as bocas: é a única coisa que o
+# distingue. Nada que sugira passagem para baixo: sem porta, alçapão, degrau nem brilho.
+# Campos: ferrugem_cidade/predio.py (`_forno_morto`, `_numero_pintado`).
+tipo: predio
+sem_porta: true
+id: bv_forno_morto_sete
+manifesto: {id: prop.bv_forno_morto_sete}
+quadro: [440, 320]
+ancora: [220, 232]
+semente: 7
+largura: 6.0
+profundidade: 5.0
+forno: true
+raio: 2.1
+bocas: [-120.0, -56.0]
+desaba: 15.0
+cobertura: chapa
+numero: 7
+pixelizador: {ambiente: 0.30, difusa: 0.52}

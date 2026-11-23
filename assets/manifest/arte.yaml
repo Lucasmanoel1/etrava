@@ -3318,12 +3318,27 @@
 - id: "prop.bv_forno_morto"
   type: "sprite"
   file: "arte/construcoes/bv_forno_morto.png"
+  variants:
+  - "arte/construcoes/bv_forno_morto.png"
+  - "arte/construcoes/bv_forno_morto_b.png"
+  - "arte/construcoes/bv_forno_morto_c.png"
   anchor:
   - 170.0
-  - 168.0
+  - 179.0
   meta: "arte/construcoes/bv_forno_morto.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_forno_morto_sete"
+  type: "sprite"
+  file: "arte/construcoes/bv_forno_morto_sete.png"
+  anchor:
+  - 170.0
+  - 168.0
+  meta: "arte/construcoes/bv_forno_morto_sete.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto_sete.yaml)\
     \ + pixelizador"
   license: "proprio"
 - id: "prop.bv_portao"
