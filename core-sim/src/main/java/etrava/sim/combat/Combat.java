@@ -86,7 +86,7 @@ public final class Combat {
         this.economy = economy;
         this.nav = nav;
         this.area = area;
-        this.aliados = new Aliados(content, world, nav, this);
+        this.aliados = new Aliados(content, world, nav, this, story);
     }
 
     // ---------------------------------------------------------------- números do personagem
