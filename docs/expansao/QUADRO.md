@@ -139,7 +139,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-09 | Vessa com golpe, dano e queda | em andamento | etrava-arte |  |
 | R5-10 | Móveis da cultura | livre | etrava-arte |  |
 | R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
-| R5-12 | Ícones de itens | em andamento | etrava-arte |  |
+| R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
 | R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-02, 03, 04 |
 | R5-14 | Estrada do cobre e o vau | livre | etrava-mapa + etrava-arte |  |
 | R5-15 | Retratos de camada A | livre | orquestrador |  |
