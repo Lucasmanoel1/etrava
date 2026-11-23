@@ -1,0 +1,13 @@
+# Lugares só de teste (R3-05, CaravanaTest): os extremos da caravana com o jogador junto.
+- id: cj_a
+  name: Cais de Cá
+  region: ferrugem_interior
+  mapPos: [0.2, 0.8]
+  comarca: cj
+  known: start
+- id: cj_b
+  name: Cais de Lá
+  region: ferrugem_interior
+  mapPos: [0.4, 0.8]
+  comarca: cj
+  known: start

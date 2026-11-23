@@ -237,7 +237,7 @@ public final class Viagem {
     // ---------------------------------------------------------------- com a caravana (R3-05)
 
     /**
-     * Vai junto com uma caravana. Só com ela {@code esperando} no lugar do jogador e saindo em até uma hora
+     * Vai junto com uma caravana. Só com ela {@code esperando} (ou {@code parada}, que na prática espera para sair) no lugar do jogador e saindo em até uma hora
      * ({@code viagem.caravana_nao_esta}). O jogador viaja <b>com</b> o estado dela: mesmos trechos, mesma hora
      * de chegada, sem o sorteio de perigo da viagem a pé. O assalto sorteado por ela na chegada (fluxo
      * {@code caravana:<id>}, uma vez por viagem) vira, com o jogador junto, um encontro na área do perigo dela.
@@ -252,7 +252,7 @@ public final class Viagem {
         long tph = world.clock.ticksPerHour();
         String aqui = world.lugares.doJogador();
         if (s == null || rota == null || rota.legList().isEmpty() || def.endList().size() != 2 || def.join() == null
-                || !s.emFase(CaravanState.ESPERANDO) || aqui == null || !aqui.equals(s.lugar)
+                || !(s.emFase(CaravanState.ESPERANDO) || s.emFase(CaravanState.PARADA)) || aqui == null || !aqui.equals(s.lugar)
                 || s.saiNoTick - world.clock.tick() > tph) {
             events.add(new SimEvent.Refused("viagem.caravana_nao_esta"));
             return false;
@@ -279,7 +279,7 @@ public final class Viagem {
         if (!trabalhando) world.money -= tarifa; // paga na partida
         boolean faminto = economy.starving();
         // espera a partida (até 1 h), de hora em hora: é o bloco de hora que a faz sair
-        for (int i = 0; i < 3 && s.emFase(CaravanState.ESPERANDO); i++) {
+        for (int i = 0; i < 3 && !s.emFase(CaravanState.VIAJANDO); i++) {
             if (avanco.skipTime(tph - world.clock.tick() % tph, true)) break;
         }
         if (!s.emFase(CaravanState.VIAJANDO) || !origemLugar.equals(s.lugar)) {

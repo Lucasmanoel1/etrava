@@ -1,0 +1,27 @@
+
+# Áreas só de teste (R3-05, CaravanaTest); reaproveitam o mapa da estrada. O teste acrescenta este
+# trecho ao fim da cópia de areas/areas.yaml.
+- id: cj_a_area
+  name: Cais de Cá (teste)
+  place: Cais de Cá
+  location: cj_a
+  map: estrada.tmj
+  exits:
+    - {spot: saida_vila, to: vila, spawn: estrada}
+    - {spot: estrada_norte, travel: true}
+
+- id: cj_b_area
+  name: Cais de Lá (teste)
+  place: Cais de Lá
+  location: cj_b
+  map: estrada.tmj
+  exits:
+    - {spot: saida_vila, to: vila, spawn: estrada}
+    - {spot: estrada_norte, travel: true}
+
+- id: cj_trecho
+  name: Um trecho de estrada (teste dos cais)
+  map: estrada.tmj
+  exits:
+    - {spot: estrada_norte, travel: true}
+    - {spot: estrada_sul, travel: true}
