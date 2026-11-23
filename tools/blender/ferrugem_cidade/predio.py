@@ -279,7 +279,7 @@ def _telhado_chapa(nome, t, beiral, beiral_alto, M, rng, ferrugem, remendos, bas
                       mat, rng, giro)
 
 
-def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None):
+def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None, material=None):
     """Parede de chapa ondulada em pé (ondas na vertical), numa face do sistema P. `topo(u)` dá a
     altura do alto quando a parede acompanha um telhado inclinado."""
     def construir(bm):
@@ -297,7 +297,7 @@ def _parede_chapa(nome, P, u0, u1, z0, z1, M, rng, topo=None):
             a2, b2 = baixo[i], baixo[i + 1]
             bm.faces.new([a2[0], b2[0], b2[1], a2[1]])
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    _objeto_solto(nome, construir, _chapa_material(M, rng, 0.75), rng, giro=0.0)
+    _objeto_solto(nome, construir, material or _chapa_material(M, rng, 0.75), rng, giro=0.0)
 
 
 # ----------------------------------------------------------------------------- tijolo
@@ -1222,6 +1222,17 @@ def _casca(p, M, rng):
     return {}
 
 
+def _materiais_palicada(M):
+    """Paliçada de ferro e chapa (R5-03): trilho em ferro escuro (a ferrugem só em manchas) e chapa cinza."""
+    M["trilho_p"] = materiais.material("trilho_palicada", "ferro", k=0.35, ruido=11.0, oa=0.7, tons=[1, 3])
+    M["mancha_p"] = materiais.material("mancha_palicada", "ferrugem", k=0.3, ruido=14.0, oa=0.7, tons=[0, 2])
+
+
+def _chapa_palicada(M, rng):
+    """Chapa cinza na maior parte; de vez em quando uma placa enferrujada."""
+    return M["ferr2"] if rng.random() < 0.2 else M["crua"]
+
+
 def _palicada(p, M, rng):
     """Trecho de paliçada de trilho remendada (R5-03): trilhos fincados de pé a cada ~0,54 m, chapas
     onduladas pregadas atrás deles em duas fiadas, remendos por cima e duas travessas de trilho que
@@ -1235,6 +1246,7 @@ def _palicada(p, M, rng):
         P = lambda u, n, z: Vector((esp / 2 + n, -comp / 2 + u, z))
         ext = (-esp / 2, esp / 2, -comp / 2, comp / 2)
     # n = 0 é a borda da pegada voltada para a câmera; o corpo da paliçada fica em n de -esp a 0
+    _materiais_palicada(M)
     alt = p.get("altura", 3.0)
     npostes = p.get("postes", 8)
     us = [0.09 + (comp - 0.18) * i / (npostes - 1) for i in range(npostes)]
@@ -1244,7 +1256,7 @@ def _palicada(p, M, rng):
         for u, h in zip(us, hs):
             _caixa_local(bm, P, u - 0.07, u + 0.07, -0.5, -0.12, 0.0, h)          # alma e patim, de pé
             _caixa_local(bm, P, u - 0.12, u + 0.12, -0.14, -0.04, h - 0.22, h)     # o boleto do trilho no alto
-    _objeto_de("palicada_postes", postes, M["trilho"])
+    _objeto_de("palicada_postes", postes, M["trilho_p"])
     for fi, (za, zb) in enumerate(((0.0, 1.55), (1.45, alt))):
         u = 0.0
         while u < comp - 0.05:
@@ -1254,21 +1266,23 @@ def _palicada(p, M, rng):
             ha = za if fi == 0 else za + rng.choice((-0.05, 0.0, 0.1))
             hb = zb if fi == 0 else zb - rng.choice((0.0, 0.1, 0.25, 0.4)) * (0 if u < 0.2 or u > comp - 0.7 else 1)
             Pc = lambda uu, n, z: P(uu, n - 0.2, z)
-            _parede_chapa("palicada_chapa_%d_%d" % (fi, int(u * 100)), Pc, u + 0.02, u + larg - 0.02, ha, hb, M, rng)
+            _parede_chapa("palicada_chapa_%d_%d" % (fi, int(u * 100)), Pc, u + 0.02, u + larg - 0.02, ha, hb, M, rng,
+                          material=_chapa_palicada(M, rng))
             u += larg
     for i in range(p.get("remendos", 6)):
         uu = rng.uniform(0.3, comp - 0.9)
         zz = rng.uniform(0.3, alt - 1.2)
         ww, hh = rng.choice((0.4, 0.5, 0.6)), rng.choice((0.4, 0.5, 0.7))
         Pc = lambda u_, n, z: P(u_, n - 0.13, z)
-        _parede_chapa("palicada_remendo_%d" % i, Pc, uu, uu + ww, zz, zz + hh, M, rng)
+        _parede_chapa("palicada_remendo_%d" % i, Pc, uu, uu + ww, zz, zz + hh, M, rng,
+                      material=M["ferr"] if rng.random() < 0.6 else M["ferr2"])
 
     def travessas(bm):
         for z in (0.78, alt - 0.55):
             _caixa_local(bm, P, 0.0, comp, -0.22, -0.02, z, z + 0.06)
             _caixa_local(bm, P, 0.0, comp, -0.14, -0.06, z + 0.06, z + 0.26)
             _caixa_local(bm, P, 0.0, comp, -0.2, -0.02, z + 0.26, z + 0.32)
-    _objeto_de("palicada_travessas", travessas, M["trilho"])
+    _objeto_de("palicada_travessas", travessas, M["trilho_p"])
 
     def ferragem(bm):   # braçadeiras de ferro onde a travessa pega o poste
         for u in us[::2]:
@@ -1288,6 +1302,7 @@ def _palicada_canto(p, M, rng):
     faces escondidas ou cobre a face visível com o seu próprio desenho."""
     w, d = p["largura"], p["profundidade"]
     alt = p.get("altura", 3.0)
+    _materiais_palicada(M)
     hx, hy = w / 2, d / 2
     S = lambda u, n, z: Vector((-hx + u, -hy - n, z))
     E = lambda u, n, z: Vector((hx + n, -hy + u, z))
@@ -1298,11 +1313,12 @@ def _palicada_canto(p, M, rng):
             _bm_caixa(bm, x - 0.19, x + 0.19, y - 0.19, y + 0.19, alt - 0.2, alt)
         _caixa_local(bm, S, 0.41, 0.59, -0.3, -0.06, 0.0, alt - 0.15)
         _caixa_local(bm, E, 0.41, 0.59, -0.3, -0.06, 0.0, alt - 0.15)
-    _objeto_de("canto_postes", postes, M["trilho"])
+    _objeto_de("canto_postes", postes, M["trilho_p"])
     for nome, P in (("s", S), ("e", E)):
         for fi, (za, zb) in enumerate(((0.0, 1.6), (1.5, alt - 0.15))):
-            Pc = lambda uu, n, z, P=P: P(uu, n - 0.27, z)
-            _parede_chapa("canto_chapa_%s_%d" % (nome, fi), Pc, 0.3, 0.7, za, zb, M, rng)
+            Pc = lambda uu, n, z, P=P: P(uu, n - 0.1, z)
+            _parede_chapa("canto_chapa_%s_%d" % (nome, fi), Pc, 0.3, 0.7, za, zb, M, rng,
+                          material=M["crua"] if fi == 0 else M["ferr2"])
 
     def travessas(bm):
         for P in (S, E):
@@ -1310,7 +1326,7 @@ def _palicada_canto(p, M, rng):
                 _caixa_local(bm, P, 0.0, 1.0, -0.2, -0.02, z, z + 0.06)
                 _caixa_local(bm, P, 0.0, 1.0, -0.14, -0.06, z + 0.06, z + 0.26)
                 _caixa_local(bm, P, 0.0, 1.0, -0.2, -0.02, z + 0.26, z + 0.32)
-    _objeto_de("canto_travessas", travessas, M["trilho"])
+    _objeto_de("canto_travessas", travessas, M["trilho_p"])
     _conferir_pegada("o canto da paliçada", (-hx, hx, -hy, hy), w, d)
     return {}
 
