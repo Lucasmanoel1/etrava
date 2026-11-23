@@ -25,10 +25,31 @@ import java.util.function.Predicate;
  * @param about     uma linha para a aba Pessoas do caderno: quem o personagem acha que essa pessoa é
  * @param schedules conjuntos de agenda com nome (opcional); {@code schedule} é o conjunto {@code padrao}
  * @param scheduleStart conjunto de agenda em vigor no início; ausente = {@code padrao}
+ * @param companion pode entrar no grupo do jogador (R4-02); nulo = não é companheiro
  */
 public record NpcDef(String id, String name, String layer, String sprite, String portrait, String dialogue,
         int opinion, List<String> knows, List<Block> schedule, String status, List<Relation> relations,
-        String faction, String about, Map<String, List<Block>> schedules, String scheduleStart) {
+        String faction, String about, Map<String, List<Block>> schedules, String scheduleStart,
+        Companion companion) {
+
+    /**
+     * Companheiro (R4-02).
+     *
+     * @param wage      paga: {@code perDay} moedas por dia; vai embora no dia {@code maxUnpaidDays + 1} sem paga (A2)
+     * @param combat    id da ficha em content/allies.yaml
+     * @param follows   quão perto segue o jogador, em metros
+     * @param leaves    saídas: a primeira cuja condição passar leva ao nó de diálogo {@code node}
+     * @param remarks   arquivo de falas ambientes dele em viagem
+     * @param witnesses vê o que o jogador faz (conta como testemunha)
+     */
+    public record Companion(Wage wage, String combat, Follows follows, List<Leave> leaves, String remarks,
+            boolean witnesses) {
+        public record Wage(int perDay, int maxUnpaidDays) {}
+        public record Follows(double distance) {}
+        public record Leave(JsonNode when, String node) {}
+
+        public List<Leave> leaveList() { return leaves != null ? leaves : List.of(); }
+    }
 
     /** Nome do conjunto de agenda que a lista {@code schedule:} define. */
     public static final String DEFAULT_SCHEDULE = "padrao";

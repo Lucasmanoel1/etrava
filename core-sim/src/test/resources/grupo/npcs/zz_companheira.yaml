@@ -1,0 +1,15 @@
+id: zz_companheira
+name: Companheira de teste
+layer: B
+sprite: personagem.viajante
+status: away
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: vila/praca}
+companion:
+  wage: {perDay: 2, maxUnpaidDays: 3}
+  combat: zz_aliada_lanca
+  follows: {distance: 1.6}
+  leaves:
+    - {when: {opinion: {npc: zz_companheira, max: -15}}, node: vai_embora_zangada}
+  remarks: ambient/zz_estrada.yaml
+  witnesses: true

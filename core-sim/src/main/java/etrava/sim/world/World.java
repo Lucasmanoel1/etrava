@@ -139,6 +139,36 @@ public final class World implements WorldView {
     /** O personagem morreu (RF-341): nada mais anda até carregar um save. */
     public boolean dead;
 
+    // ---- grupo (R4-02)
+    /**
+     * Máximo de companheiros no grupo. Constante, e não dado: a 0.2 admite um só ({@code party add} com o grupo
+     * cheio vira {@code Refused("grupo.cheio")}). Os dados já são lista, então subir o limite é mudar este número.
+     */
+    public static final int MAX_GRUPO = 1;
+    public static final String DE_PE = "de_pe", CAIDO = "caido", MORTO = "morto";
+
+    /** Vida e estado de um aliado do grupo. */
+    public static final class AllyState {
+        public double vida;
+        /** {@link #DE_PE} | {@link #CAIDO} | {@link #MORTO}. */
+        public String estado;
+
+        public AllyState(double vida, String estado) {
+            this.vida = vida;
+            this.estado = estado;
+        }
+    }
+
+    /** NPCs no grupo do jogador, na ordem em que entraram. */
+    public final List<String> party = new ArrayList<>();
+    /** Vida e estado de cada aliado do grupo. */
+    public final Map<String, AllyState> allies = new TreeMap<>();
+    /** Dias seguidos em que o companheiro ficou sem a paga (A2); ausente = 0. */
+    public final Map<String, Integer> diasSemPagar = new TreeMap<>();
+
+    /** O predicado único (A3): o NPC está no grupo do jogador? Agendas, troca de área, avanço e derrota o respeitam. */
+    public boolean noGrupo(String npcId) { return npcId != null && party.contains(npcId); }
+
     /** Conversa ambiente em andamento (null = nenhuma), próxima fala e quando ela sai. */
     public String ambientId;
     public int ambientLine;
@@ -220,4 +250,13 @@ public final class World implements WorldView {
     @Override public String attackTarget() { return attackTarget; }
     @Override public boolean dead() { return dead; }
     @Override public Set<String> knownLocations() { return lugares == null ? Set.of() : lugares.conhecidos(); }
+    @Override public List<String> party() { return party; }
+    @Override public double allyHealth(String npcId) {
+        AllyState a = allies.get(npcId);
+        return a == null ? 0 : a.vida;
+    }
+    @Override public String allyState(String npcId) {
+        AllyState a = allies.get(npcId);
+        return a == null ? null : a.estado;
+    }
 }

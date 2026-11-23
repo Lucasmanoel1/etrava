@@ -86,4 +86,7 @@ public sealed interface Condition {
 
     /** O jogador conhece o lugar (content/world/locations.yaml): começa conhecido ou sabe um fato de {@code known}. */
     record KnowsPlace(String id) implements Condition {}
+
+    /** O NPC está no grupo do jogador (R4-02): {@code {companion: vessa}}. */
+    record Companion(String npc) implements Condition {}
 }

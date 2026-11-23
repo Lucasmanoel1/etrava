@@ -1,0 +1,2 @@
+# Ficha de aliada de teste: o mesmo formato de enemies.yaml, mais "downs".
+- {id: zz_aliada_lanca, health: 60, damage: 8, protection: 1, skill: 40, speed: 3.2, reach: 1.8, attackTime: 1.4, windup: 0.4, flee: 0, downs: true}

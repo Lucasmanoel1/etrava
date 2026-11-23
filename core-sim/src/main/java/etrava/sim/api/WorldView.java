@@ -73,4 +73,10 @@ public interface WorldView {
     boolean dead();
     /** Lugares que o jogador conhece (start, fato de {@code known} sabido ou visitado), na ordem do conteúdo. */
     java.util.Set<String> knownLocations();
+    /** NPCs no grupo do jogador, na ordem em que entraram (R4-02). */
+    List<String> party();
+    /** Vida do aliado; 0 se ele não está no grupo. */
+    double allyHealth(String npcId);
+    /** {@code de_pe} | {@code caido} | {@code morto}; null se não é aliado. */
+    String allyState(String npcId);
 }

@@ -97,6 +97,7 @@ public final class LeituraDeRegras {
             case Effect.StartTrade x -> "abre o comércio \"" + x.id() + "\" ao fim da conversa";
             case Effect.Encounter x -> "inicia o encontro \"" + x.id() + "\"";
             case Effect.NpcSchedule x -> quem(x.npc(), db) + " passa a seguir a agenda \"" + x.set() + "\"";
+            case Effect.Party x -> quem(x.npc(), db) + (x.add() ? " entra no grupo do jogador" : " sai do grupo do jogador");
             case Effect.Travel x -> {
                 var r = db.routes().get(x.route());
                 yield "o jogador viaja pela rota \"" + (r != null && r.name() != null ? r.name() : x.route()) + "\""
@@ -161,6 +162,7 @@ public final class LeituraDeRegras {
             case Condition.Location x -> x.id() != null ? "o jogador está em " + lugar(x.id(), db)
                     : "o jogador está na comarca \"" + x.comarca() + "\"";
             case Condition.KnowsPlace x -> "o jogador conhece " + lugar(x.id(), db);
+            case Condition.Companion x -> quem(x.npc(), db) + " está no grupo do jogador";
             case Condition.Caravan x -> "a caravana \"" + x.id() + "\""
                     + (x.phase() != null ? " está " + x.phase() : "")
                     + (x.at() != null ? " em " + lugar(x.at(), db) : "");

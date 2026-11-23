@@ -1,0 +1,12 @@
+id: zz_companheira_2
+name: Segunda companheira de teste
+layer: B
+sprite: personagem.viajante
+status: away
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: vila/praca}
+companion:
+  wage: {perDay: 2, maxUnpaidDays: 3}
+  combat: zz_aliada_lanca
+  follows: {distance: 1.6}
+  witnesses: false
