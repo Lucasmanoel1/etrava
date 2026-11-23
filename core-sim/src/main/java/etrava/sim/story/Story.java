@@ -76,7 +76,11 @@ public final class Story {
         this.content = content;
         this.world = world;
         this.scheduler = scheduler;
+        this.grupo = new etrava.sim.party.Grupo(content, world, this);
     }
+
+    /** Salário, saídas e comentários de quem anda com o jogador (R4-06); sem estado próprio. */
+    private final etrava.sim.party.Grupo grupo;
 
     public void setArcs(Arcs arcs) { this.arcs = arcs; }
     public void setEconomy(Economy economy) { this.economy = economy; }
@@ -294,6 +298,7 @@ public final class Story {
         } else if (world.party.remove(npcId)) {
             world.allies.remove(npcId);
             world.diasSemPagar.remove(npcId);
+            world.vars.remove(npcId + "_dias_sem_pagar");
             if (events != null) events.add(new SimEvent.PartyChanged(npcId, false));
         }
     }
@@ -363,8 +368,10 @@ public final class Story {
         if (def == null) return 0;
         List<String> witnesses = new ArrayList<>();
         for (ActorState npc : world.npcs.values()) {
-            if (!npc.present() || npc.hidden || SLEEPING.equals(npc.activity) || !world.areaId.equals(npc.areaId)
-                    || Math.hypot(npc.x - world.player.x, npc.y - world.player.y) > WITNESS_RANGE) continue;
+            if (!npc.present() || SLEEPING.equals(npc.activity)) continue;
+            if (!etrava.sim.party.Grupo.veSempre(content, world, npc.id) // quem está no grupo vê de qualquer lugar (A4)
+                    && (npc.hidden || !world.areaId.equals(npc.areaId)
+                    || Math.hypot(npc.x - world.player.x, npc.y - world.player.y) > WITNESS_RANGE)) continue;
             witnesses.add(npc.id);
             addOpinion(npc.id, def.witness());
             remember(npc.id, def.id(), PLAYER);
@@ -461,6 +468,19 @@ public final class Story {
         }
         close(events);
         return false;
+    }
+
+    /** Abre a conversa direto num nó (saída de companheira, R4-06), sem a recusa por opinião. */
+    public boolean abrirNo(String npcId, String nodeId, List<SimEvent> events) {
+        NpcDef def = content.npcs().get(npcId);
+        DialogueDef dialogue = def == null || def.dialogue() == null ? null : content.dialogues().get(def.dialogue());
+        if (dialogue == null || !dialogue.nodes().containsKey(nodeId)) return false;
+        DialogueSession session = new DialogueSession(dialogue.id(), npcId, def.displayName(), def.portraitId());
+        world.dialogue = session;
+        world.flags.put(MET + npcId, true);
+        events.add(new SimEvent.DialogueOpened(npcId));
+        enter(session, dialogue, nodeId, events);
+        return true;
     }
 
     private void enter(DialogueSession session, DialogueDef dialogue, String nodeId, List<SimEvent> events) {
@@ -601,8 +621,10 @@ public final class Story {
 
     private void close(List<SimEvent> events) {
         if (world.dialogue == null) return;
-        events.add(new SimEvent.DialogueClosed(world.dialogue.npcId));
+        String npcId = world.dialogue.npcId;
+        events.add(new SimEvent.DialogueClosed(npcId));
         world.dialogue = null;
+        grupo.aoFecharConversa(npcId, events);
     }
 
     // ---------------------------------------------------------------- conversas ambientes
@@ -629,6 +651,7 @@ public final class Story {
         if (tick % AMBIENT_CHECK_TICKS != 0) return;
         for (AmbientDef def : content.ambients().values()) {
             Long last = world.ambientLast.get(def.id());
+            if (grupo.ehComentario(def.id())) continue; // comentário de viagem: quem toca é o Grupo (R4-06)
             if (last != null && (def.cooldownHours() <= 0
                     || tick - last < def.cooldownHours() * world.clock.ticksPerHour())) continue;
             if (!gathered(def) || !playerHears(def) || !test(def.when(), null)) continue;

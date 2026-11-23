@@ -1,0 +1,16 @@
+# Comentários de viagem da companheira de teste do R4-06 (conversa de uma pessoa só).
+- id: zz_comentario_a
+  participants: [zz_companheira_3]
+  when: {companion: zz_companheira_3}
+  cooldownHours: 0
+  lines:
+    - {speaker: zz_companheira_3, text: "Esse caminho é longo."}
+    - {speaker: zz_companheira_3, text: "Mas é caminho."}
+
+- id: zz_comentario_b
+  participants: [zz_companheira_3]
+  when: {companion: zz_companheira_3}
+  cooldownHours: 0
+  lines:
+    - {speaker: zz_companheira_3, text: "Está ouvindo o vento?"}
+    - {speaker: zz_companheira_3, text: "Nem eu."}

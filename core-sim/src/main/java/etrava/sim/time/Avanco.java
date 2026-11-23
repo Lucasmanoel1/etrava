@@ -46,6 +46,7 @@ public final class Avanco {
     private final List<SimEvent> buffered;
     private final Apoio apoio;
     private final Caravanas caravanas;
+    private final etrava.sim.party.Grupo grupo;
 
     public Avanco(ContentDb content, World world, Story story, Rumores rumores, Arcs arcs, Economy economy, Combat combat,
                   List<SimEvent> buffered, Apoio apoio) {
@@ -59,6 +60,7 @@ public final class Avanco {
         this.buffered = buffered;
         this.apoio = apoio;
         this.caravanas = new Caravanas(content, world, story, apoio::chronicle);
+        this.grupo = new etrava.sim.party.Grupo(content, world, story);
     }
 
     /** Leva o relógio até {@code target}, disparando o que estiver marcado. Devolve true se algo interrompe. */
@@ -74,8 +76,10 @@ public final class Avanco {
             economy.tenMinutes();
             combat.tenMinutes();
             apoio.updateAgendas(snap);
+            if (grupo.dezMinutos(buffered, snap, combat.inCombat())) apoio.stopPlayer(); // R4-06: saída pendente e comentários
         }
         if (target % world.clock.ticksPerHour() == 0) {
+            grupo.conferirSaidas(); // R4-06: as saídas do grupo, uma vez por hora
             rumores.spreadRumors();
             arcs.evaluate(buffered); // prazos e transições, uma vez por hora (SPEC 3.2)
             caravanas.hora(buffered); // R3-01: fases das caravanas, uma vez por hora; sorteio no fluxo caravana:<id>
@@ -84,6 +88,7 @@ public final class Avanco {
         react(buffered, snap);
         if (target % world.clock.ticksPerDay() == 0) {
             apoio.chronicle("dia", "", "Dia " + world.clock.day());
+            grupo.dia(); // R4-06: salário de quem anda com o jogador
             economy.daily(); // reposição dos comerciantes (SPEC 3.2: economia uma vez por dia)
             caravanas.cartasDoDia(buffered); // R3-06: carta sem caravana em 10 dias chega por viajante
             interrupted |= endChapterIfDue();

@@ -69,7 +69,7 @@ final class AcoesDoJogador {
             case Command.Talk t -> {
                 ActorState npc = world.npcs.get(t.npcId());
                 if (npc == null || npc.hidden || !npc.present() || !motor.area().id().equals(npc.areaId)) return false;
-                if (Math.hypot(npc.x - player.x, npc.y - player.y) <= Story.TALK_RANGE) {
+                if (Math.hypot(npc.x - player.x, npc.y - player.y) <= etrava.sim.party.Grupo.alcanceDaConversa(world, npc.id)) {
                     beginTalk(npc, events);
                 } else {
                     world.dirX = world.dirY = 0;
@@ -280,7 +280,7 @@ final class AcoesDoJogador {
             world.pendingTalk = null;
             return;
         }
-        if (Math.hypot(npc.x - player.x, npc.y - player.y) <= Story.TALK_RANGE) {
+        if (Math.hypot(npc.x - player.x, npc.y - player.y) <= etrava.sim.party.Grupo.alcanceDaConversa(world, npc.id)) {
             beginTalk(npc, events);
         } else if (player.path.isEmpty()) { // o NPC andou: tenta de novo, ou desiste
             player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, npc.x, npc.y));
