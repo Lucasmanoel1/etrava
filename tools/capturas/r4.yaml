@@ -10,4 +10,4 @@ cenas:
   # luta ao lado dela: saqueadores no Posto, de dia
   - {nome: aliada_luta, area: estrada, tamanhos: [[1280, 720], [1920, 1080]], quadros: 200, cmds: ["tp 57 24", "hora 10", "dar faca", "equipar faca", "saude 500", "grupo teste vessa", "encontro saqueadores_posto", "puxar", "zoom 2"]}
   # ela cai no meio da luta: o aviso, a queda no chão, a barra cinza
-  - {nome: aliada_caida, area: estrada, tamanhos: [[1280, 720], [1920, 1080]], quadros: 200, cmds: ["tp 57 24", "hora 10", "dar faca", "equipar faca", "saude 500", "grupo teste vessa", "encontro saqueadores_posto", "puxar", "grupo cair", "zoom 2"]}
+  - {nome: aliada_caida, area: estrada, tamanhos: [[1280, 720], [1920, 1080]], quadros: 200, cmds: ["tp 55 20", "hora 10", "dar faca", "equipar faca", "saude 500", "grupo teste vessa", "encontro saqueadores_posto", "puxar", "grupo cair", "zoom 3"]}
