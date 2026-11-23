@@ -1275,3 +1275,13 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** o diretor mandou seguir e delegou as decisões ("qualquer decisão você toma"). As três decisões da parada do R3 ficam como propostas em D-156: caravana perdida com o jogador = emboscada; a tela só oferece ir pagando por enquanto; o ET-04 é calibrado no R7. R4 aberto: R4-02 (vocabulário) anda sozinho; depois R4-03 e R4-04a; depois R4-04b, R4-06, R4-07; depois R4-05; por fim R4-08.
 - **Motivo:** o R4-02 toca todos os arquivos de junção; o R4-04a só pode ler `EnemyState.alvo` depois dele.
 - **Alternativa descartada:** R4-02 e R4-04a juntos (o R4-04a depende do campo `alvo`).
+
+## D-158 — R4: decisões de junção (R4-05, R4-07) e a meta do R4-08
+- **Data:** 2026-11-23
+- **Decisões:**
+  1. **Morte de aliado (R4-05):** além do critério do jogador (área `lethal` ou inimigo `lethal`), morre também o aliado cuja ficha tem `downs: false`. Quem "conhecia" para a memória = relação declarada em qualquer dos dois NPCs. O `Combat` mudou uma linha (passa o `Story` ao `Aliados`), fora do "Toca": necessário para ato e memória.
+  2. **Arrastado (R4-05):** o texto da crônica vem da chave `cronica.arrastado`; o conteúdo real (R6) escreve a frase com o nome dela. Sem aliado de pé, o `defeat` é o de antes (coluna "sozinho" do `lutas` idêntica à linha de base).
+  3. **Folha de luta do aliado (R4-07):** se a folha do próprio NPC não tem `cair`, `dano` ou golpe, o cliente usa a folha `personagem.saqueador`. É reserva para NPC de teste: o corpo caído fica com cara de bandido. **A Vessa de verdade nasce no R5 com `papel: saqueador` na ficha do Blender**, e a própria folha dela tem golpe, dano e queda; a reserva não aparece no jogo.
+  4. **Comando de depuração `grupo teste [NPC]`, `grupo cair`, `grupo levantar`** (R4-07, fora do "Toca"): faz de um NPC qualquer uma aliada de mentira, para capturas; nenhum dado de companheira no `content/` até o R6. Chaves `grupo.*` em `ui_pt_BR.properties`.
+  5. **Meta do R4-08:** a frase da arquitetura ("60 a 75 % de vitória ou fuga bem-sucedida" com aliada na Luta 30) não pode ser lida ao pé da letra: sozinho a Luta 30 já tem 78 a 100 % de vitória + fuga, e a aliada pioraria a luta. Leitura adotada: **com aliada, Luta 30, vitória entre 60 e 75 % contra 3 saqueadores e contra 4 desertores** ("perigoso, mas sobrevivido": costuma vencer, nem sempre). Os 2 lobos ficam fora (sozinho já é 100 %); com aliada, só não podem cair abaixo de 95 %. O `lutas` passa a ler a ficha `aliada_lanca` de `content/allies.yaml` quando ela existe (a embutida fica como reserva).
+- **Alternativa descartada:** vitória + fuga em 60–75 % (a aliada deixaria o jogador pior do que sozinho); trocar a folha do aliado caído pela própria em pé (parece que ela não caiu).
