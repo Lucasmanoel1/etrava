@@ -256,3 +256,14 @@ tasks.register<JavaExec>("generateBrasaVelha") {
     jvmArgs("-Dstdout.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// R5-14
+tasks.register<JavaExec>("generateEstradaCobre") {
+    group = "assets"
+    description = "Gera os mapas da estrada do cobre (content/areas/cobre_trecho_a, cobre_vau, cobre_trecho_b). Sobrescreve os arquivos."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateEstradaCobre")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
