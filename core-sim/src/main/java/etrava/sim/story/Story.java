@@ -287,6 +287,8 @@ public final class Story {
             }
             etrava.sim.content.AllyDef ficha = content.allies().get(def.companion().combat());
             world.party.add(npcId);
+            etrava.sim.world.ActorState ator = world.npcs.get(npcId);
+            if (ator != null && "away".equals(ator.status)) ator.status = "present"; // quem anda com o jogador está aqui (R4-03, junção)
             world.allies.put(npcId, new World.AllyState(ficha != null ? ficha.health() : 0, World.DE_PE));
             if (events != null) events.add(new SimEvent.PartyChanged(npcId, true));
         } else if (world.party.remove(npcId)) {
