@@ -521,8 +521,11 @@ class CombatTest {
             }
         }
         Path extra = Path.of(CombatTest.class.getResource("/grupo").toURI());
-        for (String f : List.of("allies.yaml", "npcs/" + ALIADA + ".yaml"))
+        for (String f : List.of("allies.yaml", "npcs/" + ALIADA + ".yaml", "npcs/zz_conhecida.yaml"))
             Files.copy(extra.resolve(f), copia.resolve(f));
+        for (String[] par : new String[][] {{"deeds_extra.yaml", "deeds.yaml"}, {"textos_extra.yaml", "textos.yaml"}})
+            Files.writeString(copia.resolve(par[1]), "\n" + Files.readString(extra.resolve(par[0])),
+                    java.nio.file.StandardOpenOption.APPEND);
         return mundoComAliada = ContentDb.load(copia);
     }
 
@@ -638,5 +641,83 @@ class CombatTest {
         assertEquals(w.enemies.get(0).alvo, lido.enemies.get(0).alvo);
         assertEquals(w.allies.get(ALIADA).vida, lido.allies.get(ALIADA).vida, 1e-12);
         assertNotNull(a);
+    }
+
+    // ---------------------------------------------------------------- cair, morrer, arrastar (R4-05)
+
+    @Test
+    void aliadoCaidoLevantaNoFimDaLuta_comTrintaPorCentoDaVida() throws Exception {
+        Simulation sim = lutaComAliada();
+        var estado = sim.stateWorld().allies.get(ALIADA);
+        estado.estado = World.CAIDO;
+        besides(sim, first(sim), 5);
+        estado.vida = 0;
+        List<SimEvent> eventos = new ArrayList<>(sim.step());
+        assertEquals(World.CAIDO, estado.estado, "a luta segue: continua caído");
+        sim.stateWorld().enemies.clear();
+        eventos.addAll(sim.step());
+        assertTrue(eventos.stream().anyMatch(e -> e instanceof SimEvent.AllyUp u && ALIADA.equals(u.npc())));
+        assertEquals(World.DE_PE, estado.estado);
+        assertEquals(60 * Combat_VIDA, estado.vida, 1e-9);
+    }
+
+    private static final double Combat_VIDA = etrava.sim.combat.Aliados.VIDA_AO_LEVANTAR;
+
+    @Test
+    void zeroEmAreaLetal_matoOAliado_saiDoGrupo_comAtoMemoriaECronica() throws Exception {
+        Simulation sim = Simulation.newGame(mundoComAliada(), 5, RUIN);
+        sim.applyNow(List.of(new Effect.Party(ALIADA, true)));
+        for (int i = 0; i < 5; i++) sim.step();
+        encounter(sim, "vulto_camara");
+        var a = sim.stateWorld().npcs.get(ALIADA);
+        EnemyState vulto = first(sim);
+        vulto.x = a.x + 0.5;
+        vulto.y = a.y;
+        vulto.alvo = ALIADA;
+        vulto.state = EnemyState.CHASE;
+        sim.stateWorld().allies.get(ALIADA).vida = 0.5;
+        List<SimEvent> eventos = runUntil(sim, 20 * etrava.sim.time.GameClock.TICKS_PER_SECOND, SimEvent.AllyDied.class);
+        assertTrue(eventos.stream().anyMatch(e -> e instanceof SimEvent.AllyDied d && ALIADA.equals(d.npc())), "morreu");
+        World w = sim.stateWorld();
+        assertFalse(w.noGrupo(ALIADA));
+        assertFalse(w.allies.containsKey(ALIADA));
+        assertEquals("dead", w.npcs.get(ALIADA).status);
+        assertTrue(w.chronicle.stream().anyMatch(c -> c.type().equals("morte") && c.ref().equals(ALIADA)));
+        assertTrue(w.chronicle.stream().anyMatch(c -> c.type().equals("ato") && c.ref().equals("companheira_morreu")));
+        assertTrue(w.memories.getOrDefault("zz_conhecida", List.of()).stream()
+                .anyMatch(m -> m.type().equals("companheira_morreu") && m.subject().equals(ALIADA)), "quem a conhecia lembra");
+    }
+
+    @Test
+    void jogadorDerrotadoComAliadoDePe_eArrastado_semRoubo_noMesmoLugar_eSaveBate(@TempDir Path dir) throws Exception {
+        Simulation sim = Simulation.newGame(mundoComAliada(), 5, ROAD);
+        sim.applyNow(List.of(new Effect.Party(ALIADA, true)));
+        for (int i = 0; i < 5; i++) sim.step();
+        sim.stateWorld().money = 50;
+        encounter(sim, "saqueadores_estrada");
+        EnemyState inimigo = first(sim);
+        besides(sim, inimigo, 0.8);
+        sim.stateWorld().health = 1;
+        double x = sim.view().playerX(), y = sim.view().playerY();
+        long antes = sim.view().clock().tick();
+        List<SimEvent> eventos = runUntil(sim, 3000, SimEvent.PlayerDefeated.class);
+        SimEvent.PlayerDefeated d = eventos.stream().filter(e -> e instanceof SimEvent.PlayerDefeated)
+                .map(e -> (SimEvent.PlayerDefeated) e).findFirst().orElseThrow(() -> new AssertionError("não perdeu"));
+        assertEquals(0, d.moneyLost());
+        assertTrue(d.itemsLost().isEmpty());
+        assertEquals(50, sim.view().money(), "sem roubo");
+        assertEquals(ROAD, sim.view().areaId());
+        assertEquals(x, sim.view().playerX(), 1.5, "no mesmo lugar");
+        assertEquals(y, sim.view().playerY(), 1.5, "no mesmo lugar");
+        double horas = (d.toTick() - d.fromTick()) / (double) sim.view().clock().ticksPerHour();
+        assertTrue(horas >= 1 && horas <= 2.01, "dormiu " + horas);
+        assertTrue(sim.view().clock().tick() - antes >= hours(sim, 1));
+        assertTrue(sim.stateWorld().chronicle.stream().anyMatch(c -> c.type().equals("jogador.derrotado")
+                && c.text().contains("Arrastado pelo grupo")), "o texto vem de textos.yaml");
+        World w = sim.stateWorld();
+        String hash = SaveGame.hash(w);
+        Path arq = dir.resolve("arrasto" + SaveGame.EXTENSION);
+        SaveGame.write(arq, w, "teste");
+        assertEquals(hash, SaveGame.hash(SaveGame.read(arq).world()));
     }
 }

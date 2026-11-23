@@ -1,0 +1,7 @@
+id: zz_conhecida
+name: Conhecida da companheira (teste)
+layer: B
+sprite: personagem.viajante
+relations: [{npc: zz_companheira, kind: amizade}]
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: vila/praca}
