@@ -223,4 +223,128 @@ class GrupoTest {
         assertFalse(w.noGrupo(A));
         assertEquals(SaveGame.hash(sim.stateWorld()), SaveGame.hash(w));
     }
+
+    // ---------------------------------------------------------------- R4-03: seguir o jogador
+
+    private static void passos(Simulation sim, int n) {
+        for (int i = 0; i < n; i++) sim.step();
+    }
+
+    private static double distancia(Simulation sim, String npc) {
+        var n = sim.stateWorld().npcs.get(npc);
+        return Math.hypot(n.x - sim.view().playerX(), n.y - sim.view().playerY());
+    }
+
+    private static void mesmoHashNoSave(Simulation sim, String nome) throws Exception {
+        World w = sim.stateWorld();
+        String antes = SaveGame.hash(w);
+        Path arquivo = temp.resolve(nome + SaveGame.EXTENSION);
+        SaveGame.write(arquivo, w, "teste");
+        assertEquals(antes, SaveGame.hash(SaveGame.read(arquivo).world()), nome);
+    }
+
+    private static Simulation comGrupo() throws Exception {
+        Simulation sim = novo();
+        sim.applyNow(List.of(efeito("{party: {add: " + A + "}}")));
+        sim.step();
+        passos(sim, 5);
+        return sim;
+    }
+
+    @Test
+    void segueNaAreaNaVelocidadeDoJogadorEFicaParadaPerto() throws Exception {
+        Simulation sim = comGrupo();
+        mesmoHashNoSave(sim, "seg0");
+        assertEquals(sim.view().areaId(), sim.stateWorld().npcs.get(A).areaId);
+        assertTrue(distancia(sim, A) < 2.5, "reaparece junto ao entrar: " + distancia(sim, A));
+        // o jogador anda de ponto a ponto, a menos de 12 m: ela anda atrás, sem sumir e reaparecer
+        double x0 = sim.view().playerX(), y0 = sim.view().playerY();
+        sim.submit(new Command.Teleport(x0 + 6, y0));
+        sim.step();
+        assertEquals(x0 + 6, sim.view().playerX(), 1e-6, "o teleporte vale: a área tem espaço");
+        var npc = sim.stateWorld().npcs.get(A);
+        double antesX = npc.x;
+        passos(sim, 3);
+        assertTrue(Math.abs(npc.x - antesX) <= Simulation.WALK_SPEED * Simulation.DT * 3 + 1e-6, "anda, não salta");
+        passos(sim, 600);
+        assertTrue(distancia(sim, A) <= 1.6 + 0.5 + 0.2, "alcança e para: " + distancia(sim, A));
+        assertFalse(npc.moving);
+        assertEquals("seguindo", npc.activity);
+        mesmoHashNoSave(sim, "seg1");
+    }
+
+    @Test
+    void atravessaTresAreasEReapareceJunto() throws Exception {
+        Simulation sim = comGrupo();
+        for (String area : List.of("taverna", "vila", "oficina")) {
+            sim.submit(new Command.EnterArea(area, null));
+            sim.step();
+            passos(sim, 3);
+            var npc = sim.stateWorld().npcs.get(A);
+            assertEquals(area, sim.view().areaId());
+            assertEquals(area, npc.areaId);
+            assertTrue(distancia(sim, A) < 3, area + ": " + distancia(sim, A));
+            mesmoHashNoSave(sim, "area_" + area);
+        }
+        // a mais de 12 m: reaparece, não atravessa o mapa andando
+        sim.submit(new Command.EnterArea("vila", null));
+        passos(sim, 3);
+        var npc = sim.stateWorld().npcs.get(A);
+        npc.x += 20;
+        passos(sim, 2);
+        assertTrue(distancia(sim, A) < 3, "reapareceu: " + distancia(sim, A));
+    }
+
+    @Test
+    void dormeEEsperaJunto() throws Exception {
+        Simulation sim = comGrupo();
+        sim.submit(new Command.Wait(3));
+        passos(sim, 3);
+        assertEquals(sim.view().areaId(), sim.stateWorld().npcs.get(A).areaId);
+        assertTrue(distancia(sim, A) < 3, "esperou junto: " + distancia(sim, A));
+        assertEquals("seguindo", sim.stateWorld().npcs.get(A).activity);
+        // fora do grupo a agenda mandaria ela à praça; no grupo ela fica com o jogador mesmo depois de horas
+        sim.submit(new Command.Wait(12));
+        passos(sim, 3);
+        assertTrue(distancia(sim, A) < 3, "continua junto: " + distancia(sim, A));
+        mesmoHashNoSave(sim, "espera");
+    }
+
+    @Test
+    void derrotaDoJogadorELaContinuaJunto() throws Exception {
+        Simulation sim = comGrupo();
+        sim.stateWorld().health = 0;
+        passos(sim, 3);
+        assertFalse(sim.view().dead());
+        assertEquals(sim.view().areaId(), sim.stateWorld().npcs.get(A).areaId);
+        assertTrue(distancia(sim, A) < 3, "acordou junto: " + distancia(sim, A));
+        assertTrue(sim.stateWorld().noGrupo(A));
+        mesmoHashNoSave(sim, "derrota");
+    }
+
+    @Test
+    void saiDoGrupoEVaiParaAAgenda() throws Exception {
+        Simulation sim = comGrupo();
+        sim.submit(new Command.EnterArea("taverna", null));
+        passos(sim, 3);
+        assertEquals("taverna", sim.stateWorld().npcs.get(A).areaId);
+        sim.applyNow(List.of(efeito("{party: {remove: " + A + "}}")));
+        passos(sim, 3);
+        var npc = sim.stateWorld().npcs.get(A);
+        var praca = mundo.area("vila").spots().get("praca");
+        assertEquals("vila", npc.areaId);
+        assertEquals(praca.x(), npc.x, 1e-6);
+        assertEquals(praca.y(), npc.y, 1e-6);
+        assertEquals("esperar", npc.activity);
+        assertEquals("vila/praca", npc.target);
+        mesmoHashNoSave(sim, "saiu");
+    }
+
+    @Test
+    void semGrupoNadaMudaNoMundo() throws Exception {
+        Simulation a = novo(), b = novo();
+        passos(a, 400);
+        passos(b, 400);
+        assertEquals(SaveGame.hash(a.stateWorld()), SaveGame.hash(b.stateWorld()));
+    }
 }
