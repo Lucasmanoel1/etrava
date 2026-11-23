@@ -579,9 +579,51 @@ public final class EtravaGame extends ApplicationAdapter {
                         ctx.texts.get("hud.vida", Math.round(v.health()), Math.round(ctx.sim.combat().maxHealth())),
                         ctx.texts.get("hud.folego") + " " + Math.round(v.stamina()) + "/" + Math.round(ctx.sim.combat().maxStamina()),
                         habilidades, dt);
+                drawGrupo(v);
             }
         }
         ctx.hud.fim();
+    }
+
+    /**
+     * R4-07: o grupo no canto de baixo, acima das barras do jogador: retrato pequeno e barra de vida de cada
+     * aliado (cinza quando caído). Sem grupo, não desenha nada. Dentro da passada do HUD (unidades da tela virtual).
+     */
+    private void drawGrupo(WorldView v) {
+        if (v.party().isEmpty()) return;
+        var tema = ctx.hud.tema();
+        int s = Math.max(1, Math.round(font.getLineHeight() / 28f));
+        float bh = 12 * s, gap = 4 * s, lh = font.getLineHeight();
+        int[] pad = tema.pad("ui.couro");
+        float jogadorA = pad[2] + pad[3] + 2 * bh + gap;               // a moldura das barras do jogador
+        float retrato = 2 * bh + gap;
+        float bw = Math.min(220f * s, Math.max(120f, Math.round(lh * 7))) * 0.7f;
+        float pw = pad[0] + pad[1] + retrato + 4 * s + bw, ph = pad[2] + pad[3] + retrato;
+        float x = 8, y = 8 + jogadorA + 4 + lh + 12 + 6;
+        for (String id : v.party()) {
+            boolean caido = !"de_pe".equals(v.allyState(id));
+            var npc = ctx.content.npcs().get(id);
+            var ficha = npc == null || npc.companion() == null ? null : ctx.content.allies().get(npc.companion().combat());
+            float frac = ficha == null || ficha.health() <= 0 ? 0f : (float) Math.max(0, Math.min(1, v.allyHealth(id) / ficha.health()));
+            tema.peca("ui.couro").draw(batch, x, y, pw, ph);
+            float rx = x + pad[0], ry = y + pad[3];
+            tema.peca("ui.moldura_retrato").draw(batch, rx, ry, retrato, retrato);
+            String idRetrato = npc == null || npc.portrait() == null || npc.portrait().isEmpty() ? "retrato." + id : npc.portrait();
+            var tex = ctx.assets.portrait(idRetrato);
+            if (caido) batch.setColor(0.55f, 0.55f, 0.55f, 1f);
+            float in = 2 * s;
+            batch.draw(tex, rx + in, ry + in, retrato - 2 * in, retrato - 2 * in);
+            batch.setColor(1, 1, 1, 1);
+            float bx = rx + retrato + 4 * s, by = y + pad[3] + (retrato - bh) / 2f;
+            tema.peca("ui.barra_fundo").draw(batch, bx, by, bw, bh);
+            float e = 3 * s, fw = (bw - 2 * e) * (caido ? 1f : frac);   // caída: a barra inteira, cinza
+            if (caido || frac > 0f) {
+                if (caido) batch.setColor(0.6f, 0.6f, 0.6f, 1f);
+                tema.peca("ui.barra_vida").draw(batch, bx + e, by + e, Math.max(4f, fw), bh - 2 * e);
+                batch.setColor(1, 1, 1, 1);
+            }
+            y += ph + 4;
+        }
     }
 
     /** Os bilhetes de aviso ficam por cima de tudo (painéis inclusive), no alto à direita. */

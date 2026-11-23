@@ -41,7 +41,7 @@ public final class ComandosDeConsole {
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
-                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse)";
+                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
             case "tp":
@@ -368,6 +368,47 @@ public final class ComandosDeConsole {
                 visita.depois(new ViagemDeFumaca(ctx));
                 Automatico.visitaAtiva = visita;
                 return "visitando " + ctx.content.areas().size() + " área(s) e viajando; o resultado vai para o log (VISITAR ..., VIAGEM ...)";
+            }
+            case "grupo": { // R4-07 (depuração, capturas): aliada de mentira no grupo, sem dado real no content/
+                // grupo teste [NPC]  → faz de NPC (o primeiro da área, se não disser) companheira de teste e a põe no grupo, ao lado do jogador
+                // grupo cair | grupo levantar → derruba ou levanta a aliada (e injeta o evento do aviso)
+                if (p.length < 2) return "use: grupo teste [NPC] | grupo cair | grupo levantar";
+                var w = ctx.sim.stateWorld();
+                switch (p[1]) {
+                    case "teste" -> {
+                        String id = p.length > 2 ? p[2] : v.actors().isEmpty() ? null : v.actors().get(0).id();
+                        var def = id == null ? null : ctx.content.npcs().get(id);
+                        if (def == null) return "nenhum NPC para ser a aliada de teste nesta área";
+                        final String ficha = "aliada_de_teste";
+                        ctx.content.allies().put(ficha, new etrava.sim.content.AllyDef(ficha, 60, 8, 1, 40, 3.2, 1.8, 1.4, 0.4, 0, true));
+                        ctx.content.npcs().put(id, new etrava.sim.content.NpcDef(def.id(), def.name(), def.layer(), def.sprite(),
+                                def.portrait(), def.dialogue(), def.opinion(), def.knows(), def.schedule(), def.status(), def.relations(),
+                                def.faction(), def.about(), def.schedules(), def.scheduleStart(),
+                                new etrava.sim.content.NpcDef.Companion(new etrava.sim.content.NpcDef.Companion.Wage(0, 3), ficha,
+                                        new etrava.sim.content.NpcDef.Companion.Follows(1.6), List.of(), null, true)));
+                        var ator = w.npcs.get(id);
+                        if (ator != null) {
+                            ator.areaId = v.areaId();
+                            ator.hidden = false;
+                            ator.x = w.player.x + 1.6;
+                            ator.y = w.player.y + 0.6;
+                        }
+                        ctx.sim.applyNow(List.of(new Effect.Party(id, true)));
+                        ctx.previous.clear();
+                        return id + " no grupo";
+                    }
+                    case "cair", "levantar" -> {
+                        if (w.party.isEmpty()) return "sem grupo";
+                        String id = w.party.get(0);
+                        var a = w.allies.get(id);
+                        boolean cair = "cair".equals(p[1]);
+                        a.estado = cair ? etrava.sim.world.World.CAIDO : etrava.sim.world.World.DE_PE;
+                        a.vida = cair ? 0 : 30;
+                        ctx.apres.aplicar(List.of(cair ? new SimEvent.AllyDown(id) : new SimEvent.AllyUp(id)));
+                        return id + (cair ? " caiu" : " levantou");
+                    }
+                    default -> { return "use: grupo teste [NPC] | grupo cair | grupo levantar"; }
+                }
             }
             case "figura": { // depuração (R2-07, capturas): figura FOLHA X Y [direção]; "figura limpar" tira todas
                 if (p.length >= 2 && p[1].equals("limpar")) {
