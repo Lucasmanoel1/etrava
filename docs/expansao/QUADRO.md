@@ -127,7 +127,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-06 | Salário, limites, testemunha, comentários | feito | etrava-codigo | estado em `world.vars` (`<npc>_saida_pendente`, `_saindo`, `_ultimo_comentario`); `Story.abrirNo` e gancho em `close`; condição de var no YAML é `{var: {name, min}}` |
 | R4-07 | Cliente: a companheira na tela | feito | etrava-codigo | 6 capturas r4 vistas; queda usa a folha do saqueador (reserva, D-158 §3: Vessa nasce com `papel: saqueador`); comando `grupo` de depuração |
 | R4-08 | Calibragem | feito | orquestrador | 4 rodadas; média de vitória das lutas de gente 70,8 % (D-158 §5); `lutas` lê a ficha do conteúdo; testes de grupo acrescentam a ficha de teste |
-| R5-01a | A escória mais calma | em andamento | etrava-arte | onda 1 |
+| R5-01a | A escória mais calma | feito | etrava-arte | `escala` 0,125 → 0,25, `k` 1,1 → 0,7; VT-03 brasa_rua 32/32; antes × depois em `docs/capturas/r5/escoria_antes_depois.png` |
 | R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
 | R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | em andamento | etrava-arte | onda 1 |
 | R5-05 | Gente I | em andamento | etrava-arte | onda 1 |
