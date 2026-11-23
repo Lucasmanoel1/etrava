@@ -119,9 +119,9 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R3-06 | A carta de Pedra-Mansa chega com a caravana | feito | etrava-codigo + orquestrador | dia de emissão no mapa da carta (orquestrador); sem caravana em 10 dias chega por viajante; conflito em `Caravanas.chegar` resolvido na junção |
 | R3-07 | Cliente: caravanas na tela | feito | etrava-codigo | painel "Caravanas que saem daqui", avisos; comando de debug `caravana teste`; passagem é do R3-05 |
 | R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |
-| R4-02 | Vocabulário do grupo | em andamento | etrava-codigo |  |
-| R4-03 | Seguir o jogador | livre | etrava-codigo |  |
-| R4-04a | Combate com lados: alvo por inimigo | livre | etrava-codigo | sem mudar resultado |
+| R4-02 | Vocabulário do grupo | feito | etrava-codigo | limite = `World.MAX_GRUPO` (1); save só grava os campos novos quando não vazios (hash sem grupo igual); `presence` já existia (R1-01, campo `nome`); `diasSemPagar` em `World` |
+| R4-03 | Seguir o jogador | em andamento | etrava-codigo |  |
+| R4-04a | Combate com lados: alvo por inimigo | em andamento | etrava-codigo | sem mudar resultado |
 | R4-04b | Combate com lados: aliados | livre | etrava-codigo | depois do R4-04a |
 | R4-05 | Cair, morrer, arrastar | livre | etrava-codigo |  |
 | R4-06 | Salário, limites, testemunha, comentários | livre | etrava-codigo |  |
