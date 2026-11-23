@@ -24,6 +24,12 @@ manifesto:
   - {id: icone.pinca_forja, folhas: [pinca_forja]}
   - {id: icone.unguento_queimadura, folhas: [unguento_queimadura]}
   - {id: icone.atadura, folhas: [atadura]}
+  - {id: icone.sopa_cadinho, folhas: [sopa_cadinho]}
+  - {id: icone.pao_preto, folhas: [pao_preto]}
+  - {id: icone.escoria_vidrada, folhas: [escoria_vidrada]}
+  - {id: icone.cantil_chapa, folhas: [cantil_chapa]}
+  - {id: icone.lampiao_chapa, folhas: [lampiao_chapa]}
+  - {id: icone.carta_selada, folhas: [carta_selada]}
 elementos:
   - {nome: saco_sal, elev: 30, pose: [0, 0, 0]}
   - {nome: moeda_caldris, elev: 60, pose: [0, 0, 0]}
@@ -41,4 +47,10 @@ elementos:
   - {nome: pinca_forja, elev: 55, pose: [0, 0, 30]}
   - {nome: unguento_queimadura, elev: 40, pose: [0, 0, 0]}
   - {nome: atadura, elev: 55, pose: [0, 0, 0]}
+  - {nome: sopa_cadinho, elev: 30, pose: [0, 0, 0]}
+  - {nome: pao_preto, elev: 40, pose: [0, 0, 15]}
+  - {nome: escoria_vidrada, elev: 40, pose: [0, 0, 0]}
+  - {nome: cantil_chapa, elev: 25, pose: [0, 0, 0]}
+  - {nome: lampiao_chapa, elev: 25, pose: [0, 0, 0]}
+  - {nome: carta_selada, elev: 60, pose: [0, 0, 12]}
 pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

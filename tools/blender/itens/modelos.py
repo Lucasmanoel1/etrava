@@ -1528,6 +1528,130 @@ def atadura(el):
        mat("alfinete", "latao", k=0.0))
 
 
+def sopa_cadinho(el):
+    chapa = mat("cadinho", "chapa", k=0.3, ruido=70, tons=[1, 4])
+    caldo = mat("cadinho_caldo", "escoria_quente", k=0.15, ruido=120, luz_min=0.3, tons=[2, 5])
+    pedaco = mat("cadinho_pedaco", "ferrugem", k=0.0, luz_min=0.3, tons=[2, 4])
+    # tigela de chapa batida, de duas orelhas, com caldo grosso escuro (a sopa comum é de madeira)
+    ob("cadinho", lambda bm: torno(bm, [(0.04, 0.0), (0.07, 0.012), (0.09, 0.04), (0.098, 0.07), (0.096, 0.076),
+                                        (0.088, 0.072), (0.082, 0.05)], seg=24), chapa, suave=True)
+    ob("cadinho_caldo", lambda bm: torno(bm, [(0.084, 0.058), (0.085, 0.066)], seg=24), caldo)
+
+    def pedacos(bm):
+        for x, y in ((-0.03, 0.02), (0.025, -0.03), (0.04, 0.03), (-0.012, -0.012)):
+            bola(bm, (x, y, 0.067), 0.014, (1, 0.8, 0.45), sub=1)
+    ob("cadinho_pedacos", pedacos, pedaco)
+
+    def orelhas(bm):
+        for s in (-1, 1):
+            toro(bm, (s * 0.1, 0.0, 0.058), 0.017, 0.006, seg=10, segr=4,
+                 M=Matrix.Rotation(math.radians(90), 4, "X"))
+    ob("cadinho_orelhas", orelhas, chapa)
+
+
+def pao_preto(el):
+    crosta = mat("pao_preto", "terra", k=0.3, ruido=90, luz_min=0.1, tons=[0, 3])
+    miolo = mat("pao_preto_miolo", "terra_seca", k=0.15, ruido=140, tons=[0, 3])
+    rachadura = mat("pao_preto_rachadura", "madeira_clara", k=0.0, tons=[1, 3], contorno=False, linhas=False)
+
+    def corpo(bm):
+        # forma de pão de fôrma, retangular e baixo; fatia cortada na frente mostrando o miolo
+        bola(bm, (0, 0, 0.035), 1.0, (0.12, 0.065, 0.05), sub=4, forma=lambda p: quadrado(Vector((p.x, p.y, max(p.z, -0.6))), 0.5))
+        pintar(bm, lambda c, f: 1 if c.y < -0.055 and f.normal.y < -0.5 else
+               (2 if c.z > 0.07 and abs(c.y) < 0.04 and noise.noise(c * 60.0) > 0.2 else 0))
+    ob("pao_preto", corpo, [crosta, miolo, rachadura], suave=True)
+
+    def fatia(bm):
+        bola(bm, (0.04, -0.12, 0.028), 1.0, (0.06, 0.012, 0.04), sub=3, forma=lambda p: quadrado(p, 0.5))
+    ob("pao_preto_fatia", fatia, miolo, suave=True)
+
+
+def escoria_vidrada(el):
+    base = mat("escoria_v", "escoria", k=0.4, ruido=50, tons=[0, 4])
+    vidro = mat("escoria_v_vidro", "vidro", k=0.0, tons=[1, 3], luz_min=0.2)
+    brilho = mat("escoria_v_brilho", "agua", k=0.0, tons=[1, 3], luz_min=0.4)
+
+    def pedaco(bm):
+        def forma(p):
+            n = noise.noise(p * 2.6 + Vector((2, 1, 0)))
+            return p * (1.0 + 0.32 * n)
+        bola(bm, (0, 0, 0.06), 0.1, (1.15, 0.85, 0.7), sub=4, forma=forma)
+        bola(bm, (0.085, 0.04, 0.032), 0.045, (1.2, 0.9, 0.7), sub=3, forma=forma)
+        # a casca vítrea nas faces que olham para a luz; o resto é escória fosca
+        def cor(c, f):
+            n = noise.noise(c * 38.0)
+            if f.normal.z > 0.35 and n > 0.12:
+                return 2 if n > 0.28 else 1
+            return 0
+        pintar(bm, cor)
+    ob("escoria_v", pedaco, [base, vidro, brilho], suave=True)
+
+
+def cantil_chapa(el):
+    chapa = mat("cantil", "chapa", k=0.3, ruido=60, tons=[1, 4])
+    rolha = mat("cantil_rolha", "madeira_clara", k=0.1)
+    alca = mat("cantil_alca", "couro", k=0.0, tons=[1, 4])
+    # corpo achatado de dois discos (chapa soldada) com aro na borda
+    ob("cantil_corpo", lambda bm: bola(bm, (0, 0, 0.0), 1.0, (0.085, 0.034, 0.1), sub=4,
+                                       forma=lambda p: quadrado(p, 0.7)), chapa, suave=True)
+    ob("cantil_aro", lambda bm: toro(bm, (0, 0, 0.0), 0.083, 0.006, seg=24, segr=4,
+                                     M=Matrix.Diagonal((1.0, 1.0, 1.2, 1.0)) @ Matrix.Rotation(math.radians(90), 4, "X")),
+       chapa, suave=True)
+    ob("cantil_gargalo", lambda bm: tubo(bm, (0, 0, 0.09), (0, 0, 0.13), 0.02, 0.018, seg=10), chapa, suave=True)
+    ob("cantil_rolha", lambda bm: tubo(bm, (0, 0, 0.13), (0, 0, 0.148), 0.017, 0.015, seg=10), rolha)
+
+    def tira(bm):
+        cano(bm, [(0.0, 0.0, 0.12), (0.06, 0.0, 0.14), (0.1, 0.0, 0.1), (0.09, 0.0, 0.02), (0.07, 0.0, -0.06)],
+             0.006, seg=4)
+    ob("cantil_alca", tira, alca)
+
+
+def lampiao_chapa(el):
+    chapa = mat("lampiao", "chapa", k=0.3, ruido=60, tons=[1, 4])
+    ferro_ = mat("lampiao_ferro", "ferro", k=0.1, tons=[1, 4])
+    luz = mat("lampiao_vidro", "fogo", k=0.0, luz_min=0.4, oa=0.0)
+    ob("lampiao_base", lambda bm: torno(bm, [(0.05, 0.0), (0.056, 0.006), (0.056, 0.028), (0.048, 0.034)], seg=14),
+       chapa, suave=True)
+    ob("lampiao_topo", lambda bm: torno(bm, [(0.046, 0.112), (0.054, 0.118), (0.05, 0.128), (0.024, 0.15),
+                                            (0.008, 0.156)], seg=14), chapa, suave=True)
+    ob("lampiao_vidro", lambda bm: torno(bm, [(0.042, 0.034), (0.045, 0.06), (0.045, 0.09), (0.042, 0.112)], seg=14),
+       luz, suave=True)
+
+    def grade_(bm):
+        for k in range(4):
+            a = math.pi / 4 + k * math.pi / 2
+            tubo(bm, (0.049 * math.cos(a), 0.049 * math.sin(a), 0.032), (0.049 * math.cos(a), 0.049 * math.sin(a), 0.114),
+                 0.0045, seg=5)
+    ob("lampiao_grade", grade_, ferro_)
+    ob("lampiao_alca", lambda bm: toro(bm, (0, 0, 0.15), 0.052, 0.0045, seg=16, segr=4, arco=math.pi,
+                                       M=Matrix.Rotation(math.radians(90), 4, "X")), ferro_)
+    ob("lampiao_argola", lambda bm: toro(bm, (0, 0, 0.154), 0.012, 0.0045, seg=10, segr=4,
+                                         M=Matrix.Rotation(math.radians(90), 4, "X")), ferro_)
+
+
+def carta_selada(el):
+    papel = mat("carta_s", "linho", k=0.05, tons=[2, 5], luz_min=0.15)
+    dobra = mat("carta_s_dobra", "linho", k=0.0, tons=[0, 2], contorno=False, linhas=False)
+    tr = tinta("tecido_marrom", "carta_s_tinta")
+    cera = mat("carta_s_cera", "ferrugem", k=0.1, tons=[0, 3])
+    fio = mat("carta_s_fio", "tecido_marrom", k=0.0, tons=[1, 4])
+
+    def cor(x, y):
+        if y > -0.01 and abs(x) < 0.09 and abs(y - 0.02 - (0.07 - abs(x) * 0.78)) < 0.003 and y > 0.0:
+            return 2       # vinco da aba, em V
+        if abs(y + 0.008) < 0.0025 and abs(x) < 0.09:
+            return 2
+        if abs(x + 0.045) < 0.025 and abs(y + 0.065) < 0.003 or abs(x + 0.045) < 0.02 and abs(y + 0.075) < 0.003:
+            return 1       # endereço
+        return 0
+    _papel("carta_s", papel, -0.09, 0.09, -0.11, 0.11, z=lambda x, y: 0.006 + 0.004 * noise.noise(Vector((x * 9, y * 9, 3))),
+           cor=cor, extra=(tr, dobra))
+    ob("carta_s_fio", lambda bm: [barra(bm, (0.0, -0.115, 0.013), (0.0, 0.115, 0.013), 0.007, 0.003),
+                                  barra(bm, (-0.095, -0.02, 0.014), (0.095, -0.02, 0.014), 0.007, 0.003)], fio)
+    ob("carta_s_cera", lambda bm: torno(bm, [(0.026, 0.0), (0.03, 0.006), (0.024, 0.012), (0.012, 0.014), (0.0, 0.014)],
+                                        seg=14, c=(0.0, -0.02, 0.011)), cera, suave=True)
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}
