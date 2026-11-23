@@ -258,6 +258,25 @@ def gorro_pequeno(c, r, mat):
     _bola("gorro", hc / 2 * 0.95, mat, c.j["cabeca"], centro=(-0.01, 0, hc * 0.86), escala=(0.92, 0.88, 0.45), sub=1)
 
 
+def capacete_velho(c, r, mat):
+    """R5-08: capacete de soldado velho, amassado: calota de ferro baixa, aba curta e um amasso de lado."""
+    hc, k = c.cabeca, c.k
+    _bola("capacete", hc / 2 * 1.10, mat, c.j["cabeca"], centro=(-0.005, 0, hc * 0.74), escala=(1.05, 1.0, 0.72),
+          sub=1, segs=14)
+    _tubo("capacete_aba", 0.022 * k, hc * 0.56, hc * 0.56, mat, c.j["cabeca"], z0=hc * 0.62, sub=0, segmentos=14)
+    _bola("capacete_amasso", hc * 0.16, mat, c.j["cabeca"], centro=(0.0, hc * 0.40, hc * 0.88),
+          escala=(1.0, 0.6, 0.7), sub=1, segs=8)
+    _caixa("capacete_crista", (hc * 0.50, 0.03 * k, 0.03 * k), (-0.005, 0, hc * 1.02), mat, c.j["cabeca"], sub=0)
+
+
+def faixa_braco(c, r, mat):
+    """R5-08: o que sobrou da faixa de miliciano, arrancada: uma volta no braço esquerdo e a ponta solta."""
+    k = c.k
+    _tubo("faixa_braco", 0.055 * k, 0.062 * k, 0.062 * k, mat, c.j["ombro_e"], z0=-0.07 * k, sub=0, segmentos=10)
+    _bola("faixa_ponta", 0.04 * k, mat, c.j["ombro_e"], centro=(-0.03 * k, 0.05 * k, -0.15 * k),
+          escala=(0.5, 0.8, 1.7), sub=1, segs=8)
+
+
 def lenco_pescoco(c, r, mat):
     k = c.k
     _tubo("lenco_pescoco", 0.045 * k, 0.062 * k, 0.07 * k, mat, c.j["pescoco"], z0=0.035 * k, sub=1)
@@ -452,6 +471,11 @@ def ferramenta(c, mao_lado, qual):
         _haste("lanca_curta", j, chao + 0.25 * k, 0.75 * k, 0.030 * k, madeira)
         _bola("lanca_curta_ponta", 0.05 * k, ferro, j, centro=(0, 0, 0.83 * k), escala=(0.45, 0.25, 1.8),
               sub=1, segs=8)
+    elif qual == "espada_curta":
+        # R5-08: espada curta de soldado: cabo, guarda e lâmina larga de ~4 px
+        _tubo("espada_cabo", 0.10 * k, 0.026 * k, 0.026 * k, madeira, j, z0=0.04 * k, sub=0, segmentos=8)
+        _caixa("espada_guarda", (0.035 * k, 0.16 * k, 0.03 * k), (0, 0, -0.07 * k), ferro, j, sub=0)
+        _bola("espada_lamina", 0.17 * k, ferro, j, centro=(0.0, 0, -0.24 * k), escala=(0.30, 0.20, 1.0), sub=1, segs=8)
     elif qual == "lamparina":
         # pendurada pela alça, abaixo da mão; o vidro brilha (imagem de brilho) e o ponto `luz`
         # diz ao cliente onde fica a luz que segue a mão
@@ -476,5 +500,10 @@ PECAS = {
     "bandana": (bandana, "tecido_vermelho"), "lenco_cabeca": (lenco_cabeca, "linho"),
     "faixa_testa": (faixa_testa, "la_crua"), "lenco_pescoco": (lenco_pescoco, "tecido_vermelho"),
     "cachecol": (cachecol, "la_crua"), "lenco_rosto": (lenco_rosto, "quase_preto"), "corda": (corda, "palha"),
+<<<<<<< HEAD
     "ervas": (ervas, "folha_conifera"), "tubo_mapas": (tubo_mapas, "couro"), "bolsa_oficio": (bolsa_oficio, "terra_seca"),
+=======
+    "ervas": (ervas, "folha_conifera"),
+    "capacete_velho": (capacete_velho, "ferro"), "faixa_braco": (faixa_braco, "tecido_vermelho"),
+>>>>>>> worktree-agent-af8fdb2e5536c2d42
 }

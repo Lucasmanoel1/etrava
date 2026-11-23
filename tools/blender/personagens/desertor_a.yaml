@@ -1,0 +1,29 @@
+# Desertor A (R5-08): gente que largou a milícia de Torek. Resto de farda desbotada, a marca da faixa
+# arrancada, botas de soldado. Silhueta: capacete velho amassado e gibão oliva; lança curta.
+# Papel saqueador (golpe, dano, cair, caido); não tem retrato.
+tipo: personagem
+id: desertor_a
+manifesto: {id: personagem.desertor_a, papel: saqueador}
+ficha:
+  idade: 30
+  oficio: desertor
+  traco: farda de miliciano desbotada, sem faixa; botas de soldado
+  postura: ombros caídos, olho no caminho de fuga
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.15, fps: 9.5, balanco: 0.8, curvatura: 0.7}
+corpo: {altura: 1.76, corpo: medio, cabeca: 1.2}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: la_crua, barra: 0.18}
+  - {peca: gibao, rampa: tecido_oliva}
+  - {peca: faixa_braco, rampa: tecido_vermelho}
+  - {peca: capacete_velho, rampa: ferro}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.30}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: sob_gorro}
+  - {peca: cinto, rampa: couro}
+ferramenta: {mao_d: lanca_curta}
