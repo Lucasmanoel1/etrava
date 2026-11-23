@@ -150,14 +150,31 @@ public final class Combat {
 
     private EnemyDef def(EnemyState e) { return content.enemies().get(e.type); }
 
-    private double dist(EnemyState e) { return Math.hypot(e.x - world.player.x, e.y - world.player.y); }
+    /** Quem o inimigo quer atingir: posição e identidade ({@link #PLAYER} ou id de aliado). */
+    private record Alvo(String id, double x, double y) {
+        boolean jogador() { return PLAYER.equals(id); }
+    }
+
+    /** O alvo do inimigo: {@code EnemyState.alvo} (nulo = jogador); aliado ausente ou fora de pé cai para o jogador. */
+    private Alvo alvo(EnemyState e) {
+        if (e.alvo != null && !PLAYER.equals(e.alvo)) {
+            World.AllyState a = world.allies.get(e.alvo);
+            ActorState npc = world.npcs.get(e.alvo);
+            if (a != null && npc != null && World.DE_PE.equals(a.estado)) return new Alvo(e.alvo, npc.x, npc.y);
+        }
+        return new Alvo(PLAYER, world.player.x, world.player.y);
+    }
+
+    private double dist(EnemyState e, Alvo a) { return Math.hypot(e.x - a.x(), e.y - a.y()); }
+
+    private double distJogador(EnemyState e) { return Math.hypot(e.x - world.player.x, e.y - world.player.y); }
 
     /** Há alguém lutando contra o jogador: não dá para esperar, dormir, trabalhar, conversar nem salvar. */
     public boolean inCombat() {
         for (EnemyState e : world.enemies) {
             EnemyDef d = def(e);
             if (d == null || !e.hostile()) continue;
-            if (EnemyState.CHASE.equals(e.state) || EnemyState.WINDUP.equals(e.state) || dist(e) <= d.aggroOr())
+            if (EnemyState.CHASE.equals(e.state) || EnemyState.WINDUP.equals(e.state) || distJogador(e) <= d.aggroOr())
                 return true;
         }
         return false;
@@ -361,7 +378,7 @@ public final class Combat {
         EnemyState e = enemy(enemyId);
         EnemyDef d = e == null ? null : def(e);
         if (d == null || !EnemyState.SURRENDERED.equals(e.state)) return;
-        if (dist(e) > RESOLVE_RANGE) {
+        if (distJogador(e) > RESOLVE_RANGE) {
             events.add(new SimEvent.Refused("combate.longe"));
             return;
         }
@@ -392,7 +409,7 @@ public final class Combat {
         List<EnemyState> robbers = new ArrayList<>();
         for (EnemyState e : world.enemies) {
             EnemyDef d = def(e);
-            if (d != null && e.hostile() && d.human() && d.robs() && dist(e) <= SURRENDER_RANGE) robbers.add(e);
+            if (d != null && e.hostile() && d.human() && d.robs() && distJogador(e) <= SURRENDER_RANGE) robbers.add(e);
         }
         if (robbers.isEmpty()) {
             events.add(new SimEvent.Refused("combate.rendicao_ninguem"));
@@ -500,14 +517,14 @@ public final class Combat {
     }
 
     private boolean inReach(EnemyState e) {
-        return dist(e) <= PLAYER_REACH;
+        return distJogador(e) <= PLAYER_REACH;
     }
 
     private EnemyState nearestInReach() {
         EnemyState best = null;
         for (EnemyState e : world.enemies) {
             if (!e.hostile() || !inReach(e)) continue;
-            if (best == null || dist(e) < dist(best)) best = e;
+            if (best == null || distJogador(e) < distJogador(best)) best = e;
         }
         return best;
     }
@@ -533,7 +550,7 @@ public final class Combat {
             return;
         }
         double dmg = weaponDamage() * (0.85 + world.fluxos.de("combate").nextDouble() * 0.3) * (1 + luta() / 100) * mult;
-        if (d.fearsLight() && carriesLight() && dist(e) <= lightRadius()) dmg *= 1.5;
+        if (d.fearsLight() && carriesLight() && distJogador(e) <= lightRadius()) dmg *= 1.5;
         dmg = Math.max(1, dmg - d.protection());
         e.health -= dmg;
         economy.train(FIGHTING, 0.5);
@@ -606,13 +623,13 @@ public final class Combat {
                 it.remove();
                 continue;
             }
-            boolean lit = d.fearsLight() && carriesLight() && dist(e) <= lightRadius();
+            boolean lit = d.fearsLight() && carriesLight() && distJogador(e) <= lightRadius();
             double speed = d.speedOr() * (lit ? 0.5 : 1) * DT;
             e.moving = false;
             switch (e.state) {
                 case EnemyState.SURRENDERED -> e.facing = Math.atan2(world.player.y - e.y, world.player.x - e.x);
                 case EnemyState.FLEE, EnemyState.LEAVING -> {
-                    if (now - e.fleeSince > ticks(FLEE_TIME) || dist(e) > GONE_DISTANCE) {
+                    if (now - e.fleeSince > ticks(FLEE_TIME) || distJogador(e) > GONE_DISTANCE) {
                         it.remove();
                         if (e.id.equals(world.attackTarget)) world.attackTarget = null;
                         continue;
@@ -633,7 +650,7 @@ public final class Combat {
                     }
                 }
                 case EnemyState.IDLE -> {
-                    if (dist(e) <= d.aggroOr() && world.health > 0) {
+                    if (dist(e, alvo(e)) <= d.aggroOr() && world.health > 0) {
                         e.state = EnemyState.CHASE;
                         String line = spoke ? null : d.line("ataque"); // num bando, só o primeiro fala
                         if (line != null) events.add(new SimEvent.EnemyChanged(e.id, "ataca", line));
@@ -641,31 +658,36 @@ public final class Combat {
                     }
                 }
                 case EnemyState.WINDUP -> {
-                    e.facing = Math.atan2(world.player.y - e.y, world.player.x - e.x);
+                    Alvo wa = alvo(e);
+                    e.facing = Math.atan2(wa.y() - e.y, wa.x() - e.x);
                     if (now >= e.hitTick) {
                         e.state = EnemyState.CHASE;
-                        if (strikePlayer(e, d, lit, events)) winner = e;
+                        if (strike(e, wa, d, lit, events)) winner = e;
                     }
                 }
                 default -> { // perseguindo
                     if (now < e.staggerUntil) break;
-                    if (Math.hypot(e.x - e.homeX, e.y - e.homeY) > d.leashOr() || dist(e) > d.aggroOr() * 2.2) {
+                    if (Math.hypot(e.x - e.homeX, e.y - e.homeY) > d.leashOr() || dist(e, alvo(e)) > d.aggroOr() * 2.2) {
                         e.state = EnemyState.RETURN; // desistiu: o jogador fugiu
                         e.path.clear();
                         events.add(new SimEvent.EnemyChanged(e.id, "desistiu", null));
                         break;
                     }
                     double reach = d.reachOr();
-                    if (dist(e) <= reach * 0.9) {
+                    if (dist(e, alvo(e)) <= reach * 0.9) {
                         e.path.clear();
-                        e.facing = Math.atan2(world.player.y - e.y, world.player.x - e.x);
+                        Alvo ca = alvo(e);
+                        e.facing = Math.atan2(ca.y() - e.y, ca.x() - e.x);
                         if (now >= e.nextAttackTick && world.health > 0) {
                             e.state = EnemyState.WINDUP;
                             e.hitTick = now + ticks(d.windupOr());
                             e.nextAttackTick = now + ticks(d.attackTimeOr() * (lit ? 2.5 : 1));
                         }
                     } else {
-                        if (e.path.isEmpty() || now - e.pathTick > ticks(0.5)) repath(e, world.player.x, world.player.y);
+                        if (e.path.isEmpty() || now - e.pathTick > ticks(0.5)) {
+                            Alvo pa = alvo(e);
+                            repath(e, pa.x(), pa.y());
+                        }
                         walk(e, speed);
                     }
                 }
@@ -681,8 +703,9 @@ public final class Combat {
     }
 
     /** O golpe anunciado sai: acerta se o jogador ainda estiver ao alcance e não estiver esquivando. */
-    private boolean strikePlayer(EnemyState e, EnemyDef d, boolean lit, List<SimEvent> events) {
-        if (world.dodgeTicks > 0 || dist(e) > d.reachOr() * 1.3) {
+    private boolean strike(EnemyState e, Alvo alvo, EnemyDef d, boolean lit, List<SimEvent> events) {
+        if (!alvo.jogador()) return false; // TODO R4-04b: golpe em aliado, em combat/Aliados.java
+        if (world.dodgeTicks > 0 || dist(e, alvo) > d.reachOr() * 1.3) {
             events.add(new SimEvent.Hit(e.id, PLAYER, 0, false));
             return false;
         }
