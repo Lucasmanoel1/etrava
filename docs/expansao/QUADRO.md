@@ -121,7 +121,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R4-01 | `gradlew lutas`: a linha de base do MVP | feito | etrava-codigo | `lutas_mvp.md`; empates = fugas que o critério de 25 m não fecha na estrada |
 | R4-02 | Vocabulário do grupo | feito | etrava-codigo | limite = `World.MAX_GRUPO` (1); save só grava os campos novos quando não vazios (hash sem grupo igual); `presence` já existia (R1-01, campo `nome`); `diasSemPagar` em `World` |
 | R4-03 | Seguir o jogador | em andamento | etrava-codigo |  |
-| R4-04a | Combate com lados: alvo por inimigo | em andamento | etrava-codigo | sem mudar resultado |
+| R4-04a | Combate com lados: alvo por inimigo | feito | etrava-codigo | tabela do `lutas` idêntica (diff vazio); `distJogador` fica onde a distância é sempre do jogador (luz, rendição, fuga, alcance do golpe dele); `Combat` 763 → 786 linhas |
 | R4-04b | Combate com lados: aliados | livre | etrava-codigo | depois do R4-04a |
 | R4-05 | Cair, morrer, arrastar | livre | etrava-codigo |  |
 | R4-06 | Salário, limites, testemunha, comentários | livre | etrava-codigo |  |
