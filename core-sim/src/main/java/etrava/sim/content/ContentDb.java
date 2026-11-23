@@ -81,6 +81,7 @@ public final class ContentDb {
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
     private final Map<String, ContainerDef> containers = new LinkedHashMap<>();
     private final Map<String, EnemyDef> enemies = new LinkedHashMap<>();
+    private final Map<String, AllyDef> allies = new LinkedHashMap<>();
     private final Map<String, EncounterDef> encounters = new LinkedHashMap<>();
     private SkillsDef skills = SkillsDef.EMPTY;
     private OriginDef origin = OriginDef.EMPTY;
@@ -126,6 +127,7 @@ public final class ContentDb {
         db.loadMap(contentDir);
         db.loadEconomy(contentDir);
         db.list(contentDir, "enemies", new TypeReference<List<EnemyDef>>() {}, EnemyDef::id, db.enemies, "inimigo");
+        db.list(contentDir, "allies", new TypeReference<List<AllyDef>>() {}, AllyDef::id, db.allies, "aliado");
         db.list(contentDir, "encounters", new TypeReference<List<EncounterDef>>() {}, EncounterDef::id,
                 db.encounters, "encontro");
         for (String p : db.problems) LOG.warn("Conteúdo: {}", p);
@@ -381,6 +383,9 @@ public final class ContentDb {
     public OriginDef origin() { return origin; }
     /** Tipos de inimigo (M6). */
     public Map<String, EnemyDef> enemies() { return enemies; }
+
+    /** Fichas de combate dos aliados (content/allies.yaml); vazio se o arquivo faltar. */
+    public Map<String, AllyDef> allies() { return allies; }
     /** Encontros por área (M6). */
     public Map<String, EncounterDef> encounters() { return encounters; }
     /** Regiões do mundo (content/world/regions). */
