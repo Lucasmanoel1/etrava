@@ -386,6 +386,10 @@ public final class Simulation {
             events.add(new SimEvent.PlayerDied(byId, story.composeEpilogue()));
             return;
         }
+        if (aliadoDePe()) { // o grupo arrasta o jogador: sem roubo, no mesmo lugar, 1 a 2 h
+            arrastado(by, byId, events);
+            return;
+        }
         boolean robbers = false;
         for (EnemyState e : world.enemies) {
             EnemyDef d = content.enemies().get(e.type);
@@ -432,6 +436,29 @@ public final class Simulation {
                 + "; acordou " + hours + " h depois" + (lost > 0 ? ", sem " + lost + " moedas" : "")
                 + (items.isEmpty() ? "" : ", sem " + String.join(", ", items)));
         events.add(new SimEvent.PlayerDefeated(from, world.clock.tick(), lost, items, world.areaId, finder, byId));
+    }
+
+    /** Há companheiro de pé no grupo (o jogador derrotado não fica largado). */
+    private boolean aliadoDePe() {
+        for (String id : world.party) {
+            World.AllyState a = world.allies.get(id);
+            if (a != null && World.DE_PE.equals(a.estado)) return true;
+        }
+        return false;
+    }
+
+    /** Derrota com companheiro de pé: ele arrasta o jogador para longe; passa 1 a 2 h, sem roubo, no mesmo lugar. */
+    private void arrastado(EnemyDef by, String byId, List<SimEvent> events) {
+        long from = world.clock.tick();
+        combat.leaveArea();
+        int hours = 1 + world.fluxos.de("derrota").nextInt(2);
+        avanco.skipTime(hours * world.clock.ticksPerHour(), false);
+        combat.leaveArea(); // ninguém ataca quem acabou de se levantar
+        world.health = Math.max(1, Math.round(combat.maxHealth() * DEFEAT_HEALTH));
+        world.stamina = combat.maxStamina();
+        chronicle("jogador.derrotado", byId, content.text("cronica.arrastado", "Derrotado; o grupo o arrastou para longe")
+                + " (" + hours + " h)");
+        events.add(new SimEvent.PlayerDefeated(from, world.clock.tick(), 0, List.of(), world.areaId, null, byId));
     }
 
     // ---------------------------------------------------------------- trabalho e comércio
