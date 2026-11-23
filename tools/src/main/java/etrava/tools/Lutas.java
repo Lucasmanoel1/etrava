@@ -46,8 +46,11 @@ public final class Lutas {
     /** Resultado de uma luta. */
     record Resultado(Desfecho desfecho, double vidaNoFim, long ticks) {}
 
+    /** A companheira de teste da coluna "com aliada" (R4-04b): ficha {@code aliada_lanca}, só nesta ferramenta. */
+    static final String ALIADA = "lutas_aliada";
+
     /** Uma luta: partida nova com a semente dada, o bando aparece a 12 m, a política luta até o fim. */
-    static Resultado lutar(ContentDb db, Configuracao cfg, long semente) {
+    static Resultado lutar(ContentDb db, Configuracao cfg, long semente, boolean comAliada) {
         Simulation sim = Simulation.newGame(db, semente, AREA);
         WorldView v = sim.view();
         if (!v.enemies().isEmpty()) throw new IllegalStateException("inimigos na área antes da luta (semente " + semente + ")");
@@ -56,6 +59,10 @@ public final class Lutas {
             sim.applyNow(List.of(new Effect.Give(cfg.arma(), 1, 0)));
             sim.submit(new Command.Equip(cfg.arma()));
             sim.stepPaused();
+        }
+        if (comAliada) {
+            sim.applyNow(List.of(new Effect.Party(ALIADA, true)));
+            sim.step(); // o seguirGrupo põe a companheira ao lado do jogador
         }
         sim.applyNow(List.of(new Effect.Encounter(cfg.encontro())));
         if (v.enemies().isEmpty()) throw new IllegalStateException("o encontro " + cfg.encontro() + " não apareceu");
@@ -111,6 +118,15 @@ public final class Lutas {
                     .append("  cooldown: 0\n");
         }
         Files.writeString(tmp.resolve("encounters.yaml"), yaml, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
+        Files.writeString(tmp.resolve("allies.yaml"), "# acrescentado pelo gradlew lutas (R4-04b)\n"
+                + "- {id: aliada_lanca, health: 90, damage: 8.5, protection: 0, skill: 30, speed: 3.2, reach: 2.2,"
+                + " attackTime: 1.3, windup: 0.55, flee: 0.25, downs: true}\n", StandardCharsets.UTF_8);
+        Files.createDirectories(tmp.resolve("npcs"));
+        Files.writeString(tmp.resolve("npcs/" + ALIADA + ".yaml"), "id: " + ALIADA + "\nname: Aliada de teste\nlayer: B\n"
+                + "sprite: personagem.viajante\nstatus: away\nschedule:\n"
+                + "  - {from: \"00:00\", to: \"23:59\", do: esperar, at: vila/praca}\n"
+                + "companion:\n  wage: {perDay: 2, maxUnpaidDays: 3}\n  combat: aliada_lanca\n  follows: {distance: 1.6}\n",
+                StandardCharsets.UTF_8);
         return tmp;
     }
 
@@ -176,13 +192,15 @@ public final class Lutas {
             int nucleos = Math.max(1, Runtime.getRuntime().availableProcessors());
             ExecutorService pool = Executors.newFixedThreadPool(nucleos);
             List<List<Future<Resultado>>> futuros = new ArrayList<>();
-            for (Configuracao cfg : configs) {
-                List<Future<Resultado>> daConfig = new ArrayList<>();
-                for (int s = 1; s <= lutas; s++) {
-                    long semente = s;
-                    daConfig.add(pool.submit(() -> lutar(db, cfg, semente)));
+            for (boolean comAliada : new boolean[] {false, true}) { // primeiro todas sozinho, depois todas com aliada
+                for (Configuracao cfg : configs) {
+                    List<Future<Resultado>> daConfig = new ArrayList<>();
+                    for (int s = 1; s <= lutas; s++) {
+                        long semente = s;
+                        daConfig.add(pool.submit(() -> lutar(db, cfg, semente, comAliada)));
+                    }
+                    futuros.add(daConfig);
                 }
-                futuros.add(daConfig);
             }
             // Agrega na ordem das configurações e das sementes, não na ordem de término.
             List<int[]> contagens = new ArrayList<>();
@@ -225,18 +243,25 @@ public final class Lutas {
                         : "não foge", vidaMaxima));
         md.append("| Luta | inimigos | vitória | fuga | derrota | empate | vida média no fim | duração média | com aliada |\n");
         md.append("|---:|---|---:|---:|---:|---:|---:|---:|---|\n");
-        for (int i = 0; i < configs.size(); i++) {
+        int k = configs.size(); // as linhas com aliada vêm depois das sozinho, na mesma ordem
+        for (int i = 0; i < k; i++) {
             Configuracao c = configs.get(i);
             int[] n = contagens.get(i);
             double[] m = medias.get(i);
-            md.append(String.format(Locale.ROOT, "| %d | %s | %.1f %% | %.1f %% | %.1f %% | %.1f %% | %.1f | %.1f s | — |%n",
+            int[] na = contagens.get(k + i);
+            double[] ma = medias.get(k + i);
+            md.append(String.format(Locale.ROOT, "| %d | %s | %.1f %% | %.1f %% | %.1f %% | %.1f %% | %.1f | %.1f s | "
+                            + "vit. %.1f %% · fuga %.1f %% · der. %.1f %% · emp. %.1f %% · vida %.1f · %.1f s |%n",
                     c.luta(), c.bando(),
                     100.0 * n[Desfecho.VITORIA.ordinal()] / lutas, 100.0 * n[Desfecho.FUGA.ordinal()] / lutas,
                     100.0 * n[Desfecho.DERROTA.ordinal()] / lutas, 100.0 * n[Desfecho.EMPATE.ordinal()] / lutas,
-                    m[0], m[1]));
+                    m[0], m[1],
+                    100.0 * na[Desfecho.VITORIA.ordinal()] / lutas, 100.0 * na[Desfecho.FUGA.ordinal()] / lutas,
+                    100.0 * na[Desfecho.DERROTA.ordinal()] / lutas, 100.0 * na[Desfecho.EMPATE.ordinal()] / lutas,
+                    ma[0], ma[1]));
         }
         md.append("\n\"4 desertores\" usa o inimigo `saqueador` até o R6 criar o desertor. "
-                + "A coluna \"com aliada\" fica vazia até o R4-04. Vida no fim: 0 na derrota.\n");
+                + "A coluna \"com aliada\" repete a luta com a aliada de teste `aliada_lanca` (vida 90, dano 8,5, alcance 2,2, foge abaixo de 25 %) no grupo. Vida no fim: 0 na derrota.\n");
         return md.toString();
     }
 }

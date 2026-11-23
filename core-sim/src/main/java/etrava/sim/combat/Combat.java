@@ -76,6 +76,7 @@ public final class Combat {
     private final Economy economy;
     private final Supplier<NavGrid> nav;
     private final Supplier<AreaDef> area;
+    private final Aliados aliados;
 
     public Combat(ContentDb content, World world, Story story, Economy economy, Supplier<NavGrid> nav,
             Supplier<AreaDef> area) {
@@ -85,6 +86,7 @@ public final class Combat {
         this.economy = economy;
         this.nav = nav;
         this.area = area;
+        this.aliados = new Aliados(content, world, nav, this);
     }
 
     // ---------------------------------------------------------------- números do personagem
@@ -148,7 +150,7 @@ public final class Combat {
 
     // ---------------------------------------------------------------- estado geral
 
-    private EnemyDef def(EnemyState e) { return content.enemies().get(e.type); }
+    EnemyDef def(EnemyState e) { return content.enemies().get(e.type); }
 
     /** Quem o inimigo quer atingir: posição e identidade ({@link #PLAYER} ou id de aliado). */
     private record Alvo(String id, double x, double y) {
@@ -158,9 +160,8 @@ public final class Combat {
     /** O alvo do inimigo: {@code EnemyState.alvo} (nulo = jogador); aliado ausente ou fora de pé cai para o jogador. */
     private Alvo alvo(EnemyState e) {
         if (e.alvo != null && !PLAYER.equals(e.alvo)) {
-            World.AllyState a = world.allies.get(e.alvo);
             ActorState npc = world.npcs.get(e.alvo);
-            if (a != null && npc != null && World.DE_PE.equals(a.estado)) return new Alvo(e.alvo, npc.x, npc.y);
+            if (aliados.valido(e.alvo)) return new Alvo(e.alvo, npc.x, npc.y);
         }
         return new Alvo(PLAYER, world.player.x, world.player.y);
     }
@@ -199,6 +200,7 @@ public final class Combat {
 
     /** Ao sair de uma área, quem ficou lá some (fora de cena o mundo não simula lobos). */
     public void leaveArea() {
+        aliados.encerrar();
         world.enemies.clear();
         world.attackTarget = null;
         world.attackRepeat = false;
@@ -555,6 +557,11 @@ public final class Combat {
         e.health -= dmg;
         economy.train(FIGHTING, 0.5);
         events.add(new SimEvent.Hit(PLAYER, e.id, dmg, heavy));
+        reagirAoDano(e, d, events);
+    }
+
+    /** Depois de um golpe que tirou vida do inimigo (do jogador ou de um aliado): morre, rende-se ou foge. */
+    void reagirAoDano(EnemyState e, EnemyDef d, List<SimEvent> events) {
         if (e.health <= 0) {
             kill(e, d, "morreu", events);
             return;
@@ -578,7 +585,7 @@ public final class Combat {
         }
     }
 
-    private void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
+    void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
         world.enemies.remove(e);
         if (e.id.equals(world.attackTarget)) world.attackTarget = null;
         world.vars.merge(KILLS_VAR + d.id(), 1.0, Double::sum);
@@ -616,6 +623,7 @@ public final class Combat {
         long now = world.clock.tick();
         EnemyState winner = null;
         boolean spoke = false;
+        aliados.tick(events);
         for (Iterator<EnemyState> it = world.enemies.iterator(); it.hasNext(); ) {
             EnemyState e = it.next();
             EnemyDef d = def(e);
@@ -650,7 +658,8 @@ public final class Combat {
                     }
                 }
                 case EnemyState.IDLE -> {
-                    if (dist(e, alvo(e)) <= d.aggroOr() && world.health > 0) {
+                    aliados.reavaliarAlvo(e, now, true);
+                    if (dist(e, alvo(e)) <= d.aggroOr() && (!alvo(e).jogador() || world.health > 0)) {
                         e.state = EnemyState.CHASE;
                         String line = spoke ? null : d.line("ataque"); // num bando, só o primeiro fala
                         if (line != null) events.add(new SimEvent.EnemyChanged(e.id, "ataca", line));
@@ -667,6 +676,7 @@ public final class Combat {
                 }
                 default -> { // perseguindo
                     if (now < e.staggerUntil) break;
+                    aliados.reavaliarAlvo(e, now, false);
                     if (Math.hypot(e.x - e.homeX, e.y - e.homeY) > d.leashOr() || dist(e, alvo(e)) > d.aggroOr() * 2.2) {
                         e.state = EnemyState.RETURN; // desistiu: o jogador fugiu
                         e.path.clear();
@@ -678,7 +688,7 @@ public final class Combat {
                         e.path.clear();
                         Alvo ca = alvo(e);
                         e.facing = Math.atan2(ca.y() - e.y, ca.x() - e.x);
-                        if (now >= e.nextAttackTick && world.health > 0) {
+                        if (now >= e.nextAttackTick && (!ca.jogador() || world.health > 0)) {
                             e.state = EnemyState.WINDUP;
                             e.hitTick = now + ticks(d.windupOr());
                             e.nextAttackTick = now + ticks(d.attackTimeOr() * (lit ? 2.5 : 1));
@@ -704,7 +714,10 @@ public final class Combat {
 
     /** O golpe anunciado sai: acerta se o jogador ainda estiver ao alcance e não estiver esquivando. */
     private boolean strike(EnemyState e, Alvo alvo, EnemyDef d, boolean lit, List<SimEvent> events) {
-        if (!alvo.jogador()) return false; // TODO R4-04b: golpe em aliado, em combat/Aliados.java
+        if (!alvo.jogador()) {
+            aliados.golpeEmAliado(e, d, alvo.id(), dist(e, alvo), lit, events);
+            return false;
+        }
         if (world.dodgeTicks > 0 || dist(e, alvo) > d.reachOr() * 1.3) {
             events.add(new SimEvent.Hit(e.id, PLAYER, 0, false));
             return false;
