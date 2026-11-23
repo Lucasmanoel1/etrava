@@ -131,7 +131,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
 | R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | feito | etrava-arte | VT-07 ok; portão `blocks: false` → colisão dos pilares no mapa (R5-13, centros a ±2,55 m, 0,9 × 1,2); luz do forno 7 → 10 quase não se nota: rever de perto no R5-17 (intensidade) |
 | R5-05 | Gente I | voltou | etrava-arte | Rede, Teodoro, Quirino ok; voltou 1×: Mina igual à Dalva (lenço lê como cabelo ruivo), bolsa do Belmiro invisível |
-| R5-03 | Fornos mortos, casca, paliçada | em andamento | etrava-arte |  |
+| R5-03 | Fornos mortos, casca, paliçada | voltou | etrava-arte | casca e fornos ok (variantes `_y` para o outro eixo); voltou 1×: paliçada vermelho-tijolo, pede ferro escuro e chapa cinza |
 | R5-04 | Objetos de forno e de escória | livre | etrava-arte |  |
 | R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
 | R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
