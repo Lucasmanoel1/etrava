@@ -1,0 +1,30 @@
+# Desertor B (R5-08): gente que largou a milícia de Torek. Resto de farda desbotada, a marca da faixa
+# arrancada, botas de soldado. Silhueta: gorro de lã de soldado, capa curta de farda e barba por fazer; machadinha.
+# Papel saqueador (golpe, dano, cair, caido); não tem retrato.
+tipo: personagem
+id: desertor_b
+manifesto: {id: personagem.desertor_b, papel: saqueador}
+ficha:
+  idade: 30
+  oficio: desertor
+  traco: farda de miliciano desbotada, sem faixa; botas de soldado
+  postura: ombros caídos, olho no caminho de fuga
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.15, fps: 9.5, balanco: 0.8, curvatura: 0.7}
+corpo: {altura: 1.72, corpo: medio, cabeca: 1.2}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: la_crua, barra: 0.18}
+  - {peca: gibao, rampa: ardosia}
+  - {peca: capa, rampa: tecido_oliva, comprimento: curta}
+  - {peca: gorro, rampa: tecido_cinza}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: por_fazer}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.30}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: sob_gorro}
+  - {peca: cinto, rampa: couro}
+ferramenta: {mao_d: machadinha}

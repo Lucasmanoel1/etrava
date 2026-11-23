@@ -2321,6 +2321,144 @@
   scale: 2
   source: "Blender (tools/blender/personagens/dalva.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.desertor_a"
+  type: "spritesheet"
+  file: "arte/personagens/desertor_a.png"
+  meta: "arte/personagens/desertor_a.json"
+  frame:
+  - 64
+  - 71
+  anchor:
+  - 32.0
+  - 64.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.5
+      stride: 1.1906
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.8635
+    golpe_corte:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "saqueador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/desertor_a.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.desertor_b"
+  type: "spritesheet"
+  file: "arte/personagens/desertor_b.png"
+  meta: "arte/personagens/desertor_b.json"
+  frame:
+  - 64
+  - 76
+  anchor:
+  - 32.0
+  - 69.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.5
+      stride: 1.1635
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.8212
+    golpe_corte:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "saqueador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/desertor_b.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.desertor_c"
+  type: "spritesheet"
+  file: "arte/personagens/desertor_c.png"
+  meta: "arte/personagens/desertor_c.json"
+  frame:
+  - 64
+  - 68
+  anchor:
+  - 32.0
+  - 61.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.5
+      stride: 1.15
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.8
+    golpe_corte:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "saqueador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/desertor_c.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.estranho"
   type: "spritesheet"
   file: "arte/personagens/estranho.png"
