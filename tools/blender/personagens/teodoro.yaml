@@ -1,0 +1,27 @@
+# Teodoro, o Teo das Contas, vende funerais a gente viva (R5-05). Nome provisório.
+# A roupa mais solene da cidade: casaco e calça escuros e bem cuidados, chapéu alto, livro de contas.
+tipo: personagem
+id: teodoro
+manifesto: {id: personagem.teodoro, papel: comum}
+ficha:
+  idade: 52
+  oficio: vendedor de funerais (a gente viva)
+  traco: casaco preto longo + chapéu alto + bigode aparado + livro de contas
+  postura: ereta, mãos à frente, passo medido de cortejo
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.9, fps: 7.5, balanco: 0.5}
+corpo: {altura: 1.80, corpo: magro, cabeca: 1.1}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: casaco, rampa: quase_preto}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: chapeu_alto, rampa: quase_preto}
+  - {peca: barba, rampa: cabelo_preto, estilo: bigode}
+ferramenta: {mao_e: livro}
