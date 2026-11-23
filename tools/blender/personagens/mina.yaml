@@ -1,0 +1,28 @@
+# Mina, fundidora de 26 anos de Brasa-Velha (R5-05). Nome provisório (NARRATIVA §7).
+# Baixa e larga, lenço escuro na cabeça, camisa arregaçada, luvas grossas, avental longo, vara de ferro sempre na mão.
+tipo: personagem
+id: mina
+manifesto: {id: personagem.mina, papel: comum}
+ficha:
+  idade: 26
+  oficio: fundidora
+  traco: lenço escuro na cabeça + luvas grossas + avental de couro longo claro + vara de ferro (atiçador)
+  postura: ereta, ombro baixo, olha de lado; as mãos nunca ficam vazias
+  trabalho: nenhum   # a vara fica sempre na mão (com tarefa a ferramenta some do parado, D-113)
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.05, fps: 8.5, balanco: 0.8}
+corpo: {altura: 1.58, corpo: largo, sexo: f, bracos: 1.15, cabeca: 1.15}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_oliva, manga: arregacada}
+  - {peca: manga_baixo, rampa: couro}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: sob_lenco}
+  - {peca: lenco_cabeca, rampa: quase_preto}
+  - {peca: avental, rampa: terra_seca, comprimento: longo}
+  - {peca: cinto, rampa: couro}
+ferramenta: {mao_d: vara_ferro}

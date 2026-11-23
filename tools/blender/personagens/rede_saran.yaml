@@ -1,0 +1,28 @@
+# Rede Saran, caravaneira dos Cantões do Sal (R5-05). Nome provisório (NARRATIVA §7).
+# Roupa de estrada no azul dos Cantões: capa curta azul, chapéu de aba larga, cinto de bolsas, cajado.
+tipo: personagem
+id: rede_saran
+manifesto: {id: personagem.rede_saran, papel: comum}
+ficha:
+  idade: 37
+  oficio: caravaneira
+  traco: capa curta azul dos Cantões + chapéu de aba larga + cinto de bolsas + cajado de viagem
+  postura: ereta, firme, pés abertos de quem passa o dia andando
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.1, fps: 9, balanco: 0.9}
+corpo: {altura: 1.72, corpo: medio, sexo: f, cabeca: 1.15}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: tecido_oliva, manga: longa}
+  - {peca: capa, rampa: tecido_azul, comprimento: curta}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.30}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: preso}
+  - {peca: chapeu_aba, rampa: palha, aba: larga}
+  - {peca: cinto, rampa: couro}
+  - {peca: bolsa, rampa: couro}
+ferramenta: {mao_d: cajado}

@@ -1,0 +1,30 @@
+# Quirino, vendedor de mapas (R5-05). Nome provisório (NARRATIVA §7).
+# Homem de estrada: casaco oliva de muitos bolsos, tubo de mapas às costas, lenço vermelho.
+tipo: personagem
+id: quirino
+manifesto: {id: personagem.quirino, papel: comum}
+ficha:
+  idade: 41
+  oficio: vendedor de mapas
+  traco: tubo de mapas às costas + casaco oliva com bolsos + lenço vermelho + barba por fazer
+  postura: ereta, um ombro caído pelo peso do tubo
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.05, fps: 8.5, balanco: 0.9}
+corpo: {altura: 1.74, corpo: medio, cabeca: 1.15}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: casaco, rampa: tecido_oliva}
+  - {peca: colete, rampa: tecido_oliva, bolsos: true}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.26}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: baguncado}
+  - {peca: barba, rampa: cabelo_castanho, estilo: por_fazer}
+  - {peca: lenco_pescoco, rampa: tecido_vermelho}
+  - {peca: cinto, rampa: couro}
+  - {peca: bolsa, rampa: couro}
+  - {peca: tubo_mapas, rampa: couro}
