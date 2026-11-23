@@ -27,3 +27,4 @@ cenas:
   - {nome: forno_noite_z3, area: brasa_velha, cmds: ["tp 18.5 18.5", "hora 21", "zoom 3"]}
   - {nome: pessoas_dia, area: brasa_velha, cmds: ["tp 36 17.5", "figura personagem.juna_calder 34.5 16.5 2", "figura personagem.garran 36.5 15.5 3", "figura personagem.ilda 38 17.5 4", "figura personagem.dalva 35 19 1", "hora 10", "zoom 3"]}
   - {nome: pessoas_noite, area: brasa_velha, cmds: ["tp 36 17.5", "figura personagem.juna_calder 34.5 16.5 2", "figura personagem.garran 36.5 15.5 3", "figura personagem.ilda 38 17.5 4", "figura personagem.dalva 35 19 1", "hora 21", "zoom 3"]}
+  - {nome: velha_jogador_atras_alpha, area: brasa_velha, cmds: ["tp 38 4", "hora 10", "zoom 1"]}
