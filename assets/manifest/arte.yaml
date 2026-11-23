@@ -2922,7 +2922,7 @@
   meta: "arte/personagens/vessa.json"
   frame:
   - 64
-  - 78
+  - 80
   anchor:
   - 32.0
   - 72.0
@@ -2942,16 +2942,32 @@
       frames: 8
       fps: 12.0
       stride: 1.8
-    sentar:
+    golpe_estocada:
       start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+    sentar:
+      start: 40
       frames: 3
       fps: 6.0
     sentado:
-      start: 27
+      start: 43
       frames: 4
       fps: 3.0
     conversar:
-      start: 31
+      start: 47
       frames: 6
       fps: 5.0
   role: "comum"
