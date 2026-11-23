@@ -17,7 +17,7 @@
 - **Calibragem (R4-08):** ficha `aliada_lanca` em `content/allies.yaml` (vida 62, dano 6,5, perícia 24, foge abaixo de 30 %). Na Luta 30 com ela: 3 saqueadores 96,5 % de vitória, 4 desertores 45 % (sozinho: 15,5 % e 0 %). Sozinho, a tabela é idêntica à do MVP.
 - Nenhuma companheira real no `content/` ainda: a Vessa é do R6.
 
-**Testes:** `gradlew verificar` verde no `main` depois do R4-05 + R4-07 (11 min 24 s); VERIFICAR2. `CombatTest` 23/23; `GrupoTest` (ET-05a: entra, 3 áreas, luta, paga 2 dias, 3 sem pagar, vai embora; mesmo hash a cada passo) verde; `gradlew :tools:lutas`: coluna "sozinho" idêntica à `lutas_mvp.md` (ET-16).
+**Testes:** `gradlew verificar` verde no `main` depois do R4-05 + R4-07 (11 min 24 s); e de novo no fim do R4-08 (11 min 10 s). Na primeira rodada depois do R4-08 o portão reprovou: os testes de grupo copiavam a ficha de teste por cima da `allies.yaml` nova; agora a acrescentam. `CombatTest` 23/23; `GrupoTest` (ET-05a: entra, 3 áreas, luta, paga 2 dias, 3 sem pagar, vai embora; mesmo hash a cada passo) verde; `gradlew :tools:lutas`: coluna "sozinho" idêntica à `lutas_mvp.md` (ET-16).
 
 **Como ver:**
 - `gradlew :game-client:captures -Proteiro=r4` → `game-client/build/capturas/r4/` (`aliada_seguindo`, `aliada_luta`, `aliada_caida`).
