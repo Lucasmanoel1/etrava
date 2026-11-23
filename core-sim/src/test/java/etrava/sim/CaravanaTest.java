@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import etrava.sim.api.Command;
+import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.caravan.Caravanas;
 import etrava.sim.content.CaravanDef;
@@ -16,6 +18,7 @@ import etrava.sim.content.MerchantDef;
 import etrava.sim.rules.Condition;
 import etrava.sim.rules.Rules;
 import etrava.sim.story.Story;
+import etrava.sim.travel.Viagem;
 import etrava.sim.world.CaravanState;
 import etrava.sim.world.World;
 import java.nio.file.Files;
@@ -58,6 +61,13 @@ class CaravanaTest {
             Files.createDirectories(copia.resolve(f).getParent());
             Files.copy(extra.resolve(f), copia.resolve(f));
         }
+        for (String f : List.of("world/locations/jogador.yaml", "world/routes/jogador.yaml", "world/dangers/jogador.yaml",
+                "world/caravans/jogador.yaml", "encounters/jogador.yaml")) { // R3-05: com o jogador junto
+            Files.createDirectories(copia.resolve(f).getParent());
+            Files.copy(extra.resolve(f), copia.resolve(f));
+        }
+        Files.writeString(copia.resolve("areas/areas.yaml"), Files.readString(extra.resolve("areas/jogador_areas.yaml")),
+                java.nio.file.StandardOpenOption.APPEND);
         for (String m : MEMBROS) {
             Files.writeString(copia.resolve("npcs/" + m + ".yaml"), """
                     id: %s
@@ -259,6 +269,143 @@ class CaravanaTest {
         // p = 0,5 × (1 − 0,75 × proteção): 0,50 contra 0,125 → razão esperada 0,25
         assertTrue(sem > 0.4 && sem < 0.6, "sem proteção: " + sem);
         assertTrue(com / sem >= 0.18 && com / sem <= 0.34, "razão fora da faixa: " + com / sem);
+    }
+
+    // ---------------------------------------------------------------- R3-05: com o jogador junto
+
+    private static final String CJ = "caravana_cj", CJ_ASSALTO = "caravana_cj_assalto";
+
+    /** Partida nova no cais de origem, com dinheiro, às 05:00 do dia 2 (a caravana sai às 06:00). */
+    private static Simulation noCais(long semente) {
+        Simulation sim = Simulation.newGame(mundo, semente, "cj_a_area", Simulation.PACE_NORMAL);
+        sim.stateWorld().money = 20;
+        long tpd = sim.stateWorld().clock.ticksPerDay(), tph = sim.stateWorld().clock.ticksPerHour();
+        ate(sim, tpd + 5 * tph);
+        sim.stateWorld().hunger = 0; // com fome o trabalho rende metade
+        assertEquals("cj_a_area", sim.view().areaId());
+        return sim;
+    }
+
+    private static List<SimEvent> ir(Simulation sim, String destino, String modo) {
+        sim.submit(new Command.Travel(destino, modo));
+        return sim.step();
+    }
+
+    private static <T extends SimEvent> List<T> doTipo(List<SimEvent> eventos, Class<T> tipo) {
+        return eventos.stream().filter(tipo::isInstance).map(tipo::cast).toList();
+    }
+
+    @Test
+    void idaEVoltaPagandoALevaComACaravana() {
+        Simulation sim = noCais(21);
+        long tph = sim.stateWorld().clock.ticksPerHour();
+        long antes = sim.stateWorld().clock.tick();
+        List<SimEvent> ida = ir(sim, "cj_b", Viagem.CARAVANA + CJ);
+        assertEquals(16, sim.stateWorld().money, "a passagem (4) é cobrada na partida");
+        assertEquals("cj_b_area", sim.view().areaId());
+        assertNull(sim.stateWorld().journey);
+        assertEquals(antes + 5 * tph, sim.stateWorld().clock.tick(), "1 h de espera + 4 h de rota, a hora de chegada da caravana");
+        assertEquals(CaravanState.PARADA, sim.stateWorld().caravans.get(CJ).fase);
+        assertEquals("cj_b", sim.stateWorld().caravans.get(CJ).lugar);
+        assertEquals(List.of(new SimEvent.TravelEnded("cj_b", false)), doTipo(ida, SimEvent.TravelEnded.class));
+        assertTrue(doTipo(ida, SimEvent.TravelProgress.class).size() >= 4, "o progresso segue as horas da caravana");
+        assertTrue(doTipo(ida, SimEvent.Refused.class).isEmpty());
+
+        // volta: a caravana fica 4 h parada e depois espera no extremo; o jogador vai quando ela está para sair
+        ate(sim, sim.stateWorld().caravans.get(CJ).saiNoTick - tph); // 1 h antes de sair (ainda parada)
+        assertEquals(CaravanState.PARADA, sim.stateWorld().caravans.get(CJ).fase);
+        List<SimEvent> volta = ir(sim, "cj_a", Viagem.CARAVANA + CJ);
+        assertEquals(12, sim.stateWorld().money);
+        assertEquals("cj_a_area", sim.view().areaId());
+        assertEquals(List.of(new SimEvent.TravelEnded("cj_a", false)), doTipo(volta, SimEvent.TravelEnded.class));
+        assertEquals("cj_a", sim.stateWorld().caravans.get(CJ).lugar);
+        assertEquals(2, sim.stateWorld().caravans.get(CJ).viagens);
+    }
+
+    @Test
+    void idaTrabalhandoPagaNaChegada() {
+        Simulation sim = noCais(22);
+        long tph = sim.stateWorld().clock.ticksPerHour();
+        long antes = sim.stateWorld().clock.tick();
+        List<SimEvent> ida = ir(sim, "cj_b", Viagem.CARAVANA + CJ + ":trabalho");
+        assertEquals(24, sim.stateWorld().money, "não paga a passagem e recebe o pagamento (4) do trabalho");
+        assertEquals("cj_b_area", sim.view().areaId());
+        List<SimEvent.JobFinished> pagos = doTipo(ida, SimEvent.JobFinished.class);
+        assertEquals(1, pagos.size());
+        assertEquals("zz_guarda", pagos.get(0).jobId());
+        assertEquals(4, pagos.get(0).hours(), 1e-9, "as horas do trabalho são as da viagem");
+        assertEquals(4, pagos.get(0).pay());
+        assertFalse(pagos.get(0).interrupted());
+        assertEquals(antes + 5 * tph, sim.stateWorld().clock.tick());
+    }
+
+    @Test
+    void semDinheiroTrabalhaAPassagemEPagandoSemDinheiroERecusado() {
+        Simulation sim = noCais(23);
+        sim.stateWorld().money = 1;
+        ir(sim, "cj_b", Viagem.CARAVANA + CJ); // sem dinheiro, com trabalho: vai trabalhando
+        assertEquals(5, sim.stateWorld().money);
+        assertEquals("cj_b_area", sim.view().areaId());
+    }
+
+    @Test
+    void recusaQuandoACaravanaNaoEstaOuSaiEmMaisDeUmaHora() {
+        Simulation sim = Simulation.newGame(mundo, 24, "cj_a_area", Simulation.PACE_NORMAL);
+        sim.stateWorld().money = 20;
+        long tpd = sim.stateWorld().clock.ticksPerDay(), tph = sim.stateWorld().clock.ticksPerHour();
+        List<SimEvent> cedo = ir(sim, "cj_b", Viagem.CARAVANA + CJ); // dia 1: nem existe ainda
+        assertEquals(List.of(new SimEvent.Refused("viagem.caravana_nao_esta")), doTipo(cedo, SimEvent.Refused.class));
+        ate(sim, tpd + 3 * tph); // 3 h antes de sair
+        List<SimEvent> longe = ir(sim, "cj_b", Viagem.CARAVANA + CJ);
+        assertEquals(List.of(new SimEvent.Refused("viagem.caravana_nao_esta")), doTipo(longe, SimEvent.Refused.class));
+        assertEquals(20, sim.stateWorld().money);
+        assertEquals("cj_a_area", sim.view().areaId());
+        assertEquals(tpd + 3 * tph, sim.stateWorld().clock.tick(), 1, "recusar não gasta tempo (só o tique do passo)");
+        List<SimEvent> desconhecida = ir(sim, "cj_b", Viagem.CARAVANA + "nao_existe");
+        assertEquals(List.of(new SimEvent.Refused("viagem.caravana_nao_esta")), doTipo(desconhecida, SimEvent.Refused.class));
+        ate(sim, tpd + 5 * tph); // 1 h antes: aceita
+        assertTrue(doTipo(ir(sim, "cj_b", Viagem.CARAVANA + CJ), SimEvent.Refused.class).isEmpty());
+        assertEquals("cj_b_area", sim.view().areaId());
+    }
+
+    @Test
+    void assaltoComOJogadorJuntoViraEncontroNoTrecho() {
+        Simulation sim = noCais(25);
+        List<SimEvent> ida = ir(sim, "cj_b", Viagem.CARAVANA + CJ_ASSALTO);
+        assertEquals("cj_trecho", sim.view().areaId(), "o jogador cai na área do perigo");
+        assertFalse(sim.view().enemies().isEmpty(), "com os inimigos do encontro");
+        assertEquals(2, sim.view().enemies().size());
+        assertNotNull(sim.stateWorld().journey, "a viagem fica guardada para seguir ou voltar");
+        assertEquals("rota_cj", sim.stateWorld().journey.route());
+        assertEquals(1, sim.stateWorld().journey.leg());
+        assertEquals(1, doTipo(ida, SimEvent.TravelEnded.class).size());
+        assertTrue(doTipo(ida, SimEvent.TravelEnded.class).get(0).interrupted());
+        assertEquals(1, sim.stateWorld().caravans.get(CJ_ASSALTO).roubadas);
+        assertEquals(List.of(), doTipo(ida, SimEvent.Refused.class));
+    }
+
+    @Test
+    void jornadaSegueOEstadoDaCaravana() {
+        Simulation sim = noCais(26);
+        List<SimEvent.TravelProgress> passos = doTipo(ir(sim, "cj_b", Viagem.CARAVANA + CJ), SimEvent.TravelProgress.class);
+        // dois trechos de 2 h, uma hora por passo: os mesmos trechos e horas da caravana
+        assertEquals(List.of(0, 0, 1, 1), passos.stream().map(SimEvent.TravelProgress::leg).toList());
+        assertEquals(List.of(0.0, 1.0, 2.0, 3.0), passos.stream().map(SimEvent.TravelProgress::hoursDone).toList());
+        assertTrue(passos.stream().allMatch(p -> p.hoursTotal() == 4.0));
+    }
+
+    @Test
+    void saveNoMeioDaViagemComCaravanaDaOMesmoHash() throws Exception {
+        Simulation a = noCais(27);
+        ir(a, "cj_b", Viagem.CARAVANA + CJ_ASSALTO); // para na emboscada, com journey e inimigos
+        Path arquivo = temp.resolve("com_jogador.json");
+        a.save(arquivo, "t");
+        Simulation b = Simulation.load(mundo, arquivo);
+        assertEquals(a.stateHash(), b.stateHash());
+        assertEquals(a.stateWorld().journey, b.stateWorld().journey);
+        a.fastForward(2 * a.stateWorld().clock.ticksPerDay());
+        b.fastForward(2 * b.stateWorld().clock.ticksPerDay());
+        assertEquals(a.stateHash(), b.stateHash());
     }
 
     @Test

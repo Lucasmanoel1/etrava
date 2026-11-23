@@ -1,0 +1,7 @@
+# Encontro só de teste (R3-05): só sai forçado pelo assalto da caravana.
+- id: emboscada_cj
+  area: cj_trecho
+  enemies:
+    - {enemy: lobo, qty: 2}
+  chance: 0
+  cooldown: 0

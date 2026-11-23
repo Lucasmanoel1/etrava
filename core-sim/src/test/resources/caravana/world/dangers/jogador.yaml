@@ -1,0 +1,5 @@
+# Perigo só de teste (R3-05): onde o assalto da caravana põe o jogador.
+- id: perigo_cj
+  perHour: 0
+  encounters: [emboscada_cj]
+  place: cj_trecho

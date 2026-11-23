@@ -3,8 +3,10 @@ package etrava.sim.travel;
 import com.fasterxml.jackson.databind.JsonNode;
 import etrava.sim.api.SimEvent;
 import etrava.sim.combat.Combat;
+import etrava.sim.content.CaravanDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.DangerDef;
+import etrava.sim.content.JobDef;
 import etrava.sim.content.RouteDef;
 import etrava.sim.content.TravelDef;
 import etrava.sim.economy.Economy;
@@ -12,6 +14,7 @@ import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.rules.Rules;
 import etrava.sim.story.Story;
 import etrava.sim.time.Avanco;
+import etrava.sim.world.CaravanState;
 import etrava.sim.world.Journey;
 import etrava.sim.world.TrocaDeArea;
 import etrava.sim.world.World;
@@ -35,6 +38,9 @@ import java.util.Set;
 public final class Viagem {
     /** Modo a pé (o único da 0.2; a caravana é do R3). */
     public static final String A_PE = "a_pe";
+    /** Prefixo do modo caravana: {@code caravana:<id>} paga a passagem; {@code caravana:<id>:trabalho} trabalha a viagem (R3-05). */
+    public static final String CARAVANA = "caravana:";
+    private static final String SUFIXO_TRABALHO = ":trabalho";
     /** Flag: mais de {@link TravelDef#awakeHoursLimit} horas acordado na estrada; some ao dormir. */
     public static final String EXAUSTO = "exausto";
     /** Fluxo de sorteio do perigo da estrada. */
@@ -148,6 +154,7 @@ public final class Viagem {
             events.add(new SimEvent.Refused("combate.agora_nao"));
             return false;
         }
+        if (mode != null && mode.startsWith(CARAVANA)) return comCaravana(destino, mode, events);
         Alvo alvo = null;
         double pos = 0;
         if (world.journey != null) { // parada no caminho: segue (ou volta) do ponto em que estava
@@ -225,6 +232,120 @@ public final class Viagem {
         }
         world.journey = null; // força: começa do zero, mesmo com outra viagem parada
         return andar(alvo, alvo.frente() ? 0 : legs.get(leg).hours(), A_PE, events);
+    }
+
+    // ---------------------------------------------------------------- com a caravana (R3-05)
+
+    /**
+     * Vai junto com uma caravana. Só com ela {@code esperando} (ou {@code parada}, que na prática espera para sair) no lugar do jogador e saindo em até uma hora
+     * ({@code viagem.caravana_nao_esta}). O jogador viaja <b>com</b> o estado dela: mesmos trechos, mesma hora
+     * de chegada, sem o sorteio de perigo da viagem a pé. O assalto sorteado por ela na chegada (fluxo
+     * {@code caravana:<id>}, uma vez por viagem) vira, com o jogador junto, um encontro na área do perigo dela.
+     */
+    private boolean comCaravana(String destino, String mode, List<SimEvent> events) {
+        String resto = mode.substring(CARAVANA.length());
+        boolean trabalhando = resto.endsWith(SUFIXO_TRABALHO);
+        String id = trabalhando ? resto.substring(0, resto.length() - SUFIXO_TRABALHO.length()) : resto;
+        CaravanDef def = content.caravans().get(id);
+        CaravanState s = def == null ? null : world.caravans.get(id);
+        RouteDef rota = def == null ? null : content.routes().get(def.route());
+        long tph = world.clock.ticksPerHour();
+        String aqui = world.lugares.doJogador();
+        if (s == null || rota == null || rota.legList().isEmpty() || def.endList().size() != 2 || def.join() == null
+                || !(s.emFase(CaravanState.ESPERANDO) || s.emFase(CaravanState.PARADA)) || aqui == null || !aqui.equals(s.lugar)
+                || s.saiNoTick - world.clock.tick() > tph) {
+            events.add(new SimEvent.Refused("viagem.caravana_nao_esta"));
+            return false;
+        }
+        boolean frente = def.endList().get(0).equals(s.lugar);
+        String origemLugar = s.lugar;
+        String fim = frente ? def.endList().get(1) : def.endList().get(0);
+        if (!fim.equals(destino)) {
+            events.add(new SimEvent.Refused("viagem.sem_rota"));
+            return false;
+        }
+        JobDef job = def.join().job() == null ? null : content.jobs().get(def.join().job());
+        boolean temTrabalho = job != null && job.porTrecho() && job.wellFormed();
+        int tarifa = def.join().fare();
+        if (!trabalhando && world.money < tarifa && temTrabalho) trabalhando = true; // sem dinheiro: trabalha a passagem
+        if (trabalhando && !temTrabalho) {
+            events.add(new SimEvent.Refused("viagem.caravana_sem_trabalho"));
+            return false;
+        }
+        if (!trabalhando && world.money < tarifa) {
+            events.add(new SimEvent.Refused("viagem.caravana_sem_dinheiro"));
+            return false;
+        }
+        if (!trabalhando) world.money -= tarifa; // paga na partida
+        boolean faminto = economy.starving();
+        // espera a partida (até 1 h), de hora em hora: é o bloco de hora que a faz sair
+        for (int i = 0; i < 3 && !s.emFase(CaravanState.VIAJANDO); i++) {
+            if (avanco.skipTime(tph - world.clock.tick() % tph, true)) break;
+        }
+        if (!s.emFase(CaravanState.VIAJANDO) || !origemLugar.equals(s.lugar)) {
+            if (!trabalhando) world.money += tarifa; // não saiu: devolve a passagem
+            events.add(new SimEvent.TravelEnded(world.lugares.doJogador(), true));
+            return true;
+        }
+        List<RouteDef.Leg> legs = rota.legList();
+        double total = 0;
+        for (RouteDef.Leg l : legs) total += l.hours();
+        long partida = world.clock.tick();
+        int roubadasAntes = s.roubadas;
+        while (true) {
+            guardarPosicaoNaCaravana(rota, s, frente, mode);
+            double feito = (world.clock.tick() - partida) / (double) tph;
+            events.add(new SimEvent.TravelProgress(world.journey.leg(), feito, total, null));
+            boolean interrompido = avanco.skipTime(tph, true);
+            double horas = (world.clock.tick() - partida) / (double) tph;
+            if (!s.emFase(CaravanState.VIAJANDO)) { // chegou (ou se perdeu): fim da viagem da caravana
+                boolean assalto = s.roubadas > roubadasAntes;
+                DangerDef perigo = assalto && def.risk() != null ? content.dangers().get(def.risk().danger()) : null;
+                List<String> encontros = perigo == null ? List.of() : perigo.encounterList();
+                if (perigo != null && perigo.place() != null && !encontros.isEmpty()) {
+                    int ultimo = frente ? legs.size() - 1 : 0;
+                    world.journey = new Journey(rota.id(), ultimo, legs.get(ultimo).hours() / 2, mode); // meio do último trecho
+                    pagarTrabalho(trabalhando ? job : null, total, horas, faminto, events);
+                    exaustao(partida);
+                    String encontro = encontros.size() == 1 ? encontros.get(0)
+                            : encontros.get(world.fluxos.de("caravana:" + def.id()).nextInt(encontros.size()));
+                    troca.enterArea(perigo.place(), null, events);
+                    combat.forceEncounter(encontro, events);
+                    events.add(new SimEvent.TravelEnded(world.lugares.doJogador(), true));
+                    return true;
+                }
+                String chegada = frente ? legs.get(legs.size() - 1).to() : legs.get(0).from();
+                world.journey = null;
+                pagarTrabalho(trabalhando ? job : null, total, horas, faminto, events);
+                exaustao(partida);
+                troca.enterArea(area(chegada), ponto(chegada), events);
+                events.add(new SimEvent.TravelEnded(destino, false));
+                return true;
+            }
+            if (interrompido) { // o que interrompe o sono interrompe a viagem: o jogador fica onde está
+                pagarTrabalho(trabalhando ? job : null, total, horas, faminto, events);
+                exaustao(partida);
+                events.add(new SimEvent.TravelEnded(world.lugares.doJogador(), true));
+                return true;
+            }
+        }
+    }
+
+    /** O {@code journey} segue o estado da caravana: o trecho da rota e as horas andadas a partir do {@code from} dele. */
+    private void guardarPosicaoNaCaravana(RouteDef rota, CaravanState s, boolean frente, String mode) {
+        List<RouteDef.Leg> legs = rota.legList();
+        int leg = frente ? s.trecho : legs.size() - 1 - s.trecho;
+        double horas = legs.get(leg).hours();
+        double andado = frente ? horas - s.horasRestantes : s.horasRestantes;
+        world.journey = new Journey(rota.id(), leg, Math.max(0, Math.min(horas, andado)), mode);
+    }
+
+    /** Paga o trabalho de guarda: a viagem inteira é a duração do trabalho; as horas andadas, as trabalhadas. */
+    private void pagarTrabalho(JobDef job, double total, double horas, boolean faminto, List<SimEvent> events) {
+        if (job == null) return;
+        JobDef daViagem = new JobDef(job.id(), job.name(), job.giver(), job.at(), job.from(), job.to(), total, job.pay(),
+                job.paySkill(), job.train(), job.when(), job.onFinish(), job.gossipChance());
+        events.add(economy.finishJob(daViagem, horas, faminto, horas < total - EPS, events));
     }
 
     // ---------------------------------------------------------------- andar

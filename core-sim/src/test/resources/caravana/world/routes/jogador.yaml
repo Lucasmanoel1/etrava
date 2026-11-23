@@ -1,0 +1,7 @@
+# Rota só de teste (R3-05): dois trechos de 2 h entre os cais, passando pelo trecho de estrada.
+- id: rota_cj
+  name: A rota dos cais
+  legs:
+    - {from: cj_a_area/estrada_norte, to: cj_trecho/estrada_sul, hours: 2}
+    - {from: cj_trecho/estrada_sul, to: cj_b_area/estrada_norte, hours: 2}
+  backwards: true

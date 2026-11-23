@@ -1,0 +1,24 @@
+# Caravanas só de teste (R3-05): sem assalto, e com assalto certo (o jogador junto cai na emboscada).
+- id: caravana_cj
+  name: A caravana dos cais
+  owner: cantoes
+  route: rota_cj
+  ends: [cj_a, cj_b]
+  cycle: {firstDay: 2, departHour: 6, stayHours: 4}
+  members: []
+  guards: 0
+  cargo: []
+  risk: {danger: perigo_cj, perTrip: 0.0}
+  join: {fare: 4, job: zz_guarda}
+
+- id: caravana_cj_assalto
+  name: A caravana dos cais assaltada
+  owner: cantoes
+  route: rota_cj
+  ends: [cj_a, cj_b]
+  cycle: {firstDay: 2, departHour: 6, stayHours: 4}
+  members: []
+  guards: 0
+  cargo: []
+  risk: {danger: perigo_cj, perTrip: 1.0}
+  join: {fare: 4, job: zz_guarda}
