@@ -4251,7 +4251,7 @@
   file: "arte/moveis/bv_m_armario_frascos.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_armario_frascos.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4261,7 +4261,7 @@
   file: "arte/moveis/bv_m_balanca_sal.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_balanca_sal.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4271,7 +4271,7 @@
   file: "arte/moveis/bv_m_balcao_rota.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_balcao_rota.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4281,7 +4281,7 @@
   file: "arte/moveis/bv_m_banco_tijolo.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_banco_tijolo.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4291,7 +4291,7 @@
   file: "arte/moveis/bv_m_cadeira_espaldar.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   emissive: "arte/moveis/bv_m_cadeira_espaldar_brilho.png"
   meta: "arte/moveis/bv_m_cadeira_espaldar.json"
   scale: 2
@@ -4302,7 +4302,7 @@
   file: "arte/moveis/bv_m_catre_ferro.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_catre_ferro.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4312,8 +4312,18 @@
   file: "arte/moveis/bv_m_cofre_ferro.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_cofre_ferro.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_escada"
+  type: "sprite"
+  file: "arte/moveis/bv_m_escada.png"
+  anchor:
+  - 57.0
+  - 120.0
+  meta: "arte/moveis/bv_m_escada.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
@@ -4322,7 +4332,7 @@
   file: "arte/moveis/bv_m_fogareiro_chapa.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   emissive: "arte/moveis/bv_m_fogareiro_chapa_brilho.png"
   meta: "arte/moveis/bv_m_fogareiro_chapa.json"
   scale: 2
@@ -4333,7 +4343,7 @@
   file: "arte/moveis/bv_m_mesa_cadinho.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   emissive: "arte/moveis/bv_m_mesa_cadinho_brilho.png"
   meta: "arte/moveis/bv_m_mesa_cadinho.json"
   scale: 2
@@ -4344,7 +4354,7 @@
   file: "arte/moveis/bv_m_mesa_mestres.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_mesa_mestres.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4354,7 +4364,7 @@
   file: "arte/moveis/bv_m_mesa_pratico.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_mesa_pratico.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4364,7 +4374,7 @@
   file: "arte/moveis/bv_m_prateleira_chapa.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   emissive: "arte/moveis/bv_m_prateleira_chapa_brilho.png"
   meta: "arte/moveis/bv_m_prateleira_chapa.json"
   scale: 2
@@ -4375,7 +4385,7 @@
   file: "arte/moveis/bv_m_sacas_sal.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_sacas_sal.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4385,7 +4395,7 @@
   file: "arte/moveis/bv_m_sino_mesa.png"
   anchor:
   - 57.0
-  - 69.0
+  - 120.0
   meta: "arte/moveis/bv_m_sino_mesa.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
@@ -4903,6 +4913,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_canto_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_canto.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_canto.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_canto_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto.png"
@@ -4912,6 +4932,16 @@
   meta: "arte/interiores/curandeira_canto.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_canto_frente_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_canto_frente.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_canto_frente.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_canto_frente_curandeira"
   type: "sprite"
@@ -4983,6 +5013,19 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_frente_x_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_frente_x_a.png"
+  variants:
+  - "arte/interiores/brasa_frente_x_a.png"
+  - "arte/interiores/brasa_frente_x_b.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_frente_x_a.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_frente_x_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_x_a.png"
@@ -5034,6 +5077,19 @@
   meta: "arte/interiores/taverna_frente_x_a.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_frente_y_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_frente_y_a.png"
+  variants:
+  - "arte/interiores/brasa_frente_y_a.png"
+  - "arte/interiores/brasa_frente_y_b.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_frente_y_a.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_frente_y_curandeira"
   type: "sprite"
@@ -5087,6 +5143,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_ponta_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_ponta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_ponta.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_ponta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_ponta.png"
@@ -5136,6 +5202,16 @@
   meta: "arte/interiores/oficina_x_janela.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_x_janela_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_x_janela.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_x_janela.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_x_janela_curandeira"
   type: "sprite"
@@ -5190,6 +5266,20 @@
   meta: "arte/interiores/oficina_x_lisa_a.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_x_lisa_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_x_lisa_a.png"
+  variants:
+  - "arte/interiores/brasa_x_lisa_a.png"
+  - "arte/interiores/brasa_x_lisa_b.png"
+  - "arte/interiores/brasa_x_lisa_c.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_x_lisa_a.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_x_lisa_curandeira"
   type: "sprite"
@@ -5257,6 +5347,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_x_porta_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_x_porta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_x_porta.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_porta.png"
@@ -5307,6 +5407,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_x_prateleira_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_x_prateleira.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_x_prateleira.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_prateleira.png"
@@ -5356,6 +5466,16 @@
   meta: "arte/interiores/oficina_y_janela.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_y_janela_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_y_janela.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_y_janela.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_y_janela_curandeira"
   type: "sprite"
@@ -5410,6 +5530,20 @@
   meta: "arte/interiores/oficina_y_lisa_a.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_y_lisa_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_y_lisa_a.png"
+  variants:
+  - "arte/interiores/brasa_y_lisa_a.png"
+  - "arte/interiores/brasa_y_lisa_b.png"
+  - "arte/interiores/brasa_y_lisa_c.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_y_lisa_a.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_y_lisa_curandeira"
   type: "sprite"
@@ -5477,6 +5611,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.parede_y_porta_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_y_porta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_y_porta.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_y_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_porta.png"
@@ -5526,6 +5670,16 @@
   meta: "arte/interiores/oficina_y_prateleira.json"
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.parede_y_prateleira_brasa"
+  type: "sprite"
+  file: "arte/interiores/brasa_y_prateleira.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/brasa_y_prateleira.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.parede_y_prateleira_curandeira"
   type: "sprite"
@@ -5707,6 +5861,13 @@
   type: "tile"
   file: "arte/chao/piso_terra_batida.png"
   priority: 2
+  scale: 2
+  source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
+  license: "proprio"
+- id: "tile.piso_tijolo"
+  type: "tile"
+  file: "arte/chao/piso_tijolo.png"
+  priority: 4
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"

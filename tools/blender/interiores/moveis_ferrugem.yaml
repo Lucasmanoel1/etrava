@@ -19,6 +19,7 @@ manifesto:
   - {id: prop.bv_m_prateleira_chapa, folhas: [bv_m_prateleira_chapa]}
   - {id: prop.bv_m_mesa_cadinho, folhas: [bv_m_mesa_cadinho]}
   - {id: prop.bv_m_banco_tijolo, folhas: [bv_m_banco_tijolo]}
+  - {id: prop.bv_m_escada, folhas: [bv_m_escada]}
 elementos:
   - {nome: bv_m_balcao_rota, forma: balcao_rota}
   - {nome: bv_m_cofre_ferro, forma: cofre_ferro}
@@ -34,4 +35,5 @@ elementos:
   - {nome: bv_m_prateleira_chapa, forma: prateleira_chapa}
   - {nome: bv_m_mesa_cadinho, forma: mesa_cadinho}
   - {nome: bv_m_banco_tijolo, forma: banco_tijolo}
+  - {nome: bv_m_escada, forma: escada}
 pixelizador: {ambiente: 0.30, difusa: 0.52}

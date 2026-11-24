@@ -181,3 +181,6 @@
 - {id: bv_m_prateleira_chapa, category: mobilia, footprint: [1.6, 0.4], height: 1.8, blocks: true}
 - {id: bv_m_mesa_cadinho, category: mobilia, footprint: [1.5, 0.9], height: 0.9, blocks: true}
 - {id: bv_m_banco_tijolo, category: mobilia, footprint: [1.6, 0.5], height: 0.5, blocks: true}
+
+# R5-11b: a escada do Cadinho (encostada na parede oeste, sobe para o andar de cima).
+- {id: bv_m_escada, category: mobilia, footprint: [2.0, 1.0], height: 2.8, blocks: true}

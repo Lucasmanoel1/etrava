@@ -10,3 +10,9 @@ oficina:   {paredes: oficina,    piso: {tabuas: piso_tabua}}
 taverna:   {paredes: taverna,    piso: {lajota: piso_lajota}}
 moinho:    {paredes: moinho,     piso: {lajota: piso_pedra}}
 curandeira: {paredes: curandeira, piso: {tabuas: piso_tabua_clara}}
+# Brasa-Velha (R5-11b): tijolo de fuligem; o salão do Cadinho e a casa do prático têm assoalho, os demais ladrilho de tijolo.
+bv_cadinho:    {paredes: brasa, piso: {tabuas: piso_tabua}}
+bv_pratico:    {paredes: brasa, piso: {tabuas: piso_tabua}}
+bv_entreposto: {paredes: brasa, piso: {lajota: piso_tijolo}}
+bv_casa_fornos: {paredes: brasa, piso: {lajota: piso_tijolo}}
+bv_rota:       {paredes: brasa, piso: {lajota: piso_tijolo}}

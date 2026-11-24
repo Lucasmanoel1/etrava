@@ -1,0 +1,47 @@
+# Casca do cômodo (R5-11b): os interiores de Brasa-Velha: tijolo escuro de fuligem, reboco caído em manchas, rodapé de pedra, capa de tijolo recozido; sem madeira aparente.
+# Peças de 1 m (pegada do content/props.yaml); o cliente troca prop.parede_* pela versão da casa
+# (assets/config/interiores.yaml) e põe as da frente e as pontas (CascaInterior).
+tipo: paredes
+id: paredes_brasa
+quadro: [84, 132]
+ancora: [42, 110]
+corte: 0.4
+estilo: tijolo
+altura: 2.8
+semente: 71
+madeira: ferro
+pixelizador: {ambiente: 0.42, difusa: 0.40}
+manifesto:
+  - {id: prop.parede_x_lisa_brasa, folhas: [brasa_x_lisa_a, brasa_x_lisa_b, brasa_x_lisa_c]}
+  - {id: prop.parede_x_janela_brasa, folhas: [brasa_x_janela]}
+  - {id: prop.parede_x_porta_brasa, folhas: [brasa_x_porta]}
+  - {id: prop.parede_x_prateleira_brasa, folhas: [brasa_x_prateleira]}
+  - {id: prop.parede_frente_x_brasa, folhas: [brasa_frente_x_a, brasa_frente_x_b]}
+  - {id: prop.parede_y_lisa_brasa, folhas: [brasa_y_lisa_a, brasa_y_lisa_b, brasa_y_lisa_c]}
+  - {id: prop.parede_y_janela_brasa, folhas: [brasa_y_janela]}
+  - {id: prop.parede_y_porta_brasa, folhas: [brasa_y_porta]}
+  - {id: prop.parede_y_prateleira_brasa, folhas: [brasa_y_prateleira]}
+  - {id: prop.parede_frente_y_brasa, folhas: [brasa_frente_y_a, brasa_frente_y_b]}
+  - {id: prop.parede_canto_brasa, folhas: [brasa_canto]}
+  - {id: prop.parede_ponta_brasa, folhas: [brasa_ponta]}
+  - {id: prop.parede_canto_frente_brasa, folhas: [brasa_canto_frente]}
+pecas:
+  - {nome: brasa_x_lisa_a, tipo: lisa, eixo: x, var: a}
+  - {nome: brasa_x_lisa_b, tipo: lisa, eixo: x, var: b}
+  - {nome: brasa_x_lisa_c, tipo: lisa, eixo: x, var: c}
+  - {nome: brasa_x_janela, tipo: janela, eixo: x, var: a}
+  - {nome: brasa_x_porta, tipo: porta, eixo: x, var: a}
+  - {nome: brasa_x_prateleira, tipo: prateleira, eixo: x, var: a}
+  - {nome: brasa_frente_x_a, tipo: frente, eixo: x, var: a}
+  - {nome: brasa_frente_x_b, tipo: frente, eixo: x, var: b}
+  - {nome: brasa_y_lisa_a, tipo: lisa, eixo: y, var: a}
+  - {nome: brasa_y_lisa_b, tipo: lisa, eixo: y, var: b}
+  - {nome: brasa_y_lisa_c, tipo: lisa, eixo: y, var: c}
+  - {nome: brasa_y_janela, tipo: janela, eixo: y, var: a}
+  - {nome: brasa_y_porta, tipo: porta, eixo: y, var: a}
+  - {nome: brasa_y_prateleira, tipo: prateleira, eixo: y, var: a}
+  - {nome: brasa_frente_y_a, tipo: frente, eixo: y, var: a}
+  - {nome: brasa_frente_y_b, tipo: frente, eixo: y, var: b}
+  - {nome: brasa_canto, tipo: canto, eixo: x, var: a}
+  - {nome: brasa_ponta, tipo: ponta, eixo: x, var: a}
+  - {nome: brasa_canto_frente, tipo: canto_frente, eixo: x, var: a}

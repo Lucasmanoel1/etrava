@@ -13,6 +13,7 @@ manifesto:
   - {id: tile.piso_lajota, folhas: [piso_lajota], prioridade: 4}
   - {id: tile.piso_pedra, folhas: [piso_pedra], prioridade: 4}
   - {id: tile.piso_terra_batida, folhas: [piso_terra_batida], prioridade: 2}
+  - {id: tile.piso_tijolo, folhas: [piso_tijolo], prioridade: 4}
 pisos:
   # assoalho largo e gasto (oficina): tábuas de 25 cm, emendas desencontradas, veio comprido
   - nome: piso_tabua
@@ -80,3 +81,18 @@ pisos:
       - {rampa: terra, textura: terra.png, escala: 0.5, k: 0.7, tons: [1, 3]}
       - {rampa: pedra, k: 0.2, tons: [2, 4]}
       - {rampa: terra_seca, k: 0.2, tons: [2, 4]}
+  # tijolo deitado em fiadas, juntas escuras e desencontradas (interiores de Brasa-Velha, R5-11b); maior que o
+  # tijolo real (18 × 40 cm) para ler a fiada em pixel
+  - nome: piso_tijolo
+    forma: lajes
+    semente: 13
+    fiada: [0.18, 0.19]
+    comprimento: [0.4, 0.44]
+    fresta: 0.035
+    inclinacao: 0.01
+    fresta_rampa: quase_preto
+    fresta_tons: [0, 0]
+    materiais:
+      - {rampa: tijolo, ruido: 14.0, k: 0.15, tons: [0, 1]}
+      - {rampa: tijolo, ruido: 18.0, k: 0.15, tons: [0, 1]}
+      - {rampa: pele_escura, ruido: 14.0, k: 0.15, tons: [0, 1]}

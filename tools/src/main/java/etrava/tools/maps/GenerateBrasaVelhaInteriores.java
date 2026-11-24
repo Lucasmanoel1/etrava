@@ -35,6 +35,7 @@ public final class GenerateBrasaVelhaInteriores {
         m.prop("bv_m_fogareiro_chapa", 12.4, 1.8);
         m.prop("barril", 8.4, 1.6);
         m.prop("barril", 2.5, 1.6);
+        m.prop("bv_m_escada", 2.4, 3.4);
         m.prop("bv_m_mesa_cadinho", 4.0, 5.4);
         m.prop("bv_m_banco_tijolo", 4.0, 6.4);
         m.prop("bv_m_mesa_cadinho", 8.8, 6.0);
