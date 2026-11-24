@@ -4,8 +4,34 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R5 — Arte em massa: falta só o R5-17** (capturas `r5`, atlas, VT-04 a 07, comparador, bench, parada). Todos os outros cartões feitos e juntados no `main` (ver `QUADRO.md`; desvios em D-160 e D-161). **Pendente:** `gradlew verificar` no `main` atual (o último verde foi antes do R5-11b; uma rodada depois foi morta pelo sistema por falta de memória) e o bench da cidade inteira. O atlas está em 7 páginas indexadas (meta 6, teto 8): tratar no R5-17.
+- **Marco atual:** **R5 — Arte em massa: PARADA** (todos os cartões feitos; aguardando o diretor). Próximo: R6 (conteúdo de Brasa-Velha), só com o "continua".
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R5 (arte em massa)
+**Feito (R5-01a a R5-17, mais R5-11b, R5-14b, R5-14c criados na conferência):**
+- **Os quatro pontos do ET-09:** escória mais calma (R5-01a); a Velha esmaece só até 0,6 (R5-01b); casca de tijolo em ruína no lugar do enxaimel (R5-03); luz do forno de todos mais forte (R5-02).
+- **Brasa-Velha inteira** (R5-13): 96 × 72 m, a fatia no mesmo lugar; 12 fornos (o sete entre eles, sem destaque), 14 casas, casa dos fornos, casa da Rota, portão, paliçada e casca, um bairro abandonado ao sul; pontos das agendas do R6 (`casa_N_porta`, `forno_turno_1..3`, `patio_banca_1..4`, `portao_guarda`, `rota_balcao`, `velha_pe`); portas que levam aos **cinco interiores** (R5-11, R5-11b: Cadinho com escada, prático, entreposto, casa dos fornos, Rota; parede e piso de tijolo).
+- **Estrada do cobre** (R5-14, 14b, 14c): a rota de teste saiu; Posto → descampado → **o vau** (rio de borda a borda, água funda e rasa, ponte caída, pedágio, acampamento dos agrimensores) → subida com trilho velho → Brasa-Velha, 4 pernas de 3 h. Terreno de água novo no jogo.
+- **Gente** (R5-05 a R5-09): 19 pessoas novas, mais Caolho e três desertores; Vessa com golpe, dano e queda; guardas da caravana lutam.
+- **Objetos, móveis, ícones** (R5-04, R5-10, R5-12): 16 objetos (12 de forno e escória, 4 do vau), 15 móveis, 22 ícones.
+- **Retratos** de Juna, Garran, Mina, Belmiro e Rede Saran (R5-15) e **a ilustração do mapa da região** na aba Região (R5-16).
+
+**Testes:** `gradlew verificar` verde no `main` final em 11 min 52 s (fumaça 16 áreas × 3 sementes + viagem de ida e volta, 0 falha). `validateContent` 0 aviso (VT-04 a VT-07). Pedra-Mansa: capturas `v8` contra a base de antes do R5 (`cc0e557`) **24 iguais, 0 diferentes**. VT-03 `brasa_rua` 32/32. Bench 1920 × 1080 (RX 6650 XT): Brasa-Velha à noite em zoom 1, 1.237 FPS / 1 % pior 652, 25 chamadas; vista de longe à noite, 864 / 521, 37 chamadas; de dia no centro, 1.603 / 836. Atlas: 266 sprites, 7 páginas (D-162). Dreamina no R5: 270 créditos (retratos 150, mapa 120); total da 0.2: 480 de 1.200.
+
+**Como ver:**
+- `docs/capturas/r5/parada/contato.png` (as 20 cenas), `gente_r5.png` (a gente toda), `docs/capturas/r5/retratos_r5.png`; a cidade inteira em `docs/capturas/r5/cidade/cidade_dia_z0.png` (só na cópia do R5-13; regerar com `gradlew :game-client:captures -Proteiro=r5_cidade`).
+- Regerar: `gradlew :game-client:captures -Proteiro=r5 -Psaida=docs/capturas/r5/parada`; `-Proteiro=r5_regiao` (mapa da região e o vau); `-Proteiro=r5_interiores`.
+- No jogo (IntelliJ, `--debug`): F1 → `area brasa_velha` e entrar pelas portas; `area cobre_vau`; `mapa regiao`. Medir: `gradlew :game-client:bench -Parea=brasa_velha -Pcmds="tp 62 20;hora 22;zoom 1"`.
+
+**A aprovar:**
+1. **A cidade e a estrada como direção visual** para o conteúdo do R6 (NPCs, agendas, falas em cima destes mapas).
+2. **Portão ao sul, não a oeste** (D-161 §1): não existe variante do portão para o outro eixo. Se quiser a oeste, é um cartão de arte (`bv_portao_y`) e um ajuste no mapa.
+3. **Guardas da caravana com a lança comprida** e **Nonô sem fuligem no rosto** (D-161 §2).
+4. **Atlas em 7 páginas**, conjuntos por região só na 0.3 (D-162).
+
+**A ver (gosto, não defeito):** o pátio e as casas ficam bem vermelhos ao lado do chão de escória; o bairro sul é de propósito mais vazio que o norte; a tenda clara dos agrimensores destoa de propósito (lona de Caldris).
+
+**Não testado:** andar à mão pela cidade e pelo vau; a cidade com NPCs (R6); a caravana real indo e voltando (R7).
 
 ## Parada do R4 (companheira)
 **Feito (R4-01 a R4-08):**

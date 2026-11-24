@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-22. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -147,4 +147,4 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-14c | O chão de água | feito | etrava-arte | prioridade de borda −1 (funda) e 0 (rasa): grama e terra comem a água; o render mexe em bytes dos terrenos antigos: reverter (o agente reverteu) |
 | R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
 | R5-16 | Ilustração do mapa da região | feito | orquestrador | 2 gerações (120 créditos; a 1ª pôs o vau fora do caminho); `TelaMapa` desenha a `map` da região; mapPos dos 5 lugares no desenho; total Dreamina 0.2: 480 de 1.200 |
-| R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |
+| R5-17 | Capturas r5, atlas, parada | feito | orquestrador | `verificar` verde 11 min 52 s; v8 contra a base de antes do R5: 24 iguais; atlas 7 páginas (D-162); bench Brasa-Velha noite zoom 0: 864 / 1 % 521 FPS |

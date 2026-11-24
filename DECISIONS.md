@@ -1314,3 +1314,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **Mapa da região (R5-16):** a aba Região desenha a `map` da região (`ilustracao.mapa_regiao`); o `mapPos` dos cinco lugares foi refeito sobre o desenho. A 1ª geração pôs o vau num ramo fora do caminho e foi descartada (2 × 60 créditos). Dreamina na 0.2: 480 de 1.200.
   6. **`ChaosTest`** salva a cada 1/60 passos em vez de 1/150 (R5-14): com o conteúdo novo, a semente 2 ficava sem nenhum salvamento. O teste fica mais exigente, não menos.
 - **Alternativa descartada:** mover a fatia do R2 para abrir espaço a oeste (as coordenadas do VT-03 e as capturas aprovadas mudariam).
+
+## D-162 — R5-17: atlas em 7 páginas; os conjuntos por região (R2-08) ficam para a 0.3
+- **Data:** 2026-11-24
+- **Decisão:** com toda a arte da 0.2, o atlas tem 266 sprites em **7 páginas** indexadas de 8192² (+ 1 RGBA): acima do aviso (6), abaixo do teto (8) do `v0.2/PLANO.md`. Pela regra do PLANO §5 (R2-08 só entra no R5 se passar de 8), os conjuntos de atlas por região vão para a 0.3, quando Caldris trouxer o segundo conjunto. O desempenho não pede antes: bench em 1920 × 1080, Brasa-Velha inteira à noite vista de longe, 864 FPS de média e 521 no 1 % pior, 37 chamadas por quadro.
+- **Também:** tarefa `gradlew :game-client:bench -Parea=… -Pcmds="…;…"` (tela cheia, `--debug` para os comandos), para não medir à mão.
+- **Alternativa descartada:** fazer o R2-08 agora "por garantia" (mexe no manifesto de asset e no `core-sim` sem necessidade medida).
