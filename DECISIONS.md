@@ -1303,3 +1303,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** os 5 retratos de Brasa-Velha (Juna Calder, Garran, Mina, Belmiro, Rede Saran) saíram de uma rodada só (`tools/dreamina/retratos_r5.sh`, 5 × 30 = 150 créditos; total da 0.2: 360 de 1.200) e ficam como estão. O fundo muda de "aldeia rural" para "cidade de fundição de tijolo e ferro" no prompt; o resto do estilo é o do M7. Prancha ao lado de 4 de Pedra-Mansa em `docs/capturas/r5/retratos_r5.png`. Sem passe de Pixelorama: o importador já põe na paleta e nenhum pixel pediu retoque.
 - **Diferenças aceitas (como no D-114):** a Juna sai de pele média, a ficha diz `pele_escura`; o lenço do Garran é de um azul mais vivo que o do sprite. Nenhuma atrapalha reconhecer.
 - **Alternativa descartada:** gerar de novo a Juna para acertar a pele (30 créditos por um detalhe que o retrato de 96 × 128 quase não mostra).
+
+## D-161 — R5: desvios aceitos na junção (R5-07, R5-11, R5-13, R5-14, R5-16)
+- **Data:** 2026-11-24
+- **Decisões:**
+  1. **Portão de Brasa-Velha ao sul**, perto do canto sudoeste, e não a oeste (R5-13): o `bv_portao` só existe largo em x (não há `_y`) e a fatia ocupa o canto noroeste. A casa da Rota fica junto dele. Um portão a oeste pede a variante `bv_portao_y` (cartão de arte, se o diretor quiser).
+  2. **Guardas da caravana com a lança comprida** da Vessa (`lanca`), não a `lanca_curta` (R5-07): a curta não está em `SEMPRE_NA_MAO` do render e some da mão. **Nonô sem fuligem no rosto**: não há peça para isso.
+  3. **Spawns das portas a 1,9 m da face**, não a 0,7 m (R5-13): o spot da porta fica a 0,7 m e o `EXIT_RANGE` é 0,9 m; mais perto, quem sai do interior entraria de novo na hora.
+  4. **Cartões novos na conferência:** R5-11b (casca de tijolo dos interiores: saíram com o enxaimel de Pedra-Mansa) e R5-14b/R5-14c (o "mato" da estrada eram centenas de fardos de feno; o jogo não tinha água: `tile.agua` e `tile.agua_rasa` novos, o rio do vau renomeado no tileset como a escória).
+  5. **Mapa da região (R5-16):** a aba Região desenha a `map` da região (`ilustracao.mapa_regiao`); o `mapPos` dos cinco lugares foi refeito sobre o desenho. A 1ª geração pôs o vau num ramo fora do caminho e foi descartada (2 × 60 créditos). Dreamina na 0.2: 480 de 1.200.
+  6. **`ChaosTest`** salva a cada 1/60 passos em vez de 1/150 (R5-14): com o conteúdo novo, a semente 2 ficava sem nenhum salvamento. O teste fica mais exigente, não menos.
+- **Alternativa descartada:** mover a fatia do R2 para abrir espaço a oeste (as coordenadas do VT-03 e as capturas aprovadas mudariam).
