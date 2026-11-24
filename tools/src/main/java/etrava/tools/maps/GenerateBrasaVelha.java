@@ -227,25 +227,57 @@ public final class GenerateBrasaVelha {
         porta(m, "casa_" + n, cx, cy + 3.0, false);
     }
 
+    /** A trilha de escória batida do pátio ao bairro abandonado do sul: nada pode ficar nela. */
+    private static final double[][] TRILHA = {{36, 44.5}, {42, 49}, {50, 53.5}, {58, 56}, {66, 58.5}, {74, 59}};
+
+    /** Ruína de galpão em L: duas paredes no eixo x e uma no eixo y, sem teto (a variante a/b/c vem do pipeline). */
+    private void ruina(MapBuilder m, double x, double y) {
+        estrutura(m, "bv_casca_parede", x + 2, y);
+        estrutura(m, "bv_casca_parede_y", x, y + 2.5);
+        estrutura(m, "bv_casca_parede", x + 2.2, y + 5);
+    }
+
     private void construcoes(MapBuilder m) {
-        // o pátio da escória: tijolo entre a fatia e a rua do portão
+        for (int i = 0; i + 1 < TRILHA.length; i++)
+            for (double t = 0; t < 1; t += 0.25)
+                reservas.add(new Caixa(TRILHA[i][0] + (TRILHA[i + 1][0] - TRILHA[i][0]) * t - 1.2, TRILHA[i][1] + (TRILHA[i + 1][1] - TRILHA[i][1]) * t - 1.2,
+                        TRILHA[i][0] + (TRILHA[i + 1][0] - TRILHA[i][0]) * t + 1.2, TRILHA[i][1] + (TRILHA[i + 1][1] - TRILHA[i][1]) * t + 1.2));
+        // o pátio da escória: tijolo entre a fatia e a rua do portão, com a borda comida pela escória e manchas dentro
         m.rect(8, 33, 40, 44, LAJOTA);
-        // a casa dos fornos e as casas e fornos mortos da faixa norte (leste da fatia)
+        Random rp = new Random(33);
+        for (int y = 33; y < 44; y++)
+            for (int x = 8; x < 40; x++) {
+                int d = Math.min(Math.min(x - 8, 39 - x), Math.min(y - 33, 43 - y));
+                if (rp.nextDouble() < new double[] {0.85, 0.55, 0.25, 0.1}[Math.min(d, 3)] * (d < 4 ? 1 : 0)) m.set(x, y, TERRA);
+            }
+        for (double[] c : new double[][] {{14.5, 38.7, 2.0}, {22.0, 41.2, 2.4}, {33.5, 35.4, 1.8}, {29, 40.2, 1.5}})
+            for (int y = 33; y < 44; y++)
+                for (int x = 8; x < 40; x++)
+                    if (Math.hypot(x + 0.5 - c[0], y + 0.5 - c[1]) < c[2] + rp.nextDouble() * 0.6) m.set(x, y, TERRA);
+        // a casa dos fornos, as casas e os fornos mortos da faixa norte (leste da fatia), sem alinhamento
         estrutura(m, "bv_casa_fornos", 55.5, 10.5);
         porta(m, "casa_fornos", 55.5, 14.0, true);
         m.rect(52, 14, 60, 17, LAJOTA);
-        estrutura(m, "bv_forno_morto", 47.5, 9.5);
-        estrutura(m, "bv_forno_morto", 68.0, 10.0);
-        estrutura(m, "bv_forno_morto", 84.0, 10.0);
-        casa(m, 9, 77.0, 10.5);
-        casa(m, 10, 91.0, 10.5);
-        // fileira de casas ao sul da rua leste
-        double[] fileira = {50, 57, 64, 71, 78, 85};
-        for (int i = 0; i < fileira.length; i++) casa(m, 3 + i, fileira[i], 22.0);
-        // os fornos mortos ao sul da rua do meio; o sete é um deles, sem destaque
-        double[] fornos = {52, 60, 68, 76, 84, 90.6};
-        for (double x : fornos) estrutura(m, x == 68 ? "bv_forno_morto_sete" : "bv_forno_morto", x, 34.5);
+        estrutura(m, "bv_forno_morto", 47.5, 9.2);
+        estrutura(m, "bv_forno_morto", 67.2, 10.6);
+        estrutura(m, "bv_forno_morto", 84.8, 9.4);
+        casa(m, 9, 76.4, 11.2);
+        casa(m, 10, 90.6, 10.2);
+        // casas ao sul da rua leste: espaços desiguais e um vão onde caiu uma casa (monte de escória com mato)
+        double[][] fileira = {{50.2, 22.3}, {57.0, 21.9}, {64.8, 22.6}, {71.0, 22.0}, {79.6, 22.8}};
+        for (int i = 0; i < fileira.length; i++) casa(m, 3 + i, fileira[i][0], fileira[i][1]);
+        jardimDeEscoria(m, 75.2, 21.8);
+        // os fornos mortos ao sul da rua do meio, soltos; o sete é um deles, sem destaque
+        estrutura(m, "bv_forno_morto", 51.5, 35.8);
+        estrutura(m, "bv_forno_morto", 61.2, 33.4);
+        estrutura(m, "bv_forno_morto_sete", 67.8, 35.9);
+        estrutura(m, "bv_forno_morto", 77.5, 33.9);
+        // a cidade morta ao sul: dois fornos em grupo, um sozinho, três ruínas de galpão e uma casa que sobrou
         estrutura(m, "bv_forno_morto", 60.0, 46.0);
+        estrutura(m, "bv_forno_morto", 66.0, 50.0);
+        estrutura(m, "bv_forno_morto", 72.2, 53.6);
+        ruina(m, 30, 50); ruina(m, 48, 60); ruina(m, 84, 56);
+        casa(m, 8, 78.0, 64.0);
         // o sudoeste: a rua do portão, a casa da Rota e mais casas
         estrutura(m, "bv_casa_rota", 16.2, 62.0);
         porta(m, "rota", 16.2, 64.5, true);
@@ -285,17 +317,26 @@ public final class GenerateBrasaVelha {
         objeto(m, "bv_quadro_turnos", 53.2, 14.4); objeto(m, "bv_carrinho_escoria", 20.8, 66.0);
         objeto(m, "bv_cesto_carvao", 12.7, 65.0); objeto(m, "bv_trilho_solto", 11.0, 60.0);
         // em volta de cada forno morto: o que sobrou do ofício
-        for (double[] f : new double[][] {{47.5, 9.5}, {68, 10}, {84, 10}, {52, 34.5}, {60, 34.5}, {68, 34.5}, {76, 34.5},
-                {84, 34.5}, {90.6, 34.5}, {60, 46}})
+        for (double[] f : new double[][] {{47.5, 9.2}, {67.2, 10.6}, {84.8, 9.4}, {51.5, 35.8}, {61.2, 33.4}, {67.8, 35.9}, {77.5, 33.9},
+                {60, 46}, {66, 50}, {72.2, 53.6}})
             espalhar(m, r, f[0] - 4.5, f[1] - 4.0, f[0] + 4.5, f[1] + 4.0, 4, "bv_monte_escoria", "bv_pilha_carvao",
                     "bv_carrinho_escoria", "bv_trilho_solto", "bv_lingoteira", "bv_cesto_carvao", "entulho");
         // os jardins de escória: aqui e ali, nos fundos
         double[][] jardins = {{47, 3.8}, {62, 4.4}, {74, 4.2}, {88, 4.4}, {45.5, 25}, {91, 24}, {92, 32}, {46, 41},
                 {34, 48}, {50, 52}, {66, 56}, {80, 50}, {88, 62}, {28, 60}, {4.8, 40}, {20, 56}};
         for (double[] j : jardins) jardimDeEscoria(m, j[0], j[1]);
+        for (double[] j : new double[][] {{38, 56}, {56, 50}, {42, 66}, {62, 64}, {70, 67}, {88, 66}, {90, 48}, {44, 46}, {80, 44}})
+            jardimDeEscoria(m, j[0], j[1]);
+        for (int i = 0; i < TRILHA.length; i++) {  // a trilha: trilho solto e carvão abandonados nas beiras
+            objeto(m, i % 2 == 0 ? "bv_trilho_solto" : "bv_pilha_carvao", TRILHA[i][0] + 2.2, TRILHA[i][1] - 0.6);
+            objeto(m, i % 2 == 0 ? "bv_cesto_carvao" : "bv_carrinho_escoria", TRILHA[i][0] - 2.2, TRILHA[i][1] + 1.2);
+        }
+        for (double[] g : new double[][] {{36, 53}, {52, 64}, {88, 60}, {82, 52}}) {   // restos dentro das ruínas
+            objeto(m, "bv_pilha_carvao", g[0], g[1]); objeto(m, "bv_trilho_solto", g[0] + 1.5, g[1] + 1.2);
+        }
         // os fundos: escória, carvão e sucata sem dono
         espalhar(m, r, 46, 2.5, 93, 6.5, 14, "bv_monte_escoria", "bv_pilha_carvao", "bv_trilho_solto", "entulho", "pedras");
-        espalhar(m, r, 28, 46, 92, 69, 40, "bv_monte_escoria", "bv_pilha_carvao", "bv_carrinho_escoria", "bv_lingoteira",
+        espalhar(m, r, 28, 46, 92, 69, 55, "bv_monte_escoria", "bv_pilha_carvao", "bv_carrinho_escoria", "bv_lingoteira",
                 "bv_trilho_solto", "entulho", "pedras", "bv_cesto_carvao", "bv_bigorna_rua");
         espalhar(m, r, 2.5, 33, 8, 69, 8, "bv_monte_escoria", "entulho", "pedras", "bv_cesto_carvao");
         espalhar(m, r, 47, 38, 92, 46, 12, "bv_monte_escoria", "bv_carrinho_escoria", "bv_trilho_solto", "pedras");
