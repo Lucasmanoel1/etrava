@@ -1,10 +1,10 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-23
+Última atualização: 2026-11-24
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R5 — Arte em massa: em andamento** (R4 aprovado, D-159). Cartões em `docs/expansao/v0.2/R5.md`. Onda 1: R5-01a, R5-01b, R5-02, R5-05.
+- **Marco atual:** **R5 — Arte em massa: falta só o R5-17** (capturas `r5`, atlas, VT-04 a 07, comparador, bench, parada). Todos os outros cartões feitos e juntados no `main` (ver `QUADRO.md`; desvios em D-160 e D-161). **Pendente:** `gradlew verificar` no `main` atual (o último verde foi antes do R5-11b; uma rodada depois foi morta pelo sistema por falta de memória) e o bench da cidade inteira. O atlas está em 7 páginas indexadas (meta 6, teto 8): tratar no R5-17.
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R4 (companheira)
