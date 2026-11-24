@@ -2,6 +2,9 @@ package etrava.tools.maps;
 
 import static etrava.tools.maps.MapBuilder.*;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -15,7 +18,7 @@ import java.util.Random;
  *
  * <p>Convenção dos três: a estrada corre de oeste (x pequeno) a leste (x grande); cada mapa tem a saída de
  * viagem {@code oeste} e a {@code leste} (o ponto fica a 1,5 m da borda; o ponto de chegada de mesmo nome, a
- * 3,5 m). O {@link MapBuilder} não tem terreno de água: o rio é {@code pedra} bloqueada na colisão.
+ * 3,5 m). O {@link MapBuilder} não tem terreno de água: o rio sai como {@code pedra} e a passagem como {@code plantio}, renomeados no tileset para {@code agua} e {@code agua_rasa}.
  * Os IDs {@code bv_*} da arte ainda não existem; o cliente desenha um marcador no lugar.
  */
 public final class GenerateEstradaCobre {
@@ -30,8 +33,26 @@ public final class GenerateEstradaCobre {
     public static void main(String[] args) throws IOException {
         Path dir = Path.of(args.length > 0 ? args[0] : "content/areas");
         new GenerateEstradaCobre().trechoA().write(dir.resolve("cobre_trecho_a.tmj"));
-        new GenerateEstradaCobre().vau().write(dir.resolve("cobre_vau.tmj"));
+        Path vau = dir.resolve("cobre_vau.tmj");
+        new GenerateEstradaCobre().vau().write(vau);
+        renomearTerrenos(vau);
         new GenerateEstradaCobre().trechoB().write(dir.resolve("cobre_trecho_b.tmj"));
+    }
+
+    /**
+     * O MapBuilder não conhece água: o rio sai como {@code pedra} (só ele usa pedra no vau) e a passagem rasa como
+     * {@code plantio} (só ela); aqui o tileset passa a dizer {@code agua} e {@code agua_rasa}. A colisão não muda.
+     */
+    private static void renomearTerrenos(Path arquivo) throws IOException {
+        ObjectMapper json = new ObjectMapper();
+        JsonNode raiz = json.readTree(arquivo.toFile());
+        for (JsonNode tile : raiz.get("tilesets").get(0).get("tiles"))
+            for (JsonNode prop : tile.get("properties")) {
+                String v = prop.get("value").asText();
+                if (v.equals("pedra")) ((ObjectNode) prop).put("value", "agua");
+                else if (v.equals("plantio")) ((ObjectNode) prop).put("value", "agua_rasa");
+            }
+        json.writeValue(arquivo.toFile(), raiz);
     }
 
     // ---------------------------------------------------------------- ajudantes
@@ -58,7 +79,7 @@ public final class GenerateEstradaCobre {
         for (int dy = -folga; dy <= folga; dy++)
             for (int dx = -folga; dx <= folga; dx++) {
                 int t = m.terrainAt((int) x + dx, (int) y + dy);
-                if (t == TERRA || t == PEDRA) return true;
+                if (t == TERRA || t == PEDRA || t == PLANTIO) return true;
             }
         return false;
     }
@@ -185,10 +206,12 @@ public final class GenerateEstradaCobre {
                 m.block(x, y);
             }
         }
-        // a passagem rasa: três metros de leito de terra, andáveis, ao lado da ponte (y = 23, 24 e 25)
+        // a passagem rasa: três metros, andáveis, ao lado da ponte (y = 23, 24 e 25); só dentro do rio vira
+        // plantio (-> agua_rasa); a terra da estrada em volta continua terra
         for (int y = 23; y <= 25; y++)
             for (int x = 22; x < 34; x++) {
-                m.set(x, y, TERRA);
+                boolean noRio = m.collision[y * m.w + x] != 0;
+                m.set(x, y, noRio ? PLANTIO : TERRA);
                 m.unblock(x, y);
             }
         // a estrada do outro lado: da cabeceira leste da ponte e da passagem até a saída
