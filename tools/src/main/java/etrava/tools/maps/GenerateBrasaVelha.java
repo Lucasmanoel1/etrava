@@ -353,6 +353,12 @@ public final class GenerateBrasaVelha {
         casa(m, 1, 15.5, 21.5); casa(m, 2, 22.0, 21.5);
         construcoes(m);
         objetos(m);
+        // pontos das agendas do R6 (R5-13): os três lugares do turno no forno de todos, as quatro bancas do pátio
+        m.spot("forno_turno_1", 15.4, 17.0); m.spot("forno_turno_2", 18.5, 17.2); m.spot("forno_turno_3", 21.6, 17.0);
+        for (int i = 0; i < 4; i++) m.spot("patio_banca_" + (i + 1), 19 + 6 * i, 38.4);
+        m.spot("portao_guarda", 12.8, 67.6);
+        m.spot("rota_balcao", 17.5, 65.9);
+        m.spot("velha_pe", 39.5, 8.5);
         // pontos do portão (R5-14): a saída de viagem passa pelo vão
         m.spot("portao", 10.0, 70.0);
         m.spawn("portao", 10.0, 67.2);
