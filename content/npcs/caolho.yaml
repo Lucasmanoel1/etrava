@@ -1,0 +1,17 @@
+# O Caolho, cão do Nonô (R6-04, J5). Não fala; só anda, dorme e faz festa a quem cheira a óleo de oficina.
+# Dorme na porta da casa nove; de dia fica no forno com o Nonô. O conjunto `rua` é usado pelo arco B2.
+id: caolho
+name: Caolho
+layer: C
+sprite: personagem.caolho
+faction: brasa_velha
+about: "O cão do Nonô. Tem um olho só e não conhece ninguém. Dorme à porta da casa nove."
+relations: [{npc: nono, kind: amizade}]
+schedule:
+  - {from: "20:00", to: "07:00", do: dormir, at: brasa_velha/casa_9_porta}
+  - {from: "07:00", to: "19:00", do: esperar, at: brasa_velha/forno}
+  - {from: "19:00", to: "20:00", do: andar, at: brasa_velha/casa_9_porta}
+schedules:
+  rua:
+    - {from: "00:00", to: "12:00", do: esperar, at: brasa_velha/rua}
+    - {from: "12:00", to: "00:00", do: esperar, at: brasa_velha/rua}
