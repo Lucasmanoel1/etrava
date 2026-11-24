@@ -92,7 +92,7 @@ class CombatTest {
         assertEquals(3, content.enemies().size());
         assertTrue(content.enemies().get("saqueador").human());
         assertTrue(content.enemies().get("vulto").fearsLight());
-        assertEquals(4, content.encounters().size());
+        assertEquals(8, content.encounters().size());
         ContentDb.AreaEntry ruin = content.areaEntry(RUIN);
         assertTrue(ruin.dark() && ruin.lethal());
         assertEquals("estrada/beira_estrada", content.areaEntry(ROAD).wakeAt());
