@@ -4246,6 +4246,150 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
     \ pixelizador"
   license: "proprio"
+- id: "prop.bv_m_armario_frascos"
+  type: "sprite"
+  file: "arte/moveis/bv_m_armario_frascos.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_armario_frascos.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_balanca_sal"
+  type: "sprite"
+  file: "arte/moveis/bv_m_balanca_sal.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_balanca_sal.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_balcao_rota"
+  type: "sprite"
+  file: "arte/moveis/bv_m_balcao_rota.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_balcao_rota.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_banco_tijolo"
+  type: "sprite"
+  file: "arte/moveis/bv_m_banco_tijolo.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_banco_tijolo.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_cadeira_espaldar"
+  type: "sprite"
+  file: "arte/moveis/bv_m_cadeira_espaldar.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_cadeira_espaldar_brilho.png"
+  meta: "arte/moveis/bv_m_cadeira_espaldar.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_catre_ferro"
+  type: "sprite"
+  file: "arte/moveis/bv_m_catre_ferro.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_catre_ferro.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_cofre_ferro"
+  type: "sprite"
+  file: "arte/moveis/bv_m_cofre_ferro.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_cofre_ferro.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_fogareiro_chapa"
+  type: "sprite"
+  file: "arte/moveis/bv_m_fogareiro_chapa.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_fogareiro_chapa_brilho.png"
+  meta: "arte/moveis/bv_m_fogareiro_chapa.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_mesa_cadinho"
+  type: "sprite"
+  file: "arte/moveis/bv_m_mesa_cadinho.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_mesa_cadinho_brilho.png"
+  meta: "arte/moveis/bv_m_mesa_cadinho.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_mesa_mestres"
+  type: "sprite"
+  file: "arte/moveis/bv_m_mesa_mestres.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_mesa_mestres.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_mesa_pratico"
+  type: "sprite"
+  file: "arte/moveis/bv_m_mesa_pratico.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_mesa_pratico.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_prateleira_chapa"
+  type: "sprite"
+  file: "arte/moveis/bv_m_prateleira_chapa.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_prateleira_chapa_brilho.png"
+  meta: "arte/moveis/bv_m_prateleira_chapa.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_sacas_sal"
+  type: "sprite"
+  file: "arte/moveis/bv_m_sacas_sal.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_sacas_sal.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_sino_mesa"
+  type: "sprite"
+  file: "arte/moveis/bv_m_sino_mesa.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_sino_mesa.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.bv_monte_escoria"
   type: "sprite"
   file: "arte/natureza/bv_monte_escoria.png"

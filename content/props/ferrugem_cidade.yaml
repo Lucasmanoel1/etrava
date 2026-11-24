@@ -165,3 +165,19 @@
 - {id: bv_tenda_agrimensor, category: construcao, footprint: [3.0, 3.0], height: 3.0, blocks: true}
 - {id: bv_estacas, category: objeto, footprint: [1.0, 1.0], height: 1.2, blocks: false}
 - {id: bv_barreira_pedagio, category: objeto, footprint: [3.0, 0.6], height: 1.2, blocks: true}
+
+# R5-10: móveis da cultura (fichas em tools/blender/interiores/moveis_ferrugem.yaml). Sem luz.
+- {id: bv_m_balcao_rota, category: mobilia, footprint: [2.6, 0.8], height: 1.1, blocks: true}
+- {id: bv_m_cofre_ferro, category: mobilia, footprint: [0.8, 0.6], height: 1.0, blocks: true}
+- {id: bv_m_mesa_mestres, category: mobilia, footprint: [2.6, 1.0], height: 0.8, blocks: true}
+- {id: bv_m_cadeira_espaldar, category: mobilia, footprint: [0.5, 0.5], height: 1.3, blocks: true}
+- {id: bv_m_sino_mesa, category: objeto, footprint: [0.4, 0.4], height: 0.4, blocks: false}
+- {id: bv_m_catre_ferro, category: mobilia, footprint: [2.0, 0.9], height: 0.6, blocks: true}
+- {id: bv_m_mesa_pratico, category: mobilia, footprint: [1.4, 0.9], height: 0.95, blocks: true}
+- {id: bv_m_armario_frascos, category: mobilia, footprint: [1.1, 0.5], height: 1.9, blocks: true}
+- {id: bv_m_fogareiro_chapa, category: mobilia, footprint: [0.8, 0.8], height: 1.0, blocks: true}
+- {id: bv_m_sacas_sal, category: mobilia, footprint: [1.2, 0.9], height: 0.9, blocks: true}
+- {id: bv_m_balanca_sal, category: mobilia, footprint: [0.7, 0.4], height: 1.0, blocks: true}
+- {id: bv_m_prateleira_chapa, category: mobilia, footprint: [1.6, 0.4], height: 1.8, blocks: true}
+- {id: bv_m_mesa_cadinho, category: mobilia, footprint: [1.5, 0.9], height: 0.9, blocks: true}
+- {id: bv_m_banco_tijolo, category: mobilia, footprint: [1.6, 0.5], height: 0.5, blocks: true}
