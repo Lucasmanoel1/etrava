@@ -3281,10 +3281,10 @@
   file: "arte/personagens/silvana.png"
   meta: "arte/personagens/silvana.json"
   frame:
-  - 44
-  - 65
+  - 46
+  - 62
   anchor:
-  - 22.0
+  - 23.0
   - 59.0
   directions: 8
   animations:
@@ -3296,7 +3296,7 @@
       start: 8
       frames: 8
       fps: 8.0
-      stride: 0.9212
+      stride: 0.9318
     sentar:
       start: 16
       frames: 3

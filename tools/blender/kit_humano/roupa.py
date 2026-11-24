@@ -479,7 +479,7 @@ def faixa_rota(c, r, mat):
 def fita_braco(c, r, mat):
     """R5-06: fita de luto no braço esquerdo, acima do cotovelo."""
     k = c.k
-    _tubo("fita_braco", 0.075 * k, 0.074 * k, 0.072 * k, mat, c.j["braco_e"], z0=-0.07 * k, sub=1, segmentos=10)
+    _tubo("fita_braco", 0.115 * k, 0.092 * k, 0.088 * k, mat, c.j["braco_e"], z0=-0.04 * k, sub=1, segmentos=10)
 
 
 def corrente_relogio(c, r, mat):

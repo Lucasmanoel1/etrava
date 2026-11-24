@@ -1,12 +1,12 @@
 # Mestra Silvana, mestra dos fornos, da idade da Juna Calder (camada A). Nome provisório (NARRATIVA §7).
-# "Fala de quem morreu no forno": magra e reta, de luto: lenço escuro na cabeça, fita preta no braço.
+# Mesma roupa de ofício da Juna (calça, botas, avental longo, luvas), mas ereta e magra, trança grisalha, e a fita preta de luto no braço.
 tipo: personagem
 id: silvana
 manifesto: {id: personagem.silvana, papel: comum}
 ficha:
   idade: 66
   oficio: mestra dos fornos
-  traco: magra e reta + lenço escuro de luto + fita preta no braço + camisa clara + saia longa escura + xale de chapa
+  traco: magra e reta + trança grisalha + camisa clara de manga longa com fita preta no braço + avental de couro longo + luvas
   postura: reta como vara, mãos juntas; diz os nomes dos mortos sem baixar a voz
   trabalho: nenhum   # inspeciona
 pixelorama: true
@@ -14,13 +14,13 @@ quadro: [64, 80]
 ancora: [32, 72]
 direcoes: 8
 jeito: {passada: 0.9, fps: 8, balanco: 0.5}
-corpo: {altura: 1.74, corpo: magro, sexo: f, idade: velho, cabeca: 1.1}
+corpo: {altura: 1.76, corpo: magro, sexo: f, idade: velho, cabeca: 1.1}
 cores: {pele: pele_media}
 roupa:
   - {peca: camisa, rampa: linho, manga: longa}
-  - {peca: saia, rampa: ardosia, comprimento: longa}
-  - {peca: botas, rampa: couro, altura: 0.12}
-  - {peca: cabelo, rampa: cabelo_grisalho, estilo: sob_lenco}
-  - {peca: lenco_cabeca, rampa: ardosia}
-  - {peca: xale, rampa: chapa}
+  - {peca: manga_baixo, rampa: couro}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.24}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: tranca}
+  - {peca: avental, rampa: tecido_marrom, comprimento: longo}
   - {peca: fita_braco, rampa: quase_preto}
