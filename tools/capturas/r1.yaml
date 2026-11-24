@@ -1,17 +1,17 @@
 # R1-07 — a tela de viagem, antes da máquina de viagem (R1-05): o comando "viagem" do console injeta os eventos.
-# R1-09: os destinos são reais (rota provisória estrada_de_teste); a forma ID:HORAS:PORHORA:NOITE[:Nome] ainda existe no console para casos extremos.
+# R1-09: os destinos são reais (rota real estrada_do_cobre); a forma ID:HORAS:PORHORA:NOITE[:Nome] ainda existe no console para casos extremos.
 # gradlew :game-client:captures -Proteiro=r1 [-Pso=viagem_painel,viagem_estrada]
 padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
 
 cenas:
-  # destinos reais do conteúdo (estrada_do_cobre_teste é a rota provisória do R1-09; a saída é a primeira de viagem da área)
+  # destinos reais do conteúdo (vau_do_cobre é a rota provisória do R1-09; a saída é a primeira de viagem da área)
   - nome: viagem_painel
     tela: viagem_painel
     area: estrada
     tamanhos: [[1280, 720], [1920, 1080]]
     cmds:
       - "hora 17"
-      - "viagem oferta estrada_do_cobre_teste"
+      - "viagem oferta vau_do_cobre"
   - nome: viagem_estrada
     tela: viagem_estrada
     area: estrada
@@ -19,7 +19,7 @@ cenas:
     quadros: 300
     cmds:
       - "hora 17"
-      - "viagem oferta estrada_do_cobre_teste"
+      - "viagem oferta vau_do_cobre"
       - "viagem passo 1 4 A poeira da estrada gruda na boca antes da primeira curva."
       - "viagem passo 2 4"
       - "viagem passo 3 4 Marcas de roda antigas, fundas, de quando passava mais gente."

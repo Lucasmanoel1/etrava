@@ -133,14 +133,14 @@ class ViagemTest {
     @Test
     void conteudoDeTesteCarregaSemProblemasNovos() {
         assertEquals(real.problems(), mundo.problems());
-        // as rotas do conteúdo real (hoje só a provisória do R1-09) vêm antes das de teste
+        // as rotas do conteúdo real (hoje só a estrada do cobre, R5-14) vêm antes das de teste
         List<String> esperadas = new java.util.ArrayList<>(real.routes().keySet());
         esperadas.addAll(List.of("rota_segura", "rota_perigosa", "rota_longa"));
         assertEquals(esperadas, List.copyOf(mundo.routes().keySet()));
         assertNotNull(mundo.dangers().get("perigo_teste"));
         assertNotNull(mundo.area(TRECHO));
-        assertTrue(real.routes().keySet().stream().allMatch(r -> r.startsWith("estrada_de_teste")),
-                "o conteúdo real só tem a rota provisória do R1-09 (some no R5)");
+        assertTrue(real.routes().keySet().stream().allMatch(r -> r.startsWith("estrada_do_cobre")),
+                "o conteúdo real só tem a rota da estrada do cobre (R5-14)");
     }
 
     /** M6: a saída de viagem oferece só os lugares conhecidos das rotas que saem dela, e não troca de área. */

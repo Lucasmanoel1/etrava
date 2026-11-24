@@ -1,2 +1,13 @@
-# Perigos de estrada (ARQUITETURA §2.3). Vazio até o R5.
-[]
+# Perigos de estrada (ARQUITETURA §2.3). `place` é a área em que o encontro acontece (o encontro tem de ser dela).
+# R5-14: um por trecho da estrada do cobre; os inimigos são os de sempre (lobo, saqueador).
+- id: cobre_trecho_a
+  perHour: 0.005
+  nightFactor: 2.0
+  encounters: [lobos_cobre_a, saqueadores_cobre_a]
+  place: cobre_trecho_a
+
+- id: cobre_trecho_b
+  perHour: 0.005
+  nightFactor: 2.0
+  encounters: [lobos_cobre_b, saqueadores_cobre_b]
+  place: cobre_trecho_b

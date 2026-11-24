@@ -1,7 +1,0 @@
-# PROVISÓRIO R1: some no R5. Lugar de teste (R1-09): ninguém o conhece; o console `viajar` o revela.
-- id: estrada_do_cobre_teste
-  name: Estrada do Cobre (teste)
-  region: ferrugem_interior
-  mapPos: [0.9, 0.3]
-  comarca: pedra_mansa
-  known: debug   # só o console revela (fora da regra das duas fontes)

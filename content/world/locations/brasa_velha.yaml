@@ -3,6 +3,6 @@
 - id: brasa_velha
   name: Brasa-Velha
   region: ferrugem_interior
-  mapPos: [0.60, 0.25]
+  mapPos: [0.95, 0.23]
   comarca: pedra_mansa
   known: debug   # só o console revela

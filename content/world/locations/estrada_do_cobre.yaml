@@ -1,0 +1,8 @@
+# R5-14: a estrada do cobre entre o Posto e o vau, e entre o vau e Brasa-Velha (os dois trechos).
+# `known: debug` até o conteúdo dar ao jogador dois fatos que o revelem (regra das duas fontes).
+- id: estrada_do_cobre
+  name: Estrada do Cobre
+  region: ferrugem_interior
+  mapPos: [0.84, 0.28]
+  comarca: pedra_mansa
+  known: debug   # só o console revela

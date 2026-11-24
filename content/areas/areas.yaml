@@ -94,18 +94,45 @@
   wakeAt: estrada/beira_estrada
   finder: comerciante_posto
 
-# PROVISÓRIO R1: some no R5. Trecho de estrada de teste, onde termina a rota `estrada_de_teste`.
-- id: trecho_estrada
-  name: Um trecho de estrada (teste)
-  place: Estrada do Cobre (teste)
-  location: estrada_do_cobre_teste
-  map: trecho_estrada.tmj
-  mapPos: [0.9, 0.3]
+# R5-14: a estrada do cobre (Posto -> trecho A -> o vau -> trecho B -> Brasa-Velha). Ao ar livre, com dia e noite.
+# Cada uma tem a saída de viagem `oeste` (para o Posto) e a `leste` (para Brasa-Velha); a rota é world/routes.yaml.
+- id: cobre_trecho_a
+  name: A estrada do cobre (descampado)
+  place: Estrada do Cobre
+  location: estrada_do_cobre
+  map: cobre_trecho_a.tmj
+  mapPos: [0.82, 0.29]
   music: musica.estrada
   ambience: amb.estrada
   exits:
-    - {spot: voltar, travel: true}
-    - {spot: seguir, travel: true}
+    - {spot: oeste, travel: true}
+    - {spot: leste, travel: true}
+
+- id: cobre_vau
+  name: O vau
+  place: O vau
+  location: vau_do_cobre
+  map: cobre_vau.tmj
+  mapPos: [0.86, 0.27]
+  music: musica.estrada
+  ambience: amb.estrada
+  exits:
+    - {spot: oeste, travel: true}
+    - {spot: leste, travel: true}
+    # a saída de mato que contorna o pedágio ("furar", R3-04): sai no trecho de lá, sem efeito por ora
+    - {spot: mato_pedagio, to: cobre_trecho_b, spawn: oeste}
+
+- id: cobre_trecho_b
+  name: A estrada do cobre (subida)
+  place: Estrada do Cobre
+  location: estrada_do_cobre
+  map: cobre_trecho_b.tmj
+  mapPos: [0.90, 0.25]
+  music: musica.estrada
+  ambience: amb.estrada
+  exits:
+    - {spot: oeste, travel: true}
+    - {spot: leste, travel: true}
 
 # A estrutura enterrada (PRD 6, gancho 03): abre-se no campo de Bento durante um trabalho (A3).
 - id: estrutura
@@ -122,13 +149,15 @@
     - {spot: escada, to: vila, spawn: buraco}
 
 # R2-06: a fatia de Brasa-Velha. Provisório até o R5/R6: lugar só de console (known: debug),
-# sem saída (chega-se com `area brasa_velha`), música e ambiente emprestados.
+# (a única saída é o portão da estrada do cobre; fora dela, chega-se com `area brasa_velha`), música e ambiente emprestados.
 - id: brasa_velha
   name: Brasa-Velha
   place: Brasa-Velha
   location: brasa_velha
   map: brasa_velha.tmj
-  mapPos: [0.60, 0.25]
+  mapPos: [0.95, 0.23]
   music: musica.estrada
   ambience: amb.vila
+  exits:
+    - {spot: portao, travel: true}   # R5-14: o portão oeste, onde a estrada do cobre chega
   wakeAt: brasa_velha/rua
