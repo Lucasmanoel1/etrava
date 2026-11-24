@@ -1,0 +1,212 @@
+# B1 — A rota de Torek (R6-03). Fatos da Rota na estrada do cobre e em Brasa-Velha.
+# Todos do Capítulo II. Nada aqui diz se Torek é bom ou mau, nem onde ele está.
+
+- id: rota_anuncio
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, estrada, torek]
+  versions:
+    - {id: base, text: "Um papel novo no Posto diz que a estrada do cobre agora tem guarda, em nome de Torek Vann."}
+    - {id: rumor, text: "Dizem que a estrada do cobre vai ter guarda paga por quem passa."}
+
+- id: rota_cobra_vau
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, estrada, vau]
+  versions:
+    - {id: base, text: "Os cobradores da Rota montaram mesa no vau e anotam quem passa."}
+    - {id: rumor, text: "Tem gente da Rota sentada no vau, de livro aberto."}
+    - {id: queixa, text: "Agora até atravessar o vau tem preço."}
+
+- id: rota_cobra_por_cabeca
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, estrada, vau]
+  versions:
+    - {id: base, text: "A Rota conta carroça por carroça e gente a pé por cabeça, e cobra pela soma."}
+
+- id: recibo_da_rota
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, recibo, torek]
+  versions:
+    - {id: base, text: "Quem paga a Rota leva um recibo com a conta escrita à mão e o nome de Torek Vann no alto."}
+    - {id: garran, text: "O recibo é a garantia: quem tem o papel não paga duas vezes."}
+
+- id: vicente_e_rui_cobram
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, vau, portao]
+  versions:
+    - {id: base, text: "Vicente cobra no portão e Rui conta no vau, os dois pela Rota."}
+
+- id: caravana_inteira_duas_vezes
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, caravana, sal]
+  versions:
+    - {id: base, text: "A caravana do sal chegou inteira duas vezes seguidas, sem perder um fardo."}
+    - {id: rede, text: "Duas viagens sem perda: a primeira vez que a carga da família chega toda."}
+
+- id: gente_paga_sem_xingar
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, vau]
+  versions:
+    - {id: base, text: "Em Brasa-Velha, quem passa pelo vau paga e segue, e ninguém discute na fila."}
+    - {id: ilda, text: "A fila do vau anda calada. Cobrador que não é xingado acaba pedindo mais."}
+
+- id: sal_mais_barato_com_a_rota
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, sal, preco]
+  versions:
+    - {id: base, text: "O sal custa um pouco menos no entreposto desde que a carga passa inteira."}
+
+- id: cobrador_espancou_carroceiro
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, vau]
+  versions:
+    - {id: base, text: "Um cobrador da Rota bateu num carroceiro na mesa do vau."}
+    - {id: carroceiro, text: "O carroceiro diz que já tinha o recibo no bolso quando o cobrador bateu."}
+    - {id: rui, text: "A discussão no vau passou da conta e o carroceiro levou pancada."}
+
+- id: desertores_no_portao
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, portao]
+  versions:
+    - {id: base, text: "Homens em restos de farda apareceram no portão de Brasa-Velha com faca na mão."}
+    - {id: rumor, text: "Gente armada rondou o portão de Brasa-Velha ao entardecer."}
+
+- id: portao_segurou
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, portao]
+  versions:
+    - {id: base, text: "O portão de Brasa-Velha não cedeu aos homens armados."}
+
+- id: garran_vigia_o_portao
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, garran, portao]
+  versions:
+    - {id: base, text: "Ao entardecer, Garran deixa a mesa da Rota e fica de vigia no portão."}
+
+- id: garran_tira_da_conta
+  layer: V1
+  truth: unknown
+  spread: local
+  chapter: cap2
+  tags: [rota, garran, conta]
+  versions:
+    - {id: base, text: "Dizem que Garran tira a parte dele antes de fechar a conta da Rota."}
+    - {id: abdon, text: "Abdon acusa Garran de anotar menos do que recebe e guardar a diferença."}
+    - {id: garran, text: "Garran nega e responde com número: tudo o que entrou está no livro."}
+
+- id: caderno_garran_tem_nomes
+  layer: V1
+  truth: unknown
+  spread: none
+  chapter: cap2
+  tags: [rota, garran, conta]
+  versions:
+    - {id: base, text: "O caderno de Garran lista pagantes e valores, e duas colunas que não batem."}
+
+- id: assembleia_marcada
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, assembleia]
+  versions:
+    - {id: base, text: "Os três mestres dos fornos chamaram Brasa-Velha ao pátio para decidir o que fazer da Rota."}
+    - {id: rumor, text: "Dizem que haverá assembleia no pátio, e que a Rota é o assunto."}
+
+- id: assembleia_aceitou_pagar
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, assembleia]
+  versions:
+    - {id: base, text: "Na assembleia do pátio, Brasa-Velha aceitou pagar a Rota."}
+
+- id: rota_fica_no_vau
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, vau]
+  versions:
+    - {id: base, text: "A mesa da Rota ficou no vau, e o pagamento agora é coisa de todo mês."}
+
+- id: cidade_guarda_trecho
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vau]
+  versions:
+    - {id: base, text: "Brasa-Velha passou a guardar o próprio trecho da estrada, com gente do forno no vau."}
+
+- id: rota_saiu_de_brasa_velha
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vau]
+  versions:
+    - {id: base, text: "A Rota recolheu a mesa do vau e foi embora de Brasa-Velha."}
+
+- id: garran_ficou_uma_noite
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, garran]
+  versions:
+    - {id: base, text: "Garran foi o último da Rota a deixar Brasa-Velha, uma noite depois dos outros."}
+
+- id: rota_tem_portao
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, portao]
+  versions:
+    - {id: base, text: "A Rota tomou o portão de Brasa-Velha, e quem entra passa pela guarda dela."}
+
+- id: juna_deixou_mesa
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rota, juna, forno]
+  versions:
+    - {id: base, text: "Juna Calder não senta mais à mesa dos mestres."}

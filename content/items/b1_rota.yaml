@@ -1,0 +1,38 @@
+# B1 — A rota de Torek (R6-03): documentos.
+
+- id: papel_rota
+  name: Papel da Rota
+  description: "Folha pregada com quatro pregos; um deles já enferrujou."
+  category: documento
+  tags: [rota]
+  weight: 0.05
+  value: 0
+  text: "A ESTRADA DO COBRE TEM GUARDA. Do Posto ao portão de Brasa-Velha, quem passa paga a Rota, e a Rota responde pela carga e pelo caminho. Carroça, tanto. Pessoa a pé, tanto. Recibo em toda cobrança. — T. Vann"
+  use:
+    - {learn: {who: player, fact: rota_anuncio, certainty: read}}
+    - {setFlag: leu_papel_rota}
+
+- id: recibo_rota
+  name: Recibo da Rota
+  description: "Meia folha, letra miúda e certa, com um carimbo de cera torto."
+  category: documento
+  tags: [rota]
+  icon: icone.recibo_rota
+  weight: 0.05
+  value: 0
+  text: "RECIBO. Passagem pelo vau, uma pessoa a pé, paga. Anotado no livro. Quem apresenta este papel não paga de novo no mesmo dia. — A Rota, por T. Vann"
+  use:
+    - {learn: {who: player, fact: recibo_da_rota, certainty: read}}
+    - {setFlag: leu_recibo_rota}
+
+- id: caderno_garran
+  name: Caderno de Garran
+  description: "Capa de couro rachado, cantos arredondados de tanto bolso."
+  category: documento
+  tags: [rota, garran]
+  weight: 0.2
+  value: 0
+  text: "Duas colunas por página: o que entrou e o que foi pro livro. Quase sempre iguais. Em quatro dias do último mês, não: a primeira é maior, e ao lado dela há uma marca pequena que se repete, como um risco de quem conta de cabeça."
+  use:
+    - {learn: {who: player, fact: caderno_garran_tem_nomes, certainty: read}}
+    - {setFlag: achou_caderno_garran}

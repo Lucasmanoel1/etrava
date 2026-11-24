@@ -1,0 +1,12 @@
+# B1 (R6-03): os desertores no portão de Brasa-Velha. Só dispara pelo efeito `encounter` do arco b1_rota
+# (`when` com flag que ninguém acende: o sorteio comum nunca o escolhe). O inimigo `desertor` vem do R6-06.
+
+- id: desertores_portao
+  area: brasa_velha
+  at: [portao]
+  enemies:
+    - {enemy: desertor, qty: 3}
+  when: {flag: so_pelo_arco_b1}
+  chance: 1
+  cooldown: 0
+  once: true
