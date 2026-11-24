@@ -65,7 +65,7 @@ class CartaTest {
                 StandardOpenOption.APPEND);
         Files.copy(rota.resolve("world/routes/caravana.yaml"), copia.resolve("world/routes/caravana.yaml"));
         Files.copy(carta.resolve(caravana), copia.resolve("world/caravans/carta.yaml"));
-        Files.writeString(copia.resolve("items.yaml"), Files.readString(carta.resolve("item.yaml")), StandardOpenOption.APPEND);
+        // o item carta_cap1 agora existe no conteúdo real (R6-01): não se acrescenta mais aqui
         for (String m : List.of("zz_carta_1", "zz_carta_2")) {
             Files.writeString(copia.resolve("npcs/" + m + ".yaml"), """
                     id: %s

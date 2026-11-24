@@ -112,8 +112,10 @@ class CapituloTest {
         assertEquals(30, cap2.season().path("everyDays").asInt());
         assertNotNull(real.epilogue(ChapterDef.CAP1));
         assertNull(real.epilogue(ChapterDef.CAP2));
-        assertTrue(real.epilogue(ChapterDef.CAP1).fragments().stream().allMatch(f -> f.letter() == null),
-                "o conteúdo do Cap. I ainda não tem letter: (R6)");
+        var fragmentos = real.epilogue(ChapterDef.CAP1).fragments();
+        assertTrue(fragmentos.stream().noneMatch(f -> f.letter() != null)
+                        || fragmentos.stream().allMatch(f -> f.letter() != null),
+                "se algum fragmento tem letter:, todos têm (R6-14 enche)");
     }
 
     @Test

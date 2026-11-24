@@ -82,4 +82,24 @@ class ValidadorMundoTest {
         tem("arcs/motor.yaml", "'torek' tem diálogo ('d_torek')");
         tem("dialogues/d_torek.yaml", "nó 'oi': 'torek' fala, mas é presença do arco 'motor'");
     }
+
+    @Test
+    void et07_camadaConferidaContraOCapituloDoFato() {
+        tem("dialogues/d_bento.yaml", "fato 'f_cap1_v2' é de camada V2 e não pode chegar ao jogador no Capítulo I");
+        tem("dialogues/d_bento.yaml", "fato 'f_cap2_v2_sem_pista' é de camada V2 e não pode chegar ao jogador no Capítulo 'cap2'");
+        tem("dialogues/d_bento.yaml", "fato 'f_cap2_v2_verificado' é de camada V2 e só pode aparecer como indício");
+        tem("dialogues/d_bento.yaml", "fato 'f_cap_fantasma' é do capítulo 'cap9', que não existe em chapters.yaml");
+        assertFalse(todos.contains("fato 'f_cap2_v1'"), "V1 verified do cap2 passa:\n" + todos);
+        assertFalse(todos.contains("fato 'f_cap2_v2_pista'"), "V2 com hint do cap2 passa:\n" + todos);
+    }
+
+    @Test
+    void et15_arcoNaoExigeLuta() throws Exception {
+        List<String> erros = ContentValidator.validate(
+                Path.of(ValidadorMundoTest.class.getResource("/quebrado_combate").toURI()));
+        assertTrue(erros.stream().anyMatch(e -> e.startsWith("arcs/briga.yaml")
+                && e.contains("'so_na_briga': o desfecho 'paz' só se alcança vencendo um combate")),
+                "arco cujo único desfecho depende de abatidos.* reprova:\n" + String.join("\n", erros));
+        assertFalse(String.join("\n", erros).contains("'briga_opcional'"), "lutar pode ser um caminho");
+    }
 }

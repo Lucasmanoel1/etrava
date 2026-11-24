@@ -57,10 +57,6 @@ final class NarrativeValidator {
     private final Map<String, Set<String>> requiredBy = new LinkedHashMap<>();
     /** O epílogo só descreve o que houve: o que ele consulta não é ramificação a destravar. */
     private boolean trackRequirements = true;
-    /** Camada mais funda que o caderno do jogador alcança no Capítulo I (chapters.yaml, ARQUITETURA §4.1). */
-    private final int maxLayerChapter1;
-    /** O Capítulo I aceita V1 como {@code verified}? (Só se chapters.yaml disser {@code v1: verified}.) */
-    private final boolean v1VerifiedChapter1;
     /** NPC de presença (arco com {@code presence}) → arco que o declara. */
     private final Map<String, String> presencas = new LinkedHashMap<>();
 
@@ -68,22 +64,12 @@ final class NarrativeValidator {
         this.db = db;
         this.errors = errors;
         this.warnings = warnings;
-        etrava.sim.content.ChapterDef cap1 = db.chapters().get(etrava.sim.content.ChapterDef.CAP1);
-        int max = DEFAULT_MAX_LAYER_CHAPTER_1;
-        boolean verified = false;
-        if (cap1 != null && cap1.layers() != null) {
-            if (cap1.layers().hasNonNull("max")) {
-                max = FactDef.LAYERS.indexOf(cap1.layers().get("max").asText());
-                if (max < 0) {
-                    errors.add("chapters.yaml: capítulo 'cap1': camada máxima inválida '"
-                            + cap1.layers().get("max").asText() + "' (use V0 a V3)");
-                    max = DEFAULT_MAX_LAYER_CHAPTER_1;
-                }
-            }
-            verified = "verified".equals(cap1.layers().path("v1").asText());
+        for (etrava.sim.content.ChapterDef cap : db.chapters().values()) {
+            if (cap.layers() != null && cap.layers().hasNonNull("max")
+                    && FactDef.LAYERS.indexOf(cap.layers().get("max").asText()) < 0)
+                errors.add("chapters.yaml: capítulo '" + cap.id() + "': camada máxima inválida '"
+                        + cap.layers().get("max").asText() + "' (use V0 a V3)");
         }
-        this.maxLayerChapter1 = max;
-        this.v1VerifiedChapter1 = verified;
         for (ArcDef a : db.arcs().values())
             if (a.presence() != null) for (String id : a.presence().idList()) presencas.putIfAbsent(id, a.id());
     }
@@ -484,10 +470,31 @@ final class NarrativeValidator {
     /** O jogador não pode receber V2/V3 no Capítulo I, nem V1 como coisa certa (PRD 8.2). */
     private void layer(String where, String factId, String certainty) {
         FactDef f = db.facts().get(factId);
-        if (f.layerIndex() > maxLayerChapter1)
+        etrava.sim.content.ChapterDef cap = db.chapters().get(f.chapter());
+        if (cap == null) {
+            if (!f.chapter().equals(etrava.sim.content.ChapterDef.CAP1)) {
+                errors.add(where + ": fato '" + factId + "' é do capítulo '" + f.chapter()
+                        + "', que não existe em chapters.yaml");
+                return;
+            }
+        }
+        int max = DEFAULT_MAX_LAYER_CHAPTER_1;
+        boolean v1Verified = false, v2Hint = false;
+        if (cap != null && cap.layers() != null) {
+            if (cap.layers().hasNonNull("max")) {
+                int m = FactDef.LAYERS.indexOf(cap.layers().get("max").asText());
+                if (m >= 0) max = m;
+            }
+            v1Verified = "verified".equals(cap.layers().path("v1").asText());
+            v2Hint = "hint".equals(cap.layers().path("v2").asText());
+        }
+        boolean v2Pista = f.layerIndex() == 2 && v2Hint && f.versionList().stream().anyMatch(FactDef.Version::hint);
+        if (f.layerIndex() > max && !v2Pista)
             errors.add(where + ": fato '" + factId + "' é de camada " + f.layer()
-                    + " e não pode chegar ao jogador no Capítulo I");
-        else if (f.layerIndex() == 1 && certainty.equals("verified") && !v1VerifiedChapter1)
+                    + " e não pode chegar ao jogador no Capítulo " + (f.chapter().equals(etrava.sim.content.ChapterDef.CAP1) ? "I" : "'" + f.chapter() + "'"));
+        else if (f.layerIndex() == 2 && v2Pista && certainty.equals("verified"))
+            errors.add(where + ": fato '" + factId + "' é de camada V2 e só pode aparecer como indício, nunca como 'verified'");
+        else if (f.layerIndex() == 1 && certainty.equals("verified") && !v1Verified)
             errors.add(where + ": fato '" + factId + "' é de camada V1 e só pode aparecer como pista, nunca como 'verified'");
     }
 

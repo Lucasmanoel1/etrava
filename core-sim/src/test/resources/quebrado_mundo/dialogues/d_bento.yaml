@@ -10,3 +10,10 @@ nodes:
       - {learn: {who: player, fact: f_vilarejo, certainty: claim}}
       # Regra 7: fato V1 com o capítulo I limitado a V0.
       - {learn: {who: player, fact: f_pista_errada, certainty: claim}}
+      # R6-01 / ET-07: camada conferida contra o capítulo do fato.
+      - {learn: {who: player, fact: f_cap1_v2, certainty: claim}}
+      - {learn: {who: player, fact: f_cap2_v1, certainty: verified}}
+      - {learn: {who: player, fact: f_cap2_v2_pista, certainty: claim}}
+      - {learn: {who: player, fact: f_cap2_v2_sem_pista, certainty: claim}}
+      - {learn: {who: player, fact: f_cap2_v2_verificado, certainty: verified}}
+      - {learn: {who: player, fact: f_cap_fantasma, certainty: claim}}
