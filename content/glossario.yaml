@@ -11,6 +11,14 @@ lugares:
   - {nome: Cantões do Sal, tipo: potência (o Posto, Ibbo, Vessa), fonte: lore}
   - {nome: Vau-Seco, tipo: posto de passagem no registro de Avel, fonte: M7 (provisório)}
 
+  # 0.2 — Brasa-Velha e a estrada (NARRATIVA §7, R6)
+  - {nome: Brasa-Velha, tipo: cidade dentro de uma fundição morta (0.2), fonte: NARRATIVA (provisório)}
+  - {nome: a Velha, tipo: a chaminé morta de Brasa-Velha, fonte: NARRATIVA (provisório)}
+  - {nome: O Cadinho, tipo: a hospedaria de Ilda, fonte: NARRATIVA (provisório)}
+  - {nome: estrada do cobre, tipo: estrada do Posto a Brasa-Velha, fonte: NARRATIVA (provisório)}
+  - {nome: o vau, tipo: a meio caminho; a ponte caída, fonte: NARRATIVA (provisório)}
+  - {nome: pátio da escória, tipo: o mercado de Brasa-Velha, fonte: NARRATIVA (provisório)}
+  - {nome: Fornal, tipo: cidade de Caldris (0.3), fonte: lore}
 pessoas:
   - {nome: Nalia, tipo: filha do moleiro, fonte: lore}
   - {nome: Avel, tipo: o "tio", dono da oficina, fonte: lore}
@@ -46,3 +54,23 @@ pessoas:
   - {nome: Tobiel, tipo: um velho enterrado no ano do granizo (livro de enterros), fonte: M7}
   - {nome: Ivo, tipo: um nome na lista de Oren (casa de máquinas de Mir), fonte: M7}
   - {nome: Trovão, tipo: o nome que Pipo queria para o cachorro, fonte: M7}
+  # 0.2 — Brasa-Velha e a estrada (NARRATIVA §7, R6)
+  - {nome: Juna Calder, tipo: mestra dos fornos, fonte: NARRATIVA (provisório)}
+  - {nome: Garran, tipo: "o Meia-Conta", chefe dos cobradores da Rota, fonte: NARRATIVA (provisório)}
+  - {nome: Mina, tipo: fundidora; uma das quatro da carroça, fonte: NARRATIVA (provisório)}
+  - {nome: Belmiro, tipo: o prático de Brasa-Velha, fonte: NARRATIVA (provisório)}
+  - {nome: Rede Saran, tipo: caravaneira dos Cantões, prima de Ibbo, fonte: NARRATIVA (provisório)}
+  - {nome: Ilda, tipo: dona do Cadinho, fonte: NARRATIVA (provisório)}
+  - {nome: Teodoro, tipo: "Teo das Contas", vende funerais para gente viva, fonte: NARRATIVA (provisório)}
+  - {nome: Quirino, tipo: vende mapas, fonte: NARRATIVA (provisório)}
+  - {nome: Dalva, tipo: ferreira do segundo turno, fonte: NARRATIVA (provisório)}
+  - {nome: Abdon, tipo: mestre dos fornos, fonte: NARRATIVA (provisório)}
+  - {nome: Silvana, tipo: mestra dos fornos, fonte: NARRATIVA (provisório)}
+  - {nome: Tisa, tipo: carregadora; sal sem selo, fonte: NARRATIVA (provisório)}
+  - {nome: Vicente, tipo: cobrador da Rota, fonte: NARRATIVA (provisório)}
+  - {nome: Rui, tipo: cobrador da Rota, fonte: NARRATIVA (provisório)}
+  - {nome: Nonô, tipo: menino do forno, fonte: NARRATIVA (provisório)}
+  - {nome: Caolho, tipo: o cão da fundição, fonte: NARRATIVA (provisório)}
+  - {nome: Tavo, tipo: o fundidor (morto) que criou Mina, fonte: R6 D-164 (provisório)}
+  - {nome: Ezequiel, tipo: morto do forno, só citado, fonte: R6 D-164 (provisório)}
+  - {nome: Ramil, tipo: só o primeiro nome, dito por quem não gosta dele (B3), fonte: lore}
