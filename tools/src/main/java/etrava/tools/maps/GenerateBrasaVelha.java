@@ -126,9 +126,6 @@ public final class GenerateBrasaVelha {
 
         // ---- pontos
         m.spot("forno", 18.5, 15.9);
-        m.spot("cadinho_porta", 7.0, 14.7);
-        m.spot("entreposto_porta", 29.5, 14.7);
-        m.spot("pratico_porta", 28.5, 24.3);
         m.spot("velha", 35.0, 6.5);
         m.spot("rua", 36.0, 17.0);
         m.spawn("chegada", 22.0, 28.0);
@@ -215,12 +212,59 @@ public final class GenerateBrasaVelha {
         reservas.add(new Caixa(7.9, 66.0, 12.1, 70.0));   // o vão e a boca da rua
     }
 
+    /** As ruas que nada pode tapar (o chão delas é só escória batida). */
+    private void ruas() {
+        reservas.add(new Caixa(44, 15.6, 93, 18.6));      // a rua leste, continuação da rua da fatia
+        reservas.add(new Caixa(44, 27.6, 93, 30.6));      // a rua do meio
+        reservas.add(new Caixa(44.4, 18.6, 46.8, 38));    // a travessa que liga as duas e desce ao pátio
+        reservas.add(new Caixa(40, 36.2, 46.8, 39));      // a boca do pátio, a leste
+        reservas.add(new Caixa(8.2, 36, 11.8, 69));       // a rua do portão, que sobe ao pátio
+    }
+
+    /** Casa de morador: a porta ao sul, o ponto casa_N_porta diante dela. */
+    private void casa(MapBuilder m, int n, double cx, double cy) {
+        if (n > 2) estrutura(m, "bv_casa_tijolo", cx, cy);
+        porta(m, "casa_" + n, cx, cy + 3.0, false);
+    }
+
+    private void construcoes(MapBuilder m) {
+        // o pátio da escória: tijolo entre a fatia e a rua do portão
+        m.rect(8, 33, 40, 44, LAJOTA);
+        // a casa dos fornos e as casas e fornos mortos da faixa norte (leste da fatia)
+        estrutura(m, "bv_casa_fornos", 55.5, 10.5);
+        porta(m, "casa_fornos", 55.5, 14.0, true);
+        m.rect(52, 14, 60, 17, LAJOTA);
+        estrutura(m, "bv_forno_morto", 47.5, 9.5);
+        estrutura(m, "bv_forno_morto", 68.0, 10.0);
+        estrutura(m, "bv_forno_morto", 84.0, 10.0);
+        casa(m, 9, 77.0, 10.5);
+        casa(m, 10, 91.0, 10.5);
+        // fileira de casas ao sul da rua leste
+        double[] fileira = {50, 57, 64, 71, 78, 85};
+        for (int i = 0; i < fileira.length; i++) casa(m, 3 + i, fileira[i], 22.0);
+        // os fornos mortos ao sul da rua do meio; o sete é um deles, sem destaque
+        double[] fornos = {52, 60, 68, 76, 84, 90.6};
+        for (double x : fornos) estrutura(m, x == 68 ? "bv_forno_morto_sete" : "bv_forno_morto", x, 34.5);
+        estrutura(m, "bv_forno_morto", 60.0, 46.0);
+        // o sudoeste: a rua do portão, a casa da Rota e mais casas
+        estrutura(m, "bv_casa_rota", 16.2, 62.0);
+        porta(m, "rota", 16.2, 64.5, true);
+        m.rect(13, 64, 20, 69, LAJOTA);
+        casa(m, 11, 5.2, 47.0); casa(m, 12, 5.2, 56.0); casa(m, 13, 16.5, 51.0); casa(m, 14, 23.5, 52.0);
+    }
+
     private MapBuilder cidade() {
         MapBuilder m = new MapBuilder(96, 72, TERRA); // TERRA vira tile.escoria na gravação
         m.border();
         fatia(m);
         estrito = true;
         casca(m);
+        ruas();
+        porta(m, "cadinho", 7.0, 14.0, true);
+        porta(m, "entreposto", 29.5, 14.0, true);
+        porta(m, "pratico", 28.5, 23.6, true);
+        casa(m, 1, 15.5, 21.5); casa(m, 2, 22.0, 21.5);
+        construcoes(m);
         // pontos do portão (R5-14): a saída de viagem passa pelo vão
         m.spot("portao", 10.0, 70.0);
         m.spawn("portao", 10.0, 67.2);
