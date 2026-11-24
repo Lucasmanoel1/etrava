@@ -828,7 +828,7 @@ public final class ComandosDeConsole {
      */
     static final class ViagemDeFumaca implements Rotina {
         private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(etrava.client.EtravaGame.class);
-        private static final float LIMITE = 8f;
+        private static final float LIMITE = 30f; // a rota real tem 12 h e quatro pernas (R5-14)
         static final String DESTINO = "brasa_velha", VOLTA = "posto_encruzilhada";
         private final Contexto ctx;
         private final String origem;
@@ -836,6 +836,8 @@ public final class ComandosDeConsole {
         private int fase;
         private float tempo;
         private int falhas;
+        private int retomadas;
+        private float ultimaRetomada;
 
         ViagemDeFumaca(Contexto ctx) {
             this.ctx = ctx;
@@ -871,8 +873,14 @@ public final class ComandosDeConsole {
                         ctx.sim.submit(new Command.Travel(VOLTA, etrava.sim.travel.Viagem.A_PE));
                         fase = 2;
                         tempo = 0;
+                    } else if (ctx.sim.stateWorld().journey != null && v.dialogue() == null && tempo - ultimaRetomada > 1.5f
+                            && retomadas < 6) {
+                        // a viagem parou no caminho (emboscada resolvida, parada): segue, como o jogador faria
+                        retomadas++;
+                        ultimaRetomada = tempo;
+                        ctx.sim.submit(new Command.Travel(DESTINO, etrava.sim.travel.Viagem.A_PE));
                     } else if (tempo > LIMITE) {
-                        falhar("ida", "não chegou a Brasa-Velha em " + LIMITE + " s (estava em " + v.areaId() + ")");
+                        falhar("ida", "não chegou a Brasa-Velha em " + LIMITE + " s (estava em " + v.areaId() + ", jornada " + ctx.sim.stateWorld().journey + ", hora " + v.clock().tick() + ")");
                         fase = 3;
                     }
                 }
