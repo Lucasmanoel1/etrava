@@ -9,6 +9,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 /**
  * Gera o mapa da fatia de Brasa-Velha (R2-06): um quarteirão de 44 x 32 m, ruas estreitas de escória com calçadas
@@ -29,7 +31,7 @@ public final class GenerateBrasaVelha {
 
     public static void main(String[] args) throws IOException {
         Path saida = Path.of(args.length > 0 ? args[0] : "content/areas/brasa_velha.tmj");
-        MapBuilder m = new GenerateBrasaVelha().quarteirao();
+        MapBuilder m = new GenerateBrasaVelha().cidade();
         m.write(saida);
         renomearTerrenos(saida);
     }
@@ -59,9 +61,8 @@ public final class GenerateBrasaVelha {
         coisa(m, planta, x - 0.4, y + 1.2);
     }
 
-    private MapBuilder quarteirao() {
-        MapBuilder m = new MapBuilder(44, 32, TERRA); // TERRA vira tile.escoria na gravação
-        m.border();
+    /** O quarteirão do R2 (44 x 32 m, canto noroeste da cidade): as coordenadas não mudam. */
+    private void fatia(MapBuilder m) {
         // Brasa-Velha cresceu dentro da casca de uma fundição morta: tudo apertado, vielas de 1,5 a 2,5 m,
         // frentes coladas numa rua estreita e torta. Portas ao sul (o sprite não gira): a fileira A dá para
         // a rua; a B, colada nas costas da fileira A, dá para o pátio da escória (o mercado), ao sul.
@@ -86,16 +87,10 @@ public final class GenerateBrasaVelha {
         predio(m, "bv_casa_tijolo", 22.0, 21.5, 5, 6);
         predio(m, "bv_casa_pratico", 28.5, 21.0, 5, 5);
 
-        // ---- a casca da fundição: paredes altas ao norte e a oeste, entulho onde caíram
-        // (PROVISÓRIO: não há prop de parede sem enxaimel; a casca definitiva é do R5)
-        for (int x = 2; x < 42; x++) m.prop("parede_x_lisa", x + 0.5, 1.4);
-        for (int y = 2; y < 30; y++) m.prop("parede_y_lisa", 1.4, y + 0.5);
+        // entulho onde a casca da fundição velha caiu (a casca e a paliçada, agora, são de casca(): R5-13)
         for (double[] e : new double[][] {{5.0, 3.2}, {12.0, 3.4}, {22.0, 3.2}, {31.0, 3.6}, {3.2, 9.0},
                 {3.2, 15.5}, {3.2, 23.5}})
             coisa(m, "entulho", e[0], e[1]);
-        // paliçada de trilho ao sul e a leste (objeto simples reaproveitado; a definitiva é do R5)
-        for (int x = 3; x < 42; x++) coisa(m, "cerca_x", x + 0.5, 30.4);
-        for (int y = 22; y < 30; y++) coisa(m, "cerca_y", 42.4, y + 0.5);
 
         // ---- o pátio da escória (o mercado): barracas agrupadas e montes virando jardim
         barraca(m, 5.5, 20.8); barraca(m, 9.5, 20.4);
@@ -137,10 +132,98 @@ public final class GenerateBrasaVelha {
         m.spot("velha", 35.0, 6.5);
         m.spot("rua", 36.0, 17.0);
         m.spawn("chegada", 22.0, 28.0);
-        // R5-14: o portão oeste, onde a estrada do cobre chega (saída de viagem em areas.yaml). Provisório: o
-        // mapa da cidade inteira (outro cartão) move isto. O ponto fica na rua, diante da muralha.
-        m.spot("portao", 2.6, 17.2);
-        m.spawn("portao", 3.8, 17.2);
+
+    }
+
+    // ---- R5-13: a cidade inteira (96 x 72 m) em volta da fatia ----
+
+    /** Pegadas {largura, profundidade, bloqueia} das construções e dos objetos novos (content/props/ferrugem_cidade.yaml). */
+    private static final Map<String, double[]> PEGADA = Map.ofEntries(
+            Map.entry("bv_casa_tijolo", new double[] {5, 6, 1}), Map.entry("bv_casa_rota", new double[] {6, 5, 1}),
+            Map.entry("bv_casa_fornos", new double[] {9, 7, 1}), Map.entry("bv_forno_morto", new double[] {6, 5, 1}),
+            Map.entry("bv_forno_morto_sete", new double[] {6, 5, 1}),
+            Map.entry("bv_casca_parede", new double[] {4, 0.8, 1}), Map.entry("bv_casca_parede_y", new double[] {0.8, 4, 1}),
+            Map.entry("bv_palicada", new double[] {4, 0.6, 1}), Map.entry("bv_palicada_y", new double[] {0.6, 4, 1}),
+            Map.entry("bv_palicada_canto", new double[] {1, 1, 1}),
+            Map.entry("bv_carrinho_escoria", new double[] {1.4, 0.7, 1}), Map.entry("bv_monte_escoria", new double[] {1.6, 1.4, 1}),
+            Map.entry("bv_pilha_carvao", new double[] {1.2, 1.0, 1}), Map.entry("bv_cesto_carvao", new double[] {0.6, 0.6, 0}),
+            Map.entry("bv_lingoteira", new double[] {1.0, 0.5, 0}), Map.entry("bv_lingotes", new double[] {1.0, 0.5, 0}),
+            Map.entry("bv_bigorna_rua", new double[] {0.8, 0.8, 1}), Map.entry("bv_tina_tempera", new double[] {1, 1, 1}),
+            Map.entry("bv_fole", new double[] {1.4, 0.7, 1}), Map.entry("bv_trilho_solto", new double[] {1.6, 0.5, 0}),
+            Map.entry("bv_quadro_turnos", new double[] {1.2, 0.3, 1}), Map.entry("bv_banca_escoria", new double[] {2.4, 1.2, 1}),
+            Map.entry("feno", new double[] {1.2, 1.2, 1}), Map.entry("arvore_morta", new double[] {1.2, 1.2, 1}),
+            Map.entry("entulho", new double[] {1.2, 1.2, 1}), Map.entry("pedras", new double[] {1.2, 1.2, 1}));
+
+    /** Caixas que nada deve cobrir: as portas, as ruas, o vão do portão. */
+    private final List<Caixa> reservas = new ArrayList<>();
+    private boolean estrito = false;
+    private int pulados = 0;
+
+    private static boolean cruza(Caixa a, Caixa b) {
+        return a.x0() < b.x1() && a.x1() > b.x0() && a.y0() < b.y1() && a.y1() > b.y0();
+    }
+
+    private static Caixa caixa(String id, double x, double y) {
+        double[] f = PEGADA.get(id);
+        return new Caixa(x - f[0] / 2, y - f[1] / 2, x + f[0] / 2, y + f[1] / 2);
+    }
+
+    /** Construção ou trecho de muro: não pode ficar sobre nada; se ficar, o gerador para e diz onde. */
+    private void estrutura(MapBuilder m, String id, double x, double y) {
+        Caixa c = caixa(id, x, y);
+        for (Caixa o : ocupado)
+            if (cruza(c, o)) throw new IllegalStateException(id + " em " + x + "," + y + " cruza uma pegada " + o);
+        for (Caixa r : reservas)
+            if (cruza(c, r)) throw new IllegalStateException(id + " em " + x + "," + y + " tapa uma reserva " + r);
+        m.prop(id, x, y);
+        ocupado.add(c);
+    }
+
+    /** Objeto de enfeite: se não couber (porta, rua ou outra pegada), é pulado e contado. */
+    private boolean objeto(MapBuilder m, String id, double x, double y) {
+        Caixa c = caixa(id, x, y);
+        for (Caixa o : ocupado) if (cruza(c, o)) { pulados++; return false; }
+        for (Caixa r : reservas) if (cruza(c, r)) { pulados++; return false; }
+        m.prop(id, x, y);
+        if (PEGADA.get(id)[2] > 0) ocupado.add(c);
+        return true;
+    }
+
+    /** A porta de uma construção de face sul: o ponto "_porta" a 0,7 m, a faixa livre diante dela e, se leva a um interior, o spawn. */
+    private void porta(MapBuilder m, String nome, double cx, double faceY, boolean interior) {
+        m.spot(nome + "_porta", cx, faceY + 0.7);
+        reservas.add(new Caixa(cx - 1.5, faceY, cx + 1.5, faceY + 2.8));
+        if (interior) m.spawn(nome + "_porta", cx, faceY + 1.9);
+    }
+
+    private void casca(MapBuilder m) {
+        for (double x = 4; x <= 92; x += 4) estrutura(m, "bv_casca_parede", x, 1.4);       // norte
+        for (double y = 4; y <= 68; y += 4) estrutura(m, "bv_casca_parede_y", 94.6, y);    // leste
+        for (double y = 4; y <= 68; y += 4) estrutura(m, "bv_palicada_y", 1.3, y);         // oeste
+        // sul: a paliçada com o vão do portão em x 7..13
+        estrutura(m, "bv_palicada", 3.0, 70.4);
+        for (double x : new double[] {5.5, 6.5, 13.5, 14.5, 91.5, 92.5, 93.5}) estrutura(m, "bv_palicada_canto", x, 70.4);
+        for (double x = 17; x <= 89; x += 4) estrutura(m, "bv_palicada", x, 70.4);
+        estrutura(m, "bv_palicada_canto", 94.6, 70.55);
+        // o portão: bloqueia só os dois pilares (0,9 x 1,2 m, centros a +-2,55 m do centro do prop)
+        m.prop("bv_portao", 10.0, 70.4);
+        for (double dx : new double[] {-2.55, 2.55}) {
+            ocupado.add(new Caixa(10 + dx - 0.45, 70.4 - 0.6, 10 + dx + 0.45, 70.4 + 0.6));
+            for (int tx = (int) Math.floor(10 + dx - 0.45); tx <= (int) Math.floor(10 + dx + 0.449); tx++)
+                for (int ty = (int) Math.floor(70.4 - 0.6); ty <= (int) Math.floor(70.4 + 0.599); ty++) m.block(tx, ty);
+        }
+        reservas.add(new Caixa(7.9, 66.0, 12.1, 70.0));   // o vão e a boca da rua
+    }
+
+    private MapBuilder cidade() {
+        MapBuilder m = new MapBuilder(96, 72, TERRA); // TERRA vira tile.escoria na gravação
+        m.border();
+        fatia(m);
+        estrito = true;
+        casca(m);
+        // pontos do portão (R5-14): a saída de viagem passa pelo vão
+        m.spot("portao", 10.0, 70.0);
+        m.spawn("portao", 10.0, 67.2);
 
         // conferência: nenhum ponto dentro de uma pegada nem fora do mapa jogável
         for (double[] p : m.marked) {
@@ -149,9 +232,9 @@ public final class GenerateBrasaVelha {
             if (p[0] < 1 || p[1] < 1 || p[0] > m.w - 1 || p[1] > m.h - 1)
                 throw new IllegalStateException("ponto fora do mapa: " + p[0] + "," + p[1]);
         }
+        System.out.println("objetos de enfeite pulados por falta de lugar: " + pulados);
         return m;
     }
-
     private static void renomearTerrenos(Path arquivo) throws IOException {
         ObjectMapper json = new ObjectMapper();
         JsonNode raiz = json.readTree(arquivo.toFile());
