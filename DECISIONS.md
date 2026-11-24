@@ -1297,3 +1297,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **Itens:** 25 ícones no R5 com IDs provisórios; a entrada em `items.yaml` é do R6, que pode deixar de usar algum.
   6. Dreamina no R5: teto de 500 créditos (retratos 300, mapa da região 200).
 - **Alternativa descartada:** refazer as construções do R2 junto com a massa (aprovadas no ET-09; refazer só por pedido).
+
+## D-160 — R5-15: retratos de camada A aceitos de primeira
+- **Data:** 2026-11-24
+- **Decisão:** os 5 retratos de Brasa-Velha (Juna Calder, Garran, Mina, Belmiro, Rede Saran) saíram de uma rodada só (`tools/dreamina/retratos_r5.sh`, 5 × 30 = 150 créditos; total da 0.2: 360 de 1.200) e ficam como estão. O fundo muda de "aldeia rural" para "cidade de fundição de tijolo e ferro" no prompt; o resto do estilo é o do M7. Prancha ao lado de 4 de Pedra-Mansa em `docs/capturas/r5/retratos_r5.png`. Sem passe de Pixelorama: o importador já põe na paleta e nenhum pixel pediu retoque.
+- **Diferenças aceitas (como no D-114):** a Juna sai de pele média, a ficha diz `pele_escura`; o lenço do Garran é de um azul mais vivo que o do sprite. Nenhuma atrapalha reconhecer.
+- **Alternativa descartada:** gerar de novo a Juna para acertar a pele (30 créditos por um detalhe que o retrato de 96 × 128 quase não mostra).

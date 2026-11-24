@@ -24,6 +24,11 @@
   file: retratos/avel.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.belmiro
+  type: portrait
+  file: retratos/belmiro.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.bento
   type: portrait
   file: retratos/bento.png
@@ -64,9 +69,19 @@
   file: retratos/firmino.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.garran
+  type: portrait
+  file: retratos/garran.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.gil
   type: portrait
   file: retratos/gil.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.juna_calder
+  type: portrait
+  file: retratos/juna_calder.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.lauro
@@ -77,6 +92,11 @@
 - id: retrato.lina
   type: portrait
   file: retratos/lina.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.mina
+  type: portrait
+  file: retratos/mina.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.moleiro
@@ -92,6 +112,11 @@
 - id: retrato.pipo
   type: portrait
   file: retratos/pipo.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.rede_saran
+  type: portrait
+  file: retratos/rede_saran.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.registrador
