@@ -132,3 +132,70 @@
   music: musica.estrada
   ambience: amb.vila
   wakeAt: brasa_velha/rua
+
+# R5-11: os cinco interiores de Brasa-Velha. Chega-se a eles pelo console (`area bv_cadinho`);
+# a entrada pelo lado da cidade vem no R5-13.
+# Saídas: o destino é o spawn "chegada" de brasa_velha, o único que existe lá (cadinho_porta,
+# entreposto_porta e pratico_porta são só pontos, e a saída exige spawn).
+# R5-13: criar spawns nas portas e trocar `chegada` por eles.
+- id: bv_cadinho
+  name: O Cadinho
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_cadinho.tmj
+  mapPos: [0.58, 0.27]
+  interior: true
+  music: musica.taverna
+  ambience: amb.taverna
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: cadinho_porta
+
+- id: bv_pratico
+  name: A casa do prático
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_pratico.tmj
+  mapPos: [0.62, 0.30]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: pratico_porta
+
+- id: bv_entreposto
+  name: O entreposto
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_entreposto.tmj
+  mapPos: [0.62, 0.26]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: entreposto_porta
+
+- id: bv_casa_fornos
+  name: A casa dos fornos
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_fornos.tmj
+  mapPos: [0.60, 0.24]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    # R5-13: trocar por casa_fornos_porta
+    - {spot: porta, to: brasa_velha, spawn: chegada}
+
+- id: bv_rota
+  name: A casa da Rota
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_rota.tmj
+  mapPos: [0.64, 0.28]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    # R5-13: trocar por rota_porta
+    - {spot: porta, to: brasa_velha, spawn: chegada}

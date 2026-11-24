@@ -256,3 +256,14 @@ tasks.register<JavaExec>("generateBrasaVelha") {
     jvmArgs("-Dstdout.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// R5-11
+tasks.register<JavaExec>("generateBrasaVelhaInteriores") {
+    group = "assets"
+    description = "Gera os cinco interiores de Brasa-Velha (content/areas/bv_*.tmj). Sobrescreve os arquivos."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateBrasaVelhaInteriores")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
