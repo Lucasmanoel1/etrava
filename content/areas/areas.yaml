@@ -149,7 +149,7 @@
     - {spot: escada, to: vila, spawn: buraco}
 
 # R2-06: a fatia de Brasa-Velha. Provisório até o R5/R6: lugar só de console (known: debug),
-# (a única saída é o portão da estrada do cobre; fora dela, chega-se com `area brasa_velha`), música e ambiente emprestados.
+# (fora do portão da estrada do cobre, chega-se com `area brasa_velha`), música e ambiente emprestados.
 - id: brasa_velha
   name: Brasa-Velha
   place: Brasa-Velha
@@ -159,14 +159,17 @@
   music: musica.estrada
   ambience: amb.vila
   exits:
-    - {spot: portao, travel: true}   # R5-14: o portão oeste, onde a estrada do cobre chega
+    - {spot: portao, travel: true}   # R5-14: o portão (R5-13: no sul, vão do bv_portao), onde a estrada do cobre chega
+    # R5-13: as portas dos cinco interiores
+    - {spot: cadinho_porta, to: bv_cadinho, spawn: porta}
+    - {spot: entreposto_porta, to: bv_entreposto, spawn: porta}
+    - {spot: pratico_porta, to: bv_pratico, spawn: porta}
+    - {spot: casa_fornos_porta, to: bv_casa_fornos, spawn: porta}
+    - {spot: rota_porta, to: bv_rota, spawn: porta}
   wakeAt: brasa_velha/rua
 
-# R5-11: os cinco interiores de Brasa-Velha. Chega-se a eles pelo console (`area bv_cadinho`);
-# a entrada pelo lado da cidade vem no R5-13.
-# Saídas: o destino é o spawn "chegada" de brasa_velha, o único que existe lá (cadinho_porta,
-# entreposto_porta e pratico_porta são só pontos, e a saída exige spawn).
-# R5-13: criar spawns nas portas e trocar `chegada` por eles.
+# R5-11: os cinco interiores de Brasa-Velha. Entra-se por eles pelas portas da cidade (R5-13) ou pelo
+# console (`area bv_cadinho`); a saída leva ao spawn da porta de cada construção em brasa_velha.
 - id: bv_cadinho
   name: O Cadinho
   place: Brasa-Velha
@@ -177,7 +180,7 @@
   music: musica.taverna
   ambience: amb.taverna
   exits:
-    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: cadinho_porta
+    - {spot: porta, to: brasa_velha, spawn: cadinho_porta}
 
 - id: bv_pratico
   name: A casa do prático
@@ -189,7 +192,7 @@
   music: musica.casa
   ambience: amb.interior
   exits:
-    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: pratico_porta
+    - {spot: porta, to: brasa_velha, spawn: pratico_porta}
 
 - id: bv_entreposto
   name: O entreposto
@@ -201,7 +204,7 @@
   music: musica.casa
   ambience: amb.interior
   exits:
-    - {spot: porta, to: brasa_velha, spawn: chegada}   # alvo final: entreposto_porta
+    - {spot: porta, to: brasa_velha, spawn: entreposto_porta}
 
 - id: bv_casa_fornos
   name: A casa dos fornos
@@ -213,8 +216,7 @@
   music: musica.casa
   ambience: amb.interior
   exits:
-    # R5-13: trocar por casa_fornos_porta
-    - {spot: porta, to: brasa_velha, spawn: chegada}
+    - {spot: porta, to: brasa_velha, spawn: casa_fornos_porta}
 
 - id: bv_rota
   name: A casa da Rota
@@ -226,5 +228,4 @@
   music: musica.casa
   ambience: amb.interior
   exits:
-    # R5-13: trocar por rota_porta
-    - {spot: porta, to: brasa_velha, spawn: chegada}
+    - {spot: porta, to: brasa_velha, spawn: rota_porta}
