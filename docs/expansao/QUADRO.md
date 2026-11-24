@@ -134,16 +134,16 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-03 | Fornos mortos, casca, paliçada | feito | etrava-arte | variantes `_y` para o outro eixo; voltou 1× (paliçada vermelho-tijolo → ferro e chapa); âncora do `bv_forno_morto` a mudou (recorte das 3 variantes): conferir na fatia |
 | R5-04 | Objetos de forno e de escória (+ 4 do vau) | feito | etrava-arte | 16 objetos; retomado na sessão seguinte (o agente morreu depois do último commit); a prancha cortou a ponte, conferida à parte; tenda de lona clara de Caldris destoa de propósito |
 | R5-06 | Gente II | feito | etrava-arte | retomado; voltou 1× (Silvana repetia a silhueta da Ilda → roupa de ofício, magra e reta, fita preta no braço); na junção: `roupa.py` com as peças do R5-06 e do R5-08 |
-| R5-07 | Gente III | em andamento | etrava-arte | despachado de novo depois do R5-06 |
+| R5-07 | Gente III | feito | etrava-arte | guardas com `lanca` (a comprida da Vessa): `lanca_curta` não está no `SEMPRE_NA_MAO`; Nonô sem fuligem no rosto (não há peça) |
 | R5-08 | Caolho e os desertores | feito | etrava-arte | Caolho em papel `camada` (some das folhas de revisão): papel `cao` no R5-17 ou R8; desertores com lança curta, machadinha, espada curta (peças novas: `capacete_velho`, `faixa_braco`, `espada_curta`); lobo idêntico |
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | feito | etrava-arte | 14 móveis, pegadas escolhidas pelo agente; fracos e aceitos: sacas pouco articuladas, frascos azul-escuro |
 | R5-11 | Os cinco interiores | feito | etrava-mapa | saídas provisórias no spawn `chegada` (as portas da fatia são spots, não spawns): spawns nas portas no R5-13; paredes de enxaimel → R5-11b; escada do Cadinho sem prop → R5-11b |
 | R5-11b | Casca de tijolo dos interiores e escada | feito | etrava-arte | voltou 1× (piso de tijolo vermelho demais); a folha `moveis_ferrugem` cresceu para a escada e re-renderizou os `bv_m_*` (mesma imagem) |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
-| R5-13 | Brasa-Velha inteira | em andamento | etrava-mapa | acréscimo: spawns nas portas e saídas cidade ↔ interiores (a pendência do R5-11) |
+| R5-13 | Brasa-Velha inteira | voltou | etrava-mapa | portão ao sul (não há `bv_portao_y`); voltou por composição: fileiras em grade, metade sul vazia, pátio chapado. Fumaça e bench pelo orquestrador (memória) |
 | R5-14 | Estrada do cobre e o vau | feito | etrava-mapa | retomado; rota real de 4 pernas de 3 h; fumaça reenvia a viagem depois de emboscada; `ChaosTest` salva a cada 1/60 (a semente 2 ficava sem salvar). Na conferência: feno espalhado como "mato" e rio de pedra → R5-14b e R5-14c |
-| R5-14b | Estrada: mato de verdade e o rio | voltou | etrava-mapa | mato e feno juntados; o rio é retângulo, não chega às bordas, bétula dentro da água |
+| R5-14b | Estrada: mato de verdade e o rio | feito | etrava-mapa | voltou 2× (rio retângulo, árvore na água; rio até a borda); "furar" o pedágio só pela passagem rasa |
 | R5-14c | O chão de água | feito | etrava-arte | prioridade de borda −1 (funda) e 0 (rasa): grama e terra comem a água; o render mexe em bytes dos terrenos antigos: reverter (o agente reverteu) |
 | R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
 | R5-16 | Ilustração do mapa da região | feito | orquestrador | 2 gerações (120 créditos; a 1ª pôs o vau fora do caminho); `TelaMapa` desenha a `map` da região; mapPos dos 5 lugares no desenho; total Dreamina 0.2: 480 de 1.200 |
