@@ -174,6 +174,9 @@ public final class GenerateEstradaCobre {
                 if (x > 2 && x < m.w - 2 && y > 2 && y < m.h - 2 && livre(m, x, y, 0.4)) coisa(m, "estaca", x, y);
             }
         }
+        // trilho velho abandonado: trilhos soltos em fila torta, meio enterrados, à beira do caminho
+        double[][] soltos = {{16.0, 27.0}, {18.3, 26.6}, {20.8, 26.0}, {23.0, 24.9}, {25.6, 24.6}, {34.5, 20.2}, {36.8, 19.4}};
+        for (double[] p : soltos) if (livre(m, p[0], p[1], 0.3)) coisa(m, "bv_trilho_solto", p[0], p[1]);
         // uma carroça tombada no trilho, o que sobrou da última carga
         coisa(m, "carroca", 31.0, 22.4);
         coisa(m, "caixote", 32.6, 22.0);
