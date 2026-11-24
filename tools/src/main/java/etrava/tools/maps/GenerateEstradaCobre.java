@@ -235,12 +235,12 @@ public final class GenerateEstradaCobre {
         // A passagem rasa fica nas linhas 23 a 25. Fora dela, alguns tiles rasos na beira (andáveis).
         agua = new boolean[m.w * m.h];
         boolean[] rasa = new boolean[m.w * m.h];
-        for (int y = 1; y < m.h - 1; y++) {
+        for (int y = 0; y < m.h; y++) {
             double centro = 28.5 + 2.4 * Math.sin((y - 22) * 0.17) + 0.8 * Math.sin(y * 0.43);
             double larg = 7.5 + 1.5 * Math.sin(y * 0.31 + 1.0);
             double oeste = centro - larg / 2 + (ruido(y, 1) - 0.5) * 1.4;
             double leste = centro + larg / 2 + (ruido(y, 2) - 0.5) * 1.4;
-            for (int x = 1; x < m.w - 1; x++)
+            for (int x = 1; x < m.w - 1; x++) // linhas 0 e H-1 (a borda) também: o rio chega até o fim do mapa
                 if (x + 0.5 >= oeste && x + 0.5 <= leste) agua[y * m.w + x] = true;
         }
         for (int y = 2; y < m.h - 2; y++)
