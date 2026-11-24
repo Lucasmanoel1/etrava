@@ -117,7 +117,7 @@ public final class GenerateEstradaCobre {
         coisa(m, "arvore_morta", 38.5, 8.0);
         coisa(m, "arvore_morta", 26.5, 24.5);
         coisa(m, "marco", 24.6, 18.4);
-        espalhar(m, rnd, 150, 1.0, "feno", "feno", "feno", "pedras");
+        espalhar(m, rnd, 14, 2.0, "pedras"); // o mato é a camada de decoração (decoracao.yaml)
         espalhar(m, rnd, 8, 2.0, "arvore_morta", "arvore_b");
         conferir(m);
         return m;
@@ -160,7 +160,7 @@ public final class GenerateEstradaCobre {
         coisa(m, "pedras", 12.0, 26.0);
         coisa(m, "marco", 20.6, 19.4);
         // mato baixo por toda a subida, pedra, uma ou outra árvore seca
-        espalhar(m, rnd, 220, 0.9, "feno", "feno", "feno", "pedras");
+        espalhar(m, rnd, 16, 2.0, "pedras"); // o mato é a camada de decoração (decoracao.yaml)
         espalhar(m, rnd, 14, 2.0, "arvore_b", "arvore", "arvore_morta");
         conferir(m);
         return m;
@@ -240,11 +240,11 @@ public final class GenerateEstradaCobre {
         m.spot("mato_pedagio", 15.0, 31.0);
 
         // ---- árvores e mato: só em grama livre e longe da estrada, do rio e do acampamento
-        espalhar(m, rnd, 150, 1.2, "feno", "feno", "pedras");
+        espalhar(m, rnd, 12, 2.0, "pedras"); // o mato é a camada de decoração (decoracao.yaml)
         espalhar(m, rnd, 60, 2.0, "arvore", "arvore_b", "arvore_morta");
-        // o mato por onde se fura o pedágio, denso na saída
-        for (double[] p : new double[][] {{13.4, 30.0}, {14.2, 32.2}, {16.4, 30.2}, {16.8, 32.4}, {12.6, 31.6}})
-            coisa(m, "feno", p[0], p[1]);
+        // um par de fardos junto ao acampamento (a carga dos agrimensores)
+        coisa(m, "feno", 40.6, 29.2);
+        coisa(m, "feno", 49.0, 29.0);
         conferir(m);
         return m;
     }

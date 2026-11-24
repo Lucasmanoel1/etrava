@@ -49,6 +49,41 @@ areas:
     terra:
       - {sprite: deco.pedrinhas, densidade: 0.18, manchas: 0.4, plano: true, folga: 0.2}
       - {sprite: deco.tufo_seco, densidade: 0.03, manchas: 0.9, folga: 0.35}
+  cobre_trecho_a:
+    grama:
+      - {sprite: deco.capim_seco, densidade: 0.9, manchas: 0.5, folga: 0.5}
+      - {sprite: deco.tufo_seco, densidade: 0.8, manchas: 0.4, folga: 0.35}
+      - {sprite: deco.tufo, densidade: 0.15, manchas: 0.8, folga: 0.35}
+      - {sprite: deco.pedregulho, densidade: 0.06, manchas: 0.6, folga: 0.6}
+      - {sprite: deco.flor_campo, densidade: 0.03, manchas: 0.95, folga: 0.5}
+      - {sprite: deco.pedrinhas, densidade: 0.10, plano: true, folga: 0.2}
+    terra:
+      - {sprite: deco.pedrinhas, densidade: 0.18, manchas: 0.4, plano: true, folga: 0.2}
+      - {sprite: deco.tufo_seco, densidade: 0.03, manchas: 0.9, folga: 0.35}
+  cobre_vau:
+    grama:
+      - {sprite: deco.tufo, densidade: 0.9, manchas: 0.4, folga: 0.35}
+      - {sprite: deco.capim, densidade: 0.45, manchas: 0.8, folga: 0.6}
+      - {sprite: deco.junco, densidade: 0.25, manchas: 0.9, folga: 0.6}
+      - {sprite: deco.samambaia, densidade: 0.05, manchas: 0.95, folga: 0.8}
+      - {sprite: deco.tufo_seco, densidade: 0.10, manchas: 0.7, folga: 0.35}
+      - {sprite: deco.pedregulho, densidade: 0.03, manchas: 0.6, folga: 0.6}
+      - {sprite: deco.pedrinhas, densidade: 0.06, plano: true, folga: 0.2}
+    terra:
+      - {sprite: deco.pedrinhas, densidade: 0.18, manchas: 0.4, plano: true, folga: 0.2}
+  cobre_trecho_b:
+    grama:
+      - {sprite: deco.tufo, densidade: 0.8, manchas: 0.4, folga: 0.35}
+      - {sprite: deco.capim, densidade: 0.40, manchas: 0.8, folga: 0.6}
+      - {sprite: deco.tufo_seco, densidade: 0.25, manchas: 0.6, folga: 0.35}
+      - {sprite: deco.arbusto, densidade: 0.06, manchas: 0.9, folga: 1.2}
+      - {sprite: deco.samambaia, densidade: 0.12, manchas: 0.9, folga: 0.8}
+      - {sprite: deco.pedregulho, densidade: 0.04, manchas: 0.6, folga: 0.6}
+      - {sprite: deco.folhas, densidade: 0.08, manchas: 0.8, plano: true, folga: 0.2}
+    terra:
+      - {sprite: deco.pedrinhas, densidade: 0.18, manchas: 0.4, plano: true, folga: 0.2}
+    pedra:
+      - {sprite: deco.tufo_seco, densidade: 0.10, manchas: 0.8, folga: 0.3}
 
 # V4 — sub-bosque além da borda do mapa (D-079), onde não se anda: chance por tile de grama,
 # crescendo até a 5ª faixa depois de `desde`. As árvores de fora seguem a regra de espécies.
