@@ -76,6 +76,8 @@ public final class ContentDb {
     private final Map<String, DeedDef> deeds = new LinkedHashMap<>();
     private final Map<String, ChapterDef> chapters = new LinkedHashMap<>();
     private final Map<String, EpilogueDef> epilogues = new LinkedHashMap<>();
+    /** R6-02: o texto do balanço da estação, por capítulo; arquivo ausente = sem entrada. */
+    private final Map<String, EpilogueDef> balancos = new LinkedHashMap<>();
     private final Map<String, ItemDef> items = new LinkedHashMap<>();
     private final Map<String, MerchantDef> merchants = new LinkedHashMap<>();
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
@@ -209,6 +211,16 @@ public final class ContentDb {
         list(contentDir, "deeds", new TypeReference<List<DeedDef>>() {}, DeedDef::id, deeds, "ato");
         list(contentDir, "chapters", new TypeReference<List<ChapterDef>>() {}, ChapterDef::id, chapters, "capítulo");
         for (ChapterDef cap : chapters.values()) {
+            if (cap.balancoACadaDias() > 0) {
+                Path balancoFile = contentDir.resolve(cap.arquivoDoBalanco());
+                if (Files.exists(balancoFile)) {
+                    try {
+                        balancos.put(cap.id(), EpilogueDef.parse(YAML.readTree(balancoFile.toFile())));
+                    } catch (Exception e) {
+                        problem(cap.arquivoDoBalanco(), "não foi possível ler: " + e.getMessage());
+                    }
+                }
+            }
             if (cap.epilogue() == null) continue;
             Path epilogueFile = contentDir.resolve(cap.epilogue());
             if (!Files.exists(epilogueFile)) {
@@ -351,6 +363,9 @@ public final class ContentDb {
     /** Epílogo de um capítulo, ou null se o capítulo não tiver um. */
     public EpilogueDef epilogue(String capId) { return epilogues.get(capId); }
     /** Epílogo do Capítulo I, ou null se o conteúdo não tiver um. */
+    /** O balanço da estação do capítulo (R6-02), ou nulo se o arquivo não existe. */
+    public EpilogueDef balanco(String capId) { return balancos.get(capId); }
+
     public EpilogueDef epilogue() { return epilogue(ChapterDef.CAP1); }
     /** Arquivo do epílogo de um capítulo (para mensagens do validador); "chapters.yaml" se não declarar. */
     public String epilogueFile(String capId) {

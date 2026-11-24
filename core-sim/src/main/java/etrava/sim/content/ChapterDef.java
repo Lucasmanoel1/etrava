@@ -21,4 +21,14 @@ public record ChapterDef(String id, String name, JsonNode layers, Integer endsAf
     public static final String COMARCA_CAP1 = "pedra_mansa";
 
     public String displayName() { return name != null ? name : id; }
+
+    /** De quantos em quantos dias sai o balanço da estação; 0 = este capítulo não tem balanço. */
+    public int balancoACadaDias() {
+        return season == null ? 0 : Math.max(0, season.path("everyDays").asInt(0));
+    }
+
+    /** O arquivo do balanço, relativo a {@code content/}: {@code season.file} ou {@code epilogues/balanco_<id>.yaml}. */
+    public String arquivoDoBalanco() {
+        return season != null && season.hasNonNull("file") ? season.get("file").asText() : "epilogues/balanco_" + id + ".yaml";
+    }
 }

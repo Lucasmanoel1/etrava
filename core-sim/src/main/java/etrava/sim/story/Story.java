@@ -412,7 +412,11 @@ public final class Story {
      * coisa contada por carta, para quem está fora da comarca) e, sem ele, o {@code text}.
      */
     public List<String> composeEpilogue(boolean carta) {
-        EpilogueDef def = content.epilogue(etrava.sim.content.ChapterDef.CAP1);
+        return compor(content.epilogue(etrava.sim.content.ChapterDef.CAP1), carta);
+    }
+
+    /** A mesma regra de espaços e fragmentos para qualquer texto no formato do epílogo (o balanço, R6-02). */
+    public List<String> compor(EpilogueDef def, boolean carta) {
         List<String> lines = new ArrayList<>();
         if (def == null) return lines;
         for (EpilogueDef.Slot slot : def.slots()) {
