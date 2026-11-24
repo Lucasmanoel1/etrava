@@ -789,8 +789,9 @@ def mesa_pratico(el, fase):
     ob("mp_gaveta", lambda bm: (cx(bm, -0.3, 0.3, -0.37, 0.37, 0.58, 0.84), cx(bm, -0.04, 0.04, -0.4, -0.37, 0.7, 0.74)),
        M["esc"])
     z = 0.92
-    _frascos("mp_frascos", [(-0.5, 0.25, z, "erva"), (-0.38, 0.28, z, "flor_violeta"), (-0.26, 0.24, z, "barro"),
-                            (-0.45, 0.1, z, "latao"), (0.4, 0.25, z, "erva"), (0.52, 0.2, z, "barro")], M)
+    _frascos("mp_frascos", [(-0.52, 0.24, z, "erva"), (-0.36, 0.28, z, "flor_violeta"), (-0.2, 0.22, z, "barro"),
+                            (-0.45, 0.08, z, "latao"), (0.4, 0.25, z, "erva"), (0.54, 0.18, z, "barro")], M,
+              alto=0.24, r=0.062)
     ob("mp_almofariz", lambda bm: _cil(bm, 0.0, -0.15, z, z + 0.1, 0.09, 0.06, seg=10, bojo=0.2), M["base"], suave=True)
     ob("mp_mao", lambda bm: diag(bm, Vector((0.0, -0.15, z + 0.06)), Vector((0.07, -0.1, z + 0.22)), 0.03), M["base"])
     ob("mp_balanca", lambda bm: (_cil(bm, 0.38, -0.2, z, z + 0.03, 0.07, 0.06, seg=8),
