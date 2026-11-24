@@ -2233,7 +2233,7 @@
   meta: "arte/personagens/caravaneira.json"
   frame:
   - 42
-  - 63
+  - 59
   anchor:
   - 21.0
   - 56.0
@@ -2854,11 +2854,11 @@
   file: "arte/personagens/guarda_caravana_a.png"
   meta: "arte/personagens/guarda_caravana_a.json"
   frame:
-  - 64
-  - 73
+  - 80
+  - 96
   anchor:
-  - 32.0
-  - 65.0
+  - 40.0
+  - 88.0
   directions: 8
   animations:
     parado:
@@ -2869,12 +2869,12 @@
       start: 8
       frames: 8
       fps: 9.0
-      stride: 1.1488
+      stride: 1.1735
     correr:
       start: 16
       frames: 8
       fps: 12.0
-      stride: 1.9694
+      stride: 2.0118
     golpe_corte:
       start: 24
       frames: 6
@@ -2900,11 +2900,11 @@
   file: "arte/personagens/guarda_caravana_b.png"
   meta: "arte/personagens/guarda_caravana_b.json"
   frame:
-  - 64
-  - 67
+  - 80
+  - 85
   anchor:
-  - 32.0
-  - 61.0
+  - 40.0
+  - 77.0
   directions: 8
   animations:
     parado:
@@ -2915,12 +2915,12 @@
       start: 8
       frames: 8
       fps: 9.0
-      stride: 1.1859
+      stride: 1.1435
     correr:
       start: 16
       frames: 8
       fps: 12.0
-      stride: 1.7788
+      stride: 1.7153
     golpe_corte:
       start: 24
       frames: 6
