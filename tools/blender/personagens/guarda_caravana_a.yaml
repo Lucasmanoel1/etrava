@@ -17,8 +17,8 @@ jeito: {passada: 1.05, fps: 9, balanco: 0.6}
 corpo: {altura: 1.90, corpo: largo, bracos: 1.2, cabeca: 1.1}
 cores: {pele: pele_media}
 roupa:
-  - {peca: camisa, rampa: linho, manga: longa}
-  - {peca: gibao, rampa: tecido_cinza}
+  - {peca: camisa, rampa: tecido_marrom, manga: longa}
+  - {peca: gibao, rampa: la_crua}
   - {peca: lenco_pescoco, rampa: tecido_azul}
   - {peca: calca, rampa: tecido_marrom}
   - {peca: botas, rampa: couro, altura: 0.22}
