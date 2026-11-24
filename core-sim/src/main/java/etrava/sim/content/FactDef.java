@@ -11,9 +11,14 @@ import java.util.Map;
  * @param spread          o quanto vira rumor entre NPCs: none | local | wide
  * @param versions        como o fato é contado; a primeira é a versão padrão
  * @param interpretations versão preferida por facção (RF-064)
+ * @param chapter         capítulo a que o fato pertence (R6-01); ausente = {@code cap1}
  */
 public record FactDef(String id, String layer, String truth, List<String> tags, String spread,
-        List<Version> versions, Map<String, String> interpretations) {
+        List<Version> versions, Map<String, String> interpretations, String chapter) {
+
+    public FactDef {
+        if (chapter == null || chapter.isBlank()) chapter = etrava.sim.content.ChapterDef.CAP1;
+    }
 
     /** @param hint só em fato V2 (ARQUITETURA §4.1): uma coisa vista ou dita que não nomeia o que é */
     public record Version(String id, String text, boolean hint) {}

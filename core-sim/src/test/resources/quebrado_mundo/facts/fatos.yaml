@@ -11,3 +11,45 @@
   spread: none
   versions:
     - {id: base, text: "Alguém mexeu na ponte.", hint: true}
+# R6-01 / ET-07: V2 do cap1 (reprova), V1 verified do cap2 (passa), V2 do cap2 só com hint (passa como indício).
+- id: f_cap1_v2
+  layer: V2
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Alguém paga a ponte.", hint: true}
+- id: f_cap2_v1
+  layer: V1
+  chapter: cap2
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "O carro some na curva."}
+- id: f_cap2_v2_pista
+  layer: V2
+  chapter: cap2
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Uma marca de giz na porteira.", hint: true}
+- id: f_cap2_v2_sem_pista
+  layer: V2
+  chapter: cap2
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Quem manda no posto é o sal."}
+- id: f_cap2_v2_verificado
+  layer: V2
+  chapter: cap2
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "A marca é da guilda.", hint: true}
+- id: f_cap_fantasma
+  layer: V0
+  chapter: cap9
+  truth: true
+  spread: none
+  versions:
+    - {id: base, text: "Capítulo que não existe."}

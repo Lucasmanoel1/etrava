@@ -1,2 +1,4 @@
 # Capítulo I só deixa o caderno chegar a V0: um fato V1 já é fundo demais (regra 7).
 - {id: cap1, endsAfterDay: 30, layers: {max: V0, v1: notVerified}}
+# R6-01 / ET-07: o capítulo 2 confere V1 e aceita V2 só como indício.
+- {id: cap2, layers: {max: V1, v1: verified, v2: hint}}

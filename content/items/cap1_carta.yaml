@@ -1,0 +1,7 @@
+# R6-01: a carta que fecha o Capítulo I (Avanco.CARTA_CAP1). Sem `text`: o texto é o epílogo montado.
+- id: carta_cap1
+  name: Carta de Pedra-Mansa
+  description: "Lacrada com cera comum, o seu nome na frente."
+  category: documento
+  weight: 0.05
+  value: 0
