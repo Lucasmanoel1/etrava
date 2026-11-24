@@ -1,0 +1,16 @@
+# R5-11 — os cinco interiores de Brasa-Velha:
+#   gradlew :game-client:captures -Proteiro=r5_interiores
+# Cada interior em zoom 2, de dia e à noite.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 60}
+
+cenas:
+  - {nome: cadinho_dia, area: bv_cadinho, cmds: ["tp 7 5.5", "hora 10", "zoom 2"]}
+  - {nome: cadinho_noite, area: bv_cadinho, cmds: ["tp 7 5.5", "hora 22", "zoom 2"]}
+  - {nome: pratico_dia, area: bv_pratico, cmds: ["tp 5.5 4.5", "hora 10", "zoom 2"]}
+  - {nome: pratico_noite, area: bv_pratico, cmds: ["tp 5.5 4.5", "hora 22", "zoom 2"]}
+  - {nome: entreposto_dia, area: bv_entreposto, cmds: ["tp 6.5 4.8", "hora 10", "zoom 2"]}
+  - {nome: entreposto_noite, area: bv_entreposto, cmds: ["tp 6.5 4.8", "hora 22", "zoom 2"]}
+  - {nome: casa_fornos_dia, area: bv_casa_fornos, cmds: ["tp 6.5 4.8", "hora 10", "zoom 2"]}
+  - {nome: casa_fornos_noite, area: bv_casa_fornos, cmds: ["tp 6.5 4.8", "hora 22", "zoom 2"]}
+  - {nome: rota_dia, area: bv_rota, cmds: ["tp 6 4.8", "hora 10", "zoom 2"]}
+  - {nome: rota_noite, area: bv_rota, cmds: ["tp 6 4.8", "hora 22", "zoom 2"]}
