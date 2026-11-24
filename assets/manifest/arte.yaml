@@ -5854,6 +5854,13 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+- id: "tile.piso_tijolo"
+  type: "tile"
+  file: "arte/chao/piso_tijolo.png"
+  priority: 4
+  scale: 2
+  source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
+  license: "proprio"
 - id: "tile.plantio"
   type: "tile"
   file: "arte/chao/plantio.png"
