@@ -84,7 +84,7 @@ class BalancoTest {
     private static List<List<String>> balancos(List<SimEvent> eventos) {
         List<List<String>> r = new ArrayList<>();
         for (SimEvent e : eventos)
-            if (e instanceof SimEvent.ChapterEnded c && !c.epilogue().isEmpty() && c.epilogue().get(0).startsWith("BALANCO"))
+            if (e instanceof SimEvent.ChapterEnded c && !c.epilogue().isEmpty() && c.epilogue().get(0).startsWith("BALANCO") && c.balanco())
                 r.add(c.epilogue());
         return r;
     }

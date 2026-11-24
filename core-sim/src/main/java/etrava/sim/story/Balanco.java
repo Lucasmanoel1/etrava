@@ -43,9 +43,9 @@ public final class Balanco {
         int entregues = (int) world.var(VAR);
         if (world.clock.day() < inicioDoCapitulo(cap) + (long) (entregues + 1) * dias(cap)) return false;
 
-        world.vars.put(VAR, (double) (entregues + 1)); // antes do evento: o cliente lê daqui o título
+        world.vars.put(VAR, (double) (entregues + 1));
         if (naComarca) {
-            eventos.add(new SimEvent.ChapterEnded(List.copyOf(story.compor(def, false))));
+            eventos.add(new SimEvent.ChapterEnded(List.copyOf(story.compor(def, false)), true));
             return true;
         }
         world.epilogues.put(CARTA, story.compor(def, true)); // o texto do dia do balanço, congelado

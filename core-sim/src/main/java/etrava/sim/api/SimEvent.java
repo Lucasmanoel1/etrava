@@ -86,7 +86,10 @@ public sealed interface SimEvent {
     record PropChanged(String key, String state) implements SimEvent {}
 
     /** O capítulo terminou: a apresentação mostra o epílogo (RF-163). O jogo continua depois. */
-    record ChapterEnded(java.util.List<String> epilogue) implements SimEvent {}
+    record ChapterEnded(java.util.List<String> epilogue, boolean balanco) implements SimEvent {
+        /** Fim de capítulo (epílogo). O balanço da estação (R6-02) usa {@code balanco = true}. */
+        public ChapterEnded(java.util.List<String> epilogue) { this(epilogue, false); }
+    }
 
     /** Abriu um comércio ou um contêiner; o relógio fica parado até fechar (RF-324). */
     record TradeOpened(String partnerId, boolean container) implements SimEvent {}
