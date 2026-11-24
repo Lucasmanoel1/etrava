@@ -16,6 +16,9 @@ manifesto:
   # 0.2 (R2-04): borda tijolo > escória > terra
   - {id: tile.escoria, folhas: [escoria], prioridade: 5}
   - {id: tile.tijolo, folhas: [tijolo], prioridade: 7}
+  # 0.2 (R5-14c): o rio do vau; a água fica por baixo de tudo (a margem de grama e de terra a come)
+  - {id: tile.agua, folhas: [agua], prioridade: -1}
+  - {id: tile.agua_rasa, folhas: [agua_rasa], prioridade: 0}
 terrenos:
   - {nome: grama, rampa: grama, textura: grama.png, escala: 0.75, escala2: 0.125, peso2: 0.16, k: 1.35}
   - {nome: terra, rampa: terra, textura: terra.png, escala: 0.625, escala2: 0.125, peso2: 0.18, k: 1.15}
@@ -28,3 +31,6 @@ terrenos:
   # 0.2 (R2-04) — Terras de Ferrugem: escória batida (a rua) e calçada de tijolo (os pátios)
   - {nome: escoria, rampa: escoria_quente, textura: piso_escoria.png, escala: 0.25, escala2: 0.125, peso2: 0.0, k: 0.7}
   - {nome: tijolo, rampa: tijolo, textura: piso_tijolo.png, escala: 0.375, escala2: 0.125, peso2: 0.0, k: 1.7, pontilhar: false}
+  # 0.2 (R5-14c) — o vau: rio fundo (escuro, quase parado) e passagem rasa (clara, com cascalho); procedurais.py
+  - {nome: agua, rampa: agua, textura: agua.png, escala: 0.25, escala2: 0.125, peso2: 0.0, k: 1.0, pontilhar: false}
+  - {nome: agua_rasa, rampa: agua, textura: agua_rasa.png, escala: 0.375, escala2: 0.125, peso2: 0.0, k: 1.0, pontilhar: false}
