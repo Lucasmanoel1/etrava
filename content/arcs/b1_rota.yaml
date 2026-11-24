@@ -155,11 +155,10 @@ stages:
         - when: {all: [{flag: incidente_a}, {not: {flag: defendeu_cobradores}}]}
           weight: 3
           to: recusa
-        - when: {not: {var: {name: sal_chegou_inteiro, min: 2}}}
-          weight: 4
-          to: pacto
+        # pacto: peso 4; com a carga chegando inteira (sal_chegou_inteiro >= 2) a segunda entrada soma 2 e dá 6
+        - {weight: 4, to: pacto}
         - when: {var: {name: sal_chegou_inteiro, min: 2}}
-          weight: 6
+          weight: 2
           to: pacto
 
   pacto:

@@ -146,7 +146,7 @@
   tags: [rota, assembleia]
   versions:
     - {id: base, text: "Os três mestres dos fornos chamaram Brasa-Velha ao pátio para decidir o que fazer da Rota."}
-    - {id: rumor, text: "Vai ter assembleia no pátio, e a Rota é o assunto."}
+    - {id: rumor, text: "Dizem que haverá assembleia no pátio, e que a Rota é o assunto."}
 
 - id: assembleia_aceitou_pagar
   layer: V0
