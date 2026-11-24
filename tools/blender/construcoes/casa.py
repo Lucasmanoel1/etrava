@@ -18,7 +18,8 @@ espessura_colmo, chamine, aberturas):
   puxado       {face: E|W|N, larg, prof, altura}: anexo de meia-água
   placa        {face, pos, altura}: tabuleta pendurada num braço
   ervas        {face, de, ate}: maços pendurados sob o beiral
-  pas          {face: S, raio, quadros}: pás do moinho (girando)
+  pas          {face: S, raio, quadros, afastamento}: pás do moinho (girando); afastamento do cubo
+               à parede (padrão: beiral + 0,45 m)
   chamines     lista de {x, y, acima} (`chamine` continua valendo)
 """
 import math
@@ -622,7 +623,9 @@ def pas(p, angulo):
     up = Vector((0, 0, 1))
     m_ma = materiais.material("pas_madeira", "madeira", k=0.3, textura="casca.png", escala=1.2, oa=0.6)
     m_pano = materiais.material("pas_pano", "linho", k=0.3, textura="linho.png", escala=1.0, oa=0.5, tons=[1, 4])
-    c = centro + eixo * 0.25
+    # Afastamento do cubo em relação à parede: precisa passar do beiral, senão as pás entram no telhado.
+    afast = a.get("afastamento", max(0.25, p.get("beiral", 0.3) + 0.45))
+    c = centro + eixo * afast
 
     def braco_dir(k):
         ang = angulo + k * math.pi / 2
@@ -630,6 +633,7 @@ def pas(p, angulo):
 
     def bracos(bm):
         _bm_caixa(bm, c.x - 0.12, c.x + 0.12, c.y - 0.12, c.y + 0.12, c.z - 0.12, c.z + 0.12)
+        _diagonal(bm, centro, c, 0.08)   # o eixo, da parede ao cubo
         for k in range(4):
             dvec = braco_dir(k)
             _diagonal(bm, c, c + dvec * raio, 0.10)

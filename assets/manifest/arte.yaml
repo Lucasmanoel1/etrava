@@ -4810,7 +4810,7 @@
   type: "sprite"
   file: "arte/construcoes/casa_moinho.png"
   anchor:
-  - 210.0
+  - 225.0
   - 256.0
   frames: 16
   fps: 8.0

@@ -1,6 +1,6 @@
 {
-  "frame" : [ 492, 349 ],
-  "anchor" : [ 210.0, 256.0 ],
+  "frame" : [ 507, 357 ],
+  "anchor" : [ 225.0, 256.0 ],
   "directions" : 1,
   "animations" : {
     "parado" : {
