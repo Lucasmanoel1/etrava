@@ -14,7 +14,7 @@ quadro: [80, 96]
 ancora: [40, 88]
 direcoes: 8
 jeito: {passada: 1.2, fps: 9, balanco: 0.6}
-corpo: {altura: 1.62, corpo: magro, sexo: f, cabeca: 1.22}
+corpo: {altura: 1.70, corpo: medio, sexo: f, cabeca: 1.22}
 cores: {pele: pele_clara}
 roupa:
   - {peca: camisa, rampa: tecido_marrom, manga: longa}

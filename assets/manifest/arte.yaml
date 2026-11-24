@@ -2901,10 +2901,10 @@
   meta: "arte/personagens/guarda_caravana_b.json"
   frame:
   - 80
-  - 85
+  - 88
   anchor:
   - 40.0
-  - 77.0
+  - 80.0
   directions: 8
   animations:
     parado:
@@ -2915,12 +2915,12 @@
       start: 8
       frames: 8
       fps: 9.0
-      stride: 1.1435
+      stride: 1.2
     correr:
       start: 16
       frames: 8
       fps: 12.0
-      stride: 1.7153
+      stride: 1.8
     golpe_corte:
       start: 24
       frames: 6
