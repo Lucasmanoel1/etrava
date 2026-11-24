@@ -4,7 +4,8 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R5 — Arte em massa: PARADA** (todos os cartões feitos; aguardando o diretor). Próximo: R6 (conteúdo de Brasa-Velha), só com o "continua".
+- **Marco atual:** **R6 — Conteúdo** (aberto em 2026-11-24; R5 aprovado, D-163). Cartões e espinhas em `docs/expansao/v0.2/R6.md` (D-164). Onda 0+1 em andamento: R6-01, R6-02 (código), R6-03 (B1), R6-04 (B2). Depois: R6-05 a R6-07, ondas 2 a 4, junção e parada [trava] (o diretor lê a camada A).
+- **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
 ## Parada do R5 (arte em massa)
