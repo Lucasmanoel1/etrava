@@ -229,9 +229,9 @@ public final class GenerateEstradaCobre {
 
         // ---- pontos
         m.spot("pedagio", 16.0, 21.4);              // onde fica o cobrador
-        m.spot("ponte", 23.0, 18.4);                // a cabeceira oeste da ponte caída
+        m.spot("ponte", 21.5, 18.6);                // a cabeceira oeste da ponte caída
         m.spot("passagem", 28.0, 24.0);             // a passagem rasa
-        m.spot("acampamento", 42.0, 26.4);          // o fogo dos agrimensores
+        m.spot("acampamento", 40.0, 25.8);          // o fogo dos agrimensores
         m.spot("agrimensora", 38.6, 26.4);          // onde Sena Brask trabalha
         m.spot("beira_estrada", 10.0, 22.0);
         m.spot("mato_norte", 14.0, 8.0);
