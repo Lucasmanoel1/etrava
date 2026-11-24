@@ -5794,6 +5794,20 @@
   scale: 2
   source: "Blender (tools/blender/natureza/toco.yaml) + pixelizador"
   license: "proprio"
+- id: "tile.agua"
+  type: "tile"
+  file: "arte/chao/agua.png"
+  priority: -1
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
+- id: "tile.agua_rasa"
+  type: "tile"
+  file: "arte/chao/agua_rasa.png"
+  priority: 0
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
 - id: "tile.escoria"
   type: "tile"
   file: "arte/chao/escoria.png"

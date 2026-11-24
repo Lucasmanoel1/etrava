@@ -189,9 +189,76 @@ def piso_escoria():
     im.save(os.path.join(AQUI, "piso_escoria.png"))
 
 
+def _ruido_aniso(seed, cx, cy):
+    """Ruído de valor periódico com células cx × cy (cx pequeno = listra comprida em x)."""
+    rng = random.Random(seed)
+    g = [[rng.random() for _ in range(cx)] for _ in range(cy)]
+
+    def f(x, y):
+        fx, fy = x * cx / N, y * cy / N
+        x0, y0 = int(fx) % cx, int(fy) % cy
+        x1, y1 = (x0 + 1) % cx, (y0 + 1) % cy
+        tx, ty = fx - int(fx), fy - int(fy)
+        tx, ty = tx * tx * (3 - 2 * tx), ty * ty * (3 - 2 * ty)
+        a = g[y0][x0] + (g[y0][x1] - g[y0][x0]) * tx
+        b = g[y1][x0] + (g[y1][x1] - g[y1][x0]) * tx
+        return a + (b - a) * ty
+    return f
+
+
+def agua():
+    """R5-14c: rio fundo. Água turva, quase parada: tom baixo e liso, com poucas listras frias
+    compridas no sentido da correnteza (x) e um leve ondular. Sem pontos nem azul vivo."""
+    base, listra, fina = _ruido(71, 4), _ruido_aniso(72, 4, 32), _ruido_aniso(73, 8, 64)
+    im = Image.new("L", (N, N))
+    px = im.load()
+    for y in range(N):
+        for x in range(N):
+            ond = 2.5 * math.sin(2 * math.pi * (x / N * 2 + y / N * 1))
+            v = 0.26 + 0.10 * (base(x, y) - 0.5)
+            l = listra(x, (y + ond) % N)
+            v += 0.46 * max(0.0, l - 0.62) / 0.38          # só as cristas viram reflexo
+            v += 0.06 * (fina(x, y) - 0.5)
+            px[x, y] = max(0, min(255, int(v * 255)))
+    im.save(os.path.join(AQUI, "agua.png"))
+
+
+def agua_rasa():
+    """R5-14c: a passagem rasa do vau. A mesma água, mais clara e agitada, com cascalho e pedras
+    do leito aparecendo (claro com aro escuro) para ler como "dá pé"."""
+    rng = random.Random(81)
+    base, listra, fina = _ruido(82, 4), _ruido_aniso(83, 4, 32), _ruido(84, 64)
+    im = Image.new("L", (N, N))
+    px = im.load()
+    pedras = [(rng.randrange(N), rng.randrange(N), rng.uniform(3.5, 9.0), rng.uniform(0.6, 1.0)) for _ in range(95)]
+    grao = [(rng.randrange(N), rng.randrange(N), rng.uniform(1.2, 2.2)) for _ in range(180)]
+    for y in range(N):
+        for x in range(N):
+            ond = 2.0 * math.sin(2 * math.pi * (x / N * 2 + y / N * 1))
+            v = 0.40 + 0.10 * (base(x, y) - 0.5) + 0.08 * (fina(x, y) - 0.5)
+            l = listra(x, (y + ond) % N)
+            v += 0.20 * max(0.0, l - 0.65) / 0.35
+            for cx, cy, r, forca in pedras:
+                dx = ((x - cx + N / 2) % N) - N / 2
+                dy = ((y - cy + N / 2) % N) - N / 2
+                d = math.hypot(dx / 1.3, dy)               # pedra achatada no sentido da água
+                if d < r:
+                    v = 0.62 + 0.34 * forca * (1 - d / r)
+                elif d < r + 1.1:
+                    v = min(v, 0.10)                       # sombra em volta da pedra
+            for cx, cy, r in grao:
+                d = math.hypot(((x - cx + N / 2) % N) - N / 2, ((y - cy + N / 2) % N) - N / 2)
+                if d < r:
+                    v = 0.78
+            px[x, y] = max(0, min(255, int(v * 255)))
+    im.save(os.path.join(AQUI, "agua_rasa.png"))
+
+
 if __name__ == "__main__":
     plantio()
     tabuas()
     tabuinha()
     lousa()
+    agua()
+    agua_rasa()
     print("plantio, tabuas, tabuinha e lousa gerados")
