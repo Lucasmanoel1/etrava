@@ -1320,3 +1320,21 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** com toda a arte da 0.2, o atlas tem 266 sprites em **7 páginas** indexadas de 8192² (+ 1 RGBA): acima do aviso (6), abaixo do teto (8) do `v0.2/PLANO.md`. Pela regra do PLANO §5 (R2-08 só entra no R5 se passar de 8), os conjuntos de atlas por região vão para a 0.3, quando Caldris trouxer o segundo conjunto. O desempenho não pede antes: bench em 1920 × 1080, Brasa-Velha inteira à noite vista de longe, 864 FPS de média e 521 no 1 % pior, 37 chamadas por quadro.
 - **Também:** tarefa `gradlew :game-client:bench -Parea=… -Pcmds="…;…"` (tela cheia, `--debug` para os comandos), para não medir à mão.
 - **Alternativa descartada:** fazer o R2-08 agora "por garantia" (mexe no manifesto de asset e no `core-sim` sem necessidade medida).
+
+## D-163 — R5 aprovado; moinho com as pás fora do beiral; R6 aberto
+- **Data:** 2026-11-24
+- **Decisão:** o diretor mandou continuar depois da parada do R5, com um defeito apontado: as pás do moinho de Pedra-Mansa (`casa_moinho`) entravam no telhado. As quatro aprovações da parada do R5 ficam como propostas (cidade e estrada como direção do R6; portão ao sul; guardas com a lança comprida e Nonô sem fuligem; atlas em 7 páginas).
+  1. **Moinho:** em `tools/blender/construcoes/casa.py`, o cubo das pás sai a `beiral + 0,45 m` da parede (antes 0,25 m, menos que o beiral de 0,3 m) e ganha um eixo de madeira até a parede. Campo opcional `pas.afastamento` para quem quiser outro valor. Só o sprite `casa_moinho` mudou (quadro 492 × 349 → 507 × 357, âncora ajustada; pegada igual).
+  2. **R6 aberto:** cartões em `docs/expansao/v0.2/R6.md`.
+- **Alternativa descartada:** encurtar as pás (o moinho ficaria fraco na silhueta da vila).
+
+## D-164 — Abertura do R6: decisões de formato
+- **Data:** 2026-11-24
+- **Decisão:** as dez decisões da §0 de `docs/expansao/v0.2/R6.md`. As principais:
+  1. Arco que começa tarde = estágio `dormente` com prazo (o motor não tem `startDay`).
+  2. **O fato ganha `chapter:`** (padrão `cap1`), e o validador confere cada fato contra as camadas do capítulo dele; hoje só olha o `cap1`, o que barraria o "eram quatro" conferido do Cap. II.
+  3. **Balanço da estação** entra reaproveitando o epílogo (mesmo formato, mesma entrega); é o primeiro da ordem de corte.
+  4. `CapituloTest`: em vez de exigir `letter` nulo, exige que ou nenhum ou todos os fragmentos tenham `letter`.
+  5. Cão de guarda usa a folha do lobo até um cartão de arte no R8; o desertor usa `desertor_a`.
+  6. Nomes novos, provisórios: **Tavo** (o fundidor que criou Mina, morto) e **Ezequiel** (morto do forno, só citado). A NARRATIVA não dava nome a eles e as falas pedem.
+- **Alternativa descartada:** campo `startDay` no arco (mexe no motor sem necessidade; o estágio dormente já funciona em `h4_posto` e `e3_sacerdote`).
