@@ -1,0 +1,38 @@
+# R5-14: encontros da estrada do cobre. Os mesmos de `lobos_estrada` e `saqueadores_estrada` (encounters.yaml),
+# um par por trecho, porque o encontro pertence a uma só área. Nenhum inimigo novo.
+
+- id: lobos_cobre_a
+  area: cobre_trecho_a
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: lobo, qty: 2}
+  when: {time: {hourFrom: 20, hourTo: 5}}
+  chance: 0.25
+  cooldown: 20
+
+- id: saqueadores_cobre_a
+  area: cobre_trecho_a
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: saqueador, qty: 2}
+  when: {time: {hourFrom: 16, hourTo: 23}}
+  chance: 0.10
+  cooldown: 48
+
+- id: lobos_cobre_b
+  area: cobre_trecho_b
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: lobo, qty: 2}
+  when: {time: {hourFrom: 20, hourTo: 5}}
+  chance: 0.25
+  cooldown: 20
+
+- id: saqueadores_cobre_b
+  area: cobre_trecho_b
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: saqueador, qty: 2}
+  when: {time: {hourFrom: 16, hourTo: 23}}
+  chance: 0.10
+  cooldown: 48

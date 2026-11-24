@@ -36,11 +36,11 @@ class ConteudoRealTest {
     @Test
     void mundoDeHoje() {
         assertEquals(List.of("ferrugem_interior"), List.copyOf(content.regions().keySet()));
-        // PROVISÓRIO R1 (R1-09): estrada_do_cobre_teste, rota e perigo de teste; somem no R5
-        assertEquals(java.util.Set.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre_teste", "brasa_velha"),
+        // R5-14: a estrada do cobre (dois trechos e o vau) e Brasa-Velha, todos de console por ora
+        assertEquals(java.util.Set.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre", "vau_do_cobre", "brasa_velha"),
                 java.util.Set.copyOf(content.locations().keySet()));
         for (LocationDef l : content.locations().values()) {
-            if (l.id().endsWith("_teste") || l.id().equals("brasa_velha")) { // desconhecido até o console `viajar` revelar
+            if (java.util.Set.of("estrada_do_cobre", "vau_do_cobre", "brasa_velha").contains(l.id())) { // desconhecido até o console `viajar` revelar
                 assertFalse(l.start(), l.id());
                 assertTrue(l.knownFacts().isEmpty(), l.id());
                 assertTrue(l.debug(), l.id());
@@ -50,8 +50,8 @@ class ConteudoRealTest {
             assertEquals("pedra_mansa", l.comarca(), l.id());
             assertEquals("ferrugem_interior", l.region(), l.id());
         }
-        assertEquals(List.of("estrada_de_teste"), List.copyOf(content.routes().keySet()));
-        assertTrue(content.dangers().isEmpty());
+        assertEquals(List.of("estrada_do_cobre"), List.copyOf(content.routes().keySet()));
+        assertEquals(java.util.Set.of("cobre_trecho_a", "cobre_trecho_b"), content.dangers().keySet());
         assertEquals(TravelDef.PADRAO, content.travel());
     }
 

@@ -49,7 +49,7 @@ class ChaosTest {
                 stuckInDialogue = sim.view().dialogue() != null ? stuckInDialogue + 1 : 0;
                 assertTrue(stuckInDialogue < 400, "semente " + seed + ": conversa sem saída");
                 if (rnd.nextInt(200) == 0) sim.fastForward(rnd.nextInt((int) day)); // dormiu, sumiu, voltou
-                if (rnd.nextInt(150) == 0) {
+                if (rnd.nextInt(60) == 0) {
                     Path file = dir.resolve("caos_" + seed + ".etrava");
                     try {
                         sim.save(file, "caos");

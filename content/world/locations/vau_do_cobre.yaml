@@ -1,0 +1,7 @@
+# R5-14: o vau, a meio caminho: a ponte caída, o pedágio, o acampamento dos agrimensores.
+- id: vau_do_cobre
+  name: O vau
+  region: ferrugem_interior
+  mapPos: [0.87, 0.27]
+  comarca: pedra_mansa
+  known: debug   # só o console revela

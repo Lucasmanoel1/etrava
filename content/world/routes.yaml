@@ -1,8 +1,13 @@
 # Rotas de viagem (ARQUITETURA §2.3). Cada trecho liga dois pontos `area/ponto`; o `from` é uma saída `travel`.
 
-# PROVISÓRIO R1: some no R5. Rota de teste, ligada só pelo console (`viajar estrada_do_cobre_teste`).
-- id: estrada_de_teste
-  name: A estrada de teste
+# R5-14: a estrada do cobre, "um dia de estrada" (12 h) do Posto da Encruzilhada a Brasa-Velha, a leste.
+# Cada área tem a saída de viagem `oeste` e a `leste`: o trecho chega pela de um lado e, atravessada a área
+# a pé, parte pela do outro.
+- id: estrada_do_cobre
+  name: A estrada do cobre
   legs:
-    - {from: estrada/saida_leste, to: trecho_estrada/voltar, hours: 4}
+    - {from: estrada/saida_leste, to: cobre_trecho_a/oeste, hours: 3, danger: cobre_trecho_a}
+    - {from: cobre_trecho_a/leste, to: cobre_vau/oeste, hours: 3, danger: cobre_trecho_a}
+    - {from: cobre_vau/leste, to: cobre_trecho_b/oeste, hours: 3, danger: cobre_trecho_b}
+    - {from: cobre_trecho_b/leste, to: brasa_velha/portao, hours: 3, danger: cobre_trecho_b}
   backwards: true

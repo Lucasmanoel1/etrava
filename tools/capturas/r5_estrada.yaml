@@ -1,0 +1,13 @@
+# R5-14 — os três mapas da estrada do cobre, de dia, zoom 1 e 3.
+# gradlew :game-client:captures -Proteiro=r5_estrada
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 60}
+
+cenas:
+  - {nome: trecho_a_z1, area: cobre_trecho_a, cmds: ["hora 10", "zoom 1"]}
+  - {nome: trecho_a_z3, area: cobre_trecho_a, cmds: ["hora 10", "zoom 3"]}
+  - {nome: vau_z1, area: cobre_vau, cmds: ["hora 10", "zoom 1"]}
+  - {nome: vau_z3_ponte, area: cobre_vau, cmds: ["tp 26 21", "hora 10", "zoom 3"]}
+  - {nome: vau_z3_pedagio, area: cobre_vau, cmds: ["tp 16 21", "hora 10", "zoom 3"]}
+  - {nome: vau_z3_acampamento, area: cobre_vau, cmds: ["tp 40 26", "hora 10", "zoom 3"]}
+  - {nome: trecho_b_z1, area: cobre_trecho_b, cmds: ["hora 10", "zoom 1"]}
+  - {nome: trecho_b_z3, area: cobre_trecho_b, cmds: ["hora 10", "zoom 3"]}

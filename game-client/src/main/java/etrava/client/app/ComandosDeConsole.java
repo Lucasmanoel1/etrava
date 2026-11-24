@@ -354,7 +354,7 @@ public final class ComandosDeConsole {
             }
             case "viajar": { // R1-09: viajar LUGAR - o caminho do jogo (Command.Travel), a partir de uma saída de viagem
                 if (ctx.sim == null) return "sem jogo em andamento";
-                if (p.length < 2) return "viajar ID_DO_LUGAR (de uma área com saída de viagem, ex.: viajar estrada_do_cobre_teste)";
+                if (p.length < 2) return "viajar ID_DO_LUGAR (de uma área com saída de viagem, ex.: viajar vau_do_cobre)";
                 if (!ctx.content.locations().containsKey(p[1])) return "lugar inexistente: " + p[1];
                 // o console só existe com --debug: o lugar passa a ser conhecido, como se já se tivesse estado lá
                 ctx.sim.stateWorld().flags.put(etrava.sim.world.Lugares.VISITADO + p[1], true);
@@ -822,20 +822,22 @@ public final class ComandosDeConsole {
     }
 
     /**
-     * R1-09: a viagem da fumaça. Da estrada, viaja até {@code estrada_do_cobre_teste} (rota provisória) e volta ao
+     * R1-09: a viagem da fumaça. Da estrada, viaja até Brasa-Velha pela estrada do cobre (rota real, 12 h) e volta ao
      * Posto da Encruzilhada, pelo caminho do jogo ({@code Command.Travel}); cada perna vai para o log como
      * {@code VIAGEM ida ok} ou {@code VIAGEM ida FALHOU: motivo}.
      */
     static final class ViagemDeFumaca implements Rotina {
         private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(etrava.client.EtravaGame.class);
-        private static final float LIMITE = 8f;
-        static final String DESTINO = "estrada_do_cobre_teste", VOLTA = "posto_encruzilhada";
+        private static final float LIMITE = 30f; // a rota real tem 12 h e quatro pernas (R5-14)
+        static final String DESTINO = "brasa_velha", VOLTA = "posto_encruzilhada";
         private final Contexto ctx;
         private final String origem;
         /** 0 vai à estrada, 1 espera a ida, 2 espera a volta, 3 volta ao ponto de origem. */
         private int fase;
         private float tempo;
         private int falhas;
+        private int retomadas;
+        private float ultimaRetomada;
 
         ViagemDeFumaca(Contexto ctx) {
             this.ctx = ctx;
@@ -866,13 +868,19 @@ public final class ComandosDeConsole {
                     }
                 }
                 case 1 -> {
-                    if ("trecho_estrada".equals(v.areaId()) && ctx.sim.stateWorld().journey == null) {
+                    if ("brasa_velha".equals(v.areaId()) && ctx.sim.stateWorld().journey == null) {
                         LOG.info("VIAGEM ida ok");
                         ctx.sim.submit(new Command.Travel(VOLTA, etrava.sim.travel.Viagem.A_PE));
                         fase = 2;
                         tempo = 0;
+                    } else if (ctx.sim.stateWorld().journey != null && v.dialogue() == null && tempo - ultimaRetomada > 1.5f
+                            && retomadas < 6) {
+                        // a viagem parou no caminho (emboscada resolvida, parada): segue, como o jogador faria
+                        retomadas++;
+                        ultimaRetomada = tempo;
+                        ctx.sim.submit(new Command.Travel(DESTINO, etrava.sim.travel.Viagem.A_PE));
                     } else if (tempo > LIMITE) {
-                        falhar("ida", "não chegou ao trecho da estrada em " + LIMITE + " s (estava em " + v.areaId() + ")");
+                        falhar("ida", "não chegou a Brasa-Velha em " + LIMITE + " s (estava em " + v.areaId() + ", jornada " + ctx.sim.stateWorld().journey + ", hora " + v.clock().tick() + ")");
                         fase = 3;
                     }
                 }

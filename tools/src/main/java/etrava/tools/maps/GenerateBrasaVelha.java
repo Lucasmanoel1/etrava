@@ -137,6 +137,10 @@ public final class GenerateBrasaVelha {
         m.spot("velha", 35.0, 6.5);
         m.spot("rua", 36.0, 17.0);
         m.spawn("chegada", 22.0, 28.0);
+        // R5-14: o portão oeste, onde a estrada do cobre chega (saída de viagem em areas.yaml). Provisório: o
+        // mapa da cidade inteira (outro cartão) move isto. O ponto fica na rua, diante da muralha.
+        m.spot("portao", 2.6, 17.2);
+        m.spawn("portao", 3.8, 17.2);
 
         // conferência: nenhum ponto dentro de uma pegada nem fora do mapa jogável
         for (double[] p : m.marked) {
