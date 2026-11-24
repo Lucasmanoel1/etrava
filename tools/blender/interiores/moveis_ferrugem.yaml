@@ -15,6 +15,10 @@ manifesto:
   - {id: prop.bv_m_armario_frascos, folhas: [bv_m_armario_frascos]}
   - {id: prop.bv_m_fogareiro_chapa, folhas: [bv_m_fogareiro_chapa]}
   - {id: prop.bv_m_sacas_sal, folhas: [bv_m_sacas_sal]}
+  - {id: prop.bv_m_balanca_sal, folhas: [bv_m_balanca_sal]}
+  - {id: prop.bv_m_prateleira_chapa, folhas: [bv_m_prateleira_chapa]}
+  - {id: prop.bv_m_mesa_cadinho, folhas: [bv_m_mesa_cadinho]}
+  - {id: prop.bv_m_banco_tijolo, folhas: [bv_m_banco_tijolo]}
 elementos:
   - {nome: bv_m_balcao_rota, forma: balcao_rota}
   - {nome: bv_m_cofre_ferro, forma: cofre_ferro}
@@ -26,4 +30,8 @@ elementos:
   - {nome: bv_m_armario_frascos, forma: armario_frascos}
   - {nome: bv_m_fogareiro_chapa, forma: fogareiro_chapa}
   - {nome: bv_m_sacas_sal, forma: sacas_sal}
+  - {nome: bv_m_balanca_sal, forma: balanca_sal}
+  - {nome: bv_m_prateleira_chapa, forma: prateleira_chapa}
+  - {nome: bv_m_mesa_cadinho, forma: mesa_cadinho}
+  - {nome: bv_m_banco_tijolo, forma: banco_tijolo}
 pixelizador: {ambiente: 0.30, difusa: 0.52}

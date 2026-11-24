@@ -4071,6 +4071,16 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.bv_m_balanca_sal"
+  type: "sprite"
+  file: "arte/moveis/bv_m_balanca_sal.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_balanca_sal.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.bv_m_balcao_rota"
   type: "sprite"
   file: "arte/moveis/bv_m_balcao_rota.png"
@@ -4078,6 +4088,16 @@
   - 57.0
   - 69.0
   meta: "arte/moveis/bv_m_balcao_rota.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_banco_tijolo"
+  type: "sprite"
+  file: "arte/moveis/bv_m_banco_tijolo.png"
+  anchor:
+  - 57.0
+  - 69.0
+  meta: "arte/moveis/bv_m_banco_tijolo.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
@@ -4123,6 +4143,17 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.bv_m_mesa_cadinho"
+  type: "sprite"
+  file: "arte/moveis/bv_m_mesa_cadinho.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_mesa_cadinho_brilho.png"
+  meta: "arte/moveis/bv_m_mesa_cadinho.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.bv_m_mesa_mestres"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_mestres.png"
@@ -4140,6 +4171,17 @@
   - 57.0
   - 69.0
   meta: "arte/moveis/bv_m_mesa_pratico.json"
+  scale: 2
+  source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_m_prateleira_chapa"
+  type: "sprite"
+  file: "arte/moveis/bv_m_prateleira_chapa.png"
+  anchor:
+  - 57.0
+  - 69.0
+  emissive: "arte/moveis/bv_m_prateleira_chapa_brilho.png"
+  meta: "arte/moveis/bv_m_prateleira_chapa.json"
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"

@@ -927,7 +927,7 @@ def mesa_cadinho(el, fase):
                              cx(bm, -0.73, -0.69, -0.42, 0.42, 0.7, 0.92), cx(bm, 0.69, 0.73, -0.42, 0.42, 0.7, 0.92)),
        M["ferro"])
     ob("mc_pes", lambda bm: [cx(bm, sx * 0.62 - 0.045, sx * 0.62 + 0.045, sy * 0.34 - 0.045, sy * 0.34 + 0.045, 0.0, 0.72)
-                             for sx in (-1, 1) for sy in (-1, 1)], M["trilho"])
+                             for sx in (-1, 1) for sy in (-1, 1)], M["ferro"])
     ob("mc_travessas", lambda bm: (cx(bm, -0.62, 0.62, -0.03, 0.03, 0.15, 0.21),
                                    [cx(bm, sx * 0.62 - 0.02, sx * 0.62 + 0.02, -0.34, 0.34, 0.15, 0.21) for sx in (-1, 1)]),
        M["ferro"])
