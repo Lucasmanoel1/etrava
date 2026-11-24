@@ -88,7 +88,7 @@
               any:
                 - {flag: contou_registradores_mina}
                 - all:
-                    - {arc: {id: a2_avel, outcome: averiguacao}}
+                    - {arc: {id: a2_avel, stage: averiguacao}}
                     - {npc: {id: registrador, status: present}}
             to: averiguada
           - {weight: 2, to: oren_leva_resposta}
