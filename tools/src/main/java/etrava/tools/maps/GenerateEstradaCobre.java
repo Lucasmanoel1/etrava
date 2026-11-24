@@ -67,7 +67,37 @@ public final class GenerateEstradaCobre {
         ocupado.add(new Caixa(cx - w / 2, cy - d / 2, cx + w / 2, cy + d / 2));
     }
 
+    /** Água do rio do vau (null nos outros mapas): nada de árvore ou pedra a menos de 2 tiles dela. */
+    private boolean[] agua;
+
+    private static double ruido(int a, int b) {
+        long h = a * 73856093L ^ b * 19349663L ^ 0x9E3779B97F4A7C15L;
+        h ^= h >>> 29; h *= 0xBF58476D1CE4E5B9L; h ^= h >>> 32;
+        return (h & 0xFFFFFF) / (double) 0x1000000;
+    }
+
+    /** Põe o rio no terreno e na colisão: agua = pedra bloqueada, rasa = plantio livre. */
+    private void aplicarRio(MapBuilder m, boolean[] rasa) {
+        for (int i = 0; i < agua.length; i++) {
+            if (!agua[i]) continue;
+            int x = i % m.w, y = i / m.w;
+            m.set(x, y, rasa[i] ? PLANTIO : PEDRA);
+            if (rasa[i]) m.unblock(x, y); else m.block(x, y);
+        }
+    }
+
+    private boolean pertoDaAgua(MapBuilder m, double x, double y) {
+        if (agua == null) return false;
+        for (int dy = -2; dy <= 2; dy++)
+            for (int dx = -2; dx <= 2; dx++) {
+                int tx = (int) x + dx, ty = (int) y + dy;
+                if (tx >= 0 && ty >= 0 && tx < m.w && ty < m.h && agua[ty * m.w + tx]) return true;
+            }
+        return false;
+    }
+
     private boolean livre(MapBuilder m, double x, double y, double margem) {
+        if (pertoDaAgua(m, x, y)) return false;
         if (x < 2 || y < 2 || x > m.w - 2 || y > m.h - 2) return false;
         if (m.collision[(int) y * m.w + (int) x] != 0) return false;
         for (Caixa c : ocupado) if (c.perto(x, y, margem)) return false;
@@ -201,36 +231,47 @@ public final class GenerateEstradaCobre {
         m.road(14, 20, 23, 19.5, 3.2, TERRA);     // até a cabeceira da ponte
         m.road(14, 20, 20, 24, 3.0, TERRA);       // o desvio até a passagem rasa
         m.road(20, 24, 24, 24.5, 3.0, TERRA);
-        // o rio: ~8 m, de norte a sul, margens irregulares; pedra bloqueada (o MapBuilder não tem água)
+        // o rio: de borda a borda (norte -> sul), serpenteando, 6 a 9 m de largura, margem recortada tile a tile.
+        // A passagem rasa fica nas linhas 23 a 25. Fora dela, alguns tiles rasos na beira (andáveis).
+        agua = new boolean[m.w * m.h];
+        boolean[] rasa = new boolean[m.w * m.h];
         for (int y = 1; y < m.h - 1; y++) {
-            int x0 = 24 + (int) Math.round(Math.sin(y * 0.45) * 1.2);
-            for (int x = x0; x < x0 + 8; x++) {
-                m.set(x, y, PEDRA);
-                m.block(x, y);
-            }
+            double centro = 28.5 + 2.4 * Math.sin((y - 22) * 0.17) + 0.8 * Math.sin(y * 0.43);
+            double larg = 7.5 + 1.5 * Math.sin(y * 0.31 + 1.0);
+            double oeste = centro - larg / 2 + (ruido(y, 1) - 0.5) * 1.4;
+            double leste = centro + larg / 2 + (ruido(y, 2) - 0.5) * 1.4;
+            for (int x = 1; x < m.w - 1; x++)
+                if (x + 0.5 >= oeste && x + 0.5 <= leste) agua[y * m.w + x] = true;
         }
-        // a passagem rasa: três metros, andáveis, ao lado da ponte (y = 23, 24 e 25); só dentro do rio vira
-        // plantio (-> agua_rasa); a terra da estrada em volta continua terra
-        for (int y = 23; y <= 25; y++)
-            for (int x = 22; x < 34; x++) {
-                boolean noRio = m.collision[y * m.w + x] != 0;
-                m.set(x, y, noRio ? PLANTIO : TERRA);
-                m.unblock(x, y);
+        for (int y = 2; y < m.h - 2; y++)
+            for (int x = 2; x < m.w - 2; x++) {
+                int i = y * m.w + x;
+                if (!agua[i]) continue;
+                boolean beira = !agua[i - 1] || !agua[i + 1] || !agua[i - m.w] || !agua[i + m.w];
+                if (beira && y != 22 && y != 26 && ruido(x * 57 + y, 3) < 0.3) rasa[i] = true;
             }
+        for (int y = 23; y <= 25; y++)
+            for (int x = 1; x < m.w - 1; x++) if (agua[y * m.w + x]) rasa[y * m.w + x] = true;
+        for (int y = 23; y <= 25; y++) // a terra da estrada até as duas margens da passagem
+            for (int x = 18; x < 40; x++) if (!agua[y * m.w + x]) m.set(x, y, TERRA);
+        aplicarRio(m, rasa);
         // a estrada do outro lado: da cabeceira leste da ponte e da passagem até a saída
         m.road(32, 19.5, 44, 21, 3.2, TERRA);
         m.road(31, 24.5, 38, 23, 3.0, TERRA);
         m.road(38, 23, 44, 21, 3.0, TERRA);
         m.road(44, 21, 56, 21, 3.4, TERRA);
+        aplicarRio(m, rasa); // as estradas não passam por cima da água
         saidas(m, 20.2, 21.2);
 
         // ---- a ponte caída, no meio do rio (bloqueada: o rio já bloqueia)
         grande(m, "bv_ponte_caida", 28.0, 19.5, 9, 4);
         // pedras do leito na passagem rasa, para marcar o vau
-        coisa(m, "pedras", 26.0, 22.0);
-        coisa(m, "pedras", 29.4, 22.2);
-        coisa(m, "pedras", 27.6, 26.9);
-        coisa(m, "pedras", 30.6, 26.6);
+        for (int y : new int[] {22, 27}) { // pedras do leito nas duas beiras, nunca na água
+            int xo = -1, xl = -1;
+            for (int x = 0; x < m.w; x++) if (agua[y * m.w + x]) { if (xo < 0) xo = x; xl = x; }
+            coisa(m, "pedras", xo - 2.5, y + 0.5);
+            coisa(m, "pedras", xl + 3.5, y + 0.5);
+        }
 
         // ---- o pedágio, na estrada antes do vau: a barreira cobre a metade norte da estrada (3,4 m de largura);
         // a metade sul fica livre até a arte dizer a pegada e o conteúdo do pedágio (R6) fechar a passagem
