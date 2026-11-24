@@ -8,3 +8,10 @@ about: "Mestra dos fornos, a mais velha dos três. Mede gente como mede ferro."
 schedule:
   - {from: "05:00", to: "22:00", do: trabalhar, at: bv_casa_fornos/mesa_mestres}
   - {from: "22:00", to: "05:00", do: dormir, at: brasa_velha/casa_1_porta, hidden: true}
+schedules:
+  assembleia:   # B1: a assembleia no pátio (3 h; o arco devolve ao padrão)
+    - {from: "00:00", to: "12:00", do: conversar, at: brasa_velha/patio_banca_1}
+    - {from: "12:00", to: "00:00", do: conversar, at: brasa_velha/patio_banca_1}
+  sem_mesa:     # B1 `tomada`: Juna deixa de ser mestra; fica no forno e em casa
+    - {from: "05:00", to: "21:00", do: trabalhar, at: brasa_velha/forno_turno_1}
+    - {from: "21:00", to: "05:00", do: dormir, at: brasa_velha/casa_1_porta, hidden: true}

@@ -8,3 +8,7 @@ about: "Um dos três mestres dos fornos. Fala de dinheiro."
 schedule:
   - {from: "07:00", to: "19:00", do: contar, at: bv_casa_fornos/mesa_mestres}
   - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_4_porta, hidden: true}
+schedules:
+  assembleia:   # B1: a assembleia no pátio
+    - {from: "00:00", to: "12:00", do: conversar, at: brasa_velha/patio_banca_2}
+    - {from: "12:00", to: "00:00", do: conversar, at: brasa_velha/patio_banca_2}

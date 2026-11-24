@@ -8,6 +8,7 @@
 slots:
   - abertura
   - {id: b1_rota, arc: b1_rota}
+  - {id: b2_carroca, arc: b2_carroca}
 
 fragments:
   - slot: abertura
@@ -38,3 +39,28 @@ fragments:
     when: {arc: {id: b1_rota, stage: tomada}}
     text: "O portão de Brasa-Velha é da Rota agora. Juna Calder não senta mais à mesa dos mestres."
     letter: "Contam que os cobradores ficaram com o portão de Brasa-Velha. Uma mestra dos fornos perdeu o lugar."
+
+  # ---- B2: os quatro da carroça
+  - slot: b2_carroca
+    text: "No forno de todos, Mina segue no turno da manhã. Não pergunta de onde veio, e ninguém pergunta por ela."
+    letter: "Disseram que o homem de fora, aquele que andou por aqui, foi visto na estrada do cobre. Perguntando, como sempre."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: reconhecem_se}}
+    text: "Mina voltou ao turno com uma coisa a menos para não dizer. O Caolho ainda corre até a porta quando ouve passo de fora."
+    letter: "Chegou notícia de uma moça de Brasa-Velha que perguntou por você. Não disse o nome, disse que você sabia."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: oren_leva_resposta}}
+    text: "O homem de fora deixou Brasa-Velha com uma resposta que não contou a ninguém. Mina não soube que era sobre ela."
+    letter: "O homem de fora passou de novo pela estrada, dizem, mais leve. Não parou aqui."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: mina_some}}
+    text: "O turno da manhã do forno de todos tem uma vaga. Mina foi embora com a caravana do sal, antes de clarear."
+    letter: "De Brasa-Velha contam de uma fundidora que sumiu com a caravana. Gente que some de madrugada sabe o que faz."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: averiguada}}
+    text: "Os registradores de Caldris levaram Mina para averiguação. O Nonô ainda guarda a vara de ferro dela."
+    letter: "Ouvi que os homens do registro levaram uma moça de Brasa-Velha. Ninguém soube dizer para onde."

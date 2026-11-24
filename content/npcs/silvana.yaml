@@ -9,3 +9,7 @@ schedule:
   - {from: "06:00", to: "12:00", do: olhar, at: brasa_velha/forno}
   - {from: "12:00", to: "19:00", do: escrever, at: bv_casa_fornos/cabeceira}
   - {from: "19:00", to: "06:00", do: dormir, at: brasa_velha/casa_5_porta, hidden: true}
+schedules:
+  assembleia:   # B1: a assembleia no pátio
+    - {from: "00:00", to: "12:00", do: conversar, at: brasa_velha/patio_banca_3}
+    - {from: "12:00", to: "00:00", do: conversar, at: brasa_velha/patio_banca_3}

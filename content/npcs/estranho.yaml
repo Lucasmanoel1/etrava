@@ -13,3 +13,9 @@ schedule:
   - {from: "10:00", to: "13:00", do: andar, at: vila/cemiterio}
   - {from: "13:00", to: "17:00", do: perguntar, at: vila/praca_norte}
   - {from: "17:00", to: "22:00", do: esperar, at: taverna/mesa_canto}
+schedules:
+  brasa:        # B2 `oren_chega` (R6-04; o R6-13 completa)
+    - {from: "22:00", to: "07:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+    - {from: "07:00", to: "12:00", do: perguntar, at: brasa_velha/rua}
+    - {from: "12:00", to: "17:00", do: perguntar, at: brasa_velha/forno}
+    - {from: "17:00", to: "22:00", do: esperar, at: bv_cadinho/mesa_d}

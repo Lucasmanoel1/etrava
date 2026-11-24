@@ -84,3 +84,32 @@
   lethal: true
   lines:
     ataque: "(um som de voz, longe, chamando alguém por um nome que não é o seu)"
+
+# R6 (D-164 §7): gente que largou a milícia. Mais firme que o saqueador; se rende cedo, não rouba à toa.
+- id: desertor
+  name: Desertor
+  kind: humano
+  sprite: personagem.desertor_a
+  health: 46
+  damage: 9
+  protection: 2
+  skill: 26
+  speed: 3.5
+  reach: 1.7
+  attackTime: 1.6
+  windup: 0.55
+  aggro: 9
+  leash: 18
+  flee: 0.3
+  surrender: 0.7
+  robs: true
+  loot:
+    - {item: faca}
+  money: 4
+  lines:
+    ataque: "Não é pessoal. Larga a bolsa."
+    rende: "Chega. Chega. Eu já larguei uma guerra, larguo esta."
+    foge: "Não vale o soldo. Nunca valeu."
+    vence: "Viu? Não foi pessoal."
+    poupado: "Vou lembrar disso. Não sei se é bom."
+
