@@ -253,6 +253,93 @@ public final class GenerateBrasaVelha {
         casa(m, 11, 5.2, 47.0); casa(m, 12, 5.2, 56.0); casa(m, 13, 16.5, 51.0); casa(m, 14, 23.5, 52.0);
     }
 
+    /** Monte de escória virando jardim: o monte, mato e uma árvore morta. */
+    private void jardimDeEscoria(MapBuilder m, double x, double y) {
+        if (!objeto(m, "bv_monte_escoria", x, y)) return;
+        objeto(m, "feno", x + 1.3, y + 0.5);
+        objeto(m, "arvore_morta", x - 1.5, y + 0.9);
+    }
+
+    /** Espalha objetos da cidade numa zona, sem tapar porta nem rua (o que não cabe é pulado). */
+    private void espalhar(MapBuilder m, Random r, double x0, double y0, double x1, double y1, int n, String... pool) {
+        for (int i = 0; i < n; i++)
+            objeto(m, pool[r.nextInt(pool.length)], x0 + r.nextDouble() * (x1 - x0), y0 + r.nextDouble() * (y1 - y0));
+    }
+
+    private void objetos(MapBuilder m) {
+        Random r = new Random(9672);
+        // o forno de todos e o largo: fole, tina, lingotes, carvão, o quadro dos turnos
+        objeto(m, "bv_fole", 15.0, 15.9); objeto(m, "bv_tina_tempera", 17.0, 15.8);
+        objeto(m, "bv_lingoteira", 20.6, 15.8); objeto(m, "bv_lingotes", 21.9, 15.9);
+        objeto(m, "bv_pilha_carvao", 22.8, 14.3); objeto(m, "bv_cesto_carvao", 13.9, 16.5);
+        objeto(m, "bv_quadro_turnos", 12.7, 13.6); objeto(m, "bv_bigorna_rua", 13.2, 18.4);
+        // o pátio da escória: quatro bancas em fileira, cada uma com seu carrinho e seu monte
+        for (double x : new double[] {19, 25, 31, 37}) {
+            objeto(m, "bv_banca_escoria", x, 37.0);
+            objeto(m, "bv_carrinho_escoria", x + 2.4, 36.4); objeto(m, "bv_cesto_carvao", x - 2.0, 37.6);
+        }
+        objeto(m, "bv_carrinho_escoria", 14.0, 41.5); objeto(m, "bv_monte_escoria", 36.0, 41.8);
+        objeto(m, "bv_pilha_carvao", 20.0, 42.0); objeto(m, "bv_trilho_solto", 27.0, 41.5);
+        // casa dos fornos, Rota e portão: o que há onde se espera
+        objeto(m, "bv_cesto_carvao", 50.5, 15.0); objeto(m, "bv_pilha_carvao", 60.8, 13.4);
+        objeto(m, "bv_quadro_turnos", 53.2, 14.4); objeto(m, "bv_carrinho_escoria", 20.8, 66.0);
+        objeto(m, "bv_cesto_carvao", 12.7, 65.0); objeto(m, "bv_trilho_solto", 11.0, 60.0);
+        // em volta de cada forno morto: o que sobrou do ofício
+        for (double[] f : new double[][] {{47.5, 9.5}, {68, 10}, {84, 10}, {52, 34.5}, {60, 34.5}, {68, 34.5}, {76, 34.5},
+                {84, 34.5}, {90.6, 34.5}, {60, 46}})
+            espalhar(m, r, f[0] - 4.5, f[1] - 4.0, f[0] + 4.5, f[1] + 4.0, 4, "bv_monte_escoria", "bv_pilha_carvao",
+                    "bv_carrinho_escoria", "bv_trilho_solto", "bv_lingoteira", "bv_cesto_carvao", "entulho");
+        // os jardins de escória: aqui e ali, nos fundos
+        double[][] jardins = {{47, 3.8}, {62, 4.4}, {74, 4.2}, {88, 4.4}, {45.5, 25}, {91, 24}, {92, 32}, {46, 41},
+                {34, 48}, {50, 52}, {66, 56}, {80, 50}, {88, 62}, {28, 60}, {4.8, 40}, {20, 56}};
+        for (double[] j : jardins) jardimDeEscoria(m, j[0], j[1]);
+        // os fundos: escória, carvão e sucata sem dono
+        espalhar(m, r, 46, 2.5, 93, 6.5, 14, "bv_monte_escoria", "bv_pilha_carvao", "bv_trilho_solto", "entulho", "pedras");
+        espalhar(m, r, 28, 46, 92, 69, 40, "bv_monte_escoria", "bv_pilha_carvao", "bv_carrinho_escoria", "bv_lingoteira",
+                "bv_trilho_solto", "entulho", "pedras", "bv_cesto_carvao", "bv_bigorna_rua");
+        espalhar(m, r, 2.5, 33, 8, 69, 8, "bv_monte_escoria", "entulho", "pedras", "bv_cesto_carvao");
+        espalhar(m, r, 47, 38, 92, 46, 12, "bv_monte_escoria", "bv_carrinho_escoria", "bv_trilho_solto", "pedras");
+        espalhar(m, r, 47, 19, 93, 27, 10, "bv_cesto_carvao", "bv_lingotes", "bv_carrinho_escoria", "pedras");
+        // ao longo das ruas: carrinhos e trilhos largados na beira
+        for (double x = 50; x < 92; x += 6.5) objeto(m, r.nextBoolean() ? "bv_carrinho_escoria" : "bv_trilho_solto", x, 15.3 + r.nextDouble() * 0.2);
+    }
+
+    /** Anda pela grade (0,25 m, pegadas engordadas 0,3 m) a partir do spawn do portão: todo ponto marcado tem de ser alcançável. */
+    private void conferirAlcance(MapBuilder m) {
+        int r = 4, W = m.w * r, H = m.h * r;
+        boolean[] bloq = new boolean[W * H];
+        for (int cy = 0; cy < H; cy++)
+            for (int cx = 0; cx < W; cx++) {
+                double x = (cx + 0.5) / r, y = (cy + 0.5) / r;
+                boolean b = m.collision[(int) y * m.w + (int) x] != 0;
+                for (int i = 0; i < ocupado.size() && !b; i++) {
+                    Caixa c = ocupado.get(i);
+                    b = x >= c.x0() - 0.3 && x < c.x1() + 0.3 && y >= c.y0() - 0.3 && y < c.y1() + 0.3;
+                }
+                bloq[cy * W + cx] = b;
+            }
+        boolean[] visto = new boolean[W * H];
+        java.util.ArrayDeque<Integer> fila = new java.util.ArrayDeque<>();
+        int ini = (int) (67.2 * r) * W + (int) (10.0 * r);
+        fila.add(ini); visto[ini] = true;
+        while (!fila.isEmpty()) {
+            int c = fila.poll(), x = c % W, y = c / W;
+            for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int nx = x + d[0], ny = y + d[1];
+                if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+                int n = ny * W + nx;
+                if (visto[n] || bloq[n]) continue;
+                visto[n] = true; fila.add(n);
+            }
+        }
+        StringBuilder ruim = new StringBuilder();
+        for (double[] p : m.marked) {
+            int c = (int) (p[1] * r) * W + (int) (p[0] * r);
+            if (!visto[c]) ruim.append(" (").append(p[0]).append(",").append(p[1]).append(")");
+        }
+        if (ruim.length() > 0) throw new IllegalStateException("pontos que não se alcança a pé do portão:" + ruim);
+    }
+
     private MapBuilder cidade() {
         MapBuilder m = new MapBuilder(96, 72, TERRA); // TERRA vira tile.escoria na gravação
         m.border();
@@ -265,6 +352,7 @@ public final class GenerateBrasaVelha {
         porta(m, "pratico", 28.5, 23.6, true);
         casa(m, 1, 15.5, 21.5); casa(m, 2, 22.0, 21.5);
         construcoes(m);
+        objetos(m);
         // pontos do portão (R5-14): a saída de viagem passa pelo vão
         m.spot("portao", 10.0, 70.0);
         m.spawn("portao", 10.0, 67.2);
@@ -276,6 +364,7 @@ public final class GenerateBrasaVelha {
             if (p[0] < 1 || p[1] < 1 || p[0] > m.w - 1 || p[1] > m.h - 1)
                 throw new IllegalStateException("ponto fora do mapa: " + p[0] + "," + p[1]);
         }
+        conferirAlcance(m);
         System.out.println("objetos de enfeite pulados por falta de lugar: " + pulados);
         return m;
     }
