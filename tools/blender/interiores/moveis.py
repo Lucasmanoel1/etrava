@@ -958,6 +958,46 @@ def banco_tijolo(el, fase):
     ob("bt_cinta", lambda bm: [cx(bm, x - 0.2, x + 0.2, -0.22, 0.22, 0.4, 0.43) for x in (-0.65, 0.65)], M["ferro"])
 
 
+def escada(el, fase):
+    """Escada de tábua escura encostada na parede oeste (R5-11b): sobe para o oeste, os degraus de tábua com
+    espelho escuro, duas longarinas, corrimão do lado aberto (sul) e o alçapão do andar de cima onde ela some.
+    Pegada 2 × 1 m: x de -1 (parede) a 1 (pé da escada)."""
+    M = _mf()
+    n, alto, larg = 12, 2.6, 0.9
+    corrida = 1.8 / n
+    sobe = alto / n
+    yl = larg / 2
+
+    def degraus(bm):
+        for i in range(n):
+            xa = 1.0 - (i + 1) * corrida        # a borda dianteira do degrau i é a de x maior
+            xb = xa + corrida + 0.03
+            z = (i + 1) * sobe
+            cx(bm, xa, min(xb, 1.0), -yl, yl, z - 0.045, z)
+    ob("esc_degraus", degraus, M["esc"])
+
+    def espelhos(bm):
+        for i in range(n):
+            x = 1.0 - i * corrida
+            cx(bm, x - 0.03, x, -yl + 0.02, yl - 0.02, i * sobe, (i + 1) * sobe - 0.045)
+    ob("esc_espelhos", espelhos, M["breu"])
+
+    def longarinas(bm):
+        for y in (-yl - 0.03, yl + 0.03):
+            diag(bm, Vector((1.0, -y, 0.05)), Vector((1.0 - n * corrida, -y, alto - 0.12)), 0.1)
+    ob("esc_longarinas", longarinas, M["esc"])
+
+    def corrimao(bm):
+        y = -(-yl - 0.06)     # lado sul (y do jogo negativo) = Y do Blender positivo
+        for i in range(0, n + 1, 3):
+            x = 1.0 - i * corrida
+            cx(bm, x - 0.025, x + 0.025, -0.0 + y - 0.025 - 0.0, y + 0.025, i * sobe, i * sobe + 0.95)
+        diag(bm, Vector((1.0, y, 0.95)), Vector((1.0 - n * corrida, y, alto + 0.95)), 0.05)
+    ob("esc_corrimao", corrimao, M["ferro"])
+    ob("esc_alcapao", lambda bm: (cx(bm, -1.0, -0.2, -yl - 0.05, yl + 0.05, alto, alto + 0.12),
+                                   cx(bm, -1.0, -0.7, -yl, yl, alto - 0.5, alto)), M["breu"])
+
+
 FORMAS.update({f.__name__: f for f in (balcao_rota, cofre_ferro, mesa_mestres, cadeira_espaldar, sino_mesa,
                                        catre_ferro, mesa_pratico, armario_frascos, fogareiro_chapa, sacas_sal,
-                                       balanca_sal, prateleira_chapa, mesa_cadinho, banco_tijolo)})
+                                       balanca_sal, prateleira_chapa, mesa_cadinho, banco_tijolo, escada)})
