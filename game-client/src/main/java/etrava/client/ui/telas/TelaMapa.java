@@ -149,31 +149,40 @@ public final class TelaMapa {
     }
 
     /**
-     * A aba Região: o pergaminho do tema com a trama do papel e, da região onde o jogador está, os lugares conhecidos
+     * A aba Região: a ilustração da região (R5-16; sem ela, o pergaminho do tema com a trama) e, da região onde o jogador está, os lugares conhecidos
      * no {@code mapPos} do lugar. O nome da região vai no canto de cima, à esquerda.
      */
     private Group regiao(WorldView view, float w, float h) {
         var tema = c.tema;
         Group mapa = new Group();
         mapa.setSize(w, h);
-        Image papel = new Image(tema.peca("ui.pergaminho"));
-        papel.setSize(w, h);
-        papel.setTouchable(Touchable.disabled);
-        mapa.addActor(papel);
-        if (tema.peca("ui.papel_trama") instanceof TextureRegionDrawable trama && trama.getRegion().getTexture() != null) {
-            Image t = new Image(new TiledDrawable(trama.getRegion()));
-            t.setBounds(1, 1, w - 2, h - 2);
-            t.setColor(0.94f, 0.90f, 0.84f, 1f); // um papel mais velho que o do painel, para a folha se destacar dele
-            t.setTouchable(Touchable.disabled);
-            mapa.addActor(t);
-        }
-
         ContentDb.AreaEntry area = c.content.areaEntries().get(view.areaId());
         String aqui = area == null ? null : area.location();
         LocationDef local = aqui == null ? null : c.content.locations().get(aqui);
         String regiaoId = local != null ? local.region()
                 : c.content.regions().isEmpty() ? null : c.content.regions().keySet().iterator().next();
         var reg = regiaoId == null ? null : c.content.regions().get(regiaoId);
+        // R5-16: a ilustração da região (regions.yaml `map`); sem ela, o pergaminho em branco do R1-08
+        Texture ilustracao = reg == null || reg.map() == null ? null : c.assets.texture(reg.map());
+        if (ilustracao != null) {
+            Image img = new Image(ilustracao);
+            img.setSize(w, h);
+            img.setTouchable(Touchable.disabled);
+            mapa.addActor(img);
+        } else {
+            Image papel = new Image(tema.peca("ui.pergaminho"));
+            papel.setSize(w, h);
+            papel.setTouchable(Touchable.disabled);
+            mapa.addActor(papel);
+            if (tema.peca("ui.papel_trama") instanceof TextureRegionDrawable trama && trama.getRegion().getTexture() != null) {
+                Image t = new Image(new TiledDrawable(trama.getRegion()));
+                t.setBounds(1, 1, w - 2, h - 2);
+                t.setColor(0.94f, 0.90f, 0.84f, 1f); // um papel mais velho que o do painel, para a folha se destacar dele
+                t.setTouchable(Touchable.disabled);
+                mapa.addActor(t);
+            }
+        }
+
         if (reg != null) {
             Label nome = new Label(reg.name() != null ? reg.name() : reg.id(), tema.titulo);
             nome.pack();

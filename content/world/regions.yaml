@@ -7,4 +7,4 @@
   name: Interior das Terras de Ferrugem
   civilization: terras_ferrugem
   art: ferrugem
-  map: ilustracao.mapa
+  map: ilustracao.mapa_regiao   # R5-16 (o vale de Pedra-Mansa continua em ilustracao.mapa, aba Comarca)

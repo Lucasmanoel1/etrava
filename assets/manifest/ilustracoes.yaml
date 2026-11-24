@@ -14,6 +14,11 @@
   file: ilustracoes/mapa.png
   source: "Gerado por IA (Dreamina, Seedream 5.0 Pro) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: ilustracao.mapa_regiao
+  type: illustration
+  file: ilustracoes/mapa_regiao.png
+  source: "Gerado por IA (Dreamina, Seedream 5.0 Pro) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: ilustracao.menu
   type: illustration
   file: ilustracoes/menu.png

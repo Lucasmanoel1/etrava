@@ -8,13 +8,13 @@
 - id: pedra_mansa
   name: Pedra-Mansa
   region: ferrugem_interior
-  mapPos: [0.23, 0.43]
+  mapPos: [0.07, 0.76]   # R5-16: na ilustração da região
   comarca: pedra_mansa
   known: start
 
 - id: posto_encruzilhada
   name: Posto da Encruzilhada
   region: ferrugem_interior
-  mapPos: [0.78, 0.30]
+  mapPos: [0.35, 0.79]
   comarca: pedra_mansa
   known: start

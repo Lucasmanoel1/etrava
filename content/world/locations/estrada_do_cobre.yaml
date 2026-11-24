@@ -3,6 +3,6 @@
 - id: estrada_do_cobre
   name: Estrada do Cobre
   region: ferrugem_interior
-  mapPos: [0.84, 0.28]
+  mapPos: [0.68, 0.45]
   comarca: pedra_mansa
   known: debug   # só o console revela

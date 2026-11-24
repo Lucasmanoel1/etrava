@@ -139,12 +139,12 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | feito | etrava-arte | 14 móveis, pegadas escolhidas pelo agente; fracos e aceitos: sacas pouco articuladas, frascos azul-escuro |
 | R5-11 | Os cinco interiores | feito | etrava-mapa | saídas provisórias no spawn `chegada` (as portas da fatia são spots, não spawns): spawns nas portas no R5-13; paredes de enxaimel → R5-11b; escada do Cadinho sem prop → R5-11b |
-| R5-11b | Casca de tijolo dos interiores e escada | em andamento | etrava-arte | cartão novo na conferência do R5-11 |
+| R5-11b | Casca de tijolo dos interiores e escada | voltou | etrava-arte | paredes e escada aceitas; piso de tijolo vermelho demais (funde com a parede) |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
 | R5-13 | Brasa-Velha inteira | em andamento | etrava-mapa | acréscimo: spawns nas portas e saídas cidade ↔ interiores (a pendência do R5-11) |
 | R5-14 | Estrada do cobre e o vau | feito | etrava-mapa | retomado; rota real de 4 pernas de 3 h; fumaça reenvia a viagem depois de emboscada; `ChaosTest` salva a cada 1/60 (a semente 2 ficava sem salvar). Na conferência: feno espalhado como "mato" e rio de pedra → R5-14b e R5-14c |
 | R5-14b | Estrada: mato de verdade e o rio | em andamento | etrava-mapa | |
-| R5-14c | O chão de água | em andamento | etrava-arte | |
+| R5-14c | O chão de água | feito | etrava-arte | prioridade de borda −1 (funda) e 0 (rasa): grama e terra comem a água; o render mexe em bytes dos terrenos antigos: reverter (o agente reverteu) |
 | R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
-| R5-16 | Ilustração do mapa da região | livre | orquestrador |  |
+| R5-16 | Ilustração do mapa da região | em andamento | orquestrador | 2 gerações (120 créditos): a 1ª pôs o vau fora do caminho |
 | R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |
