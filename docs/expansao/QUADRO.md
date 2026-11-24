@@ -138,7 +138,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-08 | Caolho e os desertores | feito | etrava-arte | Caolho em papel `camada` (some das folhas de revisão): papel `cao` no R5-17 ou R8; desertores com lança curta, machadinha, espada curta (peças novas: `capacete_velho`, `faixa_braco`, `espada_curta`); lobo idêntico |
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | feito | etrava-arte | 14 móveis, pegadas escolhidas pelo agente; fracos e aceitos: sacas pouco articuladas, frascos azul-escuro |
-| R5-11 | Os cinco interiores | em andamento | etrava-mapa | saída da casa dos fornos e da Rota provisória no ponto `rua` até o R5-13 |
+| R5-11 | Os cinco interiores | feito | etrava-mapa | saídas provisórias no spawn `chegada` (as portas da fatia são spots, não spawns): spawns nas portas no R5-13; paredes de enxaimel → R5-11b; escada do Cadinho sem prop → R5-11b |
+| R5-11b | Casca de tijolo dos interiores e escada | em andamento | etrava-arte | cartão novo na conferência do R5-11 |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
 | R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-14 (os dois mexem em `GenerateBrasaVelha`) |
 | R5-14 | Estrada do cobre e o vau | em andamento | etrava-mapa | retomado; a troca da rota de teste arrasta testes e console (escopo aceito) |
