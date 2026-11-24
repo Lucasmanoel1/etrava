@@ -1,0 +1,27 @@
+# Guarda da caravana do sal, variação A (R5-07, camada C). Mesma roupa do B, corpo diferente: gibão acolchoado,
+# lenço azul no pescoço (o azul numa peça só), lança curta. papel saqueador para ter golpe, dano e queda.
+tipo: personagem
+id: guarda_caravana_a
+manifesto: {id: personagem.guarda_caravana_a, papel: saqueador}
+ficha:
+  idade: 34
+  oficio: guarda de caravana
+  traco: gibão acolchoado + lenço azul + lança curta
+  postura: atento, peso nos dois pés, mão na lança
+  trabalho: nenhum
+pixelorama: true
+quadro: [80, 96]
+ancora: [40, 88]
+direcoes: 8
+jeito: {passada: 1.05, fps: 9, balanco: 0.6}
+corpo: {altura: 1.90, corpo: largo, bracos: 1.2, cabeca: 1.1}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: gibao, rampa: tecido_cinza}
+  - {peca: lenco_pescoco, rampa: tecido_azul}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: curto}
+  - {peca: cinto, rampa: couro}
+ferramenta: {mao_d: lanca_curta}

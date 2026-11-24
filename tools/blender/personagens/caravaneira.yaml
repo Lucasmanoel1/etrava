@@ -1,0 +1,27 @@
+# Caravaneira da caravana do sal (R5-07, camada C). Roupa de estrada dos Cantões com o azul numa peça só (colete).
+# Não é a Rede Saran: sem chapéu de aba, sem capa, sem cajado; lenço na cabeça, corpo largo, fardo às costas.
+tipo: personagem
+id: caravaneira
+manifesto: {id: personagem.caravaneira, papel: comum}
+ficha:
+  idade: 45
+  oficio: caravaneira (sal)
+  traco: lenço na cabeça + colete azul dos Cantões + calça de estrada + fardo
+  postura: corpulenta, passo largo e pesado de quem carrega
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8.5, balanco: 0.9}
+corpo: {altura: 1.62, corpo: largo, sexo: f, cabeca: 1.15}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: colete, rampa: tecido_azul}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: lenco_cabeca, rampa: palha}
+  - {peca: fardo, rampa: linho}
+  - {peca: cinto, rampa: couro}

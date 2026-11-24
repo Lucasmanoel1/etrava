@@ -2227,6 +2227,80 @@
   scale: 2
   source: "Blender (tools/blender/personagens/caolho.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.caravaneira"
+  type: "spritesheet"
+  file: "arte/personagens/caravaneira.png"
+  meta: "arte/personagens/caravaneira.json"
+  frame:
+  - 42
+  - 63
+  anchor:
+  - 21.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.5
+      stride: 0.9529
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/caravaneira.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.carroceiro"
+  type: "spritesheet"
+  file: "arte/personagens/carroceiro.png"
+  meta: "arte/personagens/carroceiro.json"
+  frame:
+  - 45
+  - 63
+  anchor:
+  - 23.0
+  - 60.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9724
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/carroceiro.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.ciro"
   type: "spritesheet"
   file: "arte/personagens/ciro.png"
@@ -2774,6 +2848,98 @@
   role: "comum"
   scale: 2
   source: "Blender (tools/blender/personagens/gil.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.guarda_caravana_a"
+  type: "spritesheet"
+  file: "arte/personagens/guarda_caravana_a.png"
+  meta: "arte/personagens/guarda_caravana_a.json"
+  frame:
+  - 64
+  - 73
+  anchor:
+  - 32.0
+  - 65.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.0
+      stride: 1.1488
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.9694
+    golpe_corte:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "saqueador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/guarda_caravana_a.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.guarda_caravana_b"
+  type: "spritesheet"
+  file: "arte/personagens/guarda_caravana_b.png"
+  meta: "arte/personagens/guarda_caravana_b.json"
+  frame:
+  - 64
+  - 67
+  anchor:
+  - 32.0
+  - 61.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.0
+      stride: 1.1859
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.7788
+    golpe_corte:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "saqueador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/guarda_caravana_b.yaml) + pixelizador"
   license: "proprio"
 - id: "personagem.ilda"
   type: "spritesheet"
