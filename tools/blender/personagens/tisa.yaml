@@ -1,0 +1,26 @@
+# Tisa, carregadora (camada B). Nome provisório (NARRATIVA §7).
+# "Traz sal de um amigo", sem dizer nome de ninguém: fardo nas costas, lenço no rosto, roupa gasta.
+tipo: personagem
+id: tisa
+manifesto: {id: personagem.tisa, papel: comum}
+ficha:
+  idade: 26
+  oficio: carregadora
+  traco: fardo de sal às costas + lenço tapando metade do rosto + roupa de trabalho gasta + botas altas
+  postura: inclinada para a frente sob o peso; olha para os lados antes de falar
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8.5, balanco: 0.55, curvatura: 0.2}
+corpo: {altura: 1.62, corpo: medio, sexo: f, postura: curvada, cabeca: 1.1}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: tecido_marrom, manga: arregacada}
+  - {peca: calca, rampa: tecido_oliva}
+  - {peca: botas, rampa: couro, altura: 0.28}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: tranca}
+  - {peca: lenco_rosto, rampa: palha}
+  - {peca: cinto, rampa: palha}
+  - {peca: fardo, rampa: linho}

@@ -1,0 +1,27 @@
+# Vicente, cobrador de Garran na casa da Rota (camada A). Nome provisório (NARRATIVA §7).
+# Gibão com a faixa da Rota (amarelo-latão); largo e satisfeito.
+tipo: personagem
+id: vicente
+manifesto: {id: personagem.vicente, papel: comum}
+ficha:
+  idade: 38
+  oficio: cobrador da Rota
+  traco: gibão de couro + faixa da Rota em latão no peito + corpo largo + sorriso de quem já almoçou
+  postura: ereta, peito aberto, polegar no cinto
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8.5, balanco: 0.6}
+corpo: {altura: 1.78, corpo: largo, barriga: 0.4, bracos: 1.1, cabeca: 1.15}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: gibao, rampa: couro}
+  - {peca: faixa_rota, rampa: latao}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.30}
+  - {peca: cabelo, rampa: cabelo_loiro, estilo: curto}
+  - {peca: barba, rampa: cabelo_loiro, estilo: curta}
+  - {peca: cinto, rampa: couro}
