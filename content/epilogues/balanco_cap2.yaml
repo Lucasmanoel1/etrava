@@ -1,0 +1,40 @@
+# Balanço da estação do Capítulo II (R6-02, D-164 §4). Sai a cada `season.everyDays` (chapters.yaml),
+# com a mesma regra do epílogo: em cada espaço, o fragmento de maior `priority` cuja condição passa.
+# Espaço de arco maior precisa de um fragmento sem condição (RF-163). `letter:` é a versão que chega
+# escrita a quem está fora da comarca. O R6-22 completa até 20 fragmentos; o R6-03/04/05 abrem os espaços dos arcos.
+#
+# Tom: o que mudou na estrada e em Brasa-Velha, contado de longe. Nada de explicar.
+
+slots:
+  - abertura
+  - {id: b1_rota, arc: b1_rota}
+
+fragments:
+  - slot: abertura
+    text: "Uma estação inteira. A estrada do cobre andou sem pedir licença a ninguém."
+    letter: "Por aqui a estação virou. Da estrada do cobre chegam notícias, mais tortas do que retas."
+
+  # ---- B1: a rota de Torek
+  - slot: b1_rota
+    text: "Em Brasa-Velha, ainda se discute no pátio quem guarda a estrada, e quem paga."
+    letter: "Dizem que em Brasa-Velha ainda brigam por causa dos cobradores. Ninguém sabe dizer quem ganhou."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: pacto}}
+    text: "Brasa-Velha paga a Rota. A caravana chega inteira, e a casa da Rota, no portão, ganhou parede de pedra."
+    letter: "Contam que Brasa-Velha aceitou pagar os homens da estrada. O sal chega, e chega mais caro de outro jeito."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: guarda_propria}}
+    text: "Brasa-Velha guarda o próprio trecho. A Rota cobra no vau e não passa do portão."
+    letter: "Ouvi que a gente dos fornos agora vigia a própria estrada. Os cobradores ficaram no vau."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: recusa}}
+    text: "Os cobradores foram embora de Brasa-Velha. A estrada voltou a ser de quem anda nela, e de quem espera na curva."
+    letter: "Os homens da estrada saíram de Brasa-Velha. Dizem que a estrada piorou. Dizem também que já era ruim."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: tomada}}
+    text: "O portão de Brasa-Velha é da Rota agora. Juna Calder não senta mais à mesa dos mestres."
+    letter: "Contam que os cobradores ficaram com o portão de Brasa-Velha. Uma mestra dos fornos perdeu o lugar."

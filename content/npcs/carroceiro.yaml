@@ -1,0 +1,10 @@
+# O carroceiro (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: carroceiro
+name: O carroceiro
+layer: C
+sprite: personagem.carroceiro
+faction: cantoes
+about: "Leva a carroça da caravana do sal."
+schedule:
+  - {from: "06:00", to: "20:00", do: carregar, at: bv_entreposto/sacas}
+  - {from: "20:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}

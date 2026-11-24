@@ -1,0 +1,10 @@
+# Rui (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: rui
+name: Rui
+layer: B
+sprite: personagem.rui
+faction: rota
+about: "Cobrador da Rota. Manda dinheiro para casa."
+schedule:
+  - {from: "07:00", to: "19:00", do: contar, at: bv_rota/balcao}
+  - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_10_porta, hidden: true}

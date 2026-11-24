@@ -1,0 +1,11 @@
+# Mina (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: mina
+name: Mina
+layer: A
+sprite: personagem.mina
+faction: brasa_velha
+about: "Fundidora do forno de todos. Não gosta de pergunta sobre de onde veio."
+schedule:
+  - {from: "05:00", to: "13:00", do: trabalhar, at: brasa_velha/forno_turno_2}
+  - {from: "13:00", to: "21:00", do: descansar, at: brasa_velha/rua}
+  - {from: "21:00", to: "05:00", do: dormir, at: brasa_velha/casa_2_porta, hidden: true}

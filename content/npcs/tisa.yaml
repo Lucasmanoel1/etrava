@@ -1,0 +1,10 @@
+# Tisa (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: tisa
+name: Tisa
+layer: B
+sprite: personagem.tisa
+faction: brasa_velha
+about: "Carregadora. Não diz nome de ninguém."
+schedule:
+  - {from: "07:00", to: "17:00", do: carregar, at: brasa_velha/patio_banca_4}
+  - {from: "17:00", to: "07:00", do: dormir, at: brasa_velha/casa_8_porta, hidden: true}

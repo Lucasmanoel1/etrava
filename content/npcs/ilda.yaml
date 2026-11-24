@@ -1,0 +1,10 @@
+# Ilda (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: ilda
+name: Ilda
+layer: B
+sprite: personagem.ilda
+faction: brasa_velha
+about: "Dona do Cadinho. Manda sentar antes de perguntar o nome."
+schedule:
+  - {from: "06:00", to: "01:00", do: servir, at: bv_cadinho/balcao}
+  - {from: "01:00", to: "06:00", do: dormir, at: bv_cadinho/atras_balcao, hidden: true}

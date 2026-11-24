@@ -1,0 +1,10 @@
+# Nonô (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: nono
+name: Nonô
+layer: B
+sprite: personagem.nono
+faction: brasa_velha
+about: "Menino do forno. Cuida do Caolho. Pergunta tudo."
+schedule:
+  - {from: "07:00", to: "19:00", do: ajudar, at: brasa_velha/forno}
+  - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_9_porta, hidden: true}

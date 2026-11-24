@@ -1,0 +1,11 @@
+# Vicente (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: vicente
+name: Vicente
+layer: B
+sprite: personagem.vicente
+faction: rota
+about: "Cobrador da Rota. Gosta do serviço."
+schedule:
+  - {from: "07:00", to: "19:00", do: vigiar, at: brasa_velha/portao_guarda}
+  - {from: "19:00", to: "23:00", do: beber, at: bv_cadinho/mesa_d}
+  - {from: "23:00", to: "07:00", do: dormir, at: brasa_velha/casa_10_porta, hidden: true}

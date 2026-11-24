@@ -1,0 +1,11 @@
+# Quirino (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: quirino
+name: Quirino
+layer: B
+sprite: personagem.quirino
+faction: brasa_velha
+about: "Vende mapas. Jura por tudo."
+schedule:
+  - {from: "08:00", to: "18:00", do: vender, at: brasa_velha/patio_banca_2}
+  - {from: "18:00", to: "22:00", do: beber, at: bv_cadinho/mesa_b}
+  - {from: "22:00", to: "08:00", do: dormir, at: brasa_velha/casa_7_porta, hidden: true}

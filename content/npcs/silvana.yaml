@@ -1,0 +1,11 @@
+# Mestra Silvana (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: silvana
+name: Mestra Silvana
+layer: B
+sprite: personagem.silvana
+faction: brasa_velha
+about: "Uma dos três mestres dos fornos. Lembra quem morreu no forno."
+schedule:
+  - {from: "06:00", to: "12:00", do: olhar, at: brasa_velha/forno}
+  - {from: "12:00", to: "19:00", do: escrever, at: bv_casa_fornos/cabeceira}
+  - {from: "19:00", to: "06:00", do: dormir, at: brasa_velha/casa_5_porta, hidden: true}

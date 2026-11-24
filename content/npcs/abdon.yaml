@@ -1,0 +1,10 @@
+# Mestre Abdon (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: abdon
+name: Mestre Abdon
+layer: B
+sprite: personagem.abdon
+faction: brasa_velha
+about: "Um dos três mestres dos fornos. Fala de dinheiro."
+schedule:
+  - {from: "07:00", to: "19:00", do: contar, at: bv_casa_fornos/mesa_mestres}
+  - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_4_porta, hidden: true}

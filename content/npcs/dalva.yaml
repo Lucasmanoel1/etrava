@@ -1,0 +1,12 @@
+# Dalva (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: dalva
+name: Dalva
+layer: B
+sprite: personagem.dalva
+faction: brasa_velha
+about: "Ferreira nova, do segundo turno do forno."
+schedule:
+  - {from: "13:00", to: "21:00", do: trabalhar, at: brasa_velha/forno_turno_3}
+  - {from: "21:00", to: "23:00", do: comer, at: bv_cadinho/mesa_c}
+  - {from: "23:00", to: "09:00", do: dormir, at: brasa_velha/casa_3_porta, hidden: true}
+  - {from: "09:00", to: "13:00", do: descansar, at: brasa_velha/rua}

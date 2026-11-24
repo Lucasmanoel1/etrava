@@ -1,0 +1,11 @@
+# Garran, o Meia-Conta (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: garran
+name: Garran, o Meia-Conta
+layer: A
+sprite: personagem.garran
+faction: rota
+about: "Chefe dos cobradores da Rota no portão. Anota tudo."
+schedule:
+  - {from: "06:00", to: "17:00", do: contar, at: bv_rota/balcao}
+  - {from: "17:00", to: "23:00", do: vigiar, at: brasa_velha/portao_guarda}
+  - {from: "23:00", to: "06:00", do: dormir, at: bv_rota/atras_balcao, hidden: true}

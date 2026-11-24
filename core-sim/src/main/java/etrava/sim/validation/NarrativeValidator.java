@@ -176,11 +176,21 @@ final class NarrativeValidator {
 
     /** Epílogo: espaços e fragmentos coerentes; todo arco maior tem texto mesmo sem o jogador (RF-163). */
     private void epilogue() {
-        EpilogueDef e = db.epilogue();
-        String file = db.epilogueFile(etrava.sim.content.ChapterDef.CAP1);
         Set<String> covered = new HashSet<>();
+        epilogue(db.epilogue(), db.epilogueFile(etrava.sim.content.ChapterDef.CAP1), covered, true);
+        // R6: o balanço da estação de cada capítulo também cobre arco maior (os do Cap. II fecham nele)
+        for (etrava.sim.content.ChapterDef cap : db.chapters().values())
+            if (db.balanco(cap.id()) != null) epilogue(db.balanco(cap.id()), cap.arquivoDoBalanco(), covered, false);
+        for (ArcDef a : db.arcs().values()) {
+            if (a.major() && !covered.contains(a.id()))
+                errors.add(db.arcFile(a.id()) + ": arco maior '" + a.id()
+                        + "' não tem espaço com fragmento garantido no epílogo nem no balanço (RF-163)");
+        }
+    }
+
+    private void epilogue(EpilogueDef e, String file, Set<String> covered, boolean minimo) {
         if (e != null) {
-            if (e.fragments().size() < MIN_EPILOGUE_FRAGMENTS)
+            if (minimo && e.fragments().size() < MIN_EPILOGUE_FRAGMENTS)
                 warnings.add(file + ": o epílogo tem " + e.fragments().size() + " fragmentos; o MVP pede pelo menos "
                         + MIN_EPILOGUE_FRAGMENTS + " (RF-163)");
             Set<String> slots = new HashSet<>();
@@ -206,11 +216,6 @@ final class NarrativeValidator {
                 condition(file, where, f.when());
             }
             trackRequirements = true;
-        }
-        for (ArcDef a : db.arcs().values()) {
-            if (a.major() && !covered.contains(a.id()))
-                errors.add(db.arcFile(a.id()) + ": arco maior '" + a.id()
-                        + "' não tem espaço com fragmento garantido no epílogo (RF-163)");
         }
     }
 

@@ -1,0 +1,10 @@
+# Juna Calder (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: juna
+name: Juna Calder
+layer: A
+sprite: personagem.juna_calder
+faction: brasa_velha
+about: "Mestra dos fornos, a mais velha dos três. Mede gente como mede ferro."
+schedule:
+  - {from: "05:00", to: "22:00", do: trabalhar, at: bv_casa_fornos/mesa_mestres}
+  - {from: "22:00", to: "05:00", do: dormir, at: brasa_velha/casa_1_porta, hidden: true}

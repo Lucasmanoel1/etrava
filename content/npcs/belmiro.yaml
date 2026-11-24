@@ -1,0 +1,10 @@
+# Belmiro (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: belmiro
+name: Belmiro
+layer: A
+sprite: personagem.belmiro
+faction: brasa_velha
+about: "O prático: dente, osso, febre, queimadura. Reclama de quem não paga."
+schedule:
+  - {from: "06:00", to: "22:00", do: atender, at: bv_pratico/mesa}
+  - {from: "22:00", to: "06:00", do: dormir, at: bv_pratico/cama_pratico, hidden: true}

@@ -1,0 +1,10 @@
+# Guarda da caravana (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: guarda_caravana_b
+name: Guarda da caravana
+layer: C
+sprite: personagem.guarda_caravana_b
+faction: cantoes
+about: "Guarda da caravana do sal."
+schedule:
+  - {from: "06:00", to: "20:00", do: vigiar, at: brasa_velha/rua}
+  - {from: "20:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}

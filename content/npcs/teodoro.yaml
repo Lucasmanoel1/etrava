@@ -1,0 +1,11 @@
+# Teodoro, o Teo das Contas (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+id: teodoro
+name: Teodoro, o Teo das Contas
+layer: B
+sprite: personagem.teodoro
+faction: brasa_velha
+about: "Vende funerais para gente viva."
+schedule:
+  - {from: "08:00", to: "17:00", do: vender, at: brasa_velha/patio_banca_1}
+  - {from: "17:00", to: "23:00", do: beber, at: bv_cadinho/mesa_a}
+  - {from: "23:00", to: "08:00", do: dormir, at: brasa_velha/casa_6_porta, hidden: true}
