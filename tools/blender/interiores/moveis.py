@@ -585,3 +585,378 @@ def lareira(el, fase):
 
 
 FORMAS = {f.__name__: f for f in (mesa, mesa_longa, balcao, bancada, mo, cama, bau, ervas, lareira)}
+
+
+# ================================================================ Brasa-Velha (R5-10)
+# Móveis da cultura da cidade de tijolo, ferro e escória. Só acréscimos: as formas de cima não mudam.
+# Pegadas em content/props/ferrugem_cidade.yaml; escala igual à da taverna de Pedra-Mansa (mesa 0,8 m,
+# balcão 1,1 m, cama 2,1 m). Madeira só escura e gasta; nada de madeira clara.
+
+def _mf():
+    """Materiais dos móveis de Brasa-Velha: os do prédio (tijolo, ferro, chapa) e os dos objetos."""
+    from ferrugem_cidade import predio
+    M = _mm()
+    M.update(predio._materiais({}))
+    mat = materiais.material
+    M["esc"] = mat("bvm_madeira_escura", "madeira_escura", k=0.4, textura="casca.png", escala=1.2, oa=0.7)
+    M["frasco"] = mat("bvm_frasco", "vidro", k=0.1, oa=0.4, linhas=False)
+    M["saco"] = mat("bvm_saco", "linho", k=0.35, textura="linho.png", escala=1.2, oa=0.7, luz_min=0.15,
+                    tons=[2, 4], linhas=False)
+    M["sal"] = mat("bvm_sal", "linho", k=0.2, ruido=20.0, oa=0.5, luz_min=0.3, tons=[4, 5], linhas=False)
+    M["papel"] = mat("bvm_papel", "linho", k=0.15, oa=0.5, luz_min=0.2, tons=[3, 5], linhas=False)
+    M["manta"] = mat("bvm_manta", "tecido_azul", k=0.3, oa=0.8, luz_min=0.15, tons=[1, 4], linhas=False)
+    M["lingote"] = mat("bvm_lingote", "ferro", k=0.2, oa=0.6, tons=[2, 4])
+    return M
+
+
+def _fiadas(bm, x0, x1, y0, y1, z0, z1, h=0.075):
+    """Alvenaria de tijolo: fiadas empilhadas, as ímpares um pouco recuadas (o relevo das juntas)."""
+    n = max(1, int(round((z1 - z0) / h)))
+    for i in range(n):
+        d = 0.0 if i % 2 == 0 else 0.012
+        cx(bm, x0 + d, x1 - d, y0 + d, y1 - d, z0 + i * (z1 - z0) / n, z0 + (i + 1) * (z1 - z0) / n)
+
+
+def _tampo_escuro(nome, x0, x1, y0, y1, z0, z1, M, tabuas=3):
+    """Tampo de tábuas ao comprido em madeira escura e gasta (o `_tampo` usa madeira clara)."""
+    rng = random.Random(len(nome) * 11 + int(x1 * 10))
+    w = (y1 - y0) / tabuas
+
+    def pecas(bm):
+        for i in range(tabuas):
+            cx(bm, x0 + rng.uniform(-0.012, 0.012), x1 + rng.uniform(-0.012, 0.01), y0 + i * w + 0.006,
+               y0 + (i + 1) * w - 0.006, z0, z1 - rng.uniform(0.0, 0.006))
+    ob(nome, pecas, M["esc"])
+    ob(nome + "_fresta", lambda bm: cx(bm, x0 + 0.03, x1 - 0.03, y0 + 0.02, y1 - 0.02, z0, z1 - 0.012), M["breu"])
+
+
+def _frascos(nome, pos, M, alto=0.16, r=0.045):
+    """Frascos de vidro com líquido de cor e rolha. pos: (x, y, z, material do líquido)."""
+    ob(nome + "_vidro", lambda bm: [(_cil(bm, x, y, z, z + alto, r, r, seg=8, bojo=0.25),
+                                     _cil(bm, x, y, z + alto, z + alto + 0.045, 0.02, 0.022, seg=6))
+                                    for x, y, z, _ in pos], M["frasco"], suave=True)
+    for k in sorted({p[3] for p in pos}):
+        ob("%s_liq_%s" % (nome, k), lambda bm, k=k: [_cil(bm, x, y, z + 0.006, z + alto * 0.72, r * 0.86, r * 0.86,
+                                                          seg=8, bojo=0.25)
+                                                     for x, y, z, c in pos if c == k], M[k])
+    ob(nome + "_rolha", lambda bm: [_cil(bm, x, y, z + alto + 0.035, z + alto + 0.065, 0.025, 0.02, seg=6)
+                                    for x, y, z, _ in pos], M["esc"])
+
+
+def balcao_rota(el, fase):
+    """Balcão da casa da Rota: corpo de tijolo, tampo de chapa de ferro, cinta de ferro na frente,
+    livro-razão, tinteiro, moedas e um rolo de mapa."""
+    M = _mf()
+    ob("br_corpo", lambda bm: _fiadas(bm, -1.25, 1.25, -0.33, 0.3, 0.06, 0.98), M["tijolo"])
+    ob("br_base", lambda bm: cx(bm, -1.3, 1.3, -0.37, 0.34, 0.0, 0.08), M["base"])
+
+    def ferragem(bm):
+        cx(bm, -1.3, 1.3, -0.4, 0.36, 0.98, 1.06)                        # tampo de chapa
+        for x in (-1.0, 0.0, 1.0):                                         # cintas na frente
+            cx(bm, x - 0.05, x + 0.05, -0.355, -0.325, 0.08, 0.98)
+        cx(bm, -1.26, 1.26, -0.355, -0.325, 0.5, 0.56)                     # trilho ao comprido
+    ob("br_ferro", ferragem, M["ferro"])
+    ob("br_tampo_rebites", lambda bm: [_cil(bm, x, -0.36, 1.06, 1.075, 0.018, seg=6) for x in
+                                       (-1.2, -0.6, 0.0, 0.6, 1.2)], M["trilho"], suave=True)
+    z = 1.06
+    ob("br_livro", lambda bm: (cx(bm, -0.78, -0.42, -0.2, 0.08, z, z + 0.06),
+                               cx(bm, -0.8, -0.76, -0.2, 0.08, z, z + 0.065)), M["couro"])
+    ob("br_paginas", lambda bm: cx(bm, -0.76, -0.43, -0.19, 0.07, z + 0.06, z + 0.07), M["papel"])
+    ob("br_tinteiro", lambda bm: _cil(bm, -0.25, 0.1, z, z + 0.07, 0.04, 0.045, seg=8), M["ferro"], suave=True)
+    ob("br_pena", lambda bm: diag(bm, Vector((-0.25, 0.1, z + 0.07)), Vector((-0.12, 0.2, z + 0.24)), 0.014),
+       M["papel"])
+    ob("br_moedas", lambda bm: (_cil(bm, 0.5, -0.1, z, z + 0.02, 0.04, seg=8),
+                                _cil(bm, 0.58, -0.04, z, z + 0.04, 0.04, seg=8),
+                                _cil(bm, 0.44, -0.02, z, z + 0.02, 0.04, seg=8)), M["latao"], suave=True)
+    ob("br_mapa", lambda bm: _cil_deitado(bm, (0.95, 0.05, z + 0.05), 0.05, 0.5, eixo="y", seg=8), M["papel"],
+       suave=True)
+    ob("br_mapa_fita", lambda bm: [_cil_deitado(bm, (0.95, 0.05 + d, z + 0.05), 0.056, 0.03, eixo="y", seg=8)
+                                   for d in (-0.14, 0.14)], M["manta"])
+
+
+def cofre_ferro(el, fase):
+    """Cofre de ferro: caixa pesada com cintas, porta com roda de trava de latão e dobradiças."""
+    M = _mf()
+    ob("cf_corpo", lambda bm: cx(bm, -0.38, 0.38, -0.3, 0.3, 0.05, 0.95), M["ferro"])
+    ob("cf_pes", lambda bm: [cx(bm, sx * 0.3 - 0.06, sx * 0.3 + 0.06, sy * 0.22 - 0.06, sy * 0.22 + 0.06, 0.0, 0.06)
+                             for sx in (-1, 1) for sy in (-1, 1)], M["base"])
+
+    def cintas(bm):
+        for z in (0.12, 0.45, 0.88):
+            cx(bm, -0.4, 0.4, -0.32, 0.32, z, z + 0.07)                    # cintas que dão a volta
+        cx(bm, -0.4, 0.4, -0.32, 0.32, 0.93, 0.98)                         # tampa saliente
+    ob("cf_cintas", cintas, M["ferr2"])
+    ob("cf_porta", lambda bm: cx(bm, -0.3, 0.3, -0.325, -0.3, 0.16, 0.82), M["trilho"])
+    ob("cf_roda", lambda bm: (_cil_deitado(bm, (0.0, -0.37, 0.5), 0.1, 0.05, eixo="y", seg=12),
+                              [diag(bm, Vector((0.0, -0.375, 0.5)),
+                                    Vector((0.14 * math.cos(a), -0.4, 0.5 + 0.14 * math.sin(a))), 0.025)
+                               for a in (0.0, 1.57, 3.14, 4.71)]), M["latao"], suave=True)
+    ob("cf_dobradicas", lambda bm: [cx(bm, 0.28, 0.36, -0.34, -0.29, z, z + 0.12) for z in (0.22, 0.65)], M["ferr2"])
+    ob("cf_rebites", lambda bm: [_cil_deitado(bm, (x, -0.31, z), 0.016, 0.03, eixo="y", seg=6)
+                                 for x in (-0.25, 0.25) for z in (0.22, 0.78)], M["ferro"], suave=True)
+
+
+def mesa_mestres(el, fase):
+    """Mesa comprida dos mestres: tampo de tábua escura sobre dois pedestais de tijolo, com papéis,
+    tinteiros, livros empilhados, um lampião de ferro (sem fogo) e uma caneca."""
+    M = _mf()
+    for x in (-1.0, 1.0):
+        ob("mm_ped_%d" % x, lambda bm, x=x: _fiadas(bm, x - 0.2, x + 0.2, -0.38, 0.38, 0.0, 0.7), M["tijolo"])
+    ob("mm_cinta", lambda bm: [cx(bm, x - 0.22, x + 0.22, -0.4, 0.4, 0.66, 0.72) for x in (-1.0, 1.0)], M["ferro"])
+    _tampo_escuro("mm_tampo", -1.28, 1.28, -0.48, 0.48, 0.72, 0.8, M, tabuas=4)
+    ob("mm_travessa", lambda bm: cx(bm, -0.98, 0.98, -0.04, 0.04, 0.58, 0.66), M["esc"])
+    z = 0.8
+    ob("mm_papeis", lambda bm: (cx(bm, -0.55, -0.15, -0.2, 0.12, z, z + 0.012),
+                                cx(bm, -0.5, -0.12, -0.14, 0.2, z + 0.012, z + 0.024)), M["papel"])
+    ob("mm_livros", lambda bm: (cx(bm, 0.55, 0.85, 0.05, 0.3, z, z + 0.07), cx(bm, 0.57, 0.83, 0.06, 0.29, z + 0.07, z + 0.13),
+                                cx(bm, 0.6, 0.86, 0.07, 0.3, z + 0.13, z + 0.18)), M["couro"])
+    ob("mm_tinteiros", lambda bm: [_cil(bm, x, y, z, z + 0.07, 0.04, 0.045, seg=8) for x, y in
+                                   ((-0.8, 0.25), (0.15, -0.28))], M["ferro"], suave=True)
+    ob("mm_lampiao", lambda bm: (_cil(bm, 1.0, -0.2, z, z + 0.04, 0.07, 0.08, seg=8),
+                                 _cil(bm, 1.0, -0.2, z + 0.04, z + 0.2, 0.05, 0.05, seg=8)), M["ferro"], suave=True)
+    ob("mm_lampiao_vidro", lambda bm: _cil(bm, 1.0, -0.2, z + 0.07, z + 0.17, 0.042, 0.042, seg=8), M["frasco"])
+    _caneca("mm_caneca", -1.05, -0.22, z, M, ferro=True)
+    ob("mm_regua", lambda bm: cx(bm, -0.3, 0.3, 0.3, 0.33, z, z + 0.012), M["latao"])
+
+
+def cadeira_espaldar(el, fase):
+    """Cadeira de espaldar alto: assento de tábua escura, pernas retas, costas de ripas com moldura de ferro."""
+    M = _mf()
+    ob("ce_pernas", lambda bm: [cx(bm, sx * 0.19 - 0.025, sx * 0.19 + 0.025, sy * 0.18 - 0.025, sy * 0.18 + 0.025,
+                                   0.0, 0.46) for sx in (-1, 1) for sy in (-1, 1)], M["esc"])
+    ob("ce_assento", lambda bm: cx(bm, -0.24, 0.24, -0.22, 0.22, 0.46, 0.51), M["esc"])
+    ob("ce_costas", lambda bm: ([cx(bm, x - 0.025, x + 0.025, 0.17, 0.2, 0.51, 1.3) for x in (-0.19, 0.19)],
+                                [cx(bm, -0.2, 0.2, 0.175, 0.195, z, z + 0.05) for z in (0.7, 0.92)],
+                                [cx(bm, x - 0.012, x + 0.012, 0.18, 0.19, 0.76, 0.92) for x in (-0.09, 0.0, 0.09)]),
+       M["esc"])
+    ob("ce_moldura", lambda bm: (cx(bm, -0.22, 0.22, 0.16, 0.21, 1.22, 1.3), cx(bm, -0.24, 0.24, -0.23, 0.23, 0.44, 0.465)),
+       M["ferro"])
+    ob("ce_rebites", lambda bm: [_cil_deitado(bm, (x, 0.165, 1.26), 0.014, 0.03, eixo="y", seg=6)
+                                 for x in (-0.14, 0.0, 0.14)], M["trilho"], suave=True)
+
+
+def sino_mesa(el, fase):
+    """Sino de mesa: base de madeira escura, sino de latão com bojo e botão, e o badalo de ferro ao lado."""
+    M = _mf()
+    ob("sm_base", lambda bm: _cil(bm, 0.0, 0.0, 0.0, 0.06, 0.19, 0.17, seg=12), M["esc"], suave=True)
+    ob("sm_sino", lambda bm: (_cil(bm, 0.0, 0.0, 0.06, 0.3, 0.16, 0.07, seg=12, bojo=0.25),
+                              _cil(bm, 0.0, 0.0, 0.3, 0.38, 0.045, 0.03, seg=8)), M["latao"], suave=True)
+    ob("sm_aro", lambda bm: _cil(bm, 0.0, 0.0, 0.06, 0.09, 0.18, 0.17, seg=12), M["latao"], suave=True)
+    ob("sm_badalo", lambda bm: diag(bm, Vector((0.12, -0.1, 0.06)), Vector((0.17, -0.14, 0.09)), 0.035), M["ferro"])
+
+
+def catre_ferro(el, fase):
+    """Catre de ferro: moldura de barras com cabeceira de grade, estrado, colchão de palha, manta e travesseiro."""
+    M = _mf()
+
+    def quadro(bm):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cx(bm, sx * 0.93 - 0.03, sx * 0.93 + 0.03, sy * 0.38 - 0.03, sy * 0.38 + 0.03, 0.0, 0.34)
+        cx(bm, -0.96, 0.96, -0.41, -0.35, 0.28, 0.34)                      # trilhos
+        cx(bm, -0.96, 0.96, 0.35, 0.41, 0.28, 0.34)
+        cx(bm, -0.96, -0.9, -0.38, 0.38, 0.28, 0.34)
+        cx(bm, 0.9, 0.96, -0.38, 0.38, 0.28, 0.34)
+        cx(bm, -0.96, -0.9, -0.42, 0.42, 0.56, 0.62)                       # cabeceira (oeste): aro de cima
+        for y in (-0.3, -0.15, 0.0, 0.15, 0.3):
+            cx(bm, -0.945, -0.915, y - 0.012, y + 0.012, 0.34, 0.58)       # barras da grade
+    ob("ct_ferro", quadro, M["ferro"])
+    ob("ct_estrado", lambda bm: [cx(bm, x - 0.05, x + 0.05, -0.36, 0.36, 0.3, 0.33) for x in
+                                 (-0.7, -0.35, 0.0, 0.35, 0.7)], M["ferr2"])
+    ob("ct_colchao", lambda bm: _caixa_redonda(bm, (0.0, 0.0, 0.39), (0.88, 0.35, 0.065), m=5.0, cortes=3), M["palha"],
+       suave=True)
+    ob("ct_manta", lambda bm: _caixa_redonda(bm, (0.3, 0.0, 0.46), (0.56, 0.37, 0.035), m=6.0, cortes=3), M["manta"],
+       suave=True)
+    ob("ct_travesseiro", lambda bm: _caixa_redonda(bm, (-0.68, 0.0, 0.5), (0.2, 0.25, 0.06), m=3.5, cortes=3),
+       M["linho"], suave=True)
+
+
+def mesa_pratico(el, fase):
+    """Mesa do prático: tampo de chapa sobre pés de ferro, frascos de cor, almofariz, balança de pratos e erva."""
+    M = _mf()
+    ob("mp_tampo", lambda bm: cx(bm, -0.66, 0.66, -0.43, 0.43, 0.86, 0.92), M["crua"])
+    ob("mp_borda", lambda bm: (cx(bm, -0.68, 0.68, -0.45, -0.41, 0.84, 0.94), cx(bm, -0.68, 0.68, 0.41, 0.45, 0.84, 0.94)),
+       M["ferro"])
+
+    def estrutura(bm):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                cx(bm, sx * 0.6 - 0.035, sx * 0.6 + 0.035, sy * 0.35 - 0.035, sy * 0.35 + 0.035, 0.0, 0.86)
+        for sx in (-1, 1):
+            cx(bm, sx * 0.6 - 0.02, sx * 0.6 + 0.02, -0.34, 0.34, 0.2, 0.26)
+        cx(bm, -0.6, 0.6, -0.02, 0.02, 0.2, 0.26)
+    ob("mp_estrutura", estrutura, M["ferro"])
+    ob("mp_gaveta", lambda bm: (cx(bm, -0.3, 0.3, -0.37, 0.37, 0.58, 0.84), cx(bm, -0.04, 0.04, -0.4, -0.37, 0.7, 0.74)),
+       M["esc"])
+    z = 0.92
+    _frascos("mp_frascos", [(-0.5, 0.25, z, "erva"), (-0.38, 0.28, z, "flor_violeta"), (-0.26, 0.24, z, "barro"),
+                            (-0.45, 0.1, z, "latao"), (0.4, 0.25, z, "erva"), (0.52, 0.2, z, "barro")], M)
+    ob("mp_almofariz", lambda bm: _cil(bm, 0.0, -0.15, z, z + 0.1, 0.09, 0.06, seg=10, bojo=0.2), M["base"], suave=True)
+    ob("mp_mao", lambda bm: diag(bm, Vector((0.0, -0.15, z + 0.06)), Vector((0.07, -0.1, z + 0.22)), 0.03), M["base"])
+    ob("mp_balanca", lambda bm: (_cil(bm, 0.38, -0.2, z, z + 0.03, 0.07, 0.06, seg=8),
+                                 cx(bm, 0.375, 0.385, -0.205, -0.195, z + 0.03, z + 0.3),
+                                 cx(bm, 0.26, 0.5, -0.205, -0.195, z + 0.3, z + 0.315)), M["latao"], suave=True)
+    ob("mp_pratos", lambda bm: [(_cil(bm, x, -0.2, z + 0.1, z + 0.115, 0.06, 0.07, seg=8),
+                                 diag(bm, Vector((x, -0.2, z + 0.3)), Vector((x, -0.2, z + 0.115)), 0.008))
+                                for x in (0.27, 0.49)], M["latao"], suave=True)
+    ob("mp_ervas", lambda bm: _cil_deitado(bm, (-0.05, 0.28, z + 0.03), 0.04, 0.4, eixo="x", seg=7), M["erva_seca"],
+       suave=True)
+
+
+def armario_frascos(el, fase):
+    """Armário de frascos: metade de cima aberta, em prateleiras cheias de vidro; embaixo, portas de
+    madeira escura com cinta de ferro."""
+    M = _mf()
+    ob("af_corpo", lambda bm: (cx(bm, -0.55, -0.5, -0.22, 0.22, 0.0, 1.9), cx(bm, 0.5, 0.55, -0.22, 0.22, 0.0, 1.9),
+                               cx(bm, -0.55, 0.55, 0.2, 0.25, 0.0, 1.9), cx(bm, -0.57, 0.57, -0.24, 0.24, 1.88, 1.96),
+                               cx(bm, -0.55, 0.55, -0.22, 0.22, 0.0, 0.1)), M["esc"])
+    ob("af_prateleiras", lambda bm: [cx(bm, -0.5, 0.5, -0.2, 0.2, z, z + 0.035) for z in (0.82, 1.2, 1.56)], M["esc"])
+    ob("af_portas", lambda bm: (cx(bm, -0.5, -0.01, -0.25, -0.21, 0.1, 0.8), cx(bm, 0.01, 0.5, -0.25, -0.21, 0.1, 0.8)),
+       M["tabua"])
+    ob("af_ferro", lambda bm: (cx(bm, -0.5, 0.5, -0.27, -0.23, 0.38, 0.44), cx(bm, -0.06, 0.06, -0.27, -0.23, 0.1, 0.8),
+                               cx(bm, -0.5, 0.5, -0.27, -0.23, 0.12, 0.17), cx(bm, -0.5, 0.5, -0.27, -0.23, 0.73, 0.78)),
+       M["ferro"])
+    ob("af_puxador", lambda bm: [_cil_deitado(bm, (x, -0.29, 0.5), 0.025, 0.05, eixo="y", seg=6)
+                                 for x in (-0.1, 0.1)], M["latao"], suave=True)
+    cores = ("erva", "flor_violeta", "barro", "latao", "erva")
+    pos = []
+    for i, zb in enumerate((0.855, 1.235, 1.595)):
+        for j, x in enumerate((-0.4, -0.2, 0.0, 0.2, 0.4)):
+            pos.append((x, -0.02, zb, cores[(i + j * 2) % 5]))
+    _frascos("af_frascos", pos, M, alto=0.19, r=0.05)
+    ob("af_rotulos", lambda bm: [cx(bm, p[0] - 0.03, p[0] + 0.03, -0.075, -0.07, p[2] + 0.07, p[2] + 0.13) for p in pos],
+       M["papel"])
+
+
+def fogareiro_chapa(el, fase):
+    """Fogareiro de chapa: caixa de chapa sobre pernas, grelha, brasa viva, panela de ferro e chaminé de chapa."""
+    M = _mf()
+    ob("fg_pernas", lambda bm: [cx(bm, sx * 0.3 - 0.03, sx * 0.3 + 0.03, sy * 0.3 - 0.03, sy * 0.3 + 0.03, 0.0, 0.5)
+                                for sx in (-1, 1) for sy in (-1, 1)], M["ferro"])
+    ob("fg_caixa", lambda bm: (cx(bm, -0.36, 0.36, -0.36, 0.36, 0.45, 0.58), cx(bm, -0.36, 0.36, -0.36, -0.32, 0.58, 0.78),
+                               cx(bm, -0.36, 0.36, 0.32, 0.36, 0.58, 0.78), cx(bm, -0.36, -0.32, -0.36, 0.36, 0.58, 0.78),
+                               cx(bm, 0.32, 0.36, -0.36, 0.36, 0.58, 0.78)), M["crua"])
+    ob("fg_cantos", lambda bm: [cx(bm, sx * 0.34 - 0.03, sx * 0.34 + 0.03, sy * 0.34 - 0.03, sy * 0.34 + 0.03, 0.45, 0.8)
+                                for sx in (-1, 1) for sy in (-1, 1)], M["ferr2"])
+    ob("fg_brasa", lambda bm: cx(bm, -0.3, 0.3, -0.3, 0.3, 0.58, 0.7), M["brasa"])
+    ob("fg_carvao", lambda bm: [_bola(bm, (x, y, 0.71), 0.07, (1, 1, 0.6), sub=1, ruido=0.2, sem=x * 5)
+                                for x, y in ((-0.18, -0.15), (0.05, 0.18), (0.2, -0.05), (-0.1, 0.1))], M["carvao"],
+       suave=True)
+    ob("fg_grelha", lambda bm: [cx(bm, x - 0.012, x + 0.012, -0.34, 0.34, 0.78, 0.8) for x in (-0.24, -0.08, 0.08, 0.24)],
+       M["ferro"])
+    ob("fg_panela", lambda bm: (_cil(bm, -0.05, -0.02, 0.8, 0.98, 0.16, 0.19, seg=12, bojo=0.1),
+                                _cil(bm, -0.05, -0.02, 0.97, 1.0, 0.2, 0.2, seg=12)), M["trilho"], suave=True)
+    ob("fg_cabo", lambda bm: cx(bm, 0.12, 0.42, -0.04, 0.0, 0.93, 0.96), M["ferro"])
+    ob("fg_chamine", lambda bm: (_cil(bm, 0.0, 0.3, 0.78, 1.0, 0.07, 0.065, seg=10),
+                                 _cil(bm, 0.0, 0.3, 1.0, 1.03, 0.09, 0.09, seg=10)), M["ferr2"], suave=True)
+
+
+def sacas_sal(el, fase):
+    """Pilha de sacas de sal sobre um estrado: oito embaixo, três no meio, duas em cima, e sal derramado."""
+    M = _mf()
+    ob("ss_estrado", lambda bm: (cx(bm, -0.58, 0.58, -0.4, 0.4, 0.0, 0.07), cx(bm, -0.58, 0.58, -0.4, -0.3, 0.07, 0.1)),
+       M["esc"])
+    rng = random.Random(9)
+    sacas = []
+    for x in (-0.42, -0.14, 0.14, 0.42):
+        sacas.append((x + rng.uniform(-0.015, 0.015), -0.18, 0.2, 0.17))
+        sacas.append((x + rng.uniform(-0.015, 0.015), 0.16, 0.2, 0.17))
+    for x in (-0.28, 0.0, 0.28):
+        sacas.append((x, -0.02, 0.44, 0.17))
+    for x in (-0.14, 0.14):
+        sacas.append((x, 0.0, 0.66, 0.17))
+    ob("ss_sacas", lambda bm: [_bola(bm, (x, y, z), r, (1.0, 1.3, 0.78), sub=2, ruido=0.07, sem=k * 1.7)
+                               for k, (x, y, z, r) in enumerate(sacas)], M["saco"], suave=True)
+    ob("ss_bocas", lambda bm: [_bola(bm, (x, y, z + 0.1), 0.07, (1.0, 1.0, 0.6), sub=1, ruido=0.05, sem=k)
+                               for k, (x, y, z, r) in enumerate(sacas) if z > 0.4], M["sal"], suave=True)
+    ob("ss_amarras", lambda bm: [_cil(bm, x, y + 0.12, z + 0.07, z + 0.1, 0.06, seg=8)
+                                 for x, y, z, r in sacas if z > 0.4], M["ferr2"], suave=True)
+    ob("ss_derramado", lambda bm: _bola(bm, (0.62, -0.38, 0.0), 0.22, (1.1, 0.7, 0.28), sub=1, ruido=0.25, chao=0.0),
+       M["sal"], suave=True)
+    ob("ss_pa", lambda bm: (diag(bm, Vector((0.62, -0.38, 0.09)), Vector((0.9, -0.2, 0.62)), 0.03),
+                            cx(bm, 0.5, 0.7, -0.45, -0.3, 0.0, 0.04)), M["ferro"])
+
+
+def balanca_sal(el, fase):
+    """Balança de sal: pé de ferro, coluna, braço com dois pratos pendurados (um com sal, outro com pesos)."""
+    M = _mf()
+    ob("bs_pe", lambda bm: (_cil(bm, 0.0, 0.0, 0.0, 0.06, 0.16, 0.14, seg=10), _cil(bm, 0.0, 0.0, 0.06, 0.82, 0.035, 0.03, seg=8)),
+       M["ferro"], suave=True)
+    ob("bs_braco", lambda bm: (cx(bm, -0.3, 0.3, -0.02, 0.02, 0.82, 0.86), _cil(bm, 0.0, 0.0, 0.8, 0.9, 0.04, 0.025, seg=8)),
+       M["latao"])
+    ob("bs_pratos", lambda bm: [(_cil(bm, x, 0.0, 0.34, 0.37, 0.1, 0.12, seg=10),
+                                 [diag(bm, Vector((x, 0.0, 0.84)), Vector((x + d, 0.0, 0.37)), 0.01) for d in (-0.08, 0.08)])
+                                for x in (-0.28, 0.28)], M["latao"], suave=True)
+    ob("bs_sal", lambda bm: _bola(bm, (-0.28, 0.0, 0.38), 0.085, (1.0, 1.0, 0.55), sub=1, ruido=0.2, chao=0.37), M["sal"],
+       suave=True)
+    ob("bs_pesos", lambda bm: [_cil(bm, 0.28 + dx, 0.0, 0.37, 0.37 + h, r, r * 0.8, seg=8)
+                               for dx, h, r in ((-0.03, 0.06, 0.035), (0.04, 0.04, 0.03))], M["ferro"], suave=True)
+
+
+def prateleira_chapa(el, fase):
+    """Prateleira de chapa: montantes de trilho, três tábuas de chapa com cantoneiras, caixas, jarros e frascos."""
+    M = _mf()
+    ob("pc_montantes", lambda bm: [cx(bm, x - 0.04, x + 0.04, 0.0, 0.1, 0.0, 1.8) for x in (-0.76, 0.0, 0.76)], M["ferro"])
+    zs = (0.45, 0.95, 1.45)
+    ob("pc_tabuas", lambda bm: [cx(bm, -0.8, 0.8, -0.17, 0.1, z, z + 0.04) for z in zs], M["crua"])
+    ob("pc_lingua", lambda bm: [cx(bm, -0.8, 0.8, -0.18, -0.15, z - 0.05, z + 0.04) for z in zs], M["ferr2"])
+    ob("pc_cantoneiras", lambda bm: [cx(bm, x - 0.025, x + 0.025, 0.05, 0.11, z - 0.12, z) for x in (-0.76, 0.0, 0.76)
+                                     for z in zs], M["ferro"])
+    z = 0.49
+    ob("pc_caixas", lambda bm: (cx(bm, -0.7, -0.38, -0.12, 0.06, z, z + 0.22), cx(bm, -0.66, -0.4, -0.1, 0.04, z + 0.22, z + 0.38)),
+       M["esc"])
+    ob("pc_jarros", lambda bm: [(_cil(bm, x, -0.03, z, z + 0.2, 0.07, 0.045, seg=10, bojo=0.45),
+                                 _cil(bm, x, -0.03, z + 0.19, z + 0.23, 0.04, 0.05, seg=10)) for x in (0.0, 0.18, 0.5)],
+       M["barro"], suave=True)
+    z2 = 0.99
+    ob("pc_rolo", lambda bm: _cil_deitado(bm, (-0.45, -0.04, z2 + 0.1), 0.1, 0.5, eixo="x", seg=10), M["saco"], suave=True)
+    ob("pc_latas", lambda bm: [_cil(bm, x, -0.03, z2, z2 + 0.16, 0.07, seg=10) for x in (0.1, 0.28, 0.6)], M["ferr"],
+       suave=True)
+    _frascos("pc_frascos", [(x, -0.03, 1.49, c) for x, c in ((-0.5, "erva"), (-0.35, "barro"), (-0.2, "flor_violeta"),
+                                                            (0.3, "erva"), (0.45, "barro"))], M)
+    ob("pc_livros", lambda bm: (cx(bm, 0.58, 0.74, -0.1, 0.06, 1.49, 1.58), cx(bm, 0.6, 0.72, -0.09, 0.05, 1.58, 1.64)),
+       M["couro"])
+
+
+def mesa_cadinho(el, fase):
+    """Mesa do cadinho: tampo de tijolo refratário sobre pés de trilho, com cadinhos, molde, lingotes e tenaz."""
+    M = _mf()
+    ob("mc_tampo", lambda bm: _fiadas(bm, -0.7, 0.7, -0.43, 0.43, 0.72, 0.9, h=0.06), M["recozido"])
+    ob("mc_aro", lambda bm: (cx(bm, -0.73, 0.73, -0.46, -0.42, 0.7, 0.92), cx(bm, -0.73, 0.73, 0.42, 0.46, 0.7, 0.92),
+                             cx(bm, -0.73, -0.69, -0.42, 0.42, 0.7, 0.92), cx(bm, 0.69, 0.73, -0.42, 0.42, 0.7, 0.92)),
+       M["ferro"])
+    ob("mc_pes", lambda bm: [cx(bm, sx * 0.62 - 0.045, sx * 0.62 + 0.045, sy * 0.34 - 0.045, sy * 0.34 + 0.045, 0.0, 0.72)
+                             for sx in (-1, 1) for sy in (-1, 1)], M["trilho"])
+    ob("mc_travessas", lambda bm: (cx(bm, -0.62, 0.62, -0.03, 0.03, 0.15, 0.21),
+                                   [cx(bm, sx * 0.62 - 0.02, sx * 0.62 + 0.02, -0.34, 0.34, 0.15, 0.21) for sx in (-1, 1)]),
+       M["ferro"])
+    z = 0.9
+    ob("mc_cadinhos", lambda bm: [_cil(bm, x, y, z, z + h, 0.1, 0.075, seg=10, bojo=0.15)
+                                  for x, y, h in ((-0.4, 0.12, 0.2), (-0.15, 0.2, 0.15), (-0.28, -0.18, 0.12))], M["trilho"],
+       suave=True)
+    ob("mc_cadinho_fogo", lambda bm: _cil(bm, -0.4, 0.12, z + 0.19, z + 0.2, 0.08, seg=10), M["brasa"])
+    ob("mc_molde", lambda bm: cx(bm, 0.12, 0.62, -0.28, -0.04, z, z + 0.06), M["ferro"])
+    ob("mc_molde_cavas", lambda bm: [cx(bm, 0.16 + i * 0.15, 0.27 + i * 0.15, -0.24, -0.08, z + 0.045, z + 0.062)
+                                     for i in range(3)], M["breu"])
+    ob("mc_lingotes", lambda bm: [cx(bm, 0.2, 0.46, 0.08 + i * 0.1, 0.16 + i * 0.1, z, z + 0.05 + 0.06 * (i // 2))
+                                  for i in range(3)], M["lingote"])
+    ob("mc_tenaz", lambda bm: (diag(bm, Vector((-0.02, -0.3, z + 0.02)), Vector((0.1, 0.1, z + 0.02)), 0.025),
+                               diag(bm, Vector((0.04, -0.3, z + 0.02)), Vector((0.14, 0.1, z + 0.02)), 0.025)), M["ferro"])
+    ob("mc_carvao", lambda bm: _bola(bm, (0.55, 0.28, z), 0.12, (1.2, 1.0, 0.6), sub=1, ruido=0.3, chao=z), M["carvao"],
+       suave=True)
+
+
+def banco_tijolo(el, fase):
+    """Banco de tijolo: duas pilastras de alvenaria, assento de tábua escura e a fiada de tijolo do meio."""
+    M = _mf()
+    for x in (-0.65, 0.65):
+        ob("bt_pil_%d" % int(x * 100), lambda bm, x=x: _fiadas(bm, x - 0.18, x + 0.18, -0.2, 0.2, 0.0, 0.42), M["tijolo"])
+    ob("bt_encosto", lambda bm: _fiadas(bm, -0.5, 0.5, -0.12, 0.12, 0.1, 0.3, h=0.067), M["tijolo"])
+    ob("bt_assento", lambda bm: (cx(bm, -0.8, 0.8, -0.24, 0.24, 0.42, 0.48), cx(bm, -0.8, 0.8, -0.015, 0.015, 0.45, 0.485)),
+       M["esc"])
+    ob("bt_cinta", lambda bm: [cx(bm, x - 0.2, x + 0.2, -0.22, 0.22, 0.4, 0.43) for x in (-0.65, 0.65)], M["ferro"])
+
+
+FORMAS.update({f.__name__: f for f in (balcao_rota, cofre_ferro, mesa_mestres, cadeira_espaldar, sino_mesa,
+                                       catre_ferro, mesa_pratico, armario_frascos, fogareiro_chapa, sacas_sal,
+                                       balanca_sal, prateleira_chapa, mesa_cadinho, banco_tijolo)})

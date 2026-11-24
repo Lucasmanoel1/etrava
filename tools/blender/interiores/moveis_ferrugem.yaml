@@ -1,0 +1,19 @@
+# Móveis de Brasa-Velha (R5-10): tijolo, ferro, chapa e madeira escura. Mesma tarefa dos móveis de Pedra-Mansa
+# (tipo moveis); as formas novas estão no fim de moveis.py. Pegadas em content/props/ferrugem_cidade.yaml.
+tipo: moveis
+id: moveis_ferrugem
+quadro: [180, 170]
+ancora: [70, 120]
+manifesto:
+  - {id: prop.bv_m_balcao_rota, folhas: [bv_m_balcao_rota]}
+  - {id: prop.bv_m_cofre_ferro, folhas: [bv_m_cofre_ferro]}
+  - {id: prop.bv_m_mesa_mestres, folhas: [bv_m_mesa_mestres]}
+  - {id: prop.bv_m_cadeira_espaldar, folhas: [bv_m_cadeira_espaldar]}
+  - {id: prop.bv_m_sino_mesa, folhas: [bv_m_sino_mesa]}
+elementos:
+  - {nome: bv_m_balcao_rota, forma: balcao_rota}
+  - {nome: bv_m_cofre_ferro, forma: cofre_ferro}
+  - {nome: bv_m_mesa_mestres, forma: mesa_mestres}
+  - {nome: bv_m_cadeira_espaldar, forma: cadeira_espaldar}
+  - {nome: bv_m_sino_mesa, forma: sino_mesa}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
