@@ -133,15 +133,15 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-05 | Gente I | feito | etrava-arte | voltou 1× (Mina igual à Dalva; bolsa do Belmiro); peças novas no kit: `tubo_mapas`, `bolsa_oficio`. **Para o R6:** Mina com `trabalho: nenhum` (a pá de forno não entra no `parado`; ela segura a vara de ferro) |
 | R5-03 | Fornos mortos, casca, paliçada | feito | etrava-arte | variantes `_y` para o outro eixo; voltou 1× (paliçada vermelho-tijolo → ferro e chapa); âncora do `bv_forno_morto` a mudou (recorte das 3 variantes): conferir na fatia |
 | R5-04 | Objetos de forno e de escória (+ 4 do vau) | feito | etrava-arte | 16 objetos; retomado na sessão seguinte (o agente morreu depois do último commit); a prancha cortou a ponte, conferida à parte; tenda de lona clara de Caldris destoa de propósito |
-| R5-06 | Gente II | em andamento | etrava-arte | retomado: fichas feitas, falta render e prancha |
-| R5-07 | Gente III | livre | etrava-arte | o agente morreu antes de começar; volta depois do R5-06 (mesma pasta e `roupa.py`) |
+| R5-06 | Gente II | feito | etrava-arte | retomado; voltou 1× (Silvana repetia a silhueta da Ilda → roupa de ofício, magra e reta, fita preta no braço); na junção: `roupa.py` com as peças do R5-06 e do R5-08 |
+| R5-07 | Gente III | em andamento | etrava-arte | despachado de novo depois do R5-06 |
 | R5-08 | Caolho e os desertores | feito | etrava-arte | Caolho em papel `camada` (some das folhas de revisão): papel `cao` no R5-17 ou R8; desertores com lança curta, machadinha, espada curta (peças novas: `capacete_velho`, `faixa_braco`, `espada_curta`); lobo idêntico |
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
-| R5-10 | Móveis da cultura | em andamento | etrava-arte |  |
-| R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |
+| R5-10 | Móveis da cultura | feito | etrava-arte | 14 móveis, pegadas escolhidas pelo agente; fracos e aceitos: sacas pouco articuladas, frascos azul-escuro |
+| R5-11 | Os cinco interiores | em andamento | etrava-mapa | saída da casa dos fornos e da Rota provisória no ponto `rua` até o R5-13 |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
-| R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-02, 03, 04 |
+| R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-14 (os dois mexem em `GenerateBrasaVelha`) |
 | R5-14 | Estrada do cobre e o vau | em andamento | etrava-mapa | retomado; a troca da rota de teste arrasta testes e console (escopo aceito) |
-| R5-15 | Retratos de camada A | livre | orquestrador |  |
+| R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
 | R5-16 | Ilustração do mapa da região | livre | orquestrador |  |
 | R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |
