@@ -1,0 +1,173 @@
+# B2 — Os quatro da carroça (R6-04, Capítulo II) e J5 — o Caolho. Continuação de A2 (Avel).
+#
+# Linha do tempo sem o jogador (dias aproximados): o Caolho faz festa a um cheiro de óleo (d~30); Oren chega
+# a Brasa-Velha (d~38) e pergunta por uma criança trazida de noite; Mina erra o turno (d~42); cinco dias
+# depois, a coisa se resolve sem ninguém: ou Oren leva uma resposta, ou Mina sai com a caravana do sal.
+# Com o jogador na cidade de dia, o cão o recebe antes (transição imediata) e o resto corre igual.
+#
+# Limite de revelação (R6 §2): o jogador só confere eram_quatro, avel_levou_as_criancas e mesma_mancha,
+# e só pelo diálogo com Mina. livro_dorme_igual é indício. Nunca: Iria como mãe, Taren, a Câmara.
+#
+# Desfechos:
+#   reconhecem_se      leve      Mina e o aprendiz comparam o que sabem (flag comparou_com_mina)  (só com o jogador)
+#   oren_leva_resposta ambiguo   Oren soube de um menino vivo e vai embora, peso 2
+#   mina_some          ambiguo   Mina sai de madrugada com a caravana do sal, peso 3 (o mais provável)
+#   averiguada         tragico   alguém conta aos registradores, ou a comitiva ainda está por perto
+#
+# Rastro de Avel (não é estágio; fica nas falas de Juna e de carroceiros, conforme a2_avel):
+#   partiu -> recado_de_avel · encontrado -> oren_avel_vistos_juntos · confessa -> nada em Brasa-Velha
+#   averiguacao -> registrador e avel no acampamento do vau (agenda deles, R6-18)
+
+- id: b2_carroca
+  name: Os quatro da carroça
+  kind: pessoal
+  major: true
+  start: antes
+  stages:
+    antes:
+      onEnter:
+        - {learn: {who: mina, fact: mina_evita_pergunta, certainty: witnessed}}
+      transitions:
+        # o jogador na cidade, de dia: o cão corre até ele
+        - when: {all: [{here: brasa_velha}, {time: {hourFrom: 7, hourTo: 19}}]}
+          to: caolho
+      timeout: {after: {days: 30, jitterHours: 72}, to: caolho_longe}
+
+    caolho:
+      chronicle: o cão do Nonô largou o forno e correu a fazer festa a um recém-chegado
+      onEnter:
+        - {setFlag: caolho_festa}
+        - {npcSchedule: {npc: caolho, set: rua}}
+        - {schedule: {hours: 2, effects: [{npcSchedule: {npc: caolho, set: padrao}}]}}
+        - {learn: {who: player, fact: caolho_conhece_protagonista, certainty: witnessed}}
+        - {learn: {who: mina, fact: caolho_conhece_protagonista, certainty: witnessed}}
+        - {learn: {who: nono, fact: caolho_conhece_protagonista, certainty: witnessed}}
+        - {learn: {who: mina, fact: mina_chegou_carroca, version: dela, certainty: witnessed}}
+      transitions:
+        - {when: {flag: comparou_com_mina}, to: reconhecem_se}
+      timeout: {after: {days: 8, jitterHours: 24}, to: oren_chega}
+
+    caolho_longe:
+      chronicle: o cão do Nonô fez festa ao cheiro de óleo de uma ferramenta que chegou com um mascate
+      onEnter:
+        - {setFlag: caolho_festa}
+        - {learn: {who: mina, fact: caolho_conhece_protagonista, version: sem_jogador, certainty: witnessed}}
+        - {learn: {who: nono, fact: caolho_conhece_protagonista, version: sem_jogador, certainty: witnessed}}
+        - {learn: {who: mina, fact: mina_chegou_carroca, version: dela, certainty: witnessed}}
+      transitions:
+        - {when: {flag: comparou_com_mina}, to: reconhecem_se}
+      timeout: {after: {days: 8, jitterHours: 24}, to: oren_chega}
+
+    oren_chega:
+      chronicle: um homem de fora chegou a Brasa-Velha e dorme no Cadinho; pergunta por uma criança trazida de noite
+      onEnter:
+        - {npcStatus: {id: estranho, status: present}}
+        - {npcSchedule: {npc: estranho, set: brasa}}
+        - {learn: {who: ilda, fact: oren_pergunta_crianca, version: base, certainty: witnessed}}
+        - {learn: {who: juna, fact: oren_pergunta_crianca, version: base, certainty: claim}}
+        - {learn: {who: nono, fact: oren_pergunta_crianca, version: base, certainty: rumor}}
+      transitions:
+        - {when: {flag: contou_registradores_mina}, to: averiguada}
+        - {when: {flag: comparou_com_mina}, to: reconhecem_se}
+      timeout: {after: {days: 4, jitterHours: 12}, to: pressao}
+
+    pressao:
+      chronicle: Mina errou o turno duas vezes na semana em que o homem de fora chegou
+      onEnter:
+        - {learn: {who: dalva, fact: mina_errou_turno, certainty: witnessed}}
+        - {learn: {who: agrimensora, fact: agrimensores_perguntam_mir, certainty: witnessed}}
+        - {learn: {who: tisa, fact: mina_errou_turno, certainty: rumor}}
+      transitions:
+        - {when: {flag: contou_registradores_mina}, to: averiguada}
+        - {when: {flag: comparou_com_mina}, to: reconhecem_se}
+      timeout:
+        after: {days: 5, jitterHours: 24}
+        choose:
+          # prioridade: os registradores ainda estão em Brasa-Velha e Avel foi levado por eles
+          - when:
+              any:
+                - {flag: contou_registradores_mina}
+                - all:
+                    - {arc: {id: a2_avel, outcome: averiguacao}}
+                    - {npc: {id: registrador, status: present}}
+            to: averiguada
+          - {weight: 2, to: oren_leva_resposta}
+          - {weight: 3, to: mina_some}
+
+    reconhecem_se:
+      terminal: true
+      outcome: leve
+      chronicle: Mina e o aprendiz do ferreiro compararam o que sabiam da carroça, e voltaram ao turno
+      onEnter:
+        - {learn: {who: player, fact: eram_quatro, certainty: verified}}
+        - {learn: {who: player, fact: avel_levou_as_criancas, certainty: verified}}
+        - {learn: {who: player, fact: mesma_mancha, certainty: verified}}
+        - {learn: {who: player, fact: terceira_foi_para, version: mina, certainty: claim}}
+        - {learn: {who: player, fact: tavo_criou_mina, certainty: claim}}
+        - {remember: {npc: mina, type: confiou, subject: player}}
+        - {schedule: {hours: 72, effects: [{npcStatus: {id: estranho, status: departed}}]}}
+
+    oren_leva_resposta:
+      terminal: true
+      outcome: ambiguo
+      chronicle: o homem de fora soube de um menino vivo e deixou Brasa-Velha sem dizer para onde
+      onEnter:
+        - {learn: {who: estranho, fact: menino_vivo_carroca, certainty: witnessed}}
+        - {schedule: {hours: 20, effects: [{npcStatus: {id: estranho, status: departed}}]}}
+
+    mina_some:
+      terminal: true
+      outcome: ambiguo
+      chronicle: Mina saiu de madrugada com a caravana do sal
+      onEnter:
+        - {npcStatus: {id: mina, status: departed}}
+        - {learn: {who: dalva, fact: mina_partiu_com_caravana, version: dalva, certainty: witnessed}}
+        - {learn: {who: juna, fact: mina_partiu_com_caravana, certainty: witnessed}}
+        - {learn: {who: nono, fact: mina_partiu_com_caravana, certainty: witnessed}}
+        - {learn: {who: tisa, fact: mina_partiu_com_caravana, certainty: rumor}}
+        - {learn: {who: ilda, fact: mina_partiu_com_caravana, certainty: rumor}}
+        - {schedule: {hours: 96, effects: [{npcStatus: {id: estranho, status: departed}}]}}
+
+    averiguada:
+      terminal: true
+      outcome: tragico
+      chronicle: os registradores de Caldris levaram Mina de Brasa-Velha "para averiguação"
+      onEnter:
+        - {npcStatus: {id: mina, status: departed}}
+        - {learn: {who: dalva, fact: mina_levada, certainty: witnessed}}
+        - {learn: {who: juna, fact: mina_levada, certainty: witnessed}}
+        - {learn: {who: ilda, fact: mina_levada, certainty: rumor}}
+        - {learn: {who: tisa, fact: mina_levada, certainty: rumor}}
+        - {schedule: {hours: 48, effects: [{npcStatus: {id: estranho, status: departed}}]}}
+
+# ---------------------------------------------------------------- J5 — o Caolho
+# O gatilho é o estágio caolho (ou caolho_longe) de B2. Sem B2 andando, o cão faz festa mesmo assim, depois de um tempo.
+- id: j5_caolho
+  name: O Caolho
+  kind: mundo
+  major: false
+  start: dormente
+  stages:
+    dormente:
+      transitions:
+        - {when: {arc: {id: b2_carroca, stage: [caolho, caolho_longe]}}, to: festa}
+      timeout: {after: {days: 45, jitterHours: 48}, to: festa}
+
+    festa:
+      chronicle: o Caolho fez festa na rua do forno, e o Nonô saiu perguntando a todo mundo por quê
+      onEnter:
+        - {learn: {who: nono, fact: cheiro_de_oleo, certainty: witnessed}}
+        - {learn: {who: juna, fact: cheiro_de_oleo, certainty: claim}}
+      timeout: {after: {days: 3, jitterHours: 24}, to: explicado}
+
+    explicado:
+      terminal: true
+      outcome: leve
+      chronicle: o Caolho era do Tavo, que recebeu a carroça, e faz festa a quem cheira a óleo de oficina
+      onEnter:
+        - {learn: {who: nono, fact: caolho_era_de_tavo, version: nono, certainty: witnessed}}
+        - {learn: {who: juna, fact: caolho_era_de_tavo, certainty: witnessed}}
+        - {learn: {who: mina, fact: caolho_era_de_tavo, certainty: witnessed}}
+        - {learn: {who: ilda, fact: caolho_era_de_tavo, certainty: rumor}}
+        - {learn: {who: nono, fact: tavo_criou_mina, certainty: witnessed}}
+        - {setFlag: caolho_explicado}

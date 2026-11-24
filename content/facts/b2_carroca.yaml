@@ -1,0 +1,189 @@
+# Fatos de B2 (os quatro da carroça) e J5 (o Caolho) — R6-04. Todos do Capítulo II.
+# Camadas: o jogador só confere (verified) eram_quatro, avel_levou_as_criancas e mesma_mancha;
+# livro_dorme_igual é V2 e só entra como indício (hint). Nada aqui diz quem eram os quatro, de onde vinham
+# nem por quê. O texto é o que vai ao caderno; nunca instrução.
+
+# ---------------------------------------------------------------- o que se pode conferir (V1)
+- id: eram_quatro
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [carroca, mina]
+  versions:
+    - {id: base, text: "Eram quatro as crianças que vieram na carroça."}
+
+- id: avel_levou_as_criancas
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [carroca, avel]
+  versions:
+    - {id: base, text: "Foi Avel quem levou as crianças na carroça."}
+
+- id: mesma_mancha
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [carroca, mina]
+  versions:
+    - {id: base, text: "Mina tem atrás da orelha a mesma mancha do aprendiz."}
+
+- id: terceira_foi_para
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [carroca, mina]
+  versions:
+    - {id: base, text: "A terceira das crianças da carroça ficou com um fundidor sem filhos."}
+    - {id: mina, text: "Mina diz que a porta que a recebeu foi a do Tavo, o fundidor."}
+
+# indício (V2): uma coisa vista, sem nomear o que é
+- id: livro_dorme_igual
+  layer: V2
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [carroca, mina, forno]
+  versions:
+    - {id: visto_no_livro, hint: true, text: "No livro do forno, a menina do Tavo dorme igual às outras, a noite inteira, sem virar."}
+
+# ---------------------------------------------------------------- Mina
+- id: mina_evita_pergunta
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [mina, brasa_velha]
+  versions:
+    - {id: base, text: "Mina muda de assunto quando alguém pergunta de onde ela veio."}
+
+- id: mina_chegou_carroca
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [carroca, mina]
+  versions:
+    - {id: base, text: "Mina chegou a Brasa-Velha pequena, numa carroça, e foi criada pelo fundidor Tavo."}
+    - {id: dela, text: "Tavo dizia que Mina chegou com a geada."}
+
+- id: tavo_criou_mina
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [mina, brasa_velha]
+  versions:
+    - {id: base, text: "O fundidor Tavo, que não teve filhos, criou Mina e morreu há anos."}
+
+- id: mina_errou_turno
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [mina, forno]
+  versions:
+    - {id: base, text: "Mina errou o turno duas vezes na mesma semana, ela que nunca erra."}
+    - {id: dalva, text: "Dalva diz que Mina ficou olhando o fogo e perdeu a hora do turno."}
+
+# ---------------------------------------------------------------- o Caolho (J5)
+- id: caolho_conhece_protagonista
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [caolho, brasa_velha]
+  versions:
+    - {id: base, text: "O Caolho, cão do Nonô, fez festa ao aprendiz como se o conhecesse."}
+    - {id: sem_jogador, text: "O Caolho fez festa ao cheiro de óleo de uma ferramenta que chegou com um mascate."}
+
+- id: caolho_era_de_tavo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [caolho, mina]
+  versions:
+    - {id: base, text: "O Caolho era do Tavo, o fundidor que recebeu a carroça."}
+    - {id: nono, text: "Nonô diz que o Caolho não conhece ninguém, só conheceu o Tavo."}
+
+- id: cheiro_de_oleo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [caolho, oficina]
+  versions:
+    - {id: base, text: "O Caolho faz festa a quem cheira a óleo de oficina, como o Tavo cheirava."}
+
+# ---------------------------------------------------------------- Oren e a pressão
+- id: oren_pergunta_crianca
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [oren, carroca]
+  versions:
+    - {id: base, text: "Oren, hospedado no Cadinho, pergunta por uma criança trazida de noite, há vinte e poucos anos."}
+    - {id: ilda, text: "Ilda diz que o homem de fora pergunta por uma criança e paga a sopa sem reclamar."}
+
+- id: agrimensores_perguntam_mir
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [mir, vau]
+  versions:
+    - {id: base, text: "Os agrimensores do vau perguntam por Mir em toda mesa."}
+
+- id: menino_vivo_carroca
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [oren, carroca]
+  versions:
+    - {id: base, text: "Um dos meninos da carroça está vivo."}
+
+# ---------------------------------------------------------------- desfechos
+- id: mina_partiu_com_caravana
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [mina, caravana, brasa_velha]
+  versions:
+    - {id: base, text: "Mina saiu de madrugada com a caravana do sal."}
+    - {id: dalva, text: "Dalva diz que Mina deixou o forno sem avisar, e o turno ficou frio."}
+
+- id: mina_levada
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [mina, registro, brasa_velha]
+  versions:
+    - {id: base, text: "Os registradores levaram Mina para averiguação."}
+
+# ---------------------------------------------------------------- rastro de Avel (conforme a2_avel; ditos por Juna e carroceiros)
+- id: recado_de_avel
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [avel, brasa_velha]
+  versions:
+    - {id: base, text: "Juna guarda um recado de Avel: se o rapaz vier, a bancada é dele."}
+
+- id: oren_avel_vistos_juntos
+  layer: V0
+  truth: partial
+  spread: local
+  chapter: cap2
+  tags: [avel, oren]
+  versions:
+    - {id: base, text: "Um carroceiro diz que viu Avel e Oren juntos, longe de Pedra-Mansa."}

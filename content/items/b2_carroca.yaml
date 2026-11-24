@@ -1,0 +1,14 @@
+# B2 — os quatro da carroça (R6-04). O livro do forno: três entradas curtas.
+# A de Mina traz a frase que só vale como indício (V2, hint); o texto não diz o que ela quer dizer.
+
+- id: livro_do_forno
+  name: Livro do forno
+  description: "Caderno de capa dura, com cheiro de carvão. Cada mestre escreveu num tempo, e ninguém corrigiu ninguém."
+  category: documento
+  tags: [brasa_velha, forno]
+  weight: 0.4
+  value: 0
+  text: "Inverno de baixo: Ezequiel, turno da noite, não terminou o turno; o tijolo do forno quatro é dele. · Mesmo inverno: Tavo, fundidor, que não teve filho, ficou com a menina da carroça. Mina. Dorme igual às outras, a noite inteira, sem virar. · Ano seguinte: forno cinco trocado de tijolo; carvão pago em dia."
+  use:
+    - {learn: {who: player, fact: livro_dorme_igual, version: visto_no_livro, certainty: read}}
+    - {setFlag: leu_livro_do_forno}
