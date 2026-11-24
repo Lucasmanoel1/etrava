@@ -3821,6 +3821,38 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.bv_banca_escoria"
+  type: "sprite"
+  file: "arte/natureza/bv_banca_escoria.png"
+  anchor:
+  - 60.0
+  - 93.0
+  meta: "arte/natureza/bv_banca_escoria.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_barreira_pedagio"
+  type: "sprite"
+  file: "arte/natureza/bv_barreira_pedagio.png"
+  anchor:
+  - 213.0
+  - 146.0
+  meta: "arte/natureza/bv_barreira_pedagio.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_bigorna_rua"
+  type: "sprite"
+  file: "arte/natureza/bv_bigorna_rua.png"
+  anchor:
+  - 25.0
+  - 32.0
+  meta: "arte/natureza/bv_bigorna_rua.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
+    \ pixelizador"
+  license: "proprio"
 - id: "prop.bv_cadinho"
   type: "sprite"
   file: "arte/construcoes/bv_cadinho.png"
@@ -3831,6 +3863,17 @@
   meta: "arte/construcoes/bv_cadinho.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_cadinho.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_carrinho_escoria"
+  type: "sprite"
+  file: "arte/natureza/bv_carrinho_escoria.png"
+  anchor:
+  - 37.0
+  - 33.0
+  meta: "arte/natureza/bv_carrinho_escoria.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
+    \ + pixelizador"
   license: "proprio"
 - id: "prop.bv_casa_fornos"
   type: "sprite"
@@ -3914,6 +3957,17 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede_y.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_cesto_carvao"
+  type: "sprite"
+  file: "arte/natureza/bv_cesto_carvao.png"
+  anchor:
+  - 37.0
+  - 33.0
+  meta: "arte/natureza/bv_cesto_carvao.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_entreposto"
   type: "sprite"
   file: "arte/construcoes/bv_entreposto.png"
@@ -3925,6 +3979,27 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_entreposto.yaml)\
     \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_estacas"
+  type: "sprite"
+  file: "arte/natureza/bv_estacas.png"
+  anchor:
+  - 213.0
+  - 146.0
+  meta: "arte/natureza/bv_estacas.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_fole"
+  type: "sprite"
+  file: "arte/natureza/bv_fole.png"
+  anchor:
+  - 60.0
+  - 93.0
+  meta: "arte/natureza/bv_fole.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
+    \ pixelizador"
   license: "proprio"
 - id: "prop.bv_forno_de_todos"
   type: "sprite"
@@ -3964,6 +4039,39 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto_sete.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_lingoteira"
+  type: "sprite"
+  file: "arte/natureza/bv_lingoteira.png"
+  anchor:
+  - 25.0
+  - 32.0
+  meta: "arte/natureza/bv_lingoteira.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_lingotes"
+  type: "sprite"
+  file: "arte/natureza/bv_lingotes.png"
+  anchor:
+  - 25.0
+  - 32.0
+  meta: "arte/natureza/bv_lingotes.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_monte_escoria"
+  type: "sprite"
+  file: "arte/natureza/bv_monte_escoria.png"
+  anchor:
+  - 37.0
+  - 33.0
+  meta: "arte/natureza/bv_monte_escoria.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
+    \ + pixelizador"
+  license: "proprio"
 - id: "prop.bv_palicada"
   type: "sprite"
   file: "arte/construcoes/bv_palicada.png"
@@ -3997,6 +4105,27 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada_y.yaml)\
     \ + pixelizador"
   license: "proprio"
+- id: "prop.bv_pilha_carvao"
+  type: "sprite"
+  file: "arte/natureza/bv_pilha_carvao.png"
+  anchor:
+  - 37.0
+  - 33.0
+  meta: "arte/natureza/bv_pilha_carvao.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.bv_ponte_caida"
+  type: "sprite"
+  file: "arte/natureza/bv_ponte_caida.png"
+  anchor:
+  - 213.0
+  - 146.0
+  meta: "arte/natureza/bv_ponte_caida.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.bv_portao"
   type: "sprite"
   file: "arte/construcoes/bv_portao.png"
@@ -4007,6 +4136,49 @@
   meta: "arte/construcoes/bv_portao.json"
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_portao.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_quadro_turnos"
+  type: "sprite"
+  file: "arte/natureza/bv_quadro_turnos.png"
+  anchor:
+  - 60.0
+  - 93.0
+  meta: "arte/natureza/bv_quadro_turnos.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_tenda_agrimensor"
+  type: "sprite"
+  file: "arte/natureza/bv_tenda_agrimensor.png"
+  anchor:
+  - 213.0
+  - 146.0
+  meta: "arte/natureza/bv_tenda_agrimensor.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.bv_tina_tempera"
+  type: "sprite"
+  file: "arte/natureza/bv_tina_tempera.png"
+  anchor:
+  - 25.0
+  - 32.0
+  meta: "arte/natureza/bv_tina_tempera.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_trilho_solto"
+  type: "sprite"
+  file: "arte/natureza/bv_trilho_solto.png"
+  anchor:
+  - 60.0
+  - 93.0
+  meta: "arte/natureza/bv_trilho_solto.json"
+  scale: 2
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
+    \ pixelizador"
   license: "proprio"
 - id: "prop.bv_velha"
   type: "sprite"

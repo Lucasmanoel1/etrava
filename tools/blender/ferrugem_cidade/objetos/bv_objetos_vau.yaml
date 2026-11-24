@@ -1,0 +1,16 @@
+# R5-04 (4/4): as peças do vau; a ponte tem pegada 10 x 4, ao longo de x (leste-oeste). Sem luz.
+tipo: objetos_ferrugem
+id: bv_objetos_vau
+quadro: [560, 340]
+ancora: [280, 215]
+manifesto:
+  - {id: prop.bv_ponte_caida, folhas: [bv_ponte_caida]}
+  - {id: prop.bv_tenda_agrimensor, folhas: [bv_tenda_agrimensor]}
+  - {id: prop.bv_estacas, folhas: [bv_estacas]}
+  - {id: prop.bv_barreira_pedagio, folhas: [bv_barreira_pedagio]}
+elementos:
+  - {nome: bv_ponte_caida, forma: ponte_caida}
+  - {nome: bv_tenda_agrimensor, forma: tenda_agrimensor}
+  - {nome: bv_estacas, forma: estacas}
+  - {nome: bv_barreira_pedagio, forma: barreira_pedagio}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
