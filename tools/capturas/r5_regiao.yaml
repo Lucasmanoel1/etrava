@@ -1,0 +1,10 @@
+# R5-16 — a aba Região com a ilustração; R5-14b — o vau inteiro com a água.
+# gradlew :game-client:captures -Proteiro=r5_regiao
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 60}
+
+cenas:
+  - {nome: regiao_inicio, area: vila, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 10", "mapa regiao"]}
+  - {nome: regiao_tudo, area: cobre_trecho_a, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["area cobre_vau", "area cobre_trecho_b", "area brasa_velha", "area cobre_vau", "hora 10", "mapa regiao"]}
+  - {nome: vau_longe, area: cobre_vau, cmds: ["tp 26 21", "hora 10", "zoom 0"]}
+  - {nome: vau_rio_z2, area: cobre_vau, cmds: ["tp 22 25", "hora 10", "zoom 2"]}
+  - {nome: vau_rio_noite, area: cobre_vau, cmds: ["tp 22 25", "hora 21", "zoom 2"]}
