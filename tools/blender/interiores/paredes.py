@@ -13,6 +13,9 @@ Estilos (`estilo` na ficha):
   enxaimel  reboco entre esteios, frechal no alto, baldrame embaixo e travessa no peitoril
             (`lambril`: forro de tábua até essa altura, como na taverna)
   pedra     fiadas de pedra com argamassa recuada, padrão periódico de 1 m (as peças emendam)
+  tijolo    (R5-11b, Brasa-Velha) fiadas de tijolo escuro de fuligem, as ímpares recuadas, rodapé de pedra,
+            capa de tijolo recozido e reboco caído em manchas; sem madeira aparente (`madeira: ferro`
+            deixa molduras e ferragem em ferro)
 A parede da frente é sempre o embasamento de pedra que se vê de fora, cortado a `corte` m, com
 viga por cima (enxaimel) ou pedra de topo (pedra).
 """
@@ -92,6 +95,12 @@ def _materiais(p):
         "linho": M("linho", "linho", k=0.3, textura="linho.png", escala=1.5, oa=0.6, tons=[1, 4]),
         "couro": M("couro", "couro", k=0.3, textura="couro.png", escala=1.5, oa=0.7),
     }
+    if p.get("estilo") == "tijolo":
+        from ferrugem_cidade import predio
+        t = predio._materiais({})
+        m["tijolo"], m["recozido"] = t["tijolo"], t["recozido"]
+        m["mancha"] = M("parede_mancha", p.get("reboco", "pedra"), k=0.5, textura="reboco.png", escala=0.7, oa=0.9,
+                        linhas=False, tons=p.get("tons_reboco", [1, 3]))
     return m
 
 
@@ -194,7 +203,7 @@ def _abertura(mm, eixo, tipo, p, rng):
         _caixa(mm["viga"], eixo, uc - 0.022, uc + 0.022, -0.04, 0.0, z0, z1)
         _caixa(mm["viga"], eixo, u0, u1, -0.04, 0.0, zc - 0.022, zc + 0.022)
         # derrame do vão (o lado de dentro da parede, até o vidro)
-        if p.get("estilo") != "pedra":
+        if p.get("estilo") not in ("pedra", "tijolo"):
             for ua, ub in ((u0, u0 + 0.012), (u1 - 0.012, u1)):
                 _caixa(mm["reboco"], eixo, ua, ub, -0.02, FACE, z0, z1)
     elif tipo == "porta":
@@ -317,9 +326,95 @@ def _fundo_pedra(mm, eixo, tipo, var, p, rng):
     return vaos
 
 
+# ---------------------------------------------------------------- tijolo (R5-11b)
+
+CURSO = 0.08          # altura de uma fiada de tijolo (m)
+FACE_T = E - 0.012    # face do tijolo; as fiadas ímpares recuam 0,012
+
+
+def _fiadas_tijolo(mm, eixo, z0, z1, vaos=(), n0=-E, rec=0.012, face=FACE_T, mat="tijolo"):
+    n = max(1, int(round((z1 - z0) / CURSO)))
+    h = (z1 - z0) / n
+    for i in range(n):
+        d = 0.0 if i % 2 == 0 else rec
+        for r in _recortar([(-0.5, 0.5, z0 + i * h, z0 + (i + 1) * h)], vaos):
+            _caixa(mm[mat], eixo, r[0], r[1], n0, face - d, r[2], r[3])
+
+
+def _manchas(mm, eixo, rng, vaos, H, qtd, var):
+    """Reboco que sobrou na parede: manchas de dois ou três retângulos sobrepostos, sem tocar a borda do módulo."""
+    for _ in range(qtd):
+        for _t in range(12):
+            w, h = rng.uniform(0.18, 0.4), rng.uniform(0.25, 0.7)
+            u = rng.uniform(-0.45, 0.45 - w)
+            z = rng.uniform(0.2, H - 0.45 - h)
+            ret = (u - 0.04, u + w + 0.04, z - 0.04, z + h + 0.04)
+            if all(ret[1] < v[0] or ret[0] > v[1] or ret[3] < v[2] or ret[2] > v[3] for v in vaos):
+                break
+        else:
+            continue
+        sai = rng.uniform(0.006, 0.014)
+        _caixa(mm["mancha"], eixo, u, u + w, FACE_T - 0.02, FACE_T + sai, z, z + h)
+        w2, h2 = w * rng.uniform(0.4, 0.7), h * rng.uniform(0.3, 0.5)
+        u2 = u + rng.uniform(-0.04, w - w2 + 0.04)
+        z2 = z + (h if rng.random() < 0.5 else -h2 * 0.6)
+        if 0.12 < z2 < H - 0.4 and -0.46 < u2 and u2 + w2 < 0.46 and all(
+                u2 + w2 < v[0] or u2 > v[1] or z2 + h2 < v[2] or z2 > v[3] for v in vaos):
+            _caixa(mm["mancha"], eixo, u2, u2 + w2, FACE_T - 0.02, FACE_T + sai * 0.7, z2, z2 + h2)
+
+
+def _recozidos_parede(mm, eixo, rng, vaos, H, qtd):
+    for _ in range(qtd):
+        u = rng.uniform(-0.45, 0.3)
+        z = round(rng.uniform(0.25, H - 0.4) / CURSO) * CURSO
+        comp = 0.24 if rng.random() < 0.7 else 0.12
+        if all(u + comp < v[0] or u > v[1] or z + CURSO < v[2] or z > v[3] for v in vaos):
+            _caixa(mm["recozido"], eixo, u, u + comp, FACE_T - 0.02, FACE_T + 0.008, z, z + CURSO * 0.85)
+
+
+def _fundo_tijolo(mm, eixo, tipo, var, p, rng):
+    H = p["altura"]
+    vaos = _vaos(tipo, p)
+    _fiadas_tijolo(mm, eixo, 0.14, H - 0.14, vaos)
+    # rodapé de pedra e capa de tijolo recozido (cobre o topo da parede inteira)
+    for r in _recortar([(-0.5, 0.5, 0.0, 0.14)], vaos):
+        _caixa(mm["pedra_b"], eixo, r[0], r[1], -E, E, r[2], r[3])
+    _caixa(mm["recozido"], eixo, -0.5, 0.5, -E, E + 0.012, H - 0.14, H)
+    _manchas(mm, eixo, rng, vaos, H, {"a": 2, "b": 3, "c": 1}.get(var, 2), var)
+    _recozidos_parede(mm, eixo, rng, vaos, H, 7 if var == "b" else 4)
+    # verga de tijolo em cutelo sobre os vãos
+    for u0, u1, z0, z1 in vaos:
+        _caixa(mm["recozido"], eixo, u0 - 0.1, u1 + 0.1, -E, E + 0.01, z1, z1 + 0.1)
+    return vaos
+
+
+def _frente_tijolo(mm, eixo, var, p, rng):
+    c = p.get("corte", 0.4)
+    _fiadas_tijolo(mm, eixo, 0.12, c - 0.1, face=E - 0.005)
+    _caixa(mm["pedra_b"], eixo, -0.5, 0.5, -E, E, 0.0, 0.12)
+    _caixa(mm["recozido"], eixo, -0.5, 0.5, -E - 0.01, E + 0.02, c - 0.1, c)
+
+
+def _coluna_tijolo(mm, p, alta, rng):
+    H = p["altura"] if alta else p.get("corte", 0.4)
+    topo = H - 0.14 if alta else H - 0.1
+    n = max(1, int(round((topo - 0.12) / CURSO)))
+    h = (topo - 0.12) / n
+    for i in range(n):      # as fiadas alternam quanto ao lado que avança: o canto trançado
+        d = 0.012 if i % 2 else 0.0
+        _caixa(mm["tijolo"], "x", -E + d, E + 0.012 - d, -E + d, E + 0.012 - d, 0.12 + i * h, 0.12 + (i + 1) * h)
+    _caixa(mm["pedra_b"], "x", -E, E + 0.012, -E, E + 0.012, 0.0, 0.12)
+    if alta:
+        _caixa(mm["recozido"], "x", -E, E + 0.02, -E, E + 0.02, H - 0.14, H)
+    else:
+        _caixa(mm["recozido"], "x", -E - 0.01, E + 0.02, -E - 0.01, E + 0.02, topo, H)
+
+
 def _peca_fundo(mm, eixo, tipo, var, p, rng):
     if p.get("estilo") == "pedra":
         _fundo_pedra(mm, eixo, tipo, var, p, rng)
+    elif p.get("estilo") == "tijolo":
+        _fundo_tijolo(mm, eixo, tipo, var, p, rng)
     else:
         _fundo_enxaimel(mm, eixo, tipo, var, p, rng)
     if tipo in ("janela", "porta"):
@@ -349,6 +444,8 @@ def _topo(mm, eixo, p, u0, u1, n0=-E, n1=E):
 
 def _frente(mm, eixo, var, p, rng):
     """Parede da frente cortada: o embasamento de pedra visto de fora, com o acabamento por cima."""
+    if p.get("estilo") == "tijolo":
+        return _frente_tijolo(mm, eixo, var, p, rng)
     c = p.get("corte", 0.4)
     _caixa(mm["argamassa"], eixo, -0.5, 0.5, -E, E - 0.02, 0.0, c - 0.1)
     fi = _fiadas(p.get("semente", 3) * 3 + (0 if var == "a" else 11), 0.0, c - 0.1, alt=(0.13, 0.17),
@@ -359,6 +456,8 @@ def _frente(mm, eixo, var, p, rng):
 
 def _coluna(mm, p, alta, rng):
     """Canto ou ponta (0,25 × 0,25 m): esteio de canto (enxaimel) ou cunhal de pedra."""
+    if p.get("estilo") == "tijolo":
+        return _coluna_tijolo(mm, p, alta, rng)
     H = p["altura"] if alta else p.get("corte", 0.4)
     if p.get("estilo") == "pedra":
         z, i = 0.0, 0
