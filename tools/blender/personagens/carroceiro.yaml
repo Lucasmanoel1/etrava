@@ -1,0 +1,25 @@
+# Carroceiro da caravana do sal (R5-07, camada C). O azul dos Cantões só no boné; resto de estrada.
+tipo: personagem
+id: carroceiro
+manifesto: {id: personagem.carroceiro, papel: comum}
+ficha:
+  idade: 52
+  oficio: carroceiro
+  traco: boné azul + camisa oliva + corda enrolada no ombro
+  postura: curvado de tanto estar sentado na boleia, passo curto
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8, balanco: 0.8, curvatura: 0.3}
+corpo: {altura: 1.74, corpo: medio, idade: velho, postura: curvada, cabeca: 1.15}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_oliva, manga: arregacada}
+  - {peca: bone, rampa: tecido_azul}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: curto}
+  - {peca: corda, rampa: palha}
+  - {peca: cinto, rampa: couro}
