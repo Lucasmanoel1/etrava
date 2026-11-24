@@ -5,6 +5,7 @@ import etrava.client.ui.telas.TelaViagem;
 import etrava.sim.api.SimEvent;
 import etrava.sim.combat.Combat;
 import etrava.sim.save.SaveGame;
+import etrava.sim.story.Balanco;
 import etrava.sim.world.EnemyState;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -240,7 +241,9 @@ public final class Apresentador {
                 case SimEvent.AllyDown g -> showNotice(ctx.texts.get("grupo.caiu", nomeDoNpc(g.npc())));
                 case SimEvent.AllyDied g -> showNotice(ctx.texts.get("grupo.morreu", nomeDoNpc(g.npc())));
                 case SimEvent.ChapterEnded c -> {
-                    ctx.ui.showEpilogue(c.epilogue());
+                    // o balanço da estação (R6-02) usa o mesmo evento; o núcleo já contou nele a variável
+                    if (ctx.sim.view().var(Balanco.VAR) > 0) ctx.ui.showBalanco(c.epilogue());
+                    else ctx.ui.showEpilogue(c.epilogue());
                     acoes.autosave();
                 }
                 default -> { /* nada a fazer na apresentação */ }

@@ -1,0 +1,8 @@
+# R6-02 — o balanço da estação: o jogo avança até o dia 60 e a tela "Balanço da estação" aparece no lugar
+# (o fim do Cap. I, no dia 31, fecha antes e é dispensado com "fechar").
+# Precisa de content/epilogues/balanco_cap2.yaml (R6-22); sem o arquivo, nada aparece.
+#   gradlew :game-client:captures -Proteiro=r6
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: balanco_dia60, area: vila, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 10", "avancar 720", "fechar", "avancar 720"]}

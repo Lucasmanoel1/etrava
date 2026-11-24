@@ -213,6 +213,12 @@ public final class GameUi implements Disposable {
                 List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore"), false);
     }
 
+    /** R6-02: o balanço da estação, na mesma página do epílogo, sem as ilustrações e sem os créditos. */
+    public void showBalanco(List<String> lines) {
+        abrirPagina(texts.get("balanco.titulo"), lines, texts.get("balanco.dica"),
+                List.of(fechar("pagina.continuar")), null, List.of(), false);
+    }
+
     /** Créditos por cima do epílogo; "Voltar" (ou Esc) refaz o epílogo, não volta ao jogo. */
     public void abrirCreditos(List<String> epilogo) {
         pagina.esconder();
