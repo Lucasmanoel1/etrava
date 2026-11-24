@@ -1,0 +1,16 @@
+# R5-04 (2/4): o ofício do forno. Sem luz.
+tipo: objetos_ferrugem
+id: bv_objetos_forno
+quadro: [200, 170]
+ancora: [100, 130]
+manifesto:
+  - {id: prop.bv_lingoteira, folhas: [bv_lingoteira]}
+  - {id: prop.bv_lingotes, folhas: [bv_lingotes]}
+  - {id: prop.bv_bigorna_rua, folhas: [bv_bigorna_rua]}
+  - {id: prop.bv_tina_tempera, folhas: [bv_tina_tempera]}
+elementos:
+  - {nome: bv_lingoteira, forma: lingoteira}
+  - {nome: bv_lingotes, forma: lingotes}
+  - {nome: bv_bigorna_rua, forma: bigorna_rua}
+  - {nome: bv_tina_tempera, forma: tina_tempera}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

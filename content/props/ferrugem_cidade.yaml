@@ -147,3 +147,21 @@
   footprint: [1.0, 1.0]
   height: 3.0
   blocks: true
+
+# R5-04: objetos do forno, da escória e do vau (fichas em tools/blender/ferrugem_cidade/objetos/). Sem luz.
+- {id: bv_carrinho_escoria, category: objeto, footprint: [1.4, 0.7], height: 0.9, blocks: true}
+- {id: bv_monte_escoria, category: objeto, footprint: [1.6, 1.4], height: 1.1, blocks: true}
+- {id: bv_pilha_carvao, category: objeto, footprint: [1.2, 1.0], height: 0.7, blocks: true}
+- {id: bv_cesto_carvao, category: objeto, footprint: [0.6, 0.6], height: 0.8, blocks: false}
+- {id: bv_lingoteira, category: objeto, footprint: [1.0, 0.5], height: 0.15, blocks: false}
+- {id: bv_lingotes, category: objeto, footprint: [1.0, 0.5], height: 0.3, blocks: false}
+- {id: bv_bigorna_rua, category: objeto, footprint: [0.8, 0.8], height: 0.9, blocks: true}
+- {id: bv_tina_tempera, category: objeto, footprint: [1.0, 1.0], height: 0.65, blocks: true}
+- {id: bv_fole, category: objeto, footprint: [1.4, 0.7], height: 1.2, blocks: true}
+- {id: bv_trilho_solto, category: objeto, footprint: [1.6, 0.5], height: 0.4, blocks: false}
+- {id: bv_quadro_turnos, category: objeto, footprint: [1.2, 0.3], height: 1.9, blocks: true}
+- {id: bv_banca_escoria, category: objeto, footprint: [2.4, 1.2], height: 2.3, blocks: true}
+- {id: bv_ponte_caida, category: objeto, footprint: [10.0, 4.0], height: 2.0, blocks: true}
+- {id: bv_tenda_agrimensor, category: construcao, footprint: [3.0, 3.0], height: 3.0, blocks: true}
+- {id: bv_estacas, category: objeto, footprint: [1.0, 1.0], height: 1.2, blocks: false}
+- {id: bv_barreira_pedagio, category: objeto, footprint: [3.0, 0.6], height: 1.2, blocks: true}

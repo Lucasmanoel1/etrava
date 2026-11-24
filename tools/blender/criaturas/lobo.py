@@ -31,6 +31,9 @@ COMP = {"coxa": 0.24, "canela": 0.24, "jarrete": 0.15, "braco": 0.26, "antebraco
 class Lobo:
     def __init__(self, p):
         self.k = p.get("tamanho", 1.0)
+        # R5-08 (Caolho): pernas mais curtas (fração do comprimento) e corpo mais cheio; o lobo usa 1.0
+        self.comp = {n: v * p.get("pernas", 1.0) for n, v in COMP.items()}
+        self.volume = p.get("volume", 1.0)
         self.j = {}
         self.altura_base = 0.0      # ajustada no montar: a pata pousa em z = 0 no repouso
 
@@ -54,12 +57,12 @@ def esqueleto(c):
     _junta(c, "cauda2", c1, (-0.16, 0, 0))
     for lado, s in (("e", 1), ("d", -1)):
         cx = _junta(c, "coxa_" + lado, q, (0.0, s * 0.075, -0.02))
-        cn = _junta(c, "canela_" + lado, cx, (0, 0, -COMP["coxa"]))
-        jr = _junta(c, "jarrete_" + lado, cn, (0, 0, -COMP["canela"]))
-        _junta(c, "pata_t_" + lado, jr, (0, 0, -COMP["jarrete"]))
+        cn = _junta(c, "canela_" + lado, cx, (0, 0, -c.comp["coxa"]))
+        jr = _junta(c, "jarrete_" + lado, cn, (0, 0, -c.comp["canela"]))
+        _junta(c, "pata_t_" + lado, jr, (0, 0, -c.comp["jarrete"]))
         om = _junta(c, "braco_" + lado, pt, (0.02, s * 0.075, -0.10))
-        ab = _junta(c, "antebraco_" + lado, om, (0, 0, -COMP["braco"]))
-        _junta(c, "pata_f_" + lado, ab, (0, 0, -COMP["antebraco"]))
+        ab = _junta(c, "antebraco_" + lado, om, (0, 0, -c.comp["braco"]))
+        _junta(c, "pata_f_" + lado, ab, (0, 0, -c.comp["antebraco"]))
     return c
 
 
@@ -84,13 +87,13 @@ def _lathe(nome, aneis, material, junta_, segs=14, sub=1):
     return ob
 
 
-def _orelha(nome, material, junta_, centro, k):
+def _orelha(nome, material, junta_, centro, k, alt=1.0, tomba=0.0):
     """Orelha em pirâmide (3 px a 48 px): base larga, ponta para cima e um pouco para trás."""
     bm = bmesh.new()
     cx, cy, cz = centro
     base = [bm.verts.new((cx + 0.03 * k * math.cos(a), cy + 0.022 * k * math.sin(a), cz))
             for a in (0, 2.1, 4.2)]
-    ponta = bm.verts.new((cx - 0.02 * k, cy, cz + 0.085 * k))
+    ponta = bm.verts.new((cx - 0.02 * k, cy + tomba * k, cz + 0.085 * k * alt))
     for i in range(3):
         bm.faces.new((base[i], base[(i + 1) % 3], ponta))
     bm.faces.new(list(reversed(base)))
@@ -104,19 +107,21 @@ def montar(p):
     c = esqueleto(Lobo(p))
     k = c.k
     ruido = p.get("ruido", 55.0)
-    pelo = materiais.material("pelo", "pelo_lobo", k=0.35, ruido=ruido, oa=0.7)
-    claro = materiais.material("pelo_claro", "pelo_lobo_claro", k=0.3, ruido=ruido, oa=0.7, luz_min=0.15)
-    dorso = materiais.material("pelo_dorso", "pelo_lobo_dorso", k=0.35, ruido=ruido, oa=0.7)
+    rp = p.get("rampas", {})
+    pelo = materiais.material("pelo", rp.get("pelo", "pelo_lobo"), k=0.35, ruido=ruido, oa=0.7)
+    claro = materiais.material("pelo_claro", rp.get("claro", "pelo_lobo_claro"), k=0.3, ruido=ruido, oa=0.7, luz_min=0.15)
+    dorso = materiais.material("pelo_dorso", rp.get("dorso", "pelo_lobo_dorso"), k=0.35, ruido=ruido, oa=0.7)
     focinho = materiais.material("focinho", "quase_preto", k=0.0, oa=0.5)
     j = c.j
     # tronco: anca, cintura recolhida (barriga sobe), costelas, peito fundo
-    _lathe("tronco", [(-0.15 * k, 0.05 * k, 0.05 * k, 0.03 * k),
-                      (-0.07 * k, 0.095 * k, 0.105 * k, 0.0),
-                      (0.12 * k, 0.090 * k, 0.095 * k, 0.025 * k),
-                      (0.32 * k, 0.100 * k, 0.140 * k, -0.015 * k),
-                      (0.50 * k, 0.110 * k, 0.170 * k, -0.035 * k),
-                      (0.66 * k, 0.100 * k, 0.140 * k, -0.005 * k),
-                      (0.74 * k, 0.050 * k, 0.070 * k, 0.040 * k)], pelo, j["tronco"])
+    v = c.volume
+    _lathe("tronco", [(-0.15 * k, 0.05 * k * v, 0.05 * k * v, 0.03 * k),
+                      (-0.07 * k, 0.095 * k * v, 0.105 * k * v, 0.0),
+                      (0.12 * k, 0.090 * k * v, 0.095 * k * v, 0.025 * k),
+                      (0.32 * k, 0.100 * k * v, 0.140 * k * v, -0.015 * k),
+                      (0.50 * k, 0.110 * k * v, 0.170 * k * v, -0.035 * k),
+                      (0.66 * k, 0.100 * k * v, 0.140 * k * v, -0.005 * k),
+                      (0.74 * k, 0.050 * k * v, 0.070 * k * v, 0.040 * k)], pelo, j["tronco"])
     # dorso mais escuro (a "sela" da referência) e barriga clara
     _lathe("sela", [(-0.10 * k, 0.03 * k, 0.03 * k, 0.085 * k), (0.10 * k, 0.05 * k, 0.035 * k, 0.10 * k),
                     (0.40 * k, 0.06 * k, 0.045 * k, 0.125 * k), (0.62 * k, 0.05 * k, 0.04 * k, 0.12 * k)],
@@ -140,17 +145,25 @@ def montar(p):
     _lathe("mandibula", [(0.0, 0.035 * k, 0.018 * k, 0.0), (0.15 * k, 0.020 * k, 0.012 * k, 0.0)],
            claro, j["mandibula"], segs=8, sub=0)
     for lado, s in (("e", 1), ("d", -1)):
-        _orelha("orelha_" + lado, pelo, cab, (-0.01 * k, s * 0.05 * k, 0.05 * k), k)
+        rasgada = p.get("orelha_rasgada") == lado
+        _orelha("orelha_" + lado, pelo, cab, (-0.01 * k, s * 0.05 * k, 0.05 * k), k,
+                alt=0.55 if rasgada else 1.0, tomba=s * 0.02 if rasgada else 0.0)
+        if rasgada:   # o pedaço rasgado: uma aba que pende da orelha, mais escura
+            _orelha("orelha_aba_" + lado, dorso, cab, (-0.03 * k, s * 0.075 * k, 0.045 * k), k, alt=0.4, tomba=s * 0.05)
+        if p.get("olho_fechado") == lado:   # sem o ponto do olho (não há decalque), só a fenda escura da pálpebra
+            _bola("palpebra_" + lado, 0.03 * k, focinho, cab, centro=(0.07 * k, s * 0.043 * k, 0.025 * k),
+                  escala=(1.3, 0.35, 0.5), sub=0, segs=8)
+            continue
         ponto("olho_" + lado, cab, (0.07 * k, s * 0.040 * k, 0.025 * k), frente=(1, s * 0.4, 0))
     # pernas: grossas no alto, finas embaixo; patas claras
     for lado in ("e", "d"):
-        _tubo("coxa_" + lado, COMP["coxa"] + 0.05 * k, 0.075 * k, 0.045 * k, pelo, j["coxa_" + lado], z0=0.05 * k, sub=1)
-        _tubo("canela_" + lado, COMP["canela"], 0.050 * k, 0.038 * k, pelo, j["canela_" + lado], sub=1)
-        _tubo("jarrete_" + lado, COMP["jarrete"], 0.036 * k, 0.030 * k, claro, j["jarrete_" + lado], sub=1)
+        _tubo("coxa_" + lado, c.comp["coxa"] + 0.05 * k, 0.075 * k, 0.045 * k, pelo, j["coxa_" + lado], z0=0.05 * k, sub=1)
+        _tubo("canela_" + lado, c.comp["canela"], 0.050 * k, 0.038 * k, pelo, j["canela_" + lado], sub=1)
+        _tubo("jarrete_" + lado, c.comp["jarrete"], 0.036 * k, 0.030 * k, claro, j["jarrete_" + lado], sub=1)
         _bola("pata_t_" + lado, 0.035 * k, claro, j["pata_t_" + lado], centro=(0.02 * k, 0, -0.012 * k),
               escala=(1.4, 0.9, 0.6), sub=1)
-        _tubo("braco_" + lado, COMP["braco"] + 0.04 * k, 0.060 * k, 0.038 * k, pelo, j["braco_" + lado], z0=0.04 * k, sub=1)
-        _tubo("antebraco_" + lado, COMP["antebraco"], 0.040 * k, 0.032 * k, claro, j["antebraco_" + lado], sub=1)
+        _tubo("braco_" + lado, c.comp["braco"] + 0.04 * k, 0.060 * k, 0.038 * k, pelo, j["braco_" + lado], z0=0.04 * k, sub=1)
+        _tubo("antebraco_" + lado, c.comp["antebraco"], 0.040 * k, 0.032 * k, claro, j["antebraco_" + lado], sub=1)
         _bola("pata_f_" + lado, 0.035 * k, claro, j["pata_f_" + lado], centro=(0.025 * k, 0, -0.012 * k),
               escala=(1.4, 0.9, 0.6), sub=1)
         ponto("pe_t_" + lado, j["pata_t_" + lado], (0.02 * k, 0, -0.035 * k))

@@ -130,12 +130,12 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-01a | A escória mais calma | feito | etrava-arte | `escala` 0,125 → 0,25, `k` 1,1 → 0,7; VT-03 brasa_rua 32/32; antes × depois em `docs/capturas/r5/escoria_antes_depois.png` |
 | R5-01b | Marco alto esmaece só até 0,6 | feito | etrava-codigo | altura pela âncora do manifesto (Z_PX); só a Velha passa de 12 m (pinheiro 11,6); cena nova em `r2_fatia.yaml` |
 | R5-02 | Portão, casa da Rota, casa dos fornos (+ luz do forno) | feito | etrava-arte | VT-07 ok; portão `blocks: false` → colisão dos pilares no mapa (R5-13, centros a ±2,55 m, 0,9 × 1,2); luz do forno 7 → 10 quase não se nota: rever de perto no R5-17 (intensidade) |
-| R5-05 | Gente I | voltou | etrava-arte | Rede, Teodoro, Quirino ok; voltou 1×: Mina igual à Dalva (lenço lê como cabelo ruivo), bolsa do Belmiro invisível |
+| R5-05 | Gente I | feito | etrava-arte | voltou 1× (Mina igual à Dalva; bolsa do Belmiro); peças novas no kit: `tubo_mapas`, `bolsa_oficio`. **Para o R6:** Mina com `trabalho: nenhum` (a pá de forno não entra no `parado`; ela segura a vara de ferro) |
 | R5-03 | Fornos mortos, casca, paliçada | feito | etrava-arte | variantes `_y` para o outro eixo; voltou 1× (paliçada vermelho-tijolo → ferro e chapa); âncora do `bv_forno_morto` a mudou (recorte das 3 variantes): conferir na fatia |
 | R5-04 | Objetos de forno e de escória (+ 4 do vau) | em andamento | etrava-arte | as peças de arte do R5-14 vieram para cá |
-| R5-06 | Gente II | livre | etrava-arte | depois do R5-05 |
-| R5-07 | Gente III | livre | etrava-arte | depois do R5-05 |
-| R5-08 | Caolho e os desertores | em andamento | etrava-arte |  |
+| R5-06 | Gente II | em andamento | etrava-arte |  |
+| R5-07 | Gente III | em andamento | etrava-arte |  |
+| R5-08 | Caolho e os desertores | feito | etrava-arte | Caolho em papel `camada` (some das folhas de revisão): papel `cao` no R5-17 ou R8; desertores com lança curta, machadinha, espada curta (peças novas: `capacete_velho`, `faixa_braco`, `espada_curta`); lobo idêntico |
 | R5-09 | Vessa com golpe, dano e queda | feito | etrava-arte | voltou 1×: o cabelo sumia deitada; causa: pescoço do `_no_chao` (`anim/combate.py`) virava o rosto para a câmera; +22° → −18° (vale para quem for renderizado depois; jogador e saqueadores não re-renderizados). Cena `aliada_caida` movida (tp 55 20, zoom 3) |
 | R5-10 | Móveis da cultura | livre | etrava-arte |  |
 | R5-11 | Os cinco interiores | livre | etrava-mapa | depois do R5-10 e R5-02 |

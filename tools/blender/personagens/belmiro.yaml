@@ -1,0 +1,29 @@
+# Belmiro, o prático de Brasa-Velha (R5-05): dente, osso, febre, queimadura. Nome provisório.
+# Velho, magro, curvado, reclama; mangas arregaçadas, bolsa de ofício a tiracolo, bengala.
+tipo: personagem
+id: belmiro
+manifesto: {id: personagem.belmiro, papel: comum}
+ficha:
+  idade: 63
+  oficio: prático (dente, osso, febre, queimadura)
+  traco: bolsa de couro de ofício a tiracolo + mangas arregaçadas + colete + bengala + cabelo ralo
+  postura: curvada, resmungando; o passo arrasta
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.85, fps: 7.5, balanco: 0.6, curvatura: 0.3}
+corpo: {altura: 1.66, corpo: magro, idade: velho, postura: curvada, cabeca: 1.15}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
+  - {peca: colete, rampa: quase_preto}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.18}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: por_fazer}
+  - {peca: bolsa, rampa: terra_seca}
+  - {peca: alca, rampa: terra_seca}
+  - {peca: bolsa_oficio, rampa: terra_seca}
+ferramenta: {mao_d: bengala}

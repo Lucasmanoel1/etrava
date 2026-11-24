@@ -1,0 +1,22 @@
+# Caolho (R5-08): o cão da fundição. Menor que o lobo, mais pesado e mais baixo (pernas curtas,
+# tronco cheio, cabeça grande), pelo curto sujo de fuligem (escória quente e cinza-escuro, nada de
+# cinza-lobo), olho direito fechado e a orelha esquerda rasgada. Usa o rig do lobo (criaturas/lobo.py).
+# Sem animações de luta: papel `camada` é o mais simples que o validador aceita (parado, andar).
+tipo: lobo
+id: caolho
+manifesto: {id: personagem.caolho, papel: camada}
+pixelorama: true
+quadro: [104, 88]
+ancora: [52, 62]
+direcoes: 8
+tamanho: 0.84
+pernas: 0.78
+volume: 1.4
+orelha_rasgada: e
+olho_fechado: d
+rampas: {pelo: vulto_terra, claro: vulto_trapo, dorso: pelo_lobo_dorso}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 9, passada: 1.0}
+  - {nome: correr, quadros: 8, fps: 13, passada: 2.0}
+  - {nome: deitado, quadros: 4, fps: 2}

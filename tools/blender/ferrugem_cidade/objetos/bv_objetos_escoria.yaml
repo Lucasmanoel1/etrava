@@ -1,0 +1,16 @@
+# R5-04 (1/4): a escória e o carvão. Formas em ferrugem_cidade/objetos.py. Sem luz.
+tipo: objetos_ferrugem
+id: bv_objetos_escoria
+quadro: [200, 170]
+ancora: [100, 130]
+manifesto:
+  - {id: prop.bv_carrinho_escoria, folhas: [bv_carrinho_escoria]}
+  - {id: prop.bv_monte_escoria, folhas: [bv_monte_escoria]}
+  - {id: prop.bv_pilha_carvao, folhas: [bv_pilha_carvao]}
+  - {id: prop.bv_cesto_carvao, folhas: [bv_cesto_carvao]}
+elementos:
+  - {nome: bv_carrinho_escoria, forma: carrinho_escoria}
+  - {nome: bv_monte_escoria, forma: monte_escoria}
+  - {nome: bv_pilha_carvao, forma: pilha_carvao}
+  - {nome: bv_cesto_carvao, forma: cesto_carvao}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
