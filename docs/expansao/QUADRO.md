@@ -141,8 +141,10 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-11 | Os cinco interiores | feito | etrava-mapa | saídas provisórias no spawn `chegada` (as portas da fatia são spots, não spawns): spawns nas portas no R5-13; paredes de enxaimel → R5-11b; escada do Cadinho sem prop → R5-11b |
 | R5-11b | Casca de tijolo dos interiores e escada | em andamento | etrava-arte | cartão novo na conferência do R5-11 |
 | R5-12 | Ícones de itens | feito | etrava-arte | 22 ícones `icone.*`; `sal_medicinal`, `avental_couro`, `lanca_curta` já existiam; estaca e pinça finas (aceitas) |
-| R5-13 | Brasa-Velha inteira | livre | etrava-mapa | depois do R5-14 (os dois mexem em `GenerateBrasaVelha`) |
-| R5-14 | Estrada do cobre e o vau | em andamento | etrava-mapa | retomado; a troca da rota de teste arrasta testes e console (escopo aceito) |
+| R5-13 | Brasa-Velha inteira | em andamento | etrava-mapa | acréscimo: spawns nas portas e saídas cidade ↔ interiores (a pendência do R5-11) |
+| R5-14 | Estrada do cobre e o vau | feito | etrava-mapa | retomado; rota real de 4 pernas de 3 h; fumaça reenvia a viagem depois de emboscada; `ChaosTest` salva a cada 1/60 (a semente 2 ficava sem salvar). Na conferência: feno espalhado como "mato" e rio de pedra → R5-14b e R5-14c |
+| R5-14b | Estrada: mato de verdade e o rio | em andamento | etrava-mapa | |
+| R5-14c | O chão de água | em andamento | etrava-arte | |
 | R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
 | R5-16 | Ilustração do mapa da região | livre | orquestrador |  |
 | R5-17 | Capturas r5, atlas, parada | livre | orquestrador |  |
