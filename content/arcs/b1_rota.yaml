@@ -1,0 +1,232 @@
+# B1 — A rota de Torek (R6-03, kind: mundo). Capítulo II; dias contados desde o começo do jogo.
+#
+# Linha do tempo sem o jogador: no dia ~31 aparece um papel novo no Posto; três dias depois os cobradores
+# da Rota montam mesa no vau; seis dias depois a caravana do sal já chegou inteira duas vezes. Entre quatro
+# e oito dias depois acontece um incidente (a, b ou c); três dias depois, a assembleia no pátio de
+# Brasa-Velha; três dias depois, a cidade decide.
+#
+# Limites: ninguém diz se Torek é bom ou mau, nem onde ele está, nem o que Vessa fez na milícia.
+# Nenhuma etapa depende de luta (ET-15): `portao_segurou` só abre uma porta (tomada), nunca é exigida.
+#
+# Desfechos:
+#   pacto           ambiguo  Brasa-Velha aceita pagar a Rota (o mais provável sem o jogador)
+#   recusa          ambiguo  só depois do incidente (a), e sem alguém defender os cobradores
+#   tomada          tragico  só depois do incidente (b), e se o portão não segurou
+#   guarda_propria  leve     só com o jogador (Vessa na cidade, gente treinada ou a assembleia contada)
+#
+# Pontos que dependem de outros cartões (listados no relatório de entrega): conjuntos de agenda
+# `assembleia`, `vau` e `sem_mesa` nos NPCs; vars `sal_chegou_inteiro` e `guarda_caravana_viagens`;
+# inimigo `desertor`.
+id: b1_rota
+name: A rota de Torek
+kind: mundo
+major: true
+presence: {nome: Torek Vann, ids: []}
+start: dormente
+stages:
+  dormente:
+    chronicle: a estrada do cobre ainda é de quem passa
+    timeout: {after: {days: 31, jitterHours: 12}, to: anuncio}
+
+  anuncio:
+    chronicle: um papel novo no Posto diz que a estrada do cobre tem guarda
+    onEnter:
+      - {setFlag: rota_anunciada}
+      - {learn: {who: comerciante_posto, fact: rota_anuncio, certainty: witnessed}}
+      - {learn: {who: vessa, fact: rota_anuncio, certainty: witnessed}}
+      - {learn: {who: viajante, fact: rota_anuncio, version: rumor, certainty: rumor}}
+    timeout: {after: {days: 3}, to: cobranca}
+
+  cobranca:
+    chronicle: os cobradores da Rota montaram mesa no vau
+    onEnter:
+      - {setFlag: rota_cobra}
+      - {setVar: {name: protecao_da_rota, value: 0.5}}
+      - {learn: {who: garran, fact: rota_cobra_vau, certainty: witnessed}}
+      - {learn: {who: vicente, fact: rota_cobra_vau, certainty: witnessed}}
+      - {learn: {who: rui, fact: rota_cobra_vau, certainty: witnessed}}
+      - {learn: {who: juna, fact: rota_cobra_vau, certainty: claim}}
+      - {learn: {who: abdon, fact: rota_cobra_vau, version: queixa, certainty: claim}}
+      - {learn: {who: ilda, fact: rota_cobra_vau, version: rumor, certainty: rumor}}
+      - {learn: {who: garran, fact: recibo_da_rota, version: garran, certainty: witnessed}}
+      - {learn: {who: vicente, fact: recibo_da_rota, certainty: claim}}
+      - {learn: {who: rui, fact: recibo_da_rota, certainty: claim}}
+      - {learn: {who: juna, fact: recibo_da_rota, certainty: claim}}
+      - {learn: {who: garran, fact: rota_cobra_por_cabeca, certainty: witnessed}}
+      - {learn: {who: rui, fact: rota_cobra_por_cabeca, certainty: witnessed}}
+      - {learn: {who: juna, fact: vicente_e_rui_cobram, certainty: claim}}
+      - {learn: {who: ilda, fact: vicente_e_rui_cobram, certainty: rumor}}
+      - {learn: {who: vicente, fact: garran_vigia_o_portao, certainty: witnessed}}
+      - {learn: {who: juna, fact: garran_vigia_o_portao, certainty: claim}}
+    timeout: {after: {days: 6}, to: primeira_safra}
+
+  primeira_safra:
+    chronicle: a caravana do sal chegou inteira duas vezes e a cidade paga sem reclamar
+    onEnter:
+      - {priceMod: {tag: sal, factor: 0.85}}
+      - {learn: {who: rede, fact: caravana_inteira_duas_vezes, version: rede, certainty: witnessed}}
+      - {learn: {who: ilda, fact: caravana_inteira_duas_vezes, certainty: witnessed}}
+      - {learn: {who: abdon, fact: caravana_inteira_duas_vezes, certainty: witnessed}}
+      - {learn: {who: ilda, fact: gente_paga_sem_xingar, version: ilda, certainty: witnessed}}
+      - {learn: {who: abdon, fact: gente_paga_sem_xingar, certainty: witnessed}}
+      - {learn: {who: rede, fact: gente_paga_sem_xingar, certainty: claim}}
+      - {learn: {who: rede, fact: sal_mais_barato_com_a_rota, certainty: witnessed}}
+      - {learn: {who: ilda, fact: sal_mais_barato_com_a_rota, certainty: claim}}
+    # o incidente: de quatro a oito dias depois; se o jogador serviu de guarda da caravana, os desertores pesam o dobro
+    timeout:
+      after: {days: 4, jitterHours: 96}
+      choose:
+        - {weight: 1, to: incidente_carroceiro}
+        - {when: {not: {var: {name: guarda_caravana_viagens, min: 2}}}, weight: 1, to: incidente_desertores}
+        - {when: {var: {name: guarda_caravana_viagens, min: 2}}, weight: 2, to: incidente_desertores}
+        - {weight: 1, to: incidente_conta}
+
+  incidente_carroceiro:
+    chronicle: um cobrador da Rota bateu num carroceiro na mesa do vau
+    onEnter:
+      - {setFlag: incidente_a}
+      - {learn: {who: carroceiro, fact: cobrador_espancou_carroceiro, version: carroceiro, certainty: witnessed}}
+      - {learn: {who: rui, fact: cobrador_espancou_carroceiro, version: rui, certainty: witnessed}}
+    timeout: {after: {days: 3}, to: assembleia}
+
+  incidente_desertores:
+    chronicle: homens em restos de farda apareceram no portão de Brasa-Velha
+    onEnter:
+      - {setFlag: incidente_b}
+      - {learn: {who: garran, fact: desertores_no_portao, certainty: witnessed}}
+      - {learn: {who: vicente, fact: desertores_no_portao, certainty: witnessed}}
+      - {learn: {who: juna, fact: desertores_no_portao, certainty: witnessed}}
+      # só aparece se o jogador está em Brasa-Velha na hora; fora dela o efeito não faz nada
+      - {encounter: desertores_portao}
+    timeout: {after: {days: 3}, to: assembleia}
+
+  incidente_conta:
+    chronicle: Abdon disse na mesa dos mestres que a conta da Rota não fecha
+    onEnter:
+      - {setFlag: incidente_c}
+      - {learn: {who: abdon, fact: garran_tira_da_conta, version: abdon, certainty: claim}}
+      - {learn: {who: tisa, fact: garran_tira_da_conta, certainty: rumor}}
+      - {learn: {who: garran, fact: garran_tira_da_conta, version: garran, certainty: claim}}
+    timeout: {after: {days: 3}, to: assembleia}
+
+  assembleia:
+    chronicle: os três mestres dos fornos chamaram Brasa-Velha ao pátio
+    onEnter:
+      - {learn: {who: juna, fact: assembleia_marcada, certainty: witnessed}}
+      - {learn: {who: abdon, fact: assembleia_marcada, certainty: witnessed}}
+      - {learn: {who: silvana, fact: assembleia_marcada, certainty: witnessed}}
+      - {learn: {who: garran, fact: assembleia_marcada, certainty: claim}}
+      - {learn: {who: vicente, fact: assembleia_marcada, certainty: claim}}
+      - {learn: {who: rui, fact: assembleia_marcada, certainty: claim}}
+      - {learn: {who: mina, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: belmiro, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: rede, fact: assembleia_marcada, certainty: claim}}
+      - {learn: {who: ilda, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: teodoro, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: quirino, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: dalva, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: tisa, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      - {learn: {who: nono, fact: assembleia_marcada, version: rumor, certainty: claim}}
+      # no segundo dia, por três horas, os mestres ficam no pátio; a conversa com Juna acontece aí
+      - schedule:
+          hours: 48
+          effects:
+            - {npcSchedule: {npc: juna, set: assembleia}}
+            - {npcSchedule: {npc: abdon, set: assembleia}}
+            - {npcSchedule: {npc: silvana, set: assembleia}}
+      - schedule:
+          hours: 51
+          effects:
+            - {npcSchedule: {npc: juna, set: padrao}}
+            - {npcSchedule: {npc: abdon, set: padrao}}
+            - {npcSchedule: {npc: silvana, set: padrao}}
+    timeout:
+      after: {days: 3}
+      choose:
+        - when:
+            any:
+              - {flag: vessa_fica_cidade}
+              - {var: {name: treinou_gente, min: 1}}
+              - {flag: contou_assembleia_guarda}
+          to: guarda_propria
+        - when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}]}
+          weight: 1
+          to: tomada
+        - when: {all: [{flag: incidente_a}, {not: {flag: defendeu_cobradores}}]}
+          weight: 3
+          to: recusa
+        - when: {not: {var: {name: sal_chegou_inteiro, min: 2}}}
+          weight: 4
+          to: pacto
+        - when: {var: {name: sal_chegou_inteiro, min: 2}}
+          weight: 6
+          to: pacto
+
+  pacto:
+    terminal: true
+    outcome: ambiguo
+    chronicle: na assembleia do pátio, Brasa-Velha aceitou pagar a Rota
+    onEnter:
+      - {setFlag: rota_fica}
+      - {learn: {who: juna, fact: assembleia_aceitou_pagar, certainty: witnessed}}
+      - {learn: {who: abdon, fact: assembleia_aceitou_pagar, certainty: witnessed}}
+      - {learn: {who: silvana, fact: assembleia_aceitou_pagar, certainty: witnessed}}
+      - {learn: {who: garran, fact: assembleia_aceitou_pagar, certainty: witnessed}}
+      - {learn: {who: ilda, fact: assembleia_aceitou_pagar, certainty: claim}}
+      - {learn: {who: rede, fact: assembleia_aceitou_pagar, certainty: claim}}
+      - {learn: {who: garran, fact: rota_fica_no_vau, certainty: witnessed}}
+      - {learn: {who: rui, fact: rota_fica_no_vau, certainty: witnessed}}
+      - {learn: {who: ilda, fact: rota_fica_no_vau, certainty: rumor}}
+
+  guarda_propria:
+    terminal: true
+    outcome: leve
+    chronicle: na assembleia do pátio, Brasa-Velha decidiu guardar o próprio trecho da estrada
+    onEnter:
+      - {setFlag: cidade_guarda_trecho}
+      - {npcSchedule: {npc: vicente, set: vau}}
+      - {npcSchedule: {npc: rui, set: vau}}
+      - {learn: {who: juna, fact: cidade_guarda_trecho, certainty: witnessed}}
+      - {learn: {who: abdon, fact: cidade_guarda_trecho, certainty: witnessed}}
+      - {learn: {who: silvana, fact: cidade_guarda_trecho, certainty: witnessed}}
+      - {learn: {who: vicente, fact: cidade_guarda_trecho, certainty: witnessed}}
+      - {learn: {who: rui, fact: cidade_guarda_trecho, certainty: witnessed}}
+      - {learn: {who: ilda, fact: cidade_guarda_trecho, certainty: claim}}
+      - {learn: {who: vessa, fact: cidade_guarda_trecho, certainty: claim}}
+
+  recusa:
+    terminal: true
+    outcome: ambiguo
+    chronicle: na assembleia do pátio, Brasa-Velha recusou pagar a Rota, e os cobradores recolheram a mesa
+    onEnter:
+      - {setFlag: rota_saiu}
+      - {setVar: {name: protecao_da_rota, value: 0}}
+      - {npcStatus: {id: vicente, status: departed}}
+      - {npcStatus: {id: rui, status: departed}}
+      - {learn: {who: juna, fact: rota_saiu_de_brasa_velha, certainty: witnessed}}
+      - {learn: {who: abdon, fact: rota_saiu_de_brasa_velha, certainty: witnessed}}
+      - {learn: {who: silvana, fact: rota_saiu_de_brasa_velha, certainty: witnessed}}
+      - {learn: {who: ilda, fact: rota_saiu_de_brasa_velha, certainty: claim}}
+      - {learn: {who: garran, fact: garran_ficou_uma_noite, certainty: witnessed}}
+      - {learn: {who: ilda, fact: garran_ficou_uma_noite, certainty: rumor}}
+      # Garran fica uma noite a mais
+      - schedule:
+          hours: 24
+          effects:
+            - {npcStatus: {id: garran, status: departed}}
+
+  tomada:
+    terminal: true
+    outcome: tragico
+    chronicle: homens armados chegaram ao portão de Brasa-Velha, e a Rota ficou com ele
+    onEnter:
+      - {setFlag: rota_tem_portao}
+      - {npcSchedule: {npc: juna, set: sem_mesa}}
+      - {learn: {who: juna, fact: rota_tem_portao, certainty: witnessed}}
+      - {learn: {who: abdon, fact: rota_tem_portao, certainty: witnessed}}
+      - {learn: {who: silvana, fact: rota_tem_portao, certainty: witnessed}}
+      - {learn: {who: garran, fact: rota_tem_portao, certainty: witnessed}}
+      - {learn: {who: ilda, fact: rota_tem_portao, certainty: claim}}
+      - {learn: {who: abdon, fact: juna_deixou_mesa, certainty: witnessed}}
+      - {learn: {who: silvana, fact: juna_deixou_mesa, certainty: witnessed}}
+      - {learn: {who: ilda, fact: juna_deixou_mesa, certainty: rumor}}
