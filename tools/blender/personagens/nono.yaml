@@ -1,0 +1,23 @@
+# Nonô, o menino do forno (R5-07), ~10 anos, fuligem até na cara. Calção curto, pernas e pés de fora.
+# Não pode ler como o Pipo: mais alto, cabelo preto, camisa cinza-chumbo suja, sem capuz, descalço.
+tipo: personagem
+id: nono
+manifesto: {id: personagem.nono, papel: comum}
+ficha:
+  idade: 10
+  oficio: menino do forno
+  traco: fuligem na cara e na camisa + calção curto + descalço
+  postura: de ombros caídos, mãos sempre sujas, passo arrastado
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.75, fps: 11, balanco: 0.9}
+corpo: {altura: 1.32, corpo: magro, idade: crianca, cabeca: 1.40}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: arregacada, barra: 0.30}
+  - {peca: calca, rampa: pele_escura}
+  - {peca: botas, rampa: pele_escura, altura: 0.04}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: baguncado}

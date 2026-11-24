@@ -3112,6 +3112,43 @@
   scale: 2
   source: "Blender (tools/blender/personagens/nalia.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.nono"
+  type: "spritesheet"
+  file: "arte/personagens/nono.png"
+  meta: "arte/personagens/nono.json"
+  frame:
+  - 34
+  - 49
+  anchor:
+  - 17.0
+  - 49.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 11.0
+      stride: 0.5824
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/nono.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.pipo"
   type: "spritesheet"
   file: "arte/personagens/pipo.png"
