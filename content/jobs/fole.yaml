@@ -1,0 +1,15 @@
+# O fole do forno (R6-15): serviço de braço no turno da tarde. Dalva dá a ficha do turno, que vale no Cadinho.
+- id: fole_forno
+  name: Puxar o fole no turno da tarde
+  giver: dalva
+  at: brasa_velha/forno_turno_3
+  from: "13:00"
+  to: "17:00"
+  hours: 4
+  pay: 9
+  train: {vigor: 0.8, oficio: 0.2}
+  when: {opinion: {npc: npc, min: -20}}
+  onFinish:
+    - {give: {item: ficha_turno}}
+    - {opinion: {npc: dalva, add: 1}}
+  gossip: 0.4

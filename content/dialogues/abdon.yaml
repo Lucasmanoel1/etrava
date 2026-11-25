@@ -1,0 +1,30 @@
+# Mestre Abdon (R6-15). Voz: só fala de dinheiro; conta e preço, nunca gente.
+# B1: acusa Garran na conta (`incidente_conta`) e conduz a assembleia ao lado dos outros mestres.
+id: abdon
+start:
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, goto: assembleia}
+  - {when: {flag: incidente_c}, goto: conta}
+  - {goto: mesa}
+nodes:
+  mesa:
+    text: "Proteção é mercadoria. Quem vende sozinho cobra o que quer."
+    choices:
+      - {text: "Quanto custa a Rota?", goto: custo}
+      - {text: "E o sal?", goto: sal}
+      - {text: "Até mais."}
+  custo:
+    text: "Pouco, se a caravana chega inteira. Caro, se não chega. Eu só quero que seja pouco."
+  sal:
+    text: "O sal vem mais barato com a Rota. Dois cobres por saco, e eu conto duas vezes."
+    effects: [{learn: {who: player, fact: sal_mais_barato_com_a_rota, certainty: claim}}]
+  conta:
+    text: "A conta não fecha. Entra um número e no livro está outro, menor. Eu sei contar."
+    choices:
+      - text: "Quem anota?"
+        effects: [{learn: {who: player, fact: garran_tira_da_conta, version: abdon, certainty: claim}}]
+        goto: anota
+      - {text: "Até mais."}
+  anota:
+    text: "Garran. E o que sobra entre um número e outro, ele sabe para onde vai."
+  assembleia:
+    text: "O pátio decide. Eu só levo a conta, e a conta diz o que diz."

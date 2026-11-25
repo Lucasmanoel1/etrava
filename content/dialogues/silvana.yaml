@@ -1,0 +1,28 @@
+# Mestra Silvana (R6-15). Voz: lembra de quem morreu no forno; fala devagar, por tijolo e por nome.
+# B1: no pátio, na assembleia. Sabe onde está o livro do forno; não conta o que há nele.
+id: silvana
+start:
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, goto: assembleia}
+  - {goto: forno}
+nodes:
+  forno:
+    text: "Esse tijolo é do turno do Ezequiel. Ezequiel não terminou o turno."
+    choices:
+      - {text: "Quem foi Ezequiel?", goto: ezequiel}
+      - {text: "O que há no sete?", goto: sete}
+      - {text: "Quem anota os turnos?", goto: livro}
+      - {text: "Até mais."}
+  ezequiel:
+    text: "Um rapaz do forno. Caiu o fole e ele não largou. Eu escrevo o nome, para ninguém mais no livro."
+  sete:
+    text: "No sete não se cava. Dois mestres sabem por quê e eu sou a terceira, que prefere não saber."
+    effects: [{learn: {who: player, fact: no_sete_nao_se_cava, certainty: claim}}]
+  livro:
+    text: "Está na casa dos fornos, na cabeceira. Quem mexe lá, eu fico sabendo."
+  assembleia:
+    text: "Três mestres, três mesas, um pátio. Quando eu falo, é porque alguém já pagou o que se discute."
+    choices:
+      - {text: "Eu vi o que houve.", goto: ouvir}
+      - {text: "Até mais."}
+  ouvir:
+    text: "Então fala com Juna. Ela bate o ferro depois de ouvir."

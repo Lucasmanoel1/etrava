@@ -1,0 +1,38 @@
+# Dalva, ferreira do segundo turno (R6-15). Voz: impaciente, boa de ofício; fala do turno e do sono.
+# Camada B: B2 (`mina_errou_turno`, que ela viu) e B3 (queimou o braço no fole).
+id: dalva
+start:
+  - {when: {arc: {id: b3_sal, stage: queimado}}, goto: de_cama}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, goto: assembleia}
+  - {goto: forno}
+nodes:
+  forno:
+    text: "Turno da tarde é forno com sono. Fala logo, que o fole não espera."
+    choices:
+      - text: "Preciso de braço no fole?"
+        when: {job: fole_forno}
+        effects: [{startJob: fole_forno}]
+        goto: fole
+      - {text: "O que se paga no turno?", goto: carvao}
+      - text: "E a Mina?"
+        when: {arc: {id: b2_carroca, stage: [pressao, averiguada]}}
+        goto: mina
+      - {text: "Até mais."}
+  fole:
+    text: "Então puxa. Não olha a brasa, olha o ritmo."
+  carvao:
+    text: "Carvão primeiro. Moeda, quando a estrada deixa."
+    effects: [{learn: {who: player, fact: turno_paga_em_carvao, certainty: claim}}]
+  mina:
+    text: "Ficou olhando o fogo e perdeu a hora. Ela, que nunca perde. Eu cubro e não pergunto."
+    effects: [{learn: {who: player, fact: mina_errou_turno, version: dalva, certainty: claim}}]
+  de_cama:
+    text: "O fole mordeu. Foi um segundo. Belmiro diz que são quatro dias de cama, eu digo que é exagero."
+    choices:
+      - {text: "Dói muito?", goto: dor}
+      - {text: "Descansa."}
+  dor:
+    text: "Dói mais ficar parada."
+    effects: [{learn: {who: player, fact: dalva_queimou_braco, certainty: witnessed}}]
+  assembleia:
+    text: "Dizem que os mestres chamaram o pátio. Eu fico no forno, que é onde me pagam."
