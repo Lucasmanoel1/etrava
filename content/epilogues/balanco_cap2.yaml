@@ -1,6 +1,6 @@
 # Balanço da estação do Capítulo II (R6-02, D-164 §4). Sai a cada `season.everyDays` (chapters.yaml),
 # com a mesma regra do epílogo: em cada espaço, o fragmento de maior `priority` cuja condição passa.
-# Espaço de arco maior precisa de um fragmento sem condição (RF-163). `letter:` é a versão que chega
+# Espaço de arco maior precisa de um fragmento sem condição (RF-163). `letter` é a versão que chega
 # escrita a quem está fora da comarca. O R6-22 completa até 20 fragmentos; o R6-03/04/05 abrem os espaços dos arcos.
 #
 # Tom: o que mudou na estrada e em Brasa-Velha, contado de longe. Nada de explicar.
@@ -10,6 +10,20 @@ slots:
   - {id: b1_rota, arc: b1_rota}
   - {id: b2_carroca, arc: b2_carroca}
   - {id: b3_sal, arc: b3_sal}
+  # Histórias menores de Brasa-Velha: um espaço por história, sem `arc` (só aparece se o desfecho virou notícia).
+  - j1_funeral
+  - j2_mapas
+  - j3_ponte
+  - j4_moeda
+  - j5_caolho
+  - {id: v1_vessa, arc: v1_vessa}
+  - {id: p1_taxa, arc: p1_taxa}
+  # Notícias de fora (F1-F5): um espaço por notícia, para a estação não perder nenhuma; aparecem quando chegaram.
+  - de_fora_f1
+  - de_fora_f2
+  - de_fora_f3
+  - de_fora_f4
+  - de_fora_f5
 
 fragments:
   - slot: abertura
@@ -90,3 +104,117 @@ fragments:
     when: {arc: {id: b3_sal, stage: braco_perdido}}
     text: "Sem sal, a queimadura de Dalva fechou mal. Ela não volta ao forno."
     letter: "Contam de uma ferreira de Brasa-Velha que perdeu o braço por falta de sal. Ninguém lá diz que foi culpa da estrada, e todos pensam."
+
+  # ---- J1 a J5: o que ficou na conversa de Brasa-Velha
+  - slot: j1_funeral
+    priority: 1
+    when: {arc: {id: j1_funeral, stage: festa_boa}}
+    text: "A despedida de Ilda acabou de manhã, com a conta paga e ninguém morto. Teodoro das Contas ainda cobra de quem não foi."
+    letter: "Escrevem de Brasa-Velha que Ilda fez a própria despedida, viva, e que acabou bem. Teodoro das Contas vendeu os convites, é claro."
+  - slot: j1_funeral
+    priority: 1
+    when: {arc: {id: j1_funeral, stage: briga_da_divida}}
+    text: "Os dois credores de Teodoro se acharam na despedida de Ilda e acabaram rindo. A rodada ficou por conta dele."
+    letter: "Contam que na despedida de Ilda dois homens descobriram que emprestaram ao mesmo Teodoro. Ele pagou a rodada, e dizem que foi a primeira."
+  - slot: j2_mapas
+    priority: 1
+    when: {arc: {id: j2_mapas, stage: vendeu_o_certo}}
+    text: "Quirino vendeu um mapa que servia e jurou que sabia desde sempre. O comprador não disse a ninguém para onde foi."
+    letter: "Em Brasa-Velha, Quirino vendeu um dos seus mapas, e era o bom. Ele jura que foi de propósito."
+  - slot: j2_mapas
+    priority: 1
+    when: {arc: {id: j2_mapas, stage: vendeu_a_outro}}
+    text: "O mapa de Quirino que servia foi embora com um caravaneiro, e Quirino jura que sabia. Os outros dois ainda estão na banca."
+    letter: "Escrevem que Quirino vendeu o único mapa que prestava a um caravaneiro de passagem. Os outros ficaram na banca, e ele jura que era assim mesmo."
+  - slot: j3_ponte
+    priority: 1
+    when: {arc: {id: j3_ponte, stage: noite_da_ponte}}
+    text: "A ponte do vau passou a primeira noite inteira, com gente dos dois lados em cima. Cada parte trouxe a sua medida, e fechou no meio."
+    letter: "Refizeram a ponte do vau, gente das três partes, cada um com a sua corda e a sua medida. Passou a primeira noite de pé, e ninguém quis ser o primeiro a atravessar."
+  - slot: j4_moeda
+    priority: 1
+    when: {arc: {id: j4_moeda, stage: ilda_aceita}}
+    text: "O Cadinho pega a moeda de Caldris pelo peso. O entreposto continua recusando, e o troco anda por aí torto."
+    letter: "Aparece moeda de Caldris em Brasa-Velha. Ilda pega pelo peso; o entreposto não pega de jeito nenhum."
+  - slot: j4_moeda
+    priority: 1
+    when: {arc: {id: j4_moeda, stage: cidade_recusa}}
+    text: "Brasa-Velha combinou de não pegar a moeda de Caldris, e a moeda voltou para a estrada. Quem tinha uma ficou com ela no bolso."
+    letter: "Dizem que Brasa-Velha se combinou contra a moeda de Caldris. A moeda foi embora, e quem tinha ficou com a conta."
+  - slot: j5_caolho
+    priority: 1
+    when: {arc: {id: j5_caolho, stage: explicado}}
+    text: "O Caolho fez festa a quem cheirava a óleo de oficina, e agora se sabe por quê. O Nonô parou de perguntar, e achou outra coisa."
+    letter: "Contam que o cão da fundição fez festa a um e a outro, e que o menino do forno não sossegou até descobrir por quê. O cão tinha dono antes, e o cheiro era o mesmo."
+
+  # ---- V1: Vessa
+  - slot: v1_vessa
+    text: "Vessa anda entre o Posto e Brasa-Velha. Ninguém soube dizer onde ela dorme, e ela não ajuda."
+    letter: "Ouvi de uma guarda do Posto que anda indo e vindo de Brasa-Velha. Quem pergunta o motivo escuta uma frase curta."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: volta_ao_posto}}
+    text: "Vessa voltou ao Posto, onde a conta é dela. Garran a chamou pelo nome no portão, e ela não respondeu."
+    letter: "A guarda do Posto esteve em Brasa-Velha e voltou. O chefe dos cobradores a conhecia de antes."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: fica_na_guarda}}
+    text: "Vessa ficou em Brasa-Velha, vigiando o portão. Garran a cumprimenta cedo, e ela nem sempre responde."
+    letter: "Dizem que a guarda do Posto ficou na cidade, de vigia no portão. O cobrador a cumprimenta; ela não responde sempre."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: segue_com_jogador}}
+    text: "Vessa deixou Brasa-Velha com quem a paga e a ouve. O portão ficou mais quieto."
+    letter: "A guarda do Posto saiu de Brasa-Velha acompanhada. Ninguém soube dizer por quê, nem para onde."
+
+  # ---- P1: a taxa em Pedra-Mansa, vista de longe
+  - slot: p1_taxa
+    text: "Dizem que a Rota anda cobrando as vilas da estrada. Em Pedra-Mansa, a conversa é a mesma, e o preço muda conforme quem conta."
+    letter: "Aqui na vila fala-se da taxa da estrada, e cada um tem uma conta. Ainda não sei no que vai dar."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: paga_grao}}
+    text: "Pedra-Mansa pagou a taxa da estrada em grão, e o cobrador seguiu viagem. O viajante sumiu uns quinze dias."
+    letter: "Cá a vila pagou o cobrador em grão, e já passou. O viajante ficou quinze dias sem aparecer, e a taberna sentiu."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: paga_resmungando}}
+    text: "Pedra-Mansa pagou a taxa da estrada, mas pagou resmungando. A taberna aproveitou a conversa por uma semana."
+    letter: "A vila pagou a taxa da estrada. Pagou, mas com tanta queixa que o cobrador foi embora sem olhar para trás."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: manda_embora}}
+    text: "Pedra-Mansa mandou o cobrador da Rota de volta sem nada. Ninguém sabe se ele volta."
+    letter: "Aqui a vila mandou o cobrador embora de mãos vazias. Estamos esperando para ver quem aparece depois."
+
+  # ---- F1 a F5: o que chegou de fora
+  - slot: de_fora_f1
+    priority: 1
+    when: {arc: {id: f1_restricao_sal, stage: noticia}}
+    text: "Uma associação dos Cantões vai segurar o sal de remédio que sai de lá. Rede conta de um jeito, Belmiro de outro."
+    letter: "Por aqui se diz que os Cantões vão limitar o sal de remédio. Quem vende e quem precisa não contam a mesma coisa."
+  - slot: de_fora_f2
+    priority: 1
+    when: {arc: {id: f2_ferrovia_vau, stage: noticia}}
+    text: "Os agrimensores de Caldris fincaram estacas no vau. Sena Brask não confirma nem nega."
+    letter: "Chegou notícia de que fincaram estacas no vau. Quem mediu não quis dizer para quê."
+  - slot: de_fora_f3
+    priority: 1
+    when: {arc: {id: f3_manto, stage: noticia}}
+    text: "Dizem que acharam o manto do sacerdote de Orra, numa estrada onde ele não devia estar. Cada um conta de um jeito."
+    letter: "Contam três versões sobre o manto do sacerdote de Orra, achado numa estrada onde ele não devia andar. Eu não acredito em nenhuma."
+  - slot: de_fora_f4
+    priority: 1
+    when: {arc: {id: f4_berta, stage: memorial_feito}}
+    text: "Fizeram o memorial da mulher do incêndio. Um viajante diz que há gente por aí que se queimou sem estar perto do fogo."
+    letter: "Fizeram o memorial da mulher do incêndio. Um viajante falou de gente que se queimou sem estar perto de fogo nenhum; deixei passar."
+  - slot: de_fora_f4
+    priority: 1
+    when: {arc: {id: f4_berta, stage: sumiu_de_vez}}
+    text: "A mulher do incêndio sumiu de vez da cidade. Um viajante diz que há gente por aí que se queimou sem estar perto do fogo."
+    letter: "Soube que a mulher do incêndio foi embora de vez. Um viajante falou de gente que se queimou sem fogo por perto; deixei passar."
+  - slot: de_fora_f5
+    priority: 1
+    when: {arc: {id: f5_diplomata, stage: noticia}}
+    text: "Um diplomata de Caldris vai negociar o sal e passa pela estrada. A caravaneira o viu de longe, e disse que ele viaja leve."
+    letter: "Dizem que um diplomata de Caldris vai negociar o sal e passa pela estrada. Só sei o que a caravana contou."
