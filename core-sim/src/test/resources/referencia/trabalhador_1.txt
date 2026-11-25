@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: aa1dd318aa920fb55ca03d2c61b8dcb32d43b5846b544cafd0066b869c51613b
+hash: d74d757c903c7e0da170fd85abdb70c5b9c8886c64217859e7ed90679f5985d0
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -31,6 +31,7 @@ arco e4_berta: antes d1 06:00 → milagre d6 16:00 → vizinhos d15 21:00 → me
 arco e5_estrada: boato d1 06:00 → cobranca d14 13:00 → desfecho neutro
 arco estudioso: longe d1 06:00 → outro_caminho d11 19:00 → desfecho neutro
 arco p1_taxa: dormente d1 06:00 (em andamento)
+arco v0_acampamento: dormente d1 06:00 (em andamento)
 arco v1_vessa: posto d1 06:00 (em andamento)
 cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
 cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
