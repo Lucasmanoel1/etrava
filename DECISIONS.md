@@ -1338,3 +1338,12 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. Cão de guarda usa a folha do lobo até um cartão de arte no R8; o desertor usa `desertor_a`.
   6. Nomes novos, provisórios: **Tavo** (o fundidor que criou Mina, morto) e **Ezequiel** (morto do forno, só citado). A NARRATIVA não dava nome a eles e as falas pedem.
 - **Alternativa descartada:** campo `startDay` no arco (mexe no motor sem necessidade; o estágio dormente já funciona em `h4_posto` e `e3_sacerdote`).
+
+## D-165 — R6 na junção: o Cap. II anda em paralelo desde o dia 1; referências do Cap. I regeradas
+- **Data:** 2026-11-24
+- **Decisão:**
+  1. **Os arcos do Cap. II correm no mesmo relógio do mundo** (dias do mundo, D-164 §1): J2, J3 e J4 chegam a desfecho já nos primeiros 30 dias, enquanto o jogador vive o Cap. I. Coerente com "o mundo não gira em torno do protagonista". As crônicas de referência do Cap. I (`core-sim/src/test/resources/referencia/`) foram regeradas: **todo evento do Cap. I ficou idêntico**; só mudou o hash (cobre todos os arcos, por contrato de save) e entraram as linhas dos arcos novos. Leitura do ET-03: "os eventos do Cap. I não mudam", não "o arquivo não muda".
+  2. **Nenhum estágio inicial tem crônica** (tirada de `b1_rota`, `b3_sal`, `j2_mapas`, `v1_vessa`): senão o dia 1 do Cap. I abria com notícia de Brasa-Velha.
+  3. **R6-01b** (criado na junção): testes de contagem (arcos, NPCs, inimigos, encontros) atualizados; retrato só é exigido de NPC com `dialogue` (o mesmo critério do `ContentValidator`); `BalancoTest` usa cópia do conteúdo sem o `balanco_cap2.yaml`; `at13` pula os arcos do Cap. II, que não chegam a desfecho em 30 dias (o ET-15 do validador os cobre).
+  4. **Desvios aceitos dos cartões:** o nó de comparar da Mina só abre com `eram_quatro` (o `avel_levou_as_criancas` tem uma fonte só, RF-123); a Juna ramifica por flag de arco, não por `knows`, pelo mesmo motivo; a Vessa sai no primeiro roubo (o `companion` não conta reincidência); o fato `garran_serviu_com_vessa` fica só em `facts/v1_vessa.yaml`; a cobrança no portão custa 2 moedas a pé.
+- **Alternativa descartada:** prender os arcos do Cap. II até o fim do Cap. I (o motor não tem `startDay`, e Brasa-Velha ficaria parada esperando o jogador).
