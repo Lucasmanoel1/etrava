@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R7 — Integração e ritmo, NA PARADA** (2026-11-25). Ver "Parada do R7". **Próximo:** aprovação; depois o R8 (polimento e 0.2.0).
+- **Marco atual:** **R8 — Polimento e 0.2.0, ABERTO** (2026-11-25; R7 aprovado, D-170). Cartões em `docs/expansao/v0.2/R8.md`; onda 1 (R8-01 a R8-04) com os agentes.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 

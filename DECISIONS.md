@@ -1383,3 +1383,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   5. **Textos:** "A caravana A caravana do sal" (crônica) e "A a caravana do sal" (aviso) corrigidos.
   6. **Robô `viajante`** dorme no Cadinho; antes dormia no entreposto, que o cão guarda à noite, e era derrotado quase toda madrugada (R7-02 voltou uma vez).
 - **Alternativa descartada:** devolver Sena e Aurel por efeito agendado dentro do A2 (mexe em arco do Cap. I e nas referências).
+
+## D-170 — R7 aprovado; R8 aberto
+- **Data:** 2026-11-25
+- **Decisão:** o diretor respondeu "continua" à parada do R7: R7 aprovado, com D-168 e D-169. R8 aberto com os cartões de `docs/expansao/v0.2/R8.md`. Decisões de abertura: (1) retratos próprios para os 14 emprestados (teto 490 créditos; total da 0.2 ≤ 970 de 1.200); (2) folha própria para o cão de guarda; (3) estacas no vau quando o F2 sai (`keyed` + `setProp estacas_vau`); (4) sem o R2-08, o "troca de região ≤ 3 s" do ET-12 vira "chegada de uma viagem ≤ 3 s"; (5) ET-13 pelo robô do cliente, que passa a viajar; a sessão humana de 3 h vai para o playtest (L2).
+- **Alternativa descartada:** deixar os retratos emprestados na 0.2.0 (o playtest veria rostos repetidos em gente diferente).
