@@ -1,0 +1,42 @@
+# Belmiro, o prático de Brasa-Velha (R6-12). Reclama, ofende com ternura, quer sal e quer que paguem.
+# Nada sobrenatural: no máximo "tem coisa que eu faço e me deixa com sono, e isso é problema meu".
+id: belmiro
+start:
+  - {when: {flag: braco_perdido}, goto: braco}
+  - {when: {flag: jogador_trouxe_sal}, goto: agradece}
+  - {goto: mesa}
+nodes:
+  mesa:
+    text: "Dente, osso, febre ou queimadura. Se for saudade, vai à taverna, que lá cobram menos."
+    choices:
+      - text: "Trouxe sal. Do bom, de pasta."
+        when: {all: [{has: {item: sal_medicinal}}, {not: {flag: jogador_trouxe_sal}}, {arc: {id: b3_sal, stage: [pote_baixo, queimado, queimado_outro, sem_sal]}}]}
+        relevant: true
+        channels: [ambiente, npc]
+        effects:
+          - {take: {item: sal_medicinal}}
+          - {setFlag: jogador_trouxe_sal}
+          - {learn: {who: npc, fact: jogador_deu_sal_a_belmiro, certainty: witnessed}}
+          - {opinion: {npc: npc, add: 8}}
+        goto: recebe
+      - text: "Está com pouco sal?"
+        when: {arc: {id: b3_sal, stage: [pote_baixo, queimado, queimado_outro, sem_sal]}}
+        goto: pote
+      - text: "Quem está de cama aí?"
+        when: {arc: {id: b3_sal, stage: [queimado, queimado_outro, sem_sal]}}
+        goto: de_cama
+      - text: "Me vê esta mão."
+        goto: cobra
+      - {text: "Passei só para dizer oi."}
+  cobra:
+    text: "Vejo. Pago em moeda ou em coisa que preste, que gratidão não fecha ferida."
+  pote:
+    text: "Pouco é o que tem no pote. Eu conto em colher, e é feio contar em colher quando a conta é de gente."
+  de_cama:
+    text: "Queimou o braço no fole, como todo mundo que acha que fole é bicho manso. A pasta segura, mas pasta sem sal é só gordura e esperança."
+  recebe:
+    text: "Hm. Pesa mais do que eu esperava e não vem com conversa de família. Fica com o meu agradecimento, que vale menos que moeda e sai mais caro."
+  agradece:
+    text: "Aquele sal rendeu, e eu não gosto de dever. Se algum dia você sangrar, eu cobro só metade."
+  braco:
+    text: "Não me pergunta. Tem coisa que eu faço e me deixa com sono, e isso é problema meu."

@@ -1,0 +1,47 @@
+# Rede Saran, do entreposto do sal (R6-12). Negocia até o bom-dia; a família entra em toda frase.
+# Só diz "Ramil" depois do `sal_de_fora`, e com desprezo.
+id: rede
+start:
+  - {when: {flag: sal_de_fora}, goto: ramil}
+  - {goto: balcao}
+nodes:
+  balcao:
+    text: "Bom dia custa nada, e eu ainda assim desconto. Os Saran nunca deram nada de graça e nunca roubaram de ninguém."
+    choices:
+      - text: "Está sem sal no balcão."
+        when: {flag: entreposto_sem_sal}
+        goto: sem_sal
+      - text: "Soube que o sal sem selo anda por aí."
+        when: {all: [{not: {flag: denunciou_tisa}}, {arc: {id: b3_sal, stage: sem_sal}}]}
+        goto: denuncia
+      - text: "A estrada anda cara?"
+        goto: estrada
+      - text: "Quanto custa o sal por aqui?"
+        goto: preco
+      - {text: "Só olhando."}
+  sem_sal:
+    text: "Pedi. Os Saran pedem sempre, o sal é que não vem sempre. A estrada tem humor próprio e eu não pago por ele."
+  estrada:
+    text: "A estrada cobra duas vezes e manda a nota para mim. Se a carga chega inteira, meu pai ainda diz que foi sorte."
+  preco:
+    text: "O de hoje, que é o de ontem com a fome de amanhã. Quer discutir? Eu gosto."
+  denuncia:
+    text: "Sem selo, é? Diz o nome da carregadora, que eu anoto. Nome de família eu guardo bem."
+    choices:
+      - text: "É a Tisa. Vende pela porta dos fundos."
+        relevant: true
+        channels: [ambiente, npc]
+        effects:
+          - {setFlag: denunciou_tisa}
+          - {opinion: {npc: npc, add: 6}}
+          - {npcStatus: {id: tisa, status: away}}
+          - {schedule: {hours: 240, effects: [{npcStatus: {id: tisa, status: present}}]}}
+        goto: anotado
+      - {text: "Esquece. Foi só conversa."}
+  anotado:
+    text: "Anotado. Não é vingança, é registro: a casa Saran vende com selo ou não vende."
+  ramil:
+    text: "O sal que tapou o buraco veio de um tal Ramil. Escuta o nome: parece nome de quem deve. O crédito dele aqui já está cortado, e família não esquece."
+    choices:
+      - {text: "Ele é quem, afinal?"}
+      - {text: "Entendi."}

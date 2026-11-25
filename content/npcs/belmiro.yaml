@@ -4,6 +4,10 @@ name: Belmiro
 layer: A
 sprite: personagem.belmiro
 faction: brasa_velha
+dialogue: belmiro
+portrait: retrato.belmiro
+opinion: 0
+knows: [sal_cura_queimadura, belmiro_cobra_do_bolso]
 about: "O prático: dente, osso, febre, queimadura. Reclama de quem não paga."
 schedule:
   - {from: "06:00", to: "22:00", do: atender, at: bv_pratico/mesa}

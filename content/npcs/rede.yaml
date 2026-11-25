@@ -4,6 +4,10 @@ name: Rede Saran
 layer: A
 sprite: personagem.rede_saran
 faction: cantoes
+dialogue: rede
+portrait: retrato.rede_saran
+opinion: 0
+knows: [saran_entreposto, rede_prima_de_ibbo]
 about: "Do entreposto do sal; caravaneira dos Cantões, prima de Ibbo."
 schedule:
   - {from: "06:00", to: "20:00", do: vender, at: bv_entreposto/balcao}
