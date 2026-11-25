@@ -1,0 +1,146 @@
+# R6-23 — Coisas de Brasa-Velha e da estrada do cobre: três papéis e doze objetos de ofício e de mesa.
+# Os objetos usam os ícones do R5-12 que ainda não tinham item (icone.<id>). Nenhum está em comerciante ainda.
+
+# ---------- papéis (certeza de documento: read; só fatos V0 existentes)
+- id: tabela_turnos
+  name: Tabela dos turnos do forno
+  description: "Tábua de lousa riscada a giz e copiada a tinta. Os três nomes do primeiro turno estão apagados de tanto dedo."
+  category: documento
+  tags: [fornos, brasa_velha]
+  weight: 0.3
+  value: 0
+  text: "PRIMEIRO TURNO, da madrugada ao meio-dia. SEGUNDO, do meio-dia ao escuro. TERCEIRO, o escuro todo. Quem falta ao seu turno não leva multa: leva um cesto de carvão para o forno de todos, e deixa na boca dele."
+  use:
+    - {learn: {who: player, fact: turno_paga_em_carvao, certainty: read}}
+    - {setFlag: leu_tabela_turnos}
+
+- id: aviso_entreposto
+  name: Aviso do entreposto
+  description: "Folha grossa, letra de contador, pregada com cera na porta e arrancada por um canto."
+  category: documento
+  tags: [sal, cantoes]
+  weight: 0.05
+  value: 0
+  text: "O SAL SOBE. Não é capricho da casa: o sal vem de longe e a estrada cobra o peso dele duas vezes, na ida e no portão. Quem quiser conta aberta fale com Rede Saran antes do meio-dia. Depois do meio-dia, só moeda."
+  use:
+    - {learn: {who: player, fact: sal_cobra_pela_distancia, certainty: read}}
+    - {setFlag: leu_aviso_entreposto}
+
+- id: bilhete_quirino
+  name: Bilhete de Quirino
+  description: "Retalho de mapa velho virado do avesso, com letra apertada e três sublinhados."
+  category: documento
+  tags: [mapa, quirino]
+  weight: 0.02
+  value: 0
+  text: "Juro pela minha mãe, que Deus a tenha mas ela não precisa, que o mapa que vou te vender é o verdadeiro. Os outros dois também são meus, mas esses eu não juro. Dois que pagarem, um que ficar contente. — Quirino"
+  use:
+    - {learn: {who: player, fact: quirino_jura_mapa, certainty: read}}
+    - {setFlag: leu_bilhete_quirino}
+
+# ---------- ferramenta e roupa de forno
+- id: pinca_forja
+  name: Pinça de forja
+  description: "Braços longos, ponta gasta no formato do que já segurou. Pesa mais do que parece até o terceiro turno."
+  category: ferramenta
+  tags: [fornos]
+  slot: mainHand
+  weight: 1.6
+  value: 7
+  stats: {dano: 3}
+
+- id: luvas_forja
+  name: Luvas de forja
+  description: "Couro de duas camadas, queimado no dedão. Quem as usava não ia largar o ofício por tão pouco."
+  category: armadura
+  tags: [fornos]
+  slot: accessory
+  weight: 0.5
+  value: 8
+  stats: {protecao: 1}
+
+- id: lenco_fuligem
+  name: Lenço de fuligem
+  description: "Já foi branco. Serve para a testa, para o nariz e para fingir que está limpo."
+  category: armadura
+  tags: [fornos]
+  slot: head
+  weight: 0.1
+  value: 2
+  stats: {protecao: 1}
+
+# ---------- do que o forno dá e consome
+- id: carvao
+  name: Cesto de carvão
+  description: "Preto, leve, sujo de dedo. Em Brasa-Velha também é troco."
+  category: material
+  tags: [combustivel, fornos]
+  weight: 3.0
+  value: 3
+
+- id: escoria_vidrada
+  name: Escória vidrada
+  description: "Pedaço de escória que esfriou liso, verde no miolo. Dos montes do pátio, onde já nasce mato."
+  category: material
+  tags: [fornos]
+  weight: 1.0
+  value: 3
+
+- id: lingote_ferro
+  name: Lingote de ferro
+  description: "Tirado do forno de todos e marcado com a pancada do turno que o fez."
+  category: material
+  tags: [fornos]
+  weight: 4.0
+  value: 18
+
+# ---------- da estrada e do vau
+- id: lampiao_chapa
+  name: Lampião de chapa
+  description: "Chapa batida, vidro riscado, uma alça que esquenta. Luz de quem anda de noite pela estrada do cobre."
+  category: ferramenta
+  slot: offHand
+  weight: 1.1
+  value: 12
+  stats: {luz: 8}
+
+- id: cantil_chapa
+  name: Cantil de chapa
+  description: "Amassado de um lado, com um tampão de cortiça que não é o dele."
+  category: ferramenta
+  tags: [estrada]
+  weight: 0.4
+  value: 5
+
+- id: estaca_agrimensor
+  name: Estaca de agrimensor
+  description: "Madeira nova, ponta queimada e uma fita com marca que não é de ninguém que você conheça."
+  category: ferramenta
+  tags: [estrada, vau]
+  weight: 0.6
+  value: 2
+
+- id: carta_selada
+  name: Carta selada dos Cantões
+  description: "O lacre está inteiro. Não é para você, e o lacre sabe."
+  category: especial
+  tags: [cantoes]
+  weight: 0.05
+  value: 0
+
+# ---------- da mesa
+- id: pao_preto
+  name: Pão preto
+  description: "Pesado, azedo e barato. Vem da padaria que serve os turnos."
+  category: consumivel
+  weight: 0.5
+  value: 2
+  food: 38
+
+- id: sopa_cadinho
+  name: Sopa do Cadinho
+  description: "Servida sem perguntar o nome. Pergunta depois, com a colher na mão."
+  category: consumivel
+  weight: 0.5
+  value: 5
+  food: 60
