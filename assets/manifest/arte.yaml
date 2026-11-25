@@ -2193,6 +2193,56 @@
   scale: 2
   source: "Blender (tools/blender/personagens/bento.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.cao"
+  type: "spritesheet"
+  file: "arte/personagens/cao.png"
+  meta: "arte/personagens/cao.json"
+  frame:
+  - 78
+  - 61
+  anchor:
+  - 39.0
+  - 44.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 9.0
+      stride: 1.08
+    correr:
+      start: 16
+      frames: 8
+      fps: 13.0
+      stride: 2.16
+    bote:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    morrer:
+      start: 33
+      frames: 6
+      fps: 10.0
+    morto:
+      start: 39
+      frames: 1
+      fps: 1.0
+    deitado:
+      start: 40
+      frames: 4
+      fps: 2.0
+  role: "lobo"
+  scale: 2
+  source: "Blender (tools/blender/personagens/cao.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.caolho"
   type: "spritesheet"
   file: "arte/personagens/caolho.png"

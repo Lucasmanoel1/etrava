@@ -155,6 +155,13 @@ def montar(p):
                   escala=(1.3, 0.35, 0.5), sub=0, segs=8)
             continue
         ponto("olho_" + lado, cab, (0.07 * k, s * 0.040 * k, 0.025 * k), frente=(1, s * 0.4, 0))
+    # R8-03 (cão de guarda): coleira de couro no pescoço, com a argola de ferro pendendo na frente
+    if p.get("coleira"):
+        couro = materiais.material("coleira", "couro", k=0.0, oa=0.6)
+        ferro = materiais.material("argola", "ferro", k=0.2, oa=0.5)
+        _lathe("coleira", [(0.035 * k, 0.092 * k, 0.098 * k, 0.045 * k), (0.095 * k, 0.088 * k, 0.094 * k, 0.062 * k)],
+               couro, j["pescoco"], segs=12, sub=0)
+        _bola("argola", 0.030 * k, ferro, j["pescoco"], centro=(0.07 * k, 0, -0.045 * k), escala=(0.6, 0.5, 1.2), sub=0, segs=8)
     # pernas: grossas no alto, finas embaixo; patas claras
     for lado in ("e", "d"):
         _tubo("coxa_" + lado, c.comp["coxa"] + 0.05 * k, 0.075 * k, 0.045 * k, pelo, j["coxa_" + lado], z0=0.05 * k, sub=1)

@@ -112,11 +112,11 @@
     foge: "Não vale o soldo. Nunca valeu."
     vence: "Viu? Não foi pessoal."
     poupado: "Vou lembrar disso. Não sei se é bom."
-# R6-06: animal de guarda; sprite do lobo até o cartão de arte do R8.
+# R6-06: animal de guarda; folha própria (R8-03).
 - id: cao_guarda
   name: Cão de guarda
   kind: animal
-  sprite: personagem.lobo
+  sprite: personagem.cao
   health: 32
   damage: 6
   protection: 0
