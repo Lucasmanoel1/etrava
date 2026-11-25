@@ -2,6 +2,9 @@
 # pergunta feita no tempo da comitiva ou da carta (PRD 8.5: Mir é "o acidente"; Iria é um nome).
 id: avel
 start:
+  # Capítulo II (R6-18): só no desfecho `confessa` (Avel fica em Pedra-Mansa) e só para quem já sabe de Mina (B2)
+  - when: {all: [{arc: {id: a2_avel, stage: confessa}}, {any: [{knows: {who: player, fact: eram_quatro}}, {arc: {id: b2_carroca, stage: reconhecem_se}}]}, {not: {flag: avel_disse_quatro}}]}
+    goto: rastro_quatro
   - {when: {arc: {id: a2_avel, stage: confessa}}, goto: depois_confessou}
   - {when: {arc: {id: a2_avel, stage: encontrado}}, goto: depois_encontro}
   - {when: {time: {hourFrom: 19.5, hourTo: 6}}, goto: noite}
@@ -136,3 +139,15 @@ nodes:
       - {text: "Até mais."}
   queria:
     text: "Saber se uma pessoa estava viva. Eu disse o que sabia, que é pouco."
+
+  # ---- Capítulo II (R6-18): o rastro de Avel, conforme A2 = confessa
+  rastro_quatro:
+    text: "Eu contei quatro vezes cada uma, a noite toda. A última eu deixei do lado de Caldris."
+    effects:
+      - {setFlag: avel_disse_quatro}
+      - {learn: {who: player, fact: avel_contou_quatro_vezes, certainty: claim}}
+    choices:
+      - text: "Termino o eixo agora."
+        when: {job: oficina}
+        effects: [{startJob: oficina}]
+      - {text: "Até mais."}

@@ -1,0 +1,11 @@
+# Fatos de Pedra-Mansa no Capítulo II (R6-18). Um só: o que Avel diz, em Pedra-Mansa, a quem já sabe de Mina.
+# Nada sobre nomes, motivo ou a mancha. O texto é o que vai ao caderno.
+
+- id: avel_contou_quatro_vezes
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [avel, carroca]
+  versions:
+    - {id: base, text: "Avel diz que contou quatro vezes cada uma, a noite toda, e que deixou a última do lado de Caldris."}
