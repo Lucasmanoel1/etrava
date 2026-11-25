@@ -89,10 +89,10 @@ class CombatTest {
 
     @Test
     void conteudoDoM6CarregaEValida() {
-        assertEquals(3, content.enemies().size());
+        assertEquals(4, content.enemies().size());
         assertTrue(content.enemies().get("saqueador").human());
         assertTrue(content.enemies().get("vulto").fearsLight());
-        assertEquals(8, content.encounters().size());
+        assertEquals(9, content.encounters().size());
         ContentDb.AreaEntry ruin = content.areaEntry(RUIN);
         assertTrue(ruin.dark() && ruin.lethal());
         assertEquals("estrada/beira_estrada", content.areaEntry(ROAD).wakeAt());
@@ -138,8 +138,12 @@ class CombatTest {
         // aqui, a prova em jogo: 30 dias sem lutar e todo arco chega a um desfecho
         Simulation sim = Simulation.newGame(content, 11, "vila");
         sim.fastForward(hours(sim, 24 * 30));
-        for (var e : sim.view().arcs().entrySet())
+        // arcos do Cap. II só começam depois do dia 30 (B1 dorme 31 dias) ou esperam o jogador
+        java.util.Set<String> capitulo2 = java.util.Set.of("b1_rota", "b2_carroca", "j5_caolho");
+        for (var e : sim.view().arcs().entrySet()) {
+            if (capitulo2.contains(e.getKey())) continue;
             assertNotNull(sim.arcOutcome(e.getKey()), "arco sem desfecho sem combate: " + e.getKey());
+        }
         assertTrue(sim.view().chronicle().stream().noneMatch(c -> c.type().startsWith("combate")));
         assertTrue(sim.stateWorld().vars.keySet().stream().noneMatch(k -> k.startsWith(Combat.KILLS_VAR)));
     }
