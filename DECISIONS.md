@@ -1372,3 +1372,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-25
 - **Decisão:** o diretor respondeu "continua" à parada do R6: R6 aprovado, com D-165, D-166 e D-167. R7 aberto com os cartões de `docs/expansao/v0.2/R7.md`. Decisões de abertura: (1) Brasa-Velha, o vau e a estrada formam a comarca `cobre` (sair de Pedra-Mansa abre o Cap. II, como a ARQUITETURA pede; antes as três estavam em `pedra_mansa` por provisório do R2); (2) flag `esteve_fora` e var-dia `saiu_da_comarca` postas pelo motor, lidas pelas falas de ausência; (3) política `viajante` do jogador automático para o ET-10; (4) Sena acampa no vau a partir do dia 31, e Aurel e Avel lá em A2 = `averiguacao` (NARRATIVA §2.2 e §2.3, que o R6 não cobriu); (5) guardas da caravana passam a `members`.
 - **Alternativa descartada:** deixar a comarca única (Cap. II só no dia 30) e marcar "esteve fora" por `knowsPlace` (vale para quem só ouviu falar do lugar).
+
+## D-169 — R7 na junção
+- **Data:** 2026-11-25
+- **Decisão:**
+  1. **Arco `v0_acampamento`** (em vez de mexer no A2, que é do Cap. I): no dia 31 devolve Sena (sempre) e, com A2 em `averiguacao`, Aurel e Avel ao mundo; as agendas do R7-04 os põem no vau. O A2 manda os três embora de vez, e o motor ignora a agenda de quem partiu (achado do R7-04).
+  2. **A ausência é comentada primeiro:** Marta, Gil e Ibbo falam da ausência na primeira conversa depois de `esteve_fora`, antes do assunto da taxa. Antes, o comentário esperava a taxa resolvida (dia ~40) e quem volta no dia ~33 ouvia silêncio (ET-10).
+  3. **Caravana do sal parada 22 h** (ARQUITETURA §3.1), não 8: chegava a cada 20 h e enchia a crônica. Desfechos 60 d × 20 por estágio: B1 pacto 95 % / recusa 5 %; B2 oren_leva_resposta 55 % / mina_some 45 %; B3 caravana_chega 35 % / sal_de_fora 20 % / racionado 40 % / braco_perdido 5 %; p1_taxa grão 30 % / resmungando 50 % / manda_embora 20 %. Cap. I igual.
+  4. **Ler a carta mostra a carta.** O texto montado (carta do Cap. I, carta do balanço) ficava no mundo e a tela mostrava a descrição do item; `WorldView.documentText` e o cliente usam o texto guardado. Defeito que vinha desde o R3-06, achado na captura `r7`.
+  5. **Textos:** "A caravana A caravana do sal" (crônica) e "A a caravana do sal" (aviso) corrigidos.
+  6. **Robô `viajante`** dorme no Cadinho; antes dormia no entreposto, que o cão guarda à noite, e era derrotado quase toda madrugada (R7-02 voltou uma vez).
+- **Alternativa descartada:** devolver Sena e Aurel por efeito agendado dentro do A2 (mexe em arco do Cap. I e nas referências).

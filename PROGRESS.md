@@ -4,9 +4,29 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R7 — Integração e ritmo** (aberto em 2026-11-25; R6 aprovado, D-168). Cartões em `docs/expansao/v0.2/R7.md`. Em andamento: R7-01 a R7-04 (agentes); depois a junção R7-05 (orquestrador) e a parada.
+- **Marco atual:** **R7 — Integração e ritmo, NA PARADA** (2026-11-25). Ver "Parada do R7". **Próximo:** aprovação; depois o R8 (polimento e 0.2.0).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R7 (integração e ritmo)
+**Feito (R7-01 a R7-05):**
+- **Comarca do cobre** (R7-01): Brasa-Velha, o vau e a estrada saíram da comarca de Pedra-Mansa. Chegar lá abre o Cap. II do jogador, e o motor marca `esteve_fora` (e o dia em que saiu).
+- **A vila comenta a ausência** (ET-10): na volta, Marta, Gil e Ibbo falam da ausência na primeira conversa. A carta do Cap. I chega a quem está fora, e **ler a carta agora mostra a carta** (antes mostrava só "Lacrada com cera comum…", defeito desde o R3).
+- **Jogador automático `viajante`** (R7-02): trabalha na vila até o dia 12; ouve falar de Brasa-Velha no fogo do Posto; viaja a pé; vive de trabalho lá (dorme no Cadinho); volta no dia 32. `desfechos -Ppolitica=viajante` e a tabela nova **por estágio**.
+- **ET-05b** (R7-03): a Vessa viaja junto a pé e com a caravana (passagem e trabalho), no meio da jornada interrompida, e vai embora se ficar sem salário na estrada; mesmo hash ao salvar e carregar em cada passo.
+- **O acampamento do vau** (R7-04 + arco `v0_acampamento`): Sena no vau a partir do dia 31; com A2 em `averiguacao`, Aurel e Avel sob guarda lá, com falas novas e 8 conversas.
+- **Caravana:** os guardas andam com ela; fica 22 h parada (chegava a cada 20 h); textos "A caravana A caravana" e "a a caravana" corrigidos.
+
+**Testes:** `gradlew verificar` verde em 12 min 16 s (fumaça 16 áreas × 3 sementes + viagem, 0 falha; VT-01 0 falha; VT-03 144 medidas, 0 falha). Testes novos: `ComarcaTest`, `ViajanteTest` (20 sementes, 0 derrota, fome < 100), `AusenciaTest` (ET-10), `AcampamentoTest`, 5 de ET-05b no `GrupoTest`. Crônicas de referência do Cap. I: todo evento igual. **Desfechos 60 d × 20, por estágio** (iguais em `parado` e `viajante`: os arcos não dependem do jogador que só trabalha): B1 pacto 95 %, recusa 5 %; B2 oren_leva_resposta 55 %, mina_some 45 %; B3 caravana_chega 35 %, sal_de_fora 20 %, racionado 40 %, braco_perdido 5 %; p1_taxa grão 30 %, resmungando 50 %, manda embora 20 %. Só com o jogador: B1 guarda_propria/tomada, B2 reconhecem_se/averiguada, v1 fica_na_guarda/segue_com_jogador.
+
+**Como ver:**
+- Capturas: `docs/capturas/r7/` (a carta chegando em Brasa-Velha; a Marta na volta). Regerar: `gradlew :game-client:captures -Proteiro=r7 -Psaida=docs/capturas/r7`.
+- A crônica do viajante (5 sementes, 45 dias): `gradlew :core-sim:test --tests "*AusenciaTest"` → `core-sim/build/et10/`.
+- No jogo (IntelliJ): começar, ir ao Posto ao meio-dia (Ibbo e o viajante falam de Brasa-Velha), `viajar` pelo mapa; voltar depois do dia 31 e falar com a Marta.
+
+**A aprovar (D-168, D-169):** comarca do cobre; ausência comentada antes da taxa; caravana 22 h; `v0_acampamento` em vez de mexer no A2.
+
+**Pendências para o R8:** retratos de 14 NPCs (empréstimo); prop das estacas no vau; ninguém jogou a viagem inteira à mão; desempenho com as duas regiões (ET-12) e a sessão de 3 h (ET-13).
 
 ## Parada do R6 (conteúdo)
 **Feito (R6-01 a R6-23, mais R6-01b e as junções):**

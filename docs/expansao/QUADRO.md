@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-25. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-25. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -172,8 +172,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R6-21 | Carta do Cap. I | feito | etrava-conteudo | |
 | R6-22 | Balanço da estação | feito | etrava-conteudo | |
 | R6-23 | Documentos e itens | feito | etrava-conteudo | |
-| R7-01 | Comarca do cobre e "esteve fora" | em andamento | etrava-codigo | |
-| R7-02 | Política `viajante` e desfechos por estágio | em andamento | etrava-codigo | |
-| R7-03 | ET-05b: companheira na viagem | em andamento | etrava-codigo | |
-| R7-04 | O acampamento do vau | em andamento | etrava-conteudo | |
-| R7-05 | Junção, ET-10 e parada | livre | orquestrador | |
+| R7-01 | Comarca do cobre e "esteve fora" | feito | etrava-codigo | |
+| R7-02 | Política `viajante` e desfechos por estágio | feito | etrava-codigo | |
+| R7-03 | ET-05b: companheira na viagem | feito | etrava-codigo | |
+| R7-04 | O acampamento do vau | feito | etrava-conteudo | |
+| R7-05 | Junção, ET-10 e parada | feito | orquestrador | `v0_acampamento`, ausência primeiro, carta legível, caravana 22 h (D-169) |
