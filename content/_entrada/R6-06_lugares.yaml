@@ -1,0 +1,11 @@
+# R6-06: o `known:` dos três lugares (o orquestrador troca o `known: debug` de locations/*.yaml por estas listas).
+# Cada lugar sai de dois fatos, de duas pessoas diferentes (facts/mundo_cap2.yaml; quem os aprende: arco f0_lugares).
+#   brasa_velha:      Ibbo (comerciante_posto) e o viajante
+#   vau_do_cobre:     Vessa e o viajante
+#   estrada_do_cobre: Ibbo e Vessa
+- id: brasa_velha
+  known: [brasa_velha_funde_cobre, brasa_velha_do_viajante]
+- id: vau_do_cobre
+  known: [vau_ponte_caida, vau_do_viajante]
+- id: estrada_do_cobre
+  known: [estrada_um_dia, estrada_com_guarda]

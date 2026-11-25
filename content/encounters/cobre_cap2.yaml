@@ -1,0 +1,29 @@
+# R6-06: encontros do Capítulo II. Desertores nos dois trechos da estrada do cobre, no fim da tarde e começo da noite;
+# o cão de guarda no entreposto de Brasa-Velha, de noite, junto das sacas.
+
+- id: desertores_cobre_a
+  area: cobre_trecho_a
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: desertor, qty: 2}
+  when: {time: {hourFrom: 15, hourTo: 22}}
+  chance: 0.08
+  cooldown: 72
+
+- id: desertores_cobre_b
+  area: cobre_trecho_b
+  at: [mato_norte, mato_sul]
+  enemies:
+    - {enemy: desertor, qty: 2}
+  when: {time: {hourFrom: 15, hourTo: 22}}
+  chance: 0.08
+  cooldown: 72
+
+- id: cao_entreposto
+  area: bv_entreposto
+  at: [sacas]
+  enemies:
+    - {enemy: cao_guarda, qty: 1}
+  when: {time: {hourFrom: 21, hourTo: 5}}
+  chance: 0.5
+  cooldown: 12

@@ -1,0 +1,16 @@
+# R6-06: a caravana do sal, dos Cantões. Sai do Posto, passa o vau e chega a Brasa-Velha em um dia de estrada
+# (12 h, a rota `estrada_do_cobre`); fica algumas horas e volta. Dona: Rede Saran.
+# Os guardas (`guarda_caravana_a` e `guarda_caravana_b`) são os dois de `guards: 2`; os NPCs ficam na agenda deles.
+# Ao chegar inteira, o arco B1 precisa de `sal_chegou_inteiro`: não há gancho de chegada no motor (ver relatório).
+- id: caravana_sal
+  name: A caravana do sal
+  owner: cantoes
+  route: estrada_do_cobre
+  ends: [posto_encruzilhada, brasa_velha]
+  cycle: {firstDay: 3, departHour: 6, stayHours: 8}
+  members: [caravaneira, carroceiro]
+  guards: 2
+  cargo:
+    - {to: brasa_velha, merchant: entreposto, tags: [sal]}
+  risk: {danger: cobre_trecho_a, perTrip: 0.15}
+  join: {fare: 6, job: guarda_caravana}
