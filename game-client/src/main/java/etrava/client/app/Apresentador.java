@@ -107,7 +107,7 @@ public final class Apresentador {
                     var item = ctx.content.items().get(u.itemId());
                     if (item != null && item.document()) {
                         ctx.audio.ui("sfx.ui.pagina");
-                        ctx.ui.showDocument(item.displayName(), item.text() != null ? item.text() : item.description());
+                        ctx.ui.showDocument(item.displayName(), textoDoDocumento(ctx, item));
                     } else if (item != null && item.food() > 0) {
                         ctx.audio.sfx("sfx.comer");
                     } else {
@@ -298,12 +298,18 @@ public final class Apresentador {
     private void avisoDeCaravana(String chave, String id) {
         var def = ctx.content.caravans().get(id);
         String nome = def == null ? id : def.displayName();
-        if (!nome.isEmpty()) nome = Character.toLowerCase(nome.charAt(0)) + nome.substring(1);
         showNotice(ctx.texts.get(chave, nome));
     }
 
     public void showNotice(String message) {
         ctx.hud.aviso(message);
         LOG.info(message);
+    }
+
+    /** O texto de um documento: o guardado no mundo (cartas montadas, D-168), senão o do item, senão a descrição. */
+    static String textoDoDocumento(Contexto ctx, etrava.sim.content.ItemDef item) {
+        java.util.List<String> doMundo = ctx.sim.view().documentText(item.id());
+        if (doMundo != null) return String.join("\n\n", doMundo);
+        return item.text() != null ? item.text() : item.description();
     }
 }

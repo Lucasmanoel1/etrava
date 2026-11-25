@@ -44,6 +44,8 @@ public interface WorldView {
     List<etrava.sim.world.MemoryEntry> memories(String npcId);
     /** Texto do epílogo do capítulo; vazio enquanto ele não terminou. */
     List<String> epilogue();
+    /** Texto guardado no mundo para um documento (a carta do Cap. I, a do balanço: congelados ao sair); null se não houver. */
+    List<String> documentText(String itemId);
     /** present | away | departed | dead; null se o NPC não existir. */
     String npcStatus(String id);
     /** Área em que o NPC está agora; null se não existir. */

@@ -229,6 +229,10 @@ public final class World implements WorldView {
     @Override public String propState(String key) { return props.get(key); }
     @Override public List<MemoryEntry> memories(String npcId) { return memories.getOrDefault(npcId, List.of()); }
     @Override public List<String> epilogue() { return epilogue; }
+    @Override public List<String> documentText(String itemId) {
+        List<String> t = epilogues.get(itemId);
+        return t == null || t.isEmpty() ? null : t;
+    }
     @Override public String npcStatus(String id) {
         ActorState n = npcs.get(id);
         return n == null ? null : n.status;

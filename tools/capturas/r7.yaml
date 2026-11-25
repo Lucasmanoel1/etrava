@@ -1,0 +1,10 @@
+# R7 — integração e ritmo: a carta do Cap. I chegando em Brasa-Velha (o jogador fora no dia 30) e a volta à vila
+# (a Marta comenta a ausência primeiro). Usa o console: `area brasa_velha` conta como ter saído da comarca.
+#   gradlew :game-client:captures -Proteiro=r7 -Psaida=docs/capturas/r7
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  # fora no dia 30: o epílogo vira carta, que chega com a caravana seguinte
+  - {nome: carta_em_brasa, area: brasa_velha, cmds: ["hora 10", "avancar 760", "fechar", "documento carta_cap1"]}
+  # a volta: na taverna, de noite, a Marta fala primeiro da ausência
+  - {nome: volta_marta, area: vila, cmds: ["area brasa_velha", "hora 10", "area taverna", "hora 19", "falar taberneira"]}

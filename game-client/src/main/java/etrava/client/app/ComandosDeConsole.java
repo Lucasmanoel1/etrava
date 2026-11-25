@@ -257,7 +257,7 @@ public final class ComandosDeConsole {
                 if (p.length < 2 || !docs.contains(p[1])) return "documentos: " + String.join(", ", docs);
                 fecharTudo();
                 var item = ctx.content.items().get(p[1]);
-                ctx.ui.showDocument(item.displayName(), item.text() != null ? item.text() : item.description());
+                ctx.ui.showDocument(item.displayName(), Apresentador.textoDoDocumento(ctx, item));
                 return "";
             }
             case "fechar":
@@ -907,4 +907,5 @@ public final class ComandosDeConsole {
             LOG.info("VIAGEM {} FALHOU: {}", perna, motivo);
         }
     }
+
 }
