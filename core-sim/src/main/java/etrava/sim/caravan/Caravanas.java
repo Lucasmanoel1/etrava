@@ -167,6 +167,8 @@ public final class Caravanas {
         CaravanDef.Cargo entrega = def.cargoFor(destino);
         if (entrega != null && entrega.merchant() != null)
             new Economy(content, world, story).supplyFromCaravan(entrega.merchant(), chegou); // R3-02
+        if (entrega != null && INTACTA.equals(resultado))
+            story.applyAll(entrega.intactEffects(), null, "caravana:" + def.id(), events); // R6: gancho de chegada inteira
         entregarCartas(destino, def.memberList().isEmpty() ? null : def.memberList().get(0), events); // R3-06
         events.add(new SimEvent.CaravanArrived(def.id(), destino, chegou));
     }

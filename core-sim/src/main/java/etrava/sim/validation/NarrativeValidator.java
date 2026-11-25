@@ -571,6 +571,15 @@ final class NarrativeValidator {
                 errors.add("items.yaml: " + where + ": " + e.getMessage());
             }
         }
+        for (etrava.sim.content.CaravanDef c : db.caravans().values())
+            for (etrava.sim.content.CaravanDef.Cargo cargo : c.cargoList()) {
+                String where = "caravana '" + c.id() + "', carga para '" + cargo.to() + "' (intact)";
+                try {
+                    effects("world/caravans.yaml", where, cargo.intactEffects(), "caravana:" + c.id());
+                } catch (IllegalArgumentException e) {
+                    errors.add("world/caravans.yaml: " + where + ": " + e.getMessage());
+                }
+            }
         OriginDef o = db.origin();
         for (ItemDef.Stack s : o.itemList()) item(ContentDb.ORIGIN_FILE, "itens", s.item());
         for (Map.Entry<String, String> e : o.equipmentMap().entrySet()) {

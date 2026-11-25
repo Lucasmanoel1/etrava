@@ -156,6 +156,17 @@ class CaravanaTest {
     }
 
     @Test
+    void salQueChegaInteiroSobeAVariavel() {
+        // D-166: o gancho `intact` da carga; só a chegada a Brasa-Velha (a volta ao Posto não tem carga para lá)
+        Simulation sim = Simulation.newGame(real, 5, null, Simulation.PACE_NORMAL);
+        sim.fastForward(20 * sim.stateWorld().clock.ticksPerDay());
+        double inteiro = sim.stateWorld().vars.getOrDefault("sal_chegou_inteiro", 0.0);
+        long intactas = sim.view().chronicle().stream().filter(c -> c.ref().equals("caravana_sal:intacta")).count();
+        assertTrue(inteiro >= 1, "em 20 dias o sal chega inteiro ao menos uma vez");
+        assertTrue(inteiro <= intactas && inteiro >= intactas / 2.0 - 1, inteiro + " de " + intactas + " chegadas intactas");
+    }
+
+    @Test
     void cicloCompletoEmTresDias() throws Exception {
         Simulation sim = novo(11);
         long tpd = sim.stateWorld().clock.ticksPerDay(), tph = sim.stateWorld().clock.ticksPerHour();

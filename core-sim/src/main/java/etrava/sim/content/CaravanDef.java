@@ -21,9 +21,14 @@ public record CaravanDef(String id, String name, String owner, String route, Lis
     /** @param firstDay dia da primeira partida; @param departHour hora dela; @param stayHours quanto fica parada ao chegar */
     public record Cycle(int firstDay, int departHour, int stayHours) {}
 
-    /** @param to lugar de destino; @param merchant comerciante que recebe; @param tags marcas da carga */
-    public record Cargo(String to, String merchant, List<String> tags) {
+    /**
+     * @param to lugar de destino; @param merchant comerciante que recebe; @param tags marcas da carga;
+     * @param intact efeitos aplicados quando a carga chega inteira a {@code to} (sem assalto; R6, ex.: {@code addVar sal_chegou_inteiro})
+     */
+    public record Cargo(String to, String merchant, List<String> tags, com.fasterxml.jackson.databind.JsonNode intact) {
+        public Cargo(String to, String merchant, List<String> tags) { this(to, merchant, tags, null); }
         public List<String> tagList() { return tags != null ? tags : List.of(); }
+        public List<etrava.sim.rules.Effect> intactEffects() { return etrava.sim.rules.Rules.effects(intact); }
     }
 
     /** @param danger perigo de estrada; @param perTrip chance-base de assalto por viagem, de 0 a 1 */
