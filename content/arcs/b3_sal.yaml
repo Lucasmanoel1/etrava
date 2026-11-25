@@ -1,0 +1,157 @@
+# B3 — O sal que falta (R6-05, kind: mundo). Capítulo II; dias contados desde o começo do jogo.
+#
+# Linha do tempo sem o jogador: no dia ~33 o pote de sal do prático chega ao fundo; cinco dias depois Dalva se
+# queima no fole e vai para a cama do prático; três dias depois o entreposto está sem sal e a carregadora
+# que vende sem selo passa a ser a única fonte; seis dias depois a coisa se resolve.
+#
+# Limites: nada sobrenatural (Belmiro, no máximo, "faz coisa que deixa com sono", e isso é dele). Nenhum
+# estágio exige luta (ET-15). O jogador só ajuda levando sal (flag jogador_trouxe_sal, posta pelo diálogo de
+# Belmiro quando ele tem sal_medicinal) ou apresentando/denunciando Tisa (flags dos diálogos de Tisa/Rede).
+#
+# Desfechos:
+#   caravana_chega  leve     a caravana do sal chega parada em Brasa-Velha, ou o jogador trouxe sal
+#   sal_de_fora     ambiguo  o sal sem selo de Tisa tapa o buraco; Rede diz "Ramil" com desprezo (peso 3; 6 se apresentou_tisa; nunca se denunciou_tisa)
+#   racionado       ambiguo  o sal que sobra vai para quem está pior (peso 3)
+#   braco_perdido   tragico  Dalva perde o braço; só sem caravana e sem carga inteira (peso 1)
+#
+# Pontos que dependem de outros cartões (listados no relatório): caravana `caravana_sal` (R6-06); var
+# `sal_chegou_inteiro` (R6-06); conjunto de agenda `de_cama` em Dalva (R6-15); flags apresentou_tisa,
+# denunciou_tisa e jogador_trouxe_sal (diálogos R6-12 e R6-16); Tisa "some 10 d" ao ser denunciada fica no
+# diálogo (um arco não reage a flag para mexer em NPC de fora do desfecho).
+id: b3_sal
+name: O sal que falta
+kind: mundo
+major: true
+start: dormente
+stages:
+  dormente:
+    chronicle: o pote de sal do prático ainda dá para o mês
+    timeout: {after: {days: 33, jitterHours: 48}, to: pote_baixo}
+
+  pote_baixo:
+    chronicle: o prático de Brasa-Velha raspou o fundo do pote de sal
+    onEnter:
+      - {setFlag: pote_baixo}
+      - {learn: {who: belmiro, fact: pote_baixo, certainty: witnessed}}
+      - {learn: {who: belmiro, fact: sal_cura_queimadura, certainty: witnessed}}
+      - {learn: {who: ilda, fact: pote_baixo, version: ilda, certainty: claim}}
+      - {learn: {who: rede, fact: pote_baixo, version: rede, certainty: claim}}
+    transitions:
+      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+    timeout:
+      after: {days: 5, jitterHours: 24}
+      choose:
+        - when: {npc: {id: dalva, status: departed}}
+          to: queimado_outro
+        - to: queimado
+
+  queimado:
+    chronicle: Dalva queimou o braço no fole e está de cama no prático
+    onEnter:
+      - {setFlag: queimaram_no_fole}
+      - {npcSchedule: {npc: dalva, set: de_cama}}
+      - {schedule: {hours: 96, effects: [{npcSchedule: {npc: dalva, set: padrao}}]}}
+      - {learn: {who: dalva, fact: dalva_queimou_braco, certainty: witnessed}}
+      - {learn: {who: belmiro, fact: dalva_queimou_braco, certainty: witnessed}}
+      - {learn: {who: juna, fact: dalva_queimou_braco, certainty: witnessed}}
+      - {learn: {who: ilda, fact: dalva_queimou_braco, certainty: rumor}}
+    transitions:
+      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+    timeout: {after: {days: 3, jitterHours: 12}, to: sem_sal}
+
+  queimado_outro:
+    chronicle: um rapaz do segundo turno queimou o braço no fole e está de cama no prático
+    onEnter:
+      - {setFlag: queimaram_no_fole}
+      - {learn: {who: belmiro, fact: dalva_queimou_braco, version: outro, certainty: witnessed}}
+      - {learn: {who: juna, fact: dalva_queimou_braco, version: outro, certainty: witnessed}}
+      - {learn: {who: ilda, fact: dalva_queimou_braco, version: outro, certainty: rumor}}
+    transitions:
+      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+    timeout: {after: {days: 3, jitterHours: 12}, to: sem_sal}
+
+  sem_sal:
+    chronicle: o entreposto ficou sem sal, e o prático conta o que tem em colheres
+    onEnter:
+      - {setFlag: entreposto_sem_sal}
+      - {learn: {who: rede, fact: entreposto_sem_sal, certainty: witnessed}}
+      - {learn: {who: tisa, fact: sal_de_um_amigo, certainty: witnessed}}
+      - {learn: {who: tisa, fact: tisa_vende_sem_selo, certainty: witnessed}}
+      - {learn: {who: belmiro, fact: sal_de_um_amigo, certainty: claim}}
+      - {learn: {who: ilda, fact: entreposto_sem_sal, certainty: claim}}
+      - {learn: {who: belmiro, fact: entreposto_sem_sal, certainty: claim}}
+    transitions:
+      # prioridade: a caravana parada na cidade, ou sal que o jogador trouxe
+      - when:
+          any:
+            - {caravan: {id: caravana_sal, phase: parada, at: brasa_velha}}
+            - {flag: jogador_trouxe_sal}
+        to: caravana_chega
+    timeout:
+      after: {days: 6, jitterHours: 24}
+      choose:
+        # com Tisa apresentada, o sal sem selo pesa o dobro; denunciada, ele sai da mesa
+        - when: {all: [{not: {flag: denunciou_tisa}}, {not: {flag: apresentou_tisa}}]}
+          weight: 3
+          to: sal_de_fora
+        - when: {all: [{flag: apresentou_tisa}, {not: {flag: denunciou_tisa}}]}
+          weight: 6
+          to: sal_de_fora
+        - {weight: 3, to: racionado}
+        - when:
+            all:
+              - {not: {caravan: {id: caravana_sal, phase: parada, at: brasa_velha}}}
+              - {not: {var: {name: sal_chegou_inteiro, min: 1}}}
+          weight: 1
+          to: braco_perdido
+
+  caravana_chega:
+    terminal: true
+    outcome: leve
+    chronicle: chegou sal a Brasa-Velha a tempo, e o prático voltou a gastar sem contar
+    onEnter:
+      - {setFlag: sal_chegou}
+      - {learn: {who: belmiro, fact: sal_chegou_a_tempo, certainty: witnessed}}
+      - {learn: {who: rede, fact: sal_chegou_a_tempo, certainty: witnessed}}
+      - {learn: {who: dalva, fact: sal_chegou_a_tempo, certainty: witnessed}}
+      - {learn: {who: juna, fact: sal_chegou_a_tempo, certainty: claim}}
+      - {learn: {who: ilda, fact: sal_chegou_a_tempo, certainty: claim}}
+
+  sal_de_fora:
+    terminal: true
+    outcome: ambiguo
+    chronicle: o sal sem selo de uma carregadora tapou o buraco, e o entreposto fingiu que não viu
+    onEnter:
+      - {setFlag: sal_de_fora}
+      - {setFlag: saran_cortou_credito}
+      - {learn: {who: rede, fact: ramil_nome_dito, version: rede, certainty: witnessed}}
+      - {learn: {who: rede, fact: saran_cortou_credito, certainty: witnessed}}
+      - {learn: {who: belmiro, fact: sal_sem_selo_serviu, certainty: witnessed}}
+      - {learn: {who: tisa, fact: sal_sem_selo_serviu, certainty: witnessed}}
+      - {learn: {who: ilda, fact: ramil_nome_dito, version: rumor, certainty: rumor}}
+      - {learn: {who: ilda, fact: saran_cortou_credito, certainty: rumor}}
+      - {opinion: {npc: rede, add: -3}}
+
+  racionado:
+    terminal: true
+    outcome: ambiguo
+    chronicle: o prático repartiu o sal que tinha, e quem pôde esperar esperou
+    onEnter:
+      - {setFlag: sal_racionado}
+      - {learn: {who: belmiro, fact: crianca_febre_sem_sal, certainty: witnessed}}
+      - {learn: {who: juna, fact: crianca_febre_sem_sal, certainty: claim}}
+      - {learn: {who: ilda, fact: crianca_febre_sem_sal, certainty: rumor}}
+      - {learn: {who: belmiro, fact: sal_racionado, certainty: witnessed}}
+      - {learn: {who: dalva, fact: sal_racionado, certainty: claim}}
+
+  braco_perdido:
+    terminal: true
+    outcome: tragico
+    chronicle: o braço queimado não esperou o sal, e o prático teve de cortar
+    onEnter:
+      - {setFlag: braco_perdido}
+      - {learn: {who: belmiro, fact: braco_perdido, certainty: witnessed}}
+      - {learn: {who: juna, fact: braco_perdido, certainty: witnessed}}
+      - {learn: {who: dalva, fact: braco_perdido, certainty: witnessed}}
+      - {learn: {who: ilda, fact: braco_perdido, certainty: rumor}}
+      - {learn: {who: tisa, fact: braco_perdido, certainty: rumor}}
