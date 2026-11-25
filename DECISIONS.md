@@ -1357,5 +1357,6 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   4. **A Tisa volta com flag:** a denúncia na fala da Rede agenda, em 240 h, `present` **e** `setFlag tisa_voltou` (a agenda dela lê a flag).
   5. **`p1_taxa` sem crônica no estágio inicial** (D-165 §2).
   6. **Gancho de chegada inteira:** `cargo[].intact` (lista de efeitos) roda quando a carga chega sem assalto ao seu destino; a caravana do sal soma `sal_chegou_inteiro` em Brasa-Velha (B1 e B3 leem). Só o hash das referências mudou.
+  8. **O lugar que Avel diz (B2, A2 = `confessa`):** "Caldris", a região, sem cidade. A NARRATIVA pede "um nome de lugar" e não diz qual; Caldris já é da lore, aponta para a 0.3 (Fornal fica lá) sem fechar onde está a quarta criança.
   7. Testes: contagens (arcos 32, inimigos 5, encontros 12; mercadores e trabalhos viram mínimo), `at13` pula os arcos do Cap. II por prefixo (`b*`, `j*`, `f*`, `p1_`, `v1_`), `CaravanaTest` assume a caravana do sal, teste da tela de viagem limpa as caravanas reais.
 - **Alternativa descartada:** fazer os 10 retratos agora (o R6 é de conteúdo; os retratos não mudam fala nem agenda) e contar fonte de NPC (`learn who: npc`) como fonte do jogador (afrouxa a RF-123 para todo o jogo).

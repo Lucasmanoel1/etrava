@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-24. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24, cartões em `v0.2/R6.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-25. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24, cartões em `v0.2/R6.md`). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -154,14 +154,21 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R6-03 | B1, a rota de Torek | feito | etrava-conteudo | junto; desertor colado em `enemies.yaml` |
 | R6-04 | B2 e J5 | feito | etrava-conteudo | junto; rastro de A2 usa `averiguacao` |
 | R6-05 | B3, o sal | feito | etrava-conteudo | junto; `de_cama` da Dalva e espaço no balanço postos na junção; `caravana_chega` só com o R6-06 |
-| R6-06 | Mundo da estrada | feito, falta juntar | etrava-conteudo | f7e242d; `_entrada` (cao_guarda, lugares); `CaravanaTest` assume conteúdo sem caravana; sem gancho de chegada (`sal_chegou_inteiro`) |
+| R6-06 | Mundo da estrada | feito | etrava-conteudo | junto (D-166); lugares revelados por 2 conversas no Posto (a fonte era de NPC, não do jogador); gancho `cargo.intact` pelo orquestrador |
 | R6-07 | J1–J4 | feito | etrava-conteudo | junto; arcos levantam flags `j1_noite_da_despedida`, `j2_dia_de_mercado`, `j3_obra_no_vau` para as agendas |
 | R6-08 | Vessa | feito | etrava-conteudo | junto; sai no 1º roubo (D-165) |
 | R6-09 | Juna | feito | etrava-conteudo | junto; ramifica por flag de arco (RF-123) |
 | R6-10 | Garran | feito | etrava-conteudo | junto; fato duplicado tirado |
 | R6-11 | Mina | feito | etrava-conteudo | junto; comparar só com `eram_quatro` (RF-123) |
 | R6-13 | Oren | feito | etrava-conteudo | junto; só nós `bv_*` |
-| R6-12 | Belmiro e Rede | em andamento | etrava-conteudo | |
-| R6-14 | Ilda, Teodoro, Quirino | em andamento | etrava-conteudo | |
-| R6-15 | Dalva, Abdon, Silvana | em andamento | etrava-conteudo | |
-| R6-16 | Tisa, Vicente, Rui, Nonô | em andamento | etrava-conteudo | |
+| R6-12 | Belmiro e Rede | feito | etrava-conteudo | junto; denúncia agenda `tisa_voltou` (junção) |
+| R6-14 | Ilda, Teodoro, Quirino | feito | etrava-conteudo | junto; retratos emprestados (D-166) |
+| R6-15 | Dalva, Abdon, Silvana | feito | etrava-conteudo | junto; retratos emprestados (D-166) |
+| R6-16 | Tisa, Vicente, Rui, Nonô | feito | etrava-conteudo | junto; retratos emprestados na junção (D-166) |
+| R6-17 | Caravana, entreposto, trabalhos | em andamento | etrava-conteudo | |
+| R6-18 | Pedra-Mansa reage | em andamento | etrava-conteudo | Avel diz "Caldris" (D-166) |
+| R6-19 | Conversas da cidade | em andamento | etrava-conteudo | |
+| R6-20 | Conversas da estrada | em andamento | etrava-conteudo | |
+| R6-21 | Carta do Cap. I | em andamento | etrava-conteudo | |
+| R6-22 | Balanço da estação | em andamento | etrava-conteudo | |
+| R6-23 | Documentos e itens | em andamento | etrava-conteudo | |
