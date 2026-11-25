@@ -1,0 +1,26 @@
+# O cão de guarda da fundição (R8-03, content/enemies.yaml: cao_guarda). Menor e mais baixo que o
+# lobo (tamanho 0.9, pernas 0.85), mais pesado de peito (volume 1.25), pelo curto escuro de fuligem
+# (rampas escuras, nada do cinza-lobo), coleira de couro com argola de ferro, as duas orelhas inteiras
+# (o Caolho é o rasgado, mais baixo e mais gordo). Usa o rig do lobo (criaturas/lobo.py), com as
+# mesmas animações e direções (papel `lobo`, VT-05).
+tipo: lobo
+id: cao
+manifesto: {id: personagem.cao, papel: lobo}
+pixelorama: true
+quadro: [104, 88]
+ancora: [52, 62]
+direcoes: 8
+tamanho: 0.9
+pernas: 0.85
+volume: 1.25
+coleira: true
+rampas: {pelo: pelo_lobo_dorso, claro: pelo_lobo, dorso: quase_preto}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 9, passada: 1.2}       # trote
+  - {nome: correr, quadros: 8, fps: 13, passada: 2.4}     # galope
+  - {nome: bote, quadros: 6, fps: 12}
+  - {nome: dano, quadros: 3, fps: 10}
+  - {nome: morrer, quadros: 6, fps: 10}
+  - {nome: morto, quadros: 1, fps: 1}
+  - {nome: deitado, quadros: 4, fps: 2}
