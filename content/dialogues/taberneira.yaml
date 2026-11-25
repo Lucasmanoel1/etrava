@@ -10,7 +10,7 @@ start:
     goto: taxa_resmungando
   - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: manda_embora}}, {not: {flag: marta_falou_taxa}}]}
     goto: taxa_embora
-  - when: {all: [{time: {dayMin: 31}}, {knowsPlace: brasa_velha}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {flag: marta_falou_taxa}, {not: {flag: marta_falou_ausencia}}]}
+  - when: {all: [{time: {dayMin: 31}}, {flag: esteve_fora}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {flag: marta_falou_taxa}, {not: {flag: marta_falou_ausencia}}]}
     goto: ausencia
   - {goto: balcao}
 nodes:
