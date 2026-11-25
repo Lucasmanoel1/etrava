@@ -1,0 +1,91 @@
+# P1 — A taxa da estrada em Pedra-Mansa (R6-06, kind: mundo, não major). Capítulo II.
+#
+# Linha do tempo sem o jogador: por volta do dia 38 um cobrador da Rota passa pela vila, e dois dias depois
+# a vila decide. O mais provável é pagar em grão; paga resmungando se Avel já foi embora; manda o cobrador
+# de volta se a divisa de Bento e Gil acabou mal ou se Gil tem boa vontade com quem pergunta.
+# Depois o viajante para de vir por quinze dias.
+#
+# Desfechos (nenhum depende de luta, ET-15):
+#   paga_grao          neutro   a vila paga e acabou (padrão)
+#   paga_resmungando   neutro   paga, mas a vila fala
+#   manda_embora       ambiguo  a vila manda o cobrador de volta
+#
+# Pontos que dependem de outros cartões (listados no relatório): o conjunto de agenda `vila` do Vicente
+# (npcs/vicente.yaml; quando existir, `npcSchedule vicente vila` por um dia entra em `cobrador`) e as reações nas falas de Marta, Gil e Ibbo (R6-18).
+id: p1_taxa
+name: A taxa da estrada
+kind: mundo
+start: dormente
+stages:
+  dormente:
+    chronicle: a estrada do cobre ainda não cobra de ninguém na vila
+    timeout: {after: {days: 38, jitterHours: 12}, to: cobrador}
+
+  cobrador:
+    chronicle: um cobrador da Rota veio à vila dizer o preço da estrada
+    onEnter:
+      - {learn: {who: gil, fact: cobrador_na_vila, certainty: witnessed}}
+      - {learn: {who: taberneira, fact: cobrador_na_vila, version: rumor, certainty: rumor}}
+      - {learn: {who: moleiro, fact: cobrador_na_vila, certainty: witnessed}}
+      - {learn: {who: comerciante_posto, fact: cobrador_na_vila, version: rumor, certainty: rumor}}
+    timeout:
+      after: {days: 2}
+      choose:
+        # a vila brava com a divisa, ou Gil de bom humor com quem pergunta, manda o homem embora
+        - when: {arc: {id: h2_divisa, stage: piorou}}
+          weight: 3
+          to: manda_embora
+        - when: {opinion: {npc: gil, min: 10}}
+          weight: 2
+          to: manda_embora
+        - {weight: 3, to: paga_grao}
+        - {weight: 2, to: paga_resmungando}
+        # sem o ferreiro para fazer o ferro da vila, paga-se com mais queixa
+        - when: {npc: {id: avel, status: departed}}
+          weight: 3
+          to: paga_resmungando
+
+  paga_grao:
+    terminal: true
+    outcome: neutro
+    chronicle: a vila pagou a taxa da estrada em grão e o cobrador seguiu viagem
+    onEnter:
+      - {learn: {who: gil, fact: vila_pagou_grao, certainty: witnessed}}
+      - {learn: {who: moleiro, fact: vila_pagou_grao, certainty: witnessed}}
+      - {learn: {who: taberneira, fact: vila_pagou_grao, certainty: claim}}
+      - {learn: {who: comerciante_posto, fact: vila_pagou_grao, certainty: rumor}}
+      - {npcStatus: {id: viajante, status: away}}
+      - schedule:
+          hours: 360
+          effects:
+            - {npcStatus: {id: viajante, status: present}}
+
+  paga_resmungando:
+    terminal: true
+    outcome: neutro
+    chronicle: a vila pagou a taxa da estrada, resmungando
+    onEnter:
+      - {learn: {who: gil, fact: vila_pagou_resmungando, certainty: witnessed}}
+      - {learn: {who: moleiro, fact: vila_pagou_resmungando, certainty: witnessed}}
+      - {learn: {who: taberneira, fact: vila_pagou_resmungando, certainty: witnessed}}
+      - {learn: {who: comerciante_posto, fact: vila_pagou_resmungando, certainty: rumor}}
+      - {npcStatus: {id: viajante, status: away}}
+      - schedule:
+          hours: 360
+          effects:
+            - {npcStatus: {id: viajante, status: present}}
+
+  manda_embora:
+    terminal: true
+    outcome: ambiguo
+    chronicle: a vila mandou o cobrador da Rota de volta sem nada
+    onEnter:
+      - {learn: {who: gil, fact: vila_mandou_embora, certainty: witnessed}}
+      - {learn: {who: moleiro, fact: vila_mandou_embora, certainty: witnessed}}
+      - {learn: {who: taberneira, fact: vila_mandou_embora, certainty: witnessed}}
+      - {learn: {who: comerciante_posto, fact: vila_mandou_embora, certainty: rumor}}
+      - {npcStatus: {id: viajante, status: away}}
+      - schedule:
+          hours: 360
+          effects:
+            - {npcStatus: {id: viajante, status: present}}

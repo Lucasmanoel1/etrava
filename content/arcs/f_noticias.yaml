@@ -1,0 +1,121 @@
+# F — Notícias de fora do Capítulo II (R6-06, todas kind: mundo, neutro, sem o jogador).
+# Chegam só a quem anda: o viajante, a caravana e o Posto; a rede de rumores faz o resto (ET-08).
+# Nada aqui explica o manto, os queimados ou o diplomata.
+
+# Os lugares da estrada: Ibbo, Vessa e o viajante já sabem deles. Dois fatos de duas pessoas por lugar.
+- id: f0_lugares
+  name: Os lugares da estrada
+  kind: mundo
+  start: abre
+  stages:
+    abre:
+      timeout: {after: {hours: 1}, to: sabido}
+    sabido:
+      terminal: true
+      outcome: neutro
+      onEnter:
+        - {learn: {who: comerciante_posto, fact: brasa_velha_funde_cobre, certainty: claim}}
+        - {learn: {who: viajante, fact: brasa_velha_do_viajante, certainty: claim}}
+        - {learn: {who: vessa, fact: vau_ponte_caida, certainty: witnessed}}
+        - {learn: {who: viajante, fact: vau_do_viajante, certainty: claim}}
+        - {learn: {who: comerciante_posto, fact: estrada_um_dia, certainty: witnessed}}
+        - {learn: {who: vessa, fact: estrada_com_guarda, certainty: witnessed}}
+
+- id: f1_restricao_sal
+  name: O sal que os Cantões seguram
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 34, jitterHours: 24}, to: noticia}
+    noticia:
+      terminal: true
+      outcome: neutro
+      chronicle: uma associação dos Cantões vai limitar o sal de remédio que sai de lá
+      onEnter:
+        - {learn: {who: rede, fact: f1_restricao_sal, version: rede, certainty: witnessed}}
+        - {learn: {who: belmiro, fact: f1_restricao_sal, version: belmiro, certainty: claim}}
+        - {learn: {who: caravaneira, fact: f1_restricao_sal, certainty: witnessed}}
+        - {learn: {who: comerciante_posto, fact: f1_restricao_sal, certainty: claim}}
+
+- id: f2_ferrovia_vau
+  name: As estacas no vau
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 42, jitterHours: 24}, to: noticia}
+    noticia:
+      terminal: true
+      outcome: neutro
+      chronicle: os agrimensores de Caldris fincaram estacas no vau
+      onEnter:
+        - {setFlag: estacas_no_vau}
+        - {learn: {who: agrimensora, fact: f2_ferrovia_vau, version: sena, certainty: witnessed}}
+        - {learn: {who: vessa, fact: f2_ferrovia_vau, certainty: witnessed}}
+        - {learn: {who: caravaneira, fact: f2_ferrovia_vau, certainty: claim}}
+        - {learn: {who: viajante, fact: f2_ferrovia_vau, certainty: rumor}}
+
+- id: f3_manto
+  name: O manto do sacerdote
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 50, jitterHours: 24}, to: noticia}
+    noticia:
+      terminal: true
+      outcome: neutro
+      chronicle: dizem que acharam o manto do sacerdote de Orra, numa estrada onde ele não devia estar
+      onEnter:
+        - {learn: {who: viajante, fact: f3_manto, version: viajante, certainty: rumor}}
+        - {learn: {who: ilda, fact: f3_manto, version: ilda, certainty: rumor}}
+        - {learn: {who: quirino, fact: f3_manto, version: quirino, certainty: rumor}}
+
+# F4 segue o fim da história de Berta no Capítulo I (e4_berta): memorial ou sumiço.
+- id: f4_berta
+  name: Notícia da mulher do incêndio
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout:
+        after: {days: 44, jitterHours: 24}
+        choose:
+          - when: {arc: {id: e4_berta, stage: memorial}}
+            to: memorial_feito
+          - {weight: 1, to: sumiu_de_vez}
+    memorial_feito:
+      terminal: true
+      outcome: neutro
+      chronicle: fizeram o memorial da mulher do incêndio
+      onEnter:
+        - {learn: {who: viajante, fact: berta_memorial_feito, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: berta_memorial_feito, certainty: rumor}}
+        - {learn: {who: viajante, fact: queimados_sem_fogo, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: queimados_sem_fogo, certainty: rumor}}
+    sumiu_de_vez:
+      terminal: true
+      outcome: neutro
+      chronicle: a mulher do incêndio sumiu de vez da cidade
+      onEnter:
+        - {learn: {who: viajante, fact: berta_sumiu_de_vez, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: berta_sumiu_de_vez, certainty: rumor}}
+        - {learn: {who: viajante, fact: queimados_sem_fogo, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: queimados_sem_fogo, certainty: rumor}}
+
+- id: f5_diplomata
+  name: O diplomata do sal
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 55, jitterHours: 24}, to: noticia}
+    noticia:
+      terminal: true
+      outcome: neutro
+      chronicle: um diplomata de Caldris vai negociar o sal e passa pela estrada
+      onEnter:
+        - {learn: {who: viajante, fact: diplomata_vai_negociar, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: diplomata_vai_negociar, certainty: witnessed}}
+        - {learn: {who: comerciante_posto, fact: diplomata_vai_negociar, certainty: claim}}

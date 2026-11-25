@@ -1,0 +1,165 @@
+# R6-06: o mundo da estrada no Capítulo II. Lugares (dois fatos cada), p1_taxa e as notícias de fora F1 a F5.
+# Todos do Capítulo II. Nada aqui diz o que o manto é, por que os vizinhos de Berta se queimaram ou quem
+# pagou a conta de ninguém: V1 só como indício, sem certeza.
+
+# ---------------------------------------------------------------- lugares (known de brasa_velha, vau, estrada)
+- id: brasa_velha_funde_cobre
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, estrada, cobre]
+  versions:
+    - {id: base, text: "A leste, num dia de estrada, fica Brasa-Velha, onde fundem o cobre que passa pelo Posto."}
+
+- id: brasa_velha_do_viajante
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, estrada]
+  versions:
+    - {id: base, text: "O viajante diz que Brasa-Velha tem portão, três fornos e uma cidade que não dorme cedo."}
+
+- id: vau_ponte_caida
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, estrada]
+  versions:
+    - {id: base, text: "No meio da estrada do cobre tem um vau, com a ponte caída e um acampamento ao lado."}
+
+- id: vau_do_viajante
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, estrada]
+  versions:
+    - {id: base, text: "O viajante diz que quem atravessa o vau molha a bota ou paga a quem sabe a passagem."}
+
+- id: estrada_um_dia
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [estrada, cobre]
+  versions:
+    - {id: base, text: "A estrada do cobre leva um dia inteiro a pé, do Posto a Brasa-Velha."}
+
+- id: estrada_com_guarda
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [estrada, cobre]
+  versions:
+    - {id: base, text: "Vessa diz que a estrada do cobre é lenta de noite e que já viu gente largada no mato."}
+
+# ---------------------------------------------------------------- p1_taxa
+- id: cobrador_na_vila
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vila, taxa]
+  versions:
+    - {id: base, text: "Um cobrador da Rota passou pela vila e disse o preço da estrada."}
+    - {id: rumor, text: "Apareceu um homem de fora pedindo grão pela estrada."}
+
+- id: vila_pagou_grao
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vila, taxa]
+  versions:
+    - {id: base, text: "A vila pagou a taxa da estrada em grão e o cobrador foi embora."}
+
+- id: vila_pagou_resmungando
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vila, taxa]
+  versions:
+    - {id: base, text: "A vila pagou a taxa da estrada, mas quem pagou não ficou calado."}
+
+- id: vila_mandou_embora
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [rota, vila, taxa]
+  versions:
+    - {id: base, text: "A vila mandou o cobrador embora de mãos vazias."}
+
+# ---------------------------------------------------------------- F1 a F5
+- id: f1_restricao_sal
+  layer: V0
+  truth: partial
+  spread: wide
+  chapter: cap2
+  tags: [sal, cantoes, caravana]
+  versions:
+    - {id: base, text: "Uma associação dos Cantões vai limitar quanto sal de remédio sai de lá."}
+    - {id: rede, text: "Os Cantões vão limitar o sal de remédio que sai, para proteger o estoque."}
+    - {id: belmiro, text: "Quem tem sal vai guardar sal, e o Cantões deu nome de regra a isso."}
+
+- id: f2_ferrovia_vau
+  layer: V0
+  truth: partial
+  spread: wide
+  chapter: cap2
+  tags: [caldris, ferrovia, vau]
+  versions:
+    - {id: base, text: "Os agrimensores de Caldris puseram estacas no vau, e dizem que a ferrovia pode passar por ali."}
+    - {id: sena, text: "A agrimensora disse que estaca é só marca de medida, e não disse mais nada."}
+
+- id: f3_manto
+  layer: V0
+  truth: unknown
+  spread: wide
+  chapter: cap2
+  tags: [orra, sacerdote]
+  versions:
+    - {id: viajante, text: "Dizem que acharam o manto do sacerdote de Orra, numa estrada onde ele não devia estar."}
+    - {id: ilda, text: "Ouvi que o manto do sacerdote apareceu dobrado, limpo, no meio de uma estrada de carroça."}
+    - {id: quirino, text: "Quem me contou jura que o manto do sacerdote foi achado já cortado, e que ninguém quis tocar."}
+
+- id: berta_memorial_feito
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [berta, incendio]
+  versions:
+    - {id: base, text: "Fizeram o memorial da mulher do incêndio, e quem passa deixa uma pedra."}
+
+- id: berta_sumiu_de_vez
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [berta, incendio]
+  versions:
+    - {id: base, text: "A mulher do incêndio largou a casa e ninguém soube dizer para onde foi."}
+
+- id: queimados_sem_fogo
+  layer: V1
+  truth: unknown
+  spread: wide
+  chapter: cap2
+  tags: [berta, incendio, custo]
+  versions:
+    - {id: base, text: "Em mais de um lugar, gente que nunca chegou perto do fogo apareceu queimada, e ninguém sabe dizer por quê."}
+
+- id: diplomata_vai_negociar
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [caldris, sal, diplomata]
+  versions:
+    - {id: base, text: "Caldris mandou um diplomata para negociar o sal, e ele passa pela estrada."}
