@@ -4,6 +4,7 @@ name: Rui
 layer: B
 sprite: personagem.rui
 dialogue: rui
+portrait: retrato.tobias   # provisório (D-166): camada B sem retrato próprio até o cartão de retratos
 faction: rota
 opinion: 0
 about: "Cobrador da Rota. Manda dinheiro para casa."

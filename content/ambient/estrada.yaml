@@ -73,3 +73,26 @@
     - {speaker: viajante, text: "Para onde tiver água e carvão."}
     - {speaker: comerciante_posto, text: "Eu tenho água. Carvão eu arrumo."}
   facts: [ferrovia_aprovada]
+
+# R6 (junção): as duas fontes dos lugares da estrada do cobre (Brasa-Velha, o vau, a estrada).
+- id: cobre_para_leste
+  participants: [viajante, comerciante_posto]
+  when: {time: {hourFrom: 12, hourTo: 13}}
+  cooldownHours: 48
+  lines:
+    - {speaker: viajante, text: "Tem cobre de Brasa-Velha na banca?"}
+    - {speaker: comerciante_posto, text: "Tinha. É um dia de estrada para leste, e ainda querem que chegue barato."}
+    - {speaker: viajante, text: "Com a ponte do vau no chão, chega molhado."}
+    - {speaker: comerciante_posto, text: "Molhado eu vendo igual."}
+  facts: [brasa_velha_funde_cobre, estrada_um_dia, vau_ponte_caida]
+
+- id: a_ponte_que_caiu
+  participants: [vessa, comerciante_posto]
+  when: {time: {hourFrom: 18, hourTo: 20}}
+  cooldownHours: 72
+  lines:
+    - {speaker: comerciante_posto, text: "Os de Brasa-Velha passaram cedo. Sem cobre."}
+    - {speaker: vessa, text: "Voltaram do vau. Sem ponte, carroça não passa."}
+    - {speaker: comerciante_posto, text: "Um dia de estrada para nada."}
+    - {speaker: vessa, text: "Para nada, não. O pedágio eles pagaram."}
+  facts: [brasa_velha_funde_cobre, estrada_um_dia, vau_ponte_caida]

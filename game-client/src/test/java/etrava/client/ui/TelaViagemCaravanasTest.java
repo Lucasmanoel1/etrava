@@ -21,6 +21,7 @@ class TelaViagemCaravanasTest {
 
     private static ContentDb conteudoComCaravana(int primeiroDia, int hora) {
         ContentDb db = ContentDb.load(CONTENT);
+        db.caravans().clear(); // só a caravana de teste (a do sal, R6-06, sai do Posto)
         db.caravans().put("c_teste", new CaravanDef("c_teste", "Caravana do sal", "x", "r", List.of("pedra_mansa", "posto_encruzilhada"),
                 new CaravanDef.Cycle(primeiroDia, hora, 6), List.of(), 0, List.of(), null, new CaravanDef.Join(5, null)));
         return db;

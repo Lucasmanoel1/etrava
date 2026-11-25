@@ -6,6 +6,7 @@ name: Tisa
 layer: B
 sprite: personagem.tisa
 dialogue: tisa
+portrait: retrato.aldea   # provisório (D-166): camada B sem retrato próprio até o cartão de retratos
 faction: brasa_velha
 opinion: 0
 about: "Carregadora. Não diz nome de ninguém."

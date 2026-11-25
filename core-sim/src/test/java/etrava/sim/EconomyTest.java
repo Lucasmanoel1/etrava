@@ -79,8 +79,8 @@ class EconomyTest {
     @Test
     void conteudoDoM5CarregaEValida() {
         assertTrue(content.items().size() >= 25);
-        assertEquals(2, content.merchants().size());
-        assertEquals(6, content.jobs().size());
+        assertTrue(content.merchants().size() >= 2, "mercadores: " + content.merchants().size()); // a 0.2 acrescenta os de Brasa-Velha
+        assertTrue(content.jobs().size() >= 6, "trabalhos: " + content.jobs().size()); // a 0.2 acrescenta os de Brasa-Velha
         assertEquals(6, content.skills().list().size());
         assertEquals("pedra_mansa", content.origin().id());
         assertTrue(ContentValidator.validate(content).isEmpty(), ContentValidator.validate(content).toString());

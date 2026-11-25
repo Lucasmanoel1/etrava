@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 2, 30 dias
-hash: 9697ad1e78f88c94eba9372f3f254fa1fb21f0cd03202cec69c8998c0e5ebfa7
+hash: 75cd8ff49cf8b7d0c86e523241c5312c5548722e5856f6a34297db61dca58bf7
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -9,6 +9,12 @@ arco b1_rota: dormente d1 06:00 (em andamento)
 arco b2_carroca: antes d1 06:00 (em andamento)
 arco j5_caolho: dormente d1 06:00 (em andamento)
 arco b3_sal: dormente d1 06:00 (em andamento)
+arco f0_lugares: abre d1 06:00 → sabido d1 07:00 → desfecho neutro
+arco f1_restricao_sal: dormente d1 06:00 (em andamento)
+arco f2_ferrovia_vau: dormente d1 06:00 (em andamento)
+arco f3_manto: dormente d1 06:00 (em andamento)
+arco f4_berta: dormente d1 06:00 (em andamento)
+arco f5_diplomata: dormente d1 06:00 (em andamento)
 arco h1_frutas: sumindo d1 06:00 → celi_descobre d9 08:00 → desfecho leve
 arco h2_divisa: disputa d1 06:00 → demarcada d9 17:00 → firmino_resolve d12 19:00 → desfecho leve
 arco h3_apostas: rotina d1 06:00 → briga d16 20:00 → as_pazes d18 21:00 → desfecho leve
@@ -24,6 +30,7 @@ arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 22:00 → desfecho neutr
 arco e4_berta: antes d1 06:00 → milagre d7 04:00 → vizinhos d17 14:00 → memorial d26 16:00 → desfecho neutro
 arco e5_estrada: boato d1 06:00 → cobranca d14 11:00 → desfecho neutro
 arco estudioso: longe d1 06:00 → outro_caminho d9 19:00 → desfecho neutro
+arco p1_taxa: dormente d1 06:00 (em andamento)
 arco v1_vessa: posto d1 06:00 (em andamento)
 cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
 cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
@@ -33,59 +40,230 @@ cronica: d1 06:00 [arco] A divisa: Bento e Gil discutem por uma faixa de terra e
 cronica: d1 06:00 [arco] Os apostadores da taverna: Lauro e Ciro jogam dados na taverna toda noite
 cronica: d1 06:00 [arco] O trabalho no Posto: Ibbo, do Posto, procura braço para carga e vigia
 cronica: d1 06:00 [arco] A festa da colheita: o trigo está quase todo no celeiro
+cronica: d1 07:00 [arco] Os lugares da estrada: sabido [desfecho neutro]
 cronica: d2 08:00 [arco] A comitiva e o segredo de Avel: um homem de fora chegou ao vilarejo perguntando por gente de Mir
 cronica: d2 08:00 [npc] Oren, o homem de fora: present
 cronica: d2 18:00 [arco] Nalia e a árvore: Nalia fez a árvore brotar de novo
 cronica: d2 18:00 [prop] arvore_nalia agora está: viva
+cronica: d3 06:00 [npc] A caravaneira: away
+cronica: d3 06:00 [npc] O carroceiro: away
 cronica: d3 11:00 [arco] O preço do sal medicinal: o preço do sal medicinal subiu [desfecho neutro]
 cronica: d3 11:00 [preco] preço de 'sal' agora ×1.50
+cronica: d3 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d3 18:00 [npc] A caravaneira: present
+cronica: d3 18:00 [npc] O carroceiro: present
+cronica: d4 02:00 [npc] A caravaneira: away
+cronica: d4 02:00 [npc] O carroceiro: away
+cronica: d4 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d4 14:00 [npc] A caravaneira: present
+cronica: d4 14:00 [npc] O carroceiro: present
+cronica: d4 22:00 [npc] A caravaneira: away
+cronica: d4 22:00 [npc] O carroceiro: away
 cronica: d5 06:00 [arco] Nalia e a árvore: Nalia deixou de dormir
+cronica: d5 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d5 10:00 [npc] A caravaneira: present
+cronica: d5 10:00 [npc] O carroceiro: present
+cronica: d5 18:00 [npc] A caravaneira: away
+cronica: d5 18:00 [npc] O carroceiro: away
+cronica: d6 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d6 06:00 [npc] A caravaneira: present
+cronica: d6 06:00 [npc] O carroceiro: present
+cronica: d6 14:00 [npc] A caravaneira: away
+cronica: d6 14:00 [npc] O carroceiro: away
 cronica: d6 23:00 [arco] A ferrovia de Caldris: Caldris aprovou os primeiros projetos da ferrovia [desfecho neutro]
+cronica: d7 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d7 02:00 [npc] A caravaneira: present
+cronica: d7 02:00 [npc] O carroceiro: present
 cronica: d7 04:00 [arco] A mulher que atravessou o incêndio: chega a história da mulher que atravessou o incêndio
+cronica: d7 10:00 [npc] A caravaneira: away
+cronica: d7 10:00 [npc] O carroceiro: away
+cronica: d7 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d7 22:00 [npc] A caravaneira: present
+cronica: d7 22:00 [npc] O carroceiro: present
+cronica: d8 06:00 [npc] A caravaneira: away
+cronica: d8 06:00 [npc] O carroceiro: away
 cronica: d8 12:00 [arco] Nalia e a árvore: Nalia ouve vozes à noite, perto da árvore
 cronica: d8 17:00 [arco] A comitiva e o segredo de Avel: chegou a comitiva de Caldris, para medir as terras e atualizar os registros
 cronica: d8 17:00 [npc] Aurel Dask, registrador: present
 cronica: d8 17:00 [npc] Sena, agrimensora: present
 cronica: d8 17:00 [prop] tenda_comitiva agora está: montada
+cronica: d8 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d8 18:00 [npc] A caravaneira: present
+cronica: d8 18:00 [npc] O carroceiro: present
+cronica: d9 02:00 [npc] A caravaneira: away
+cronica: d9 02:00 [npc] O carroceiro: away
 cronica: d9 08:00 [arco] O ladrão de frutas: Celi pegou Pipo no flagra dando maçã a um cachorro manco; o cachorro agora dorme na porta dela [desfecho leve]
+cronica: d9 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d9 14:00 [npc] A caravaneira: present
+cronica: d9 14:00 [npc] O carroceiro: present
 cronica: d9 17:00 [prop] estacas_divisa agora está: fincada
 cronica: d9 17:00 [arco] A divisa: as estacas de Caldris passaram pela divisa e deram a faixa a Gil
 cronica: d9 19:00 [arco] O estudioso de passagem: o estudioso tomou outro caminho e não passou pela região [desfecho neutro]
+cronica: d9 22:00 [npc] A caravaneira: away
+cronica: d9 22:00 [npc] O carroceiro: away
 cronica: d10 05:00 [arco] A festa da colheita: Marta anunciou a festa da colheita para a noite seguinte
+cronica: d10 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d10 10:00 [npc] A caravaneira: present
+cronica: d10 10:00 [npc] O carroceiro: present
 cronica: d10 14:00 [arco] A estrutura enterrada: a terra cedeu no campo de Bento; lá embaixo há pedra trabalhada
 cronica: d10 14:00 [prop] buraco_campo agora está: aberto
+cronica: d10 18:00 [npc] A caravaneira: away
+cronica: d10 18:00 [npc] O carroceiro: away
 cronica: d11 05:00 [arco] A festa da colheita: o vilarejo arruma a praça para a festa
+cronica: d11 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d11 06:00 [npc] A caravaneira: present
+cronica: d11 06:00 [npc] O carroceiro: present
+cronica: d11 14:00 [npc] A caravaneira: away
+cronica: d11 14:00 [npc] O carroceiro: away
 cronica: d11 18:00 [arco] A festa da colheita: a festa da colheita na praça, com música, sopa de graça e Lauro dançando mal
 cronica: d11 21:00 [arco] Nalia e a árvore: a família procurou a curandeira; o ferreiro quer cortar a árvore; Nalia se recusa
 cronica: d12 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
+cronica: d12 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d12 02:00 [npc] A caravaneira: present
+cronica: d12 02:00 [npc] O carroceiro: present
+cronica: d12 10:00 [npc] A caravaneira: away
+cronica: d12 10:00 [npc] O carroceiro: away
 cronica: d12 19:00 [arco] A divisa: Firmino levou o livro de enterros à divisa; Bento e Gil leram, resmungaram e deixaram a faixa como caminho [desfecho leve]
 cronica: d12 19:00 [prop] estacas_divisa agora está: arrancada
+cronica: d12 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d12 22:00 [npc] A caravaneira: present
+cronica: d12 22:00 [npc] O carroceiro: present
+cronica: d13 06:00 [npc] A caravaneira: away
+cronica: d13 06:00 [npc] O carroceiro: away
 cronica: d13 11:00 [arco] A moeda de Caldris: uma moeda de Caldris apareceu no troco do Cadinho
+cronica: d13 18:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
+cronica: d13 18:00 [npc] A caravaneira: present
+cronica: d13 18:00 [npc] O carroceiro: present
+cronica: d14 02:00 [npc] A caravaneira: away
+cronica: d14 02:00 [npc] O carroceiro: away
 cronica: d14 11:00 [arco] O homem que cobra pela estrada: alguém passou a cobrar pela segurança da estrada [desfecho neutro]
+cronica: d14 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d14 14:00 [npc] A caravaneira: present
+cronica: d14 14:00 [npc] O carroceiro: present
+cronica: d14 22:00 [npc] A caravaneira: away
+cronica: d14 22:00 [npc] O carroceiro: away
+cronica: d15 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d15 10:00 [npc] A caravaneira: present
+cronica: d15 10:00 [npc] O carroceiro: present
 cronica: d15 17:00 [prop] estacas_cemiterio agora está: fincada
+cronica: d15 18:00 [npc] A caravaneira: away
+cronica: d15 18:00 [npc] O carroceiro: away
+cronica: d16 06:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
+cronica: d16 06:00 [npc] A caravaneira: present
+cronica: d16 06:00 [npc] O carroceiro: present
+cronica: d16 14:00 [npc] A caravaneira: away
+cronica: d16 14:00 [npc] O carroceiro: away
 cronica: d16 20:00 [arco] Os apostadores da taverna: Ciro virou a mesa da taverna e chamou Lauro de ladrão; Marta pôs os dois para fora
+cronica: d17 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d17 02:00 [npc] A caravaneira: present
+cronica: d17 02:00 [npc] O carroceiro: present
+cronica: d17 10:00 [npc] A caravaneira: away
+cronica: d17 10:00 [npc] O carroceiro: away
 cronica: d17 14:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
+cronica: d17 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d17 22:00 [npc] A caravaneira: present
+cronica: d17 22:00 [npc] O carroceiro: present
+cronica: d18 06:00 [npc] A caravaneira: away
+cronica: d18 06:00 [npc] O carroceiro: away
 cronica: d18 18:00 [arco] A estrutura enterrada: o registrador de Caldris anotou o achado e mandou tapar o buraco; o relatório seguiu para o norte [desfecho ambiguo]
 cronica: d18 18:00 [prop] buraco_campo agora está: tapado
+cronica: d18 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d18 18:00 [npc] A caravaneira: present
+cronica: d18 18:00 [npc] O carroceiro: present
 cronica: d18 21:00 [arco] Os apostadores da taverna: Lauro e Ciro voltaram a jogar dois dias depois, como se nada fosse [desfecho leve]
+cronica: d19 02:00 [npc] A caravaneira: away
+cronica: d19 02:00 [npc] O carroceiro: away
 cronica: d19 04:00 [arco] A comitiva e o segredo de Avel: Avel recebeu uma carta pela estrada e queimou o envelope na lareira
 cronica: d19 13:00 [arco] O trabalho no Posto: Vessa achou rastros de gente acampada na curva da estrada
+cronica: d19 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d19 14:00 [npc] A caravaneira: present
+cronica: d19 14:00 [npc] O carroceiro: present
 cronica: d19 21:00 [arco] O trabalho no Posto: saqueadores vieram ao Posto de noite
+cronica: d19 22:00 [npc] A caravaneira: away
+cronica: d19 22:00 [npc] O carroceiro: away
 cronica: d19 23:00 [arco] O trabalho no Posto: os saqueadores levaram dois fardos de sal do Posto; Vessa ficou com um corte no braço [desfecho ambiguo]
 cronica: d20 06:00 [arco] A comitiva e o segredo de Avel: o homem de fora achou Avel; conversaram a noite inteira na oficina, e de manhã ele foi embora [desfecho ambiguo]
+cronica: d20 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d20 10:00 [npc] A caravaneira: present
+cronica: d20 10:00 [npc] O carroceiro: present
 cronica: d20 16:00 [npc] Oren, o homem de fora: departed
+cronica: d20 18:00 [npc] A caravaneira: away
+cronica: d20 18:00 [npc] O carroceiro: away
 cronica: d20 22:00 [arco] O sacerdote de Orra: um sacerdote importante de Orra desapareceu em viagem [desfecho neutro]
+cronica: d21 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d21 06:00 [npc] A caravaneira: present
+cronica: d21 06:00 [npc] O carroceiro: present
 cronica: d21 13:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
+cronica: d21 14:00 [npc] A caravaneira: away
+cronica: d21 14:00 [npc] O carroceiro: away
+cronica: d22 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d22 02:00 [npc] A caravaneira: present
+cronica: d22 02:00 [npc] O carroceiro: present
 cronica: d22 04:00 [npc] Aurel Dask, registrador: departed
 cronica: d22 04:00 [npc] Sena, agrimensora: departed
 cronica: d22 04:00 [prop] tenda_comitiva agora está: ausente
+cronica: d22 10:00 [npc] A caravaneira: away
+cronica: d22 10:00 [npc] O carroceiro: away
+cronica: d22 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d22 22:00 [npc] A caravaneira: present
+cronica: d22 22:00 [npc] O carroceiro: present
 cronica: d23 01:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
+cronica: d23 06:00 [npc] A caravaneira: away
+cronica: d23 06:00 [npc] O carroceiro: away
 cronica: d23 18:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
+cronica: d23 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d23 18:00 [npc] A caravaneira: present
+cronica: d23 18:00 [npc] O carroceiro: present
 cronica: d24 00:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d24 00:00 [prop] arvore_nalia agora está: cortada
+cronica: d24 02:00 [npc] A caravaneira: away
+cronica: d24 02:00 [npc] O carroceiro: away
+cronica: d24 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d24 14:00 [npc] A caravaneira: present
+cronica: d24 14:00 [npc] O carroceiro: present
+cronica: d24 22:00 [npc] A caravaneira: away
+cronica: d24 22:00 [npc] O carroceiro: away
+cronica: d25 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d25 10:00 [npc] A caravaneira: present
+cronica: d25 10:00 [npc] O carroceiro: present
+cronica: d25 18:00 [npc] A caravaneira: away
+cronica: d25 18:00 [npc] O carroceiro: away
 cronica: d26 01:00 [arco] A moeda de Caldris: Brasa-Velha combinou de não pegar a moeda de Caldris, e a moeda voltou para a estrada [desfecho neutro]
+cronica: d26 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d26 06:00 [npc] A caravaneira: present
+cronica: d26 06:00 [npc] O carroceiro: present
+cronica: d26 14:00 [npc] A caravaneira: away
+cronica: d26 14:00 [npc] O carroceiro: away
 cronica: d26 16:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
+cronica: d27 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d27 02:00 [npc] A caravaneira: present
+cronica: d27 02:00 [npc] O carroceiro: present
+cronica: d27 10:00 [npc] A caravaneira: away
+cronica: d27 10:00 [npc] O carroceiro: away
+cronica: d27 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d27 22:00 [npc] A caravaneira: present
+cronica: d27 22:00 [npc] O carroceiro: present
+cronica: d28 06:00 [npc] A caravaneira: away
+cronica: d28 06:00 [npc] O carroceiro: away
+cronica: d28 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d28 18:00 [npc] A caravaneira: present
+cronica: d28 18:00 [npc] O carroceiro: present
+cronica: d29 02:00 [npc] A caravaneira: away
+cronica: d29 02:00 [npc] O carroceiro: away
 cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
 cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]
+cronica: d29 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d29 14:00 [npc] A caravaneira: present
+cronica: d29 14:00 [npc] O carroceiro: present
+cronica: d29 22:00 [npc] A caravaneira: away
+cronica: d29 22:00 [npc] O carroceiro: away
 cronica: d29 23:00 [arco] A ponte do vau: cada parte do vau trouxe a sua medida, e a ponte fechou no meio
+cronica: d30 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d30 10:00 [npc] A caravaneira: present
+cronica: d30 10:00 [npc] O carroceiro: present
+cronica: d30 18:00 [npc] A caravaneira: away
+cronica: d30 18:00 [npc] O carroceiro: away
 cronica: d31 00:00 [capitulo] Fim do Capítulo I
+cronica: d31 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d31 06:00 [npc] A caravaneira: present
+cronica: d31 06:00 [npc] O carroceiro: present

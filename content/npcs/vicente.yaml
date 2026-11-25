@@ -4,6 +4,7 @@ name: Vicente
 layer: B
 sprite: personagem.vicente
 dialogue: vicente
+portrait: retrato.aprendiz   # provisório (D-166): camada B sem retrato próprio até o cartão de retratos
 faction: rota
 opinion: 0
 about: "Cobrador da Rota. Gosta do serviço."

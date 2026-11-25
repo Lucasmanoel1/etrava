@@ -18,7 +18,6 @@ kind: mundo
 start: dormente
 stages:
   dormente:
-    chronicle: a estrada do cobre ainda não cobra de ninguém na vila
     timeout: {after: {days: 38, jitterHours: 12}, to: cobrador}
 
   cobrador:

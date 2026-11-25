@@ -35,7 +35,7 @@ nodes:
           - {setFlag: denunciou_tisa}
           - {opinion: {npc: npc, add: 6}}
           - {npcStatus: {id: tisa, status: away}}
-          - {schedule: {hours: 240, effects: [{npcStatus: {id: tisa, status: present}}]}}
+          - {schedule: {hours: 240, effects: [{npcStatus: {id: tisa, status: present}}, {setFlag: tisa_voltou}]}}
         goto: anotado
       - {text: "Esquece. Foi só conversa."}
   anotado:

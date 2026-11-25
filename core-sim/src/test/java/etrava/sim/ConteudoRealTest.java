@@ -36,14 +36,14 @@ class ConteudoRealTest {
     @Test
     void mundoDeHoje() {
         assertEquals(List.of("ferrugem_interior"), List.copyOf(content.regions().keySet()));
-        // R5-14: a estrada do cobre (dois trechos e o vau) e Brasa-Velha, todos de console por ora
+        // R5-14: a estrada do cobre (dois trechos e o vau) e Brasa-Velha; R6-06: cada um com dois fatos que o revelam
         assertEquals(java.util.Set.of("pedra_mansa", "posto_encruzilhada", "estrada_do_cobre", "vau_do_cobre", "brasa_velha"),
                 java.util.Set.copyOf(content.locations().keySet()));
         for (LocationDef l : content.locations().values()) {
-            if (java.util.Set.of("estrada_do_cobre", "vau_do_cobre", "brasa_velha").contains(l.id())) { // desconhecido até o console `viajar` revelar
+            if (java.util.Set.of("estrada_do_cobre", "vau_do_cobre", "brasa_velha").contains(l.id())) { // desconhecido até o jogador ouvir falar
                 assertFalse(l.start(), l.id());
-                assertTrue(l.knownFacts().isEmpty(), l.id());
-                assertTrue(l.debug(), l.id());
+                assertEquals(2, l.knownFacts().size(), l.id());
+                assertFalse(l.debug(), l.id());
                 continue;
             }
             assertTrue(l.start(), l.id());

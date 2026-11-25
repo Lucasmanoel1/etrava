@@ -113,9 +113,26 @@ public final class WorkerPolicy {
         WorldView v = sim.view();
         if (area == null || area.equals(v.areaId())) return area != null;
         if (npc != null && !area.equals(v.npcArea(npc))) return false; // quem dá o serviço não está lá
+        if (!atalho(area, v.areaId())) return false; // lugar de fora da partida: só viajando
         sim.submit(new Command.EnterArea(area, null));
         sim.step();
         return area.equals(sim.view().areaId());
+    }
+
+    /**
+     * O atalho vale dentro do lugar atual e entre os lugares de partida (a vila e o Posto, como no MVP);
+     * lugar de fora (Brasa-Velha, a estrada do cobre) só se alcança viajando.
+     */
+    private boolean atalho(String destino, String daqui) {
+        String l = lugar(destino);
+        if (java.util.Objects.equals(l, lugar(daqui))) return true;
+        var def = l == null ? null : content.locations().get(l);
+        return def == null || def.start();
+    }
+
+    private String lugar(String area) {
+        ContentDb.AreaEntry e = area == null ? null : content.areaEntry(area);
+        return e == null ? null : e.location();
     }
 
     private boolean shopOpen() {

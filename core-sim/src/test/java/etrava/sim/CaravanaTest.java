@@ -126,7 +126,7 @@ class CaravanaTest {
     @Test
     void vocabularioCarregaSemProblemasNovos() {
         assertEquals(real.problems(), mundo.problems());
-        assertTrue(real.caravans().isEmpty(), "o content/ real não tem caravana");
+        assertEquals(java.util.Set.of("caravana_sal"), real.caravans().keySet(), "R6-06: o content/ real tem só a caravana do sal");
         assertEquals(0.0, real.economy().k("sal"), "sem economy.yaml, k = 0");
         CaravanDef c = mundo.caravans().get(C);
         assertNotNull(c);
@@ -147,12 +147,12 @@ class CaravanaTest {
     }
 
     @Test
-    void semCaravanaNoConteudoNadaMuda() {
+    void caravanaDoSalNaoMexeNaComarca() {
+        // R6-06: a caravana do sal anda desde o dia 3 (Cap. II em paralelo, D-165); Pedra-Mansa não sente preço por lugar
         Simulation sim = Simulation.newGame(real, 3, null, Simulation.PACE_NORMAL);
         sim.fastForward(3 * sim.stateWorld().clock.ticksPerDay());
-        assertTrue(sim.stateWorld().caravans.isEmpty());
-        assertTrue(sim.stateWorld().priceModsLugar.isEmpty());
-        assertTrue(sim.view().chronicle().stream().noneMatch(c -> c.type().equals("caravana")));
+        assertEquals(java.util.Set.of("caravana_sal"), sim.stateWorld().caravans.keySet());
+        assertFalse(sim.stateWorld().priceModsLugar.containsKey("pedra_mansa"), "" + sim.stateWorld().priceModsLugar);
     }
 
     @Test

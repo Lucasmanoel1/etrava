@@ -473,7 +473,7 @@ class ArcsTest {
     @Test
     void conteudoDosArcosCarregaEPassaNoValidador() {
         assertEquals(List.of(), ContentValidator.validate(content));
-        assertEquals(19, content.arcs().size());
+        assertEquals(32, content.arcs().size()); // 19 do Cap. I e da 0.2 até o R5, 13 do R6
         ArcDef a1 = content.arcs().get(A1);
         assertTrue(a1.major());
         assertEquals("Nalia e a árvore", a1.displayName());

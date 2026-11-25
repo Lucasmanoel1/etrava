@@ -4,6 +4,7 @@ name: Nonô
 layer: B
 sprite: personagem.nono
 dialogue: nono
+portrait: retrato.pipo   # provisório (D-166): camada B sem retrato próprio até o cartão de retratos
 faction: brasa_velha
 opinion: 5
 about: "Menino do forno. Cuida do Caolho. Pergunta tudo."

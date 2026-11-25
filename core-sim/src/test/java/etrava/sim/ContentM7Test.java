@@ -49,7 +49,7 @@ class ContentM7Test {
         assertTrue(items("consumivel") >= 10, "consumíveis");
         assertTrue(items("material", "mercadoria") >= 10, "materiais e mercadorias");
         assertTrue(items("documento", "especial") >= 10, "documentos e especiais");
-        assertEquals(2, content.merchants().size());
+        assertTrue(content.merchants().size() >= 2, "mercadores: " + content.merchants().size()); // a 0.2 acrescenta os de Brasa-Velha
         assertTrue(content.jobs().size() >= 3);
         assertTrue(content.enemies().size() >= 3);
         assertTrue(content.epilogue().fragments().size() >= 15, "fragmentos de epílogo");

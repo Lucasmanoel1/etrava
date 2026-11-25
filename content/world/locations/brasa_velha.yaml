@@ -1,8 +1,7 @@
-# PROVISÓRIO R2-06: o lugar de Brasa-Velha para a fatia (known: debug, D-153).
-# `known: debug` até o conteúdo dar ao jogador dois fatos que o revelem (regra das duas fontes); a região e a posição também são provisórias.
+# PROVISÓRIO R2-06: o lugar de Brasa-Velha para a fatia.
 - id: brasa_velha
   name: Brasa-Velha
   region: ferrugem_interior
   mapPos: [0.83, 0.21]
   comarca: pedra_mansa
-  known: debug   # só o console revela
+  known: [brasa_velha_funde_cobre, brasa_velha_do_viajante]   # R6-06: duas fontes (facts/mundo_cap2.yaml)
