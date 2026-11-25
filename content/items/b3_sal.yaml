@@ -1,0 +1,27 @@
+# B3 — O sal que falta (R6-05): o saco sem selo e o que o prático faz com sal. `sal_medicinal` já existe em items.yaml.
+
+- id: saco_sal
+  name: Saco de sal sem selo
+  description: "Pano grosso, amarrado com barbante. Onde devia estar o selo do entreposto, só um fio solto."
+  category: mercadoria
+  tags: [sal]
+  weight: 1.5
+  value: 14
+
+- id: unguento_queimadura
+  name: Unguento de queimadura
+  description: "Pasta de sal e gordura, feita pelo prático. Fria na pele, quente no bolso de quem paga."
+  category: consumivel
+  tags: [sal, remedio]
+  weight: 0.2
+  value: 16
+  stats: {cura: 30}
+
+- id: atadura
+  name: Atadura
+  description: "Pano fervido e enrolado. O prático cobra pelo pano e pela fervura."
+  category: consumivel
+  tags: [remedio]
+  weight: 0.1
+  value: 4
+  stats: {cura: 8}

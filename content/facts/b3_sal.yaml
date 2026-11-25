@@ -1,0 +1,150 @@
+# Fatos de B3 (o sal que falta) — R6-05. Todos do Capítulo II, camada V0: nada aqui é do enredo grande.
+# Ramil só aparece pelo nome, dito por Rede, que não gosta dele; nenhuma versão diz quem é.
+
+- id: pote_baixo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, belmiro, brasa_velha]
+  versions:
+    - {id: base, text: "O pote de sal do prático chegou ao fundo."}
+    - {id: ilda, text: "Ilda diz que o prático anda pedindo sal emprestado a quem cozinha."}
+    - {id: rede, text: "Rede diz que o sal não falta no entreposto por culpa dela: é a estrada."}
+
+- id: sal_cura_queimadura
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, belmiro]
+  versions:
+    - {id: base, text: "Belmiro trata queimadura com sal em pasta, e sem sal a pasta não sai."}
+
+- id: dalva_queimou_braco
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, dalva, forno]
+  versions:
+    - {id: base, text: "Dalva queimou o braço no fole e foi para a cama do prático."}
+    - {id: outro, text: "Um rapaz do segundo turno queimou o braço no fole e foi para a cama do prático."}
+
+- id: entreposto_sem_sal
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, rede, entreposto]
+  versions:
+    - {id: base, text: "O entreposto está sem sal, e Rede jura que já pediu."}
+
+- id: sal_de_um_amigo
+  layer: V0
+  truth: partial
+  spread: local
+  chapter: cap2
+  tags: [sal, tisa]
+  versions:
+    - {id: base, text: "Tisa tem sal e diz que é de um amigo."}
+
+- id: tisa_vende_sem_selo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, tisa, entreposto]
+  versions:
+    - {id: base, text: "O sal de Tisa não tem o selo do entreposto."}
+
+- id: sal_chegou_a_tempo
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [sal, caravana, brasa_velha]
+  versions:
+    - {id: base, text: "Chegou sal a Brasa-Velha antes que o prático raspasse o pote de vez."}
+
+- id: ramil_nome_dito
+  layer: V0
+  truth: unknown
+  spread: local
+  chapter: cap2
+  tags: [sal, rede]
+  versions:
+    - {id: rede, text: "Rede diz que o sal sem selo veio das mãos de um tal Ramil, e diz o nome como quem cospe."}
+    - {id: rumor, text: "Dizem que o sal veio de alguém chamado Ramil."}
+
+- id: saran_cortou_credito
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, rede, entreposto]
+  versions:
+    - {id: base, text: "Rede cortou o crédito de quem comprou o sal sem selo."}
+
+- id: sal_sem_selo_serviu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, tisa, belmiro]
+  versions:
+    - {id: base, text: "O sal sem selo serviu para a pasta de Belmiro, e ninguém perguntou de onde veio."}
+
+- id: sal_racionado
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, belmiro]
+  versions:
+    - {id: base, text: "Belmiro repartiu o sal pela colher e disse que quem aguenta, aguenta."}
+
+- id: crianca_febre_sem_sal
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, belmiro, brasa_velha]
+  versions:
+    - {id: base, text: "O menino da casa doze está com febre, e o prático não tem sal para fazer a pasta."}
+
+- id: braco_perdido
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [sal, dalva, belmiro]
+  versions:
+    - {id: base, text: "Belmiro cortou o braço queimado, porque o sal não chegou."}
+
+- id: jogador_deu_sal_a_belmiro
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, belmiro]
+  versions:
+    - {id: base, text: "O aprendiz trouxe sal para o prático, e o prático reclamou do preço mesmo assim."}
+
+- id: sal_cobra_pela_distancia
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [sal, estrada]
+  versions:
+    - {id: base, text: "O sal vem de longe e a estrada cobra o peso dele duas vezes."}
+
+- id: belmiro_cobra_do_bolso
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [belmiro, brasa_velha]
+  versions:
+    - {id: base, text: "Belmiro trata de graça quem não tem e cobra em dobro de quem tem, e jura que a conta fecha."}
