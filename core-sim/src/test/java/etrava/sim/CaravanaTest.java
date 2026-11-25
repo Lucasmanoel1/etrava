@@ -139,11 +139,12 @@ class CaravanaTest {
         MerchantDef m = mundo.merchants().get("zz_abastecido");
         assertFalse(m.local());
         assertEquals(C, m.caravan());
-        assertTrue(real.merchants().values().stream().allMatch(MerchantDef::local), "supply ausente = local");
+        assertTrue(real.merchants().values().stream().filter(x -> !x.id().equals("entreposto")).allMatch(MerchantDef::local), "supply ausente = local");
+        assertEquals("caravana_sal", real.merchants().get("entreposto").caravan(), "R6-17: o entreposto é abastecido pela caravana do sal");
         JobDef j = mundo.jobs().get("zz_guarda");
         assertTrue(j.porTrecho());
         assertTrue(j.wellFormed());
-        assertFalse(real.jobs().values().stream().anyMatch(JobDef::porTrecho));
+        assertEquals(java.util.Set.of("guarda_caravana"), real.jobs().values().stream().filter(JobDef::porTrecho).map(JobDef::id).collect(java.util.stream.Collectors.toSet()), "R6-17: o único trabalho por trecho");
     }
 
     @Test

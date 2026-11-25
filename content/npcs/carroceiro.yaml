@@ -1,10 +1,29 @@
-# O carroceiro (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# O carroceiro da caravana do sal (R6-17). É o do incidente (a) do arco B1 (cobrador da Rota bateu nele no vau).
 id: carroceiro
 name: O carroceiro
 layer: C
 sprite: personagem.carroceiro
+portrait: retrato.tobias   # provisório (D-166): sem retrato próprio até o cartão de retratos
+dialogue: carroceiro
 faction: cantoes
-about: "Leva a carroça da caravana do sal."
+opinion: 0
+about: "Leva a carroça da caravana do sal. Conhece a roda melhor que a estrada."
 schedule:
-  - {from: "06:00", to: "20:00", do: carregar, at: bv_entreposto/sacas}
-  - {from: "20:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  - {from: "06:00", to: "12:00", do: carregar, at: estrada/posto_carga}
+  - {from: "12:00", to: "13:00", do: comer, at: estrada/posto_fogo}
+  - {from: "13:00", to: "20:00", do: descansar, at: estrada/posto_carga}
+  - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
+  - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}
+schedules:
+  brasa_velha:
+    - {from: "06:00", to: "12:00", do: carregar, at: bv_entreposto/sacas}
+    - {from: "12:00", to: "13:00", do: comer, at: bv_cadinho/mesa_c}
+    - {from: "13:00", to: "18:00", do: descansar, at: brasa_velha/entreposto_porta}
+    - {from: "18:00", to: "22:00", do: comer, at: bv_cadinho/mesa_d}
+    - {from: "22:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  posto_encruzilhada:
+    - {from: "06:00", to: "12:00", do: carregar, at: estrada/posto_carga}
+    - {from: "12:00", to: "13:00", do: comer, at: estrada/posto_fogo}
+    - {from: "13:00", to: "20:00", do: descansar, at: estrada/posto_carga}
+    - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
+    - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}

@@ -1,0 +1,15 @@
+# Guarda da caravana do sal (R6-17). Camada C. Voz: cansado, de ronda; frase curta e de pé doente.
+id: guarda_caravana_b
+start:
+  - {goto: ronda}
+nodes:
+  ronda:
+    text: "Pé dói. O resto eu aguento."
+    choices:
+      - {text: "Faz a ronda a noite toda?", goto: noite}
+      - {text: "E o seu colega?", goto: colega}
+      - {text: "Até."}
+  noite:
+    text: "De noite sou eu. De dia, ele. Ninguém sente falta de ninguém."
+  colega:
+    text: "Fala menos que eu. Dá para conviver."

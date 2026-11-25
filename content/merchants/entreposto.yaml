@@ -1,0 +1,17 @@
+# O entreposto de Rede Saran (R6-17): sal dos Cantões e o básico de estrada. O estoque depende da chegada da
+# caravana do sal (R3-02). Atende no horário de Rede (balcão, 06:00 às 20:00).
+- id: entreposto
+  npc: rede
+  cash: 80
+  restockDays: 2
+  supply: {caravan: caravana_sal}
+  stock:
+    - {item: sal_medicinal, min: 2, max: 8}
+    - {item: saco_sal, min: 2, max: 6}
+    - {item: unguento_sal, min: 1, max: 4}
+    - {item: carne_salgada, min: 1, max: 5}
+    - {item: pao, min: 2, max: 6}
+    - {item: queijo, min: 1, max: 3}
+    - {item: corda, min: 1, max: 3}
+    - {item: lamparina, min: 1, max: 2}
+  buys: [remedio]
