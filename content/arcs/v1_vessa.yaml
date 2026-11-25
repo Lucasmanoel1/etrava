@@ -1,0 +1,91 @@
+# v1_vessa — Vessa em Brasa-Velha (R6-08, kind: pessoal, Capítulo II).
+#
+# Linha do tempo sem o jogador: Vessa fica no Posto até o dia ~44; então, por motivo dela (a conta fecha em outro
+# lugar), vai sozinha a Brasa-Velha. Garran a vê no portão e a reconhece. Depois da assembleia de B1, ela decide:
+# volta ao Posto (o padrão) ou fica na guarda da cidade (se a cidade decidiu guardar o próprio trecho, ou se ela
+# mesma disse que fica). Com o jogador (companheira, opinião >= 20), pode seguir com ele.
+#
+# Limite: nenhuma etapa, fato ou fala diz por que ela saiu da milícia.
+#
+# Desfechos:
+#   volta_ao_posto      neutro  volta ao Posto (o padrão sem o jogador)
+#   fica_na_guarda      leve    fica em Brasa-Velha (flag vessa_fica_cidade, ou b1_rota guarda_propria)
+#   segue_com_jogador   leve    só pelo jogador: companheira e opinião >= 20
+id: v1_vessa
+name: Vessa em Brasa-Velha
+kind: pessoal
+start: posto
+stages:
+  posto:
+    chronicle: Vessa conta quem passa pela estrada e quem não passa
+    transitions:
+      # com o jogador: companheira, e ele chega a Brasa-Velha
+      - {when: {all: [{companion: vessa}, {here: brasa_velha}]}, to: em_brasa}
+    timeout: {after: {days: 44, jitterHours: 48}, to: em_brasa}
+
+  em_brasa:
+    chronicle: Vessa chegou a Brasa-Velha, onde ninguém lhe pediu a conta
+    onEnter:
+      - {npcSchedule: {npc: vessa, set: brasa}}
+    transitions:
+      # Garran e Vessa na cidade ao mesmo tempo (ele fica no portão ao entardecer)
+      - when:
+          all:
+            - {npc: {id: garran, area: brasa_velha}}
+            - any:
+                - {npc: {id: vessa, area: brasa_velha}}
+                - all: [{companion: vessa}, {here: brasa_velha}]
+        to: reconhecida
+    timeout: {after: {days: 6, jitterHours: 24}, to: reconhecida}
+
+  reconhecida:
+    chronicle: Garran viu Vessa no portão e a chamou pelo nome
+    onEnter:
+      - {learn: {who: garran, fact: garran_serviu_com_vessa, certainty: witnessed}}
+      - {learn: {who: vessa, fact: garran_serviu_com_vessa, certainty: witnessed}}
+    transitions:
+      - {when: {arc: {id: b1_rota, stage: [pacto, guarda_propria, recusa, tomada]}}, to: depois_assembleia}
+    timeout: {after: {days: 20}, to: depois_assembleia}
+
+  depois_assembleia:
+    chronicle: passada a assembleia do pátio, Vessa decidiu onde fica
+    onEnter:
+      - {learn: {who: vessa, fact: vessa_sabe_incidente, certainty: witnessed}}
+    timeout:
+      after: {days: 1}
+      choose:
+        - when: {all: [{companion: vessa}, {opinion: {npc: vessa, min: 20}}]}
+          weight: 8
+          to: segue_com_jogador
+        - when: {flag: vessa_fica_cidade}
+          weight: 8
+          to: fica_na_guarda
+        - when: {arc: {id: b1_rota, stage: guarda_propria}}
+          weight: 2
+          to: fica_na_guarda
+        - {weight: 3, to: volta_ao_posto}
+
+  volta_ao_posto:
+    terminal: true
+    outcome: neutro
+    chronicle: Vessa voltou ao Posto, onde a conta é dela
+    onEnter:
+      - {npcSchedule: {npc: vessa, set: padrao}}
+
+  fica_na_guarda:
+    terminal: true
+    outcome: leve
+    chronicle: Vessa ficou em Brasa-Velha, vigiando o portão
+    onEnter:
+      - {setFlag: vessa_fica_cidade}
+      - {npcSchedule: {npc: vessa, set: guarda}}
+      - {learn: {who: garran, fact: vessa_fica_na_cidade, certainty: witnessed}}
+      - {learn: {who: juna, fact: vessa_fica_na_cidade, certainty: witnessed}}
+      - {learn: {who: ilda, fact: vessa_fica_na_cidade, version: rumor, certainty: rumor}}
+
+  segue_com_jogador:
+    terminal: true
+    outcome: leve
+    chronicle: Vessa decidiu seguir viagem com quem a paga e a ouve
+    onEnter:
+      - {setFlag: vessa_segue}
