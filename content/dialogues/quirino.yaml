@@ -1,0 +1,14 @@
+# Quirino. R6-14. Jura por tudo; muda de assunto bem. J2. Vende os três mapas.
+id: quirino
+start:
+  - {goto: banca}
+nodes:
+  banca:
+    text: "Por minha mãe. Por minha outra mãe também. Só um desses leva a algum lugar."
+    choices:
+      - {text: "Mostra os mapas.", effects: [{startTrade: patio_quirino}]}
+      - {text: "Qual é o bom?", goto: qual}
+      - {text: "Passando só."}
+  qual:
+    text: "Se eu soubesse, não vendia. Já comeu? O Cadinho está com sopa."
+    effects: [{learn: {who: player, fact: quirino_jura_mapa, certainty: claim}}]

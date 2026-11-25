@@ -1,11 +1,15 @@
-# Quirino (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Quirino. R6-14 (camada B). Vende mapas e jura por tudo. Agenda: banca 2 do pátio de dia; à noite no Cadinho;
+# na noite da despedida (j1_noite_da_despedida) fica na mesa b.
 id: quirino
 name: Quirino
 layer: B
 sprite: personagem.quirino
+dialogue: quirino
+portrait: retrato.viajante   # provisório: camada B sem retrato próprio
 faction: brasa_velha
 about: "Vende mapas. Jura por tudo."
 schedule:
+  - {from: "18:00", to: "02:00", do: festejar, at: bv_cadinho/mesa_b, when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}}
   - {from: "08:00", to: "18:00", do: vender, at: brasa_velha/patio_banca_2}
   - {from: "18:00", to: "22:00", do: beber, at: bv_cadinho/mesa_b}
   - {from: "22:00", to: "08:00", do: dormir, at: brasa_velha/casa_7_porta, hidden: true}

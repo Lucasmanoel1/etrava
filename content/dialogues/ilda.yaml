@@ -1,0 +1,38 @@
+# Ilda, do Cadinho. R6-14. Voz: manda sentar; conta de quem deve a quem. Rumor de tudo (nó gossip). J1 e J4.
+id: ilda
+start:
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, goto: despedida}
+  - {goto: balcao}
+nodes:
+  balcao:
+    text: "Senta. O nome vem com a sopa."
+    choices:
+      - {text: "O que tem no fogo?", effects: [{startTrade: cadinho}]}
+      - {text: "O que andam dizendo?", goto: novidades}
+      - text: "Que convite é esse?"
+        when: {has: {item: convite_despedida}}
+        goto: convite
+      - text: "Essa moeda não é daqui."
+        when: {flag: j4_moeda_aparece}
+        goto: moeda
+      - {text: "Nada, obrigado."}
+  novidades:
+    gossip: nada
+    text: "Pelas mesas, dizem:"
+    choices:
+      - {text: "E o que mais?", goto: novidades}
+      - {text: "Hm."}
+  nada:
+    text: "Hoje só o de sempre. Que a sopa é rala. Não é, é do tamanho do bolso."
+  convite:
+    text: "O Teo me vendeu isso com uma cara de enterro que quase me convenceu. Eu pago minha conta, mas gosto de festa."
+    effects: [{learn: {who: player, fact: ilda_despedida_viva, certainty: claim}}]
+  moeda:
+    text: "Moeda é moeda. Se o sal me aceita, eu aceito. O Entreposto que torça o nariz sozinho."
+  despedida:
+    text: "Hoje a casa é minha e a conta também. Senta, que o morto aqui sou eu e estou servindo."
+    choices:
+      - {text: "Parabéns, então.", goto: brinde}
+      - {text: "Boa festa, Ilda."}
+  brinde:
+    text: "Parabéns pelo quê? Estar viva é de graça. Come."
