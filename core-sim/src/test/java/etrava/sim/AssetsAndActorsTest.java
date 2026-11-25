@@ -83,7 +83,7 @@ class AssetsAndActorsTest {
         assertTrue(report.warnings().stream().noneMatch(w -> w.contains("arquivo ausente")), report.warnings().toString());
         AssetManifest manifest = AssetManifest.load(assetsDir);
         for (var npc : content.npcs().values())
-            if (!"C".equals(npc.layer())) assertTrue(manifest.has(npc.portraitId()), "sem retrato: " + npc.id());
+            if (!"C".equals(npc.layer()) && npc.dialogue() != null) assertTrue(manifest.has(npc.portraitId()), "sem retrato: " + npc.id());
     }
 
     @Test

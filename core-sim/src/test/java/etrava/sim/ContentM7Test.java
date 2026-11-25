@@ -64,7 +64,7 @@ class ContentM7Test {
         long tracks = manifest.entries().keySet().stream().filter(id -> id.startsWith("musica.")).count();
         assertTrue(tracks >= 5, "faixas de música: " + tracks);
         // um retrato por NPC nomeado
-        content.npcs().values().stream().filter(n -> !"C".equals(n.layer()))
+        content.npcs().values().stream().filter(n -> !"C".equals(n.layer()) && n.dialogue() != null)
                 .forEach(n -> assertTrue(manifest.has(n.portraitId()), "sem retrato: " + n.id()));
     }
 

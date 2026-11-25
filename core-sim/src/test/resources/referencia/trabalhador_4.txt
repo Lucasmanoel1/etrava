@@ -1,10 +1,13 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 867f87164b392b05694af7df706b3de9cb20c97214ca44437e50b9b0dc2f3f0d
+hash: 8a67616f2d8338bbde476e55c40124132db4a2c18caa6b66c3a33358cfc55bf5
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
 arco a3_deducao: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
 arco a3_eco: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
+arco b1_rota: dormente d1 06:00 (em andamento)
+arco b2_carroca: antes d1 06:00 (em andamento)
+arco j5_caolho: dormente d1 06:00 (em andamento)
 arco h1_frutas: sumindo d1 06:00 → celi_descobre d8 18:00 → desfecho leve
 arco h2_divisa: disputa d1 06:00 → demarcada d10 13:00 → piorou d13 22:00 → desfecho ambiguo
 arco h3_apostas: rotina d1 06:00 → briga d15 14:00 → as_pazes d17 23:00 → desfecho leve
@@ -19,6 +22,7 @@ arco estudioso: longe d1 06:00 → outro_caminho d13 02:00 → desfecho neutro
 cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
 cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
 cronica: d1 06:00 [arco] A estrutura enterrada: o campo de Bento está encharcado; ele quer abrir valas
+cronica: d1 06:00 [arco] A rota de Torek: a estrada do cobre ainda é de quem passa
 cronica: d1 06:00 [arco] O ladrão de frutas: somem maçãs do pomar de Celi, toda tarde
 cronica: d1 06:00 [arco] A divisa: Bento e Gil discutem por uma faixa de terra entre os campos
 cronica: d1 06:00 [arco] Os apostadores da taverna: Lauro e Ciro jogam dados na taverna toda noite

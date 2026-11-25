@@ -52,6 +52,9 @@ class BalancoTest {
                 }
             }
         }
+        // sem o arquivo de verdade (que existe desde a junção do R6): `real` é o mundo "sem balanço"
+        Files.deleteIfExists(copia.resolve("epilogues/balanco_cap2.yaml"));
+        real = ContentDb.load(copia);
         Path extra = Path.of(BalancoTest.class.getResource("/mundo_teste").toURI());
         Files.createDirectories(copia.resolve("world/locations"));
         Files.createDirectories(copia.resolve("facts"));
@@ -67,7 +70,6 @@ class BalancoTest {
                   - {slot: meio, text: "%s"}
                   - {slot: fim, text: "%s"}
                 """.formatted(ABERTURA, CARTA_ABERTURA, MEIO, FIM));
-        real = ContentDb.load(origem);
         comBalanco = ContentDb.load(copia);
     }
 
