@@ -1,0 +1,37 @@
+# R8-06 — as capturas da 0.2.0: toda área nova de dia e à noite, o vau com as estacas, a viagem de ida e volta
+# pelo mesmo caminho do jogo (Command.Travel), um retrato novo em conversa e o cão de guarda.
+#   gradlew :game-client:captures -Proteiro=r8 -Psaida=docs/capturas/r8/parada
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  # Brasa-Velha: centro, leste e o portão, de dia e à noite
+  - {nome: bv_centro_dia, area: brasa_velha, cmds: ["tp 30 20", "hora 10", "zoom 1"]}
+  - {nome: bv_centro_noite, area: brasa_velha, cmds: ["tp 30 20", "hora 22", "zoom 1"]}
+  - {nome: bv_leste_dia, area: brasa_velha, cmds: ["tp 62 20", "hora 10", "zoom 1"]}
+  - {nome: bv_leste_noite, area: brasa_velha, cmds: ["tp 62 20", "hora 22", "zoom 1"]}
+  - {nome: bv_portao_dia, area: brasa_velha, cmds: ["tp 12 66", "hora 10", "zoom 2"]}
+  - {nome: bv_portao_noite, area: brasa_velha, cmds: ["tp 12 66", "hora 22", "zoom 2"]}
+  # os cinco interiores (o Cadinho cheio à noite)
+  - {nome: int_cadinho_noite, area: bv_cadinho, cmds: ["hora 20", "zoom 2"]}
+  - {nome: int_pratico, area: bv_pratico, cmds: ["hora 10", "zoom 2"]}
+  - {nome: int_entreposto, area: bv_entreposto, cmds: ["hora 10", "zoom 2"]}
+  - {nome: int_casa_fornos, area: bv_casa_fornos, cmds: ["hora 10", "zoom 2"]}
+  - {nome: int_rota, area: bv_rota, cmds: ["hora 10", "zoom 2"]}
+  # a estrada e o vau, de dia e à noite; o vau depois do F2 (estacas)
+  - {nome: trecho_a_dia, area: cobre_trecho_a, cmds: ["hora 10", "zoom 1"]}
+  - {nome: trecho_a_noite, area: cobre_trecho_a, cmds: ["hora 22", "zoom 1"]}
+  - {nome: trecho_b_dia, area: cobre_trecho_b, cmds: ["hora 10", "zoom 1"]}
+  - {nome: trecho_b_noite, area: cobre_trecho_b, cmds: ["hora 22", "zoom 1"]}
+  - {nome: vau_dia, area: cobre_vau, cmds: ["tp 26 21", "hora 10", "zoom 1"]}
+  - {nome: vau_noite, area: cobre_vau, cmds: ["tp 26 21", "hora 22", "zoom 1"]}
+  - {nome: vau_estacas, area: cobre_vau, cmds: ["arco f2_ferrovia_vau noticia", "tp 26 21", "hora 10", "zoom 1"]}
+  # a viagem: o mapa da região, a ida a pé (tela de viagem no meio e a chegada) e a volta
+  - {nome: viagem_mapa, area: estrada, cmds: ["hora 12", "mapa regiao"]}
+  - {nome: viagem_meio, area: estrada, quadros: 40, cmds: ["hora 8", "viajar brasa_velha"]}
+  - {nome: viagem_chegada, area: estrada, quadros: 900, cmds: ["hora 8", "viajar brasa_velha"]}
+  - {nome: viagem_volta, area: brasa_velha, quadros: 900, cmds: ["hora 8", "viajar pedra_mansa"]}
+  # gente: um retrato novo em conversa, o cão do entreposto à noite
+  - {nome: retrato_ilda, area: brasa_velha, cmds: ["hora 10", "falar ilda"]}
+  - {nome: retrato_caravaneira, area: brasa_velha, cmds: ["hora 10", "falar caravaneira"]}
+  - {nome: cao_noite, area: brasa_velha, cmds: ["tp 40 30", "hora 23", "zoom 3",
+      "figura personagem.cao 41 30", "figura personagem.lobo 43 30"]}
