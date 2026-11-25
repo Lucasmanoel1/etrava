@@ -1,0 +1,28 @@
+# Juna Calder (R6-09). Fatos que só ela sustenta no começo. Todos do Capítulo II.
+
+- id: tres_mestres_decidem
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, fornos]
+  versions:
+    - {id: base, text: "Em Brasa-Velha, quem decide é a mesa dos três mestres dos fornos, e o resto vem atrás."}
+
+- id: turno_paga_em_carvao
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, fornos]
+  versions:
+    - {id: base, text: "O turno dos fornos de Brasa-Velha se paga em carvão antes de se pagar em moeda."}
+
+- id: no_sete_nao_se_cava
+  layer: V0
+  truth: unknown
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha]
+  versions:
+    - {id: base, text: "Em Brasa-Velha dizem que no sete não se cava, e ninguém lembra quem mandou."}

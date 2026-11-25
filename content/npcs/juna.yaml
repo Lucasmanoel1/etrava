@@ -4,6 +4,10 @@ name: Juna Calder
 layer: A
 sprite: personagem.juna_calder
 faction: brasa_velha
+dialogue: juna
+portrait: retrato.juna_calder
+opinion: 0
+knows: [tres_mestres_decidem, turno_paga_em_carvao, no_sete_nao_se_cava]
 about: "Mestra dos fornos, a mais velha dos três. Mede gente como mede ferro."
 schedule:
   - {from: "05:00", to: "22:00", do: trabalhar, at: bv_casa_fornos/mesa_mestres}
