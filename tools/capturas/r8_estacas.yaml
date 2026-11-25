@@ -1,0 +1,7 @@
+# R8-02 — as estacas do F2 no vau, antes e depois da notícia.
+# gradlew :game-client:captures -Proteiro=r8_estacas -Psaida=docs/capturas/r8
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 60}
+
+cenas:
+  - {nome: estacas_antes, area: cobre_vau, cmds: ["tp 20 17", "hora 10", "zoom 2"]}
+  - {nome: estacas_depois, area: cobre_vau, cmds: ["arco f2_ferrovia_vau noticia", "tp 20 17", "hora 10", "zoom 2"]}

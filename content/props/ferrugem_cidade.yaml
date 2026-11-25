@@ -164,6 +164,15 @@
 - {id: bv_ponte_caida, category: objeto, footprint: [10.0, 4.0], height: 2.0, blocks: true}
 - {id: bv_tenda_agrimensor, category: construcao, footprint: [3.0, 3.0], height: 3.0, blocks: true}
 - {id: bv_estacas, category: objeto, footprint: [1.0, 1.0], height: 1.2, blocks: false}
+# As estacas do F2 no vau (R8-02): variante com estado (o primeiro é o inicial; as do acampamento, bv_estacas, são fixas).
+- id: bv_estacas_vau
+  category: objeto
+  footprint: [1.0, 1.0]
+  height: 1.2
+  blocks: false
+  states:
+    ausente: prop.vazio
+    fincada: prop.bv_estacas
 - {id: bv_barreira_pedagio, category: objeto, footprint: [3.0, 0.6], height: 1.2, blocks: true}
 
 # R5-10: móveis da cultura (fichas em tools/blender/interiores/moveis_ferrugem.yaml). Sem luz.
