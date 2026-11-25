@@ -9,10 +9,10 @@
 # Belmiro quando ele tem sal_medicinal) ou apresentando/denunciando Tisa (flags dos diálogos de Tisa/Rede).
 #
 # Desfechos:
-#   caravana_chega  leve     a caravana do sal chega parada em Brasa-Velha, ou o jogador trouxe sal
+#   caravana_chega  leve     o sal de remédio chega com a caravana a tempo (peso 2; +1 rota protegida; +3 jogador de guarda), ou o jogador trouxe sal
 #   sal_de_fora     ambiguo  o sal sem selo de Tisa tapa o buraco; Rede diz "Ramil" com desprezo (peso 3; 6 se apresentou_tisa; nunca se denunciou_tisa)
 #   racionado       ambiguo  o sal que sobra vai para quem está pior (peso 3)
-#   braco_perdido   tragico  Dalva perde o braço; só sem caravana e sem carga inteira (peso 1)
+#   braco_perdido   tragico  Dalva perde o braço; só se a caravana não está na cidade no fim do prazo (peso 1)
 #
 # Pontos que dependem de outros cartões (listados no relatório): caravana `caravana_sal` (R6-06); var
 # `sal_chegou_inteiro` (R6-06); conjunto de agenda `de_cama` em Dalva (R6-15); flags apresentou_tisa,
@@ -80,15 +80,20 @@ stages:
       - {learn: {who: ilda, fact: entreposto_sem_sal, certainty: claim}}
       - {learn: {who: belmiro, fact: entreposto_sem_sal, certainty: claim}}
     transitions:
-      # prioridade: a caravana parada na cidade, ou sal que o jogador trouxe
-      - when:
-          any:
-            - {caravan: {id: caravana_sal, phase: parada, at: brasa_velha}}
-            - {flag: jogador_trouxe_sal}
-        to: caravana_chega
+      # o sal que o jogador trouxe resolve na hora
+      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
     timeout:
       after: {days: 6, jitterHours: 24}
       choose:
+        # a caravana do sal passa quase todo dia, mas depois da restrição dos Cantões (F1) o sal de remédio
+        # vem quando vem: sorte (peso 2), mais se a rota está protegida ou se o jogador serviu de guarda (D-166 §9)
+        - {weight: 2, to: caravana_chega}
+        - when: {var: {name: protecao_da_rota, min: 0.5}}
+          weight: 1
+          to: caravana_chega
+        - when: {var: {name: guarda_caravana_viagens, min: 1}}
+          weight: 3
+          to: caravana_chega
         # com Tisa apresentada, o sal sem selo pesa o dobro; denunciada, ele sai da mesa
         - when: {all: [{not: {flag: denunciou_tisa}}, {not: {flag: apresentou_tisa}}]}
           weight: 3
@@ -97,10 +102,8 @@ stages:
           weight: 6
           to: sal_de_fora
         - {weight: 3, to: racionado}
-        - when:
-            all:
-              - {not: {caravan: {id: caravana_sal, phase: parada, at: brasa_velha}}}
-              - {not: {var: {name: sal_chegou_inteiro, min: 1}}}
+        # o braço só se perde se, no fim do prazo, nem a caravana está na cidade
+        - when: {not: {caravan: {id: caravana_sal, phase: parada, at: brasa_velha}}}
           weight: 1
           to: braco_perdido
 
