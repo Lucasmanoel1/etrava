@@ -9,3 +9,5 @@ schedule:
   - {from: "06:00", to: "17:00", do: contar, at: bv_rota/balcao}
   - {from: "17:00", to: "23:00", do: vigiar, at: brasa_velha/portao_guarda}
   - {from: "23:00", to: "06:00", do: dormir, at: bv_rota/atras_balcao, hidden: true}
+dialogue: garran
+knows: [recibo_da_rota, garran_serviu_com_vessa]
