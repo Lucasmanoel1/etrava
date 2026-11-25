@@ -5,12 +5,12 @@ padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
 
 cenas:
   - {nome: balanco_dia60, area: vila, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 10", "avancar 720", "fechar", "avancar 720"]}
-  # B1: a assembleia no pátio (o arco põe Juna, os mestres e a Rota no pátio)
-  - {nome: assembleia_patio_z2, area: brasa_velha, cmds: ["arco b1_rota assembleia", "hora 15", "tp 21 41", "zoom 2"]}
-  - {nome: assembleia_juna_fala, area: brasa_velha, cmds: ["arco b1_rota assembleia", "hora 15", "tp 20 39.5", "zoom 3", "falar juna"]}
+  # B1: a assembleia no pátio; o arco põe Juna e os dois mestres lá 48 h depois de marcada, por 3 h
+  - {nome: assembleia_patio_z2, area: brasa_velha, cmds: ["hora 12", "arco b1_rota assembleia", "avancar 49", "tp 21 41", "zoom 2"]}
+  - {nome: assembleia_juna_fala, area: brasa_velha, cmds: ["hora 12", "arco b1_rota assembleia", "avancar 49", "tp 20 39.5", "zoom 3", "falar juna"]}
   # o pátio da escória com as bancas de Teo e Quirino
   - {nome: patio_mercado_z2, area: brasa_velha, cmds: ["hora 11", "tp 22 40", "zoom 2"]}
   # J3: a obra da ponte no vau, de manhã
-  - {nome: vau_obra_z2, area: cobre_vau, cmds: ["arco j3_ponte obra", "hora 10", "tp 23 37", "zoom 2"]}
+  - {nome: vau_obra_z2, area: cobre_vau, cmds: ["arco j3_ponte obra", "hora 10", "tp 20 21", "zoom 2"]}
   # o Cadinho à noite
   - {nome: cadinho_noite, area: bv_cadinho, cmds: ["hora 21", "zoom 2"]}

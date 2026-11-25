@@ -4,9 +4,33 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R6 — Conteúdo** (aberto em 2026-11-24). Cartões em `docs/expansao/v0.2/R6.md`. **Todos os 23 cartões feitos e juntos (2026-11-25, `784de01`).** Junção (D-166): lugares da estrada revelados por 2 conversas no Posto; retratos de camada B e C emprestados (10 + 4 próprios viram cartão de arte do R8); robô `trabalhador` não cruza viagem nem pega trabalho de viagem; gancho `cargo.intact` (`sal_chegou_inteiro`); B3 sorteia a chegada do sal no prazo de `sem_sal` (antes dava leve em 100 %); Avel diz "Caldris"; testes da carta leem o conteúdo real. **Verde:** `:core-sim:test`, `:game-client:test`, `:tools:test`, `validateContent` 0 aviso; referências do Cap. I com todo evento igual (só linhas novas de arco e caravana). **ET-14** (`relatorio` contra `content/metas.yaml`): todas as metas batidas. **ET-03/ET-11** (`desfechos` 60 d × 20): todo arco chega a desfecho; 0 de 32 trágico em mais da metade; B3 35/55/10. **Falta para a parada:** `gradlew verificar` (a rodada de 2026-11-25 foi interrompida pelo Claude Code por falta de memória na máquina, sem resultado), capturas `gradlew :game-client:captures -Proteiro=r6 -Psaida=docs/capturas/r6` (roteiro pronto, 4 cenas + balanço, não rodado), revisão §7 do `roteiro`, e a parada [trava]: o diretor lê os 7 de camada A (`gradlew :tools:roteiro`). **Pendências conhecidas:** os guardas da caravana não andam com ela (só `caravaneira` e `carroceiro` em `members`); conversas no vau só entre Rui e Vicente (ninguém mais tem ponto lá); "esteve fora" em Pedra-Mansa usa `knowsPlace`, não um estado de ausência; `brasa_velha` ainda tem `comarca: pedra_mansa` (provisório do R2).
+- **Marco atual:** **R6 — Conteúdo, NA PARADA [trava]** (2026-11-25). Todos os 23 cartões juntos; `gradlew verificar` verde. Ver "Parada do R6" abaixo. **Próximo:** o diretor lê a camada A e aprova; depois abrir o R7 (Integração e ritmo).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R6 (conteúdo)
+**Feito (R6-01 a R6-23, mais R6-01b e as junções):**
+- **Arcos:** B1 a rota de Torek, B2 os quatro da carroça (e J5 o Caolho), B3 o sal que falta, J1–J4, F0–F5 (notícias de fora), `p1_taxa` (a ajuda da estrada em Pedra-Mansa), `v1_vessa`. O Cap. II anda em paralelo desde o dia 1 (D-165).
+- **Gente:** 20 NPCs novos com agenda e fala (7 de camada A contando Vessa e Oren; 10 de B; 4 de C), a caravana do sal com caravaneira, carroceiro e dois guardas.
+- **Mundo:** caravana do sal andando desde o dia 3 (chegada inteira sobe `sal_chegou_inteiro`); entreposto abastecido pela caravana; Cadinho e pátio; trabalhos `fole_forno`, `carregar_entreposto`, `guarda_caravana`, `ponte_vau`; inimigos desertor e cão de guarda; os três lugares da estrada revelados por conversa no Posto.
+- **Texto:** 105 conversas ambientes, a carta do Cap. I (60 `letter:`), o balanço da estação (38 fragmentos), 23 documentos, Pedra-Mansa reagindo (Marta, Gil, Ibbo, Avel).
+- **Fora do conteúdo:** NPCs não ficam mais um em cima do outro (D-167, o bug que você relatou).
+
+**Testes:** `gradlew verificar` verde (fumaça 16 áreas × 3 sementes + viagem, 0 falha; VT-01 0 falha; VT-03 144 medidas, 0 falha, pior 0,63). `validateContent` 0 aviso. Crônicas de referência do Cap. I: **todo evento igual**, só linhas novas dos arcos e da caravana. ET-14 (`relatorio`): todas as metas da §2.9 batidas (NPCs 43, fatos 191, documentos 23, conversas 105, itens 72). ET-03/ET-11 (`desfechos` 60 d × 20): todo arco chega a desfecho; 0 de 32 trágico em mais da metade; leves por padrão: J1, J2, J3, J5. B3: 35 % leve, 55 % ambíguo, 10 % trágico. ET-15 pelo validador.
+
+**Como ver:**
+- **A leitura da parada:** `docs/expansao/v0.2/roteiro_r6/` (Juna, Garran, Mina, Belmiro, Rede, Vessa, Oren). Todos os NPCs: `gradlew :tools:roteiro` → `build/roteiro/`.
+- Capturas: `docs/capturas/r6/` (assembleia no pátio e a fala da Juna, pátio em dia de mercado, a obra no vau, o Cadinho à noite, o balanço do dia 60). Regerar: `gradlew :game-client:captures -Proteiro=r6 -Psaida=docs/capturas/r6`.
+- No jogo (IntelliJ, `--debug`): F1 → `area brasa_velha`; `arco b1_rota assembleia` e `avancar 49` para a assembleia; `falar juna`.
+
+**A aprovar (D-165, D-166, D-167):**
+1. Cap. II em paralelo ao Cap. I desde o dia 1.
+2. B3: a chegada do sal sorteada no prazo, com peso por proteção e por guarda.
+3. Retratos emprestados para 14 NPCs de camada B e C até o cartão de arte do R8 (~420 créditos).
+4. Avel diz "Caldris".
+5. NPCs empilhados se afastam (roda de vagas).
+
+**Não testado / pendências:** os guardas não andam com a caravana; no vau só Rui e Vicente conversam; prop das estacas no vau; Brasa-Velha com `comarca: pedra_mansa` (provisório); "esteve fora" em Pedra-Mansa usa `knowsPlace`; ninguém jogou a cidade à mão com o conteúdo.
 
 ## Parada do R5 (arte em massa)
 **Feito (R5-01a a R5-17, mais R5-11b, R5-14b, R5-14c criados na conferência):**
