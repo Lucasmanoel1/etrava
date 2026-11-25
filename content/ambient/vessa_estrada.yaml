@@ -1,0 +1,89 @@
+# Comentários de viagem de Vessa (R6-08). Ela fala sozinha, contando; até três balões cada. Nunca fala da milícia.
+
+- id: vessa_conta_passos
+  participants: [vessa]
+  when: {here: estrada}
+  cooldownHours: 12
+  lines:
+    - {speaker: vessa, text: "Quatrocentos passos da curva ao Posto."}
+    - {speaker: vessa, text: "Contei duas vezes. Deu quatrocentos nas duas."}
+    - {speaker: vessa, text: "Estrada que dá sempre o mesmo número é estrada em que confio."}
+
+- id: vessa_conta_carroca
+  participants: [vessa]
+  when: {here: estrada}
+  cooldownHours: 12
+  lines:
+    - {speaker: vessa, text: "Carroça vinda do leste. Duas rodas gastas, uma nova."}
+    - {speaker: vessa, text: "Quem troca uma roda só está com pressa e sem dinheiro."}
+    - {speaker: vessa, text: "Ou com pressa e com dinheiro, e dono de roda."}
+
+- id: vessa_pe_na_estrada
+  participants: [vessa]
+  when: {here: estrada}
+  cooldownHours: 18
+  lines:
+    - {speaker: vessa, text: "Anda no meio da estrada, você."}
+    - {speaker: vessa, text: "No meio ninguém te surpreende pelo lado. Pela frente, também não."}
+    - {speaker: vessa, text: "Pela frente eu cuido."}
+
+- id: vessa_bota
+  participants: [vessa]
+  cooldownHours: 18
+  lines:
+    - {speaker: vessa, text: "Bota nova dura um mês. Bota velha dura o ano."}
+    - {speaker: vessa, text: "Não compro bota nova."}
+    - {speaker: vessa, text: "Ibbo diz que é mesquinharia. É conta."}
+
+- id: vessa_fogueira
+  participants: [vessa]
+  when: {time: {hourFrom: 18, hourTo: 5}}
+  cooldownHours: 12
+  lines:
+    - {speaker: vessa, text: "Fogueira à noite se vê de uma légua."}
+    - {speaker: vessa, text: "Quem acende quer ser visto. Ou esqueceu que dá para ver."}
+    - {speaker: vessa, text: "Os dois me dão trabalho."}
+
+- id: vessa_sono
+  participants: [vessa]
+  when: {time: {hourFrom: 20, hourTo: 4}}
+  cooldownHours: 24
+  lines:
+    - {speaker: vessa, text: "Durmo de manhã. De noite alguém tem de contar."}
+    - {speaker: vessa, text: "Você dorme de noite? Bom hábito. Alguém tem de ter."}
+    - {speaker: vessa, text: "Dorme que eu conto."}
+
+- id: vessa_brasa_velha
+  participants: [vessa]
+  when: {here: estrada}
+  cooldownHours: 24
+  lines:
+    - {speaker: vessa, text: "Um dia de estrada até a Velha."}
+    - {speaker: vessa, text: "Dizem que tem seis ruas e doze fornos."}
+    - {speaker: vessa, text: "Seis ruas eu conto numa tarde."}
+
+- id: vessa_paga
+  participants: [vessa]
+  when: {time: {hourFrom: 6, hourTo: 9}}
+  cooldownHours: 24
+  lines:
+    - {speaker: vessa, text: "Duas moedas por dia, cada dia."}
+    - {speaker: vessa, text: "Não é cobrança. É para você saber que eu sei."}
+    - {speaker: vessa, text: "Que eu sei contar, digo."}
+
+- id: vessa_chuva
+  participants: [vessa]
+  cooldownHours: 24
+  lines:
+    - {speaker: vessa, text: "Cheiro de chuva vindo do oeste."}
+    - {speaker: vessa, text: "Chuva apaga rastro. Não gosto dela."}
+    - {speaker: vessa, text: "Nem de quem espera por ela."}
+
+- id: vessa_portao
+  participants: [vessa]
+  when: {here: brasa_velha}
+  cooldownHours: 24
+  lines:
+    - {speaker: vessa, text: "Tem um homem no portão que conta em voz alta."}
+    - {speaker: vessa, text: "Conta bem. Sempre contou bem."}
+    - {speaker: vessa, text: "Não olha para ele."}

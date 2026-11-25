@@ -6,8 +6,30 @@ sprite: personagem.vessa
 dialogue: vessa
 faction: posto
 about: "Guarda do Posto, paga pelos Cantões. Conta as pessoas que chegam pela estrada antes de contar as moedas."
-relations: [{npc: comerciante_posto, kind: amizade}]
+relations: [{npc: comerciante_posto, kind: amizade}, {npc: garran, kind: rivalidade}]
+knows: [vessa_saiu_da_milicia, garran_serviu_com_vessa]
 schedule:
   - {from: "04:00", to: "12:00", do: dormir, at: estrada/posto_porta, hidden: true}
   - {from: "12:00", to: "18:00", do: vigiar, at: estrada/encruzilhada}
   - {from: "18:00", to: "04:00", do: vigiar, at: estrada/posto_guarda}
+# R6-08 (Cap. II): sozinha em Brasa-Velha (v1_vessa `em_brasa`), ou de volta ao posto, ou na guarda da cidade.
+schedules:
+  brasa:
+    - {from: "22:00", to: "07:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+    - {from: "07:00", to: "17:00", do: vigiar, at: brasa_velha/rua}
+    - {from: "17:00", to: "22:00", do: vigiar, at: brasa_velha/forno}
+  guarda:
+    - {from: "22:00", to: "07:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+    - {from: "07:00", to: "17:00", do: vigiar, at: brasa_velha/portao_guarda}
+    - {from: "17:00", to: "22:00", do: vigiar, at: brasa_velha/rua}
+# Aceita com opinião >= 10 e paga (2 moedas por dia), ou de graça indo a Brasa-Velha (diálogo). Sem paga por 3 dias, ou
+# vendo o jogador roubar ou acabar com alguém rendido, ela vai embora (os nós de saída ficam no diálogo).
+companion:
+  wage: {perDay: 2, maxUnpaidDays: 2}
+  combat: aliada_lanca
+  leaves:
+    - {when: {var: {name: vessa_dias_sem_pagar, min: 3}}, node: sai_sem_paga}
+    - {when: {any: [{knows: {who: npc, fact: jogador_executou}}, {knows: {who: npc, fact: jogador_agrediu}}]}, node: sai_sangue}
+    - {when: {knows: {who: npc, fact: jogador_roubou}}, node: sai_roubo}
+  remarks: ambient/vessa_estrada.yaml
+  witnesses: true

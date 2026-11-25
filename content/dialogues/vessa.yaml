@@ -1,6 +1,16 @@
 # Vessa, guarda do Posto (H4). Conta quem chega e quem vai.
 id: vessa
 start:
+  # Capítulo II (R6-08): a partir do dia 31
+  - {when: {all: [{companion: vessa}, {var: {name: vessa_dias_sem_pagar, min: 3}}]}, goto: sai_sem_paga}
+  - {when: {all: [{companion: vessa}, {any: [{knows: {who: npc, fact: jogador_executou}}, {knows: {who: npc, fact: jogador_agrediu}}]}]}, goto: sai_sangue}
+  - {when: {all: [{companion: vessa}, {knows: {who: npc, fact: jogador_roubou}}]}, goto: sai_roubo}
+  - {when: {all: [{time: {dayMin: 31}}, {companion: vessa}]}, goto: viagem}
+  - {when: {all: [{time: {dayMin: 31}}, {arc: {id: v1_vessa, stage: depois_assembleia}}]}, goto: decidindo}
+  - {when: {all: [{time: {dayMin: 31}}, {arc: {id: v1_vessa, stage: fica_na_guarda}}]}, goto: guarda_cidade}
+  - {when: {all: [{time: {dayMin: 31}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, goto: reconhecida}
+  - {when: {all: [{time: {dayMin: 31}}, {arc: {id: v1_vessa, stage: em_brasa}}]}, goto: em_brasa}
+  - {when: {all: [{time: {dayMin: 31}}, {arc: {id: v1_vessa, stage: [posto, volta_ao_posto]}}]}, goto: posto2}
   - {when: {arc: {id: h4_posto, stage: defendido}}, goto: obrigada}
   - {when: {arc: {id: h4_posto, stage: roubado}}, goto: roubado}
   - {goto: oi}
@@ -25,3 +35,120 @@ nodes:
     text: "Pela outra noite. Não conta ao Ibbo que eu disse obrigada."
   roubado:
     text: "Levaram dois fardos e um pedaço do meu braço. O braço volta."
+
+  # ------------------------------------------------------------ Capítulo II: no Posto
+  posto2:
+    text: "Entrou gente nova pela estrada do leste. Pagando papel que ontem não existia. Anotado."
+    choices:
+      - text: "Vou a Brasa-Velha. Vem?"
+        when: {all: [{arc: {id: v1_vessa, stage: posto}}, {not: {companion: vessa}}]}
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{setFlag: vessa_foi_de_graca}, {party: {add: vessa}}]
+        goto: aceita_cidade
+      - text: "Preciso de uma lança. Duas moedas por dia."
+        when: {all: [{opinion: {npc: vessa, min: 10}}, {has: {money: 2}}, {not: {companion: vessa}}]}
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{party: {add: vessa}}]
+        goto: aceita_paga
+      - text: "Preciso de uma lança. Duas moedas por dia."
+        when: {all: [{opinion: {npc: vessa, max: 9}}, {not: {companion: vessa}}]}
+        goto: nao_conhece
+      - {text: "Brasa-Velha. Já foi lá?", goto: ja_foi}
+      - {text: "Até."}
+  aceita_cidade:
+    text: "Brasa-Velha. Um dia de estrada. Vou, se você andar no meio dela."
+  aceita_paga:
+    text: "Duas por dia, na manhã. Atrasou, eu conto o atraso."
+  nao_conhece:
+    text: "Eu te conto há pouco tempo. Pra andar junto, preciso de conta mais longa."
+  ja_foi:
+    text: "Passei. Faz anos. Tinha quatro fornos acesos, e um só dono do carvão."
+
+  # ------------------------------------------------------------ Capítulo II: em Brasa-Velha
+  em_brasa:
+    text: "Seis ruas, um portão e uma chaminé. Já contei tudo. Falta contar quem."
+    choices:
+      - {text: "O que faz aqui?", goto: o_que_faz}
+      - {text: "Por que saiu da milícia?", goto: nao_conta}
+      - {text: "Conhece alguém daqui?", goto: conhece}
+      - {text: "Até."}
+  o_que_faz:
+    text: "Vigio o que me pagam para vigiar. Aqui pagam em dia, por enquanto. É o que eu procuro."
+    effects: [{learn: {who: player, fact: vessa_saiu_da_milicia, certainty: claim}}]
+  nao_conta:
+    text: "Saí. Cabe numa frase, e a frase acaba aí."
+    effects: [{learn: {who: player, fact: vessa_saiu_da_milicia, certainty: claim}}]
+  conhece:
+    text: "Um homem no portão. Conta em voz alta, como sempre contou."
+    effects: [{learn: {who: player, fact: garran_serviu_com_vessa, version: dela, certainty: claim}}]
+
+  reconhecida:
+    text: "Ele me viu no portão e disse meu nome antes de eu abrir a boca. Eu respondi com o dele."
+    choices:
+      - {text: "Vocês se conhecem.", goto: conhece_garran}
+      - text: "Viu o que houve na estrada do cobre?"
+        when: {any: [{flag: incidente_a}, {flag: incidente_b}, {flag: incidente_c}]}
+        goto: incidente_ela
+      - {text: "Até."}
+  conhece_garran:
+    text: "Servimos juntos, anos atrás. Ele guardava os números. Eu, a porta."
+    effects: [{learn: {who: player, fact: garran_serviu_com_vessa, certainty: claim}}]
+  incidente_ela:
+    text: "Vi. Conto do jeito que vi, sem tirar nem pôr. Quem quiser ouvir, que pergunte."
+    effects: [{learn: {who: player, fact: vessa_sabe_incidente, certainty: claim}}]
+    choices:
+      - text: "Fica na cidade, então."
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{setFlag: vessa_fica_cidade}, {opinion: {npc: npc, add: 3}}]
+        goto: fica
+      - {text: "Cada um com a sua conta."}
+  fica:
+    text: "Fico. Seis ruas sem vigia dão trabalho a quem sabe contar."
+
+  decidindo:
+    text: "Passou a assembleia. Hoje eu decido onde durmo. Amanhã eu conto se acertei."
+
+  guarda_cidade:
+    text: "Fiz da porta o meu lugar. Quem entra, eu conto. Quem sai, também."
+    choices:
+      - {text: "Boa guarda.", goto: obrigada_cidade}
+      - {text: "Até."}
+  obrigada_cidade:
+    text: "Boa é a que ninguém repara. Eu ainda reparo em mim."
+
+  # ------------------------------------------------------------ Capítulo II: companheira
+  viagem:
+    text: "Estou contando. Pode falar."
+    choices:
+      - {text: "Como está o braço?", goto: braco}
+      - {text: "Por que saiu da milícia?", goto: nao_conta_viagem}
+      - text: "Fica na cidade, em Brasa-Velha?"
+        when: {all: [{here: brasa_velha}, {arc: {id: v1_vessa, stage: [reconhecida, depois_assembleia]}}]}
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{setFlag: vessa_fica_cidade}, {party: {remove: vessa}}]
+        goto: fica
+      - text: "Por hoje é só. Pode ir."
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{party: {remove: vessa}}]
+        goto: dispensa
+      - {text: "Vamos."}
+  braco:
+    text: "Dói quando o tempo muda. O tempo muda sempre."
+  nao_conta_viagem:
+    text: "Saí. Isso eu te digo de graça. O resto não vende."
+    effects: [{learn: {who: player, fact: vessa_saiu_da_milicia, certainty: claim}}]
+  dispensa:
+    text: "Tá. Se me procurar, estou onde a conta fecha."
+
+  # saídas (npc.yaml: companion.leaves)
+  sai_sem_paga:
+    text: "Três dias sem a minha parte. Eu contei. Vou-me embora."
+  sai_sangue:
+    text: "Eu vi. Não ando com quem faz isso. Fica com a tua conta."
+  sai_roubo:
+    text: "Eu vi a mão. Daqui para a frente você anda sozinho."

@@ -1,0 +1,40 @@
+# Fatos de v1_vessa (Vessa, R6-08). Todos do Capítulo II e todos V0: o que Vessa diz de si.
+# Nenhuma versão diz por que ela saiu da milícia, e nenhum fato é conferível (nada de V1 aqui).
+
+- id: vessa_saiu_da_milicia
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [vessa, milicia, torek]
+  versions:
+    - {id: base, text: "Vessa serviu na milícia de Torek e saiu."}
+
+- id: garran_serviu_com_vessa
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [vessa, garran, milicia]
+  versions:
+    - {id: base, text: "Vessa e Garran serviram juntos, anos atrás."}
+    - {id: dela, text: "Vessa diz que Garran já contava em voz alta quando serviam juntos."}
+
+- id: vessa_sabe_incidente
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [vessa, rota, incidente]
+  versions:
+    - {id: base, text: "Vessa diz que viu o que houve na estrada do cobre e conta do jeito que viu."}
+
+- id: vessa_fica_na_cidade
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vessa, brasa_velha]
+  versions:
+    - {id: base, text: "Vessa ficou em Brasa-Velha, vigiando as ruas e o portão."}
+    - {id: rumor, text: "Dizem que a mulher do Posto agora vigia o portão de Brasa-Velha."}
