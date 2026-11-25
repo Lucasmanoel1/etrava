@@ -148,3 +148,16 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R5-15 | Retratos de camada A | feito | orquestrador | 150 créditos; aceitos de primeira (D-160) |
 | R5-16 | Ilustração do mapa da região | feito | orquestrador | 2 gerações (120 créditos; a 1ª pôs o vau fora do caminho); `TelaMapa` desenha a `map` da região; mapPos dos 5 lugares no desenho; total Dreamina 0.2: 480 de 1.200 |
 | R5-17 | Capturas r5, atlas, parada | feito | orquestrador | `verificar` verde 11 min 52 s; v8 contra a base de antes do R5: 24 iguais; atlas 7 páginas (D-162); bench Brasa-Velha noite zoom 0: 864 / 1 % 521 FPS |
+| R6-01 | Camada por capítulo, ET-15, carta do Cap. I | feito | etrava-codigo | `FactDef.chapter`; ET-07/ET-15; item `carta_cap1` |
+| R6-01b | Testes do Cap. I depois da junção | em andamento | etrava-codigo | criado na junção (aa2a3fd): conteúdo do cap2 não pode mexer nas crônicas do Cap. I |
+| R6-02 | Balanço da estação | feito | etrava-codigo | `Balanco`, `season.everyDays`; `ChapterEnded` diz se é balanço |
+| R6-03 | B1, a rota de Torek | feito | etrava-conteudo | junto; desertor colado em `enemies.yaml` |
+| R6-04 | B2 e J5 | feito | etrava-conteudo | junto; rastro de A2 usa `averiguacao` |
+| R6-05 | B3, o sal | em andamento | etrava-conteudo | |
+| R6-06 | Mundo da estrada | em andamento | etrava-conteudo | |
+| R6-07 | J1–J4 | em andamento | etrava-conteudo | |
+| R6-08 | Vessa | em andamento | etrava-conteudo | adiantado: B1 e B2 já juntos |
+| R6-09 | Juna | em andamento | etrava-conteudo | adiantado |
+| R6-10 | Garran | em andamento | etrava-conteudo | adiantado; usa ids do `v1_vessa` (R6-08) |
+| R6-11 | Mina | em andamento | etrava-conteudo | adiantado |
+| R6-13 | Oren | em andamento | etrava-conteudo | adiantado |
