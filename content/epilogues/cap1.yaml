@@ -35,238 +35,298 @@ slots:
 fragments:
   - slot: abertura
     text: "Trinta dias em Pedra-Mansa. A oficina abriu e fechou trinta vezes, e quase tudo o que aconteceu, aconteceu do lado de fora."
+    letter: "Escrevo de Pedra-Mansa: trinta dias, e quase tudo aconteceu lá fora."
 
   # ---- A1: o destino de Nalia
   - slot: a1_nalia
     priority: 10
     when: {arc: {id: a1_nalia, stage: custo_dividido}}
     text: "Nalia dorme. Três pessoas do vilarejo passaram a dormir um pouco pior, e nenhuma delas reclama em voz alta. Ninguém sabe dizer direito o que foi repartido."
+    letter: "Dizem que a Nalia dorme. Umas três pessoas daqui dormem pior e nenhuma reclama, e não sei se uma coisa tem a ver com a outra."
   - slot: a1_nalia
     priority: 10
     when: {arc: {id: a1_nalia, stage: arvore_morre}}
     text: "Nalia soltou a árvore, e a árvore secou em dois dias, como se nunca tivesse voltado. A menina dorme. Ainda senta debaixo dos galhos, de tarde."
+    letter: "A árvore do moinho secou em dois dias. A menina dorme, e de tarde ainda vai sentar debaixo dela."
   - slot: a1_nalia
     priority: 10
     when: {arc: {id: a1_nalia, stage: estabilizada}}
     text: "Um homem de livros ficou três dias no moinho e foi embora sem cobrar. A árvore continua de pé e Nalia voltou a dormir, pouco. Ele não explicou o que fez; talvez não soubesse."
+    letter: "Veio um homem de livros e ficou três dias no moinho. Foi embora sem cobrar, e a menina anda dormindo, pouco."
   - slot: a1_nalia
     priority: 10
     when: {arc: {id: a1_nalia, stage: pai_corta_arvore}}
     text: "O moleiro cortou a árvore numa manhã, antes de a filha acordar. Nalia voltou a dormir e deixou de falar com ele por um tempo que ninguém mediu."
+    letter: "Cortaram a árvore do moinho numa manhã, antes de a menina acordar. Ela dorme, mas faz tempo que não fala com o pai."
   - slot: a1_nalia
     priority: 10
     when: {arc: {id: a1_nalia, stage: nalia_piora}}
     text: "Ninguém cortou a árvore, e ninguém achou outro jeito. Ela está mais verde do que nunca. Nalia não sai mais de casa."
+    letter: "A árvore do moinho está mais verde que nunca, e a Nalia não sai de casa. Ninguém fez nada."
   - slot: a1_nalia
     text: "No moinho, a história da menina e da árvore ainda não acabou."
+    letter: "Do moinho não se sabe nada de novo. A menina e a árvore seguem como estavam."
 
   # ---- a árvore, vista de fora
   - slot: arvore
     when: {prop: {key: arvore_nalia, state: cortada}}
     text: "No quintal do moinho ficou um toco claro, que escurece a cada chuva."
+    letter: "Ficou um toco claro no quintal do moinho, e escurece a cada chuva."
   - slot: arvore
     when: {all: [{prop: {key: arvore_nalia, state: viva}}, {flag: custo_foi_dividido}]}
     text: "A árvore dá sombra de novo. Quem passa por ela boceja, e depois ri de ter bocejado."
+    letter: "A árvore deu sombra de novo. Quem passa boceja e ri de ter bocejado."
   - slot: arvore
     when: {prop: {key: arvore_nalia, state: viva}}
     text: "A árvore do moinho continua viva, e as pessoas aprenderam a dar a volta por fora do quintal."
+    letter: "A árvore do moinho segue de pé, e o povo dá a volta por fora do quintal."
 
   # ---- o que o protagonista fez (ou não) no moinho
   - slot: moinho
     priority: 5
     when: {flag: vol_jogador}
     text: "Você também dorme um pouco pior agora. Não é sono ruim; é só mais curto, e de vez em quando tem folha nele."
+    letter: "Dizem que quem esteve lá dentro volta com o sono curto. Não sei se vale para você."
   - slot: moinho
     priority: 5
     when: {flag: jogador_apoiou_corte}
     text: "Doran ainda lhe agradece a ajuda com o machado. Nalia desvia o olhar quando você entra no moinho."
+    letter: "Ainda se fala bem de você por causa do machado. A Nalia, quando se diz o seu nome, olha para o outro lado."
   - slot: moinho
     priority: 5
     when: {flag: ligacao_cortada}
     text: "Foi você quem disse a ela para soltar. Ela nunca lhe cobrou isso, o que é pior."
+    letter: "A Nalia nunca falou mal de você. Também não fala de você, e isso pesa."
   - slot: moinho
     when: {not: {knows: {who: player, fact: arvore_voltou}}}
     text: "Você soube de pouca coisa do que se passou no moinho. A farinha atrasou alguns dias; foi só o que chegou à oficina."
+    letter: "Do moinho a gente não soube quase nada. Só que a farinha atrasou uns dias."
 
   # ---- A2: Avel
   - slot: a2_avel
     priority: 10
     when: {arc: {id: a2_avel, stage: confessa}}
     text: "Avel contou uma parte. Não a melhor, nem a pior: a que cabia numa noite. Depois voltou à bancada, e o torno continua puxando para a esquerda."
+    letter: "Dizem que o Avel falou, mas só uma parte, e ninguém sabe qual. Voltou para a bancada, e o torno ainda puxa para a esquerda."
   - slot: a2_avel
     priority: 10
     when: {arc: {id: a2_avel, stage: encontrado}}
     text: "O homem de fora achou Avel. Passaram a noite na oficina, de porta fechada. De manhã o homem foi embora pela estrada, e Avel não disse uma palavra sobre aquilo, nem nos dias seguintes."
+    letter: "Veio um homem de fora e passou a noite fechado na oficina com o Avel. Foi embora de manhã, e o Avel não diz uma palavra disso."
   - slot: a2_avel
     priority: 10
     when: {arc: {id: a2_avel, stage: partiu}}
     text: "Avel foi embora numa noite sem lua. Deixou a oficina, as ferramentas arrumadas por tamanho e um bilhete no bolso do seu avental. Não disse para onde."
+    letter: "O Avel foi embora numa noite sem lua. Deixou as ferramentas arrumadas por tamanho e não disse para onde."
   - slot: a2_avel
     priority: 10
     when: {arc: {id: a2_avel, stage: averiguacao}}
     text: "A comitiva levou Avel para averiguação. Ninguém em Pedra-Mansa sabe o que se averigua num homem de sessenta anos, nem para onde se leva alguém para isso."
+    letter: "A comitiva levou o Avel para averiguação. Aqui ninguém sabe o que se averigua num homem daquela idade."
   - slot: a2_avel
     text: "Avel continua na oficina, fazendo o que sempre fez, falando o que sempre falou, que é pouco."
+    letter: "O Avel segue na oficina, fazendo o de sempre e falando pouco."
 
   - slot: oficina
     priority: 10
     when: {all: [{flag: oficina_do_aprendiz}, {var: {name: dias_de_trabalho, min: 5}}]}
     text: "A oficina é sua agora. As encomendas continuam chegando, e você descobriu que sabe fazer mais do que achava, e menos do que Avel fazia."
+    letter: "A oficina ficou com você e as encomendas ainda vêm. Dizem que o serviço sai bom, só que não é igual ao do Avel."
   - slot: oficina
     priority: 8
     when: {flag: oficina_do_aprendiz}
     text: "A oficina é sua agora. Às vezes você ainda deixa a lima fina separada, para quando ele voltar."
+    letter: "Na oficina alguém ainda guarda a lima fina separada, para quando o Avel voltar."
   - slot: oficina
     priority: 5
     when: {any: [{knows: {who: player, fact: papeis_nome_raspado}}, {knows: {who: player, fact: carta_assinada_iria}}]}
     text: "Você sabe de um nome raspado e de uma carta assinada por uma mulher chamada Iria. Não sabe o que fazer com nenhum dos dois."
+    letter: "Ficaram uns papéis com você, disseram. Não pergunto."
   - slot: oficina
     priority: 4
     when: {knows: {who: player, fact: avel_trabalhou_em_mir}}
     text: "Mir deixou de ser só o nome de um acidente distante. Agora tem a forma de uma carroça e de alguém chorando o caminho inteiro."
+    letter: "Passou gente falando de Mir, e o nome do Avel veio junto. Não sei mais do que isso."
 
   # ---- A3: a estrutura enterrada
   - slot: a3_estrutura
     priority: 12
     when: {knows: {who: player, fact: eco_no_buraco}}
     text: "Lá embaixo, no escuro, alguém chamou um nome que não era o seu. Você não contou isso a ninguém. Bento tapou o buraco, e o trigo cresceu por cima."
+    letter: "Do que há no buraco do campo não se sabe nada. O Bento tapou, e o trigo cresceu por cima."
   - slot: a3_estrutura
     priority: 10
     when: {arc: {id: a3_estrutura, stage: mostrado}}
     text: "Você desceu no buraco do campo e voltou com pedra riscada e lascas mornas. Durante uma semana não se falou de outra coisa. Depois Bento tapou o buraco, e o trigo cresceu por cima como se nada houvesse embaixo."
+    letter: "Falou-se uma semana inteira da pedra riscada que você trouxe do buraco. Depois o Bento tapou, e o trigo cresceu por cima."
   - slot: a3_estrutura
     priority: 10
     when: {arc: {id: a3_estrutura, stage: registrado}}
     text: "O registrador de Caldris desenhou o buraco do campo num caderno e mandou tapar. O desenho seguiu para o norte. O que havia embaixo ficou onde estava."
+    letter: "O homem de Caldris desenhou o buraco do campo num caderno e mandou tapar. O desenho foi para o norte."
   - slot: a3_estrutura
     priority: 10
     when: {arc: {id: a3_estrutura, stage: tapado}}
     text: "Bento tapou o buraco do campo com terra e pedra e plantou por cima. Nas noites quietas, quem passa ali jura que o chão está morno."
+    letter: "O Bento tapou o buraco do campo e plantou por cima. Dizem que nas noites quietas o chão ali fica morno."
   - slot: a3_estrutura
     text: "No campo de Bento, a terra continua mole num canto. Ninguém pisa ali sem pensar."
+    letter: "No campo do Bento tem um canto de terra mole. Ninguém pisa ali sem pensar."
 
   # ---- H1: o ladrão de frutas
   - slot: h1_frutas
     priority: 10
     when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}
     text: "O ladrão das maçãs era Pipo, alimentando um cachorro manco atrás do feno. O cachorro se chama Toco, dorme na porta de Celi e come mais maçã do que antes."
+    letter: "Era o Pipo o das maçãs, por causa de um cachorro manco. O bicho se chama Toco e dorme na porta da Celi."
   - slot: h1_frutas
     priority: 10
     when: {arc: {id: h1_frutas, stage: segredo_guardado}}
     text: "As maçãs de Celi pararam de sumir. Ela nunca soube por quê. Atrás do feno, um cachorro manco come pão, e um menino guarda um segredo com você."
+    letter: "As maçãs da Celi pararam de sumir. Ela não sabe por quê, e eu também não."
   - slot: h1_frutas
     text: "Ainda somem maçãs do pomar de Celi. Ela já desconfia de todo mundo, menos de quem devia."
+    letter: "Ainda somem maçãs da Celi. Ela desconfia de todo mundo."
 
   # ---- H2: a divisa
   - slot: h2_divisa
     priority: 10
     when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}
     text: "A faixa entre os campos de Bento e Gil voltou a ser o que era: o caminho dos mortos. Os dois arrancaram juntos as estacas de Caldris e passaram o resto da tarde sem se falar, o que entre eles é paz."
+    letter: "O Bento e o Gil arrancaram juntos as estacas de Caldris e passaram a tarde sem se falar. Entre eles isso é paz."
   - slot: h2_divisa
     priority: 10
     when: {arc: {id: h2_divisa, stage: piorou}}
     text: "Bento arrancou as estacas da divisa numa noite, e Gil foi se queixar ao registrador. Os dois não se falam mais. Na faixa entre os campos cresce mato, a única coisa ali que ninguém disputa."
+    letter: "O Bento arrancou as estacas da divisa de noite, e o Gil foi se queixar ao registrador. Não se falam mais."
   - slot: h2_divisa
     text: "Bento e Gil continuam brigando pela faixa entre os campos. Os avôs dos dois não foram consultados."
+    letter: "O Bento e o Gil seguem brigando pela faixa entre os campos."
 
   # ---- H3: os apostadores
   - slot: h3_apostas
     priority: 10
     when: {arc: {id: h3_apostas, stage: lauro_barrado}}
     text: "Marta proibiu o dado de Lauro na taverna. Ele devolveu umas moedas a Ciro, e agora joga sozinho no canto, contra ninguém, e ainda assim ganha."
+    letter: "Proibiram o dado do Lauro na taverna. Ele joga sozinho no canto, e ainda assim ganha."
   - slot: h3_apostas
     priority: 10
     when: {arc: {id: h3_apostas, stage: as_pazes}}
     text: "Ciro virou a mesa da taverna e chamou Lauro de ladrão. Dois dias depois estavam jogando de novo. Um dia Lauro fica honesto."
+    letter: "O Ciro virou a mesa e chamou o Lauro de ladrão. Dois dias depois jogavam de novo."
   - slot: h3_apostas
     text: "Na taverna, Lauro e Ciro continuam jogando dados toda noite. Ciro continua perdendo, e jurando que é a última."
+    letter: "O Lauro e o Ciro jogam dado toda noite. O Ciro perde e jura que é a última."
 
   # ---- H4: o Posto
   - slot: h4_posto
     priority: 10
     when: {arc: {id: h4_posto, stage: defendido}}
     text: "Na noite em que os saqueadores vieram ao Posto, você estava lá. Levaram menos do que vieram buscar. Ibbo faz preço de amigo, e Vessa conta você entre os que chegam, não entre os que passam."
+    letter: "Na noite dos saqueadores no Posto, dizem que você estava lá. Levaram menos do que vieram buscar, e ouvi que no Posto você conta como amigo."
   - slot: h4_posto
     priority: 10
     when: {arc: {id: h4_posto, stage: roubado}}
     text: "Os saqueadores levaram dois fardos de sal do Posto, numa noite. Vessa ficou com uma cicatriz no braço. Ibbo subiu os preços, e diz que não foi por isso."
+    letter: "Os saqueadores levaram dois fardos de sal do Posto. A Vessa ficou com uma cicatriz no braço, e o Ibbo subiu os preços."
   - slot: h4_posto
     text: "No Posto da Encruzilhada, Ibbo ainda procura braço para carga e vigia. Vessa ainda conta quem chega e quem vai, e as contas ainda não fecham."
+    letter: "O Ibbo ainda procura braço para carga e vigia no Posto."
 
   # ---- H5: a festa
   - slot: h5_festa
     priority: 10
     when: {arc: {id: h5_festa, stage: acabou}}
     text: "Houve festa da colheita na praça. Sopa de graça até acabar, Lauro dançando mal e ninguém brigando. Foi uma noite boa, dessas de que só se lembra depois."
+    letter: "Houve festa da colheita na praça, com sopa de graça e o Lauro dançando mal. Ninguém brigou."
   - slot: h5_festa
     text: "O trigo está no celeiro. A festa da colheita ficou para quando der."
+    letter: "O trigo está no celeiro, e a festa da colheita ficou para quando der."
 
   - slot: cemiterio
     priority: 10
     when: {all: [{prop: {key: estacas_cemiterio, state: fincada}}, {knows: {who: player, fact: anselmo_trem_cemiterio}}]}
     text: "Na festa, o velho Anselmo disse que o trem ia passar por cima dos mortos. Riram. Dias depois as estacas de Caldris atravessaram o cemitério em linha reta. Ninguém riu mais, e Anselmo também não."
+    letter: "Na festa o velho Anselmo disse que o trem ia passar por cima dos mortos, e riram. Depois as estacas atravessaram o cemitério em linha reta, e ninguém riu mais."
   - slot: cemiterio
     when: {prop: {key: estacas_cemiterio, state: fincada}}
     text: "Há estacas com fita vermelha atravessando o cemitério. Firmino arranca, e alguém finca de novo."
+    letter: "Tem estacas com fita vermelha no meio do cemitério. Arrancam, e alguém finca de novo."
 
   # ---- o mundo lá fora
   - slot: ferrovia
     when: {all: [{flag: ferrovia_aprovada}, {knows: {who: player, fact: ferrovia_aprovada}}]}
     text: "Em Caldris aprovaram os primeiros trechos da ferrovia. Você ouviu a notícia e ainda não sabe se ela é boa."
+    letter: "Em Caldris aprovaram os primeiros trechos da ferrovia, ouvi dizer. Não sei se é coisa boa."
   - slot: ferrovia
     when: {flag: ferrovia_aprovada}
     text: "Longe dali, em Caldris, alguém assinou os primeiros papéis de uma ferrovia. A notícia ainda não chegou a você."
+    letter: "Dizem que em Caldris alguém assinou papéis de uma ferrovia. Por aqui ainda é só conversa."
 
   - slot: sal
     when: {flag: sal_subiu}
     text: "O sal de remédio subiu de preço no Posto, e a curandeira passou a contar os grãos."
+    letter: "O sal de remédio subiu no Posto. Aqui se conta grão por grão."
 
   - slot: sacerdote
     when: {flag: sacerdote_sumiu}
     text: "Um sacerdote de Orra sumiu na estrada. Em Pedra-Mansa ninguém sabia o nome dele, e mesmo assim se falou nisso por uma semana."
+    letter: "Sumiu um sacerdote de Orra na estrada. Ninguém aqui conhecia, e se falou nisso uma semana."
 
   - slot: berta
     when: {arc: {id: e4_berta, stage: foi_embora}}
     text: "A mulher que atravessou o incêndio, dizem, largou a casa de porta aberta e foi embora. Cada viajante conta um motivo."
+    letter: "A mulher que atravessou o incêndio largou a casa de porta aberta e foi embora. Cada um que passa conta um motivo."
   - slot: berta
     when: {arc: {id: e4_berta, stage: memorial}}
     text: "Dizem que vão erguer um memorial para a mulher que atravessou o incêndio. Dizem também que os vizinhos dela não foram convidados."
+    letter: "Dizem que vão erguer um memorial para a mulher do incêndio. Os vizinhos dela, ao que parece, não foram chamados."
   - slot: berta
     when: {arc: {id: e4_berta, stage: [milagre, vizinhos]}}
     text: "A história da mulher que atravessou o incêndio continua chegando, cada vez de um jeito."
+    letter: "A história da mulher do incêndio continua chegando, e cada vez é outra."
 
   - slot: estrada
     when: {flag: estrada_cobrada}
     text: "Na estrada, um homem passou a cobrar pela segurança de quem viaja. Uns chamam isso de roubo; outros, de governo."
+    letter: "Na estrada tem homem cobrando de quem viaja, e chamam isso de segurança. Uns dizem roubo, outros governo."
 
   # ---- como o vilarejo olha para o protagonista
   - slot: vizinhos
     priority: 5
     when: {any: [{opinion: {npc: moleiro, max: -40}}, {opinion: {npc: aldea, max: -40}}, {opinion: {npc: taberneira, max: -40}}]}
     text: "Há portas em Pedra-Mansa que se fecham quando você passa. Ninguém lhe disse por quê; não precisou."
+    letter: "Tem portas em Pedra-Mansa que ficaram fechadas para você. Ninguém disse por quê, e acho que não precisa."
   - slot: vizinhos
     when: {all: [{opinion: {npc: moleiro, min: 20}}, {opinion: {npc: nalia, min: 5}}]}
     text: "No moinho, guardam um lugar para você no banco de fora."
+    letter: "No moinho guardam um lugar para você no banco de fora."
   - slot: vizinhos
     text: "Para o vilarejo, você continua sendo o aprendiz da oficina: o que está sempre com graxa na cara."
+    letter: "Para o povo daqui você ainda é o aprendiz da oficina, o da graxa na cara."
 
   # ---- a vida do próprio personagem: trabalho e dinheiro (M5)
   - slot: vida
     priority: 20
     when: {var: {name: dias_de_trabalho, min: 15}}
     text: "Na oficina e no campo, já ninguém precisa explicar duas vezes. As mãos aprenderam antes da cabeça."
+    letter: "Diziam que na oficina e no campo ninguém precisava lhe explicar duas vezes."
   - slot: vida
     priority: 15
     when: {has: {money: 80}}
     text: "No fundo da bolsa sobrou dinheiro. É a primeira vez que sobra, e você ainda não sabe o que fazer com ele."
+    letter: "Disseram que sobrou dinheiro na sua bolsa, pela primeira vez. Ainda bem."
   - slot: vida
     priority: 10
     when: {var: {name: dias_de_trabalho, max: 2}}
     text: "Trabalho, quase nenhum. A bolsa sabe disso antes de qualquer pessoa."
+    letter: "Trabalho você teve pouco, a gente viu."
 
   - slot: caderno
     when: {knows: {who: player, fact: custo_pode_ser_dividido}}
     text: "No caderno ficou uma anotação que você relê às vezes: o que pesa sobre um, talvez possa pesar um pouco sobre vários. Ninguém lhe garantiu que é verdade."
+    letter: "Dizem que você andava com um caderno e anotava coisas. Guardei a curiosidade para mim."
 
   - slot: fecho
     text: "A estrada continua no mesmo lugar. O resto, não."
+    letter: "A estrada está no mesmo lugar. O resto daqui, não."
