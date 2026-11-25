@@ -1,0 +1,49 @@
+# Rui, cobrador da Rota no vau. R6-16. Voz: cansado, curto; manda dinheiro para casa; não quer briga.
+# B1 (a): se o incidente foi o carroceiro, ele fala disso sem tomar partido.
+id: rui
+start:
+  - {when: {flag: rota_saiu}, goto: saiu}
+  - {when: {flag: incidente_a}, goto: carroceiro}
+  - {when: {flag: rota_cobra}, goto: vau}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "Estou contando. Quando acabo de contar, começo de novo."
+    choices:
+      - {text: "Contando o quê?", goto: conta}
+      - {text: "Até mais."}
+  conta:
+    text: "O que passa. É só isso. Eu não cobro. Eu conto. Ele que cobra."
+  vau:
+    text: "Eu não cobro. Eu conto. Ele que cobra."
+    choices:
+      - {text: "Quem é 'ele'?", goto: ele}
+      - {text: "Por cabeça?", goto: cabeca}
+      - {text: "E em casa?", goto: casa}
+      - text: "A ponte?"
+        when: {flag: j3_obra_no_vau}
+        goto: ponte
+      - {text: "Até mais."}
+  ele:
+    text: "O papel. O nome no alto do papel. Eu só tenho o dedo na linha."
+    effects: [{learn: {who: player, fact: recibo_da_rota, certainty: claim}}]
+  cabeca:
+    text: "Carroça, uma conta. Gente a pé, outra. Eu conto pela fila."
+    effects: [{learn: {who: player, fact: rota_cobra_por_cabeca, certainty: claim}}]
+  casa:
+    text: "Mando o que sobra. Sobra pouco, mas a minha mãe diz que dá para o mês."
+  ponte:
+    text: "De manhã eu seguro a corda. É o único trabalho aqui que não precisa de papel."
+  carroceiro:
+    text: "Eu não bati em ninguém. Eu estava contando. Quando olhei, já tinha acabado."
+    effects: [{learn: {who: player, fact: cobrador_espancou_carroceiro, certainty: claim}}]
+    choices:
+      - {text: "Você viu quem foi?", goto: viu}
+      - {text: "Vai dizer isso a quem?", goto: quem_diz}
+      - {text: "Deixa."}
+  viu:
+    text: "Vi o fim. Quem começa, eu não vi. Isso muda alguma coisa para você?"
+  quem_diz:
+    text: "A quem perguntar. Mas ninguém pergunta o que eu vi, só o que eu conto."
+  saiu:
+    text: "Arrumei a trouxa. Se não tem Rota, não tem o que contar."

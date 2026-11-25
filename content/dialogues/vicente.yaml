@@ -1,0 +1,45 @@
+# Vicente, cobrador da Rota no portão. R6-16. Voz: gosta do serviço, fala de regra como de elogio.
+# Não diz se Torek é bom, nem onde ele está.
+id: vicente
+start:
+  - {when: {flag: rota_saiu}, goto: saiu}
+  - {when: {flag: rota_tem_portao}, goto: portao_dele}
+  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}]}, goto: desertores}
+  - {when: {flag: rota_cobra}, goto: cobra}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "Portão limpo, vara no lugar, nome anotado. Dá gosto quando as coisas fazem sentido."
+    choices:
+      - {text: "Quem é você?", goto: quem}
+      - {text: "Até mais."}
+  quem:
+    text: "Vicente. Estou no portão. Quem está no portão, vê o mundo passar e anota."
+  cobra:
+    text: "Pagou, passa. Não pagou, conversa comigo."
+    choices:
+      - text: "Quanto é?"
+        goto: quanto
+      - text: "Isto é o recibo?"
+        when: {knows: {who: player, fact: recibo_da_rota}}
+        goto: recibo
+      - {text: "E o Rui?", goto: rui}
+      - {text: "Ponte do vau?", when: {flag: j3_obra_no_vau}, goto: ponte}
+      - {text: "Até mais."}
+  quanto:
+    text: "Carroça é uma conta, gente a pé é outra. Quem sabe a de cabeça fica de olho no portão."
+    effects: [{learn: {who: player, fact: rota_cobra_por_cabeca, certainty: claim}}]
+  recibo:
+    text: "Com o papel, não paga duas vezes. Sem o papel, paga as duas."
+  rui:
+    text: "Rui conta no vau e eu aqui. É serviço de dois, mas só um tem a promoção."
+    effects: [{learn: {who: player, fact: vicente_e_rui_cobram, certainty: claim}}]
+  ponte:
+    text: "Eu dou o braço de tarde. A Rota também atravessa, não é?"
+  desertores:
+    text: "Entraram no portão e eu ainda estou contando os pés. Foi serviço que não pedi."
+    effects: [{learn: {who: player, fact: desertores_no_portao, certainty: claim}}]
+  portao_dele:
+    text: "O portão fechou e abriu de novo. Agora ele tem dono, e eu sou o que conta."
+  saiu:
+    text: "Pediram para sair. Eu saí. Não tem outra coisa."

@@ -1,0 +1,58 @@
+# Tisa, carregadora do pátio. R6-16. Voz: seca, de quem carrega peso; não diz nome, nem o dela.
+# B3: vende saco de sal sem selo (só depois que o sal faltou); o jogador pode apresentá-la a Belmiro
+# (`apresentou_tisa`, que o arco lê). A denúncia ao entreposto não é daqui (Rede põe `denunciou_tisa`).
+id: tisa
+start:
+  - {when: {flag: denunciou_tisa}, goto: fechada}
+  - {when: {knows: {who: npc, fact: tisa_vende_sem_selo}}, goto: sal}
+  - {goto: patio}
+nodes:
+  patio:
+    text: "Saco de grão, saco de carvão, saco de cal. Todo saco tem dono, e eu não pergunto quem."
+    choices:
+      - {text: "E o seu nome?", goto: nome}
+      - {text: "Pesa muito?", goto: peso}
+      - {text: "Até mais."}
+  nome:
+    text: "Nome é coisa que se empresta. Sal, não."
+  peso:
+    text: "Pesa o que pesa. Depois de um tempo você carrega pelas costas e pensa em outra coisa."
+  sal:
+    text: "Se é sal que você quer, tenho. Não tem o selo. Tem o gosto."
+    choices:
+      - text: "Um saco."
+        when: {has: {money: 14}}
+        effects:
+          - {take: {money: 14}}
+          - {give: {item: saco_sal}}
+          - {learn: {who: player, fact: tisa_vende_sem_selo, certainty: witnessed}}
+        goto: vendeu
+      - text: "De onde vem?"
+        goto: amigo
+      - text: "O prático precisa de sal. Eu levo você até ele."
+        when: {all: [{not: {flag: apresentou_tisa}}, {not: {flag: denunciou_tisa}}]}
+        tag: Apresentar
+        relevant: true
+        channels: [npc, ambiente]
+        effects: [{setFlag: apresentou_tisa}, {opinion: {npc: tisa, add: 3}}]
+        goto: apresentada
+      - {text: "Deixa."}
+  vendeu:
+    text: "Quatorze. Se perguntarem, você achou no chão."
+  amigo:
+    text: "De um amigo. Amigo não tem selo."
+    effects: [{learn: {who: player, fact: sal_de_um_amigo, certainty: claim}}]
+    choices:
+      - {text: "Quanto tem?", goto: quanto}
+      - {text: "Hm."}
+  quanto:
+    text: "O que um carregador consegue esconder. Dá para umas poucas bocas."
+  apresentada:
+    text: "Sem eu dizer nome?"
+    choices:
+      - {text: "Sem nome.", goto: ela_vai}
+      - {text: "Só 'a do sal'."}
+  ela_vai:
+    text: "Então vou. Mas você anda na frente."
+  fechada:
+    text: "Hoje não. Hoje eu só carrego."
