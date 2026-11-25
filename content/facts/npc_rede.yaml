@@ -1,0 +1,19 @@
+# Rede Saran (R6-12). Fatos que só ela sustenta no começo. Capítulo II, camada V0.
+
+- id: saran_entreposto
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rede, entreposto, sal]
+  versions:
+    - {id: base, text: "O entreposto do sal é da família Saran, e Rede o toca com o nome da família na conta."}
+
+- id: rede_prima_de_ibbo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [rede, caravana]
+  versions:
+    - {id: base, text: "Rede Saran é prima de Ibbo, e não deixa ninguém esquecer que prima não é sócia."}
