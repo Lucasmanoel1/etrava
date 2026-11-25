@@ -1,0 +1,84 @@
+# Conversas ambientes do acampamento do vau (R7-04), do dia 31 em diante. Quem conversa está junto pela agenda:
+#  - Sena (agrimensora) e Aurel (registrador): de manhã e à noite no ponto `agrimensora`; ao meio-dia, com Avel, no `acampamento`.
+#  - Aurel (só com A2 `averiguacao`) e Avel: à tarde, no `acampamento`.
+#  - Sena e Rui: à tarde, Sena na ponte e Rui no pedágio (Rota cobra) ou, na obra da ponte (J3), os dois na ponte de manhã.
+#  - Sena e Vicente: à tarde, Sena na ponte e Vicente no pedágio (a cidade guarda o trecho) ou, na obra, os dois na ponte.
+# Nada aqui diz o que Mir foi, nem o que Avel fez; Aurel e Sena só falam de medida e de edital.
+
+- id: vau_medida_do_dia
+  participants: [agrimensora, registrador]
+  when: {all: [{time: {dayMin: 31, hourFrom: 6, hourTo: 12}}, {arc: {id: a2_avel, stage: averiguacao}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: registrador, text: "A medida de hoje difere da de ontem em duas varas."}
+    - {speaker: agrimensora, text: "O vau andou. Ou a corda encolheu."}
+    - {speaker: registrador, text: "Corda não encolhe em registro."}
+    - {speaker: agrimensora, text: "No meu, encolhe toda noite."}
+  facts: [acampamento_no_vau]
+
+- id: vau_edital_na_beira
+  participants: [agrimensora, registrador]
+  when: {all: [{time: {dayMin: 31, hourFrom: 17, hourTo: 22}}, {arc: {id: a2_avel, stage: averiguacao}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: registrador, text: "O edital permite acampamento por prazo certo."}
+    - {speaker: agrimensora, text: "O vau não leu o edital."}
+    - {speaker: registrador, text: "Leia-o em voz alta. A água cede a quem insiste."}
+
+- id: vau_almoco_sob_guarda
+  participants: [agrimensora, registrador, avel]
+  when: {all: [{time: {dayMin: 31, hourFrom: 12, hourTo: 13}}, {arc: {id: a2_avel, stage: averiguacao}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: agrimensora, text: "Ele come pouco."}
+    - {speaker: registrador, text: "Come o que lhe dão, na hora em que lhe dão."}
+    - {speaker: avel, text: "A sopa está boa."}
+    - {speaker: agrimensora, text: "Ele disse que a sopa está boa."}
+    - {speaker: registrador, text: "Anotado."}
+  facts: [avel_guardado_no_vau]
+
+- id: vau_papel_para_quem_nao_tem
+  participants: [registrador, avel]
+  when: {all: [{time: {dayMin: 31, hourFrom: 13, hourTo: 17}}, {arc: {id: a2_avel, stage: averiguacao}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: registrador, text: "O senhor pode pedir papel, se quiser escrever a alguém."}
+    - {speaker: avel, text: "Não tenho a quem."}
+    - {speaker: registrador, text: "Então o papel fica à disposição. É o que o edital prevê."}
+  facts: [avel_guardado_no_vau]
+
+- id: vau_corda_no_pedagio
+  participants: [agrimensora, rui]
+  when: {all: [{time: {dayMin: 31, hourFrom: 13, hourTo: 17}}, {flag: rota_cobra}, {not: {flag: cidade_guarda_trecho}}, {not: {flag: rota_saiu}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: rui, text: "A senhora vai pagar pela corda?"}
+    - {speaker: agrimensora, text: "Medida não paga passagem. Pergunte a quem vende o papel."}
+    - {speaker: rui, text: "Eu só conto. Conto a corda como uma."}
+  facts: [acampamento_no_vau]
+
+- id: vau_medida_e_guarda
+  participants: [agrimensora, vicente]
+  when: {all: [{time: {dayMin: 31, hourFrom: 13, hourTo: 17}}, {flag: cidade_guarda_trecho}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: vicente, text: "A senhora mede o vau e a gente guarda. Dá no mesmo, só que o meu lado cansa."}
+    - {speaker: agrimensora, text: "O meu também. Só que o meu cansa por escrito."}
+
+- id: vau_ponte_na_corda
+  participants: [agrimensora, rui]
+  when: {all: [{time: {dayMin: 31, hourFrom: 9, hourTo: 13}}, {flag: j3_obra_no_vau}, {arc: {id: j3_ponte, stage: [obra, entendem_se]}}]}
+  cooldownHours: 24
+  lines:
+    - {speaker: rui, text: "Corda segura, medida certa. Nunca vi as duas juntas."}
+    - {speaker: agrimensora, text: "Eu trouxe a corda e o nó. O palmo, cada um traz o seu."}
+  facts: [ponte_medida_briga]
+
+- id: vau_ponta_da_corda
+  participants: [agrimensora, vicente]
+  when: {all: [{time: {dayMin: 31, hourFrom: 14, hourTo: 18}}, {flag: j3_obra_no_vau}, {arc: {id: j3_ponte, stage: entendem_se}}]}
+  cooldownHours: 24
+  lines:
+    - {speaker: vicente, text: "Segurei a ponta o dia todo."}
+    - {speaker: agrimensora, text: "Quem segura a ponta também mede. Só não cobra por isso."}
+  facts: [ponte_sena_corda]

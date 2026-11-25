@@ -9,6 +9,12 @@ faction: comitiva
 about: "Registrador de Caldris. Veio atualizar os registros de terra; fala como quem lê um decreto."
 relations: [{npc: agrimensora, kind: amizade}]
 schedule:
+  # Capítulo II (R7-04): só com A2 em `averiguacao` ele volta, e a partir do dia 31, no acampamento do vau (Avel sob guarda)
+  - {from: "22:00", to: "06:00", do: dormir, at: cobre_vau/acampamento, hidden: true, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "06:00", to: "12:00", do: registrar, at: cobre_vau/agrimensora, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "12:00", to: "13:00", do: comer, at: cobre_vau/acampamento, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "13:00", to: "17:00", do: escrever, at: cobre_vau/acampamento, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "17:00", to: "22:00", do: escrever, at: cobre_vau/agrimensora, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
   - {from: "22:00", to: "06:00", do: dormir, at: vila/comitiva, hidden: true}
   - {from: "06:00", to: "09:00", do: escrever, at: vila/comitiva}
   - {from: "09:00", to: "13:00", do: registrar, at: vila/praca_norte}

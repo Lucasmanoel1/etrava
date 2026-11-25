@@ -2,6 +2,8 @@
 # virar caminho de novo (H2), se alguém lhe mostrar o que diz o livro de Firmino.
 id: agrimensora
 start:
+  # Capítulo II (R7-04): o acampamento do vau
+  - {when: {all: [{here: cobre_vau}, {time: {dayMin: 31}}]}, goto: vau}
   - {goto: oi}
 nodes:
   oi:
@@ -49,3 +51,51 @@ nodes:
     text: "Caminho público. Então não é de nenhum dos dois. Nem de Caldris, por enquanto. Vou riscar as estacas da folha."
   ler:
     text: "Então que aprenda. Caldris escreve muito."
+
+  # ---- Capítulo II (R7-04): o acampamento do vau
+  vau:
+    text: "Armei aqui porque a água é boa e o chão segura estaca. Em Pedra-Mansa eu media um campo de cada vez; aqui me deram uma margem."
+    effects: [{learn: {who: player, fact: acampamento_no_vau, certainty: witnessed}}]
+    choices:
+      - {text: "Essas estacas são da ferrovia?", goto: estacas_vau}
+      - text: "A ponte, a senhora mediu?"
+        when: {arc: {id: j3_ponte, stage: [obra, entendem_se, noite_da_ponte]}}
+        goto: ponte_vau
+      - {text: "Ainda pergunta por gente de Mir?", goto: mir_vau}
+      - text: "O mestre Dask veio com a senhora."
+        when: {npc: {id: registrador, area: cobre_vau}}
+        goto: aurel_vau
+      - text: "Tem um homem sob guarda no seu acampamento."
+        when: {npc: {id: avel, area: cobre_vau}}
+        goto: guardado_vau
+      - {text: "Boa medida."}
+  estacas_vau:
+    text: "Estaca é marca de medida. O que a marca vira, quem assina é que diz."
+    effects: [{learn: {who: player, fact: f2_ferrovia_vau, version: sena, certainty: claim}}]
+  ponte_vau:
+    branch:
+      - {when: {arc: {id: j3_ponte, stage: noite_da_ponte}}, goto: ponte_pronta}
+      - {goto: ponte_obra}
+  ponte_obra:
+    text: "Medi com a corda de nós. Cada parte do vau usa um palmo, e nó não é palmo de ninguém."
+    effects: [{learn: {who: player, fact: ponte_medida_briga, certainty: claim}}]
+  ponte_pronta:
+    text: "Passou a primeira noite inteira. Fiquei debaixo, olhando o que vergava. Vergou menos do que eu apostei."
+    effects: [{learn: {who: player, fact: noite_da_ponte, certainty: claim}}]
+  mir_vau:
+    text: "Pergunto a quem passa. Acampamento serve para isso: ninguém tem pressa de mentir."
+    effects: [{learn: {who: player, fact: agrimensores_perguntam_no_vau, certainty: witnessed}}]
+    choices:
+      - {text: "E alguém responde?", goto: mir_resposta}
+      - {text: "Boa sorte."}
+  mir_resposta:
+    text: "Responde que nunca ouviu falar. Todo mundo, do mesmo jeito. Isso eu anoto."
+  aurel_vau:
+    text: "Está ali, conferindo o que eu medi. Ele lê, eu meço, e o resto é conversa de acampamento."
+  guardado_vau:
+    text: "Isso é com o mestre Dask. Eu meço o que fica de pé."
+    choices:
+      - {text: "A pergunta foi sua.", goto: pergunta_dela}
+      - {text: "Entendo."}
+  pergunta_dela:
+    text: "Foi. Eu não sabia que pergunta tinha pés."

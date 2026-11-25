@@ -1,6 +1,8 @@
 # Aurel Dask, mestre-registrador de Caldris (DP-06). Fala como quem lê um decreto.
 id: registrador
 start:
+  # Capítulo II (R7-04): o acampamento do vau
+  - {when: {all: [{here: cobre_vau}, {time: {dayMin: 31}}]}, goto: vau}
   - {goto: oi}
 nodes:
   oi:
@@ -41,3 +43,32 @@ nodes:
     text: "Vi. Constará do relatório. Recomendo que ninguém desça; não por superstição, por responsabilidade civil."
   anotado:
     text: "Interessante. A senhora Brask vai querer saber. Caldris agradece a sua colaboração."
+
+  # ---- Capítulo II (R7-04): o acampamento do vau
+  vau:
+    text: "O acampamento é provisório. O registro, não. Quem passa por aqui passa também pelo livro."
+    effects: [{learn: {who: player, fact: acampamento_no_vau, certainty: witnessed}}]
+    choices:
+      - {text: "O que o senhor registra no vau?", goto: registra_vau}
+      - {text: "A ferrovia vem por aqui?", goto: linha_vau}
+      - text: "A ponte é obra de Caldris?"
+        when: {flag: j3_obra_no_vau}
+        goto: ponte_vau
+      - text: "Esse homem sob guarda."
+        when: {npc: {id: avel, area: cobre_vau}}
+        goto: guardado_vau
+      - {text: "Bom dia."}
+  registra_vau:
+    text: "Margem, vau, ponte e quem a atravessa. Caldris gosta de saber o que atravessa o quê."
+  linha_vau:
+    text: "O traçado é matéria da folha, e a folha é da senhora Brask. Eu registro o que já existe."
+  ponte_vau:
+    text: "Obra de quem a atravessa. Registra-se quando a corda secar."
+  guardado_vau:
+    text: "Está sob averiguação, na forma do edital. Come, dorme, e ninguém lhe fez mal; é o que posso certificar."
+    effects: [{learn: {who: player, fact: avel_guardado_no_vau, certainty: claim}}]
+    choices:
+      - {text: "Ele é de Pedra-Mansa.", goto: de_pedra_mansa}
+      - {text: "Certificado e anotado."}
+  de_pedra_mansa:
+    text: "Hoje ele é de onde o edital mandar. Perguntas por escrito, em duas vias."
