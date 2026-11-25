@@ -17,7 +17,7 @@ nodes:
   vau:
     text: "A roda continua cantando, a carroça não tem culpa. Foi na mesa do vau. Eu tinha o recibo no bolso quando ele bateu."
     choices:
-      - text: "Ele bateu com o recibo à vista?"
+      - text: "Ele não quis ver o recibo?"
         relevant: true
         channels: [npc, caderno]
         effects:
@@ -27,6 +27,6 @@ nodes:
       - {text: "E a roda?", goto: carroca_vau}
       - {text: "Cuida desse olho."}
   recibo:
-    text: "Eu ia tirar. Ele não esperou eu ir ao bolso. Depois pagou o que faltava, calado, como quem paga outra coisa."
+    text: "Eu ia tirar. Ele não esperou a minha mão chegar no bolso."
   carroca_vau:
     text: "Canta. Dessa eu entendo."
