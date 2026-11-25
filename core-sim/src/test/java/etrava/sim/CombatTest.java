@@ -139,7 +139,7 @@ class CombatTest {
         Simulation sim = Simulation.newGame(content, 11, "vila");
         sim.fastForward(hours(sim, 24 * 30));
         // arcos do Cap. II (B, J, F, p1, v1, v0) começam tarde ou esperam o jogador; o ET-03 os confere em 60 dias
-        java.util.regex.Pattern capitulo2 = java.util.regex.Pattern.compile("^(b\\d|j\\d|f\\d|p1_|v1_).*");
+        java.util.regex.Pattern capitulo2 = java.util.regex.Pattern.compile("^(b\\d|j\\d|f\\d|p1_|v1_|v0_).*");
         for (var e : sim.view().arcs().entrySet()) {
             if (capitulo2.matcher(e.getKey()).matches()) continue;
             assertNotNull(sim.arcOutcome(e.getKey()), "arco sem desfecho sem combate: " + e.getKey());
