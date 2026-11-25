@@ -22,10 +22,12 @@ public final class WorkerPolicy {
     /** Compra comida quando tem menos que isto de "comida guardada" (soma do quanto cada item sacia). */
     public static final int FOOD_RESERVE = 110;
     private static final int SHOP_FROM = 15, SLEEP_FROM = 22, WAKE_AT = 6;
+    private int shopFrom = SHOP_FROM;
+    private double eatAt = EAT_AT;
 
     private final Simulation sim;
     private final ContentDb content;
-    private final String shop;
+    private String shop;
     /** A maior fome vista entre uma decisão e outra (para os testes). */
     private double maxHunger;
 
@@ -37,6 +39,12 @@ public final class WorkerPolicy {
 
     public double maxHunger() { return maxHunger; }
 
+    /** Troca a loja onde compra comida (quem viaja compra onde estiver). */
+    void shop(String novaLoja) { this.shop = novaLoja; }
+
+    /** A partir de que hora compra comida e com que fome come (quem está longe de casa se prepara mais cedo). */
+    void rotina(int comprarDesde, double comerCom) { this.shopFrom = comprarDesde; this.eatAt = comerCom; }
+
     /** Joga {@code days} dias de jogo. */
     public void run(int days) {
         long end = sim.view().clock().tick() + days * sim.view().clock().ticksPerDay();
@@ -44,7 +52,7 @@ public final class WorkerPolicy {
     }
 
     /** Uma decisão: comer, trabalhar, comprar, dormir ou esperar uma hora. */
-    private void decide() {
+    void decide() {
         WorldView v = sim.view();
         maxHunger = Math.max(maxHunger, v.hunger());
         if (v.trade() != null) {
@@ -63,7 +71,7 @@ public final class WorkerPolicy {
                 return;
             }
         }
-        if (hour >= SHOP_FROM && hour < SLEEP_FROM && foodStored() < FOOD_RESERVE) {
+        if (hour >= shopFrom && hour < SLEEP_FROM && foodStored() < FOOD_RESERVE) {
             MerchantDef m = content.merchants().get(shop);
             if (m != null && !shopOpen()) goWhere(v.npcArea(m.npc()), m.npc());
             if (shopOpen()) {
@@ -80,8 +88,8 @@ public final class WorkerPolicy {
     }
 
     /** Come o que sacia menos, até a fome baixar. Comer não gasta tempo. */
-    private void eat() {
-        while (sim.view().hunger() >= EAT_AT) {
+    void eat() {
+        while (sim.view().hunger() >= eatAt) {
             String food = sim.view().inventory().keySet().stream()
                     .map(id -> content.items().get(id)).filter(i -> i != null && i.food() > 0)
                     .min(Comparator.comparingInt(ItemDef::food)).map(ItemDef::id).orElse(null);
@@ -127,7 +135,9 @@ public final class WorkerPolicy {
         String l = lugar(destino);
         if (java.util.Objects.equals(l, lugar(daqui))) return true;
         var def = l == null ? null : content.locations().get(l);
-        return def == null || def.start();
+        if (def != null && !def.start()) return false;
+        var daquiDef = lugar(daqui) == null ? null : content.locations().get(lugar(daqui));
+        return daquiDef == null || daquiDef.start(); // de um lugar de fora, só viajando de volta
     }
 
     private String lugar(String area) {
