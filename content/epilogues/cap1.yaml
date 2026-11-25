@@ -35,7 +35,7 @@ slots:
 fragments:
   - slot: abertura
     text: "Trinta dias em Pedra-Mansa. A oficina abriu e fechou trinta vezes, e quase tudo o que aconteceu, aconteceu do lado de fora."
-    letter: "Já faz um mês e Pedra-Mansa ainda não assentou. Conto o que deu para saber."
+    letter: "Escrevo de Pedra-Mansa: trinta dias, e quase tudo aconteceu lá fora."
 
   # ---- A1: o destino de Nalia
   - slot: a1_nalia
