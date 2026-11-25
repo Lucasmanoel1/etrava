@@ -1,0 +1,61 @@
+# J1, J2 e J4 (R6-07): o convite da despedida, os três mapas de Quirino e a moeda de Caldris.
+# Só o mapa B desenha o lugar certo; A e C são rabisco de quem jura. O texto não diz qual é qual.
+
+- id: convite_despedida
+  name: Convite da despedida
+  description: "Folha dobrada em três, com uma moldura de luto desenhada a tinta e um sorriso por baixo."
+  category: documento
+  tags: [brasa_velha, cadinho]
+  icon: icone.convite_despedida
+  weight: 0.05
+  value: 0
+  text: "O Cadinho convida para a despedida de Ilda, em vida, com sopa e música. Traje: o de ir. Funeral depois de morto é desperdício. — T., das Contas"
+  use:
+    - {learn: {who: player, fact: teo_vende_despedida, certainty: read}}
+    - {setFlag: leu_convite_despedida}
+
+- id: mapa_quirino_a
+  name: Mapa de Quirino, o primeiro
+  description: "Couro riscado a carvão, com uma estrada que dá duas voltas sem motivo."
+  category: documento
+  tags: [mapa, quirino]
+  icon: icone.mapa_quirino_a
+  weight: 0.1
+  value: 6
+  text: "Uma estrada, um rio, uma cruz. Embaixo, a letra de Quirino: 'por minha mãe, é aqui'. A cruz está em cima do rio."
+  use:
+    - {learn: {who: player, fact: quirino_jura_mapa, certainty: read}}
+
+- id: mapa_quirino_b
+  name: Mapa de Quirino, o segundo
+  description: "Couro bem curtido, com os cantos queimados e um desenho que parece de outra mão."
+  category: documento
+  tags: [mapa, quirino]
+  icon: icone.mapa_quirino_b
+  weight: 0.1
+  value: 8
+  text: "Uma curva do rio, três pedras em fila e um traço firme que sobe do vau até uma marca de poço. Quirino escreveu por cima, mais torto: 'meu outro tio fez'."
+  use:
+    - {learn: {who: player, fact: mapa_mostra_lugar, certainty: read}}
+    - {setFlag: leu_mapa_quirino_b}
+
+- id: mapa_quirino_c
+  name: Mapa de Quirino, o terceiro
+  description: "Papel de embrulho passado a limpo, com as dobras ainda de pacote de sal."
+  category: documento
+  tags: [mapa, quirino]
+  icon: icone.mapa_quirino_c
+  weight: 0.1
+  value: 5
+  text: "Uma estrada que sai de Brasa-Velha e acaba na borda do papel, com a palavra 'adiante' escrita três vezes."
+  use:
+    - {learn: {who: player, fact: quirino_jura_mapa, certainty: read}}
+
+- id: moeda_caldris
+  name: Moeda de Caldris
+  description: "Fria, pesada e lisa de um lado, com um perfil que ninguém em Brasa-Velha reconhece."
+  category: mercadoria
+  tags: [moeda, caldris]
+  icon: icone.moeda_caldris
+  weight: 0.02
+  value: 3
