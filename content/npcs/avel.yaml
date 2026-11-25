@@ -11,6 +11,10 @@ about: "O tio. Faz ferramentas e mecanismos pequenos na oficina; fala pouco do q
 knows: [avel_trabalhou_em_mir]
 relations: [{npc: ferreiro, kind: amizade}, {npc: curandeira, kind: amizade}]
 schedule:
+  # Capítulo II (R7-04): A2 em `averiguacao`, dia 31 em diante: sob guarda no acampamento do vau, com Aurel por perto
+  - {from: "22:00", to: "06:00", do: dormir, at: cobre_vau/acampamento, hidden: true, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "12:00", to: "13:00", do: comer, at: cobre_vau/acampamento, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
+  - {from: "06:00", to: "22:00", do: descansar, at: cobre_vau/acampamento, when: {all: [{time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}}
   # A3: vai olhar o buraco no fim da tarde, sozinho
   - {from: "17:00", to: "18:30", do: olhar, at: vila/beira_buraco, when: {arc: {id: a3_estrutura, stage: desabamento}}}
   # A2: com o homem de fora no vilarejo, não sai da oficina

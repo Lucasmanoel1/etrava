@@ -2,6 +2,8 @@
 # pergunta feita no tempo da comitiva ou da carta (PRD 8.5: Mir é "o acidente"; Iria é um nome).
 id: avel
 start:
+  # Capítulo II (R7-04): A2 = averiguacao; sob guarda no acampamento do vau
+  - {when: {all: [{here: cobre_vau}, {time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}, goto: guardado}
   # Capítulo II (R6-18): só no desfecho `confessa` (Avel fica em Pedra-Mansa) e só para quem já sabe de Mina (B2)
   - when: {all: [{arc: {id: a2_avel, stage: confessa}}, {any: [{knows: {who: player, fact: eram_quatro}}, {arc: {id: b2_carroca, stage: reconhecem_se}}]}, {not: {flag: avel_disse_quatro}}]}
     goto: rastro_quatro
@@ -151,3 +153,25 @@ nodes:
         when: {job: oficina}
         effects: [{startJob: oficina}]
       - {text: "Até mais."}
+
+  # ---- Capítulo II (R7-04): o acampamento do vau, A2 = averiguacao. Frases curtas; Aurel por perto.
+  guardado:
+    text: "Não é hora de conversa."
+    effects: [{learn: {who: player, fact: avel_guardado_no_vau, certainty: witnessed}}]
+    choices:
+      - {text: "Você está bem?", goto: guardado_bem}
+      - {text: "Foi por causa de Mir?", goto: guardado_mir}
+      - text: "E as crianças, as da carroça?"
+        when: {knows: {who: player, fact: eram_quatro}}
+        goto: guardado_criancas
+      - {text: "Posso trazer alguma coisa?", goto: guardado_lima}
+      - {text: "Até mais."}
+  guardado_bem:
+    text: "Come e dorme. O homem ali anota tudo, até isso."
+  guardado_mir:
+    text: "Aqui não."
+  guardado_criancas:
+    text: "(Avel olha para Aurel, que escreve sem levantar a cabeça. Não responde.)"
+    effects: [{learn: {who: player, fact: avel_calou_diante_de_aurel, certainty: witnessed}}]
+  guardado_lima:
+    text: "Uma lima, se deixarem. A mão fica sem o que fazer."

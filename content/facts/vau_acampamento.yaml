@@ -1,0 +1,38 @@
+# Fatos do acampamento do vau (R7-04). Todos do Capítulo II, camada V0: o que se vê e o que se ouve, sem nada de Mir
+# além do que a comitiva já pergunta. O texto é o que vai ao caderno; nunca instrução.
+
+- id: acampamento_no_vau
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, caldris, agrimensora]
+  versions:
+    - {id: base, text: "Os agrimensores de Caldris acamparam no vau, perto da água, e ficam até acabar a medida."}
+
+- id: agrimensores_perguntam_no_vau
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, caldris, agrimensora, mir]
+  versions:
+    - {id: base, text: "No vau, a agrimensora pergunta a quem passa se conheceu gente de Mir."}
+
+- id: avel_guardado_no_vau
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, avel, caldris]
+  versions:
+    - {id: base, text: "Avel está no acampamento de Caldris, no vau, e sempre tem alguém por perto."}
+
+- id: avel_calou_diante_de_aurel
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [vau, avel, caldris]
+  versions:
+    - {id: base, text: "Perguntei a Avel das crianças da carroça, e ele olhou para Aurel e não respondeu."}
