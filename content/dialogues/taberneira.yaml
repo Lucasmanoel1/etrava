@@ -3,6 +3,15 @@
 id: taberneira
 start:
   - {when: {flag: festa}, goto: festa}
+  # Capítulo II (R6-18): a vila reage à taxa da estrada; cada uma vale uma vez, depois cai no balcão de sempre
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: paga_grao}}, {not: {flag: marta_falou_taxa}}]}
+    goto: taxa_grao
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: paga_resmungando}}, {not: {flag: marta_falou_taxa}}]}
+    goto: taxa_resmungando
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: manda_embora}}, {not: {flag: marta_falou_taxa}}]}
+    goto: taxa_embora
+  - when: {all: [{time: {dayMin: 31}}, {knowsPlace: brasa_velha}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {flag: marta_falou_taxa}, {not: {flag: marta_falou_ausencia}}]}
+    goto: ausencia
   - {goto: balcao}
 nodes:
   balcao:
@@ -69,3 +78,21 @@ nodes:
       - {text: "Deixa."}
   conta:
     text: "É. Põe na conta."
+
+  # ---- Capítulo II (R6-18)
+  taxa_grao:
+    text: "Nove sacos de grão, contados duas vezes na praça. O homem anotou e foi embora sem tomar nem água. Eu servi assim mesmo, que servir não é pagar."
+    effects: [{setFlag: marta_falou_taxa}, {learn: {who: player, fact: vila_pagou_grao, certainty: claim}}]
+    goto: balcao
+  taxa_resmungando:
+    text: "Pagaram. Quem pagou não calou a boca, e quem não pagou calou menos ainda. A taverna andou cheia de conta nesses dias."
+    effects: [{setFlag: marta_falou_taxa}, {learn: {who: player, fact: vila_pagou_resmungando, certainty: claim}}]
+    goto: balcao
+  taxa_embora:
+    text: "O homem veio com o preço na ponta da língua e voltou com ela seca. Ninguém levantou a voz, ficou todo mundo parado na frente da estrada. Eu fechei a porta cedo, por via das dúvidas."
+    effects: [{setFlag: marta_falou_taxa}, {learn: {who: player, fact: vila_mandou_embora, certainty: claim}}]
+    goto: balcao
+  ausencia:
+    text: "Olha quem a estrada devolveu. O banco do canto esfriou, e não fui eu que deixei esfriar."
+    effects: [{setFlag: marta_falou_ausencia}]
+    goto: balcao

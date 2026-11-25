@@ -1,0 +1,62 @@
+# Conversas ambientes de Pedra-Mansa no Capítulo II (R6-18): o que a vila diz depois da taxa da estrada.
+# Todas só valem de p1_taxa em diante (dia ~38) ou do dia 31 em diante; no Capítulo I nenhuma toca.
+
+- id: grao_contado
+  participants: [bento, moleiro]
+  when: {all: [{time: {dayMin: 31, hourFrom: 13, hourTo: 17}}, {arc: {id: p1_taxa, stage: paga_grao}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: moleiro, text: "Moí o que sobrou. Dava para um pão a menos por casa."}
+    - {speaker: bento, text: "Pão a menos é pouco para uma estrada inteira."}
+    - {speaker: moleiro, text: "Depende de quem anda nela."}
+  facts: [vila_pagou_grao]
+
+- id: pagou_e_falou
+  participants: [gil, ciro]
+  when: {all: [{time: {dayMin: 31, hourFrom: 19, hourTo: 21.5}}, {arc: {id: p1_taxa, stage: paga_resmungando}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: ciro, text: "Ouvi você na praça. Dava para escutar do poço."}
+    - {speaker: gil, text: "Paguei calado. Falei depois."}
+    - {speaker: ciro, text: "Falou antes e depois, Gil."}
+  facts: [vila_pagou_resmungando]
+
+- id: cobrador_volta
+  participants: [lauro, ciro]
+  when: {all: [{time: {dayMin: 31, hourFrom: 19, hourTo: 23}}, {arc: {id: p1_taxa, stage: manda_embora}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: lauro, text: "Aposto dois dias que o homem da Rota volta."}
+    - {speaker: ciro, text: "Aposto que volta com o dobro de gente."}
+    - {speaker: lauro, text: "Então é a mesma aposta. Vai perder junto comigo."}
+  facts: [vila_mandou_embora]
+
+- id: viajante_nao_vem
+  participants: [taberneira, lina]
+  when: {all: [{time: {dayMin: 31, hourFrom: 17, hourTo: 20}}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {npc: {id: viajante, status: away}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: lina, text: "A mesa do canto está vazia faz uma semana."}
+    - {speaker: taberneira, text: "Mesa vazia não dá gorjeta. Também não quebra caneca."}
+    - {speaker: lina, text: "Ele pagava sempre a mais."}
+    - {speaker: taberneira, text: "Pagava. Por isso eu notei."}
+
+- id: sal_mais_caro
+  participants: [aldea, taberneira]
+  when: {time: {dayMin: 31, hourFrom: 14, hourTo: 15}}
+  cooldownHours: 72
+  lines:
+    - {speaker: aldea, text: "O sal subiu outra vez. Comprei menos e salguei igual."}
+    - {speaker: taberneira, text: "Salgou igual e rendeu menos. Isso se chama sovina."}
+    - {speaker: aldea, text: "Isso se chama conta, Marta."}
+  facts: [sal_subiu]
+
+- id: oficina_fechada
+  participants: [ferreiro, anselmo]
+  when: {all: [{time: {dayMin: 31, hourFrom: 17, hourTo: 18.5}}, {arc: {id: a2_avel, stage: partiu}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: anselmo, text: "Passei na oficina. O martelo está no gancho."}
+    - {speaker: ferreiro, text: "Está onde ele deixou."}
+    - {speaker: anselmo, text: "Faz quarenta anos que gente vai embora e deixa o martelo. Nunca volta para buscar."}
+  facts: [avel_partiu]

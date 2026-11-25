@@ -3,6 +3,15 @@
 id: comerciante_posto
 start:
   - {when: {all: [{flag: sal_subiu}, {not: {flag: posto_falou_sal}}]}, goto: sal}
+  # Capítulo II (R6-18): a taxa da estrada pesada em frete; uma vez cada, depois cai no `oi` de sempre
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: paga_grao}}, {not: {flag: ibbo_falou_taxa}}]}
+    goto: taxa_grao
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: paga_resmungando}}, {not: {flag: ibbo_falou_taxa}}]}
+    goto: taxa_resmungando
+  - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: manda_embora}}, {not: {flag: ibbo_falou_taxa}}]}
+    goto: taxa_embora
+  - when: {all: [{time: {dayMin: 31}}, {knowsPlace: brasa_velha}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {flag: ibbo_falou_taxa}, {not: {flag: ibbo_falou_ausencia}}]}
+    goto: ausencia
   - {goto: oi}
 nodes:
   oi:
@@ -78,3 +87,21 @@ nodes:
     text: "Dois fardos. Sabe quanto custa um fardo de sal agora? Não sabe. Ninguém sabe, muda toda semana."
   defendido:
     text: "Levaram meio fardo, e um deles foi embora mancando. Não é pouca coisa. Fica com o desconto de amigo, desta vez de verdade."
+
+  # ---- Capítulo II (R6-18)
+  taxa_grao:
+    text: "Dizem que a vila pagou em grão. Quando a taxa sai em grão, o frete sobe em sal, e quem repassa sou eu."
+    effects: [{setFlag: ibbo_falou_taxa}, {learn: {who: player, fact: vila_pagou_grao, certainty: rumor}}]
+    goto: oi
+  taxa_resmungando:
+    text: "Pagaram resmungando, ouvi. Resmungo não entra na conta, mas o carroceiro cobra um dia a mais por parada."
+    effects: [{setFlag: ibbo_falou_taxa}, {learn: {who: player, fact: vila_pagou_resmungando, certainty: rumor}}]
+    goto: oi
+  taxa_embora:
+    text: "Mandaram o cobrador de volta, é? Ele volta com mais gente, e frete com gente armada custa o dobro."
+    effects: [{setFlag: ibbo_falou_taxa}, {learn: {who: player, fact: vila_mandou_embora, certainty: rumor}}]
+    goto: oi
+  ausencia:
+    text: "Fazia dias que não via você. Eu não anoto quem some, mas o caixa nota."
+    effects: [{setFlag: ibbo_falou_ausencia}]
+    goto: oi
