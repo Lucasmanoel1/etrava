@@ -1,6 +1,7 @@
 package etrava.tools;
 
 import etrava.sim.api.Simulation;
+import etrava.sim.api.TravelerPolicy;
 import etrava.sim.api.WorkerPolicy;
 import etrava.sim.api.WorldView;
 import etrava.sim.content.ArcDef;
@@ -22,14 +23,14 @@ import java.util.concurrent.Future;
 /**
  * Matriz arco x desfecho x frequência (ARQUITETURA 1.7, teste ET-11): roda N sementes por D dias,
  * uma {@code Simulation} por linha de execução, e escreve {@code build/relatorio/desfechos.md}.
- * Uso: {@code gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado|trabalhador] [-Pritmo=normal|contemplativo|explorador]}.
+ * Uso: {@code gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado|trabalhador|viajante] [-Pritmo=normal|contemplativo|explorador]}.
  * Argumentos: {@code --dias N --sementes N --politica P --ritmo R --conteudo DIR --saida ARQUIVO}.
  */
 public final class Desfechos {
     private static final String EM_ANDAMENTO = "em andamento";
 
     /** Resultado de um arco numa semente: desfecho (ou em andamento) e o dia do estágio terminal (-1 se nenhum). */
-    private record Resultado(String desfecho, long dia) {}
+    private record Resultado(String desfecho, long dia, String estagio) {}
 
     private static final class Acumulado {
         int quantas;
@@ -55,8 +56,8 @@ public final class Desfechos {
                 default -> { /* ignora */ }
             }
         }
-        if (!politica.equals("parado") && !politica.equals("trabalhador")) {
-            System.err.println("Política desconhecida: " + politica + " (disponíveis: parado, trabalhador)");
+        if (!politica.equals("parado") && !politica.equals("trabalhador") && !politica.equals("viajante")) {
+            System.err.println("Política desconhecida: " + politica + " (disponíveis: parado, trabalhador, viajante)");
             System.exit(2);
         }
         long inicio = System.nanoTime();
@@ -79,8 +80,11 @@ public final class Desfechos {
         // Agrega na ordem das sementes (não na ordem de término das linhas de execução).
         Map<String, Map<String, Acumulado>> matriz = new LinkedHashMap<>();
         for (ArcDef def : db.arcs().values()) matriz.put(def.id(), new LinkedHashMap<>());
+        Map<String, Map<String, Integer>> porEstagio = new LinkedHashMap<>();
+        for (ArcDef def : db.arcs().values()) porEstagio.put(def.id(), new LinkedHashMap<>());
         for (Future<Map<String, Resultado>> f : futuros) {
             for (Map.Entry<String, Resultado> e : f.get().entrySet()) {
+                porEstagio.get(e.getKey()).merge(e.getValue().estagio(), 1, Integer::sum);
                 Acumulado a = matriz.get(e.getKey()).computeIfAbsent(e.getValue().desfecho(), k -> new Acumulado());
                 a.quantas++;
                 long dia = e.getValue().dia();
@@ -119,6 +123,22 @@ public final class Desfechos {
             Acumulado t = linhas.get("tragico");
             if (t != null && t.quantas * 2 > sementes) tragicos.add(def.id());
         }
+        md.append("## Desfecho por estágio\n\n");
+        md.append("Estágio terminal alcançado em cada arco, por semente (\"" + EM_ANDAMENTO + "\": nenhum terminal até o fim).\n\n");
+        md.append("| arco | estágio terminal | sementes | % |\n");
+        md.append("|---|---|---:|---:|\n");
+        for (ArcDef def : db.arcs().values()) {
+            Map<String, Integer> linhas = porEstagio.get(def.id());
+            List<String> ordem = new ArrayList<>();
+            for (Map.Entry<String, ArcDef.Stage> st : def.stages().entrySet()) if (st.getValue().terminal()) ordem.add(st.getKey());
+            ordem.add(EM_ANDAMENTO);
+            for (String estagio : ordem) {
+                Integer n = linhas.get(estagio);
+                if (n == null) continue;
+                md.append(String.format(Locale.ROOT, "| %s | %s | %d | %.1f%% |%n", def.id(), estagio, n, 100.0 * n / sementes));
+            }
+        }
+        md.append('\n');
         md.append("## Tom\n\n");
         md.append(String.format(Locale.ROOT, "Arcos com desfecho trágico em mais da metade das sementes: %d de %d%s%n",
                 tragicos.size(), db.arcs().size(), tragicos.isEmpty() ? "." : " (" + String.join(", ", tragicos) + ")."));
@@ -140,23 +160,26 @@ public final class Desfechos {
         Simulation sim = Simulation.newGame(db, semente, null, ritmo);
         WorldView v = sim.view();
         if (politica.equals("trabalhador")) new WorkerPolicy(sim, "taverna").run(dias);
+        else if (politica.equals("viajante")) new TravelerPolicy(sim, "taverna").run(dias);
         else sim.fastForward((long) dias * v.clock().ticksPerDay());
 
         GameClock relogio = new GameClock(v.clock().ticksPerDay());
         Map<String, Resultado> out = new LinkedHashMap<>();
         for (ArcDef def : db.arcs().values()) {
             long dia = -1;
+            String estagioTerminal = EM_ANDAMENTO;
             for (ChronicleEntry c : v.chronicle()) {
                 if (!c.type().equals("arco") || !c.ref().startsWith(def.id() + ":")) continue;
                 ArcDef.Stage est = def.stages().get(c.ref().substring(def.id().length() + 1));
                 if (est != null && est.terminal()) {
                     relogio.setTick(c.tick());
                     dia = relogio.day();
+                    estagioTerminal = c.ref().substring(def.id().length() + 1);
                     break;
                 }
             }
             String desfecho = sim.arcOutcome(def.id());
-            out.put(def.id(), new Resultado(desfecho != null ? desfecho : EM_ANDAMENTO, dia));
+            out.put(def.id(), new Resultado(desfecho != null ? desfecho : EM_ANDAMENTO, dia, estagioTerminal));
         }
         return out;
     }
