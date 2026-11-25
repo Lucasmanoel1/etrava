@@ -1,0 +1,160 @@
+# Fatos das histórias J1–J4 de Brasa-Velha (R6-07). Todos do Capítulo II, todos V0: vida de cidade, sem
+# camada de enredo. Texto do caderno: uma frase no indicativo, nunca instrução.
+
+# ---------------------------------------------------------------- J1 — a despedida em vida
+- id: teo_vende_despedida
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [brasa_velha, teodoro, ilda]
+  versions:
+    - {id: base, text: "Teodoro, o das Contas, vende despedida em vida: a pessoa assiste ao próprio funeral e paga na saída."}
+
+- id: ilda_despedida_viva
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, ilda, cadinho]
+  versions:
+    - {id: base, text: "Ilda comprou a despedida de Teodoro e vai fazer no Cadinho, com sopa."}
+
+- id: teo_deve_a_dois
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, teodoro]
+  versions:
+    - {id: base, text: "Teodoro deve dinheiro a dois credores que não se falam."}
+
+- id: despedida_virou_festa
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, ilda, cadinho]
+  versions:
+    - {id: base, text: "A despedida de Ilda acabou de manhã, com a conta paga e ninguém morto."}
+
+- id: teo_paga_a_rodada
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [brasa_velha, teodoro, cadinho]
+  versions:
+    - {id: base, text: "Os dois credores de Teodoro se encontraram na despedida, riram, e ele pagou a rodada."}
+
+# ---------------------------------------------------------------- J2 — os três mapas
+- id: quirino_jura_mapa
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, quirino, mapa]
+  versions:
+    - {id: base, text: "Quirino vende três mapas e jura por todas as mães que um deles é de verdade."}
+
+- id: mapa_mostra_lugar
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap2
+  tags: [quirino, mapa]
+  versions:
+    - {id: base, text: "Um dos mapas de Quirino desenha o vau, três pedras em fila e um poço."}
+
+- id: mapa_foi_vendido
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, quirino, mapa]
+  versions:
+    - {id: base, text: "Quirino vendeu o mapa bom sem saber qual era."}
+
+- id: mapa_foi_com_caravaneiro
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, quirino, mapa]
+  versions:
+    - {id: base, text: "Um caravaneiro levou o mapa bom de Quirino, e Quirino diz que sabia desde o começo."}
+
+# ---------------------------------------------------------------- J3 — a ponte do vau
+- id: ponte_em_obra
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [vau, ponte]
+  versions:
+    - {id: base, text: "Estão refazendo a ponte do vau, com gente das três partes carregando tábua."}
+
+- id: ponte_medida_briga
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, ponte]
+  versions:
+    - {id: base, text: "Cada parte do vau usa uma medida de palmo, e a ponte já foi cortada duas vezes por isso."}
+
+- id: ponte_sena_corda
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [vau, ponte, agrimensora]
+  versions:
+    - {id: base, text: "A agrimensora mediu a ponte com a corda de nós, e as três partes aceitaram o número."}
+
+- id: noite_da_ponte
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [vau, ponte]
+  versions:
+    - {id: base, text: "A ponte do vau passou a primeira noite inteira, com gente dos dois lados em cima."}
+
+# ---------------------------------------------------------------- J4 — a moeda de Caldris
+- id: moeda_caldris_circula
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap2
+  tags: [brasa_velha, moeda, caldris]
+  versions:
+    - {id: base, text: "Apareceu moeda de Caldris no troco de Brasa-Velha, pesada e lisa de um lado."}
+
+- id: ilda_aceita_moeda
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, ilda, moeda]
+  versions:
+    - {id: base, text: "Ilda aceita a moeda de Caldris no Cadinho, pelo peso."}
+
+- id: entreposto_recusa_moeda
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, rede, moeda]
+  versions:
+    - {id: base, text: "O entreposto não aceita a moeda de Caldris."}
+    - {id: rede, text: "Rede diz que moeda que não se pode fundir não é dinheiro, é enfeite."}
+
+- id: cidade_recusa_moeda
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap2
+  tags: [brasa_velha, moeda]
+  versions:
+    - {id: base, text: "Brasa-Velha combinou de não pegar a moeda de Caldris."}

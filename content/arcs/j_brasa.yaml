@@ -1,0 +1,209 @@
+# Histórias de Brasa-Velha J1–J4 (R6-07, Capítulo II). J5 (o Caolho) mora em b2_carroca.yaml.
+# Todas kind: mundo, sem o jogador: acontecem na cidade e ficam em conversa e em crônica.
+#
+# Agendas: este arquivo não toca arquivos de NPC. O que precisa mudar de lugar vira FLAG
+# (j1_noite_da_despedida, j2_dia_de_mercado, j3_obra_no_vau); os cartões dos NPCs (R6-14, R6-15, R6-16)
+# leem a flag na agenda com `when`.
+#
+# Desfechos:
+#   j1_funeral  festa_boa leve (padrão) · briga_da_divida leve (peso 1)
+#   j2_mapas    vendeu_o_certo leve (só com o jogador) · vendeu_a_outro leve (padrão, ~20 d)
+#   j3_ponte    noite_da_ponte leve, sempre
+#   j4_moeda    ilda_aceita ambiguo (padrão) · cidade_recusa neutro
+
+# ---------------------------------------------------------------- J1 — a despedida em vida
+- id: j1_funeral
+  name: A despedida em vida
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 40, jitterHours: 72}, to: convites}
+
+    convites:
+      chronicle: Teodoro das Contas vendeu a Ilda uma despedida em vida
+      onEnter:
+        - {setFlag: j1_convites}
+        - {learn: {who: teodoro, fact: teo_vende_despedida, certainty: witnessed}}
+        - {learn: {who: ilda, fact: teo_vende_despedida, certainty: witnessed}}
+        - {learn: {who: ilda, fact: ilda_despedida_viva, certainty: witnessed}}
+        - {learn: {who: quirino, fact: teo_vende_despedida, certainty: rumor}}
+        - {learn: {who: tisa, fact: teo_vende_despedida, certainty: rumor}}
+      timeout: {after: {days: 4, jitterHours: 12}, to: despedida}
+
+    despedida:
+      chronicle: o Cadinho fechou a porta cedo para a despedida de Ilda, com a casa cheia
+      onEnter:
+        - {setFlag: j1_noite_da_despedida}
+        - {schedule: {hours: 8, effects: [{setFlag: j1_noite_encerrada}]}}
+        - {learn: {who: juna, fact: ilda_despedida_viva, certainty: claim}}
+        - {learn: {who: dalva, fact: ilda_despedida_viva, certainty: claim}}
+        - {learn: {who: abdon, fact: teo_vende_despedida, certainty: claim}}
+        - {learn: {who: silvana, fact: ilda_despedida_viva, certainty: claim}}
+        - {learn: {who: teodoro, fact: teo_deve_a_dois, certainty: witnessed}}
+      timeout:
+        after: {days: 1, jitterHours: 6}
+        choose:
+          - {weight: 3, to: festa_boa}
+          - {weight: 1, to: briga_da_divida}
+
+    festa_boa:
+      terminal: true
+      outcome: leve
+      chronicle: a despedida de Ilda acabou de manhã, com a conta paga e ninguém morto
+      onEnter:
+        - {setFlag: j1_festa_boa}
+        - {learn: {who: ilda, fact: despedida_virou_festa, certainty: witnessed}}
+        - {learn: {who: teodoro, fact: despedida_virou_festa, certainty: witnessed}}
+        - {learn: {who: juna, fact: despedida_virou_festa, certainty: claim}}
+        - {learn: {who: tisa, fact: despedida_virou_festa, certainty: rumor}}
+
+    briga_da_divida:
+      terminal: true
+      outcome: leve
+      chronicle: os dois credores de Teodoro se encontraram na despedida, e acabou em risada e rodada por conta dele
+      onEnter:
+        - {setFlag: j1_briga_da_divida}
+        - {learn: {who: teodoro, fact: teo_paga_a_rodada, certainty: witnessed}}
+        - {learn: {who: ilda, fact: teo_paga_a_rodada, certainty: witnessed}}
+        - {learn: {who: quirino, fact: teo_paga_a_rodada, certainty: witnessed}}
+        - {learn: {who: dalva, fact: teo_paga_a_rodada, certainty: claim}}
+        - {learn: {who: abdon, fact: teo_paga_a_rodada, certainty: claim}}
+        - {learn: {who: juna, fact: teo_paga_a_rodada, certainty: rumor}}
+
+# ---------------------------------------------------------------- J2 — os três mapas
+- id: j2_mapas
+  name: Os três mapas
+  kind: mundo
+  start: bancas
+  stages:
+    bancas:
+      chronicle: Quirino armou a banca de mapas no pátio e jura por todas as mães que só um dos três é de verdade
+      onEnter:
+        - {setFlag: j2_dia_de_mercado}
+        - {learn: {who: quirino, fact: quirino_jura_mapa, certainty: witnessed}}
+        - {learn: {who: teodoro, fact: quirino_jura_mapa, certainty: claim}}
+        - {learn: {who: ilda, fact: quirino_jura_mapa, certainty: rumor}}
+        - {learn: {who: tisa, fact: quirino_jura_mapa, certainty: rumor}}
+      transitions:
+        - when: {has: {item: mapa_quirino_b}}
+          to: vendeu_o_certo
+      timeout: {after: {days: 20, jitterHours: 72}, to: vendeu_a_outro}
+
+    vendeu_o_certo:
+      terminal: true
+      outcome: leve
+      chronicle: Quirino vendeu, sem saber, o único mapa que servia
+      onEnter:
+        - {setFlag: j2_vendeu_o_certo}
+        - {learn: {who: quirino, fact: mapa_foi_vendido, certainty: witnessed}}
+
+    vendeu_a_outro:
+      terminal: true
+      outcome: leve
+      chronicle: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo
+      onEnter:
+        - {setFlag: j2_vendeu_a_outro}
+        - {learn: {who: quirino, fact: mapa_foi_com_caravaneiro, certainty: witnessed}}
+        - {learn: {who: teodoro, fact: mapa_foi_com_caravaneiro, certainty: claim}}
+        - {learn: {who: ilda, fact: mapa_foi_com_caravaneiro, certainty: rumor}}
+        - {learn: {who: caravaneira, fact: mapa_foi_com_caravaneiro, certainty: witnessed}}
+
+# ---------------------------------------------------------------- J3 — a ponte do vau (sempre leve)
+- id: j3_ponte
+  name: A ponte do vau
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 22, jitterHours: 48}, to: obra}
+
+    obra:
+      chronicle: gente das três partes do vau pegou em tábua e corda para refazer a ponte
+      onEnter:
+        - {setFlag: j3_obra_no_vau}
+        - {learn: {who: agrimensora, fact: ponte_em_obra, certainty: witnessed}}
+        - {learn: {who: rui, fact: ponte_em_obra, certainty: witnessed}}
+        - {learn: {who: garran, fact: ponte_em_obra, certainty: claim}}
+        - {learn: {who: juna, fact: ponte_em_obra, certainty: claim}}
+        - {learn: {who: rede, fact: ponte_em_obra, certainty: claim}}
+        - {learn: {who: viajante, fact: ponte_em_obra, certainty: rumor}}
+        - {learn: {who: agrimensora, fact: ponte_medida_briga, certainty: witnessed}}
+        - {learn: {who: rui, fact: ponte_medida_briga, certainty: witnessed}}
+      timeout: {after: {days: 6, jitterHours: 24}, to: entendem_se}
+
+    entendem_se:
+      chronicle: cada parte do vau trouxe a sua medida, e a ponte fechou no meio
+      onEnter:
+        - {learn: {who: agrimensora, fact: ponte_sena_corda, certainty: witnessed}}
+        - {learn: {who: rui, fact: ponte_sena_corda, certainty: witnessed}}
+        - {learn: {who: vicente, fact: ponte_sena_corda, certainty: claim}}
+        - {learn: {who: caravaneira, fact: ponte_em_obra, certainty: claim}}
+      timeout: {after: {days: 4, jitterHours: 12}, to: noite_da_ponte}
+
+    noite_da_ponte:
+      terminal: true
+      outcome: leve
+      chronicle: a ponte do vau passou a primeira noite inteira, com gente dos dois lados em cima
+      onEnter:
+        - {setFlag: j3_ponte_pronta}
+        - {learn: {who: agrimensora, fact: noite_da_ponte, certainty: witnessed}}
+        - {learn: {who: rui, fact: noite_da_ponte, certainty: witnessed}}
+        - {learn: {who: garran, fact: noite_da_ponte, certainty: witnessed}}
+        - {learn: {who: vicente, fact: noite_da_ponte, certainty: witnessed}}
+        - {learn: {who: caravaneira, fact: noite_da_ponte, certainty: witnessed}}
+        - {learn: {who: juna, fact: noite_da_ponte, certainty: claim}}
+        - {learn: {who: ilda, fact: noite_da_ponte, certainty: rumor}}
+
+# ---------------------------------------------------------------- J4 — a moeda de Caldris
+- id: j4_moeda
+  name: A moeda de Caldris
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 10, jitterHours: 72}, to: aparece}
+
+    aparece:
+      chronicle: uma moeda de Caldris apareceu no troco do Cadinho
+      onEnter:
+        - {setFlag: j4_moeda_aparece}
+        - {learn: {who: ilda, fact: moeda_caldris_circula, certainty: witnessed}}
+        - {learn: {who: viajante, fact: moeda_caldris_circula, certainty: witnessed}}
+        - {learn: {who: teodoro, fact: moeda_caldris_circula, certainty: claim}}
+        - {learn: {who: quirino, fact: moeda_caldris_circula, certainty: claim}}
+        - {learn: {who: rede, fact: moeda_caldris_circula, certainty: claim}}
+      timeout: {after: {days: 8, jitterHours: 24}, to: briga}
+
+    briga:
+      chronicle: Ilda aceita a moeda de Caldris, e o entreposto não
+      onEnter:
+        - {learn: {who: ilda, fact: ilda_aceita_moeda, certainty: witnessed}}
+        - {learn: {who: rede, fact: entreposto_recusa_moeda, certainty: witnessed}}
+        - {learn: {who: juna, fact: ilda_aceita_moeda, certainty: claim}}
+        - {learn: {who: abdon, fact: entreposto_recusa_moeda, certainty: claim}}
+        - {learn: {who: tisa, fact: entreposto_recusa_moeda, certainty: rumor}}
+      timeout:
+        after: {days: 4, jitterHours: 24}
+        choose:
+          - {weight: 4, to: ilda_aceita}
+          - {weight: 2, to: cidade_recusa}
+
+    ilda_aceita:
+      terminal: true
+      outcome: ambiguo
+      chronicle: o Cadinho passou a aceitar a moeda de Caldris pelo peso, e o entreposto continua recusando
+      onEnter:
+        - {setFlag: j4_ilda_aceita}
+        - {learn: {who: teodoro, fact: ilda_aceita_moeda, certainty: claim}}
+        - {learn: {who: quirino, fact: ilda_aceita_moeda, certainty: claim}}
+
+    cidade_recusa:
+      terminal: true
+      outcome: neutro
+      chronicle: Brasa-Velha combinou de não pegar a moeda de Caldris, e a moeda voltou para a estrada
+      onEnter:
+        - {setFlag: j4_cidade_recusa}
+        - {learn: {who: ilda, fact: cidade_recusa_moeda, certainty: witnessed}}
+        - {learn: {who: rede, fact: cidade_recusa_moeda, certainty: witnessed}}
+        - {learn: {who: juna, fact: cidade_recusa_moeda, certainty: claim}}

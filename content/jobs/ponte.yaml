@@ -1,0 +1,18 @@
+# A ponte do vau (R6-07, J3): serviço de braço enquanto a obra dura. Sena marca o que é medida de quem.
+- id: ponte_vau
+  name: Carregar tábua na ponte
+  giver: agrimensora
+  at: cobre_vau/ponte
+  from: "07:00"
+  to: "14:00"
+  hours: 4
+  pay: 10
+  train: {vigor: 0.8, oficio: 0.2}
+  when:
+    all:
+      - {arc: {id: j3_ponte, stage: obra}}
+      - {opinion: {npc: npc, min: -20}}
+  onFinish:
+    - {addVar: {name: dias_de_trabalho, value: 1}}
+    - {opinion: {npc: agrimensora, add: 1}}
+  gossip: 0.4
