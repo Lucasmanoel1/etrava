@@ -19,6 +19,7 @@ lugares:
   - {nome: o vau, tipo: a meio caminho; a ponte caída, fonte: NARRATIVA (provisório)}
   - {nome: pátio da escória, tipo: o mercado de Brasa-Velha, fonte: NARRATIVA (provisório)}
   - {nome: Fornal, tipo: cidade de Caldris (0.3), fonte: lore}
+  - {nome: a Rota, tipo: os cobradores de Torek na estrada do cobre, fonte: NARRATIVA (provisório)}
 pessoas:
   - {nome: Nalia, tipo: filha do moleiro, fonte: lore}
   - {nome: Avel, tipo: o "tio", dono da oficina, fonte: lore}
@@ -73,4 +74,6 @@ pessoas:
   - {nome: Caolho, tipo: o cão da fundição, fonte: NARRATIVA (provisório)}
   - {nome: Tavo, tipo: o fundidor (morto) que criou Mina, fonte: R6 D-164 (provisório)}
   - {nome: Ezequiel, tipo: morto do forno, só citado, fonte: R6 D-164 (provisório)}
+  - {nome: Torek Vann, tipo: nome inteiro de Torek, só em Brasa-Velha (presença de B1), fonte: lore}
+  - {nome: Teo das Contas, tipo: apelido de Teodoro, fonte: NARRATIVA (provisório)}
   - {nome: Ramil, tipo: só o primeiro nome, dito por quem não gosta dele (B3), fonte: lore}

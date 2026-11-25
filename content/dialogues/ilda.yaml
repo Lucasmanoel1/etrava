@@ -28,7 +28,7 @@ nodes:
     text: "O Teo me vendeu isso com uma cara de enterro que quase me convenceu. Eu pago minha conta, mas gosto de festa."
     effects: [{learn: {who: player, fact: ilda_despedida_viva, certainty: claim}}]
   moeda:
-    text: "Moeda é moeda. Se o sal me aceita, eu aceito. O Entreposto que torça o nariz sozinho."
+    text: "Moeda é moeda. Se o sal me aceita, eu aceito. O entreposto que torça o nariz sozinho."
   despedida:
     text: "Hoje a casa é minha e a conta também. Senta, que o morto aqui sou eu e estou servindo."
     choices:
