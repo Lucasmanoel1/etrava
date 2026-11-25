@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: d74d757c903c7e0da170fd85abdb70c5b9c8886c64217859e7ed90679f5985d0
+hash: 3640eb92017f1ecd997189e5e6c681ceae38606d8efd2ebe623005a8b6b308db
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -148,7 +148,7 @@ cronica: d3 17:00 [jogador.area] Foi para taverna
 cronica: d3 17:00 [jogador.area] Foi para oficina
 cronica: d3 17:00 [jogador.area] Foi para vila
 cronica: d3 17:00 [jogador.area] Foi para estrada
-cronica: d3 18:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
+cronica: d3 18:00 [caravana] A caravana do sal foi assaltada na estrada.
 cronica: d3 18:00 [npc] A caravaneira: present
 cronica: d3 18:00 [npc] O carroceiro: present
 cronica: d3 18:00 [npc] Guarda da caravana: present
@@ -169,19 +169,10 @@ cronica: d3 21:01 [jogador.area] Foi para estrada
 cronica: d3 22:01 [jogador.area] Foi para oficina
 cronica: d3 22:01 [jogador.area] Foi para vila
 cronica: d3 22:01 [jogador.area] Foi para estrada
-cronica: d4 02:00 [npc] A caravaneira: away
-cronica: d4 02:00 [npc] O carroceiro: away
-cronica: d4 02:00 [npc] Guarda da caravana: away
-cronica: d4 02:00 [npc] Guarda da caravana: away
 cronica: d4 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d4 06:00 [jogador.area] Foi para oficina
 cronica: d4 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
 cronica: d4 10:00 [jogador.area] Foi para vila
-cronica: d4 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d4 14:00 [npc] A caravaneira: present
-cronica: d4 14:00 [npc] O carroceiro: present
-cronica: d4 14:00 [npc] Guarda da caravana: present
-cronica: d4 14:00 [npc] Guarda da caravana: present
 cronica: d4 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
 cronica: d4 14:00 [jogador.area] Foi para oficina
 cronica: d4 14:00 [jogador.area] Foi para vila
@@ -194,6 +185,10 @@ cronica: d4 15:00 [jogador.area] Foi para taverna
 cronica: d4 15:00 [jogador.area] Foi para oficina
 cronica: d4 15:00 [jogador.area] Foi para vila
 cronica: d4 15:00 [jogador.area] Foi para estrada
+cronica: d4 16:00 [npc] A caravaneira: away
+cronica: d4 16:00 [npc] O carroceiro: away
+cronica: d4 16:00 [npc] Guarda da caravana: away
+cronica: d4 16:00 [npc] Guarda da caravana: away
 cronica: d4 16:00 [jogador.area] Foi para oficina
 cronica: d4 16:00 [jogador.area] Foi para vila
 cronica: d4 16:00 [jogador.area] Foi para estrada
@@ -217,10 +212,6 @@ cronica: d4 21:01 [jogador.area] Foi para taverna
 cronica: d4 21:01 [jogador.area] Foi para oficina
 cronica: d4 21:01 [jogador.area] Foi para vila
 cronica: d4 21:01 [jogador.area] Foi para estrada
-cronica: d4 22:00 [npc] A caravaneira: away
-cronica: d4 22:00 [npc] O carroceiro: away
-cronica: d4 22:00 [npc] Guarda da caravana: away
-cronica: d4 22:00 [npc] Guarda da caravana: away
 cronica: d4 22:01 [jogador.area] Foi para oficina
 cronica: d4 22:01 [jogador.area] Foi para vila
 cronica: d4 22:01 [jogador.area] Foi para estrada
@@ -229,13 +220,13 @@ cronica: d5 00:00 [jogador.dormiu] Sono interrompido
 cronica: d5 00:00 [jogador.area] Foi para oficina
 cronica: d5 00:00 [jogador.area] Foi para vila
 cronica: d5 00:00 [jogador.area] Foi para estrada
+cronica: d5 04:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d5 04:00 [npc] A caravaneira: present
+cronica: d5 04:00 [npc] O carroceiro: present
+cronica: d5 04:00 [npc] Guarda da caravana: present
+cronica: d5 04:00 [npc] Guarda da caravana: present
 cronica: d5 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d5 06:00 [jogador.area] Foi para oficina
-cronica: d5 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d5 10:00 [npc] A caravaneira: present
-cronica: d5 10:00 [npc] O carroceiro: present
-cronica: d5 10:00 [npc] Guarda da caravana: present
-cronica: d5 10:00 [npc] Guarda da caravana: present
 cronica: d5 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
 cronica: d5 10:00 [jogador.area] Foi para vila
 cronica: d5 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
@@ -257,10 +248,6 @@ cronica: d5 16:00 [jogador.area] Foi para estrada
 cronica: d5 17:00 [jogador.area] Foi para oficina
 cronica: d5 17:00 [jogador.area] Foi para vila
 cronica: d5 17:00 [jogador.area] Foi para estrada
-cronica: d5 18:00 [npc] A caravaneira: away
-cronica: d5 18:00 [npc] O carroceiro: away
-cronica: d5 18:00 [npc] Guarda da caravana: away
-cronica: d5 18:00 [npc] Guarda da caravana: away
 cronica: d5 18:00 [jogador.area] Foi para oficina
 cronica: d5 18:00 [jogador.area] Foi para vila
 cronica: d5 18:00 [jogador.area] Foi para estrada
@@ -280,20 +267,20 @@ cronica: d5 21:01 [jogador.area] Foi para estrada
 cronica: d5 22:01 [jogador.area] Foi para oficina
 cronica: d5 22:01 [jogador.area] Foi para vila
 cronica: d5 22:01 [jogador.area] Foi para estrada
-cronica: d6 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d6 06:00 [npc] A caravaneira: present
-cronica: d6 06:00 [npc] O carroceiro: present
-cronica: d6 06:00 [npc] Guarda da caravana: present
-cronica: d6 06:00 [npc] Guarda da caravana: present
+cronica: d6 02:00 [npc] A caravaneira: away
+cronica: d6 02:00 [npc] O carroceiro: away
+cronica: d6 02:00 [npc] Guarda da caravana: away
+cronica: d6 02:00 [npc] Guarda da caravana: away
 cronica: d6 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d6 06:00 [jogador.area] Foi para oficina
 cronica: d6 10:00 [arco] A ferrovia de Caldris: Caldris aprovou os primeiros projetos da ferrovia [desfecho neutro]
 cronica: d6 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d6 10:00 [jogador.area] Foi para vila
-cronica: d6 14:00 [npc] A caravaneira: away
-cronica: d6 14:00 [npc] O carroceiro: away
-cronica: d6 14:00 [npc] Guarda da caravana: away
-cronica: d6 14:00 [npc] Guarda da caravana: away
+cronica: d6 14:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d6 14:00 [npc] A caravaneira: present
+cronica: d6 14:00 [npc] O carroceiro: present
+cronica: d6 14:00 [npc] Guarda da caravana: present
+cronica: d6 14:00 [npc] Guarda da caravana: present
 cronica: d6 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
 cronica: d6 14:00 [jogador.area] Foi para oficina
 cronica: d6 14:00 [jogador.area] Foi para vila
@@ -331,19 +318,14 @@ cronica: d6 21:01 [jogador.area] Foi para estrada
 cronica: d6 22:01 [jogador.area] Foi para oficina
 cronica: d6 22:01 [jogador.area] Foi para vila
 cronica: d6 22:01 [jogador.area] Foi para estrada
-cronica: d7 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d7 02:00 [npc] A caravaneira: present
-cronica: d7 02:00 [npc] O carroceiro: present
-cronica: d7 02:00 [npc] Guarda da caravana: present
-cronica: d7 02:00 [npc] Guarda da caravana: present
 cronica: d7 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d7 06:00 [jogador.area] Foi para oficina
-cronica: d7 10:00 [npc] A caravaneira: away
-cronica: d7 10:00 [npc] O carroceiro: away
-cronica: d7 10:00 [npc] Guarda da caravana: away
-cronica: d7 10:00 [npc] Guarda da caravana: away
 cronica: d7 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d7 10:00 [jogador.area] Foi para vila
+cronica: d7 12:00 [npc] A caravaneira: away
+cronica: d7 12:00 [npc] O carroceiro: away
+cronica: d7 12:00 [npc] Guarda da caravana: away
+cronica: d7 12:00 [npc] Guarda da caravana: away
 cronica: d7 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
 cronica: d7 14:00 [jogador.area] Foi para oficina
 cronica: d7 14:00 [jogador.area] Foi para vila
@@ -379,19 +361,15 @@ cronica: d7 21:00 [jogador.area] Foi para taverna
 cronica: d7 21:00 [jogador.area] Foi para oficina
 cronica: d7 21:00 [jogador.area] Foi para vila
 cronica: d7 21:00 [jogador.area] Foi para estrada
-cronica: d7 22:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
-cronica: d7 22:00 [npc] A caravaneira: present
-cronica: d7 22:00 [npc] O carroceiro: present
-cronica: d7 22:00 [npc] Guarda da caravana: present
-cronica: d7 22:00 [npc] Guarda da caravana: present
 cronica: d7 22:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d7 22:00 [jogador.area] Foi para oficina
 cronica: d7 22:00 [jogador.area] Foi para vila
 cronica: d7 22:00 [jogador.area] Foi para estrada
-cronica: d8 06:00 [npc] A caravaneira: away
-cronica: d8 06:00 [npc] O carroceiro: away
-cronica: d8 06:00 [npc] Guarda da caravana: away
-cronica: d8 06:00 [npc] Guarda da caravana: away
+cronica: d8 00:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d8 00:00 [npc] A caravaneira: present
+cronica: d8 00:00 [npc] O carroceiro: present
+cronica: d8 00:00 [npc] Guarda da caravana: present
+cronica: d8 00:00 [npc] Guarda da caravana: present
 cronica: d8 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d8 06:00 [jogador.area] Foi para oficina
 cronica: d8 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
@@ -417,11 +395,6 @@ cronica: d8 16:00 [jogador.area] Foi para estrada
 cronica: d8 17:00 [jogador.area] Foi para oficina
 cronica: d8 17:00 [jogador.area] Foi para vila
 cronica: d8 17:00 [jogador.area] Foi para estrada
-cronica: d8 18:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
-cronica: d8 18:00 [npc] A caravaneira: present
-cronica: d8 18:00 [npc] O carroceiro: present
-cronica: d8 18:00 [npc] Guarda da caravana: present
-cronica: d8 18:00 [npc] Guarda da caravana: present
 cronica: d8 18:00 [jogador.area] Foi para oficina
 cronica: d8 18:00 [jogador.area] Foi para vila
 cronica: d8 18:00 [jogador.area] Foi para estrada
@@ -439,24 +412,24 @@ cronica: d8 21:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d8 21:00 [jogador.area] Foi para oficina
 cronica: d8 21:00 [jogador.area] Foi para vila
 cronica: d8 21:00 [jogador.area] Foi para estrada
+cronica: d8 22:00 [npc] A caravaneira: away
+cronica: d8 22:00 [npc] O carroceiro: away
+cronica: d8 22:00 [npc] Guarda da caravana: away
+cronica: d8 22:00 [npc] Guarda da caravana: away
 cronica: d8 22:00 [jogador.area] Foi para oficina
 cronica: d8 22:00 [jogador.area] Foi para vila
 cronica: d8 22:00 [jogador.area] Foi para estrada
-cronica: d9 02:00 [npc] A caravaneira: away
-cronica: d9 02:00 [npc] O carroceiro: away
-cronica: d9 02:00 [npc] Guarda da caravana: away
-cronica: d9 02:00 [npc] Guarda da caravana: away
 cronica: d9 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d9 06:00 [jogador.area] Foi para oficina
+cronica: d9 10:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d9 10:00 [npc] A caravaneira: present
+cronica: d9 10:00 [npc] O carroceiro: present
+cronica: d9 10:00 [npc] Guarda da caravana: present
+cronica: d9 10:00 [npc] Guarda da caravana: present
 cronica: d9 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d9 10:00 [jogador.area] Foi para vila
 cronica: d9 12:00 [arco] A festa da colheita: Marta anunciou a festa da colheita para a noite seguinte
 cronica: d9 14:00 [arco] O ladrão de frutas: Celi pegou Pipo no flagra dando maçã a um cachorro manco; o cachorro agora dorme na porta dela [desfecho leve]
-cronica: d9 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d9 14:00 [npc] A caravaneira: present
-cronica: d9 14:00 [npc] O carroceiro: present
-cronica: d9 14:00 [npc] Guarda da caravana: present
-cronica: d9 14:00 [npc] Guarda da caravana: present
 cronica: d9 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
 cronica: d9 14:00 [jogador.area] Foi para oficina
 cronica: d9 14:00 [jogador.area] Foi para vila
@@ -493,20 +466,15 @@ cronica: d9 20:01 [encontro] Encontro: lobos_estrada (2)
 cronica: d9 21:01 [jogador.area] Foi para oficina
 cronica: d9 21:01 [jogador.area] Foi para vila
 cronica: d9 21:01 [jogador.area] Foi para estrada
-cronica: d9 22:00 [npc] A caravaneira: away
-cronica: d9 22:00 [npc] O carroceiro: away
-cronica: d9 22:00 [npc] Guarda da caravana: away
-cronica: d9 22:00 [npc] Guarda da caravana: away
 cronica: d9 22:01 [jogador.area] Foi para oficina
 cronica: d9 22:01 [jogador.area] Foi para vila
 cronica: d9 22:01 [jogador.area] Foi para estrada
 cronica: d10 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d10 06:00 [jogador.area] Foi para oficina
-cronica: d10 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d10 10:00 [npc] A caravaneira: present
-cronica: d10 10:00 [npc] O carroceiro: present
-cronica: d10 10:00 [npc] Guarda da caravana: present
-cronica: d10 10:00 [npc] Guarda da caravana: present
+cronica: d10 08:00 [npc] A caravaneira: away
+cronica: d10 08:00 [npc] O carroceiro: away
+cronica: d10 08:00 [npc] Guarda da caravana: away
+cronica: d10 08:00 [npc] Guarda da caravana: away
 cronica: d10 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d10 10:00 [jogador.area] Foi para vila
 cronica: d10 12:00 [arco] A festa da colheita: o vilarejo arruma a praça para a festa
@@ -528,10 +496,6 @@ cronica: d10 17:00 [jogador.area] Foi para oficina
 cronica: d10 17:00 [jogador.area] Foi para vila
 cronica: d10 17:00 [jogador.area] Foi para estrada
 cronica: d10 18:00 [arco] A festa da colheita: a festa da colheita na praça, com música, sopa de graça e Lauro dançando mal
-cronica: d10 18:00 [npc] A caravaneira: away
-cronica: d10 18:00 [npc] O carroceiro: away
-cronica: d10 18:00 [npc] Guarda da caravana: away
-cronica: d10 18:00 [npc] Guarda da caravana: away
 cronica: d10 18:00 [jogador.area] Foi para oficina
 cronica: d10 18:00 [jogador.area] Foi para vila
 cronica: d10 18:00 [jogador.area] Foi para estrada
@@ -539,6 +503,11 @@ cronica: d10 19:00 [arco] Nalia e a árvore: a família procurou a curandeira; o
 cronica: d10 19:00 [jogador.area] Foi para oficina
 cronica: d10 19:00 [jogador.area] Foi para vila
 cronica: d10 19:00 [jogador.area] Foi para estrada
+cronica: d10 20:00 [caravana] A caravana do sal foi assaltada na estrada.
+cronica: d10 20:00 [npc] A caravaneira: present
+cronica: d10 20:00 [npc] O carroceiro: present
+cronica: d10 20:00 [npc] Guarda da caravana: present
+cronica: d10 20:00 [npc] Guarda da caravana: present
 cronica: d10 20:01 [jogador.area] Foi para oficina
 cronica: d10 20:01 [jogador.area] Foi para vila
 cronica: d10 20:01 [jogador.area] Foi para estrada
@@ -555,19 +524,10 @@ cronica: d10 22:01 [jogador.area] Foi para estrada
 cronica: d11 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
 cronica: d11 05:00 [arco] A estrutura enterrada: a terra cedeu no campo de Bento; lá embaixo há pedra trabalhada
 cronica: d11 05:00 [prop] buraco_campo agora está: aberto
-cronica: d11 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d11 06:00 [npc] A caravaneira: present
-cronica: d11 06:00 [npc] O carroceiro: present
-cronica: d11 06:00 [npc] Guarda da caravana: present
-cronica: d11 06:00 [npc] Guarda da caravana: present
 cronica: d11 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d11 06:00 [jogador.area] Foi para oficina
 cronica: d11 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d11 10:00 [jogador.area] Foi para vila
-cronica: d11 14:00 [npc] A caravaneira: away
-cronica: d11 14:00 [npc] O carroceiro: away
-cronica: d11 14:00 [npc] Guarda da caravana: away
-cronica: d11 14:00 [npc] Guarda da caravana: away
 cronica: d11 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
 cronica: d11 14:00 [jogador.area] Foi para oficina
 cronica: d11 14:00 [jogador.area] Foi para vila
@@ -584,6 +544,10 @@ cronica: d11 16:00 [jogador.area] Foi para vila
 cronica: d11 16:00 [jogador.area] Foi para estrada
 cronica: d11 17:00 [jogador.area] Foi para vila
 cronica: d11 17:00 [jogador.area] Foi para estrada
+cronica: d11 18:00 [npc] A caravaneira: away
+cronica: d11 18:00 [npc] O carroceiro: away
+cronica: d11 18:00 [npc] Guarda da caravana: away
+cronica: d11 18:00 [npc] Guarda da caravana: away
 cronica: d11 18:00 [jogador.area] Foi para vila
 cronica: d11 18:00 [jogador.area] Foi para estrada
 cronica: d11 18:00 [encontro] Encontro: saqueadores_estrada (2)
@@ -606,17 +570,13 @@ cronica: d11 22:01 [jogador.area] Foi para oficina
 cronica: d11 22:01 [jogador.area] Foi para vila
 cronica: d11 22:01 [jogador.area] Foi para estrada
 cronica: d11 22:01 [encontro] Encontro: lobos_estrada (2)
-cronica: d12 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d12 02:00 [npc] A caravaneira: present
-cronica: d12 02:00 [npc] O carroceiro: present
-cronica: d12 02:00 [npc] Guarda da caravana: present
-cronica: d12 02:00 [npc] Guarda da caravana: present
+cronica: d12 06:00 [caravana] A caravana do sal foi assaltada na estrada.
+cronica: d12 06:00 [npc] A caravaneira: present
+cronica: d12 06:00 [npc] O carroceiro: present
+cronica: d12 06:00 [npc] Guarda da caravana: present
+cronica: d12 06:00 [npc] Guarda da caravana: present
 cronica: d12 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d12 06:00 [jogador.area] Foi para oficina
-cronica: d12 10:00 [npc] A caravaneira: away
-cronica: d12 10:00 [npc] O carroceiro: away
-cronica: d12 10:00 [npc] Guarda da caravana: away
-cronica: d12 10:00 [npc] Guarda da caravana: away
 cronica: d12 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d12 10:00 [jogador.area] Foi para vila
 cronica: d12 14:00 [trabalho] Bater prego na forja: 4.0 h, 11 moedas
@@ -649,19 +609,14 @@ cronica: d12 20:01 [jogador.area] Foi para estrada
 cronica: d12 21:01 [jogador.area] Foi para oficina
 cronica: d12 21:01 [jogador.area] Foi para vila
 cronica: d12 21:01 [jogador.area] Foi para estrada
-cronica: d12 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d12 22:00 [npc] A caravaneira: present
-cronica: d12 22:00 [npc] O carroceiro: present
-cronica: d12 22:00 [npc] Guarda da caravana: present
-cronica: d12 22:00 [npc] Guarda da caravana: present
 cronica: d12 22:01 [jogador.area] Foi para oficina
 cronica: d12 22:01 [jogador.area] Foi para vila
 cronica: d12 22:01 [jogador.area] Foi para estrada
 cronica: d12 22:01 [encontro] Encontro: lobos_estrada (2)
-cronica: d13 06:00 [npc] A caravaneira: away
-cronica: d13 06:00 [npc] O carroceiro: away
-cronica: d13 06:00 [npc] Guarda da caravana: away
-cronica: d13 06:00 [npc] Guarda da caravana: away
+cronica: d13 04:00 [npc] A caravaneira: away
+cronica: d13 04:00 [npc] O carroceiro: away
+cronica: d13 04:00 [npc] Guarda da caravana: away
+cronica: d13 04:00 [npc] Guarda da caravana: away
 cronica: d13 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d13 06:00 [jogador.area] Foi para oficina
 cronica: d13 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
@@ -679,16 +634,16 @@ cronica: d13 15:00 [jogador.area] Foi para taverna
 cronica: d13 15:00 [jogador.area] Foi para oficina
 cronica: d13 15:00 [jogador.area] Foi para vila
 cronica: d13 15:00 [jogador.area] Foi para estrada
+cronica: d13 16:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d13 16:00 [npc] A caravaneira: present
+cronica: d13 16:00 [npc] O carroceiro: present
+cronica: d13 16:00 [npc] Guarda da caravana: present
+cronica: d13 16:00 [npc] Guarda da caravana: present
 cronica: d13 16:00 [jogador.area] Foi para oficina
 cronica: d13 16:00 [jogador.area] Foi para vila
 cronica: d13 16:00 [jogador.area] Foi para estrada
 cronica: d13 17:00 [jogador.area] Foi para vila
 cronica: d13 17:00 [jogador.area] Foi para estrada
-cronica: d13 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d13 18:00 [npc] A caravaneira: present
-cronica: d13 18:00 [npc] O carroceiro: present
-cronica: d13 18:00 [npc] Guarda da caravana: present
-cronica: d13 18:00 [npc] Guarda da caravana: present
 cronica: d13 18:00 [jogador.area] Foi para vila
 cronica: d13 18:00 [jogador.area] Foi para estrada
 cronica: d13 19:00 [jogador.area] Foi para oficina
@@ -708,20 +663,15 @@ cronica: d13 21:01 [jogador.area] Foi para estrada
 cronica: d13 22:01 [jogador.area] Foi para oficina
 cronica: d13 22:01 [jogador.area] Foi para vila
 cronica: d13 22:01 [jogador.area] Foi para estrada
-cronica: d14 02:00 [npc] A caravaneira: away
-cronica: d14 02:00 [npc] O carroceiro: away
-cronica: d14 02:00 [npc] Guarda da caravana: away
-cronica: d14 02:00 [npc] Guarda da caravana: away
 cronica: d14 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d14 06:00 [jogador.area] Foi para oficina
 cronica: d14 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d14 10:00 [jogador.area] Foi para vila
 cronica: d14 13:00 [arco] O homem que cobra pela estrada: alguém passou a cobrar pela segurança da estrada [desfecho neutro]
-cronica: d14 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d14 14:00 [npc] A caravaneira: present
-cronica: d14 14:00 [npc] O carroceiro: present
-cronica: d14 14:00 [npc] Guarda da caravana: present
-cronica: d14 14:00 [npc] Guarda da caravana: present
+cronica: d14 14:00 [npc] A caravaneira: away
+cronica: d14 14:00 [npc] O carroceiro: away
+cronica: d14 14:00 [npc] Guarda da caravana: away
+cronica: d14 14:00 [npc] Guarda da caravana: away
 cronica: d14 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d14 14:00 [jogador.area] Foi para oficina
 cronica: d14 14:00 [jogador.area] Foi para vila
@@ -754,20 +704,16 @@ cronica: d14 21:01 [jogador.area] Foi para oficina
 cronica: d14 21:01 [jogador.area] Foi para vila
 cronica: d14 21:01 [jogador.area] Foi para estrada
 cronica: d14 21:01 [encontro] Encontro: lobos_estrada (2)
-cronica: d14 22:00 [npc] A caravaneira: away
-cronica: d14 22:00 [npc] O carroceiro: away
-cronica: d14 22:00 [npc] Guarda da caravana: away
-cronica: d14 22:00 [npc] Guarda da caravana: away
 cronica: d14 22:01 [jogador.area] Foi para oficina
 cronica: d14 22:01 [jogador.area] Foi para vila
 cronica: d14 22:01 [jogador.area] Foi para estrada
+cronica: d15 02:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d15 02:00 [npc] A caravaneira: present
+cronica: d15 02:00 [npc] O carroceiro: present
+cronica: d15 02:00 [npc] Guarda da caravana: present
+cronica: d15 02:00 [npc] Guarda da caravana: present
 cronica: d15 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d15 06:00 [jogador.area] Foi para oficina
-cronica: d15 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d15 10:00 [npc] A caravaneira: present
-cronica: d15 10:00 [npc] O carroceiro: present
-cronica: d15 10:00 [npc] Guarda da caravana: present
-cronica: d15 10:00 [npc] Guarda da caravana: present
 cronica: d15 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d15 10:00 [jogador.area] Foi para vila
 cronica: d15 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -790,10 +736,6 @@ cronica: d15 17:00 [jogador.area] Foi para estrada
 cronica: d15 17:00 [jogador.area] Foi para taverna
 cronica: d15 17:00 [jogador.area] Foi para vila
 cronica: d15 17:00 [jogador.area] Foi para estrada
-cronica: d15 18:00 [npc] A caravaneira: away
-cronica: d15 18:00 [npc] O carroceiro: away
-cronica: d15 18:00 [npc] Guarda da caravana: away
-cronica: d15 18:00 [npc] Guarda da caravana: away
 cronica: d15 18:00 [jogador.area] Foi para vila
 cronica: d15 18:00 [jogador.area] Foi para estrada
 cronica: d15 19:00 [jogador.area] Foi para oficina
@@ -811,19 +753,19 @@ cronica: d15 21:01 [jogador.area] Foi para estrada
 cronica: d15 22:01 [jogador.area] Foi para oficina
 cronica: d15 22:01 [jogador.area] Foi para vila
 cronica: d15 22:01 [jogador.area] Foi para estrada
-cronica: d16 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d16 06:00 [npc] A caravaneira: present
-cronica: d16 06:00 [npc] O carroceiro: present
-cronica: d16 06:00 [npc] Guarda da caravana: present
-cronica: d16 06:00 [npc] Guarda da caravana: present
+cronica: d16 00:00 [npc] A caravaneira: away
+cronica: d16 00:00 [npc] O carroceiro: away
+cronica: d16 00:00 [npc] Guarda da caravana: away
+cronica: d16 00:00 [npc] Guarda da caravana: away
 cronica: d16 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d16 06:00 [jogador.area] Foi para oficina
 cronica: d16 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d16 10:00 [jogador.area] Foi para vila
-cronica: d16 14:00 [npc] A caravaneira: away
-cronica: d16 14:00 [npc] O carroceiro: away
-cronica: d16 14:00 [npc] Guarda da caravana: away
-cronica: d16 14:00 [npc] Guarda da caravana: away
+cronica: d16 12:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d16 12:00 [npc] A caravaneira: present
+cronica: d16 12:00 [npc] O carroceiro: present
+cronica: d16 12:00 [npc] Guarda da caravana: present
+cronica: d16 12:00 [npc] Guarda da caravana: present
 cronica: d16 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d16 14:00 [jogador.area] Foi para oficina
 cronica: d16 14:00 [jogador.area] Foi para vila
@@ -860,11 +802,6 @@ cronica: d16 22:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d16 22:00 [jogador.area] Foi para oficina
 cronica: d16 22:00 [jogador.area] Foi para vila
 cronica: d16 22:00 [jogador.area] Foi para estrada
-cronica: d17 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d17 02:00 [npc] A caravaneira: present
-cronica: d17 02:00 [npc] O carroceiro: present
-cronica: d17 02:00 [npc] Guarda da caravana: present
-cronica: d17 02:00 [npc] Guarda da caravana: present
 cronica: d17 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d17 06:00 [jogador.area] Foi para oficina
 cronica: d17 10:00 [npc] A caravaneira: away
@@ -906,7 +843,7 @@ cronica: d17 20:01 [encontro] Encontro: saqueadores_estrada (2)
 cronica: d17 21:01 [jogador.area] Foi para oficina
 cronica: d17 21:01 [jogador.area] Foi para vila
 cronica: d17 21:01 [jogador.area] Foi para estrada
-cronica: d17 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
+cronica: d17 22:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d17 22:00 [npc] A caravaneira: present
 cronica: d17 22:00 [npc] O carroceiro: present
 cronica: d17 22:00 [npc] Guarda da caravana: present
@@ -914,10 +851,6 @@ cronica: d17 22:00 [npc] Guarda da caravana: present
 cronica: d17 22:01 [jogador.area] Foi para oficina
 cronica: d17 22:01 [jogador.area] Foi para vila
 cronica: d17 22:01 [jogador.area] Foi para estrada
-cronica: d18 06:00 [npc] A caravaneira: away
-cronica: d18 06:00 [npc] O carroceiro: away
-cronica: d18 06:00 [npc] Guarda da caravana: away
-cronica: d18 06:00 [npc] Guarda da caravana: away
 cronica: d18 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d18 06:00 [jogador.area] Foi para oficina
 cronica: d18 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
@@ -941,16 +874,15 @@ cronica: d18 17:00 [jogador.area] Foi para estrada
 cronica: d18 17:00 [jogador.area] Foi para taverna
 cronica: d18 17:00 [jogador.area] Foi para vila
 cronica: d18 17:00 [jogador.area] Foi para estrada
-cronica: d18 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d18 18:00 [npc] A caravaneira: present
-cronica: d18 18:00 [npc] O carroceiro: present
-cronica: d18 18:00 [npc] Guarda da caravana: present
-cronica: d18 18:00 [npc] Guarda da caravana: present
 cronica: d18 18:00 [jogador.area] Foi para vila
 cronica: d18 18:00 [jogador.area] Foi para estrada
 cronica: d18 19:00 [jogador.area] Foi para oficina
 cronica: d18 19:01 [jogador.area] Foi para vila
 cronica: d18 19:01 [jogador.area] Foi para estrada
+cronica: d18 20:00 [npc] A caravaneira: away
+cronica: d18 20:00 [npc] O carroceiro: away
+cronica: d18 20:00 [npc] Guarda da caravana: away
+cronica: d18 20:00 [npc] Guarda da caravana: away
 cronica: d18 20:01 [jogador.area] Foi para oficina
 cronica: d18 20:01 [jogador.area] Foi para vila
 cronica: d18 20:01 [jogador.area] Foi para estrada
@@ -964,19 +896,15 @@ cronica: d18 22:01 [jogador.area] Foi para oficina
 cronica: d18 22:01 [jogador.area] Foi para vila
 cronica: d18 22:01 [jogador.area] Foi para estrada
 cronica: d18 22:01 [encontro] Encontro: lobos_estrada (2)
-cronica: d19 02:00 [npc] A caravaneira: away
-cronica: d19 02:00 [npc] O carroceiro: away
-cronica: d19 02:00 [npc] Guarda da caravana: away
-cronica: d19 02:00 [npc] Guarda da caravana: away
 cronica: d19 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d19 06:00 [jogador.area] Foi para oficina
+cronica: d19 08:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d19 08:00 [npc] A caravaneira: present
+cronica: d19 08:00 [npc] O carroceiro: present
+cronica: d19 08:00 [npc] Guarda da caravana: present
+cronica: d19 08:00 [npc] Guarda da caravana: present
 cronica: d19 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d19 10:00 [jogador.area] Foi para vila
-cronica: d19 14:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
-cronica: d19 14:00 [npc] A caravaneira: present
-cronica: d19 14:00 [npc] O carroceiro: present
-cronica: d19 14:00 [npc] Guarda da caravana: present
-cronica: d19 14:00 [npc] Guarda da caravana: present
 cronica: d19 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d19 14:00 [jogador.area] Foi para oficina
 cronica: d19 14:00 [jogador.area] Foi para vila
@@ -1012,20 +940,15 @@ cronica: d19 21:01 [jogador.area] Foi para taverna
 cronica: d19 21:01 [jogador.area] Foi para oficina
 cronica: d19 21:01 [jogador.area] Foi para vila
 cronica: d19 21:01 [jogador.area] Foi para estrada
-cronica: d19 22:00 [npc] A caravaneira: away
-cronica: d19 22:00 [npc] O carroceiro: away
-cronica: d19 22:00 [npc] Guarda da caravana: away
-cronica: d19 22:00 [npc] Guarda da caravana: away
 cronica: d19 22:01 [jogador.area] Foi para oficina
 cronica: d19 22:01 [jogador.area] Foi para vila
 cronica: d19 22:01 [jogador.area] Foi para estrada
+cronica: d20 06:00 [npc] A caravaneira: away
+cronica: d20 06:00 [npc] O carroceiro: away
+cronica: d20 06:00 [npc] Guarda da caravana: away
+cronica: d20 06:00 [npc] Guarda da caravana: away
 cronica: d20 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d20 06:00 [jogador.area] Foi para oficina
-cronica: d20 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d20 10:00 [npc] A caravaneira: present
-cronica: d20 10:00 [npc] O carroceiro: present
-cronica: d20 10:00 [npc] Guarda da caravana: present
-cronica: d20 10:00 [npc] Guarda da caravana: present
 cronica: d20 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d20 10:00 [jogador.area] Foi para vila
 cronica: d20 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -1046,10 +969,11 @@ cronica: d20 17:00 [arco] O sacerdote de Orra: um sacerdote importante de Orra d
 cronica: d20 17:00 [jogador.area] Foi para oficina
 cronica: d20 17:00 [jogador.area] Foi para vila
 cronica: d20 17:00 [jogador.area] Foi para estrada
-cronica: d20 18:00 [npc] A caravaneira: away
-cronica: d20 18:00 [npc] O carroceiro: away
-cronica: d20 18:00 [npc] Guarda da caravana: away
-cronica: d20 18:00 [npc] Guarda da caravana: away
+cronica: d20 18:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d20 18:00 [npc] A caravaneira: present
+cronica: d20 18:00 [npc] O carroceiro: present
+cronica: d20 18:00 [npc] Guarda da caravana: present
+cronica: d20 18:00 [npc] Guarda da caravana: present
 cronica: d20 18:00 [jogador.area] Foi para oficina
 cronica: d20 18:00 [jogador.area] Foi para vila
 cronica: d20 18:00 [jogador.area] Foi para estrada
@@ -1074,19 +998,10 @@ cronica: d20 22:01 [jogador.area] Foi para vila
 cronica: d20 22:01 [jogador.area] Foi para estrada
 cronica: d21 05:00 [arco] A comitiva e o segredo de Avel: o homem de fora achou Avel; conversaram a noite inteira na oficina, e de manhã ele foi embora [desfecho ambiguo]
 cronica: d21 06:00 [arco] O trabalho no Posto: Vessa achou rastros de gente acampada na curva da estrada
-cronica: d21 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d21 06:00 [npc] A caravaneira: present
-cronica: d21 06:00 [npc] O carroceiro: present
-cronica: d21 06:00 [npc] Guarda da caravana: present
-cronica: d21 06:00 [npc] Guarda da caravana: present
 cronica: d21 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d21 06:00 [jogador.area] Foi para oficina
 cronica: d21 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d21 10:00 [jogador.area] Foi para vila
-cronica: d21 14:00 [npc] A caravaneira: away
-cronica: d21 14:00 [npc] O carroceiro: away
-cronica: d21 14:00 [npc] Guarda da caravana: away
-cronica: d21 14:00 [npc] Guarda da caravana: away
 cronica: d21 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d21 14:00 [jogador.area] Foi para estrada
 cronica: d21 15:00 [npc] Oren, o homem de fora: departed
@@ -1095,6 +1010,10 @@ cronica: d21 15:00 [jogador.area] Foi para estrada
 cronica: d21 15:00 [jogador.area] Foi para taverna
 cronica: d21 15:00 [jogador.area] Foi para vila
 cronica: d21 15:00 [jogador.area] Foi para estrada
+cronica: d21 16:00 [npc] A caravaneira: away
+cronica: d21 16:00 [npc] O carroceiro: away
+cronica: d21 16:00 [npc] Guarda da caravana: away
+cronica: d21 16:00 [npc] Guarda da caravana: away
 cronica: d21 16:00 [jogador.area] Foi para vila
 cronica: d21 16:00 [jogador.area] Foi para estrada
 cronica: d21 17:00 [jogador.area] Foi para vila
@@ -1120,17 +1039,13 @@ cronica: d21 22:01 [jogador.area] Foi para vila
 cronica: d21 22:01 [jogador.area] Foi para estrada
 cronica: d22 01:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d22 01:00 [prop] arvore_nalia agora está: cortada
-cronica: d22 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d22 02:00 [npc] A caravaneira: present
-cronica: d22 02:00 [npc] O carroceiro: present
-cronica: d22 02:00 [npc] Guarda da caravana: present
-cronica: d22 02:00 [npc] Guarda da caravana: present
+cronica: d22 04:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d22 04:00 [npc] A caravaneira: present
+cronica: d22 04:00 [npc] O carroceiro: present
+cronica: d22 04:00 [npc] Guarda da caravana: present
+cronica: d22 04:00 [npc] Guarda da caravana: present
 cronica: d22 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d22 06:00 [jogador.area] Foi para oficina
-cronica: d22 10:00 [npc] A caravaneira: away
-cronica: d22 10:00 [npc] O carroceiro: away
-cronica: d22 10:00 [npc] Guarda da caravana: away
-cronica: d22 10:00 [npc] Guarda da caravana: away
 cronica: d22 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d22 10:00 [jogador.area] Foi para vila
 cronica: d22 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -1161,23 +1076,23 @@ cronica: d22 21:00 [jogador.area] Foi para taverna
 cronica: d22 21:01 [jogador.area] Foi para oficina
 cronica: d22 21:01 [jogador.area] Foi para vila
 cronica: d22 21:01 [jogador.area] Foi para estrada
-cronica: d22 22:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d22 22:00 [npc] A caravaneira: present
-cronica: d22 22:00 [npc] O carroceiro: present
-cronica: d22 22:00 [npc] Guarda da caravana: present
-cronica: d22 22:00 [npc] Guarda da caravana: present
 cronica: d22 22:01 [jogador.area] Foi para oficina
 cronica: d22 22:01 [jogador.area] Foi para vila
 cronica: d22 22:01 [jogador.area] Foi para estrada
 cronica: d22 23:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
-cronica: d23 06:00 [npc] A caravaneira: away
-cronica: d23 06:00 [npc] O carroceiro: away
-cronica: d23 06:00 [npc] Guarda da caravana: away
-cronica: d23 06:00 [npc] Guarda da caravana: away
+cronica: d23 02:00 [npc] A caravaneira: away
+cronica: d23 02:00 [npc] O carroceiro: away
+cronica: d23 02:00 [npc] Guarda da caravana: away
+cronica: d23 02:00 [npc] Guarda da caravana: away
 cronica: d23 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d23 06:00 [jogador.area] Foi para oficina
 cronica: d23 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d23 10:00 [jogador.area] Foi para vila
+cronica: d23 14:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d23 14:00 [npc] A caravaneira: present
+cronica: d23 14:00 [npc] O carroceiro: present
+cronica: d23 14:00 [npc] Guarda da caravana: present
+cronica: d23 14:00 [npc] Guarda da caravana: present
 cronica: d23 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d23 14:00 [jogador.area] Foi para estrada
 cronica: d23 15:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
@@ -1190,11 +1105,6 @@ cronica: d23 16:00 [jogador.area] Foi para vila
 cronica: d23 16:00 [jogador.area] Foi para estrada
 cronica: d23 17:00 [jogador.area] Foi para vila
 cronica: d23 17:00 [jogador.area] Foi para estrada
-cronica: d23 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d23 18:00 [npc] A caravaneira: present
-cronica: d23 18:00 [npc] O carroceiro: present
-cronica: d23 18:00 [npc] Guarda da caravana: present
-cronica: d23 18:00 [npc] Guarda da caravana: present
 cronica: d23 18:00 [jogador.area] Foi para vila
 cronica: d23 18:00 [jogador.area] Foi para estrada
 cronica: d23 19:00 [jogador.area] Foi para vila
@@ -1212,19 +1122,14 @@ cronica: d23 21:00 [jogador.area] Foi para estrada
 cronica: d23 22:00 [jogador.area] Foi para oficina
 cronica: d23 22:00 [jogador.area] Foi para vila
 cronica: d23 22:00 [jogador.area] Foi para estrada
-cronica: d24 02:00 [npc] A caravaneira: away
-cronica: d24 02:00 [npc] O carroceiro: away
-cronica: d24 02:00 [npc] Guarda da caravana: away
-cronica: d24 02:00 [npc] Guarda da caravana: away
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
 cronica: d24 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d24 10:00 [jogador.area] Foi para vila
-cronica: d24 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d24 14:00 [npc] A caravaneira: present
-cronica: d24 14:00 [npc] O carroceiro: present
-cronica: d24 14:00 [npc] Guarda da caravana: present
-cronica: d24 14:00 [npc] Guarda da caravana: present
+cronica: d24 12:00 [npc] A caravaneira: away
+cronica: d24 12:00 [npc] O carroceiro: away
+cronica: d24 12:00 [npc] Guarda da caravana: away
+cronica: d24 12:00 [npc] Guarda da caravana: away
 cronica: d24 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d24 14:00 [jogador.area] Foi para estrada
 cronica: d24 15:00 [jogador.area] Foi para vila
@@ -1250,21 +1155,17 @@ cronica: d24 20:00 [jogador.area] Foi para estrada
 cronica: d24 21:00 [jogador.area] Foi para oficina
 cronica: d24 21:00 [jogador.area] Foi para vila
 cronica: d24 21:00 [jogador.area] Foi para estrada
-cronica: d24 22:00 [npc] A caravaneira: away
-cronica: d24 22:00 [npc] O carroceiro: away
-cronica: d24 22:00 [npc] Guarda da caravana: away
-cronica: d24 22:00 [npc] Guarda da caravana: away
 cronica: d24 22:00 [jogador.area] Foi para oficina
 cronica: d24 22:00 [jogador.area] Foi para vila
 cronica: d24 22:00 [jogador.area] Foi para estrada
+cronica: d25 00:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d25 00:00 [npc] A caravaneira: present
+cronica: d25 00:00 [npc] O carroceiro: present
+cronica: d25 00:00 [npc] Guarda da caravana: present
+cronica: d25 00:00 [npc] Guarda da caravana: present
 cronica: d25 05:00 [arco] A moeda de Caldris: o Cadinho passou a aceitar a moeda de Caldris pelo peso, e o entreposto continua recusando [desfecho ambiguo]
 cronica: d25 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d25 06:00 [jogador.area] Foi para oficina
-cronica: d25 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d25 10:00 [npc] A caravaneira: present
-cronica: d25 10:00 [npc] O carroceiro: present
-cronica: d25 10:00 [npc] Guarda da caravana: present
-cronica: d25 10:00 [npc] Guarda da caravana: present
 cronica: d25 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d25 10:00 [jogador.area] Foi para vila
 cronica: d25 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -1278,10 +1179,6 @@ cronica: d25 16:00 [jogador.area] Foi para vila
 cronica: d25 16:00 [jogador.area] Foi para estrada
 cronica: d25 17:00 [jogador.area] Foi para vila
 cronica: d25 17:00 [jogador.area] Foi para estrada
-cronica: d25 18:00 [npc] A caravaneira: away
-cronica: d25 18:00 [npc] O carroceiro: away
-cronica: d25 18:00 [npc] Guarda da caravana: away
-cronica: d25 18:00 [npc] Guarda da caravana: away
 cronica: d25 18:00 [jogador.area] Foi para vila
 cronica: d25 18:00 [jogador.area] Foi para estrada
 cronica: d25 19:00 [jogador.area] Foi para vila
@@ -1297,23 +1194,23 @@ cronica: d25 21:00 [jogador.area] Foi para taverna
 cronica: d25 21:00 [jogador.area] Foi para oficina
 cronica: d25 21:00 [jogador.area] Foi para vila
 cronica: d25 21:00 [jogador.area] Foi para estrada
+cronica: d25 22:00 [npc] A caravaneira: away
+cronica: d25 22:00 [npc] O carroceiro: away
+cronica: d25 22:00 [npc] Guarda da caravana: away
+cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d25 22:00 [jogador.area] Foi para oficina
 cronica: d25 22:00 [jogador.area] Foi para vila
 cronica: d25 22:00 [jogador.area] Foi para estrada
 cronica: d26 01:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
-cronica: d26 06:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
-cronica: d26 06:00 [npc] A caravaneira: present
-cronica: d26 06:00 [npc] O carroceiro: present
-cronica: d26 06:00 [npc] Guarda da caravana: present
-cronica: d26 06:00 [npc] Guarda da caravana: present
 cronica: d26 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d26 06:00 [jogador.area] Foi para oficina
+cronica: d26 10:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d26 10:00 [npc] A caravaneira: present
+cronica: d26 10:00 [npc] O carroceiro: present
+cronica: d26 10:00 [npc] Guarda da caravana: present
+cronica: d26 10:00 [npc] Guarda da caravana: present
 cronica: d26 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d26 10:00 [jogador.area] Foi para vila
-cronica: d26 14:00 [npc] A caravaneira: away
-cronica: d26 14:00 [npc] O carroceiro: away
-cronica: d26 14:00 [npc] Guarda da caravana: away
-cronica: d26 14:00 [npc] Guarda da caravana: away
 cronica: d26 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d26 14:00 [jogador.area] Foi para estrada
 cronica: d26 15:00 [jogador.area] Foi para vila
@@ -1341,11 +1238,6 @@ cronica: d26 21:01 [jogador.area] Foi para estrada
 cronica: d26 22:01 [jogador.area] Foi para oficina
 cronica: d26 22:01 [jogador.area] Foi para vila
 cronica: d26 22:01 [jogador.area] Foi para estrada
-cronica: d27 02:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d27 02:00 [npc] A caravaneira: present
-cronica: d27 02:00 [npc] O carroceiro: present
-cronica: d27 02:00 [npc] Guarda da caravana: present
-cronica: d27 02:00 [npc] Guarda da caravana: present
 cronica: d27 02:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d27 02:00 [jogador.dormiu] Sono interrompido
 cronica: d27 02:00 [jogador.area] Foi para oficina
@@ -1353,10 +1245,10 @@ cronica: d27 02:00 [jogador.area] Foi para vila
 cronica: d27 02:00 [jogador.area] Foi para estrada
 cronica: d27 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d27 06:00 [jogador.area] Foi para oficina
-cronica: d27 10:00 [npc] A caravaneira: away
-cronica: d27 10:00 [npc] O carroceiro: away
-cronica: d27 10:00 [npc] Guarda da caravana: away
-cronica: d27 10:00 [npc] Guarda da caravana: away
+cronica: d27 08:00 [npc] A caravaneira: away
+cronica: d27 08:00 [npc] O carroceiro: away
+cronica: d27 08:00 [npc] Guarda da caravana: away
+cronica: d27 08:00 [npc] Guarda da caravana: away
 cronica: d27 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d27 10:00 [jogador.area] Foi para vila
 cronica: d27 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -1377,24 +1269,20 @@ cronica: d27 18:00 [jogador.area] Foi para vila
 cronica: d27 18:00 [jogador.area] Foi para estrada
 cronica: d27 19:00 [jogador.area] Foi para vila
 cronica: d27 19:00 [jogador.area] Foi para estrada
+cronica: d27 20:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d27 20:00 [npc] A caravaneira: present
+cronica: d27 20:00 [npc] O carroceiro: present
+cronica: d27 20:00 [npc] Guarda da caravana: present
+cronica: d27 20:00 [npc] Guarda da caravana: present
 cronica: d27 20:00 [jogador.area] Foi para oficina
 cronica: d27 20:00 [jogador.area] Foi para vila
 cronica: d27 20:00 [jogador.area] Foi para estrada
 cronica: d27 21:00 [jogador.area] Foi para oficina
 cronica: d27 21:01 [jogador.area] Foi para vila
 cronica: d27 21:01 [jogador.area] Foi para estrada
-cronica: d27 22:00 [caravana] A caravana A caravana do sal foi assaltada na estrada.
-cronica: d27 22:00 [npc] A caravaneira: present
-cronica: d27 22:00 [npc] O carroceiro: present
-cronica: d27 22:00 [npc] Guarda da caravana: present
-cronica: d27 22:00 [npc] Guarda da caravana: present
 cronica: d27 22:01 [jogador.area] Foi para oficina
 cronica: d27 22:01 [jogador.area] Foi para vila
 cronica: d27 22:01 [jogador.area] Foi para estrada
-cronica: d28 06:00 [npc] A caravaneira: away
-cronica: d28 06:00 [npc] O carroceiro: away
-cronica: d28 06:00 [npc] Guarda da caravana: away
-cronica: d28 06:00 [npc] Guarda da caravana: away
 cronica: d28 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d28 06:00 [jogador.area] Foi para oficina
 cronica: d28 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
@@ -1410,11 +1298,10 @@ cronica: d28 16:00 [jogador.area] Foi para vila
 cronica: d28 16:00 [jogador.area] Foi para estrada
 cronica: d28 17:00 [jogador.area] Foi para vila
 cronica: d28 17:00 [jogador.area] Foi para estrada
-cronica: d28 18:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d28 18:00 [npc] A caravaneira: present
-cronica: d28 18:00 [npc] O carroceiro: present
-cronica: d28 18:00 [npc] Guarda da caravana: present
-cronica: d28 18:00 [npc] Guarda da caravana: present
+cronica: d28 18:00 [npc] A caravaneira: away
+cronica: d28 18:00 [npc] O carroceiro: away
+cronica: d28 18:00 [npc] Guarda da caravana: away
+cronica: d28 18:00 [npc] Guarda da caravana: away
 cronica: d28 18:00 [jogador.area] Foi para vila
 cronica: d28 18:00 [jogador.area] Foi para estrada
 cronica: d28 19:00 [jogador.area] Foi para vila
@@ -1433,21 +1320,17 @@ cronica: d28 21:01 [jogador.area] Foi para estrada
 cronica: d28 22:01 [jogador.area] Foi para oficina
 cronica: d28 22:01 [jogador.area] Foi para vila
 cronica: d28 22:01 [jogador.area] Foi para estrada
-cronica: d29 02:00 [npc] A caravaneira: away
-cronica: d29 02:00 [npc] O carroceiro: away
-cronica: d29 02:00 [npc] Guarda da caravana: away
-cronica: d29 02:00 [npc] Guarda da caravana: away
 cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
 cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]
+cronica: d29 06:00 [caravana] A caravana do sal chegou sem problemas.
+cronica: d29 06:00 [npc] A caravaneira: present
+cronica: d29 06:00 [npc] O carroceiro: present
+cronica: d29 06:00 [npc] Guarda da caravana: present
+cronica: d29 06:00 [npc] Guarda da caravana: present
 cronica: d29 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d29 06:00 [jogador.area] Foi para oficina
 cronica: d29 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d29 10:00 [jogador.area] Foi para vila
-cronica: d29 14:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d29 14:00 [npc] A caravaneira: present
-cronica: d29 14:00 [npc] O carroceiro: present
-cronica: d29 14:00 [npc] Guarda da caravana: present
-cronica: d29 14:00 [npc] Guarda da caravana: present
 cronica: d29 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d29 14:00 [jogador.area] Foi para estrada
 cronica: d29 15:00 [jogador.area] Foi para vila
@@ -1472,10 +1355,6 @@ cronica: d29 20:00 [jogador.area] Foi para estrada
 cronica: d29 21:00 [jogador.area] Foi para oficina
 cronica: d29 21:01 [jogador.area] Foi para vila
 cronica: d29 21:01 [jogador.area] Foi para estrada
-cronica: d29 22:00 [npc] A caravaneira: away
-cronica: d29 22:00 [npc] O carroceiro: away
-cronica: d29 22:00 [npc] Guarda da caravana: away
-cronica: d29 22:00 [npc] Guarda da caravana: away
 cronica: d29 22:01 [jogador.area] Foi para oficina
 cronica: d29 22:01 [jogador.area] Foi para vila
 cronica: d29 22:01 [jogador.area] Foi para estrada
@@ -1484,13 +1363,12 @@ cronica: d30 01:00 [jogador.dormiu] Sono interrompido
 cronica: d30 01:00 [jogador.area] Foi para oficina
 cronica: d30 01:00 [jogador.area] Foi para vila
 cronica: d30 01:00 [jogador.area] Foi para estrada
+cronica: d30 04:00 [npc] A caravaneira: away
+cronica: d30 04:00 [npc] O carroceiro: away
+cronica: d30 04:00 [npc] Guarda da caravana: away
+cronica: d30 04:00 [npc] Guarda da caravana: away
 cronica: d30 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d30 06:00 [jogador.area] Foi para oficina
-cronica: d30 10:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d30 10:00 [npc] A caravaneira: present
-cronica: d30 10:00 [npc] O carroceiro: present
-cronica: d30 10:00 [npc] Guarda da caravana: present
-cronica: d30 10:00 [npc] Guarda da caravana: present
 cronica: d30 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d30 10:00 [jogador.area] Foi para vila
 cronica: d30 14:00 [arco] A ponte do vau: cada parte do vau trouxe a sua medida, e a ponte fechou no meio
@@ -1501,6 +1379,11 @@ cronica: d30 15:00 [jogador.area] Foi para estrada
 cronica: d30 15:00 [jogador.area] Foi para taverna
 cronica: d30 15:00 [jogador.area] Foi para vila
 cronica: d30 15:00 [jogador.area] Foi para estrada
+cronica: d30 16:00 [caravana] A caravana do sal foi assaltada na estrada.
+cronica: d30 16:00 [npc] A caravaneira: present
+cronica: d30 16:00 [npc] O carroceiro: present
+cronica: d30 16:00 [npc] Guarda da caravana: present
+cronica: d30 16:00 [npc] Guarda da caravana: present
 cronica: d30 16:00 [jogador.area] Foi para vila
 cronica: d30 16:00 [jogador.area] Foi para estrada
 cronica: d30 17:00 [jogador.area] Foi para vila
@@ -1508,10 +1391,6 @@ cronica: d30 17:00 [jogador.area] Foi para estrada
 cronica: d30 17:00 [jogador.area] Foi para taverna
 cronica: d30 17:00 [jogador.area] Foi para vila
 cronica: d30 17:00 [jogador.area] Foi para estrada
-cronica: d30 18:00 [npc] A caravaneira: away
-cronica: d30 18:00 [npc] O carroceiro: away
-cronica: d30 18:00 [npc] Guarda da caravana: away
-cronica: d30 18:00 [npc] Guarda da caravana: away
 cronica: d30 18:00 [jogador.area] Foi para vila
 cronica: d30 18:00 [jogador.area] Foi para estrada
 cronica: d30 19:00 [jogador.area] Foi para vila
@@ -1535,9 +1414,4 @@ cronica: d31 00:00 [jogador.dormiu] Sono interrompido
 cronica: d31 00:00 [jogador.area] Foi para oficina
 cronica: d31 00:00 [jogador.area] Foi para vila
 cronica: d31 00:00 [jogador.area] Foi para estrada
-cronica: d31 06:00 [caravana] A caravana A caravana do sal chegou sem problemas.
-cronica: d31 06:00 [npc] A caravaneira: present
-cronica: d31 06:00 [npc] O carroceiro: present
-cronica: d31 06:00 [npc] Guarda da caravana: present
-cronica: d31 06:00 [npc] Guarda da caravana: present
 cronica: d31 06:00 [jogador.dormiu] Dormiu até de manhã

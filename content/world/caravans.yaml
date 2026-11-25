@@ -7,7 +7,7 @@
   owner: cantoes
   route: estrada_do_cobre
   ends: [posto_encruzilhada, brasa_velha]
-  cycle: {firstDay: 3, departHour: 6, stayHours: 8}
+  cycle: {firstDay: 3, departHour: 6, stayHours: 22}   # D-168: a parada da ARQUITETURA §3.1 (com 8 h ela chegava a cada 20 h)
   members: [caravaneira, carroceiro, guarda_caravana_a, guarda_caravana_b]
   guards: 2
   cargo:

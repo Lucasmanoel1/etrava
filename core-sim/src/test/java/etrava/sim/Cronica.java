@@ -18,9 +18,15 @@ final class Cronica {
     private Cronica() {}
 
     static String gerar(ContentDb content, long semente, String politica) {
+        return gerar(content, semente, politica, DIAS);
+    }
+
+    /** Também a política {@code viajante} (R7, ET-10), com número de dias livre; só para leitura, não é referência. */
+    static String gerar(ContentDb content, long semente, String politica, int DIAS) {
         Simulation sim = Simulation.newGame(content, semente, null, Simulation.PACE_NORMAL);
         WorldView v = sim.view();
         if (politica.equals("trabalhador")) new WorkerPolicy(sim, "taverna").run(DIAS);
+        else if (politica.equals("viajante")) new etrava.sim.api.TravelerPolicy(sim, "taverna").run(DIAS);
         else sim.fastForward(DIAS * v.clock().ticksPerDay());
 
         GameClock stamp = new GameClock(v.clock().ticksPerDay());

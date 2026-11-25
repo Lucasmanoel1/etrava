@@ -3,6 +3,9 @@
 id: comerciante_posto
 start:
   - {when: {all: [{flag: sal_subiu}, {not: {flag: posto_falou_sal}}]}, goto: sal}
+  # R7 (ET-10): quem voltou de fora ouve primeiro sobre a ausência
+  - when: {all: [{flag: esteve_fora}, {not: {flag: ibbo_falou_ausencia}}]}
+    goto: ausencia
   # Capítulo II (R6-18): a taxa da estrada pesada em frete; uma vez cada, depois cai no `oi` de sempre
   - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: paga_grao}}, {not: {flag: ibbo_falou_taxa}}]}
     goto: taxa_grao
@@ -10,8 +13,6 @@ start:
     goto: taxa_resmungando
   - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: manda_embora}}, {not: {flag: ibbo_falou_taxa}}]}
     goto: taxa_embora
-  - when: {all: [{time: {dayMin: 31}}, {flag: esteve_fora}, {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, {flag: ibbo_falou_taxa}, {not: {flag: ibbo_falou_ausencia}}]}
-    goto: ausencia
   - {goto: oi}
 nodes:
   oi:

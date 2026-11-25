@@ -141,7 +141,7 @@ public final class Caravanas {
         s.viagens++;
         if (!INTACTA.equals(resultado)) s.roubadas++;
         cronica.anotar("caravana", def.id() + ":" + resultado, content.text("caravana.cronica." + resultado,
-                "A caravana " + def.displayName() + " " + frase(resultado) + "."));
+                def.displayName() + " " + frase(resultado) + "."));
         long agora = world.clock.tick(), porHora = world.clock.ticksPerHour();
 
         if (PERDIDA.equals(resultado)) {
