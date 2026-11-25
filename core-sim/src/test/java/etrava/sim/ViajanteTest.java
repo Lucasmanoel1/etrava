@@ -51,6 +51,14 @@ class ViajanteTest {
                 "no fim está de volta aos lugares de partida: " + j.lugarNoFim());
         assertTrue(p.maxHunger() < 100, "não morre de fome: " + p.maxHunger());
         assertTrue(!j.sim().view().dead());
+        assertEquals(List.of(), derrotas(j.sim()), "o cão do entreposto não pega o robô");
+    }
+
+    /** Derrotas do jogador na crônica (dia, texto); deve ser vazio. */
+    private static List<String> derrotas(Simulation sim) {
+        List<String> r = new ArrayList<>();
+        for (var c : sim.view().chronicle()) if (c.type().equals("jogador.derrotado")) r.add(c.text() + " @" + c.tick());
+        return r;
     }
 
     @Test
@@ -62,10 +70,14 @@ class ViajanteTest {
     void todasAsSementesSaemVoltamESeAlimentam() {
         List<String> falhas = new ArrayList<>();
         for (long s = 1; s <= 20; s++) {
-            TravelerPolicy p = jogar(s).politica();
+            Jogo jg = jogar(s);
+            Simulation sim = jg.sim();
+            TravelerPolicy p = jg.politica();
             System.out.println("semente " + s + ": saida=" + p.diaDaSaida() + " chegada=" + p.diaDaChegada()
                     + " volta=" + p.diaDaVolta() + " fome=" + p.maxHunger());
             if (p.diaDaSaida() < 12 || p.diaDaSaida() > 16) falhas.add("semente " + s + " saiu no dia " + p.diaDaSaida());
+            var d = derrotas(sim);
+            if (!d.isEmpty()) falhas.add("semente " + s + " derrotas " + d);
             if (p.maxHunger() >= 100) falhas.add("semente " + s + " chegou a fome " + p.maxHunger());
             if (p.diaDaVolta() < 0 || p.diaDaVolta() > 34) falhas.add("semente " + s + " voltou no dia " + p.diaDaVolta());
         }
