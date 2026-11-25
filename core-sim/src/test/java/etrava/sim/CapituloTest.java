@@ -32,11 +32,12 @@ import org.junit.jupiter.api.io.TempDir;
  * ({@code endsAfterDay} × ritmo); o mundo grava o epílogo e vira a página ({@code chapter = cap2});
  * o jogador na comarca vê a tela, fora dela fica uma carta pendente. Conteúdo: cópia do
  * {@code content/} real mais {@code mundo_teste/} (lugar {@code remoto}, da comarca {@code remota},
- * com a área {@code remoto_casa}) e um {@code letter:} no fragmento de abertura do epílogo.
+ * com a área {@code remoto_casa}); o {@code letter:} dos fragmentos é o do conteúdo real (R6-21).
  */
 class CapituloTest {
     private static final String AREA_REMOTA = "remoto_casa";
-    private static final String CARTA_ABERTURA = "Escrevo de Pedra-Mansa: trinta dias, e quase tudo aconteceu lá fora.";
+    /** A carta da abertura, lida do conteúdo real (R6-21 escreveu `letter:` em todos os fragmentos). */
+    private static final String CARTA_ABERTURA = "Já faz um mês e Pedra-Mansa ainda não assentou. Conto o que deu para saber.";
 
     @TempDir static Path temp;
     private static ContentDb real;
@@ -54,15 +55,6 @@ class CapituloTest {
         Files.copy(extra.resolve("facts/remoto.yaml"), copia.resolve("facts/remoto.yaml"));
         Files.writeString(copia.resolve("areas/areas.yaml"), Files.readString(extra.resolve("areas/remoto_area.yaml")),
                 StandardOpenOption.APPEND);
-        // a versão por carta do fragmento de abertura (o conteúdo de verdade vem no R6)
-        Path epilogo = copia.resolve("epilogues/cap1.yaml");
-        String texto = Files.readString(epilogo);
-        String marca = "  - slot: abertura\n";
-        String marcaCrlf = "  - slot: abertura\r\n";
-        String linha = "    letter: \"" + CARTA_ABERTURA + "\"\n";
-        if (texto.contains(marcaCrlf)) texto = texto.replace(marcaCrlf, marcaCrlf + linha.replace("\n", "\r\n"));
-        else texto = texto.replace(marca, marca + linha);
-        Files.writeString(epilogo, texto);
         real = ContentDb.load(origem);
         mundo = ContentDb.load(copia);
     }
@@ -115,7 +107,8 @@ class CapituloTest {
         var fragmentos = real.epilogue(ChapterDef.CAP1).fragments();
         assertTrue(fragmentos.stream().noneMatch(f -> f.letter() != null)
                         || fragmentos.stream().allMatch(f -> f.letter() != null),
-                "se algum fragmento tem letter:, todos têm (R6-14 enche)");
+                "se algum fragmento tem letter:, todos têm");
+        assertTrue(fragmentos.stream().allMatch(f -> f.letter() != null && !f.letter().isBlank()), "R6-21: todo fragmento tem letter:");
     }
 
     @Test
@@ -255,6 +248,6 @@ class CapituloTest {
         assertEquals(tela.size(), carta.size());
         assertEquals(CARTA_ABERTURA, carta.get(0), "o fragmento com letter: usa a carta");
         assertNotEquals(CARTA_ABERTURA, tela.get(0));
-        assertEquals(tela.subList(1, tela.size()), carta.subList(1, carta.size()), "sem letter:, usa text:");
+        for (int i = 0; i < tela.size(); i++) assertNotEquals(tela.get(i), carta.get(i), "todo fragmento tem letter: (" + i + ")");
     }
 }

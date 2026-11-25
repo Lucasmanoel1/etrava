@@ -27,7 +27,8 @@ import org.junit.jupiter.api.io.TempDir;
  */
 class CartaTest {
     private static final String AREA_REMOTA = "remoto_casa";
-    private static final String ABERTURA = "Escrevo de Pedra-Mansa: trinta dias, e quase tudo aconteceu lá fora.";
+    /** O letter: da abertura do epílogo real (R6-21). */
+    private static final String ABERTURA = "Já faz um mês e Pedra-Mansa ainda não assentou. Conto o que deu para saber.";
 
     @TempDir static Path temp;
     private static ContentDb comCaravanaNoRemoto;
@@ -84,13 +85,6 @@ class CartaTest {
                         - {from: "00:00", to: "23:59", do: descansar, at: vila/praca}
                     """.formatted(m));
         }
-        // a carta do dia 30 usa o letter: do fragmento de abertura
-        Path epilogo = copia.resolve("epilogues/cap1.yaml");
-        String texto = Files.readString(epilogo);
-        String marca = "  - slot: abertura\n", crlf = "  - slot: abertura\r\n";
-        String linha = "    letter: \"" + ABERTURA + "\"\n";
-        texto = texto.contains(crlf) ? texto.replace(crlf, crlf + linha.replace("\n", "\r\n")) : texto.replace(marca, marca + linha);
-        Files.writeString(epilogo, texto);
         ContentDb db = ContentDb.load(copia);
         assertEquals(List.of(), db.problems());
         return db;

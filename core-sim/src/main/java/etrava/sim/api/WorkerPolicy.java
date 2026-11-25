@@ -55,7 +55,7 @@ public final class WorkerPolicy {
         eat();
         int hour = v.clock().hour();
         for (JobDef job : content.jobs().values()) {
-            if (!dayJob(job)) continue;
+            if (!dayJob(job) || job.porTrecho()) continue; // trabalho de viagem (guarda de caravana): o robô não viaja
             if (!sim.economy().canWork(job) && !goWhere(job.area(), job.giver())) continue;
             if (sim.economy().canWork(job)) {
                 sim.submit(new Command.Work(job.id()));
