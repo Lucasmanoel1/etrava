@@ -1,0 +1,88 @@
+# Mina, fundidora do forno de todos. Curta, de lado, olha a mão de quem fala. R6-11.
+# O nó `comparar` (B2 reconhecem_se) só abre com opinião >= 15 e o jogador sabendo o que Avel fez ou que eram quatro.
+# Ela nunca diz Mir; a mancha só aparece depois de comparar. O que ela corta: as perguntas sobre de onde veio.
+id: mina
+start:
+  - {when: {flag: comparou_com_mina}, goto: depois}
+  - {when: {arc: {id: b2_carroca, stage: pressao}}, goto: turno_errado}
+  - {goto: forno}
+nodes:
+  forno:
+    text: "Se for falar, fala olhando o fogo. Eu olho o fogo."
+    choices:
+      - text: "Como se pesa um turno?"
+        when: {not: {flag: mina_falou_oficio}}
+        goto: oficio
+      - text: "O cão do Nonô gosta de você."
+        when: {flag: caolho_festa}
+        goto: cao
+      - text: "Era do Tavo, este forno?"
+        when: {not: {flag: mina_falou_tavo}}
+        goto: tavo
+      - text: "Você é daqui mesmo?"
+        goto: corta
+      - text: "Preciso comparar umas coisas com você. Sobre a carroça."
+        when:
+          all:
+            - {opinion: {npc: npc, min: 15}}
+            - {knows: {who: player, fact: eram_quatro}}
+        relevant: true
+        channels: [npc, caderno, dialogue]
+        goto: comparar
+      - {text: "Deixo você com o fogo."}
+  oficio:
+    text: "Carvão a mais esfria, a menos queima. O braço aprende; a cabeça só atrapalha."
+    effects: [{setFlag: mina_falou_oficio}, {opinion: {npc: npc, add: 4}}]
+  cao:
+    text: "Ele gosta de quem cheira a oficina. Nonô diz que ele não conhece ninguém, e é verdade."
+    effects: [{opinion: {npc: npc, add: 1}}]
+  tavo:
+    text: "Era. Ele me deu o fogo e ensinou a não sair dele de noite. Morreu sem reclamar do turno."
+    effects: [{setFlag: mina_falou_tavo}, {opinion: {npc: npc, add: 4}}]
+  corta:
+    text: "Daqui é onde eu estou. O carvão não espera."
+    onLeave: [{opinion: {npc: npc, add: -1}}]
+    choices:
+      - {text: "Tavo dizia que você chegou pequena.", goto: corta_dois}
+      - {text: "Tem razão."}
+  corta_dois:
+    text: "Com a geada. Mais não sei, e se soubesse eu tinha turno."
+    effects: [{opinion: {npc: npc, add: -2}}]
+
+  turno_errado:
+    text: "Dalva já contou, foi? Errei duas vezes. Acontece com quem dorme pouco."
+    choices:
+      - {text: "Dormiu mal?", goto: corta}
+      - {text: "Acontece com todo mundo."}
+
+  comparar:
+    text: "Se é do que eu penso, fala baixo. E fala primeiro você."
+    choices:
+      - text: "Foi Avel quem trouxe vocês. Eram quatro."
+        goto: quatro
+      - {text: "Deixa. Não é hora.", goto: nao_hora}
+  nao_hora:
+    text: "Hora nunca é. Vai, que o turno vai."
+  quatro:
+    text: "Quatro. Eu contava no escuro, de pequena, e dava sempre quatro. A terceira ficou com o Tavo, e essa sou eu."
+    effects:
+      - {setFlag: comparou_com_mina}
+      - {learn: {who: player, fact: eram_quatro, certainty: verified}}
+      - {learn: {who: player, fact: terceira_foi_para, version: mina, certainty: claim}}
+      - {remember: {npc: npc, type: confiou, subject: player}}
+      - {opinion: {npc: npc, add: 6}}
+    choices:
+      - {text: "Você tem uma marca atrás da orelha.", goto: mancha}
+      - {text: "Obrigado por contar."}
+  mancha:
+    text: "Tenho. Agora olha a sua, e não diz nada em voz alta."
+    effects: [{learn: {who: player, fact: mesma_mancha, certainty: verified}}]
+    choices:
+      - {text: "É igual.", goto: igual}
+  igual:
+    text: "Pois é. Eu sempre soube que não era só minha. Volta ao seu ferro, e eu ao meu."
+
+  depois:
+    text: "O que a gente comparou fica entre o fogo e a gente. O resto é turno."
+    choices:
+      - {text: "Passo depois."}

@@ -1,9 +1,13 @@
-# Mina (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Mina, fundidora do forno de todos (R6, ficha-base da junção; R6-11 completa fala, opinião e conhecimento). R6.md §3.
+# Trabalha sem ferramenta na mão (a vara de ferro é do forno): o `do` segue sendo trabalhar.
 id: mina
 name: Mina
 layer: A
 sprite: personagem.mina
+dialogue: mina
 faction: brasa_velha
+opinion: 8
+knows: [mina_evita_pergunta, caolho_era_de_tavo, tavo_criou_mina]
 about: "Fundidora do forno de todos. Não gosta de pergunta sobre de onde veio."
 schedule:
   - {from: "05:00", to: "13:00", do: trabalhar, at: brasa_velha/forno_turno_2}
