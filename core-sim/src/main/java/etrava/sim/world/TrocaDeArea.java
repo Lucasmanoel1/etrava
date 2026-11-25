@@ -79,6 +79,10 @@ public final class TrocaDeArea {
 
     /** Atividade de quem está no grupo: a agenda fica suspensa e o NPC segue o jogador (R4-03). */
     public static final String SEGUINDO = "seguindo";
+    /** Flag posta na primeira vez que o jogador entra num lugar de outra comarca (R7-01). */
+    public static final String ESTEVE_FORA = "esteve_fora";
+    /** Var-dia com o dia dessa primeira saída (R7-01). */
+    public static final String SAIU_DA_COMARCA = "saiu_da_comarca";
     /** Distância do jogador a partir da qual o companheiro reaparece junto em vez de andar. */
     public static final double DISTANCIA_REAPARECER = 12.0;
     private static final double[] ANEIS_RAIO = {0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0};
@@ -149,6 +153,10 @@ public final class TrocaDeArea {
         String comarca = world.lugares.comarca(world.lugares.daArea(areaId));
         if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
             world.playerChapter = ChapterDef.CAP2;
+        // R7-01: a primeira vez fora da comarca do Cap. I é estado do mundo ("esteve fora"), pelos efeitos de sempre
+        if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && !world.flag(ESTEVE_FORA))
+            story.applyAll(List.of(new etrava.sim.rules.Effect.SetFlag(ESTEVE_FORA, true),
+                    new etrava.sim.rules.Effect.SetVarDay(SAIU_DA_COMARCA, 0)), null, "saiu_da_comarca", events);
         placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);
         reaparecerGrupo(); // R4-03: o grupo atravessa a porta junto
         apoio.chronicle("jogador.area", areaId, "Foi para " + areaId);

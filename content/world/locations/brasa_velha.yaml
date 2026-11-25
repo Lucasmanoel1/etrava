@@ -3,5 +3,5 @@
   name: Brasa-Velha
   region: ferrugem_interior
   mapPos: [0.83, 0.21]
-  comarca: pedra_mansa
+  comarca: cobre
   known: [brasa_velha_funde_cobre, brasa_velha_do_viajante]   # R6-06: duas fontes (facts/mundo_cap2.yaml)
