@@ -287,6 +287,13 @@ public final class GenerateEstradaCobre {
         coisa(m, "bv_estacas", 36.0, 27.0);
         coisa(m, "bv_estacas", 48.5, 26.0);
         coisa(m, "bv_estacas", 34.5, 21.2);
+        // ---- as estacas do F2 (R8-02): aparecem quando a notícia chega (setProp estacas_vau). Uma fileira ao norte da
+        // estrada, que desce até a margem oeste junto da ponte caída e aponta para o outro lado do rio, por onde a
+        // ferrovia passaria. Fora do caminho raso (linhas 23 a 25) e do pedágio; keyed não bloqueia (bv_estacas é blocks: false).
+        m.keyed("bv_estacas_vau", "estacas_vau", 17.6, 13.8);
+        m.keyed("bv_estacas_vau", "estacas_vau", 19.3, 14.4);
+        m.keyed("bv_estacas_vau", "estacas_vau", 21.0, 15.0);
+        m.keyed("bv_estacas_vau", "estacas_vau", 22.5, 15.6);
         coisa(m, "caixote", 44.2, 27.0);
         coisa(m, "caixote", 45.0, 27.2);
         coisa(m, "barril", 39.4, 31.0);

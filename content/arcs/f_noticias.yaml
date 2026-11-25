@@ -51,6 +51,7 @@
       chronicle: os agrimensores de Caldris fincaram estacas no vau
       onEnter:
         - {setFlag: estacas_no_vau}
+        - {setProp: {key: estacas_vau, state: fincada}}
         - {learn: {who: agrimensora, fact: f2_ferrovia_vau, version: sena, certainty: witnessed}}
         - {learn: {who: vessa, fact: f2_ferrovia_vau, certainty: witnessed}}
         - {learn: {who: caravaneira, fact: f2_ferrovia_vau, certainty: claim}}
