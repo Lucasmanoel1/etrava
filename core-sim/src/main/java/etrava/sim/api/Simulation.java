@@ -259,6 +259,7 @@ public final class Simulation {
                 }
             }
             agendas.seguirGrupo();
+            agendas.separar(); // ninguém fica em cima de ninguém (dois blocos no mesmo ponto)
             EnemyState winner = combat.enemiesTick(events);
             if (world.health <= 0) {
                 defeat(winner, events);

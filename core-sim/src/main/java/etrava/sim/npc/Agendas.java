@@ -136,6 +136,61 @@ public final class Agendas {
         }
     }
 
+    /** Dois NPCs parados a menos disto um do outro contam como empilhados. */
+    static final double SOBREPOSTO = 0.4;
+    /** Raios e direções da roda de vagas em volta do ponto, e a folga entre vizinhos. */
+    private static final double[] VAGA_RAIO = {0.9, 1.6};
+    private static final int VAGA_DIRECOES = 8;
+    private static final double VAGA_FOLGA = 0.6;
+
+    /**
+     * Na área carregada, todo passo: NPC parado em cima de outro (dois blocos de agenda no mesmo ponto)
+     * anda até a vaga livre mais perto, numa roda em volta de onde está, em ordem fixa. O primeiro da lista
+     * fica no ponto. Determinístico; fora da área carregada ninguém é visto, então nada muda.
+     */
+    public void separar() {
+        String area = troca.area().id();
+        java.util.List<ActorState> aqui = new java.util.ArrayList<>();
+        for (ActorState npc : world.npcs.values()) {
+            if (!area.equals(npc.areaId) || !npc.present() || npc.hidden || world.noGrupo(npc.id)) continue;
+            aqui.add(npc);
+        }
+        for (int i = 1; i < aqui.size(); i++) {
+            ActorState npc = aqui.get(i);
+            if (npc.moving || !npc.path.isEmpty() || etrava.sim.combat.Aliados.LUTANDO.equals(npc.activity)) continue;
+            boolean empilhado = false;
+            for (int j = 0; j < i && !empilhado; j++) {
+                ActorState outro = aqui.get(j);
+                empilhado = Math.hypot(outro.x - npc.x, outro.y - npc.y) < SOBREPOSTO;
+            }
+            if (!empilhado) continue;
+            Point vaga = vaga(npc, aqui);
+            if (vaga == null) continue;
+            npc.path.clear();
+            npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, vaga.x(), vaga.y()));
+            npc.moving = !npc.path.isEmpty();
+        }
+    }
+
+    private Point vaga(ActorState npc, java.util.List<ActorState> aqui) {
+        for (double r : VAGA_RAIO) {
+            for (int k = 0; k < VAGA_DIRECOES; k++) {
+                double a = 2 * Math.PI * k / VAGA_DIRECOES;
+                double x = npc.x + Math.cos(a) * r, y = npc.y + Math.sin(a) * r;
+                if (troca.nav().isBlockedAt(x, y)) continue;
+                boolean livre = true;
+                for (ActorState o : aqui) {
+                    if (o == npc) continue;
+                    Point fim = o.path.peekLast();
+                    double ox = fim != null ? fim.x() : o.x, oy = fim != null ? fim.y() : o.y;
+                    if (Math.hypot(ox - x, oy - y) < VAGA_FOLGA) { livre = false; break; }
+                }
+                if (livre) return new Point(x, y);
+            }
+        }
+        return null;
+    }
+
     /** O NPC saiu do grupo: assume o bloco atual da agenda, direto no lugar dele. */
     private void voltarParaAgenda(ActorState npc) {
         npc.activity = "";
