@@ -80,9 +80,10 @@ class GrupoTest {
     // ---------------------------------------------------------------- vocabulário
 
     @Test
-    void contentRealTemSoAFichaDaAliadaENenhumaCompanheira() {
+    void contentRealTemSoAFichaDaAliadaEAVessaDeCompanheira() {
         assertEquals(java.util.Set.of("aliada_lanca"), real.allies().keySet(), "só a ficha calibrada no R4-08");
-        assertTrue(real.npcs().values().stream().noneMatch(n -> n.companion() != null));
+        assertEquals(java.util.List.of("vessa"), real.npcs().values().stream().filter(n -> n.companion() != null).map(n -> n.id()).sorted().toList(), "R6-08: a Vessa é a companheira da 0.2");
+        assertEquals("aliada_lanca", real.npcs().get("vessa").companion().combat());
     }
 
     @Test

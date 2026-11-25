@@ -25,7 +25,6 @@ presence: {nome: Torek Vann, ids: []}
 start: dormente
 stages:
   dormente:
-    chronicle: a estrada do cobre ainda é de quem passa
     timeout: {after: {days: 31, jitterHours: 12}, to: anuncio}
 
   anuncio:

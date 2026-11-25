@@ -78,7 +78,6 @@
   start: bancas
   stages:
     bancas:
-      chronicle: Quirino armou a banca de mapas no pátio e jura por todas as mães que só um dos três é de verdade
       onEnter:
         - {setFlag: j2_dia_de_mercado}
         - {learn: {who: quirino, fact: quirino_jura_mapa, certainty: witnessed}}

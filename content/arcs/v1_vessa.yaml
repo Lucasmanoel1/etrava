@@ -17,7 +17,6 @@ kind: pessoal
 start: posto
 stages:
   posto:
-    chronicle: Vessa conta quem passa pela estrada e quem não passa
     transitions:
       # com o jogador: companheira, e ele chega a Brasa-Velha
       - {when: {all: [{companion: vessa}, {here: brasa_velha}]}, to: em_brasa}

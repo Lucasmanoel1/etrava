@@ -1,15 +1,6 @@
 # R6-10 — Garran, o Meia-Conta. Fatos só dele (Capítulo II). Nada aqui diz se Torek é bom ou mau,
 # nem por que Vessa saiu da milícia.
 
-- id: garran_serviu_com_vessa
-  layer: V0
-  truth: true
-  spread: local
-  chapter: cap2
-  tags: [garran, vessa, rota]
-  versions:
-    - {id: base, text: "Garran e Vessa já fizeram guarda lado a lado, antes de a Rota existir."}
-
 - id: garran_nega_a_conta
   layer: V0
   truth: true

@@ -25,7 +25,6 @@ major: true
 start: dormente
 stages:
   dormente:
-    chronicle: o pote de sal do prático ainda dá para o mês
     timeout: {after: {days: 33, jitterHours: 48}, to: pote_baixo}
 
   pote_baixo:
