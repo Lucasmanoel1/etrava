@@ -4,6 +4,10 @@ name: Mestre Abdon
 layer: B
 sprite: personagem.abdon
 faction: brasa_velha
+dialogue: abdon
+portrait: retrato.juna_calder   # provisório: sem retrato próprio ainda; trocar quando houver
+opinion: 0
+knows: [sal_mais_barato_com_a_rota]
 about: "Um dos três mestres dos fornos. Fala de dinheiro."
 schedule:
   - {from: "07:00", to: "19:00", do: contar, at: bv_casa_fornos/mesa_mestres}

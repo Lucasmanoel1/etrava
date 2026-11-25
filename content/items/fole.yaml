@@ -1,0 +1,10 @@
+# Item do trabalho do fole (R6-15).
+- id: ficha_turno
+  name: Ficha de turno
+  description: "Pedaço de lata com o número do forno batido. Quem puxou o fole até o fim ganha uma."
+  category: documento
+  tags: [brasa_velha, forno]
+  icon: icone.ficha_turno
+  weight: 0.05
+  value: 2
+  text: "Forno três, turno da tarde. Batida a martelo, torta."

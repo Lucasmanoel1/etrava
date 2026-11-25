@@ -4,6 +4,10 @@ name: Dalva
 layer: B
 sprite: personagem.dalva
 faction: brasa_velha
+dialogue: dalva
+portrait: retrato.mina   # provisório: sem retrato próprio ainda; trocar quando houver
+opinion: 0
+knows: [turno_paga_em_carvao]
 about: "Ferreira nova, do segundo turno do forno."
 schedule:
   - {from: "13:00", to: "21:00", do: trabalhar, at: brasa_velha/forno_turno_3}
