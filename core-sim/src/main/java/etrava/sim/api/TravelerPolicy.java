@@ -14,7 +14,7 @@ import java.util.List;
 public final class TravelerPolicy {
     public static final int SAI_DO_DIA = 12, DESISTE_NO_DIA = 16, VOLTA_NO_DIA = 32;
     public static final String DESTINO = "brasa_velha", VOLTA = "posto_encruzilhada";
-    private static final String AREA_POSTO = "estrada", PONTO_FOGO = "jogador" /* spawn do jogador no Posto, a ~3 m do fogo */, LOJA_FORA = "cadinho";
+    private static final String AREA_POSTO = "estrada", PONTO_FOGO = "jogador" /* spawn do jogador no Posto, a ~3 m do fogo */, LOJA_FORA = "cadinho", HOSPEDARIA = "bv_cadinho";
     private static final int ESPERA_DE = 10, MEIO_DIA = 12;
 
     private enum Fase { VILA, IDA, FORA, VOLTA, VOLTOU, DESISTIU }
@@ -99,6 +99,7 @@ public final class TravelerPolicy {
                     fase = Fase.VOLTA;
                     viajar(VOLTA);
                 } else {
+                    if (dormirNaHospedaria()) return;
                     trabalhador.decide();
                 }
             }
@@ -114,6 +115,23 @@ public final class TravelerPolicy {
             sim.submit(new Command.EnterArea(AREA_POSTO, PONTO_FOGO));
             sim.step();
         }
+    }
+
+    /**
+     * Das 20 às 6 h, em Brasa-Velha, o robô fica na hospedaria (o Cadinho) e dorme lá: o entreposto tem cão
+     * de guarda à noite, e a rotina do trabalhador passa por ele ao procurar serviço. Devolve true se agiu.
+     */
+    private boolean dormirNaHospedaria() {
+        int hora = sim.view().clock().hour();
+        if ((hora < 20 && hora >= 6) || !DESTINO.equals(lugar())) return false;
+        trabalhador.eat();
+        if (!HOSPEDARIA.equals(sim.view().areaId())) {
+            sim.submit(new Command.EnterArea(HOSPEDARIA, "porta"));
+            sim.step();
+        }
+        sim.submit(hora >= 22 || hora < 5 ? new Command.Sleep() : new Command.Wait(1));
+        sim.step();
+        return true;
     }
 
     /** Anda (a pé) até {@code destino}; viagem parada no caminho continua na próxima decisão. */
