@@ -1,0 +1,106 @@
+# Garran, o Meia-Conta (R6-10). Chefe dos cobradores da Rota; conta em voz alta, cortês até a terceira
+# pergunta, depois seco. Nunca diz se Torek é bom; nunca admite que tira da conta (nega, com número).
+# Nós: reconhecer Vessa (v1_vessa) e a cobrança no portão (take de dinheiro = recibo).
+id: garran
+start:
+  - {when: {all: [{arc: {id: v1_vessa, stage: [reconhecida, depois_assembleia]}}, {not: {flag: garran_viu_vessa}}]}, goto: reconhece}
+  - {when: {flag: rota_saiu}, goto: de_partida}
+  - {when: {all: [{flag: rota_cobra}, {time: {hourFrom: 17, hourTo: 23}}, {not: {varDay: {name: pagou_rota_dia}}}]}, goto: portao}
+  - {when: {flag: rota_cobra}, goto: balcao}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "Um, dois, três de carroça. Quatro a pé. O senhor faz cinco. Bem-vindo, cinco."
+    choices:
+      - {text: "Cinco de quê?", goto: de_que}
+      - {text: "Só passando."}
+  de_que:
+    text: "De gente que passou hoje. Eu anoto. Quem anota não precisa lembrar, e quem não lembra dorme."
+  balcao:
+    text: "Livro aberto, pena molhada. Diga."
+    choices:
+      - {text: "Quanto custa passar?", goto: preco}
+      - {text: "Quem é Torek Vann?", goto: torek}
+      - text: "Dizem que a conta não fecha."
+        when: {flag: incidente_c}
+        goto: tira_da_conta
+      - {text: "Nada. Passando."}
+  preco:
+    text: "A pé, dois. Carroça, cinco. Boi, um e meio, que boi come por dois. Recibo em tudo."
+    choices:
+      - {text: "E se eu não pagar?", goto: seco}
+      - {text: "Entendi."}
+  seco:
+    text: "Então não anoto, e o que não está anotado não passou. Pode ficar deste lado, ninguém cobra pra ficar."
+  torek:
+    text: "Torek é telhado. Não se discute telhado, se conta: tanta telha, tanta chuva."
+    choices:
+      - {text: "Mas ele é gente boa?", goto: seco_torek}
+      - {text: "Hm."}
+  seco_torek:
+    text: "Pergunta de quem não está debaixo dele. Próximo."
+  tira_da_conta:
+    text: "Entrou quarenta e dois, foi pro livro quarenta e dois. Quer ver a coluna? Eu mostro, é de graça."
+    effects: [{learn: {who: player, fact: garran_nega_a_conta, certainty: claim}}]
+    choices:
+      - {text: "Mostra.", goto: coluna}
+      - {text: "Não precisa."}
+  coluna:
+    text: "Duas colunas, iguais. Se a de lá for diferente, o erro é da de lá."
+  portao:
+    text: "Um a pé. Entra na conta: dois. Recibo na mão."
+    choices:
+      - text: "Pago."
+        when: {has: {money: 2}}
+        effects:
+          - {take: {money: 2}}
+          - {give: {item: recibo_rota}}
+          - {setVarDay: {name: pagou_rota_dia, plusDays: 0}}
+          - {learn: {who: player, fact: rota_cobra_por_cabeca, certainty: witnessed}}
+        goto: pago
+      - text: "Não tenho agora."
+        when: {not: {has: {money: 2}}}
+        goto: sem_moeda
+      - {text: "Por que dois?", goto: porque}
+      - {text: "Passo depois."}
+  pago:
+    text: "Dois. Anotado. Guarde o papel, que amanhã perguntam."
+  sem_moeda:
+    text: "Então fica anotado como devido, e quem deve não anda no escuro. Amanhã cedo, no balcão."
+  porque:
+    text: "Porque a estrada tem guarda e guarda come. Dois por cabeça, e não é por sua cara."
+    choices:
+      - {text: "E o Torek, aceita o troco?", goto: seco_torek}
+      - text: "Pago."
+        when: {has: {money: 2}}
+        effects:
+          - {take: {money: 2}}
+          - {give: {item: recibo_rota}}
+          - {setVarDay: {name: pagou_rota_dia, plusDays: 0}}
+          - {learn: {who: player, fact: rota_cobra_por_cabeca, certainty: witnessed}}
+        goto: pago
+      - {text: "Até."}
+  reconhece:
+    text: "Vessa. Três invernos de portão lado a lado, e ela ainda conta de dois em dois."
+    effects:
+      - {setFlag: garran_viu_vessa}
+      - {learn: {who: player, fact: garran_serviu_com_vessa, certainty: claim}}
+    choices:
+      - {text: "Vocês se conhecem.", goto: se_conhecem}
+      - {text: "Por que ela saiu de lá?", goto: saiu}
+      - {text: "Deixa ela em paz.", goto: em_paz}
+      - {text: "Hm."}
+  se_conhecem:
+    text: "Conheço a letra dela no livro de guarda. Ela conhece a minha. É quase conversar."
+  saiu:
+    text: "Pergunta a ela. Eu só anotei a data."
+    choices:
+      - {text: "E a data?", goto: data}
+      - {text: "Esquece."}
+  data:
+    text: "Anotei. Não vou dizer. Próxima pergunta."
+  em_paz:
+    text: "Estou de livro aberto, não de faca. Ela passa, eu conto. Só isso."
+    effects: [{opinion: {npc: npc, add: -2}}]
+  de_partida:
+    text: "Última página no livro daqui. Amanhã a conta fecha em outro lugar, e eu fecho com ela."
