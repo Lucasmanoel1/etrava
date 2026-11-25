@@ -10,3 +10,7 @@ schedule:
   - {from: "21:00", to: "23:00", do: comer, at: bv_cadinho/mesa_c}
   - {from: "23:00", to: "09:00", do: dormir, at: brasa_velha/casa_3_porta, hidden: true}
   - {from: "09:00", to: "13:00", do: descansar, at: brasa_velha/rua}
+schedules:
+  de_cama:   # B3: queimou o braço; fica no prático
+    - {from: "00:00", to: "12:00", do: dormir, at: bv_pratico/cama_pratico}
+    - {from: "12:00", to: "00:00", do: dormir, at: bv_pratico/cama_pratico}

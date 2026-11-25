@@ -9,6 +9,7 @@ slots:
   - abertura
   - {id: b1_rota, arc: b1_rota}
   - {id: b2_carroca, arc: b2_carroca}
+  - {id: b3_sal, arc: b3_sal}
 
 fragments:
   - slot: abertura
@@ -64,3 +65,28 @@ fragments:
     when: {arc: {id: b2_carroca, stage: averiguada}}
     text: "Os registradores de Caldris levaram Mina para averiguação. O Nonô ainda guarda a vara de ferro dela."
     letter: "Ouvi que os homens do registro levaram uma moça de Brasa-Velha. Ninguém soube dizer para onde."
+
+  # ---- B3: o sal que falta
+  - slot: b3_sal
+    text: "No prático de Belmiro, o pote de sal desce e sobe conforme a estrada. Ninguém conta com ele cheio."
+    letter: "De Brasa-Velha escrevem que o sal anda curto. Lá, sal é remédio antes de ser tempero."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: caravana_chega}}
+    text: "A caravana do sal chegou a tempo. Dalva voltou ao forno com o braço enrolado e reclamando do turno."
+    letter: "Contam que a caravana do sal chegou na hora certa em Brasa-Velha. Uma vez na vida."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: sal_de_fora}}
+    text: "Entrou sal sem selo em Brasa-Velha. O entreposto dos Saran fechou o crédito para quem comprou."
+    letter: "Ouvi que em Brasa-Velha compraram sal de quem não devia. Os Saran não esquecem esse tipo de coisa."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: racionado}}
+    text: "O sal foi racionado até a caravana. O menino da casa doze passou a febre sem ele."
+    letter: "De Brasa-Velha dizem que racionaram o sal. Uma criança ficou doente; não disseram se melhorou."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: braco_perdido}}
+    text: "Sem sal, a queimadura de Dalva fechou mal. Ela não volta ao forno."
+    letter: "Contam de uma ferreira de Brasa-Velha que perdeu o braço por falta de sal. Ninguém lá diz que foi culpa da estrada, e todos pensam."
