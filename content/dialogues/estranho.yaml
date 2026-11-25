@@ -2,6 +2,9 @@
 # Nada do que ele diz confirma nada: são lembranças dele e uma lista de nomes.
 id: estranho
 start:
+  # Capítulo II (R6-13): só em Brasa-Velha / no Cadinho; no Cap. I nada disto casa
+  - {when: {all: [{any: [{here: brasa_velha}, {here: bv_cadinho}]}, {arc: {id: b2_carroca, stage: [oren_leva_resposta]}}]}, goto: bv_resposta}
+  - {when: {any: [{here: brasa_velha}, {here: bv_cadinho}]}, goto: bv_chegada}
   - {when: {arc: {id: a2_avel, stage: [confessa, encontrado, partiu, averiguacao]}}, goto: depois}
   - {goto: oi}
 nodes:
@@ -59,3 +62,57 @@ nodes:
       - {text: "Boa estrada."}
   achou:
     text: "Achei uma resposta. Não sei se era para a minha pergunta."
+
+  # ---------------------------------------------------------------- Brasa-Velha (R6-13)
+  bv_chegada:
+    text: "Uma criança, trazida de noite, há vinte e poucos anos. Pequena. Não chorava."
+    choices:
+      - {text: "Aqui não passa muita criança de noite.", goto: bv_nao_passa}
+      - text: "O senhor procura alguém de verdade, então."
+        goto: bv_procura
+      - text: "E a lista?"
+        when: {has: {item: lista_oren}}
+        goto: bv_lista
+      - text: "E o ferreiro de Pedra-Mansa?"
+        when: {all: [{arc: {id: a2_avel, stage: [confessa, encontrado, partiu, averiguacao]}}, {opinion: {npc: estranho, min: 40}}]}
+        goto: bv_avel
+      - text: "E o ferreiro de Pedra-Mansa?"
+        when: {all: [{arc: {id: a2_avel, stage: [confessa, encontrado, partiu, averiguacao]}}, {opinion: {npc: estranho, max: 39}}]}
+        goto: bv_avel_calado
+      - {text: "Boa noite."}
+  bv_nao_passa:
+    text: "Passa menos do que devia. Por isso lembram quando passou."
+  bv_procura:
+    text: "Procuro uma resposta. Se vier com um filho junto, melhor, mas já não conto com isso."
+    effects: [{learn: {who: player, fact: oren_procura_filho, certainty: claim}}]
+    choices:
+      - {text: "Sinto muito.", goto: bv_sente}
+      - {text: "Boa sorte."}
+  bv_sente:
+    text: "Sente nada. Mas é bonito de ouvir."
+  bv_lista:
+    text: "Não mostro a ninguém. Mostro a mim, de noite, e conto de novo."
+  bv_avel_calado:
+    text: "Cada vila me conta o que acha que eu aguento. A de lá me contou pouco."
+  bv_avel:
+    branch:
+      - {when: {arc: {id: a2_avel, stage: encontrado}}, goto: bv_avel_achado}
+      - {when: {arc: {id: a2_avel, stage: partiu}}, goto: bv_avel_partiu}
+      - {when: {arc: {id: a2_avel, stage: confessa}}, goto: bv_avel_confessou}
+      - {when: {arc: {id: a2_avel, stage: averiguacao}}, goto: bv_avel_levado}
+  bv_avel_achado:
+    text: "Conversamos uma noite, na oficina dele. Não disse que sim e não disse que não. Foi mais do que eu tive em vinte anos."
+    effects: [{learn: {who: player, fact: estranho_achou_avel, certainty: claim}}]
+  bv_avel_partiu:
+    text: "Cheguei tarde. A bancada estava arrumada. Quem arruma a bancada não foge, se despede."
+    effects: [{learn: {who: player, fact: avel_partiu, certainty: claim}}]
+  bv_avel_confessou:
+    text: "Ele me disse que não me conhecia, e eu deixei. Tem homem que aguenta mais a verdade quando não precisa dizer."
+  bv_avel_levado:
+    text: "Levaram o ferreiro antes de eu ter a minha conversa. Fiquei com a pergunta e sem ninguém para fazer a ela."
+  bv_resposta:
+    text: "Me disseram uma coisa. Não repito antes de saber se é verdade. Amanhã eu sei, ou deixo de querer saber."
+    choices:
+      - {text: "Boa estrada.", goto: bv_estrada}
+  bv_estrada:
+    text: "É a única que eu sei fazer."
