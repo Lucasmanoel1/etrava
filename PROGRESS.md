@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R6 — Conteúdo, NA PARADA [trava]** (2026-11-25). Todos os 23 cartões juntos; `gradlew verificar` verde. Ver "Parada do R6" abaixo. **Próximo:** o diretor lê a camada A e aprova; depois abrir o R7 (Integração e ritmo).
+- **Marco atual:** **R7 — Integração e ritmo** (aberto em 2026-11-25; R6 aprovado, D-168). Cartões em `docs/expansao/v0.2/R7.md`. Em andamento: R7-01 a R7-04 (agentes); depois a junção R7-05 (orquestrador) e a parada.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
