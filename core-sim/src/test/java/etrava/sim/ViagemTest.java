@@ -240,7 +240,8 @@ class ViagemTest {
         ((ObjectNode) j.get("player")).remove(List.of("area", "x", "y"));
         j.remove("journey");
         j.remove("playerChapter");
-        ((ObjectNode) j.get("flags")).remove(List.of("visitou.remoto_casa", Lugares.VISITADO + REMOTO));
+        ((ObjectNode) j.get("flags")).remove(List.of("visitou.remoto_casa", Lugares.VISITADO + REMOTO, "esteve_fora")); // R7-01: a chegada fora da comarca põe esteve_fora
+        if (j.has("vars")) ((ObjectNode) j.get("vars")).remove("saiu_da_comarca");
         ArrayNode cronica = (ArrayNode) j.get("chronicle");
         for (Iterator<JsonNode> it = cronica.iterator(); it.hasNext(); ) {
             JsonNode c = it.next();
