@@ -1,0 +1,302 @@
+# Conversas ambientes de Brasa-Velha (R6-19). Cada uma só roda onde os participantes estão juntos pela agenda:
+#   forno (Mina, Nonô, Silvana de manhã; Dalva e Nonô à tarde) · pátio (Teodoro e Quirino) · Cadinho à noite
+#   (Ilda, Teodoro, Quirino, Dalva, Oren) · casa dos fornos (Juna, Abdon, Silvana) · entreposto (Rede, carroceiro)
+#   · portão ao entardecer (Garran, Vicente) · porta do entreposto e rua (caravana) · prático (Belmiro, Dalva de cama).
+# Quem espalha algo usa fato que já existe e que o falante sabe (camada V0/V1, só rumor).
+
+# ---------------------------------------------------------------- o cotidiano
+
+- id: bv_fole_da_mina
+  participants: [mina, nono]
+  when: {time: {hourFrom: 8, hourTo: 12}}
+  cooldownHours: 48
+  lines:
+    - {speaker: nono, text: "Por que o fole chia mais no seu turno?"}
+    - {speaker: mina, text: "Porque no meu ele trabalha."}
+    - {speaker: nono, text: "E no da Dalva?"}
+    - {speaker: mina, text: "No da Dalva ele descansa. Não conta pra ela."}
+
+- id: bv_a_velha_de_pe
+  participants: [nono, silvana]
+  when: {time: {hourFrom: 8, hourTo: 11}}
+  cooldownHours: 72
+  lines:
+    - {speaker: nono, text: "Por que ninguém derruba a Velha? Cai um tijolo por dia."}
+    - {speaker: silvana, text: "Cai o que está solto. O que fica, ficou por querer."}
+    - {speaker: nono, text: "Chaminé quer?"}
+    - {speaker: silvana, text: "Mais do que muita gente do turno."}
+
+- id: bv_no_sete
+  participants: [juna, silvana]
+  when: {time: {hourFrom: 13, hourTo: 18}}
+  cooldownHours: 96
+  lines:
+    - {speaker: silvana, text: "O rapaz do terceiro turno quer cavar ao lado do sete."}
+    - {speaker: juna, text: "No sete não se cava."}
+    - {speaker: silvana, text: "Eu disse. Ele quer saber por quê."}
+    - {speaker: juna, text: "Eu também quis. Passou."}
+  facts: [no_sete_nao_se_cava]
+
+- id: bv_ceia_da_dalva
+  participants: [dalva, ilda]
+  when: {time: {hourFrom: 21.5, hourTo: 22.5}}
+  cooldownHours: 48
+  lines:
+    - {speaker: ilda, text: "Senta. A sopa esfria mais depressa que o seu turno."}
+    - {speaker: dalva, text: "Turno da tarde é forno com sono. Eu é que acordo ele."}
+    - {speaker: ilda, text: "E paga em carvão."}
+    - {speaker: dalva, text: "Hoje eu queria pagar em sopa."}
+
+- id: bv_bancas_do_patio
+  participants: [teodoro, quirino]
+  when: {time: {hourFrom: 9, hourTo: 16}}
+  cooldownHours: 48
+  lines:
+    - {speaker: teodoro, text: "Funeral depois de morto é desperdício. Vendeu mapa hoje?"}
+    - {speaker: quirino, text: "Por minha mãe, vendi meio."}
+    - {speaker: teodoro, text: "Meio mapa?"}
+    - {speaker: quirino, text: "O freguês levou a metade que prestava."}
+
+- id: bv_carvao_da_mesa
+  participants: [juna, abdon]
+  when: {time: {hourFrom: 8, hourTo: 18}}
+  cooldownHours: 72
+  lines:
+    - {speaker: abdon, text: "Carvão sai caro. Quem falta ao turno devia pagar mais barato."}
+    - {speaker: juna, text: "Quem falta paga. Quem paga, aprende."}
+    - {speaker: abdon, text: "Aprende a faltar menos?"}
+    - {speaker: juna, text: "Aprende o preço do carvão."}
+  facts: [turno_paga_em_carvao]
+
+- id: bv_sacas_do_entreposto
+  participants: [rede, carroceiro]
+  when: {time: {hourFrom: 8, hourTo: 18}}
+  cooldownHours: 48
+  lines:
+    - {speaker: rede, text: "Dezesseis sacas. Ibbo diria quinze, mas ele tem pena de você."}
+    - {speaker: carroceiro, text: "Eu tenho pena de quem conta de manhã."}
+    - {speaker: rede, text: "Conta quem manda. Quem carrega só se queixa."}
+
+- id: bv_rua_da_estrada
+  participants: [caravaneira, guarda_caravana_a]
+  when: {time: {hourFrom: 8, hourTo: 18}}
+  cooldownHours: 72
+  lines:
+    - {speaker: caravaneira, text: "Um dia do Posto até aqui, se o vau deixar. Dois, se não."}
+    - {speaker: guarda_caravana_a, text: "E a noite?"}
+    - {speaker: caravaneira, text: "A noite é frete com risco. Cobra-se mais, e dorme-se pior."}
+
+# ---------------------------------------------------------------- a Rota de Torek (b1_rota)
+
+- id: bv_recibo_no_portao
+  participants: [garran, vicente]
+  when: {all: [{time: {hourFrom: 17.5, hourTo: 18.5}}, {flag: rota_cobra}, {not: {flag: rota_saiu}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: vicente, text: "Pagou, passa. Não pagou, conversa comigo."}
+    - {speaker: garran, text: "Pagou e perdeu o recibo, conversa comigo."}
+    - {speaker: vicente, text: "Isso acontece muito?"}
+    - {speaker: garran, text: "Uma vez. Eu anotei."}
+  facts: ["recibo_da_rota:garran"]
+
+- id: bv_a_conta_nao_fecha
+  participants: [juna, abdon]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {flag: incidente_c}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: abdon, text: "A conta da Rota tem uma coluna que eu não sei ler."}
+    - {speaker: juna, text: "Você sabe ler tudo que tem número."}
+    - {speaker: abdon, text: "Esse aprendeu a andar sozinho."}
+    - {speaker: juna, text: "Fala isso na frente do Garran."}
+  facts: ["garran_tira_da_conta:abdon"]
+
+- id: bv_homens_de_farda
+  participants: [garran, vicente]
+  when: {all: [{time: {hourFrom: 17.5, hourTo: 18.5}}, {flag: incidente_b}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: vicente, text: "Eram seis. Um tinha a farda inteira e era o que menos sabia usar."}
+    - {speaker: garran, text: "Cinco de faca, um de fome. Eu anotei."}
+    - {speaker: vicente, text: "Anotou onde?"}
+    - {speaker: garran, text: "No livro. Se o portão cair, alguém lê."}
+  facts: [desertores_no_portao]
+
+- id: bv_gente_do_forno_no_vau
+  participants: [juna, abdon]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {arc: {id: b1_rota, stage: guarda_propria}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: abdon, text: "Gente do forno no vau. Quem paga o turno de quem sai?"}
+    - {speaker: juna, text: "A mesa. Três meses, depois a gente vê."}
+    - {speaker: abdon, text: "A Rota cobrava menos."}
+    - {speaker: juna, text: "A Rota não dormia aqui."}
+  facts: [cidade_guarda_trecho]
+
+# ---------------------------------------------------------------- os quatro da carroça e o Caolho (b2_carroca, j5_caolho)
+
+- id: bv_caolho_e_o_mascate
+  participants: [nono, mina]
+  when: {all: [{time: {hourFrom: 8, hourTo: 12}}, {arc: {id: b2_carroca, stage: caolho_longe}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: nono, text: "O Caolho largou o fole e foi atrás do mascate. Fez festa pro cheiro."}
+    - {speaker: mina, text: "Cão tem nariz."}
+    - {speaker: nono, text: "Ele nunca fez festa pra ninguém, Mina."}
+    - {speaker: mina, text: "Então o mascate tem sorte."}
+  facts: ["caolho_conhece_protagonista:sem_jogador"]
+
+- id: bv_oren_no_cadinho
+  participants: [estranho, ilda]
+  when: {all: [{time: {hourFrom: 18, hourTo: 21}}, {arc: {id: b2_carroca, stage: [oren_chega, pressao]}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: ilda, text: "Senta. O nome vem com a sopa."}
+    - {speaker: estranho, text: "Não perguntei o seu. Perguntei por uma criança trazida de noite, há vinte e poucos anos."}
+    - {speaker: ilda, text: "Chega criança de noite todo inverno."}
+    - {speaker: estranho, text: "Essa era pequena e não chorava."}
+  facts: [oren_pergunta_crianca]
+
+- id: bv_turno_errado
+  participants: [dalva, nono]
+  when: {all: [{time: {hourFrom: 14, hourTo: 18}}, {arc: {id: b2_carroca, stage: pressao}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: dalva, text: "A Mina errou o turno duas vezes. A Mina."}
+    - {speaker: nono, text: "Ficou olhando o fogo?"}
+    - {speaker: dalva, text: "Ficou. E eu cobri, porque o turno da manhã não espera."}
+    - {speaker: nono, text: "Foi por causa do homem que chegou?"}
+    - {speaker: dalva, text: "Eu não pergunto. Eu cubro."}
+  facts: ["mina_errou_turno:dalva"]
+
+# ---------------------------------------------------------------- o sal que falta (b3_sal)
+
+- id: bv_braco_no_pratico
+  participants: [belmiro, dalva]
+  when: {all: [{time: {hourFrom: 8, hourTo: 20}}, {arc: {id: b3_sal, stage: queimado}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: belmiro, text: "Fica quieta. Braço queimado cobra juros."}
+    - {speaker: dalva, text: "Eu perco o turno."}
+    - {speaker: belmiro, text: "Perde o braço, se teimar. E o sal do pote acabou, então teima menos ainda."}
+  facts: [dalva_queimou_braco]
+
+# ---------------------------------------------------------------- as histórias menores (j1 a j4)
+
+- id: bv_despedida_encomendada
+  participants: [ilda, teodoro]
+  when: {all: [{time: {hourFrom: 18, hourTo: 22}}, {arc: {id: j1_funeral, stage: convites}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: teodoro, text: "A senhora paga na saída, assiste inteira e chora de graça."}
+    - {speaker: ilda, text: "E o morto?"}
+    - {speaker: teodoro, text: "Aí é a senhora, que está viva. É a vantagem."}
+    - {speaker: ilda, text: "Senta. Primeiro a sopa, depois o meu funeral."}
+  facts: [teo_vende_despedida]
+
+- id: bv_mapa_que_serviu
+  participants: [quirino, teodoro]
+  when: {all: [{time: {hourFrom: 9, hourTo: 16}}, {arc: {id: j2_mapas, stage: vendeu_a_outro}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: teodoro, text: "Soube que levaram um dos seus mapas."}
+    - {speaker: quirino, text: "O bom. Eu sabia desde o começo, por minha mãe."}
+    - {speaker: teodoro, text: "O senhor jurou que eram os três."}
+    - {speaker: quirino, text: "Por isso. Os dois que ficaram também são, por tabela."}
+  facts: [mapa_foi_com_caravaneiro]
+
+- id: bv_ponte_em_pe
+  participants: [juna, abdon]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {arc: {id: j3_ponte, stage: noite_da_ponte}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: abdon, text: "Tábua para três partes, e a ponte é de quem?"}
+    - {speaker: juna, text: "De quem atravessa. Ficou em pé a noite inteira, Abdon."}
+    - {speaker: abdon, text: "Isso eu anoto. Obra que não estoura é rara."}
+  facts: [noite_da_ponte]
+
+- id: bv_moeda_pelo_peso
+  participants: [ilda, quirino]
+  when: {all: [{time: {hourFrom: 19, hourTo: 21}}, {arc: {id: j4_moeda, stage: [briga, ilda_aceita]}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: quirino, text: "Essa moeda é lisa de um lado. Por minha mãe, parece que não quer ser lembrada."}
+    - {speaker: ilda, text: "Pesa igual. Eu vendo sopa, não história."}
+    - {speaker: quirino, text: "E o entreposto?"}
+    - {speaker: ilda, text: "O entreposto que cuide do dele. Cobre é cobre."}
+  facts: [ilda_aceita_moeda]
+
+# ---------------------------------------------------------------- Vessa na cidade (v1_vessa)
+
+- id: bv_saidas_da_palicada
+  participants: [vessa, guarda_caravana_b]
+  when: {all: [{time: {hourFrom: 8, hourTo: 16}}, {arc: {id: v1_vessa, stage: [em_brasa, reconhecida]}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: vessa, text: "Três saídas na paliçada. Duas com tranca. A terceira é um buraco com ideia de porta."}
+    - {speaker: guarda_caravana_b, text: "A gente dorme no Cadinho."}
+    - {speaker: vessa, text: "Eu também. Por isso eu conto as saídas."}
+
+# ---------------------------------------------------------------- o que chega de fora (f1 a f5)
+
+- id: bv_sal_com_limite
+  participants: [rede, carroceiro]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {knows: {who: rede, fact: f1_restricao_sal}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: rede, text: "Os Cantões vão limitar o sal de remédio que sai de lá. Para proteger o estoque."}
+    - {speaker: carroceiro, text: "Proteger de quem?"}
+    - {speaker: rede, text: "De quem compra. Ibbo diz que é bom pro preço, e ele nunca carregou saco."}
+  facts: ["f1_restricao_sal:rede"]
+
+- id: bv_estacas_no_vau
+  participants: [caravaneira, guarda_caravana_a]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {knows: {who: caravaneira, fact: f2_ferrovia_vau}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: caravaneira, text: "No vau puseram estaca. Gente de Caldris, com corda e tudo."}
+    - {speaker: guarda_caravana_a, text: "Estaca é pra quê?"}
+    - {speaker: caravaneira, text: "Dizem que ferrovia. Eu só sei que ali passa carroça."}
+  facts: [f2_ferrovia_vau]
+
+- id: bv_manto_dobrado_ou_cortado
+  participants: [ilda, quirino]
+  when: {all: [{time: {hourFrom: 19, hourTo: 21}}, {knows: {who: ilda, fact: f3_manto}}, {knows: {who: quirino, fact: f3_manto}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: quirino, text: "Soube do manto do sacerdote? Achado cortado, por minha mãe, e ninguém quis tocar."}
+    - {speaker: ilda, text: "Eu ouvi dobrado e limpo."}
+    - {speaker: quirino, text: "Então ouviu errado."}
+    - {speaker: ilda, text: "Ou você."}
+  facts: ["f3_manto:ilda", "f3_manto:quirino"]
+
+- id: bv_queimados_sem_fogo
+  participants: [caravaneira, guarda_caravana_b]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {knows: {who: caravaneira, fact: queimados_sem_fogo}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: caravaneira, text: "Contaram no caminho: gente queimada que nunca chegou perto de fogo."}
+    - {speaker: guarda_caravana_b, text: "Queimou de quê?"}
+    - {speaker: caravaneira, text: "Ninguém soube dizer. Eu cobro o frete, não a explicação."}
+  facts: [queimados_sem_fogo]
+
+- id: bv_diplomata_na_estrada
+  participants: [caravaneira, guarda_caravana_a]
+  when: {all: [{time: {hourFrom: 8, hourTo: 18}}, {knows: {who: caravaneira, fact: diplomata_vai_negociar}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: caravaneira, text: "Um diplomata de Caldris vem pela estrada negociar o sal."}
+    - {speaker: guarda_caravana_a, text: "A gente escolta?"}
+    - {speaker: caravaneira, text: "A gente passa antes dele e cobra depois. Preço de estrada é o primeiro a subir."}
+  facts: [diplomata_vai_negociar]
+
+# ---------------------------------------------------------------- Pedra-Mansa
+
+- id: bv_grao_de_pedra_mansa
+  participants: [garran, vicente]
+  when: {all: [{time: {hourFrom: 17.5, hourTo: 18.5}}, {arc: {id: p1_taxa, stage: paga_grao}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: garran, text: "Pedra-Mansa pagou?"}
+    - {speaker: vicente, text: "Em grão. Gostei: grão não discute o troco."}
+    - {speaker: garran, text: "Grão estraga."}
+    - {speaker: vicente, text: "Então a Rota come cedo."}
