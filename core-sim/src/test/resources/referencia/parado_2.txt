@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 2, 30 dias
-hash: f35a5969516f60e4ce7ffb5028de19a679bfa3c9941225334f45efe815c8a392
+hash: 9697ad1e78f88c94eba9372f3f254fa1fb21f0cd03202cec69c8998c0e5ebfa7
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -8,21 +8,26 @@ arco a3_eco: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
 arco b1_rota: dormente d1 06:00 (em andamento)
 arco b2_carroca: antes d1 06:00 (em andamento)
 arco j5_caolho: dormente d1 06:00 (em andamento)
+arco b3_sal: dormente d1 06:00 (em andamento)
 arco h1_frutas: sumindo d1 06:00 → celi_descobre d9 08:00 → desfecho leve
 arco h2_divisa: disputa d1 06:00 → demarcada d9 17:00 → firmino_resolve d12 19:00 → desfecho leve
 arco h3_apostas: rotina d1 06:00 → briga d16 20:00 → as_pazes d18 21:00 → desfecho leve
 arco h4_posto: normal d1 06:00 → rastros d19 13:00 → ataque d19 21:00 → roubado d19 23:00 → desfecho ambiguo
 arco h5_festa: antes d1 06:00 → anuncio d10 05:00 → vespera d11 05:00 → festa d11 18:00 → acabou d12 00:00 → desfecho leve
+arco j1_funeral: dormente d1 06:00 (em andamento)
+arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d23 01:00 → desfecho leve
+arco j3_ponte: dormente d1 06:00 → obra d23 18:00 → entendem_se d29 23:00 (em andamento)
+arco j4_moeda: dormente d1 06:00 → aparece d13 11:00 → briga d21 13:00 → cidade_recusa d26 01:00 → desfecho neutro
 arco e1_ferrovia: projeto d1 06:00 → aprovada d6 23:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d3 11:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 22:00 → desfecho neutro
 arco e4_berta: antes d1 06:00 → milagre d7 04:00 → vizinhos d17 14:00 → memorial d26 16:00 → desfecho neutro
 arco e5_estrada: boato d1 06:00 → cobranca d14 11:00 → desfecho neutro
 arco estudioso: longe d1 06:00 → outro_caminho d9 19:00 → desfecho neutro
+arco v1_vessa: posto d1 06:00 (em andamento)
 cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
 cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
 cronica: d1 06:00 [arco] A estrutura enterrada: o campo de Bento está encharcado; ele quer abrir valas
-cronica: d1 06:00 [arco] A rota de Torek: a estrada do cobre ainda é de quem passa
 cronica: d1 06:00 [arco] O ladrão de frutas: somem maçãs do pomar de Celi, toda tarde
 cronica: d1 06:00 [arco] A divisa: Bento e Gil discutem por uma faixa de terra entre os campos
 cronica: d1 06:00 [arco] Os apostadores da taverna: Lauro e Ciro jogam dados na taverna toda noite
@@ -55,6 +60,7 @@ cronica: d11 21:00 [arco] Nalia e a árvore: a família procurou a curandeira; o
 cronica: d12 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
 cronica: d12 19:00 [arco] A divisa: Firmino levou o livro de enterros à divisa; Bento e Gil leram, resmungaram e deixaram a faixa como caminho [desfecho leve]
 cronica: d12 19:00 [prop] estacas_divisa agora está: arrancada
+cronica: d13 11:00 [arco] A moeda de Caldris: uma moeda de Caldris apareceu no troco do Cadinho
 cronica: d14 11:00 [arco] O homem que cobra pela estrada: alguém passou a cobrar pela segurança da estrada [desfecho neutro]
 cronica: d15 17:00 [prop] estacas_cemiterio agora está: fincada
 cronica: d16 20:00 [arco] Os apostadores da taverna: Ciro virou a mesa da taverna e chamou Lauro de ladrão; Marta pôs os dois para fora
@@ -69,12 +75,17 @@ cronica: d19 23:00 [arco] O trabalho no Posto: os saqueadores levaram dois fardo
 cronica: d20 06:00 [arco] A comitiva e o segredo de Avel: o homem de fora achou Avel; conversaram a noite inteira na oficina, e de manhã ele foi embora [desfecho ambiguo]
 cronica: d20 16:00 [npc] Oren, o homem de fora: departed
 cronica: d20 22:00 [arco] O sacerdote de Orra: um sacerdote importante de Orra desapareceu em viagem [desfecho neutro]
+cronica: d21 13:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
 cronica: d22 04:00 [npc] Aurel Dask, registrador: departed
 cronica: d22 04:00 [npc] Sena, agrimensora: departed
 cronica: d22 04:00 [prop] tenda_comitiva agora está: ausente
+cronica: d23 01:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
+cronica: d23 18:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
 cronica: d24 00:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d24 00:00 [prop] arvore_nalia agora está: cortada
+cronica: d26 01:00 [arco] A moeda de Caldris: Brasa-Velha combinou de não pegar a moeda de Caldris, e a moeda voltou para a estrada [desfecho neutro]
 cronica: d26 16:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
 cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
 cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]
+cronica: d29 23:00 [arco] A ponte do vau: cada parte do vau trouxe a sua medida, e a ponte fechou no meio
 cronica: d31 00:00 [capitulo] Fim do Capítulo I

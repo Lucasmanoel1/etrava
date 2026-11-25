@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 8a67616f2d8338bbde476e55c40124132db4a2c18caa6b66c3a33358cfc55bf5
+hash: 328908c7dc5670670cd4c883b745e4e48cec7f23e2a1547295a3d116f440cd03
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -8,21 +8,26 @@ arco a3_eco: espera d1 06:00 → nunca d29 06:00 → desfecho neutro
 arco b1_rota: dormente d1 06:00 (em andamento)
 arco b2_carroca: antes d1 06:00 (em andamento)
 arco j5_caolho: dormente d1 06:00 (em andamento)
+arco b3_sal: dormente d1 06:00 (em andamento)
 arco h1_frutas: sumindo d1 06:00 → celi_descobre d8 18:00 → desfecho leve
 arco h2_divisa: disputa d1 06:00 → demarcada d10 13:00 → piorou d13 22:00 → desfecho ambiguo
 arco h3_apostas: rotina d1 06:00 → briga d15 14:00 → as_pazes d17 23:00 → desfecho leve
 arco h4_posto: normal d1 06:00 → rastros d21 04:00 → ataque d21 21:00 → defendido d21 21:00 → desfecho leve
 arco h5_festa: antes d1 06:00 → anuncio d9 21:00 → vespera d10 21:00 → festa d10 21:00 → acabou d11 03:00 → desfecho leve
+arco j1_funeral: dormente d1 06:00 (em andamento)
+arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d22 07:00 → desfecho leve
+arco j3_ponte: dormente d1 06:00 → obra d24 00:00 → entendem_se d30 12:00 (em andamento)
+arco j4_moeda: dormente d1 06:00 → aparece d13 19:00 → briga d22 00:00 → cidade_recusa d26 11:00 → desfecho neutro
 arco e1_ferrovia: projeto d1 06:00 → aprovada d6 18:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d3 20:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 19:00 → desfecho neutro
 arco e4_berta: antes d1 06:00 → milagre d7 06:00 → vizinhos d15 22:00 → memorial d26 06:00 → desfecho neutro
 arco e5_estrada: boato d1 06:00 → cobranca d15 18:00 → desfecho neutro
 arco estudioso: longe d1 06:00 → outro_caminho d13 02:00 → desfecho neutro
+arco v1_vessa: posto d1 06:00 (em andamento)
 cronica: d1 06:00 [arco] Nalia e a árvore: a árvore do quintal do moinho está morta há anos
 cronica: d1 06:00 [arco] A comitiva e o segredo de Avel: Avel discute com um comerciante por causa de uma peça torta, como sempre
 cronica: d1 06:00 [arco] A estrutura enterrada: o campo de Bento está encharcado; ele quer abrir valas
-cronica: d1 06:00 [arco] A rota de Torek: a estrada do cobre ainda é de quem passa
 cronica: d1 06:00 [arco] O ladrão de frutas: somem maçãs do pomar de Celi, toda tarde
 cronica: d1 06:00 [arco] A divisa: Bento e Gil discutem por uma faixa de terra entre os campos
 cronica: d1 06:00 [arco] Os apostadores da taverna: Lauro e Ciro jogam dados na taverna toda noite
@@ -553,6 +558,7 @@ cronica: d13 17:00 [jogador.area] Foi para vila
 cronica: d13 17:00 [jogador.area] Foi para estrada
 cronica: d13 18:00 [jogador.area] Foi para vila
 cronica: d13 18:00 [jogador.area] Foi para estrada
+cronica: d13 19:00 [arco] A moeda de Caldris: uma moeda de Caldris apareceu no troco do Cadinho
 cronica: d13 19:00 [jogador.area] Foi para oficina
 cronica: d13 19:00 [jogador.area] Foi para vila
 cronica: d13 19:00 [jogador.area] Foi para estrada
@@ -912,9 +918,11 @@ cronica: d21 21:00 [jogador.area] Foi para estrada
 cronica: d21 22:00 [jogador.area] Foi para oficina
 cronica: d21 22:00 [jogador.area] Foi para vila
 cronica: d21 22:00 [jogador.area] Foi para estrada
+cronica: d22 00:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
 cronica: d22 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d22 06:00 [jogador.area] Foi para oficina
 cronica: d22 06:00 [jogador.area] Foi para vila
+cronica: d22 07:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
 cronica: d22 10:00 [npc] Oren, o homem de fora: departed
 cronica: d22 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d22 10:00 [jogador.area] Foi para oficina
@@ -1009,6 +1017,7 @@ cronica: d23 21:00 [jogador.area] Foi para estrada
 cronica: d23 22:00 [jogador.area] Foi para oficina
 cronica: d23 22:00 [jogador.area] Foi para vila
 cronica: d23 22:00 [jogador.area] Foi para estrada
+cronica: d24 00:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
 cronica: d24 06:00 [jogador.area] Foi para vila
@@ -1116,6 +1125,7 @@ cronica: d26 06:00 [jogador.area] Foi para vila
 cronica: d26 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d26 10:00 [jogador.area] Foi para oficina
 cronica: d26 10:00 [jogador.area] Foi para vila
+cronica: d26 11:00 [arco] A moeda de Caldris: Brasa-Velha combinou de não pegar a moeda de Caldris, e a moeda voltou para a estrada [desfecho neutro]
 cronica: d26 13:00 [trabalho] Colher no pomar: 3.0 h, 7 moedas
 cronica: d26 13:00 [jogador.area] Foi para oficina
 cronica: d26 13:00 [jogador.area] Foi para vila
@@ -1310,6 +1320,7 @@ cronica: d30 06:00 [jogador.area] Foi para vila
 cronica: d30 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d30 10:00 [jogador.area] Foi para oficina
 cronica: d30 10:00 [jogador.area] Foi para vila
+cronica: d30 12:00 [arco] A ponte do vau: cada parte do vau trouxe a sua medida, e a ponte fechou no meio
 cronica: d30 13:00 [trabalho] Colher no pomar: 3.0 h, 7 moedas
 cronica: d30 13:00 [jogador.area] Foi para oficina
 cronica: d30 13:00 [jogador.area] Foi para vila
