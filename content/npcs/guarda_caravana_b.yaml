@@ -1,10 +1,28 @@
-# Guarda da caravana (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Guarda da caravana do sal (R6-17). Contratado dos Cantões; fala pouco.
 id: guarda_caravana_b
 name: Guarda da caravana
 layer: C
 sprite: personagem.guarda_caravana_b
+portrait: retrato.viajante   # provisório (D-166): sem retrato próprio até o cartão de retratos
+dialogue: guarda_caravana_b
 faction: cantoes
-about: "Guarda da caravana do sal."
+opinion: 0
+knows: [estrada_tem_saqueadores]
+about: "Guarda da caravana do sal. Faz a ronda da noite e quase não fala."
+# Base = o conjunto de Brasa-Velha (a ficha nasce lá; ao chegar a cada lugar o motor troca o conjunto).
 schedule:
-  - {from: "06:00", to: "20:00", do: vigiar, at: brasa_velha/rua}
-  - {from: "20:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  - {from: "06:00", to: "13:00", do: vigiar, at: brasa_velha/portao}
+  - {from: "13:00", to: "14:00", do: comer, at: bv_cadinho/mesa_c}
+  - {from: "14:00", to: "22:00", do: vigiar, at: brasa_velha/rua}
+  - {from: "22:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+schedules:
+  brasa_velha:
+    - {from: "06:00", to: "13:00", do: vigiar, at: brasa_velha/portao}
+    - {from: "13:00", to: "14:00", do: comer, at: bv_cadinho/mesa_c}
+    - {from: "14:00", to: "22:00", do: vigiar, at: brasa_velha/rua}
+    - {from: "22:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  posto_encruzilhada:
+    - {from: "06:00", to: "13:00", do: vigiar, at: estrada/encruzilhada}
+    - {from: "13:00", to: "14:00", do: comer, at: estrada/posto_fogo}
+    - {from: "14:00", to: "22:00", do: vigiar, at: estrada/posto_carga}
+    - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}

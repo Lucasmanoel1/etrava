@@ -1,0 +1,40 @@
+# A caravaneira, chefe da caravana do sal (R6-17). Camada C. Voz: estrada em horas, carga em moedas; não perde tempo.
+id: caravaneira
+start:
+  - {goto: estrada}
+nodes:
+  estrada:
+    text: "Doze horas de ida e doze de volta, e a mula não sabe contar nenhuma. Fala, que o sal não espera."
+    choices:
+      - {text: "Quanto é a passagem?", goto: passagem}
+      - text: "E se eu não tiver as seis moedas?"
+        when: {job: guarda_caravana}
+        goto: guarda
+      - {text: "O sal custa mais aqui do que lá?", goto: preco}
+      - text: "Ouvi dizer que os Cantões vão segurar o sal de remédio."
+        when: {knows: {who: caravaneira, fact: f1_restricao_sal}}
+        goto: sal_cantoes
+      - text: "Tem mesa no vau agora."
+        when: {flag: rota_cobra}
+        goto: vau
+      - {text: "Boa viagem."}
+  passagem:
+    text: "Seis moedas, pagas antes de subir. A estrada devolve metade e me cobra o dobro; a conta é minha, não sua."
+  guarda:
+    text: "Então carrega o que eu mandar e olha a estrada. Na chegada eu acerto, e a passagem some da conta."
+    choices:
+      - text: "Fechado."
+        relevant: true
+        channels: [npc, preco]
+        effects:
+          - {startJob: guarda_caravana}
+          - {opinion: {npc: caravaneira, add: 1}}
+      - {text: "Vou pensar."}
+  preco:
+    text: "Mais. A estrada cobra o peso duas vezes e o Saran, uma. Quem paga a diferença é quem tem dor."
+    effects: [{learn: {who: player, fact: sal_cobra_pela_distancia, certainty: claim}}]
+  sal_cantoes:
+    text: "Dizem. Segurar é coisa de quem fica lá, eu só levo o que me botam na carroça. Se botarem menos, cobro mais."
+    effects: [{learn: {who: player, fact: f1_restricao_sal, version: base, certainty: claim}}]
+  vau:
+    text: "Passei, paguei e o fardo pesou igual. Mesa nova na estrada é só mais um lugar para parar."

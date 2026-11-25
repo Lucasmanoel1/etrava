@@ -1,0 +1,16 @@
+# A guarda da caravana do sal (R6-17): quem não paga a passagem de 6 moedas leva a carga junto.
+# As horas vêm da viagem (`hours: trecho`, R3-05). O arco B1 lê `guarda_caravana_viagens`.
+- id: guarda_caravana
+  name: Guardar a carga da caravana do sal
+  giver: caravaneira
+  at: brasa_velha/entreposto_porta
+  from: "00:00"
+  to: "23:59"
+  hours: trecho
+  pay: 6
+  train: {vigor: 0.8, oficio: 0.2}
+  when: {opinion: {npc: npc, min: -20}}
+  onFinish:
+    - {addVar: {name: guarda_caravana_viagens, value: 1}}
+    - {opinion: {npc: caravaneira, add: 1}}
+  gossip: 0.4

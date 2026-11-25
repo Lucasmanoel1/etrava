@@ -1,0 +1,16 @@
+# Guarda da caravana do sal (R6-17). Camada C. Voz: seco, de ofício; responde o que perguntam e para.
+id: guarda_caravana_a
+start:
+  - {goto: vigia}
+nodes:
+  vigia:
+    text: "Parado é quando eu trabalho. Andando, só acompanho."
+    choices:
+      - {text: "Muito perigo na estrada?", goto: perigo}
+      - {text: "Quem manda aqui?", goto: chefe}
+      - {text: "Até."}
+  perigo:
+    text: "O de sempre. Quem faz barulho, quem não faz, e quem faz de conta."
+    effects: [{learn: {who: player, fact: estrada_tem_saqueadores, certainty: claim}}]
+  chefe:
+    text: "Ela. E a conta dela."

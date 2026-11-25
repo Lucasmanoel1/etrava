@@ -1,10 +1,33 @@
-# A caravaneira (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# A caravaneira, chefe da caravana do sal dos Cantões (R6-17). Fala de estrada e de preço.
+# `schedule` é o do Posto (a origem); `schedules` guarda os dois conjuntos que a caravana troca ao chegar
+# (nome do conjunto = nome do lugar da caravana, ver content/world/caravans.yaml).
 id: caravaneira
 name: A caravaneira
 layer: C
 sprite: personagem.caravaneira
+portrait: retrato.viajante   # provisório (D-166): sem retrato próprio até o cartão de retratos
+dialogue: caravaneira
 faction: cantoes
-about: "Chefe da caravana do sal."
+opinion: 0
+knows: [sal_cobra_pela_distancia, estrada_tem_saqueadores]
+about: "Chefe da caravana do sal. Conta a estrada em horas e a carga em moedas."
+# Base = o conjunto de Brasa-Velha (a ficha nasce lá; ao chegar a cada lugar o motor troca o conjunto).
 schedule:
-  - {from: "06:00", to: "20:00", do: esperar, at: brasa_velha/entreposto_porta}
-  - {from: "20:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  - {from: "06:00", to: "12:00", do: vender, at: bv_entreposto/balanca}
+  - {from: "12:00", to: "13:00", do: comer, at: bv_cadinho/mesa_a}
+  - {from: "13:00", to: "18:00", do: esperar, at: brasa_velha/entreposto_porta}
+  - {from: "18:00", to: "22:00", do: contar, at: bv_cadinho/mesa_b}
+  - {from: "22:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+schedules:
+  brasa_velha:
+    - {from: "06:00", to: "12:00", do: vender, at: bv_entreposto/balanca}
+    - {from: "12:00", to: "13:00", do: comer, at: bv_cadinho/mesa_a}
+    - {from: "13:00", to: "18:00", do: esperar, at: brasa_velha/entreposto_porta}
+    - {from: "18:00", to: "22:00", do: contar, at: bv_cadinho/mesa_b}
+    - {from: "22:00", to: "06:00", do: dormir, at: bv_cadinho/escada, hidden: true}
+  posto_encruzilhada:
+    - {from: "06:00", to: "12:00", do: esperar, at: estrada/posto_carga}
+    - {from: "12:00", to: "13:00", do: comer, at: estrada/posto_fogo}
+    - {from: "13:00", to: "20:00", do: esperar, at: estrada/posto_carga}
+    - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
+    - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}

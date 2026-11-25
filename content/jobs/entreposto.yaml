@@ -1,0 +1,14 @@
+# Carregar o entreposto (R6-17): sacas para dentro, de dia, poucas horas. Rede paga pouco e confere o peso.
+- id: carregar_entreposto
+  name: Carregar as sacas do entreposto
+  giver: rede
+  at: bv_entreposto/sacas
+  from: "08:00"
+  to: "16:00"
+  hours: 3
+  pay: 4
+  train: {vigor: 1.0}
+  when: {opinion: {npc: npc, min: -20}}
+  onFinish:
+    - {opinion: {npc: rede, add: 1}}
+  gossip: 0.3

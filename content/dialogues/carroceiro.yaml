@@ -1,0 +1,32 @@
+# O carroceiro da caravana do sal (R6-17). Camada C. Voz: fala da roda e da mula; o vau só vem de lado, e só depois do incidente (a).
+id: carroceiro
+start:
+  - {when: {flag: incidente_a}, goto: vau}
+  - {goto: carroca}
+nodes:
+  carroca:
+    text: "A roda da esquerda canta desde o Posto. Se eu der óleo, ela canta mais baixo e pior."
+    choices:
+      - {text: "Muita carga?", goto: carga}
+      - {text: "A estrada é longa?", goto: estrada}
+      - {text: "Boa viagem."}
+  carga:
+    text: "Sal, quase tudo. Sal pesa quieto, que é o pior jeito de pesar."
+  estrada:
+    text: "A mula conhece mais que eu. Eu só seguro a rédea e finjo."
+  vau:
+    text: "A roda continua cantando, a carroça não tem culpa. Foi na mesa do vau. Eu tinha o recibo no bolso quando ele bateu."
+    choices:
+      - text: "Ele não quis ver o recibo?"
+        relevant: true
+        channels: [npc, caderno]
+        effects:
+          - {learn: {who: player, fact: cobrador_espancou_carroceiro, version: carroceiro, certainty: claim}}
+          - {opinion: {npc: carroceiro, add: 1}}
+        goto: recibo
+      - {text: "E a roda?", goto: carroca_vau}
+      - {text: "Cuida desse olho."}
+  recibo:
+    text: "Eu ia tirar. Ele não esperou a minha mão chegar no bolso."
+  carroca_vau:
+    text: "Canta. Dessa eu entendo."
