@@ -1,10 +1,13 @@
-# Nonô (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Nonô, menino do forno (R6-16). Cuida do Caolho; pergunta tudo. R6.md §3, J5, B2 `caolho`.
 id: nono
 name: Nonô
 layer: B
 sprite: personagem.nono
+dialogue: nono
 faction: brasa_velha
+opinion: 5
 about: "Menino do forno. Cuida do Caolho. Pergunta tudo."
+relations: [{npc: caolho, kind: amizade}]
 schedule:
   - {from: "07:00", to: "19:00", do: ajudar, at: brasa_velha/forno}
   - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_9_porta, hidden: true}

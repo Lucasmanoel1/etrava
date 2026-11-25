@@ -1,11 +1,15 @@
-# Vicente (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Vicente, cobrador da Rota no portão (R6-16). Gosta do serviço; quer subir. R6.md §3, B1, J3.
 id: vicente
 name: Vicente
 layer: B
 sprite: personagem.vicente
+dialogue: vicente
 faction: rota
+opinion: 0
 about: "Cobrador da Rota. Gosta do serviço."
 schedule:
+  # J3: na obra da ponte, de tarde, ele dá o braço (a Rota também atravessa)
+  - {from: "14:00", to: "18:00", do: ajudar, at: cobre_vau/ponte, when: {all: [{flag: j3_obra_no_vau}, {arc: {id: j3_ponte, stage: [obra, entendem_se]}}]}}
   - {from: "07:00", to: "19:00", do: vigiar, at: brasa_velha/portao_guarda}
   - {from: "19:00", to: "23:00", do: beber, at: bv_cadinho/mesa_d}
   - {from: "23:00", to: "07:00", do: dormir, at: brasa_velha/casa_10_porta, hidden: true}

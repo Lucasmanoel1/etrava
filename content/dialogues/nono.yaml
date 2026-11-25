@@ -1,0 +1,29 @@
+# Nonô, menino do forno, dono do Caolho. R6-16. Voz: criança, pergunta direta, lógica própria.
+# J5 / B2 `caolho`: explica a festa do cão sem saber o que ela esconde (o Tavo, o cheiro de óleo).
+id: nono
+start:
+  - {when: {flag: caolho_festa}, goto: festa}
+  - {goto: forno}
+nodes:
+  forno:
+    text: "Você vai ficar? Quanto tempo? Onde dorme?"
+    choices:
+      - {text: "Quem é aquele cão?", goto: cao}
+      - {text: "O que você faz aqui?", goto: faz}
+      - {text: "Até mais."}
+  cao:
+    text: "Caolho. Tem um olho só e não gosta de ninguém. Só do Tavo."
+  faz:
+    text: "Levo ferro, trago água, seguro a porta. Por que o forno é quente? Ninguém sabe me dizer."
+  festa:
+    text: "Ele te conhece? Ele não conhece ninguém. Ele conhece o Tavo."
+    choices:
+      - {text: "Quem é o Tavo?", goto: tavo}
+      - {text: "Então por que fez festa?", goto: porque}
+      - {text: "Deixa."}
+  tavo:
+    text: "Fundia aqui. O Caolho era dele, e agora é meu. Ou eu sou dele, não sei."
+    effects: [{learn: {who: player, fact: caolho_era_de_tavo, version: nono, certainty: claim}}]
+  porque:
+    text: "Você cheira a óleo. O Tavo cheirava a óleo. Mas isso é cão, não é pessoa."
+    effects: [{learn: {who: player, fact: cheiro_de_oleo, certainty: claim}}]

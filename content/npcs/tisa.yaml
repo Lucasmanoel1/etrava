@@ -1,10 +1,15 @@
-# Tisa (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Tisa, carregadora do pátio (R6-16). R6.md §3 e B3. Não diz nome, nem o próprio; vende sal sem selo.
+# Denunciada ao entreposto (`denunciou_tisa`, posta por Rede), some do pátio até a flag `tisa_voltou`
+# (quem denuncia agenda `{schedule: {hours: 240, effects: [{setFlag: tisa_voltou}]}}`).
 id: tisa
 name: Tisa
 layer: B
 sprite: personagem.tisa
+dialogue: tisa
 faction: brasa_velha
+opinion: 0
 about: "Carregadora. Não diz nome de ninguém."
 schedule:
+  - {from: "00:00", to: "23:59", do: dormir, at: brasa_velha/casa_8_porta, hidden: true, when: {all: [{flag: denunciou_tisa}, {not: {flag: tisa_voltou}}]}}
   - {from: "07:00", to: "17:00", do: carregar, at: brasa_velha/patio_banca_4}
   - {from: "17:00", to: "07:00", do: dormir, at: brasa_velha/casa_8_porta, hidden: true}
