@@ -1,0 +1,106 @@
+# Conversas ambientes no vau da estrada do cobre (R6-20).
+# No vau só Rui e Vicente têm agenda (a de `vau`, que o B1 `guarda_propria` liga: `cidade_guarda_trecho`).
+# Antes disso Rui conta sozinho no pedágio e Vicente fica no portão de Brasa-Velha, então não há dupla para conversar.
+# Ninguém da caravana do sal, a agrimensora ou o registrador tem ponto no vau pela agenda: a caravana só para nas pontas.
+# Por isso o sal e as estacas entram só como coisa que os dois veem passar. Fatos: só os que os dois sabem.
+
+- id: vau_quem_fura
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {time: {hourFrom: 7, hourTo: 12}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: vicente, text: "Passou um a pé pelo mato, junto do pedágio."}
+    - {speaker: rui, text: "Eu vi. Contei como um que passou."}
+    - {speaker: vicente, text: "Ele não pagou."}
+    - {speaker: rui, text: "Então contei um que não pagou."}
+
+- id: vau_conta_de_cabeca
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {knows: {who: rui, fact: rota_cobra_por_cabeca}}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: vicente, text: "Carroça, uma conta. Gente a pé, outra. Eu aprendi de uma vez."}
+    - {speaker: rui, text: "Eu conto desde que a mesa abriu e ainda confundo criança com carga."}
+    - {speaker: vicente, text: "Criança paga meia."}
+    - {speaker: rui, text: "Ela não sabe disso. Fica olhando o papel."}
+  facts: [rota_cobra_por_cabeca]
+
+- id: vau_recibo_no_bolso
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {knows: {who: vicente, fact: recibo_da_rota}}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: vicente, text: "Mais um sem recibo. Diz que perdeu."}
+    - {speaker: rui, text: "Deve ter perdido mesmo. O papel é pequeno."}
+    - {speaker: vicente, text: "Papel perdido paga duas vezes. Está escrito no alto."}
+  facts: [recibo_da_rota]
+
+- id: vau_trecho_da_cidade
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: rui, text: "A gente agora fica no vau por ordem do pátio. Não sei de quem era a ordem antes."}
+    - {speaker: vicente, text: "Era do Torek. Agora é de quem gritou mais alto na assembleia."}
+    - {speaker: rui, text: "Eu não gritei."}
+    - {speaker: vicente, text: "Por isso você está no vau."}
+  facts: [cidade_guarda_trecho]
+
+- id: vau_dinheiro_pra_casa
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {time: {hourFrom: 12, hourTo: 14}}]}
+  cooldownHours: 72
+  lines:
+    - {speaker: vicente, text: "Vai mandar o quê, esse mês?"}
+    - {speaker: rui, text: "O que sobrar. Minha mãe diz que sobra o bastante."}
+    - {speaker: vicente, text: "Sobra para ela e falta para você."}
+    - {speaker: rui, text: "Isso é o que sobrar quer dizer."}
+
+- id: vau_carroca_do_sal
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {caravan: {id: caravana_sal, phase: viajando}}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 24
+  lines:
+    - {speaker: vicente, text: "A do sal vem atrás. Já ouvi a roda de longe."}
+    - {speaker: rui, text: "Eu conto as carroças. O sal ninguém abre para mostrar."}
+    - {speaker: vicente, text: "Se estiver faltando, quem sente é o prático."}
+    - {speaker: rui, text: "Então o prático que conte."}
+
+- id: vau_estacas_novas
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {flag: estacas_no_vau}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 96
+  lines:
+    - {speaker: vicente, text: "Estaca nova no barranco. Ninguém avisou a gente."}
+    - {speaker: rui, text: "Avisaram a água, que a molha."}
+    - {speaker: vicente, text: "Eu perguntei de quem é o lado."}
+    - {speaker: rui, text: "Ninguém respondeu. Eu conto como lado nenhum."}
+
+- id: vau_noite_da_ponte
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {knows: {who: rui, fact: noite_da_ponte}}, {knows: {who: vicente, fact: noite_da_ponte}}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: rui, text: "A ponte aguentou a noite com gente dos dois lados em cima."}
+    - {speaker: vicente, text: "Eu estava num dos lados. Não vou dizer qual."}
+    - {speaker: rui, text: "Eu estava na corda. Acho que a corda também não tem lado."}
+  facts: [noite_da_ponte]
+
+- id: vau_corda_de_nos
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {knows: {who: rui, fact: ponte_sena_corda}}, {knows: {who: vicente, fact: ponte_sena_corda}}, {time: {hourFrom: 7, hourTo: 19}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: vicente, text: "Três partes aceitaram o mesmo número. Eu quase tive pena."}
+    - {speaker: rui, text: "Pena de quê?"}
+    - {speaker: vicente, text: "De não ter mais o que cobrar de medida."}
+  facts: [ponte_sena_corda]
+
+- id: vau_turno_longo
+  participants: [rui, vicente]
+  when: {all: [{flag: cidade_guarda_trecho}, {time: {hourFrom: 16, hourTo: 19}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: rui, text: "Falta pouco para a hora de dormir. Já estou contando as horas."}
+    - {speaker: vicente, text: "Conta o que passou, que serve."}
+    - {speaker: rui, text: "Hoje passou quase tudo. Isso eu sei contar."}
