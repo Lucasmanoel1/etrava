@@ -17,6 +17,7 @@ import etrava.sim.rules.Effect;
 import etrava.sim.rules.Rules;
 import etrava.sim.save.SaveGame;
 import etrava.sim.story.Story;
+import etrava.sim.travel.Viagem;
 import etrava.sim.world.EnemyState;
 import etrava.sim.world.World;
 import java.nio.file.Files;
@@ -507,5 +508,147 @@ class GrupoTest {
     @Test
     void comentarioNaoSaiSemGrupo() throws Exception {
         assertEquals(0, linhasDeComentario(coletar(novo(), 3000)));
+    }
+
+    // ---------------------------------------------------------------- R7-03: ET-05b, a companheira na viagem
+
+    private static final String VESSA = "vessa";
+
+    /** A Vessa de verdade (content/ real, sem a cópia de teste), no grupo, com o jogador na estrada e dinheiro. */
+    private static Simulation vessaNaEstrada(long semente, int moedas) throws Exception {
+        Simulation sim = Simulation.newGame(real, semente, "estrada", Simulation.PACE_NORMAL);
+        sim.stateWorld().money = moedas;
+        sim.applyNow(List.of(new Effect.Learn("player", "brasa_velha_funde_cobre", null, "heard"),
+                efeito("{party: {add: " + VESSA + "}}")));
+        sim.step();
+        passos(sim, 5);
+        assertTrue(sim.stateWorld().noGrupo(VESSA));
+        assertEquals("estrada", sim.view().areaId());
+        return sim;
+    }
+
+    private static void ateOTick(Simulation sim, long tick) {
+        sim.fastForward(tick - sim.stateWorld().clock.tick());
+    }
+
+    private static void juntoNaChegada(Simulation sim, String area) {
+        var vessa = sim.stateWorld().npcs.get(VESSA);
+        assertEquals(area, sim.view().areaId());
+        assertEquals(area, vessa.areaId, "a companheira chega na área do jogador");
+        passos(sim, 3);
+        assertTrue(sim.stateWorld().noGrupo(VESSA));
+        assertTrue(distancia(sim, VESSA) < 3, "perto do jogador: " + distancia(sim, VESSA));
+    }
+
+    @Test
+    void et05bViagemAPeComAVessaPagaChegaJuntoECobraOsDiasDeEstrada() throws Exception {
+        Simulation sim = vessaNaEstrada(31, 40);
+        World w = sim.stateWorld();
+        mesmoHashNoSave(sim, "et05b_pe_antes");
+        int dia0 = w.clock.day();
+        sim.submit(new Command.Travel("brasa_velha", null));
+        List<SimEvent> eventos = sim.step();
+        assertTrue(eventos.stream().noneMatch(e -> e instanceof SimEvent.Refused), eventos.toString());
+        assertEquals(null, w.journey, "a viagem terminou");
+        juntoNaChegada(sim, "brasa_velha");
+        int dias = w.clock.day() - dia0;
+        assertTrue(dias >= 0);
+        assertEquals(40 - 2 * dias, w.money, "salário cobrado pelos dias de estrada (" + dias + ")");
+        assertEquals(0, w.diasSemPagar.getOrDefault(VESSA, 0));
+        mesmoHashNoSave(sim, "et05b_pe_depois");
+    }
+
+    @Test
+    void et05bViagemACaravanaPagandoPassagemEChegaJunto() throws Exception {
+        Simulation sim = vessaNaEstrada(32, 40);
+        World w = sim.stateWorld();
+        long tph = w.clock.ticksPerHour(), tpd = w.clock.ticksPerDay();
+        ateOTick(sim, 2 * tpd + 5 * tph); // dia 3, 05:00: a caravana sai às 06:00
+        assertEquals("estrada", sim.view().areaId());
+        int dia0 = w.clock.day(), moedas0 = w.money;
+        mesmoHashNoSave(sim, "et05b_car_antes");
+        sim.submit(new Command.Travel("brasa_velha", Viagem.CARAVANA + "caravana_sal"));
+        List<SimEvent> eventos = sim.step();
+        assertTrue(eventos.stream().noneMatch(e -> e instanceof SimEvent.Refused), eventos.toString());
+        juntoNaChegada(sim, "brasa_velha");
+        int dias = w.clock.day() - dia0;
+        assertEquals(moedas0 - 6 - 2 * dias, w.money, "passagem (6) e salário de " + dias + " dia(s)");
+        mesmoHashNoSave(sim, "et05b_car_depois");
+    }
+
+    @Test
+    void et05bViagemACaravanaTrabalhandoEChegaJunto() throws Exception {
+        Simulation sim = vessaNaEstrada(33, 40);
+        World w = sim.stateWorld();
+        long tph = w.clock.ticksPerHour(), tpd = w.clock.ticksPerDay();
+        ateOTick(sim, 2 * tpd + 5 * tph);
+        w.hunger = 0;
+        int dia0 = w.clock.day(), moedas0 = w.money;
+        sim.submit(new Command.Travel("brasa_velha", Viagem.CARAVANA + "caravana_sal:trabalho"));
+        List<SimEvent> eventos = sim.step();
+        assertTrue(eventos.stream().noneMatch(e -> e instanceof SimEvent.Refused), eventos.toString());
+        assertTrue(eventos.stream().anyMatch(e -> e instanceof SimEvent.JobFinished), "recebeu o pagamento do trabalho");
+        juntoNaChegada(sim, "brasa_velha");
+        int dias = w.clock.day() - dia0;
+        var pago = eventos.stream().filter(e -> e instanceof SimEvent.JobFinished).map(e -> (SimEvent.JobFinished) e).findFirst().get();
+        assertEquals(moedas0 + pago.pay() - 2 * dias, w.money, "sem passagem; pagamento do trabalho menos o salário");
+        mesmoHashNoSave(sim, "et05b_trab_depois");
+    }
+
+    @Test
+    void et05bSemPagamentoNaEstradaElaSaiPelaRegraDeSalario() throws Exception {
+        // sem dinheiro: a pé (de graça), ela fica sem pagamento; com maxUnpaidDays = 2 sai ao passar de 2 dias.
+        // A estrada tem emboscada sorteada: usa a primeira semente em que a caminhada chega inteira.
+        Simulation sim = null;
+        for (long semente = 40; sim == null && semente < 80; semente++) {
+            Simulation t = vessaNaEstrada(semente, 0);
+            t.submit(new Command.Travel("brasa_velha", null));
+            t.step();
+            if ("brasa_velha".equals(t.view().areaId())) sim = t;
+        }
+        assertNotNull(sim, "alguma semente chega sem emboscada");
+        World w = sim.stateWorld();
+        mesmoHashNoSave(sim, "et05b_sempaga_chegou");
+        int dia = w.clock.day();
+        ateODia(sim, dia + 4);
+        assertTrue(w.diasSemPagar.getOrDefault(VESSA, 0) >= 3, String.valueOf(w.diasSemPagar));
+        passos(sim, 2);
+        passos(sim, 600);
+        if (w.dialogue != null) {
+            mesmoHashNoSave(sim, "et05b_sempaga_conversa");
+            sim.submit(new Command.Advance());
+            for (int i = 0; i < 6 && w.dialogue != null; i++) {
+                sim.step();
+                if (w.dialogue != null) sim.submit(new Command.Advance());
+            }
+        }
+        assertFalse(w.noGrupo(VESSA), "saiu do grupo pela regra de salário");
+        mesmoHashNoSave(sim, "et05b_sempaga_saiu");
+    }
+
+    @Test
+    void et05bNoMeioDaJornadaInterrompidaElaEstaJuntoESalvaComOMesmoHash() throws Exception {
+        // a estrada sorteia emboscada: a primeira semente que interrompe a caminhada deixa o jogador "no meio"
+        for (long semente = 30; semente < 80; semente++) {
+            Simulation sim = vessaNaEstrada(semente, 40);
+            World w = sim.stateWorld();
+            sim.submit(new Command.Travel("brasa_velha", null));
+            List<SimEvent> eventos = sim.step();
+            if (w.journey == null) continue;
+            assertTrue(eventos.stream().anyMatch(e -> e instanceof SimEvent.TravelEnded t && t.interrupted()), eventos.toString());
+            assertTrue(w.noGrupo(VESSA), "segue no grupo no meio da jornada");
+            assertEquals(sim.view().areaId(), w.npcs.get(VESSA).areaId, "na mesma área do jogador");
+            passos(sim, 3);
+            assertTrue(distancia(sim, VESSA) < 3, "perto do jogador: " + distancia(sim, VESSA));
+            mesmoHashNoSave(sim, "et05b_meio");
+            // salvar e carregar no meio devolve o mesmo grupo e a mesma jornada
+            Path arquivo = temp.resolve("et05b_meio_estado" + SaveGame.EXTENSION);
+            SaveGame.write(arquivo, w, "teste");
+            World lido = SaveGame.read(arquivo).world();
+            assertEquals(w.journey, lido.journey);
+            assertEquals(List.of(VESSA), lido.party);
+            return;
+        }
+        org.junit.jupiter.api.Assertions.fail("nenhuma semente interrompeu a caminhada na estrada");
     }
 }
