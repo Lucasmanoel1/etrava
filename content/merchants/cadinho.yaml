@@ -1,0 +1,12 @@
+# O Cadinho de Ilda (R6-14): comida e bebida de Brasa-Velha.
+- id: cadinho
+  npc: ilda
+  cash: 60
+  restockDays: 1
+  stock:
+    - {item: pao, min: 3, max: 10}
+    - {item: sopa, min: 3, max: 8}
+    - {item: queijo, min: 1, max: 4}
+    - {item: cerveja, min: 4, max: 12}
+    - {item: cha_ervas, min: 2, max: 6}
+  buys: [horta, moinho, combustivel]

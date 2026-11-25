@@ -1,0 +1,23 @@
+# Teodoro, o Teo das Contas. R6-14. Vendedor, solene na hora errada. J1. Vende o convite_despedida.
+id: teodoro
+start:
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, goto: despedida}
+  - {goto: banca}
+nodes:
+  banca:
+    text: "Funeral depois de morto é desperdício. O senhor nem vê."
+    choices:
+      - {text: "Quanto custa a despedida?", effects: [{startTrade: patio_teodoro}]}
+      - {text: "Já vendeu muitas?", goto: vendas}
+      - {text: "Passando só."}
+  vendas:
+    text: "Uma. Duas, contando a que eu devo. O resto eu conto quando a viúva for embora."
+    effects: [{learn: {who: player, fact: teo_vende_despedida, certainty: claim}}]
+  despedida:
+    text: "Hoje não vendo. Hoje eu pago a rodada, que é o que um homem de bem faz com a dívida."
+    choices:
+      - {text: "A dívida era sua.", goto: divida}
+      - {text: "Com licença."}
+  divida:
+    text: "Era. Não repita isso na frente de dois homens que eu sei."
+    effects: [{learn: {who: player, fact: teo_deve_a_dois, certainty: claim}}]

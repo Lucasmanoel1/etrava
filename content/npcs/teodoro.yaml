@@ -1,11 +1,15 @@
-# Teodoro, o Teo das Contas (R6, ficha-base da junção; a onda 2/3 completa fala, knows e agenda). R6.md §3.
+# Teodoro, o Teo das Contas. R6-14 (camada B). Vende funerais para gente viva; solene na hora errada.
+# Agenda: banca 1 do pátio de dia; à noite no Cadinho; na noite da despedida (j1_noite_da_despedida) fica na mesa a.
 id: teodoro
 name: Teodoro, o Teo das Contas
 layer: B
 sprite: personagem.teodoro
+dialogue: teodoro
+portrait: retrato.comerciante_posto   # provisório: camada B sem retrato próprio
 faction: brasa_velha
 about: "Vende funerais para gente viva."
 schedule:
+  - {from: "18:00", to: "02:00", do: festejar, at: bv_cadinho/mesa_a, when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}}
   - {from: "08:00", to: "17:00", do: vender, at: brasa_velha/patio_banca_1}
   - {from: "17:00", to: "23:00", do: beber, at: bv_cadinho/mesa_a}
   - {from: "23:00", to: "08:00", do: dormir, at: brasa_velha/casa_6_porta, hidden: true}

@@ -1,0 +1,19 @@
+# As bancas do pátio de Brasa-Velha (R6-14): Quirino (banca 2, os três mapas) e Teo (banca 1, o convite).
+# Só abrem em dia de mercado: hora de feira, depois que o arco j2_mapas levantou a flag j2_dia_de_mercado.
+- id: patio_quirino
+  npc: quirino
+  cash: 20
+  restockDays: 5
+  when: {all: [{flag: j2_dia_de_mercado}, {time: {hourFrom: 8, hourTo: 18}}]}
+  stock:
+    - {item: mapa_quirino_a, min: 1, max: 1}
+    - {item: mapa_quirino_b, min: 1, max: 1}
+    - {item: mapa_quirino_c, min: 1, max: 1}
+
+- id: patio_teodoro
+  npc: teodoro
+  cash: 30
+  restockDays: 5
+  when: {time: {hourFrom: 8, hourTo: 17}}
+  stock:
+    - {item: convite_despedida, min: 1, max: 2}
