@@ -165,10 +165,10 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R6-14 | Ilda, Teodoro, Quirino | feito | etrava-conteudo | junto; retratos emprestados (D-166) |
 | R6-15 | Dalva, Abdon, Silvana | feito | etrava-conteudo | junto; retratos emprestados (D-166) |
 | R6-16 | Tisa, Vicente, Rui, Nonô | feito | etrava-conteudo | junto; retratos emprestados na junção (D-166) |
-| R6-17 | Caravana, entreposto, trabalhos | em andamento | etrava-conteudo | |
-| R6-18 | Pedra-Mansa reage | em andamento | etrava-conteudo | Avel diz "Caldris" (D-166) |
-| R6-19 | Conversas da cidade | em andamento | etrava-conteudo | |
-| R6-20 | Conversas da estrada | em andamento | etrava-conteudo | |
-| R6-21 | Carta do Cap. I | em andamento | etrava-conteudo | |
-| R6-22 | Balanço da estação | em andamento | etrava-conteudo | |
-| R6-23 | Documentos e itens | em andamento | etrava-conteudo | |
+| R6-17 | Caravana, entreposto, trabalhos | feito | etrava-conteudo | |
+| R6-18 | Pedra-Mansa reage | feito | etrava-conteudo | Avel diz "Caldris" (D-166) |
+| R6-19 | Conversas da cidade | feito | etrava-conteudo | |
+| R6-20 | Conversas da estrada | feito | etrava-conteudo | |
+| R6-21 | Carta do Cap. I | feito | etrava-conteudo | |
+| R6-22 | Balanço da estação | feito | etrava-conteudo | |
+| R6-23 | Documentos e itens | feito | etrava-conteudo | |

@@ -33,7 +33,7 @@
   tags: [mapa, quirino]
   weight: 0.02
   value: 0
-  text: "Juro pela minha mãe, que Deus a tenha mas ela não precisa, que o mapa que vou te vender é o verdadeiro. Os outros dois também são meus, mas esses eu não juro. Dois que pagarem, um que ficar contente. — Quirino"
+  text: "Juro pela minha mãe, que descanse em paz mas ela nem precisa, que o mapa que vou te vender é o verdadeiro. Os outros dois também são meus, mas esses eu não juro. Dois que pagarem, um que ficar contente. — Quirino"
   use:
     - {learn: {who: player, fact: quirino_jura_mapa, certainty: read}}
     - {setFlag: leu_bilhete_quirino}
