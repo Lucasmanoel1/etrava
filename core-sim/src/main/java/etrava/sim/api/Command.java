@@ -63,6 +63,9 @@ public sealed interface Command {
     /** Com o comércio aberto: vender uma unidade. */
     record Sell(String itemId) implements Command {}
 
+    /** Com o comércio de um cambista aberto: trocar {@code quantia} da moeda {@code de} pela outra do par. */
+    record Cambiar(String de, int quantia) implements Command {}
+
     /** Com um contêiner aberto: pegar uma unidade. */
     record TakeItem(String itemId) implements Command {}
 

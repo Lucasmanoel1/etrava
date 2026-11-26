@@ -214,7 +214,7 @@ class PedagioTest {
         encerrar(sim);
 
         Simulation pobre = naCancela();
-        pobre.stateWorld().money = 4;
+        pobre.stateWorld().moedas.put("cobre", 4);
         conversar(pobre, COBRADOR);
         assertFalse(pobre.view().dialogue().choices().stream().anyMatch(c -> c.text().equals("Pago.")));
         escolher(pobre, "Hoje não tenho isso.");

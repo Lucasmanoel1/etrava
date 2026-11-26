@@ -6,6 +6,8 @@ import etrava.sim.combat.Combat;
 import etrava.sim.content.AreaDef;
 import etrava.sim.content.ChapterDef;
 import etrava.sim.content.ContentDb;
+import etrava.sim.content.LocationDef;
+import etrava.sim.content.RegionDef;
 import etrava.sim.nav.NavGrid;
 import etrava.sim.nav.Pathfinder.Point;
 import etrava.sim.story.Story;
@@ -46,6 +48,12 @@ public final class TrocaDeArea {
         this.buffered = buffered;
         this.apoio = apoio;
         world.lugares = new Lugares(content, world);
+        world.moedaDaArea = areaId -> {
+            String lugar = world.lugares.daArea(areaId);
+            LocationDef loc = lugar == null ? null : content.locations().get(lugar);
+            RegionDef regiao = loc == null ? null : content.regions().get(loc.region());
+            return regiao == null ? World.MOEDA_PADRAO : regiao.moedaOuPadrao();
+        };
     }
 
     public AreaDef area() { return area; }

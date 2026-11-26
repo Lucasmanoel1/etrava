@@ -64,7 +64,8 @@ public final class Economy {
 
     /** Jogo novo: o que a origem dá ao personagem, e comerciantes e contêineres cheios. */
     public void newGame(OriginDef origin) {
-        world.money = origin.money();
+        world.moedas.clear();
+        world.moedas.put(world.moedaLocal(), origin.money());
         for (ItemDef.Stack s : origin.itemList()) give(s.item(), s.amount());
         for (Map.Entry<String, String> e : origin.equipmentMap().entrySet()) {
             if (content.items().containsKey(e.getValue())) world.equipment.put(e.getKey(), e.getValue());
@@ -421,11 +422,42 @@ public final class Economy {
         if (m == null || item == null) return false;
         MerchantState s = world.merchants.get(m.id());
         int price = buyPrice(m, item);
-        if (s.qty(itemId) <= 0 || world.money < price) return false;
+        if (s.qty(itemId) <= 0 || world.dinheiro() < price) return false;
         s.stock.put(itemId, s.qty(itemId) - 1);
         s.cash += price;
-        world.money -= price;
+        world.somar(-price);
         give(itemId, 1);
+        train(COMMERCE, 0.4);
+        return true;
+    }
+
+    /** O Comércio melhora o câmbio em até este tanto (10 % com a habilidade no máximo). */
+    public static final double CAMBIO_COMERCIO = 0.10;
+    /** O cambista paga só esta fração na volta (ficha para cobre): não há como lucrar indo e voltando. */
+    public static final double CAMBIO_VOLTA = 0.8;
+
+    /**
+     * Quanto sai de uma troca de {@code quantia} da moeda {@code de} no câmbio de {@code m}; 0 se o par
+     * não serve. Cobre para ficha: quantia / taxa, até 10 % melhor com Comércio. A volta paga 80 % disso.
+     */
+    public int cambio(MerchantDef m, String de, int quantia) {
+        MerchantDef.Exchange x = m == null ? null : m.exchange();
+        if (x == null || x.taxa() <= 0 || quantia <= 0) return 0;
+        double bonus = 1 + skill(COMMERCE) / 100 * CAMBIO_COMERCIO;
+        if (x.de().equals(de)) return (int) Math.floor(quantia * bonus / x.taxa());
+        if (x.para().equals(de)) return (int) Math.floor(quantia * x.taxa() * CAMBIO_VOLTA * bonus);
+        return 0;
+    }
+
+    /** Troca dinheiro com o cambista aberto. Falha sem saldo, fora do par ou se a troca não rende nem 1. */
+    public boolean cambiar(String de, int quantia) {
+        MerchantDef m = openMerchant();
+        if (m == null || m.exchange() == null || de == null || quantia <= 0 || world.dinheiro(de) < quantia) return false;
+        int ganho = cambio(m, de, quantia);
+        if (ganho <= 0) return false;
+        String para = m.exchange().de().equals(de) ? m.exchange().para() : m.exchange().de();
+        world.somar(de, -quantia);
+        world.somar(para, ganho);
         train(COMMERCE, 0.4);
         return true;
     }
@@ -441,7 +473,7 @@ public final class Economy {
         removeOne(itemId);
         s.cash -= price;
         s.stock.merge(itemId, 1, Integer::sum);
-        world.money += price;
+        world.somar(price);
         train(COMMERCE, 0.4);
         return true;
     }
@@ -494,7 +526,7 @@ public final class Economy {
             ItemDef item = content.items().get(e.item());
             if (item == null || s.qty(e.item()) <= 0) continue;
             int price = buyPrice(m, item);
-            offers.add(new TradeView.Offer(item.id(), item.displayName(), s.qty(e.item()), price, world.money >= price));
+            offers.add(new TradeView.Offer(item.id(), item.displayName(), s.qty(e.item()), price, world.dinheiro() >= price));
         }
         for (Map.Entry<String, Integer> e : world.inventory.entrySet()) {
             ItemDef item = content.items().get(e.getKey());
@@ -537,7 +569,7 @@ public final class Economy {
         double fraction = Math.max(0, Math.min(1, hoursWorked / job.hours()));
         double skillBonus = job.paySkill() == null ? 0 : skill(job.paySkill()) / 100 * PAY_SKILL_BONUS;
         int pay = (int) Math.round(job.pay() * fraction * (1 + skillBonus) * (hungry ? 0.5 : 1));
-        world.money += pay;
+        world.somar(pay);
         world.jobDay.put(job.id(), world.clock.day());
         for (Map.Entry<String, Double> t : job.trainMap().entrySet()) train(t.getKey(), t.getValue() * hoursWorked);
         if (fraction >= 0.99) story.applyAll(job.finishEffects(), job.giver(), "npc:" + job.giver(), events);

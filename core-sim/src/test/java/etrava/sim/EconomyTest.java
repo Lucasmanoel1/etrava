@@ -191,7 +191,7 @@ class EconomyTest {
         assertEquals(dinheiro, sim.view().money());
         assertTrue(sim.tradeView().wants().stream().noneMatch(o -> o.item().equals("martelo")));
         // sem dinheiro, não compra
-        sim.stateWorld().money = 0;
+        sim.stateWorld().moedas.put("cobre", 0);
         step(sim, new Command.Buy("queijo"));
         assertEquals(0, sim.view().inventory().getOrDefault("queijo", 0));
         assertTrue(sim.tradeView().offers().stream().noneMatch(TradeView.Offer::possible));

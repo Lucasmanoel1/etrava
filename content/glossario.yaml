@@ -77,3 +77,7 @@ pessoas:
   - {nome: Torek Vann, tipo: nome inteiro de Torek, só em Brasa-Velha (presença de B1), fonte: lore}
   - {nome: Teo das Contas, tipo: apelido de Teodoro, fonte: NARRATIVA (provisório)}
   - {nome: Ramil, tipo: só o primeiro nome, dito por quem não gosta dele (B3), fonte: lore}
+
+moedas:
+  - {nome: moeda, tipo: o cobre, moeda de Pedra-Mansa e das Terras de Ferrugem (id cobre), fonte: F1-03 (provisório)}
+  - {nome: ficha, tipo: a moeda de Caldris (id ficha), fonte: F1-03 (provisório)}

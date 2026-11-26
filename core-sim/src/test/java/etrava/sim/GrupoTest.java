@@ -388,7 +388,7 @@ class GrupoTest {
     void et05aSegueTresAreasEPagaDoisDiasEVaiEmboraNoTerceiroSemPagar() throws Exception {
         Simulation sim = comC();
         World w = sim.stateWorld();
-        w.money = 4; // paga 2 dias de 2 moedas
+        w.moedas.put("cobre", 4); // paga 2 dias de 2 moedas
         // 1. segue por três áreas
         for (String area : List.of("taverna", "vila", "oficina")) {
             sim.submit(new Command.EnterArea(area, null));
@@ -399,11 +399,11 @@ class GrupoTest {
         // 2. é paga 2 dias
         int dia0 = w.clock.day();
         ateODia(sim, dia0 + 1);
-        assertEquals(2, w.money);
+        assertEquals(2, w.dinheiro());
         assertEquals(0, w.diasSemPagar.getOrDefault(C, 0));
         mesmoHashNoSave(sim, "et05a_dia1");
         ateODia(sim, dia0 + 2);
-        assertEquals(0, w.money);
+        assertEquals(0, w.dinheiro());
         assertEquals(0.0, w.var(C + "_dias_sem_pagar"));
         mesmoHashNoSave(sim, "et05a_dia2");
         // 3. fica sem pagar: com 1 e 2 dias ela segue (maxUnpaidDays = 2)
@@ -517,7 +517,7 @@ class GrupoTest {
     /** A Vessa de verdade (content/ real, sem a cópia de teste), no grupo, com o jogador na estrada e dinheiro. */
     private static Simulation vessaNaEstrada(long semente, int moedas) throws Exception {
         Simulation sim = Simulation.newGame(real, semente, "estrada", Simulation.PACE_NORMAL);
-        sim.stateWorld().money = moedas;
+        sim.stateWorld().moedas.put("cobre", moedas);
         sim.applyNow(List.of(new Effect.Learn("player", "brasa_velha_funde_cobre", null, "heard"),
                 efeito("{party: {add: " + VESSA + "}}")));
         sim.step();
@@ -553,7 +553,7 @@ class GrupoTest {
         juntoNaChegada(sim, "brasa_velha");
         int dias = w.clock.day() - dia0;
         assertTrue(dias >= 0);
-        assertEquals(40 - 2 * dias, w.money, "salário cobrado pelos dias de estrada (" + dias + ")");
+        assertEquals(40 - 2 * dias, w.dinheiro(), "salário cobrado pelos dias de estrada (" + dias + ")");
         assertEquals(0, w.diasSemPagar.getOrDefault(VESSA, 0));
         mesmoHashNoSave(sim, "et05b_pe_depois");
     }
@@ -565,14 +565,14 @@ class GrupoTest {
         long tph = w.clock.ticksPerHour(), tpd = w.clock.ticksPerDay();
         ateOTick(sim, 2 * tpd + 5 * tph); // dia 3, 05:00: a caravana sai às 06:00
         assertEquals("estrada", sim.view().areaId());
-        int dia0 = w.clock.day(), moedas0 = w.money;
+        int dia0 = w.clock.day(), moedas0 = w.dinheiro();
         mesmoHashNoSave(sim, "et05b_car_antes");
         sim.submit(new Command.Travel("brasa_velha", Viagem.CARAVANA + "caravana_sal"));
         List<SimEvent> eventos = sim.step();
         assertTrue(eventos.stream().noneMatch(e -> e instanceof SimEvent.Refused), eventos.toString());
         juntoNaChegada(sim, "brasa_velha");
         int dias = w.clock.day() - dia0;
-        assertEquals(moedas0 - 6 - 2 * dias, w.money, "passagem (6) e salário de " + dias + " dia(s)");
+        assertEquals(moedas0 - 6 - 2 * dias, w.dinheiro(), "passagem (6) e salário de " + dias + " dia(s)");
         mesmoHashNoSave(sim, "et05b_car_depois");
     }
 
@@ -583,7 +583,7 @@ class GrupoTest {
         long tph = w.clock.ticksPerHour(), tpd = w.clock.ticksPerDay();
         ateOTick(sim, 2 * tpd + 5 * tph);
         w.hunger = 0;
-        int dia0 = w.clock.day(), moedas0 = w.money;
+        int dia0 = w.clock.day(), moedas0 = w.dinheiro();
         sim.submit(new Command.Travel("brasa_velha", Viagem.CARAVANA + "caravana_sal:trabalho"));
         List<SimEvent> eventos = sim.step();
         assertTrue(eventos.stream().noneMatch(e -> e instanceof SimEvent.Refused), eventos.toString());
@@ -591,7 +591,7 @@ class GrupoTest {
         juntoNaChegada(sim, "brasa_velha");
         int dias = w.clock.day() - dia0;
         var pago = eventos.stream().filter(e -> e instanceof SimEvent.JobFinished).map(e -> (SimEvent.JobFinished) e).findFirst().get();
-        assertEquals(moedas0 + pago.pay() - 2 * dias, w.money, "sem passagem; pagamento do trabalho menos o salário");
+        assertEquals(moedas0 + pago.pay() - 2 * dias, w.dinheiro(), "sem passagem; pagamento do trabalho menos o salário");
         mesmoHashNoSave(sim, "et05b_trab_depois");
     }
 

@@ -92,7 +92,12 @@ public final class World implements WorldView {
     public final Map<String, Map<String, Double>> priceModsLugar = new TreeMap<>();
 
     // ---- vida do personagem (M5): dinheiro, mochila, corpo, habilidades, fome
-    public int money;
+    /** Dinheiro por moeda (content/world/currencies.yaml): moeda → quantia. Ordem estável. */
+    public final Map<String, Integer> moedas = new TreeMap<>();
+    /** A moeda de quando nada diz outra: a de Pedra-Mansa. */
+    public static final String MOEDA_PADRAO = "cobre";
+    /** Área → moeda da região do lugar da área; ligada pela troca de área. */
+    public java.util.function.Function<String, String> moedaDaArea = a -> MOEDA_PADRAO;
     /** Item → quantidade na mochila (fora o que está equipado). */
     public final Map<String, Integer> inventory = new TreeMap<>();
     /** Encaixe (mainHand, offHand, body, head, accessory) → item. */
@@ -244,7 +249,19 @@ public final class World implements WorldView {
         ActorState n = npcs.get(id);
         return n == null ? null : n.areaId;
     }
-    @Override public int money() { return money; }
+    /** A moeda do lugar em que o jogador está agora. */
+    @Override public String moedaLocal() {
+        String m = moedaDaArea.apply(areaId);
+        return m == null ? MOEDA_PADRAO : m;
+    }
+    /** Dinheiro na moeda do lugar. */
+    public int dinheiro() { return dinheiro(moedaLocal()); }
+    public int dinheiro(String moeda) { return moedas.getOrDefault(moeda, 0); }
+    /** Soma (ou tira, se negativo) dinheiro na moeda do lugar. */
+    public void somar(int delta) { somar(moedaLocal(), delta); }
+    public void somar(String moeda, int delta) { moedas.merge(moeda, delta, Integer::sum); }
+    @Override public int money() { return dinheiro(); }
+    @Override public Map<String, Integer> moedas() { return moedas; }
     @Override public Map<String, Integer> inventory() { return inventory; }
     @Override public Map<String, String> equipment() { return equipment; }
     @Override public Map<String, Double> skills() { return skills; }

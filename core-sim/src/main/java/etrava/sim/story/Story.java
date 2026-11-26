@@ -156,7 +156,7 @@ public final class Story {
             }
             case Condition.Chance ch -> world.fluxos.de("dialogo").chance(ch.probability());
             case Condition.Has h -> (h.item() == null || economy.count(h.item()) >= h.qty())
-                    && (h.money() == null || world.money >= h.money());
+                    && (h.money() == null || world.dinheiro() >= h.money());
             case Condition.Skill sk -> {
                 double value = economy.skill(sk.name());
                 yield (sk.min() == null || value >= sk.min()) && (sk.max() == null || value <= sk.max());
@@ -237,11 +237,11 @@ public final class Story {
                     world.clock.tick() + Math.round(s.hours() * world.clock.ticksPerHour()), s.interrupts(), s.effects());
             case Effect.Give g -> {
                 if (g.item() != null) economy.give(g.item(), g.qty());
-                world.money += Math.max(0, g.money());
+                world.somar(Math.max(0, g.money()));
             }
             case Effect.Take t -> {
                 if (t.item() != null) economy.take(t.item(), t.qty());
-                world.money = Math.max(0, world.money - Math.max(0, t.money()));
+                world.somar(-Math.min(world.dinheiro(), Math.max(0, t.money())));
             }
             case Effect.PriceMod p -> economy.priceMod(p.tag(), p.factor());
             case Effect.Train t -> economy.train(t.skill(), t.amount());

@@ -788,6 +788,17 @@ final class NarrativeValidator {
             else if (!db.locations().containsKey(e.location()))
                 errors.add(areasFile + ": " + where + ": lugar inexistente '" + e.location() + "' (ver world/locations.yaml)");
         }
+        for (etrava.sim.content.RegionDef r : db.regions().values()) {
+            if (!db.currencies().containsKey(r.moedaOuPadrao()))
+                errors.add("world/regions.yaml: região '" + r.id() + "': moeda inexistente '" + r.moedaOuPadrao()
+                        + "' (ver world/currencies.yaml)");
+        }
+        for (etrava.sim.content.MerchantDef m : db.merchants().values()) {
+            etrava.sim.content.MerchantDef.Exchange x = m.exchange();
+            if (x == null) continue;
+            if (!db.currencies().containsKey(x.de()) || !db.currencies().containsKey(x.para()) || x.taxa() <= 0)
+                errors.add("merchants.yaml: comerciante '" + m.id() + "': câmbio com moeda inexistente ou taxa <= 0");
+        }
         for (etrava.sim.content.LocationDef l : db.locations().values()) {
             String where = "lugar '" + l.id() + "'";
             if (l.region() == null || l.region().isBlank())
