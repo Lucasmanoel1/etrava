@@ -368,6 +368,13 @@ public final class SaveGame {
             ObjectNode o = letters.addObject();
             l.forEach(o::put);
         }
+        if (!w.correio.isEmpty()) { // F1-06: só quando há cartas, para o save sem correio ficar idêntico
+            ArrayNode correio = root.putArray("correio");
+            for (Map<String, String> c : w.correio) {
+                ObjectNode o = correio.addObject();
+                c.forEach(o::put);
+            }
+        }
         if (w.journey == null) {
             root.putNull("journey");
         } else {
@@ -564,6 +571,11 @@ public final class SaveGame {
             Map<String, String> l = new java.util.LinkedHashMap<>();
             n.properties().forEach(e -> l.put(e.getKey(), e.getValue().isNull() ? null : e.getValue().asText()));
             w.pendingLetters.add(l);
+        }
+        for (JsonNode n : root.path("correio")) { // F1-06: ausente = vazio
+            Map<String, String> c = new java.util.LinkedHashMap<>();
+            n.properties().forEach(e -> c.put(e.getKey(), e.getValue().asText()));
+            w.correio.add(c);
         }
         JsonNode journey = root.path("journey");
         if (journey.isObject()) {

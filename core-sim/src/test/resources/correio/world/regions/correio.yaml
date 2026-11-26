@@ -1,0 +1,3 @@
+# Regiões só de teste (F1-06)
+- {id: reg_origem_c, name: Origem de teste, civilization: terras_ferrugem, art: ferrugem, map: ilustracao.mapa_regiao}
+- {id: reg_destino_c, name: Destino de teste, civilization: terras_ferrugem, art: ferrugem, map: ilustracao.mapa_regiao}

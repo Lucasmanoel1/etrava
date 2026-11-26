@@ -93,6 +93,7 @@ public final class ContentDb {
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
     private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
     private final Map<String, CaravanDef> caravans = new LinkedHashMap<>();
+    private final Map<String, NewsDef> news = new LinkedHashMap<>();
     private EconomyDef economy = EconomyDef.PADRAO;
     private TravelDef travel = TravelDef.PADRAO;
     private final List<String> problems = new ArrayList<>();
@@ -245,6 +246,7 @@ public final class ContentDb {
         list(contentDir, "world/dangers", new TypeReference<List<DangerDef>>() {}, DangerDef::id, dangers, "perigo");
         list(contentDir, "world/caravans", new TypeReference<List<CaravanDef>>() {}, CaravanDef::id, caravans,
                 "caravana");
+        list(contentDir, "world/news", new TypeReference<List<NewsDef>>() {}, NewsDef::id, news, "correio");
         Path travelFile = contentDir.resolve(TRAVEL_FILE);
         if (Files.exists(travelFile)) {
             try {
@@ -428,6 +430,9 @@ public final class ContentDb {
     public Map<String, RouteDef> routes() { return routes; }
     /** Perigos de estrada (content/world/dangers). */
     public Map<String, DangerDef> dangers() { return dangers; }
+    /** Correio entre regiões (content/world/news.yaml), por {@code de->para}. */
+    public Map<String, NewsDef> news() { return news; }
+
     /** Caravanas (content/world/caravans). */
     public Map<String, CaravanDef> caravans() { return caravans; }
     /** Números da economia de rota (content/economy.yaml); o padrão (k = 0) se o arquivo faltar. */

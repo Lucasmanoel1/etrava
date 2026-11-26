@@ -1,0 +1,16 @@
+- id: zz_noticia_larga
+  layer: V0
+  truth: true
+  spread: wide
+  tags: [teste]
+  versions:
+    - {id: base, text: "Aconteceu uma coisa em Pedra-Mansa."}
+    - {id: torta, text: "Dizem que aconteceu coisa pior em Pedra-Mansa."}
+  interpretations: {zz_faccao_c: torta}
+- id: zz_noticia_local
+  layer: V0
+  truth: true
+  spread: local
+  tags: [teste]
+  versions:
+    - {id: base, text: "Algo miúdo."}

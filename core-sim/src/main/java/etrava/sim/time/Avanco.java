@@ -91,6 +91,7 @@ public final class Avanco {
             grupo.dia(); // R4-06: salário de quem anda com o jogador
             economy.daily(); // reposição dos comerciantes (SPEC 3.2: economia uma vez por dia)
             caravanas.cartasDoDia(buffered); // R3-06: carta sem caravana em 10 dias chega por viajante
+            new etrava.sim.knowledge.Correio(content, world, story).dia(buffered); // F1-06: notícia entre regiões (fluxo correio)
             interrupted |= endChapterIfDue();
             interrupted |= new etrava.sim.story.Balanco(content, world, story).dia(naComarcaDoCap1(), buffered); // R6-02
         }
