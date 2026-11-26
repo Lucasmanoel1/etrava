@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R8 — Polimento e 0.2.0, NA PARADA** (2026-11-26; fim da versão 0.2). Etiqueta `v0.2.0` só depois do ok do diretor.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). Próximo: abrir a 0.3 (escrever `v0.3/PLANO.md` e os cartões, pedir o ok).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 

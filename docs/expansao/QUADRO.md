@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-26. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26, fim da 0.2.0). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-26. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -185,4 +185,4 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R8-06 | Capturas r8 e viagem pelo cliente | feito em parte | orquestrador | 25 cenas; viagem à mão sem console fica para o diretor/playtest |
 | R8-07 | L2 roteiro de playtest | feito | orquestrador | `docs/PLAYTEST.md` |
 | R8-08 | 0.2.0, distWin, L3 | feito | orquestrador | zip 163 MB; abre sem Java em ~6 s |
-| R8-09 | Junção e parada | na parada | orquestrador | etiqueta `v0.2.0` só com o ok do diretor |
+| R8-09 | Junção e parada | feito | orquestrador | aprovado (D-172); ET-13 de 3 h retirado |
