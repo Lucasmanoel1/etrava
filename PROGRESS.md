@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta no papel** (D-173): `docs/expansao/v0.3/PLANO.md` à espera do ok do diretor; depois, F0-02 (saves do esquema 8) e F0-03 (prancha de Caldris, portão DD-32).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). **Marco atual: F1 — Origens no motor** (`docs/expansao/v0.3/F1.md`); a prancha vai junto na parada do F1.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 

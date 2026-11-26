@@ -186,3 +186,19 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R8-07 | L2 roteiro de playtest | feito | orquestrador | `docs/PLAYTEST.md` |
 | R8-08 | 0.2.0, distWin, L3 | feito | orquestrador | zip 163 MB; abre sem Java em ~6 s |
 | R8-09 | Junção e parada | feito | orquestrador | aprovado (D-172); ET-13 de 3 h retirado |
+
+### Versão 0.3 (Fase F)
+
+| Cartão | Título | Estado | Agente | Observação |
+|---|---|---|---|---|
+| F0-01 | Decisões do diretor da 0.3 | feito | orquestrador | D-173 (delegadas, padrão) |
+| F0-02 | Saves de exemplo do esquema 8 | feito | orquestrador | dia 3, 15 e 25 fora (sem Vessa no grupo: nenhuma política a contrata) |
+| F0-03 | Prancha de estilo de Caldris | feito | orquestrador | D-174; 120 créditos; 14 cores propostas |
+| F0-04 | Cartões do F1 | feito | orquestrador | `v0.3/F1.md` |
+| F1-01 | Várias origens e o save 9 | em andamento | etrava-codigo | |
+| F1-02 | `standIn` | livre | etrava-codigo | |
+| F1-03 | Duas moedas e câmbio | livre | etrava-codigo | |
+| F1-04 | Fornal provisória e a origem do operário | livre | etrava-mapa | |
+| F1-05 | Tela de novo jogo e a moeda no cliente | livre | etrava-codigo | |
+| F1-06 | O correio entre regiões | livre | etrava-codigo | |
+| F1-07 | Junção e parada | livre | orquestrador | a prancha de Caldris vai junto |
