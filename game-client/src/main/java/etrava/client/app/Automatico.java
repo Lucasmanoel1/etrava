@@ -115,13 +115,21 @@ public final class Automatico {
         /** VT-01: quantas vezes a roda foi conferida depois de fechar um painel, e quantas não deu zoom. */
         private int zoomChecks, zoomFails;
         private boolean closedSomething;
+        /** R8-04: a viagem em curso (lugar de destino) e quantos comandos dela ainda faltam julgar. */
+        private String viagemDestino;
+        private long viagemTick;
+        private int viagemEspera;
+        private int viagensTerminadas, viagensRecusadas;
+        private final java.util.Set<String> areasVistas = new java.util.TreeSet<>(), lugaresVistos = new java.util.TreeSet<>();
 
         void update(float dt) {
             elapsed += dt;
             if (elapsed >= options.bot()) {
                 Runtime rt = Runtime.getRuntime();
-                String result = String.format(Locale.ROOT, "BOT terminou: %d ações em %.0f s, %s, heap %d MB", count, elapsed,
-                        ctx.sim != null ? etrava.client.EtravaGame.crashContext() : "no menu", (rt.totalMemory() - rt.freeMemory()) >> 20)
+                String result = String.format(Locale.ROOT, "BOT terminou: %d ações em %.0f s, %s, heap %d MB; %d viagens terminadas (%d recusadas), %d áreas, %d lugares (%s)",
+                        count, elapsed, ctx.sim != null ? etrava.client.EtravaGame.crashContext() : "no menu",
+                        (rt.totalMemory() - rt.freeMemory()) >> 20, viagensTerminadas, viagensRecusadas, areasVistas.size(),
+                        lugaresVistos.size(), String.join(",", lugaresVistos))
                         + (options.panels() ? String.format(Locale.ROOT, "; VT-01 zoom: %d verificações, %d falhas", zoomChecks,
                                 zoomFails) : "");
                 LOG.info(result);
@@ -133,8 +141,55 @@ public final class Automatico {
             if (wait > 0) return;
             wait = options.panels() ? 0.06f : 0.25f + rnd.nextFloat() * 1.4f;
             count++;
-            if (count % 400 == 0) LOG.info("Bot: {} ações, {} s, {}", count, Math.round(elapsed), etrava.client.EtravaGame.crashContext());
+            if (count % 400 == 0) {
+                System.gc(); // o heap medido é o que sobra depois da coleta: o que sobe sem parar é vazamento
+                Runtime rt = Runtime.getRuntime();
+                LOG.info("Bot: {} ações, {} s, {}, heap {} MB, área {}", count, Math.round(elapsed),
+                        etrava.client.EtravaGame.crashContext(), (rt.totalMemory() - rt.freeMemory()) >> 20,
+                        ctx.sim != null ? ctx.sim.view().areaId() : "-");
+            }
             act();
+        }
+
+        /** R8-04: anota a área e o lugar em que o robô está e julga a viagem que ele mandou, se houve. */
+        private void acompanhar() {
+            var w = ctx.sim.stateWorld();
+            areasVistas.add(w.areaId);
+            String aqui = w.lugares.doJogador();
+            if (aqui != null) lugaresVistos.add(aqui);
+            if (viagemDestino == null || w.journey != null) return; // parada no caminho: o robô decide se segue
+            boolean andou = ctx.sim.view().clock().tick() > viagemTick;
+            if (!andou && ++viagemEspera < 4) return; // o comando ainda não foi processado
+            if (viagemDestino.equals(aqui)) viagensTerminadas++;
+            else {
+                viagensRecusadas++;
+                LOG.info("Bot: a viagem a {} não aconteceu (estava em {}, hora andou: {})", viagemDestino, aqui, andou);
+            }
+            viagemDestino = null;
+        }
+
+        /**
+         * R8-04: ação rara. De um lugar de onde se viaja (ou com a viagem parada no caminho), manda
+         * {@code Command.Travel} a pé para um lugar conhecido ao acaso, como o jogador faz pelo mapa.
+         */
+        private boolean viajar() {
+            var w = ctx.sim.stateWorld();
+            if (w.journey != null) { // a viagem parou no caminho: segue, às vezes
+                if (viagemDestino == null || rnd.nextInt(3) > 0) return false;
+                ctx.sim.submit(new Command.Travel(viagemDestino, etrava.sim.travel.Viagem.A_PE));
+                return true;
+            }
+            var entrada = ctx.content.areaEntry(w.areaId);
+            if (viagemDestino != null || entrada == null || entrada.exitList().stream().noneMatch(e -> e.travel())) return false;
+            String aqui = w.lugares.doJogador();
+            List<String> outros = new ArrayList<>();
+            for (String l : ctx.sim.view().knownLocations()) if (!l.equals(aqui)) outros.add(l);
+            if (outros.isEmpty()) return false;
+            viagemDestino = outros.get(rnd.nextInt(outros.size()));
+            viagemTick = ctx.sim.view().clock().tick();
+            viagemEspera = 0;
+            ctx.sim.submit(new Command.Travel(viagemDestino, etrava.sim.travel.Viagem.A_PE));
+            return true;
         }
 
         /**
@@ -198,6 +253,7 @@ public final class Automatico {
                 panels();
                 return;
             }
+            acompanhar();
             WorldView v = ctx.sim.view();
             if (ctx.menu.isOpen()) {
                 if (rnd.nextInt(4) == 0 && actions.canSave()) actions.save("jogo_3");
@@ -255,6 +311,7 @@ public final class Automatico {
                 return;
             }
             acoes.despausar();
+            if (rnd.nextInt(60) == 0 && viajar()) return; // ET-13: o robô também viaja
             int r = rnd.nextInt(100);
             if (!v.enemies().isEmpty() && r < 45) { // há inimigos: metade do tempo, luta
                 EnemyState e = v.enemies().get(rnd.nextInt(v.enemies().size()));
