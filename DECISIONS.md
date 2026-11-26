@@ -1403,3 +1403,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-26
 - **Decisão:** `docs/expansao/v0.3/PLANO.md` escrito (marcos F0–F8, FT-01 a FT-12, teto de 900 créditos), sem a conferência em três leituras contra o código que a 0.2 teve: cada marco confere o seu pedaço ao abrir (D-172). Por delegação, padrões de `DECISOES-DO-DIRETOR.md` §3: DD-30 a segunda origem é Fornal; DD-31 a 0.3 antes da 0.4; DD-33 o protagonista de cada origem existe como morador comum nas outras; DD-34 níveis de Fornal são áreas ligadas por escada; DD-35 a moeda de Caldris entra aqui. **DD-32 (portão visual de Caldris) fica com o diretor**, depois da prancha do F0-03.
 - **Alternativa descartada:** cartões de F1 a F8 escritos agora — nascem errados antes do portão visual e do F1 (README da expansão).
+
+## D-174 — Portão visual de Caldris (DD-32) aprovado por delegação; F0 fechado
+- **Data:** 2026-11-26
+- **Decisão:** o diretor delegou as decisões da 0.3 ("sobre as decisões você toma"). A prancha `docs/visual/caldris/prancha.png` é aprovada com as condições do fim de `PRANCHA.md` (tijolo menos roxo que a referência; luz de gás nunca laranja; Fundo com 3+ andares ou chaminé viva; ficha de turno de latão no kit humano). 14 cores novas propostas (teto 22), gravadas só no F2. Prancha enxuta: referências e rampas, sem rasterizador isométrico; a prova de silhueta fica para o F2. Dreamina: 120 créditos (0.3: 120 de 900). Saves do esquema 8 gravados (F0-02). Também: o robô pode ser atualizado ao longo do projeto quando for barato (o diretor esclareceu D-172), mas a resistência de horas segue fora.
+- **Alternativa descartada:** prancha isométrica em Python como a do R0-03 (~1.000 linhas de script) — o F2 faz a mesma prova com o kit de verdade.
