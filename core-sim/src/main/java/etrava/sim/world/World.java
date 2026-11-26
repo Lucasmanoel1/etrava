@@ -82,6 +82,8 @@ public final class World implements WorldView {
     public static final String ORIGEM_PADRAO = "pedra_mansa";
     /** Cartas de fim de capítulo ainda não entregues: {@code letterId}, {@code capId}, {@code fromNpc} (pode ser nulo). */
     public final List<Map<String, String>> pendingLetters = new ArrayList<>();
+    /** Correio entre regiões: cartas em trânsito e já entregues ({@code fato, versao, de, para, chegaDia, estado}). */
+    public final List<Map<String, String>> correio = new ArrayList<>();
     /** Viagem em andamento; nulo fora de viagem. */
     public Journey journey;
     /** NPC → conjunto de agenda ativo; ausente = o conjunto inicial do NPC. */

@@ -1,0 +1,4 @@
+# Correio entre regiões (ARQUITETURA §7.4). Lista de {from, to, days: [min, max], carriers: [npc...], spread: wide}.
+# Vazia por enquanto: a região "caldris" (Fornal) ainda não existe. Quando existir, a linha será:
+#   - {from: ferrugem_interior, to: caldris, days: [9, 14], carriers: [portador_de_caldris], spread: wide}
+[]

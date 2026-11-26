@@ -1,0 +1,1 @@
+- {from: reg_origem_c, to: reg_destino_c, days: [3, 6], carriers: [zz_portador_c], spread: wide}

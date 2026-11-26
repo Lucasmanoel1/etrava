@@ -1,0 +1,2 @@
+- {id: lugar_origem_c, name: Origem de teste, region: reg_origem_c, mapPos: [0.2, 0.2], known: start}
+- {id: lugar_destino_c, name: Destino de teste, region: reg_destino_c, mapPos: [0.8, 0.8], known: start}
