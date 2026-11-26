@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). Próximo: abrir a 0.3 (escrever `v0.3/PLANO.md` e os cartões, pedir o ok).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta no papel** (D-173): `docs/expansao/v0.3/PLANO.md` à espera do ok do diretor; depois, F0-02 (saves do esquema 8) e F0-03 (prancha de Caldris, portão DD-32).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 

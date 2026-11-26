@@ -1398,3 +1398,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-26
 - **Decisão:** o diretor respondeu "continue" à parada do R8: R8 e D-171 aprovados, etiqueta `v0.2.0`. A rodada de 3 h do robô (ET-13) **sai** da 0.2 sem ser refeita: o diretor não quer gastar agora com robô que joga nem com sessões longas de verificação ("talvez no futuro, quando o jogo estiver finalizado"). O `gradlew verificar` existente continua como portão; o robô fica como está, sem ampliações. Nos planos das próximas versões, critérios desse tipo vão para a 1.0.
 - **Alternativa descartada:** refazer a rodada de 3 h antes de fechar (a de 10 min passou e a de 15 min não mostrou subida de memória).
+
+## D-173 — 0.3 aberta: plano enxuto e decisões do diretor pelo padrão
+- **Data:** 2026-11-26
+- **Decisão:** `docs/expansao/v0.3/PLANO.md` escrito (marcos F0–F8, FT-01 a FT-12, teto de 900 créditos), sem a conferência em três leituras contra o código que a 0.2 teve: cada marco confere o seu pedaço ao abrir (D-172). Por delegação, padrões de `DECISOES-DO-DIRETOR.md` §3: DD-30 a segunda origem é Fornal; DD-31 a 0.3 antes da 0.4; DD-33 o protagonista de cada origem existe como morador comum nas outras; DD-34 níveis de Fornal são áreas ligadas por escada; DD-35 a moeda de Caldris entra aqui. **DD-32 (portão visual de Caldris) fica com o diretor**, depois da prancha do F0-03.
+- **Alternativa descartada:** cartões de F1 a F8 escritos agora — nascem errados antes do portão visual e do F1 (README da expansão).
