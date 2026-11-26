@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-25. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-26. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26, fim da 0.2.0). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -177,12 +177,12 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | R7-03 | ET-05b: companheira na viagem | feito | etrava-codigo | |
 | R7-04 | O acampamento do vau | feito | etrava-conteudo | |
 | R7-05 | Junção, ET-10 e parada | feito | orquestrador | `v0_acampamento`, ausência primeiro, carta legível, caravana 22 h (D-169) |
-| R8-01 | Retratos dos 14 emprestados | em andamento | etrava-arte | |
-| R8-02 | As estacas no vau | em andamento | etrava-mapa | |
-| R8-03 | O cão de guarda | em andamento | etrava-arte | |
-| R8-04 | ET-13: o robô viaja, resistência | em andamento | etrava-codigo | |
-| R8-05 | ET-12 desempenho | a fazer | orquestrador | |
-| R8-06 | Capturas r8 e viagem pelo cliente | a fazer | orquestrador | |
-| R8-07 | L2 roteiro de playtest | a fazer | orquestrador | |
-| R8-08 | 0.2.0, distWin, L3 | a fazer | orquestrador | |
-| R8-09 | Junção e parada | a fazer | orquestrador | |
+| R8-01 | Retratos dos 14 emprestados | feito | etrava-arte + orquestrador | 14 na 1ª tentativa, 420 créditos; o agente parou antes do import; import, prancha e testes na junção |
+| R8-02 | As estacas no vau | feito | etrava-mapa | 4 estacas, `bv_estacas_vau` |
+| R8-03 | O cão de guarda | feito | etrava-arte | coleira com argola no rig do lobo |
+| R8-04 | ET-13: o robô viaja, resistência | feito | etrava-codigo + orquestrador | código do agente; aceitação de 10 min rodada na junção (3 viagens, 5 lugares) |
+| R8-05 | ET-12 desempenho | feito | orquestrador | pior cena vila à noite 385/252 FPS; quadro de troca ≤ 183 ms |
+| R8-06 | Capturas r8 e viagem pelo cliente | feito em parte | orquestrador | 25 cenas; viagem à mão sem console fica para o diretor/playtest |
+| R8-07 | L2 roteiro de playtest | feito | orquestrador | `docs/PLAYTEST.md` |
+| R8-08 | 0.2.0, distWin, L3 | feito | orquestrador | zip 163 MB; abre sem Java em ~6 s |
+| R8-09 | Junção e parada | na parada | orquestrador | etiqueta `v0.2.0` só com o ok do diretor |

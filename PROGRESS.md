@@ -1,12 +1,37 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-25
+Última atualização: 2026-11-26
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **R8 — Polimento e 0.2.0, ABERTO** (2026-11-25; R7 aprovado, D-170). Cartões em `docs/expansao/v0.2/R8.md`; onda 1 (R8-01 a R8-04) com os agentes.
+- **Marco atual:** **R8 — Polimento e 0.2.0, NA PARADA** (2026-11-26; fim da versão 0.2). Etiqueta `v0.2.0` só depois do ok do diretor.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do R8 (polimento e 0.2.0) — fim da versão
+**Feito (R8-01 a R8-09):**
+- **Retratos próprios** para os 14 que usavam retrato emprestado (Ilda, Teodoro, Quirino, Dalva, Abdon, Silvana, Tisa, Vicente, Rui, Nono, caravaneira, carroceiro, os dois guardas). Todos na primeira tentativa: **420 créditos** (total da 0.2: 900 de 1.200). Prancha: `docs/capturas/r8/retratos_r8.png`.
+- **Estacas no vau** quando a notícia da ferrovia (F2) sai; **cão de guarda** com folha própria (`docs/capturas/r8/cao.png`).
+- **O robô viaja** (1 ação em 60, a pé, sem console) e registra o heap depois do GC; tarefa `gradlew :game-client:resistencia`.
+- **Versão 0.2.0**, `Etrava-0.2.0-win.zip` (163 MB), `docs/PLAYTEST.md` (roteiro para 3 a 5 pessoas).
+- No log, a linha `ÁREA a -> b: quadro da troca N ms`; no console, `viajar LUGAR seguir` (segue nas paradas, para capturas).
+
+**Testes:**
+- `gradlew verificar` verde em 12 min 51 s (fumaça 16 áreas × 3 sementes + viagem; VT-01 442/0; VT-03 144/0; AT-16). `ReferenciaTest` passa **sem regenerar**. `validateContent` 0 aviso.
+- **ET-12** (1920 × 1080, RX 6650 XT; média / 1 % pior / chamadas): vila de dia 571 / 373 / 35; vila à noite 385 / 252 / 37; Brasa-Velha de dia 1.543 / 486 / 30; à noite zoom 1 1.085 / 250 / 37; de longe à noite 929 / 537 / 48; vau de dia 966 / 245 / 25; Cadinho à noite 2.542 / 1.134 / 43. Troca de área: quadro de 15 a 71 ms (183 ms na primeira, JIT frio); chegada da viagem a Brasa-Velha 18 ms no quadro, ~1,5 s do comando à área desenhada (viagem a vel. 6). Atlas igual ao do R5: 266 sprites, 7 páginas indexadas de 8192² + 1 RGBA, 24 MB em cache.
+- **ET-13** (robô, 3 h, semente 101): **incompleto**: a rodada foi interrompida aos ~15 min pelo Claude Code, por memória baixa no sistema (não pelo jogo). Até ali: 0 ERROR, heap depois do GC 21 MB (6 min) → 20 MB (13 min). A rodada de 10 min do R8-04 passou (3 viagens, 5 lugares). **Rodar de novo** com a máquina livre: `gradlew :game-client:resistencia` (3 h).
+- **L3:** zip aberto numa pasta limpa, `Etrava.exe` com `PATH` sem Java e sem `JAVA_HOME`: abre com o Java 21 embutido, menu em ~6 s.
+
+**Como ver:**
+- Capturas: `docs/capturas/r8/parada/` (`contato.png` tem as 25: Brasa-Velha em 3 pontos de dia e à noite, os 5 interiores, os trechos, o vau com e sem estacas, mapa, viagem no meio, chegada, volta, Ilda e Dalva em conversa, o cão). Regerar: `gradlew :game-client:captures -Proteiro=r8 -Psaida=docs/capturas/r8/parada`.
+- O jogo pelo zip: `game-client/build/package/Etrava-0.2.0-win.zip`. No IntelliJ: `gradlew run` como sempre.
+
+**Falta / a decidir:**
+1. **A viagem inteira à mão, sem console** (R8-06): eu não tenho como jogar com mouse; o robô viaja pelo mesmo comando da tela de viagem, mas ninguém fez o caminho do menu ao Cadinho e de volta clicando. Peço que você faça uma vez antes de mandar o zip, ou que entre no playtest.
+2. **A sessão humana de 3 h** e máquina fraca/sem Java de outra pessoa: no playtest (`docs/PLAYTEST.md`).
+3. **ET-13 de 3 h** do robô: rodar de novo (acima).
+4. **Aprovar D-171** (retratos aceitos como saíram; robô pode sortear Pedra-Mansa e é recusado; `viajar … seguir`).
+5. **Etiqueta `v0.2.0`** e mandar o zip para o playtest.
 
 ## Parada do R7 (integração e ritmo)
 **Feito (R7-01 a R7-05):**
