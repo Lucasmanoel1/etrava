@@ -5,7 +5,7 @@ layer: B
 sprite: personagem.silvana
 faction: brasa_velha
 dialogue: silvana
-portrait: retrato.juna_calder   # provisório: sem retrato próprio ainda; trocar quando houver
+portrait: retrato.silvana
 opinion: 0
 knows: [tres_mestres_decidem, no_sete_nao_se_cava]
 about: "Uma dos três mestres dos fornos. Lembra quem morreu no forno."

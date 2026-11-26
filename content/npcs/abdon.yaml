@@ -5,7 +5,7 @@ layer: B
 sprite: personagem.abdon
 faction: brasa_velha
 dialogue: abdon
-portrait: retrato.juna_calder   # provisório: sem retrato próprio ainda; trocar quando houver
+portrait: retrato.abdon
 opinion: 0
 knows: [sal_mais_barato_com_a_rota]
 about: "Um dos três mestres dos fornos. Fala de dinheiro."

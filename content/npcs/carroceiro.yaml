@@ -3,7 +3,7 @@ id: carroceiro
 name: O carroceiro
 layer: C
 sprite: personagem.carroceiro
-portrait: retrato.tobias   # provisório (D-166): sem retrato próprio até o cartão de retratos
+portrait: retrato.carroceiro
 dialogue: carroceiro
 faction: cantoes
 opinion: 0

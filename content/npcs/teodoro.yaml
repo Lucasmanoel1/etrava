@@ -5,7 +5,7 @@ name: Teodoro, o Teo das Contas
 layer: B
 sprite: personagem.teodoro
 dialogue: teodoro
-portrait: retrato.comerciante_posto   # provisório: camada B sem retrato próprio
+portrait: retrato.teodoro
 faction: brasa_velha
 about: "Vende funerais para gente viva."
 schedule:
