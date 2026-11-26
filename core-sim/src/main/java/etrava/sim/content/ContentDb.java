@@ -89,6 +89,7 @@ public final class ContentDb {
     private OriginDef origin = OriginDef.EMPTY;
     private final Map<String, OriginDef> origins = new LinkedHashMap<>();
     private final Map<String, RegionDef> regions = new LinkedHashMap<>();
+    private final Map<String, CurrencyDef> currencies = new LinkedHashMap<>();
     private final Map<String, LocationDef> locations = new LinkedHashMap<>();
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
     private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
@@ -239,6 +240,7 @@ public final class ContentDb {
 
     /** Regiões, lugares, rotas, perigos e números da viagem (content/world/). Arquivo ausente = lista vazia. */
     private void loadMap(Path contentDir) {
+        list(contentDir, "world/currencies", new TypeReference<List<CurrencyDef>>() {}, CurrencyDef::id, currencies, "moeda");
         list(contentDir, "world/regions", new TypeReference<List<RegionDef>>() {}, RegionDef::id, regions, "região");
         list(contentDir, "world/locations", new TypeReference<List<LocationDef>>() {}, LocationDef::id, locations,
                 "lugar");
@@ -424,6 +426,9 @@ public final class ContentDb {
     public Map<String, EncounterDef> encounters() { return encounters; }
     /** Regiões do mundo (content/world/regions). */
     public Map<String, RegionDef> regions() { return regions; }
+
+    /** Moedas do mundo (content/world/currencies). */
+    public Map<String, CurrencyDef> currencies() { return currencies; }
     /** Lugares nomeados (content/world/locations). */
     public Map<String, LocationDef> locations() { return locations; }
     /** Rotas de viagem (content/world/routes). */

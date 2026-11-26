@@ -290,7 +290,7 @@ class CaravanaTest {
     /** Partida nova no cais de origem, com dinheiro, às 05:00 do dia 2 (a caravana sai às 06:00). */
     private static Simulation noCais(long semente) {
         Simulation sim = Simulation.newGame(mundo, semente, "cj_a_area", Simulation.PACE_NORMAL);
-        sim.stateWorld().money = 20;
+        sim.stateWorld().moedas.put("cobre", 20);
         long tpd = sim.stateWorld().clock.ticksPerDay(), tph = sim.stateWorld().clock.ticksPerHour();
         ate(sim, tpd + 5 * tph);
         sim.stateWorld().hunger = 0; // com fome o trabalho rende metade
@@ -313,7 +313,7 @@ class CaravanaTest {
         long tph = sim.stateWorld().clock.ticksPerHour();
         long antes = sim.stateWorld().clock.tick();
         List<SimEvent> ida = ir(sim, "cj_b", Viagem.CARAVANA + CJ);
-        assertEquals(16, sim.stateWorld().money, "a passagem (4) é cobrada na partida");
+        assertEquals(16, sim.stateWorld().dinheiro(), "a passagem (4) é cobrada na partida");
         assertEquals("cj_b_area", sim.view().areaId());
         assertNull(sim.stateWorld().journey);
         assertEquals(antes + 5 * tph, sim.stateWorld().clock.tick(), "1 h de espera + 4 h de rota, a hora de chegada da caravana");
@@ -327,7 +327,7 @@ class CaravanaTest {
         ate(sim, sim.stateWorld().caravans.get(CJ).saiNoTick - tph); // 1 h antes de sair (ainda parada)
         assertEquals(CaravanState.PARADA, sim.stateWorld().caravans.get(CJ).fase);
         List<SimEvent> volta = ir(sim, "cj_a", Viagem.CARAVANA + CJ);
-        assertEquals(12, sim.stateWorld().money);
+        assertEquals(12, sim.stateWorld().dinheiro());
         assertEquals("cj_a_area", sim.view().areaId());
         assertEquals(List.of(new SimEvent.TravelEnded("cj_a", false)), doTipo(volta, SimEvent.TravelEnded.class));
         assertEquals("cj_a", sim.stateWorld().caravans.get(CJ).lugar);
@@ -340,7 +340,7 @@ class CaravanaTest {
         long tph = sim.stateWorld().clock.ticksPerHour();
         long antes = sim.stateWorld().clock.tick();
         List<SimEvent> ida = ir(sim, "cj_b", Viagem.CARAVANA + CJ + ":trabalho");
-        assertEquals(24, sim.stateWorld().money, "não paga a passagem e recebe o pagamento (4) do trabalho");
+        assertEquals(24, sim.stateWorld().dinheiro(), "não paga a passagem e recebe o pagamento (4) do trabalho");
         assertEquals("cj_b_area", sim.view().areaId());
         List<SimEvent.JobFinished> pagos = doTipo(ida, SimEvent.JobFinished.class);
         assertEquals(1, pagos.size());
@@ -354,23 +354,23 @@ class CaravanaTest {
     @Test
     void semDinheiroTrabalhaAPassagemEPagandoSemDinheiroERecusado() {
         Simulation sim = noCais(23);
-        sim.stateWorld().money = 1;
+        sim.stateWorld().moedas.put("cobre", 1);
         ir(sim, "cj_b", Viagem.CARAVANA + CJ); // sem dinheiro, com trabalho: vai trabalhando
-        assertEquals(5, sim.stateWorld().money);
+        assertEquals(5, sim.stateWorld().dinheiro());
         assertEquals("cj_b_area", sim.view().areaId());
     }
 
     @Test
     void recusaQuandoACaravanaNaoEstaOuSaiEmMaisDeUmaHora() {
         Simulation sim = Simulation.newGame(mundo, 24, "cj_a_area", Simulation.PACE_NORMAL);
-        sim.stateWorld().money = 20;
+        sim.stateWorld().moedas.put("cobre", 20);
         long tpd = sim.stateWorld().clock.ticksPerDay(), tph = sim.stateWorld().clock.ticksPerHour();
         List<SimEvent> cedo = ir(sim, "cj_b", Viagem.CARAVANA + CJ); // dia 1: nem existe ainda
         assertEquals(List.of(new SimEvent.Refused("viagem.caravana_nao_esta")), doTipo(cedo, SimEvent.Refused.class));
         ate(sim, tpd + 3 * tph); // 3 h antes de sair
         List<SimEvent> longe = ir(sim, "cj_b", Viagem.CARAVANA + CJ);
         assertEquals(List.of(new SimEvent.Refused("viagem.caravana_nao_esta")), doTipo(longe, SimEvent.Refused.class));
-        assertEquals(20, sim.stateWorld().money);
+        assertEquals(20, sim.stateWorld().dinheiro());
         assertEquals("cj_a_area", sim.view().areaId());
         assertEquals(tpd + 3 * tph, sim.stateWorld().clock.tick(), 1, "recusar não gasta tempo (só o tique do passo)");
         List<SimEvent> desconhecida = ir(sim, "cj_b", Viagem.CARAVANA + "nao_existe");

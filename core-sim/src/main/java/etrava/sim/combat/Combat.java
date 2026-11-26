@@ -426,8 +426,8 @@ public final class Combat {
 
     /** Leva {@link #ROB_FRACTION} do dinheiro (ao menos 1, se houver). Devolve quanto. */
     public int robMoney() {
-        int lost = world.money <= 0 ? 0 : Math.max(1, (int) Math.round(world.money * ROB_FRACTION));
-        world.money -= lost;
+        int lost = world.dinheiro() <= 0 ? 0 : Math.max(1, (int) Math.round(world.dinheiro() * ROB_FRACTION));
+        world.somar(-lost);
         return lost;
     }
 
@@ -602,7 +602,7 @@ public final class Combat {
             economy.give(s.item(), s.amount());
             for (int i = 0; i < s.amount(); i++) items.add(s.item());
         }
-        world.money += d.money();
+        world.somar(d.money());
         if (!items.isEmpty() || d.money() > 0) events.add(new SimEvent.Looted(e.id, items, d.money()));
     }
 

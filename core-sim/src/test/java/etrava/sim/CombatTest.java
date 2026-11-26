@@ -698,7 +698,7 @@ class CombatTest {
         Simulation sim = Simulation.newGame(mundoComAliada(), 5, ROAD);
         sim.applyNow(List.of(new Effect.Party(ALIADA, true)));
         for (int i = 0; i < 5; i++) sim.step();
-        sim.stateWorld().money = 50;
+        sim.stateWorld().moedas.put("cobre", 50);
         encounter(sim, "saqueadores_estrada");
         EnemyState inimigo = first(sim);
         besides(sim, inimigo, 0.8);

@@ -69,8 +69,8 @@ public final class Grupo {
         for (String id : new ArrayList<>(world.party)) {
             NpcDef.Companion c = companheira(id);
             if (c == null || c.wage() == null) continue;
-            if (world.money >= c.wage().perDay()) {
-                world.money -= c.wage().perDay();
+            if (world.dinheiro() >= c.wage().perDay()) {
+                world.somar(-c.wage().perDay());
                 world.diasSemPagar.remove(id);
             } else {
                 world.diasSemPagar.merge(id, 1, Integer::sum);

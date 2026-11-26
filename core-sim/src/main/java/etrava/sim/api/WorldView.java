@@ -50,7 +50,12 @@ public interface WorldView {
     String npcStatus(String id);
     /** Área em que o NPC está agora; null se não existir. */
     String npcArea(String id);
+    /** Dinheiro na moeda do lugar em que o jogador está (o acessor de sempre). */
     int money();
+    /** A moeda do lugar em que o jogador está (id de currencies.yaml). */
+    String moedaLocal();
+    /** Dinheiro por moeda: id → quantia. */
+    java.util.Map<String, Integer> moedas();
     /** Mochila: item → quantidade (sem o que está equipado). */
     java.util.Map<String, Integer> inventory();
     /** Encaixe → item equipado. */

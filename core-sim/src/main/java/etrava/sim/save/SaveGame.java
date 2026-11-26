@@ -404,7 +404,9 @@ public final class SaveGame {
         }
 
         ObjectNode life = root.putObject("life");
-        life.put("money", w.money).put("hunger", w.hunger).put("pendingContainer", w.pendingContainer);
+        life.put("hunger", w.hunger).put("pendingContainer", w.pendingContainer);
+        ObjectNode moedas = life.putObject("moedas");
+        w.moedas.forEach(moedas::put);
         ObjectNode inventory = life.putObject("inventory");
         w.inventory.forEach(inventory::put);
         ObjectNode equipment = life.putObject("equipment");
@@ -602,7 +604,8 @@ public final class SaveGame {
         });
 
         JsonNode life = root.path("life");
-        w.money = life.path("money").asInt();
+        if (life.has("moedas")) life.path("moedas").properties().forEach(e -> w.moedas.put(e.getKey(), e.getValue().asInt()));
+        else w.moedas.put(World.MOEDA_PADRAO, life.path("money").asInt()); // save antigo: o int é em cobre
         w.hunger = life.path("hunger").asDouble();
         w.pendingContainer = text(life, "pendingContainer");
         life.path("inventory").properties().forEach(e -> w.inventory.put(e.getKey(), e.getValue().asInt()));

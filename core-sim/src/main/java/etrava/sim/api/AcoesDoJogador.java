@@ -44,7 +44,7 @@ final class AcoesDoJogador {
         boolean talking = world.dialogue != null, trading = world.trade != null;
         boolean talkCommand = c instanceof Command.Choose || c instanceof Command.Advance
                 || c instanceof Command.LeaveDialogue || c instanceof Command.AskAbout;
-        boolean tradeCommand = c instanceof Command.Buy || c instanceof Command.Sell || c instanceof Command.TakeItem
+        boolean tradeCommand = c instanceof Command.Buy || c instanceof Command.Sell || c instanceof Command.Cambiar || c instanceof Command.TakeItem
                 || c instanceof Command.CloseTrade;
         // valem a qualquer hora, até com o jogo parado: caderno e mochila
         boolean anytime = c instanceof Command.MarkFact || c instanceof Command.UseItem || c instanceof Command.Equip
@@ -167,6 +167,7 @@ final class AcoesDoJogador {
             case Command.OpenTrade o -> economy.openTrade(o.merchantId(), events);
             case Command.Buy b -> economy.buy(b.itemId());
             case Command.Sell s -> economy.sell(s.itemId());
+            case Command.Cambiar c2 -> economy.cambiar(c2.de(), c2.quantia());
             case Command.TakeItem t -> economy.takeFromContainer(t.itemId(), events);
             case Command.CloseTrade x -> economy.closeTrade(events);
             case Command.OpenContainer o -> {

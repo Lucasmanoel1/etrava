@@ -267,23 +267,24 @@ public final class Viagem {
         JobDef job = def.join().job() == null ? null : content.jobs().get(def.join().job());
         boolean temTrabalho = job != null && job.porTrecho() && job.wellFormed();
         int tarifa = def.join().fare();
-        if (!trabalhando && world.money < tarifa && temTrabalho) trabalhando = true; // sem dinheiro: trabalha a passagem
+        if (!trabalhando && world.dinheiro() < tarifa && temTrabalho) trabalhando = true; // sem dinheiro: trabalha a passagem
         if (trabalhando && !temTrabalho) {
             events.add(new SimEvent.Refused("viagem.caravana_sem_trabalho"));
             return false;
         }
-        if (!trabalhando && world.money < tarifa) {
+        if (!trabalhando && world.dinheiro() < tarifa) {
             events.add(new SimEvent.Refused("viagem.caravana_sem_dinheiro"));
             return false;
         }
-        if (!trabalhando) world.money -= tarifa; // paga na partida
+        String moedaTarifa = world.moedaLocal();
+        if (!trabalhando) world.somar(moedaTarifa, -tarifa); // paga na partida
         boolean faminto = economy.starving();
         // espera a partida (até 1 h), de hora em hora: é o bloco de hora que a faz sair
         for (int i = 0; i < 3 && !s.emFase(CaravanState.VIAJANDO); i++) {
             if (avanco.skipTime(tph - world.clock.tick() % tph, true)) break;
         }
         if (!s.emFase(CaravanState.VIAJANDO) || !origemLugar.equals(s.lugar)) {
-            if (!trabalhando) world.money += tarifa; // não saiu: devolve a passagem
+            if (!trabalhando) world.somar(moedaTarifa, tarifa); // não saiu: devolve a passagem
             events.add(new SimEvent.TravelEnded(world.lugares.doJogador(), true));
             return true;
         }
