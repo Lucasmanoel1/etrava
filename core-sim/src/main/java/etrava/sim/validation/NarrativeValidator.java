@@ -240,11 +240,29 @@ final class NarrativeValidator {
         }
     }
 
+    /** F1-02: {@code standInFor} cita origem que existe, e nenhum arco cita o NPC (ele some numa das partidas). */
+    private void standIn(String file, NpcDef npc) {
+        if (!db.origins().containsKey(npc.standInFor()))
+            errors.add(file + ": 'standInFor' cita origem inexistente '" + npc.standInFor() + "'");
+        java.util.regex.Pattern ref = java.util.regex.Pattern.compile("\"" + java.util.regex.Pattern.quote(npc.id()) + "\"");
+        com.fasterxml.jackson.databind.ObjectMapper json = new com.fasterxml.jackson.databind.ObjectMapper();
+        for (ArcDef a : db.arcs().values()) {
+            try {
+                if (ref.matcher(json.writeValueAsString(a)).find())
+                    errors.add(db.arcFile(a.id()) + ": arco '" + a.id() + "' cita '" + npc.id()
+                            + "', que ocupa o lugar do protagonista (standInFor) e some numa origem");
+            } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+                errors.add(file + ": não foi possível checar arcos: " + e.getMessage());
+            }
+        }
+    }
+
     private void npcs() {
         for (NpcDef npc : db.npcs().values()) {
             String file = "npcs/" + npc.id() + ".yaml";
             if (npc.dialogue() != null && !db.dialogues().containsKey(npc.dialogue()))
                 errors.add(file + ": diálogo inexistente '" + npc.dialogue() + "'");
+            if (npc.standInFor() != null) standIn(file, npc);
             if (!NpcDef.STATUSES.contains(npc.initialStatus()))
                 errors.add(file + ": situação inválida '" + npc.status() + "' (use " + String.join(", ", NpcDef.STATUSES) + ")");
             for (NpcDef.Relation r : npc.relationList()) {

@@ -1,0 +1,12 @@
+# O aprendiz da oficina (F1-02): ocupa o lugar do protagonista em quem não joga como o aprendiz de Pedra-Mansa.
+# Na partida da origem pedra_mansa ele não existe (o jogador é ele). Camada B, fora de qualquer arco.
+id: aprendiz
+name: Aprendiz
+layer: B
+sprite: personagem.aprendiz
+standInFor: pedra_mansa
+opinion: 0
+about: "Aprendiz de Avel. Trabalha calado e não tem pressa."
+schedule:
+  - {from: "06:00", to: "18:00", do: trabalhar, at: oficina/bancada}
+  - {from: "18:00", to: "06:00", do: dormir, at: oficina/cama_aprendiz}

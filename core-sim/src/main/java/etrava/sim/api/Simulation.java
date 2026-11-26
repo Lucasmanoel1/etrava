@@ -126,11 +126,12 @@ public final class Simulation {
     public static Simulation newGame(ContentDb content, long seed, String areaId, double pace, String originId) {
         World world = new World(seed, GameClock.DEFAULT_TICKS_PER_DAY);
         world.pace = pace > 0 || pace == PACE_EXPLORADOR ? pace : PACE_NORMAL;
-        for (NpcDef def : content.npcs().values()) world.npcs.put(def.id(), new ActorState(def.id(), def.sprite()));
-        Simulation sim = new Simulation(content, world);
-        for (NpcDef def : content.npcs().values()) sim.story.initNpc(def);
         OriginDef origin = content.origin(originId);
         world.origin = content.origins().containsKey(originId) ? originId : World.ORIGEM_PADRAO;
+        for (NpcDef def : content.npcs().values())
+            if (!def.ausenteNaOrigem(world.origin)) world.npcs.put(def.id(), new ActorState(def.id(), def.sprite()));
+        Simulation sim = new Simulation(content, world);
+        for (NpcDef def : content.npcs().values()) if (!def.ausenteNaOrigem(world.origin)) sim.story.initNpc(def);
         world.player.sprite = origin.spriteOuPadrao();
         world.playerChapter = origin.chapterOuPadrao();
         sim.economy.newGame(origin);
@@ -164,7 +165,7 @@ public final class Simulation {
         sim.troca.loadArea(world.areaId);
         // NPCs que entraram no conteúdo depois do save começam onde a agenda manda
         for (NpcDef def : content.npcs().values()) {
-            if (!world.npcs.containsKey(def.id())) {
+            if (!world.npcs.containsKey(def.id()) && !def.ausenteNaOrigem(world.origin)) {
                 world.npcs.put(def.id(), new ActorState(def.id(), def.sprite()));
                 sim.story.initNpc(def);
             }

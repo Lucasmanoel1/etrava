@@ -1,0 +1,29 @@
+# Conversas ambientes da oficina de Avel (F1-02). Só existem em partida cuja origem não é a do aprendiz:
+# na de Pedra-Mansa o aprendiz é o jogador e o NPC `aprendiz` não existe. Ele não sabe quem é o jogador e não tem pressa.
+
+- id: of_dobradica_que_espera
+  participants: [aprendiz, avel]
+  when: {time: {hourFrom: 7, hourTo: 12}}
+  cooldownHours: 48
+  lines:
+    - {speaker: aprendiz, text: "A dobradiça fica pronta quando ficar."}
+    - {speaker: avel, text: "O dono dela passa à tarde."}
+    - {speaker: aprendiz, text: "Então à tarde ela fica."}
+
+- id: of_gente_de_fora
+  participants: [aprendiz, avel]
+  when: {time: {hourFrom: 8, hourTo: 12}}
+  cooldownHours: 72
+  lines:
+    - {speaker: aprendiz, text: "Entrou gente aí, pela porta. Olhou tudo."}
+    - {speaker: avel, text: "E você?"}
+    - {speaker: aprendiz, text: "Eu continuei. A lima não larga sozinha."}
+
+- id: of_o_fole
+  participants: [aprendiz, avel]
+  when: {time: {hourFrom: 6, hourTo: 12}}
+  cooldownHours: 72
+  lines:
+    - {speaker: aprendiz, text: "O fole chia quando alguém tem pressa."}
+    - {speaker: avel, text: "Aqui ninguém tem."}
+    - {speaker: aprendiz, text: "Pois é. Ele chia mesmo assim."}

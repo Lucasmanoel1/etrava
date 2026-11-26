@@ -64,6 +64,23 @@ class OrigemTest {
     }
 
     @Test
+    void aprendizNaoExisteNaPedraMansaEApareceNaOficinaNasOutras() {
+        assertEquals("pedra_mansa", real.npcs().get("aprendiz").standInFor());
+        Simulation padrao = Simulation.newGame(mundo, 4, null);
+        assertFalse(padrao.stateWorld().npcs.containsKey("aprendiz"));
+        padrao.fastForward(Math.round(4 * padrao.view().clock().ticksPerHour()));
+        assertFalse(padrao.stateWorld().npcs.containsKey("aprendiz"));
+
+        Simulation outra = Simulation.newGame(mundo, 4, null, Simulation.PACE_NORMAL, "origem_teste");
+        assertTrue(outra.stateWorld().npcs.containsKey("aprendiz"));
+        outra.fastForward(Math.round((10 - outra.stateWorld().clock.hour()) * outra.view().clock().ticksPerHour()));
+        assertEquals(10, outra.stateWorld().clock.hour());
+        var aprendiz = outra.stateWorld().npcs.get("aprendiz");
+        assertEquals("oficina", aprendiz.areaId);
+        assertTrue(aprendiz.present());
+    }
+
+    @Test
     void origemDeTesteComecaNoutraAreaENoutroCapitulo(@TempDir Path dir) throws Exception {
         Simulation sim = Simulation.newGame(mundo, 4, null, Simulation.PACE_NORMAL, "origem_teste");
         World w = sim.stateWorld();
