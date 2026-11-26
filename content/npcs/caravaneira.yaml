@@ -5,7 +5,7 @@ id: caravaneira
 name: A caravaneira
 layer: C
 sprite: personagem.caravaneira
-portrait: retrato.viajante   # provisório (D-166): sem retrato próprio até o cartão de retratos
+portrait: retrato.caravaneira
 dialogue: caravaneira
 faction: cantoes
 opinion: 0

@@ -5,7 +5,7 @@ name: Ilda
 layer: B
 sprite: personagem.ilda
 dialogue: ilda
-portrait: retrato.taberneira   # provisório: camada B sem retrato próprio (o validador exige um)
+portrait: retrato.ilda
 faction: brasa_velha
 about: "Dona do Cadinho. Manda sentar antes de perguntar o nome."
 schedule:

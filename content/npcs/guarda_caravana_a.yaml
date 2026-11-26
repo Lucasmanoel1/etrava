@@ -3,7 +3,7 @@ id: guarda_caravana_a
 name: Guarda da caravana
 layer: C
 sprite: personagem.guarda_caravana_a
-portrait: retrato.viajante   # provisório (D-166): sem retrato próprio até o cartão de retratos
+portrait: retrato.guarda_caravana_a
 dialogue: guarda_caravana_a
 faction: cantoes
 opinion: 0

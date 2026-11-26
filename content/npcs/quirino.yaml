@@ -5,7 +5,7 @@ name: Quirino
 layer: B
 sprite: personagem.quirino
 dialogue: quirino
-portrait: retrato.viajante   # provisório: camada B sem retrato próprio
+portrait: retrato.quirino
 faction: brasa_velha
 about: "Vende mapas. Jura por tudo."
 schedule:
