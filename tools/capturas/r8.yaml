@@ -28,10 +28,10 @@ cenas:
   # a viagem: o mapa da região, a ida a pé (tela de viagem no meio e a chegada) e a volta
   - {nome: viagem_mapa, area: estrada, cmds: ["hora 12", "mapa regiao"]}
   - {nome: viagem_meio, area: estrada, quadros: 40, cmds: ["hora 8", "viajar brasa_velha"]}
-  - {nome: viagem_chegada, area: estrada, quadros: 900, cmds: ["hora 8", "viajar brasa_velha"]}
-  - {nome: viagem_volta, area: brasa_velha, quadros: 900, cmds: ["hora 8", "viajar pedra_mansa"]}
+  - {nome: viagem_chegada, area: estrada, quadros: 1500, cmds: ["hora 8", "viajar brasa_velha seguir"]}
+  - {nome: viagem_volta, area: brasa_velha, quadros: 1500, cmds: ["hora 8", "viajar posto_encruzilhada seguir"]}
   # gente: um retrato novo em conversa, o cão do entreposto à noite
-  - {nome: retrato_ilda, area: brasa_velha, cmds: ["hora 10", "falar ilda"]}
-  - {nome: retrato_caravaneira, area: brasa_velha, cmds: ["hora 10", "falar caravaneira"]}
-  - {nome: cao_noite, area: brasa_velha, cmds: ["tp 40 30", "hora 23", "zoom 3",
-      "figura personagem.cao 41 30", "figura personagem.lobo 43 30"]}
+  - {nome: retrato_ilda, area: bv_cadinho, quadros: 600, cmds: ["hora 10", "falar ilda"]}
+  - {nome: retrato_dalva, area: brasa_velha, quadros: 600, cmds: ["hora 10", "falar dalva"]}
+  - {nome: cao_noite, area: brasa_velha, cmds: ["tp 40 30", "hora 20", "zoom 3",
+      "figura personagem.cao 39 33", "figura personagem.lobo 45 33"]}

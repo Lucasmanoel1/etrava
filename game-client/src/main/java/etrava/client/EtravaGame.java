@@ -395,8 +395,12 @@ public final class EtravaGame extends ApplicationAdapter {
         if (height != alturaFonte && height > 0) uiDirty = true; // a fonte é gerada para cada altura de tela
     }
 
+    /** R8-05: a área desenhada no quadro anterior. */
+    private String areaDoQuadro;
+
     @Override
     public void render() {
+        long inicioQuadro = System.nanoTime(); // R8-05 (ET-12): duração do quadro em que a área muda
         float dt = Math.min(Gdx.graphics.getDeltaTime(), MAX_FRAME_TIME);
         if (uiDirty) buildUi();
         automatico.update(dt);
@@ -440,6 +444,11 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.scene.playerLight = ctx.sim.combat().lightRadius();
         ctx.scene.playerLamp = ctx.sim.combat().equipped("luz") > 0;
         ctx.scene.render(ctx.camera, atores.draws, hour, animTime, v.hasDestination(), v.destinationX(), v.destinationY());
+        if (!v.areaId().equals(areaDoQuadro)) {
+            if (areaDoQuadro != null) LOG.info("ÁREA {} -> {}: quadro da troca {} ms (simulação, carga e primeiro desenho)",
+                    areaDoQuadro, v.areaId(), (System.nanoTime() - inicioQuadro) / 1_000_000);
+            areaDoQuadro = v.areaId();
+        }
 
         if (ctx.showCollision) drawCollisionOverlay();
         som.updateAudio(v, hour, dt);

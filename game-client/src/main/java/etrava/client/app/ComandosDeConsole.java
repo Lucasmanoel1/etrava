@@ -352,13 +352,17 @@ public final class ComandosDeConsole {
                 Automatico.visitaAtiva = new Visita(ctx, alvos);
                 return "visitando " + alvos.size() + " área(s); o resultado vai para o log (VISITAR ...)";
             }
-            case "viajar": { // R1-09: viajar LUGAR - o caminho do jogo (Command.Travel), a partir de uma saída de viagem
+            case "viajar": { // R1-09: viajar LUGAR [seguir] - o caminho do jogo (Command.Travel), a partir de uma saída de viagem
                 if (ctx.sim == null) return "sem jogo em andamento";
                 if (p.length < 2) return "viajar ID_DO_LUGAR (de uma área com saída de viagem, ex.: viajar vau_do_cobre)";
                 if (!ctx.content.locations().containsKey(p[1])) return "lugar inexistente: " + p[1];
                 // o console só existe com --debug: o lugar passa a ser conhecido, como se já se tivesse estado lá
                 ctx.sim.stateWorld().flags.put(etrava.sim.world.Lugares.VISITADO + p[1], true);
                 ctx.sim.submit(new Command.Travel(p[1], etrava.sim.travel.Viagem.A_PE));
+                if (p.length > 2 && "seguir".equals(p[2]) && Automatico.visitaAtiva == null) {
+                    Automatico.visitaAtiva = new SeguirViagem(ctx, p[1]); // R8-06: retoma nas paradas até chegar
+                    return "viajando para " + p[1] + " sem parar no caminho";
+                }
                 return "viajando para " + p[1];
             }
             case "fumaca": { // R1-09: a fumaça do gradle - visitar tudo e, depois, a viagem de ida e volta
@@ -908,4 +912,30 @@ public final class ComandosDeConsole {
         }
     }
 
+    /**
+     * R8-06 ({@code viajar LUGAR seguir}): quando a viagem para no caminho (parada, encontro resolvido), manda seguir,
+     * como o jogador faria pela tela de viagem, até chegar ou passar de 60 s.
+     */
+    static final class SeguirViagem implements Rotina {
+        private final Contexto ctx;
+        private final String destino;
+        private float tempo, ultima;
+
+        SeguirViagem(Contexto ctx, String destino) {
+            this.ctx = ctx;
+            this.destino = destino;
+        }
+
+        @Override public boolean atualizar(float dt) {
+            if (ctx.sim == null) return true;
+            tempo += dt;
+            var w = ctx.sim.stateWorld();
+            if (w.journey == null && tempo > 0.5f) return true; // chegou (ou a viagem não começou)
+            if (w.journey != null && ctx.sim.view().dialogue() == null && tempo - ultima > 1f) {
+                ultima = tempo;
+                ctx.sim.submit(new Command.Travel(destino, etrava.sim.travel.Viagem.A_PE));
+            }
+            return tempo > 60f;
+        }
+    }
 }
