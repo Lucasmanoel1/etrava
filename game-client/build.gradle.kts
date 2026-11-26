@@ -294,3 +294,47 @@ tasks.register<JavaExec>("bench") {
         File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0,\"telaCheia\":true}") }
     }
 }
+
+// ---- R8-04 (ET-13): a sessão de resistência, com viagem entre as regiões ----
+// gradlew :game-client:resistencia [-Psegundos=10800] [-Psemente=101]: o jogador automático joga sem --debug, janela
+// oculta, --vel=6, e viaja de vez em quando. Falha com ERROR no log, sem "BOT terminou", com 0 viagens terminadas ou
+// com a memória subindo sem parar (heap da última amostra acima de 2 × a mediana das amostras entre 10 e 20 min).
+tasks.register<JavaExec>("resistencia") {
+    group = "verification"
+    description = "ET-13: sessão longa do jogador automático com viagem; -Psegundos (padrão 10800), -Psemente (padrão 101)."
+    val user = layout.buildDirectory.dir("resistencia/user").get().asFile
+    val seconds = (findProperty("segundos") as String?)?.toInt() ?: 10800
+    val seed = (findProperty("semente") as String?)?.toLong() ?: 101L
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set(mainClassName)
+    workingDir = rootDir
+    jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
+        "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
+    args("--hidden", "--bot=$seconds", "--vel=6", "--seed=$seed")
+    doFirst {
+        user.deleteRecursively()
+        File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
+    }
+    doLast {
+        val linhas = File(user, "logs/etrava.log").readLines()
+        val erros = linhas.filter { it.contains("ERROR") }
+        val fim = linhas.lastOrNull { it.contains("BOT terminou") }
+        val amostras = linhas.mapNotNull { Regex("""Bot: (\d+) ações, (\d+) s, .*heap (\d+) MB""").find(it) }
+            .map { Triple(it.groupValues[1].toInt(), it.groupValues[2].toInt(), it.groupValues[3].toInt()) }
+        println("RESISTENCIA: heap depois do GC (s:MB) " + amostras.joinToString(" ") { "${it.second}:${it.third}" })
+        linhas.filter { it.contains("Bot: ") }.forEach { println(it) }
+        fim?.let { println(it) }
+        check(erros.isEmpty()) { "ERROR no log: " + erros.first() }
+        check(fim != null) { "sem 'BOT terminou': o jogo não chegou ao fim da sessão" }
+        val viagens = Regex("""(\d+) viagens terminadas""").find(fim)?.groupValues?.get(1)?.toInt() ?: 0
+        check(viagens > 0) { "o robô não terminou nenhuma viagem" }
+        val janela = amostras.filter { it.second in 600..1200 }.map { it.third }.sorted()
+        if (janela.isEmpty()) println("RESISTENCIA: sessão curta, sem amostras entre 10 e 20 min; a memória não foi conferida")
+        else {
+            val mediana = janela[janela.size / 2]
+            val ultima = amostras.last().third
+            check(ultima <= 2 * mediana) { "a memória sobe sem parar: última amostra $ultima MB, mediana de 10 a 20 min $mediana MB" }
+            println("RESISTENCIA: memória estável (última $ultima MB, mediana de 10 a 20 min $mediana MB)")
+        }
+    }
+}
