@@ -8,7 +8,7 @@ import java.util.Deque;
 /** Estado de um personagem no mundo (jogador ou NPC). Tudo aqui vai para o save. */
 public final class ActorState implements ActorView {
     public final String id;
-    public final String sprite;
+    public String sprite;
     public String areaId;
     public double x;
     public double y;

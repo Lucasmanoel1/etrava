@@ -77,6 +77,9 @@ public final class World implements WorldView {
     public String chapter = CAPITULO_INICIAL;
     /** Capítulo do jogador (pode estar atrás do mundo, longe da comarca). */
     public String playerChapter = CAPITULO_INICIAL;
+    /** Id da origem da partida (content/origins); vai no save 9. */
+    public String origin = ORIGEM_PADRAO;
+    public static final String ORIGEM_PADRAO = "pedra_mansa";
     /** Cartas de fim de capítulo ainda não entregues: {@code letterId}, {@code capId}, {@code fromNpc} (pode ser nulo). */
     public final List<Map<String, String>> pendingLetters = new ArrayList<>();
     /** Viagem em andamento; nulo fora de viagem. */

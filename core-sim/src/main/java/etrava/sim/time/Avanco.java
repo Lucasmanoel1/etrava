@@ -158,7 +158,7 @@ public final class Avanco {
     private boolean naComarcaDoCap1() {
         if (world.lugares == null) return true;
         String comarca = world.lugares.comarca(world.lugares.doJogador());
-        return comarca == null || ChapterDef.COMARCA_CAP1.equals(comarca);
+        return comarca == null || content.origin(world.origin).comarcaOuPadrao().equals(comarca);
     }
 
     /**

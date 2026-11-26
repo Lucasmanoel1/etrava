@@ -119,12 +119,20 @@ public final class Simulation {
      * @param pace   ritmo de eventos: {@link #PACE_NORMAL}, {@link #PACE_CONTEMPLATIVE} ou {@link #PACE_EXPLORADOR} (RF-145)
      */
     public static Simulation newGame(ContentDb content, long seed, String areaId, double pace) {
+        return newGame(content, seed, areaId, pace, World.ORIGEM_PADRAO);
+    }
+
+    /** @param originId origem da partida (content/origins); id desconhecido cai na padrão */
+    public static Simulation newGame(ContentDb content, long seed, String areaId, double pace, String originId) {
         World world = new World(seed, GameClock.DEFAULT_TICKS_PER_DAY);
         world.pace = pace > 0 || pace == PACE_EXPLORADOR ? pace : PACE_NORMAL;
         for (NpcDef def : content.npcs().values()) world.npcs.put(def.id(), new ActorState(def.id(), def.sprite()));
         Simulation sim = new Simulation(content, world);
         for (NpcDef def : content.npcs().values()) sim.story.initNpc(def);
-        OriginDef origin = content.origin();
+        OriginDef origin = content.origin(originId);
+        world.origin = content.origins().containsKey(originId) ? originId : World.ORIGEM_PADRAO;
+        world.player.sprite = origin.spriteOuPadrao();
+        world.playerChapter = origin.chapterOuPadrao();
         sim.economy.newGame(origin);
         for (Map.Entry<String, Integer> o : origin.opinionMap().entrySet())
             world.opinions.merge(o.getKey(), o.getValue(), (a, b) -> Math.max(-100, Math.min(100, a + b)));
@@ -152,6 +160,7 @@ public final class Simulation {
     /** Retoma uma simulação a partir de um estado já montado (carregado de um save). */
     public static Simulation fromWorld(ContentDb content, World world) {
         Simulation sim = new Simulation(content, world);
+        world.player.sprite = content.origin(world.origin).spriteOuPadrao();
         sim.troca.loadArea(world.areaId);
         // NPCs que entraram no conteúdo depois do save começam onde a agenda manda
         for (NpcDef def : content.npcs().values()) {

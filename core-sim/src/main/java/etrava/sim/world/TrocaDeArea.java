@@ -151,10 +151,11 @@ public final class TrocaDeArea {
         loadArea(areaId);
         // fora da comarca do Cap. I, o jogador passa ao Cap. II, antes ou depois do dia 30 (C5)
         String comarca = world.lugares.comarca(world.lugares.daArea(areaId));
-        if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
+        String comarcaInicial = content.origin(world.origin).comarcaOuPadrao();
+        if (comarca != null && !comarcaInicial.equals(comarca) && ChapterDef.CAP1.equals(world.playerChapter))
             world.playerChapter = ChapterDef.CAP2;
         // R7-01: a primeira vez fora da comarca do Cap. I é estado do mundo ("esteve fora"), pelos efeitos de sempre
-        if (comarca != null && !ChapterDef.COMARCA_CAP1.equals(comarca) && !world.flag(ESTEVE_FORA))
+        if (comarca != null && !comarcaInicial.equals(comarca) && !world.flag(ESTEVE_FORA))
             story.applyAll(List.of(new etrava.sim.rules.Effect.SetFlag(ESTEVE_FORA, true),
                     new etrava.sim.rules.Effect.SetVarDay(SAIU_DA_COMARCA, 0)), null, "saiu_da_comarca", events);
         placePlayer(spawn == null ? AreaDef.PLAYER_SPAWN : spawn);

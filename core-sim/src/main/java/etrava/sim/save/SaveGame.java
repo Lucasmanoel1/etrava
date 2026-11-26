@@ -43,7 +43,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 8;
+    public static final int SCHEMA_VERSION = 9;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -127,6 +127,12 @@ public final class SaveGame {
                     if (visitou) flags.put("visitou.local." + loc, true);
                 }
             }
+        }
+    }, new Migration() {
+        /** 8 → 9 (F1-01): o save passa a gravar a origem da partida; os antigos são do aprendiz de Pedra-Mansa. */
+        @Override public int from() { return 8; }
+        @Override public void apply(ObjectNode state) {
+            state.put("origin", World.ORIGEM_PADRAO);
         }
     });
 
@@ -356,7 +362,7 @@ public final class SaveGame {
             ArrayNode lines = epilogues.putArray(e.getKey());
             e.getValue().forEach(lines::add);
         }
-        root.put("chapter", w.chapter).put("playerChapter", w.playerChapter);
+        root.put("chapter", w.chapter).put("playerChapter", w.playerChapter).put("origin", w.origin);
         ArrayNode letters = root.putArray("pendingLetters");
         for (Map<String, String> l : w.pendingLetters) { // todas as chaves da carta (R3-06: "dia")
             ObjectNode o = letters.addObject();
@@ -553,6 +559,7 @@ public final class SaveGame {
         });
         w.chapter = root.path("chapter").asText(World.CAPITULO_INICIAL);
         w.playerChapter = root.path("playerChapter").asText(World.CAPITULO_INICIAL);
+        w.origin = root.path("origin").asText(World.ORIGEM_PADRAO); // save 9
         for (JsonNode n : root.path("pendingLetters")) {
             Map<String, String> l = new java.util.LinkedHashMap<>();
             n.properties().forEach(e -> l.put(e.getKey(), e.getValue().isNull() ? null : e.getValue().asText()));

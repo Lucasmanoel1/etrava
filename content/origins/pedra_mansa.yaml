@@ -4,6 +4,11 @@ id: pedra_mansa
 name: O aprendiz de Pedra-Mansa
 description: "Você cresceu na oficina de Avel, que diz ser seu tio, no interior das Terras de Ferrugem. Sabe consertar uma dobradiça, carregar um saco e ficar quieto quando convém. Pedra-Mansa é tudo o que você conhece."
 start: oficina/jogador
+sprite: personagem.aprendiz
+portrait: retrato.aprendiz
+chapter: cap1
+comarca: pedra_mansa
+available: true
 money: 8
 items:
   - {item: pao, qty: 2}

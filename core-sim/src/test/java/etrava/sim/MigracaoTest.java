@@ -120,6 +120,24 @@ class MigracaoTest {
         assertEquals(w.chapter, volta.stateWorld().chapter);
     }
 
+    /** F1-01: os saves de exemplo do esquema 8 migram para o 9 (origem = pedra_mansa), avançam 2 dias, salvam e voltam iguais. */
+    @ParameterizedTest
+    @ValueSource(strings = {"esquema8_dia3", "esquema8_dia15", "esquema8_dia25_fora"})
+    void savesDoEsquema8CarregamNoEsquema9(String nome, @TempDir Path dir) throws Exception {
+        Path antigo = Path.of("src/test/resources/saves/" + nome + ".json");
+        assertEquals(8, entrada(antigo, "meta.json").path("schemaVersion").asInt());
+        Simulation sim = Simulation.load(content, antigo);
+        assertEquals("pedra_mansa", sim.stateWorld().origin);
+        sim.fastForward(2 * Math.round(sim.view().clock().ticksPerDay()));
+        Path novo = dir.resolve(nome + ".etrava");
+        sim.save(novo, "2026-01-01");
+        assertEquals(9, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        assertEquals("pedra_mansa", entrada(novo, "state.json").path("origin").asText());
+        Simulation volta = Simulation.load(content, novo);
+        assertEquals(sim.stateHash(), volta.stateHash());
+        assertEquals("pedra_mansa", volta.stateWorld().origin);
+    }
+
     @Test
     void camposNovosDoEsquema8IdaEVolta(@TempDir Path dir) throws Exception {
         Simulation sim = Simulation.newGame(content, 4, null);

@@ -1,0 +1,12 @@
+# Origem só de teste (F1-01): começa na estrada, no Cap. II, numa comarca que não é a de Pedra-Mansa.
+id: origem_teste
+name: A de teste
+description: "Origem de teste: começa noutra área e noutro capítulo."
+start: estrada/vila
+sprite: personagem.teste
+portrait: retrato.teste
+chapter: cap2
+comarca: remota
+available: false
+money: 3
+flags: [origem_de_teste]

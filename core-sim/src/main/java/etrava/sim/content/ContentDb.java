@@ -87,6 +87,7 @@ public final class ContentDb {
     private final Map<String, EncounterDef> encounters = new LinkedHashMap<>();
     private SkillsDef skills = SkillsDef.EMPTY;
     private OriginDef origin = OriginDef.EMPTY;
+    private final Map<String, OriginDef> origins = new LinkedHashMap<>();
     private final Map<String, RegionDef> regions = new LinkedHashMap<>();
     private final Map<String, LocationDef> locations = new LinkedHashMap<>();
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
@@ -280,13 +281,25 @@ public final class ContentDb {
                 problem("skills.yaml", "não foi possível ler: " + e.getMessage());
             }
         }
-        Path originFile = contentDir.resolve(ORIGIN_FILE);
-        if (Files.exists(originFile)) {
-            try {
-                origin = YAML.readValue(originFile.toFile(), OriginDef.class);
-            } catch (Exception e) {
-                problem(ORIGIN_FILE, "não foi possível ler: " + e.getMessage());
+        Path originsDir = contentDir.resolve("origins");
+        if (Files.isDirectory(originsDir)) {
+            List<Path> arquivos = new ArrayList<>();
+            try (java.util.stream.Stream<Path> st = Files.list(originsDir)) {
+                st.filter(p -> p.getFileName().toString().endsWith(".yaml")).sorted().forEach(arquivos::add);
+            } catch (java.io.IOException e) {
+                problem("origins", "não foi possível listar: " + e.getMessage());
             }
+            for (Path arquivo : arquivos) {
+                String nome = "origins/" + arquivo.getFileName();
+                try {
+                    OriginDef o = YAML.readValue(arquivo.toFile(), OriginDef.class);
+                    if (origins.containsKey(o.id())) problem(nome, "origem '" + o.id() + "' repetida");
+                    else origins.put(o.id(), o);
+                } catch (Exception e) {
+                    problem(nome, "não foi possível ler: " + e.getMessage());
+                }
+            }
+            if (origins.get(OriginDef.PADRAO) != null) origin = origins.get(OriginDef.PADRAO);
         }
     }
 
@@ -396,6 +409,10 @@ public final class ContentDb {
         return set;
     }
     public OriginDef origin() { return origin; }
+    /** Todas as origens (content/origins/*.yaml), por id, na ordem dos arquivos. */
+    public Map<String, OriginDef> origins() { return origins; }
+    /** A origem pelo id; a padrão se o id não existir (save de conteúdo que sumiu). */
+    public OriginDef origin(String id) { OriginDef o = id == null ? null : origins.get(id); return o != null ? o : origin; }
     /** Tipos de inimigo (M6). */
     public Map<String, EnemyDef> enemies() { return enemies; }
 
