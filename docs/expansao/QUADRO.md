@@ -196,9 +196,9 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F0-03 | Prancha de estilo de Caldris | feito | orquestrador | D-174; 120 créditos; 14 cores propostas |
 | F0-04 | Cartões do F1 | feito | orquestrador | `v0.3/F1.md` |
 | F1-01 | Várias origens e o save 9 | feito | etrava-codigo | crônicas: só `hash:` (save 9 grava `origin`); saves do 8 em teste próprio |
-| F1-02 | `standIn` | em andamento | etrava-codigo | |
-| F1-03 | Duas moedas e câmbio | em andamento | etrava-codigo | |
-| F1-04 | Fornal provisória e a origem do operário | livre | etrava-mapa | |
+| F1-02 | `standIn` | feito | etrava-codigo | aprendiz com 3 conversas curtas com o Avel; crônicas iguais |
+| F1-03 | Duas moedas e câmbio | feito | etrava-codigo | `cobre` e `ficha`; volta do câmbio paga 80 %; crônicas: só `hash:` |
+| F1-04 | Fornal provisória e a origem do operário | em andamento | etrava-mapa | |
 | F1-05 | Tela de novo jogo e a moeda no cliente | livre | etrava-codigo | |
-| F1-06 | O correio entre regiões | em andamento | etrava-codigo | |
+| F1-06 | O correio entre regiões | feito | etrava-codigo | `news.yaml` vazio até existir `caldris` (F1-04) |
 | F1-07 | Junção e parada | livre | orquestrador | a prancha de Caldris vai junto |
