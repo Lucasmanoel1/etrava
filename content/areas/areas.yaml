@@ -229,3 +229,14 @@
   ambience: amb.interior
   exits:
     - {spot: porta, to: brasa_velha, spawn: rota_porta}
+
+# F1-04: a oficina de máquinas de Fornal, provisória (sala 14 x 10, sem saída; arte e portas no F2/F5).
+- id: fornal_oficina
+  name: A oficina de máquinas
+  place: Fornal
+  location: fornal
+  map: fornal_oficina.tmj
+  mapPos: [0.5, 0.5]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior

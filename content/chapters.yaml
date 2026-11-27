@@ -16,3 +16,9 @@
   name: As fronteiras dos homens
   layers: {max: V1, v1: verified, v2: hint}
   season: {everyDays: 30}
+
+# F1-04: capítulo I da origem do operário de Fornal; sem epílogo ainda.
+- id: cap1_fornal
+  name: As coisas que giram
+  layers: {max: V1, v1: notVerified}
+  endsAfterDay: 30

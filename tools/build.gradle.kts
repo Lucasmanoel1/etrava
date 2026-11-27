@@ -278,3 +278,14 @@ tasks.register<JavaExec>("generateEstradaCobre") {
     jvmArgs("-Dstdout.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// F1-04
+tasks.register<JavaExec>("generateFornal") {
+    group = "assets"
+    description = "Gera a oficina provisória de Fornal (content/areas/fornal_oficina.tmj). Sobrescreve o arquivo."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateFornal")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}

@@ -92,7 +92,7 @@ class CapituloTest {
     void conteudoTemOsDoisCapitulosEOEpilogoSemEndDay() {
         assertEquals(List.of(), real.problems());
         assertEquals(real.problems(), mundo.problems());
-        assertEquals(List.of(ChapterDef.CAP1, ChapterDef.CAP2), List.copyOf(real.chapters().keySet()));
+        assertEquals(List.of(ChapterDef.CAP1, ChapterDef.CAP2, "cap1_fornal"), List.copyOf(real.chapters().keySet()));
         ChapterDef cap1 = real.chapters().get(ChapterDef.CAP1);
         assertEquals(30, cap1.endsAfterDay());
         assertEquals("epilogues/cap1.yaml", cap1.epilogue());

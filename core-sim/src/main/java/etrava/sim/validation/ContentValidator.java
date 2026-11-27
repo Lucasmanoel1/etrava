@@ -89,6 +89,12 @@ public final class ContentValidator {
             }
         }
         requireAsset(errors, manifest, "(jogador)", "personagem do jogador", World.PLAYER_SPRITE);
+        for (etrava.sim.content.OriginDef origem : db.origins().values()) {
+            String arquivo = "origins/" + origem.id() + ".yaml";
+            requireAsset(errors, manifest, arquivo, "sprite da origem '" + origem.id() + "'", origem.spriteOuPadrao());
+            if (origem.portrait() != null)
+                requireAsset(errors, manifest, arquivo, "retrato da origem '" + origem.id() + "'", origem.portrait());
+        }
         for (etrava.sim.content.EnemyDef enemy : db.enemies().values())
             requireAsset(errors, manifest, "enemies.yaml", "inimigo '" + enemy.id() + "'", enemy.spriteId());
         for (AreaDef area : db.areas().values()) {

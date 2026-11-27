@@ -1,0 +1,26 @@
+# Origem II — O operário de Fornal (F1-04). Provisória: sprite do aprendiz até o F2; só --debug começa aqui.
+id: fornal
+name: O operário de Fornal
+description: "Você trabalha numa oficina que conserta as máquinas das fábricas de Fornal, uma cidade barulhenta que se empilha em níveis. Aprendeu a ouvir uma engrenagem antes de ela falhar, e há uma que anda falhando."
+start: fornal_oficina/jogador
+sprite: personagem.aprendiz
+portrait: retrato.aprendiz
+chapter: cap1_fornal
+comarca: fornal
+available: false
+money: 4
+items:
+  - {item: pao, qty: 1}
+equipment:
+  body: camisa_linho
+  mainHand: martelo
+skills:
+  luta: 3
+  vigor: 12
+  oficio: 25
+  labia: 6
+  observacao: 15
+  comercio: 5
+knows: []
+opinions: {}
+flags: [operario_de_fornal, visitou.local.fornal]

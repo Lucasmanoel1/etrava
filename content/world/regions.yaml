@@ -10,3 +10,10 @@
   art: ferrugem
   map: ilustracao.mapa_regiao   # R5-16 (o vale de Pedra-Mansa continua em ilustracao.mapa, aba Comarca)
   currency: cobre
+
+# F1-04: a República de Caldris, provisória (só Fornal, só para quem começa lá).
+- id: caldris
+  name: República de Caldris
+  civilization: caldris
+  art: caldris
+  currency: ficha

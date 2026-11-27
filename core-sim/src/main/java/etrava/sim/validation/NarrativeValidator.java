@@ -598,15 +598,21 @@ final class NarrativeValidator {
                     errors.add("world/caravans.yaml: " + where + ": " + e.getMessage());
                 }
             }
-        OriginDef o = db.origin();
-        for (ItemDef.Stack s : o.itemList()) item(ContentDb.ORIGIN_FILE, "itens", s.item());
-        for (Map.Entry<String, String> e : o.equipmentMap().entrySet()) {
-            ItemDef i = db.items().get(e.getValue());
-            if (i == null) item(ContentDb.ORIGIN_FILE, "equipamento", e.getValue());
-            else if (!e.getKey().equals(i.slot()))
-                errors.add(ContentDb.ORIGIN_FILE + ": equipamento: '" + i.id() + "' não vai no encaixe '" + e.getKey() + "'");
+        for (OriginDef o : db.origins().values()) {
+            String file = "origins/" + o.id() + ".yaml";
+            for (ItemDef.Stack s : o.itemList()) item(file, "itens", s.item());
+            for (Map.Entry<String, String> e : o.equipmentMap().entrySet()) {
+                ItemDef i = db.items().get(e.getValue());
+                if (i == null) item(file, "equipamento", e.getValue());
+                else if (!e.getKey().equals(i.slot()))
+                    errors.add(file + ": equipamento: '" + i.id() + "' não vai no encaixe '" + e.getKey() + "'");
+            }
+            for (String s : o.skillMap().keySet()) skill(file, "habilidades", s);
+            if (o.startArea() != null && db.area(o.startArea()) == null)
+                errors.add(file + ": start: área '" + o.startArea() + "' não existe");
+            if (o.chapter() != null && !db.chapters().containsKey(o.chapter()))
+                errors.add(file + ": chapter: capítulo '" + o.chapter() + "' não existe");
         }
-        for (String s : o.skillMap().keySet()) skill(ContentDb.ORIGIN_FILE, "habilidades", s);
         for (MerchantDef m : db.merchants().values()) {
             String where = "comerciante '" + m.id() + "'";
             npc("merchants.yaml", where, m.npc());

@@ -18,3 +18,11 @@
   mapPos: [0.35, 0.79]
   comarca: pedra_mansa
   known: start
+
+# F1-04: Fornal, provisória. Só quem começa lá a conhece (a origem marca a visita); nenhuma rota leva até ela ainda.
+- id: fornal
+  name: Fornal
+  region: caldris
+  mapPos: [0.5, 0.5]
+  comarca: fornal
+  known: debug

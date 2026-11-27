@@ -41,7 +41,7 @@ class OrigemTest {
 
     @Test
     void conteudoLeTodasAsOrigensEOPadraoContinuaPedraMansa() {
-        assertEquals(java.util.List.of("pedra_mansa"), java.util.List.copyOf(real.origins().keySet()));
+        assertEquals(java.util.Set.of("fornal", "pedra_mansa"), java.util.Set.copyOf(real.origins().keySet()));
         assertEquals("pedra_mansa", mundo.origin().id());
         assertTrue(mundo.origins().containsKey("origem_teste"));
         assertTrue(mundo.problems().isEmpty(), mundo.problems().toString());
@@ -78,6 +78,25 @@ class OrigemTest {
         var aprendiz = outra.stateWorld().npcs.get("aprendiz");
         assertEquals("oficina", aprendiz.areaId);
         assertTrue(aprendiz.present());
+    }
+
+    /** F1-04: o operário de Fornal começa na oficina provisória, em fichas, e o aprendiz fica em Pedra-Mansa. */
+    @Test
+    void operarioDeFornalComecaEmFornalComFichas() {
+        assertFalse(real.origins().get("fornal").disponivel());
+        Simulation sim = Simulation.newGame(real, 4, null, Simulation.PACE_NORMAL, "fornal");
+        World w = sim.stateWorld();
+        assertEquals("fornal", w.origin);
+        assertEquals("fornal_oficina", w.areaId);
+        assertEquals("cap1_fornal", w.playerChapter);
+        assertTrue(w.flag("operario_de_fornal"));
+        assertFalse(w.flag("aprendiz_de_avel"));
+        assertEquals(4, w.dinheiro("ficha"));
+        assertEquals(0, w.dinheiro("cobre"));
+        assertTrue(sim.view().knownLocations().contains("fornal"));
+        assertTrue(w.npcs.containsKey("aprendiz"));
+        assertEquals("oficina", w.npcs.get("aprendiz").areaId);
+        assertEquals("pedra_mansa", real.areaEntry(w.npcs.get("aprendiz").areaId).location());
     }
 
     @Test

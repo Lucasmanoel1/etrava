@@ -63,9 +63,10 @@ public final class Economy {
     // ---------------------------------------------------------------- início
 
     /** Jogo novo: o que a origem dá ao personagem, e comerciantes e contêineres cheios. */
-    public void newGame(OriginDef origin) {
+    public void newGame(OriginDef origin, String areaInicial) {
         world.moedas.clear();
-        world.moedas.put(world.moedaLocal(), origin.money());
+        String moeda = world.moedaDaArea.apply(areaInicial);
+        world.moedas.put(moeda == null ? World.MOEDA_PADRAO : moeda, origin.money());
         for (ItemDef.Stack s : origin.itemList()) give(s.item(), s.amount());
         for (Map.Entry<String, String> e : origin.equipmentMap().entrySet()) {
             if (content.items().containsKey(e.getValue())) world.equipment.put(e.getKey(), e.getValue());

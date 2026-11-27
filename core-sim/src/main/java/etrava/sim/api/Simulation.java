@@ -134,7 +134,10 @@ public final class Simulation {
         for (NpcDef def : content.npcs().values()) if (!def.ausenteNaOrigem(world.origin)) sim.story.initNpc(def);
         world.player.sprite = origin.spriteOuPadrao();
         world.playerChapter = origin.chapterOuPadrao();
-        sim.economy.newGame(origin);
+        // F1-04: a moeda do dinheiro inicial é a da região da área em que a partida começa
+        String inicial = areaId != null ? areaId : origin.startArea() != null && content.area(origin.startArea()) != null
+                ? origin.startArea() : content.areas().keySet().iterator().next();
+        sim.economy.newGame(origin, inicial);
         for (Map.Entry<String, Integer> o : origin.opinionMap().entrySet())
             world.opinions.merge(o.getKey(), o.getValue(), (a, b) -> Math.max(-100, Math.min(100, a + b)));
         for (String f : origin.flagList()) world.flags.put(f, true);
