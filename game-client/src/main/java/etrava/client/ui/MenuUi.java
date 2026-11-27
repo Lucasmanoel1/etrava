@@ -40,9 +40,15 @@ public final class MenuUi implements Disposable {
     /** Um save para listar: nome do arquivo, como aparece e a miniatura (pode faltar). */
     public record Slot(String name, String title, String detail, Texture thumb) {}
 
+    /** Um cartão da escolha de origem (F1-05): o que mostrar e se dá para escolher. */
+    public record Origem(String id, String nome, String descricao, String regiao, boolean disponivel) {}
+
     /** O que o jogo faz quando o jogador escolhe algo. */
     public interface Actions {
-        void newGame(String name, double pace);
+        void newGame(String name, double pace, String originId);
+
+        /** Começa na origem padrão. */
+        default void newGame(String name, double pace) { newGame(name, pace, null); }
 
         /** Atalho de quem só conhece Normal e Contemplativo (o piloto automático). */
         default void newGame(String name, boolean contemplative) {
@@ -55,8 +61,10 @@ public final class MenuUi implements Disposable {
         void quit();
         void settingsChanged();
         List<Slot> slots(boolean forSaving);
-        String originName();
-        String originDescription();
+        /** As origens para a tela de novo jogo, na ordem do conteúdo. */
+        List<Origem> origens();
+        /** Modo de depuração: origem indisponível pode ser escolhida. */
+        boolean depuracao();
         boolean canSave();
     }
 
@@ -83,6 +91,7 @@ public final class MenuUi implements Disposable {
     private String newName = "";
     /** Ritmo escolhido no novo jogo: 0 Normal, 1 Contemplativo, 2 Explorador (R1-10). */
     private int newRitmo;
+    private String newOrigem;
 
     /**
      * @param overlayFont texto claro sobre a ilustração do menu (com sombra)
@@ -193,6 +202,7 @@ public final class MenuUi implements Disposable {
         inGame = false;
         newName = settings.nome == null ? "" : settings.nome;
         newRitmo = settings.contemplativo ? 1 : 0;
+        newOrigem = null;
         open(this::buildNewGame);
     }
 
@@ -205,13 +215,44 @@ public final class MenuUi implements Disposable {
         Table list = new Table();
         list.top().left();
         list.defaults().left().growX();
-        list.add(new Label(texts.get("novo.origem"), tema.tintaSuave)).row();
-        list.add(new Label(actions.originName(), tema.tinta)).padBottom(2).row();
-        String desc = actions.originDescription();
-        if (desc != null && !desc.isBlank()) list.add(ui.paragrafo(desc)).padBottom(4).row();
-        Label others = new Label(texts.get("novo.outras"), tema.tintaSuave);
-        others.setWrap(true);
-        list.add(others).padBottom(line(0.9f)).row();
+        list.add(new Label(texts.get("novo.origem"), tema.tintaSuave)).padBottom(2).row();
+        List<Origem> origens = actions.origens();
+        boolean depuracao = actions.depuracao();
+        java.util.Map<String, Table> cartoes = new java.util.LinkedHashMap<>();
+        if (newOrigem == null || origens.stream().noneMatch(o -> o.id().equals(newOrigem)))
+            newOrigem = origens.stream().filter(Origem::disponivel).map(Origem::id).findFirst()
+                    .orElse(origens.isEmpty() ? null : origens.get(0).id());
+        Runnable realcar = () -> cartoes.forEach((id, c) ->
+                c.setBackground(tema.peca(id.equals(newOrigem) ? "ui.pergaminho" : "ui.pergaminho_escuro")));
+        for (Origem o : origens) {
+            boolean escolhivel = o.disponivel() || depuracao;
+            Table card = ui.fundo("ui.pergaminho_escuro");
+            card.left().top();
+            card.defaults().left().growX();
+            card.add(new Label(o.nome(), escolhivel ? tema.ferrugem : tema.tintaSuave)).row();
+            if (o.regiao() != null && !o.regiao().isBlank())
+                card.add(new Label(texts.get("novo.regiao", o.regiao()), tema.tintaSuave)).row();
+            if (o.descricao() != null && !o.descricao().isBlank()) {
+                Label d = new Label(o.descricao(), escolhivel ? tema.tinta : tema.tintaSuave);
+                d.setWrap(true);
+                card.add(d).padTop(2).row();
+            }
+            if (!o.disponivel())
+                card.add(new Label(texts.get(depuracao ? "novo.ainda_nao_debug" : "novo.ainda_nao"), tema.tintaSuave)).padTop(2).row();
+            if (!o.disponivel() && !depuracao) card.setColor(1f, 1f, 1f, 0.55f);
+            cartoes.put(o.id(), card);
+            list.add(card).padBottom(line(0.4f)).row();
+            if (escolhivel) {
+                Runnable escolher = () -> { newOrigem = o.id(); realcar.run(); };
+                card.setTouchable(com.badlogic.gdx.scenes.scene2d.Touchable.enabled);
+                card.addListener(new com.badlogic.gdx.scenes.scene2d.utils.ClickListener() {
+                    @Override public void clicked(com.badlogic.gdx.scenes.scene2d.InputEvent e, float x, float y) { escolher.run(); }
+                });
+                foco.adicionar(card, escolher);
+            }
+        }
+        realcar.run();
+        list.add().height(line(0.4f)).row();
 
         list.add(new Label(texts.get("novo.nome"), tema.tintaSuave)).row();
         TextField.TextFieldStyle tfs = new TextField.TextFieldStyle(font, tema.cor("tinta"),
@@ -248,7 +289,7 @@ public final class MenuUi implements Disposable {
             settings.contemplativo = newRitmo == 1;
             settings.save();
             actions.newGame(settings.nome, newRitmo == 1 ? etrava.sim.api.Simulation.PACE_CONTEMPLATIVE
-                    : newRitmo == 2 ? etrava.sim.api.Simulation.PACE_EXPLORADOR : etrava.sim.api.Simulation.PACE_NORMAL);
+                    : newRitmo == 2 ? etrava.sim.api.Simulation.PACE_EXPLORADOR : etrava.sim.api.Simulation.PACE_NORMAL, newOrigem);
         })).minHeight(font.getLineHeight() * 1.9f).padRight(line(1f));
         buttons.add(button(foco, texts.get("menu.voltar"), voltar)).minHeight(font.getLineHeight() * 1.9f);
         painel.add(buttons).left().padTop(line(0.5f));

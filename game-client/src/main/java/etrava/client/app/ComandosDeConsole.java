@@ -37,7 +37,7 @@ public final class ComandosDeConsole {
                         + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
                         + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
                         + "arcos | arco ID ESTAGIO | prop CHAVE ESTADO | status NPC SITUACAO | ato ID | epilogo\n"
-                        + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro N\n"
+                        + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro [MOEDA] N | cambista COMERCIO | origem ID\n"
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
@@ -279,8 +279,28 @@ public final class ComandosDeConsole {
                 ctx.sim.applyNow(List.of(new Effect.Give(p[1], p.length > 2 ? (int) num(p, 2) : 1, 0)));
                 return "recebeu " + p[1];
             case "dinheiro":
+                if (p.length > 2) { // dinheiro MOEDA N: dá na moeda pedida (F1-05)
+                    if (!ctx.content.currencies().containsKey(p[1]))
+                        return "moedas: " + String.join(", ", ctx.content.currencies().keySet());
+                    ctx.sim.stateWorld().somar(p[1], (int) num(p, 2));
+                    return v.moedas().toString();
+                }
                 ctx.sim.applyNow(List.of(new Effect.Give(null, 0, (int) num(p, 1))));
                 return v.money() + " moedas";
+            case "cambista": { // depuração (F1-05): faz de um comerciante existente um cambista cobre/ficha
+                var m = p.length < 2 ? null : ctx.content.merchants().get(p[1]);
+                if (m == null) return "use: cambista COMERCIO (um de: " + String.join(", ", ctx.content.merchants().keySet()) + ")";
+                ctx.content.merchants().put(m.id(), new etrava.sim.content.MerchantDef(m.id(), m.npc(), m.cash(), m.stock(),
+                        m.buys(), m.restockDays(), m.when(), m.supply(), new etrava.sim.content.MerchantDef.Exchange("cobre", "ficha", 3)));
+                return p[1] + " agora troca cobre por ficha (3 para 1)";
+            }
+            case "origem": { // novo jogo nessa origem (depuração, F1-05)
+                if (p.length < 2 || !ctx.content.origins().containsKey(p[1]))
+                    return "origens: " + String.join(", ", ctx.content.origins().keySet());
+                fecharTudo();
+                acoes.menuActions().newGame("", etrava.sim.api.Simulation.PACE_NORMAL, p[1]);
+                return "novo jogo na origem " + p[1];
+            }
             case "encontro": // força um encontro de encounters.yaml, se o jogador estiver na área dele
                 ctx.sim.applyNow(List.of(new Effect.Encounter(p[1])));
                 return v.enemies().size() + " inimigo(s) na área";

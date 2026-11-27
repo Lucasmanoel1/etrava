@@ -1,0 +1,14 @@
+# F1-05 — a tela de origem, o começo em Fornal provisória e o comércio com duas moedas.
+#   gradlew :game-client:captures -Proteiro=f1 -Psaida=docs/capturas/f1
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - {nome: origem_tela, tela: origem_tela, area: vila, cmds: ["novo"]}
+  - {nome: origem_tela_grande, tela: origem_tela_grande, area: vila, tamanho: [1920, 1080], cmds: ["novo"]}
+  # o começo em Fornal provisória (o comando "origem" é o do console de depuração)
+  - {nome: fornal_comeco, tela: fornal_comeco, area: vila, quadros: 120, cmds: ["origem fornal", "hora 10", "zoom 2"]}
+  - {nome: fornal_mochila, tela: fornal_mochila, area: vila, quadros: 120, cmds: ["origem fornal", "hora 10", "mochila"]}
+  # a casa: moeda e mais fichas no bolso; o comércio comum e o com cambista
+  - {nome: comercio_duas_moedas, tela: comercio_duas_moedas, area: taverna, cmds: ["hora 12", "dinheiro 60", "dinheiro ficha 7", "dar pao 2", "comercio taverna"]}
+  - {nome: comercio_cambista, tela: comercio_cambista, area: taverna, cmds: ["hora 12", "dinheiro 60", "dinheiro ficha 7", "cambista taverna", "comercio taverna"]}
+  - {nome: hud_duas_moedas, tela: hud_duas_moedas, area: vila, cmds: ["hora 10", "dinheiro ficha 7"]}

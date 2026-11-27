@@ -307,10 +307,11 @@ public final class GameUi implements Disposable {
 
     /** Monta ou esconde cada tela conforme o estado; não desenha. */
     void update(WorldView view, TradeView trade, Economy eco) {
+        contexto.moedaLocal = view.moedaLocal();
         comercio.atualizar(view, trade, eco);
         boolean showInventory = inventoryOpen && eco != null && trade == null && !epilogueOpen;
         if (showInventory) {
-            String sig = view.money() + "|" + view.inventory() + "|" + view.equipment() + "|" + Math.round(view.hunger());
+            String sig = view.moedas() + "|" + view.moedaLocal() + "|" + view.inventory() + "|" + view.equipment() + "|" + Math.round(view.hunger());
             if (!sig.equals(inventoryShown)) {
                 mochila.montar(view, eco);
                 inventoryShown = sig;
@@ -340,9 +341,15 @@ public final class GameUi implements Disposable {
         caderno.atualizar(view, notebookOpen && d == null && !epilogueOpen);
     }
 
-    /** "1 moeda", "12 moedas". */
+    /** "1 moeda", "12 moedas" (ou fichas), na moeda do lugar. */
     public String coins(int n) {
         return contexto.moedas(n);
+    }
+
+    /** O dinheiro para o HUD: a moeda do lugar e, discreto, as outras que se carrega. */
+    public String dinheiro(WorldView view) {
+        contexto.moedaLocal = view.moedaLocal();
+        return contexto.dinheiro(view);
     }
 
     /**

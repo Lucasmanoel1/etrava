@@ -293,8 +293,9 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     private final class MenuActions implements MenuUi.Actions {
-        @Override public void newGame(String name, double pace) {
-            Simulation s = Simulation.newGame(ctx.content, System.nanoTime(), null, pace);
+        @Override public void newGame(String name, double pace, String originId) {
+            Simulation s = Simulation.newGame(ctx.content, System.nanoTime(), null, pace,
+                    originId != null ? originId : etrava.sim.world.World.ORIGEM_PADRAO);
             s.stateWorld().playerName = name == null ? "" : name;
             sessao.startGame(s);
             LOG.info("Novo jogo: semente={}, nome='{}', ritmo={}", s.view().seed(), name,
@@ -335,10 +336,23 @@ public final class EtravaGame extends ApplicationAdapter {
         @Override public void quit() { Gdx.app.exit(); }
         @Override public void settingsChanged() { applySettings(); }
         @Override public List<MenuUi.Slot> slots(boolean forSaving) { return sessao.saveSlots(forSaving); }
-        @Override public String originName() { return ctx.content.origin().name(); }
-        @Override public String originDescription() {
-            return ctx.content.origin().description() != null ? ctx.content.origin().description() : "";
+        @Override public List<MenuUi.Origem> origens() {
+            List<MenuUi.Origem> out = new java.util.ArrayList<>();
+            for (var o : ctx.content.origins().values()) {
+                String regiao = null;
+                for (var l : ctx.content.locations().values()) {
+                    if (o.comarcaOuPadrao().equals(l.comarca()) && l.region() != null && ctx.content.regions().containsKey(l.region())) {
+                        regiao = ctx.content.regions().get(l.region()).name();
+                        break;
+                    }
+                }
+                out.add(new MenuUi.Origem(o.id(), o.name() != null ? o.name() : o.id(),
+                        o.description() != null ? o.description() : "", regiao, o.disponivel()));
+            }
+            out.sort(java.util.Comparator.comparing(o -> !o.disponivel())); // as abertas primeiro; a ordem do conteúdo se mantém
+            return out;
         }
+        @Override public boolean depuracao() { return debug.enabled(); }
         @Override public boolean canSave() {
             return ctx.sim != null && ctx.sim.view().dialogue() == null && ctx.sim.view().trade() == null && !ctx.sim.view().dead()
                     && !ctx.sim.combat().inCombat();
@@ -580,7 +594,7 @@ public final class EtravaGame extends ApplicationAdapter {
             String depuracao = !debug.panelVisible() ? null : String.format(Locale.ROOT,
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
-            ctx.hud.topo(v.clock().format(), v.clock().minuteOfDay(), Integer.toString(v.money()), estado, depuracao, dt);
+            ctx.hud.topo(v.clock().format(), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
             if (v.dialogue() == null && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela
                 String habilidades = v.enemies().isEmpty() ? null // as teclas de luta só aparecem quando há com quem lutar
                         : ctx.texts.get("hud.habilidades", cooldownText(Combat.HEAVY), cooldownText(Combat.PUSH));

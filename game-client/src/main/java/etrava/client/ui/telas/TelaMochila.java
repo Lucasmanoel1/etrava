@@ -125,7 +125,7 @@ public final class TelaMochila {
         Table dinheiro = new Table();
         dinheiro.left();
         dinheiro.add(c.ui.icone("ui.bolsa")).padRight(4);
-        Label din = new Label(c.texts.get("mochila.dinheiro", c.moedas(view.money())), tema.tinta);
+        Label din = new Label(c.texts.get("mochila.dinheiro", c.dinheiro(view)), tema.tinta);
         din.setWrap(true);
         dinheiro.add(din).growX();
         esquerda.add(dinheiro).growX().padTop(4).row();

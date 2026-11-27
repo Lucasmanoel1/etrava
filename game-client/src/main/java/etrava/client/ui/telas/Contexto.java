@@ -70,9 +70,30 @@ public final class Contexto {
         return String.format(Locale.ROOT, "%.1f", v).replace('.', ',');
     }
 
-    /** "1 moeda", "12 moedas". */
+    /** A moeda do lugar onde o jogador está (a tela de cima a atualiza a cada quadro); null = a padrão. */
+    public String moedaLocal;
+
+    /** "1 moeda", "12 moedas" (ou "1 ficha", "12 fichas"), na moeda do lugar. */
     public String moedas(int n) {
-        return n == 1 ? texts.get("moeda.uma") : texts.get("moeda.varias", Integer.toString(n));
+        return moedas(n, moedaLocal);
+    }
+
+    /** O valor com o nome da moeda {@code id} (do conteúdo); sem a moeda no conteúdo, cai em "moeda(s)". */
+    public String moedas(int n, String id) {
+        var def = id == null ? null : content.currencies().get(id);
+        if (def == null) return n == 1 ? texts.get("moeda.uma") : texts.get("moeda.varias", Integer.toString(n));
+        return n + " " + (n == 1 ? def.name() : def.plural());
+    }
+
+    /**
+     * O dinheiro de quem joga: a moeda do lugar e, discreto, o que ele tem de outras moedas
+     * ("12 moedas · 3 fichas").
+     */
+    public String dinheiro(etrava.sim.api.WorldView view) {
+        StringBuilder sb = new StringBuilder(moedas(view.money(), view.moedaLocal()));
+        for (var e : view.moedas().entrySet())
+            if (e.getValue() > 0 && !e.getKey().equals(view.moedaLocal())) sb.append(" · ").append(moedas(e.getValue(), e.getKey()));
+        return sb.toString();
     }
 
     public String fome(double hunger) {

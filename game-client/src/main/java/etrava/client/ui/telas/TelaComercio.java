@@ -59,7 +59,7 @@ public final class TelaComercio {
             foco = null;
             return;
         }
-        String sig = t + "|" + view.money() + "|" + aba + "|" + saldo
+        String sig = t + "|" + view.moedas() + "|" + view.moedaLocal() + "|" + aba + "|" + saldo
                 + (eco == null ? "" : "|" + Math.round(eco.weight() * 10) + "|" + Math.round(eco.capacity() * 10));
         if (!sig.equals(assinatura)) {
             montar(view, t, eco);
@@ -107,7 +107,7 @@ public final class TelaComercio {
             cabeca.add(dono).growX();
         } else {
             cabeca.add(c.ui.icone("ui.bolsa")).padRight(4);
-            cabeca.add(new Label(c.texts.get("comercio.seu_dinheiro", c.moedas(view.money())), tema.tinta)).padRight(16);
+            cabeca.add(new Label(c.texts.get("comercio.seu_dinheiro", c.dinheiro(view)), tema.tinta)).padRight(16);
             cabeca.add(new Label(c.texts.get("comercio.caixa", c.moedas(t.partnerCash())), tema.tintaSuave)).padRight(16);
             int op = t.opinionPercent();
             Label opiniao = new Label(op == 0 ? c.texts.get("comercio.opiniao_neutra")
@@ -116,6 +116,10 @@ public final class TelaComercio {
             cabeca.add(opiniao).growX();
         }
         painel.add(cabeca).growX().padBottom(6).row();
+        if (!t.container() && eco != null) {
+            var cambista = c.content.merchants().get(t.partnerId());
+            if (cambista != null && cambista.exchange() != null) painel.add(cambio(view, cambista, eco)).growX().padBottom(6).row();
+        }
 
         // abas-fita
         Table abas = new Table();
@@ -177,6 +181,32 @@ public final class TelaComercio {
         foco.restaurar(focado);
         raiz.validate();
         for (int i = 0; i < listas.size() && i < posicoes.size(); i++) Contexto.rolarPara(raiz, listas.get(i), posicoes.get(i));
+    }
+
+    /** A linha do cambista (F1-05): um botão por sentido, com o que a troca rende já com o Comércio. */
+    private Table cambio(WorldView view, etrava.sim.content.MerchantDef m, Economy eco) {
+        var x = m.exchange();
+        Table linha = new Table();
+        linha.left();
+        linha.add(new Label(c.texts.get("comercio.cambio"), c.tema.ferrugem)).padRight(10);
+        // ida (de -> para): um punhado de 3 unidades do par; volta: 3 da moeda de lá
+        String[][] sentidos = {{x.de(), x.para()}, {x.para(), x.de()}};
+        for (String[] s : sentidos) {
+            int quantia = s[0].equals(x.de()) ? x.taxa() * 3 : 3;
+            int ganho = eco.cambio(m, s[0], quantia);
+            boolean pode = ganho > 0 && view.moedas().getOrDefault(s[0], 0) >= quantia;
+            String texto = c.texts.get("comercio.cambio_trocar", c.moedas(quantia, s[0]), c.moedas(ganho, s[1]));
+            Runnable trocar = !pode ? null : () -> c.comando.accept(new Command.Cambiar(s[0], quantia));
+            TextButton b = c.botao(texto, trocar);
+            b.setDisabled(!pode);
+            if (foco != null) foco.adicionar(b, trocar);
+            linha.add(b).padRight(8);
+        }
+        var de = c.content.currencies().get(x.de());
+        var para = c.content.currencies().get(x.para());
+        if (de != null && para != null)
+            c.ui.dica(linha, c.texts.get("comercio.cambio_dica", c.moedas(x.taxa(), x.de()), para.name()));
+        return linha;
     }
 
     private void escolherAba(String nome) {
