@@ -1,12 +1,32 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-26
+Última atualização: 2026-11-27
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). **Marco atual: F1 — Origens no motor** (`docs/expansao/v0.3/F1.md`); a prancha vai junto na parada do F1.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). **F1 — Origens no motor: na parada** (2026-11-27, D-175). Próximo: F2 — a fatia de Fornal (portão visual), só quando o diretor mandar continuar.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F1 (origens no motor)
+**Feito (F1-01 a F1-07):**
+- **Save 9** com `origin`, moedas e cartas em trânsito; os saves do esquema 8 (dia 3, 15, 25 fora) carregam (`MigracaoTest`).
+- **Várias origens** (`content/origins/`): o aprendiz de Pedra-Mansa e o operário de Fornal (provisório, `available: false`, só com `--debug`). Quem joga outra origem encontra o aprendiz em Pedra-Mansa como morador comum (`standIn`: 3 conversas curtas com o Avel).
+- **Duas moedas** (`cobre` em Ferrugem, `ficha` em Caldris) e **câmbio** (a volta paga 80 %). O HUD, o comércio e a mochila mostram a moeda do lugar e a de fora, se você tiver.
+- **Fornal provisória:** região `caldris`, lugar `fornal`, sala `fornal_oficina` (14 × 10, placeholders), capítulo `cap1_fornal`.
+- **Correio entre regiões** (`world/news.yaml`): a notícia viaja com atraso e só chega com um portador; sem portador, espera. Fica vazio até existirem portadores de verdade (F5/F6).
+- **Tela de novo jogo** com cartões de origem. No console: `origem ID`, `cambista LUGAR`, `dinheiro MOEDA N`.
+
+**Testes:** `gradlew verificar` verde em 11 min 53 s (fumaça 17 áreas × 3 sementes + viagem, 0 falha; VT-01 428/0; VT-03 144 cenas; AT-16 ok). `validateContent` 0 aviso. `ReferenciaTest` (crônicas do Cap. I): todo evento igual; só a linha `hash:` mudou com o save 9. `MigracaoTest` com os 3 saves `esquema8_*` verde. Os 4 avisos de asset ausente do AT-16 (`prop.bigorna`, `prop.bv_trilho_solto`, `estrutura.parede_x`, `sfx.combate.dano` 4) vêm de antes da 0.3.
+
+**Como ver:**
+- Capturas: `docs/capturas/f1/contato.png` (tela de origem em 720p e 1080p; começo em Fornal; mochila em fichas; comércio com duas moedas e com cambista; HUD com duas moedas). Para gerar de novo: `gradlew :game-client:captures -Proteiro=f1 -Psaida=docs/capturas/f1`.
+- No IntelliJ: `gradlew run` → Novo jogo mostra as duas origens (Fornal apagada, "ainda não"). Com `--debug`, F1 → `origem fornal`.
+- A prancha de Caldris (aprovada por delegação, D-174): `docs/visual/caldris/prancha.png` e `PRANCHA.md`.
+
+**Problemas conhecidos:** depois de `origem fornal` pelo console, o aviso "Lugar anotado: Pedra-Mansa" do jogo anterior continua na tela (só pela depuração; num jogo novo pelo menu não acontece). Fornal é uma sala vazia com o sprite do aprendiz até o F2. O correio não tem portador de verdade.
+
+**A aprovar (D-175):** a volta do câmbio paga 80 %; o aprendiz como morador comum com 3 conversas curtas; Fornal fica `available: false` até o F5/F6.
 
 ## Parada do R8 (polimento e 0.2.0) — fim da versão
 **Feito (R8-01 a R8-09):**

@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-26. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -199,6 +199,6 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F1-02 | `standIn` | feito | etrava-codigo | aprendiz com 3 conversas curtas com o Avel; crônicas iguais |
 | F1-03 | Duas moedas e câmbio | feito | etrava-codigo | `cobre` e `ficha`; volta do câmbio paga 80 %; crônicas: só `hash:` |
 | F1-04 | Fornal provisória e a origem do operário | feito | etrava-mapa | corrigiu o dinheiro inicial (caía em cobre); linha do correio fica para quando houver portador (mudaria as crônicas) |
-| F1-05 | Tela de novo jogo e a moeda no cliente | em andamento | etrava-codigo | |
+| F1-05 | Tela de novo jogo e a moeda no cliente | feito | etrava-codigo | `origem ID`, `cambista`, `dinheiro MOEDA`; o aviso "Lugar anotado: Pedra-Mansa" do jogo anterior sobra na tela depois de `origem fornal` |
 | F1-06 | O correio entre regiões | feito | etrava-codigo | `news.yaml` vazio até existir `caldris` (F1-04) |
-| F1-07 | Junção e parada | livre | orquestrador | a prancha de Caldris vai junto |
+| F1-07 | Junção e parada | feito | orquestrador | `verificar` verde 11 min 53 s; crônicas: só `hash:`; saves do esquema 8 ok; D-175 |

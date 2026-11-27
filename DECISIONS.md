@@ -1408,3 +1408,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-26
 - **Decisão:** o diretor delegou as decisões da 0.3 ("sobre as decisões você toma"). A prancha `docs/visual/caldris/prancha.png` é aprovada com as condições do fim de `PRANCHA.md` (tijolo menos roxo que a referência; luz de gás nunca laranja; Fundo com 3+ andares ou chaminé viva; ficha de turno de latão no kit humano). 14 cores novas propostas (teto 22), gravadas só no F2. Prancha enxuta: referências e rampas, sem rasterizador isométrico; a prova de silhueta fica para o F2. Dreamina: 120 créditos (0.3: 120 de 900). Saves do esquema 8 gravados (F0-02). Também: o robô pode ser atualizado ao longo do projeto quando for barato (o diretor esclareceu D-172), mas a resistência de horas segue fora.
 - **Alternativa descartada:** prancha isométrica em Python como a do R0-03 (~1.000 linhas de script) — o F2 faz a mesma prova com o kit de verdade.
+
+## D-175 — Junção do F1: origens no motor na parada
+- **Data:** 2026-11-27
+- **Decisão:** F1 fechado para a parada. A volta do câmbio paga 80 % (o cambista ganha na volta, não na ida). Quem joga outra origem encontra o aprendiz em Pedra-Mansa como morador comum, com 3 conversas curtas com o Avel (`standIn`). Fornal fica `available: false` (só com `--debug`) até ter conteúdo (F5/F6). O correio entra com `news.yaml` sem portador real, para não mudar as crônicas do Cap. I. O aviso do jogo anterior que sobra depois do comando de depuração `origem` fica registrado e não é corrigido (não acontece pelo menu).
+- **Alternativa descartada:** liberar Fornal na tela agora: seria uma sala vazia com o sprite do aprendiz.
