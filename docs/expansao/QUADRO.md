@@ -216,11 +216,11 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F3-05 | Oito aparências de Fornal | feito | etrava-arte | `papel: camada` (o validador não tem `figurante`); peças `saco_costas`, `trouxa_costas` |
 | F3-06 | Junção e parada | feito em parte | orquestrador | `verificar` morto 2× por memória (fumaça sementes 1–2 ok); VT-01/VT-03/AT-16 e bench 1080p pendentes |
 | F4-01 | Reputação por grupo | feito | etrava-codigo | `group` efeito e condição; save só grava o que saiu do `start` (hash igual); tocou `LeituraDeRegras` (switch exaustivo) |
-| F4-02 | Turno com cota e multa | a fazer | etrava-codigo | onda 2 |
-| F4-03 | Aluguel e despejo | a fazer | etrava-codigo | onda 2 |
+| F4-02 | Turno com cota e multa | feito | etrava-codigo | `turno_caldeiraria` de prova (giver `ferreiro`: não havia `fn_supervisor` NPC); falta vira dívida na companhia; tolerância = janela `to` do job |
+| F4-03 | Aluguel e despejo | feito | etrava-codigo | `prova_quarto` na oficina de Fornal (pontos `cama`, `bau`); na junção o `AluguelTest` passou a descontar as faltas ao turno |
 | F4-04 | Desgaste e conserto | feito | etrava-codigo | faca 40, machadinha 60, cajado 50, gibão 90; martelo e camisa de linho (início do aprendiz e do operário) sem desgaste para não mexer nas crônicas; bancada = prop com `bancada` no id; save só grava se não vazio |
-| F4-05 | Receitas | a fazer | etrava-codigo | onda 2 |
-| F4-06 | Cena de grupo e encenação | a fazer | etrava-codigo | onda 1 |
+| F4-05 | Receitas | feito | etrava-codigo | 12 receitas, 10 itens novos (ícone placeholder); teste de preço usa o comerciante do posto (Fornal não tem) |
+| F4-06 | Cena de grupo e encenação | feito | etrava-codigo | 4 NPCs de prova em Fornal (`fn_oradora`, `fn_capataz`, `fn_operario`, `fn_fiscal`): crônicas com todo evento igual, só `hash:` regravada |
 | F4-07 | Cliente: turno, aluguel e grupos | a fazer | etrava-codigo | onda 3 |
 | F4-08 | Cliente: bancada e cena de grupo | a fazer | etrava-codigo | onda 3 |
 | F4-09 | Conteúdo de prova de Fornal | a fazer | etrava-conteudo | onda 3 |
