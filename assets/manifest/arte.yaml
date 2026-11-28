@@ -2780,6 +2780,206 @@
   scale: 2
   source: "Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.fig_fornal_1"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_1.png"
+  meta: "arte/personagens/fig_fornal_1.json"
+  frame:
+  - 40
+  - 64
+  anchor:
+  - 20.0
+  - 61.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0118
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_1.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_2"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_2.png"
+  meta: "arte/personagens/fig_fornal_2.json"
+  frame:
+  - 38
+  - 60
+  anchor:
+  - 19.0
+  - 57.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9529
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_2.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_3"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_3.png"
+  meta: "arte/personagens/fig_fornal_3.json"
+  frame:
+  - 40
+  - 63
+  anchor:
+  - 20.0
+  - 60.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0235
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_3.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_4"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_4.png"
+  meta: "arte/personagens/fig_fornal_4.json"
+  frame:
+  - 38
+  - 59
+  anchor:
+  - 19.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9294
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_4.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_5"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_5.png"
+  meta: "arte/personagens/fig_fornal_5.json"
+  frame:
+  - 54
+  - 63
+  anchor:
+  - 27.0
+  - 59.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9647
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_5.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_6"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_6.png"
+  meta: "arte/personagens/fig_fornal_6.json"
+  frame:
+  - 36
+  - 57
+  anchor:
+  - 18.0
+  - 55.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.8941
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_6.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_7"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_7.png"
+  meta: "arte/personagens/fig_fornal_7.json"
+  frame:
+  - 38
+  - 59
+  anchor:
+  - 19.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9412
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_7.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_fornal_8"
+  type: "spritesheet"
+  file: "arte/personagens/fig_fornal_8.png"
+  meta: "arte/personagens/fig_fornal_8.json"
+  frame:
+  - 42
+  - 67
+  anchor:
+  - 21.0
+  - 63.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0471
+  role: "camada"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fig_fornal_8.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.firmino"
   type: "spritesheet"
   file: "arte/personagens/firmino.png"

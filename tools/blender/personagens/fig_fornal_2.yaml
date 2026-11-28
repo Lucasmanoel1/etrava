@@ -1,0 +1,24 @@
+# fig_fornal_2 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+tipo: personagem
+id: fig_fornal_2
+manifesto: {id: personagem.fig_fornal_2, papel: camada}
+ficha:
+  idade: 27
+  oficio: operária de turno
+  traco: paletó curto quase preto + saia azul-escura + ficha de latão + cabelo preso
+  postura: ombros retos, passo curto
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.62, corpo: magro, sexo: f, cabeca: 1.25}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: saia, rampa: tecido_azul, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.18}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: preso}
+  - {peca: paleto_curto, rampa: quase_preto}
+  - {peca: ficha_turno, rampa: latao}

@@ -572,6 +572,23 @@ def cesto_carregado(c, r, mat):
     _cesto_grande(c, c.j["mao_e"])
 
 
+def saco_costas(c, r, mat):
+    """F3-05: saco de carga às costas do carregador: bojo alto e caído, boca amarrada sobre o ombro e uma alça."""
+    k = c.k
+    T = c.tronco
+    _bola("saco", 0.19 * k, mat, c.j["peito"], centro=(-0.22 * k, 0.02 * k, T * 0.28), escala=(0.70, 0.95, 1.30), sub=1, segs=12)
+    _bola("saco_boca", 0.07 * k, mat, c.j["peito"], centro=(-0.17 * k, 0.03 * k, T * 0.86), escala=(0.9, 0.9, 0.8), sub=1, segs=8)
+    _caixa("saco_alca", (0.04 * k, 0.26 * k, 0.04 * k), (-0.09 * k, 0, T * 0.62), _mat_linho(), c.j["peito"], sub=0)
+
+
+def trouxa_costas(c, r, mat):
+    """F3-05: trouxa de roupa limpa da lavadeira, redonda, apoiada nas costas e presa por um nó no ombro."""
+    k = c.k
+    T = c.tronco
+    _bola("trouxa_costas", 0.17 * k, mat, c.j["peito"], centro=(-0.20 * k, -0.03 * k, T * 0.46), escala=(0.85, 1.0, 0.95), sub=1, segs=12)
+    _bola("trouxa_no", 0.05 * k, mat, c.j["peito"], centro=(-0.15 * k, -0.03 * k, T * 0.88), escala=(1.0, 1.0, 0.9), sub=1, segs=8)
+
+
 PECAS = {
     "saia": (saia, "tecido_marrom"), "corpete": (corpete, "tecido_marrom"), "colete": (colete, "tecido_marrom"),
     "gibao": (gibao, "couro"), "casaco": (casaco, "tecido_cinza"), "capa": (capa, "tecido_marrom"),
@@ -586,4 +603,5 @@ PECAS = {
     "corrente_relogio": (corrente_relogio, "latao"), "bolsa_moedas": (bolsa_moedas, "couro"), "fardo": (fardo, "linho"),
     "paleto_curto": (paleto_curto, "tecido_cinza"), "ficha_turno": (ficha_turno, "latao"),
     "cesto_carregado": (cesto_carregado, "palha"),
+    "saco_costas": (saco_costas, "linho"), "trouxa_costas": (trouxa_costas, "la_crua"),
 }

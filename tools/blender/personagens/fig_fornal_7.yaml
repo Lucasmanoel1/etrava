@@ -1,0 +1,24 @@
+# fig_fornal_7 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+tipo: personagem
+id: fig_fornal_7
+manifesto: {id: personagem.fig_fornal_7, papel: camada}
+ficha:
+  idade: 52
+  oficio: mulher de xale
+  traco: xale cinza grande + saia longa marrom + lenço escuro
+  postura: encolhida no xale
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.60, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_marrom, manga: longa}
+  - {peca: saia, rampa: tecido_marrom, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: lenco_cabeca, rampa: quase_preto}
+  - {peca: xale, rampa: tecido_cinza}

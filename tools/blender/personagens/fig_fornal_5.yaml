@@ -1,0 +1,25 @@
+# fig_fornal_5 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+tipo: personagem
+id: fig_fornal_5
+manifesto: {id: personagem.fig_fornal_5, papel: camada}
+ficha:
+  idade: 70
+  oficio: velho de bengala
+  traco: bengala + manta marrom + cabelo grisalho + curvado
+  postura: passo muito curto, apoiado
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.64, corpo: magro, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_marrom, manga: longa}
+  - {peca: manta, rampa: tecido_marrom}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
+  - {peca: chapeu_aba, rampa: quase_preto}
+ferramenta: {mao_d: bengala}
