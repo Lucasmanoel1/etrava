@@ -1,0 +1,19 @@
+# Turnos com cota (F4-02). O turno é um trabalho (jobs) que tem cota, multa e dias.
+#   id, job:    o turno e o trabalho que o executa
+#   origin:     só vale para quem começou nesta origem
+#   days:       todos | lista de seg, ter, qua, qui, sex, sab, dom (o dia 1 é segunda)
+#   start:      hora de começar; tolerance: horas de folga (a janela do trabalho deve acabar em start + tolerance)
+#   quota:      produção mínima; fine: multa (da paga se abaixo da cota; dívida na companhia se faltar)
+#   currency:   moeda da multa; group: reputação que sobe (+1) ou desce (−2) com a cota
+# Entrada de prova: o F4-09 escreve o conteúdo final.
+
+- id: turno_caldeiraria
+  job: turno_caldeiraria
+  origin: fornal
+  days: [seg, ter, qua, qui, sex, sab]
+  start: "06:00"
+  tolerance: 0.5
+  quota: 4
+  fine: 2
+  currency: ficha
+  group: turno

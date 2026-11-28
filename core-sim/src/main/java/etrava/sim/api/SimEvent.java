@@ -159,6 +159,15 @@ public sealed interface SimEvent {
     /** A reputação do jogador num grupo mudou (F4-01). */
     record GroupChanged(String id, int de, int para) implements SimEvent {}
 
+    /** O turno foi cumprido: a produção alcançou a cota (F4-02). */
+    record ShiftDone(String shift, double produzido, int quota, int multa) implements SimEvent {}
+
+    /** O turno terminou abaixo da cota; a multa saiu da paga (F4-02). */
+    record QuotaMissed(String shift, double produzido, int quota, int multa) implements SimEvent {}
+
+    /** O jogador faltou ao turno do dia; a multa virou dívida na companhia (F4-02). */
+    record ShiftMissed(String shift, int dia, int multa) implements SimEvent {}
+
     // ---- grupo (0.2, R4-02)
 
     /** O grupo mudou: {@code entrou} = true quando o NPC entrou; false quando saiu. */

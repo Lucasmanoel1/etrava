@@ -647,6 +647,23 @@ final class NarrativeValidator {
             condition("jobs.yaml", where, j.condition());
             effects("jobs.yaml", where, j.finishEffects(), "trabalho:" + j.id());
         }
+        for (etrava.sim.content.ShiftDef s : db.shifts().values()) { // F4-02
+            String where = "turno '" + s.id() + "'";
+            if (!db.jobs().containsKey(s.job())) errors.add("shifts.yaml: " + where + ": trabalho inexistente '" + s.job() + "'");
+            if (s.origin() != null && !db.origins().containsKey(s.origin()))
+                errors.add("shifts.yaml: " + where + ": origem inexistente '" + s.origin() + "'");
+            if (!db.groups().containsKey(s.group()))
+                errors.add("shifts.yaml: " + where + ": grupo inexistente '" + s.group() + "' (ver world/groups.yaml)");
+            if (!db.groups().containsKey("companhia"))
+                errors.add("shifts.yaml: " + where + ": a falta cobra do grupo 'companhia', que não existe");
+            if (s.currency() == null || !db.currencies().containsKey(s.currency()))
+                errors.add("shifts.yaml: " + where + ": moeda inexistente '" + s.currency() + "'");
+            if (!s.diasValidos()) errors.add("shifts.yaml: " + where + ": days deve ser 'todos' ou lista de seg..dom");
+            if (s.quota() <= 0 || s.fine() < 0 || s.tolerance() < 0)
+                errors.add("shifts.yaml: " + where + ": quota > 0, fine >= 0 e tolerance >= 0");
+            if (s.start() == null || !s.start().matches("([01]\\d|2[0-3]):[0-5]\\d"))
+                errors.add("shifts.yaml: " + where + ": start deve ser HH:MM");
+        }
         for (ContainerDef c : db.containers().values()) {
             String where = "contêiner '" + c.id() + "'";
             if (!c.wellFormed()) {

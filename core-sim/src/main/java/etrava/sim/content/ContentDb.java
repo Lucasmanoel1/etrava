@@ -91,6 +91,7 @@ public final class ContentDb {
     private final Map<String, RegionDef> regions = new LinkedHashMap<>();
     private final Map<String, CurrencyDef> currencies = new LinkedHashMap<>();
     private final Map<String, GroupDef> groups = new LinkedHashMap<>();
+    private final Map<String, ShiftDef> shifts = new LinkedHashMap<>();
     private final Map<String, LocationDef> locations = new LinkedHashMap<>();
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
     private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
@@ -271,6 +272,7 @@ public final class ContentDb {
         list(contentDir, "merchants", new TypeReference<List<MerchantDef>>() {}, MerchantDef::id, merchants,
                 "comerciante");
         list(contentDir, "jobs", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
+        list(contentDir, "shifts", new TypeReference<List<ShiftDef>>() {}, ShiftDef::id, shifts, "turno");
         list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
                 "contêiner");
         Path economyFile = contentDir.resolve(ECONOMY_FILE);
@@ -409,6 +411,8 @@ public final class ContentDb {
         return null;
     }
     public Map<String, JobDef> jobs() { return jobs; }
+    /** Turnos com cota (content/shifts, F4-02). */
+    public Map<String, ShiftDef> shifts() { return shifts; }
     public Map<String, ContainerDef> containers() { return containers; }
     public SkillsDef skills() { return skills; }
     /** Comunidades que têm ao menos um NPC (para relatórios de reputação). */

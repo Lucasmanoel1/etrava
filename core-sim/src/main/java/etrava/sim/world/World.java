@@ -179,6 +179,13 @@ public final class World implements WorldView {
 
     @Override public Map<String, Integer> grupos() { return grupos; }
 
+    /** Faltas por turno (F4-02): id do turno → quantas vezes faltou. Vazio = nenhuma. */
+    public final Map<String, Integer> turno = new java.util.TreeMap<>();
+    /** Dívidas por credor (F4-02): "companhia" → multas de falta somadas. Vazio = nenhuma. */
+    public final Map<String, Integer> dividas = new java.util.TreeMap<>();
+    /** Último dia já conferido pelo passo de dia do turno (0 = nunca). */
+    public int turnoConferido;
+
     /** NPCs no grupo do jogador, na ordem em que entraram. */
     public final List<String> party = new ArrayList<>();
     /** Vida e estado de cada aliado do grupo. */
