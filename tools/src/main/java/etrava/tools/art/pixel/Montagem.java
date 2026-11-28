@@ -112,7 +112,7 @@ final class Montagem {
             case "personagem", "lobo", "vulto" -> "personagens";
             case "chao", "pisos" -> "chao";   // V6: pisos de interior (tarefas/pisos.py)
             case "decoracao" -> "decoracao";
-            case "casa", "predio" -> "construcoes";   // R2-02: o prédio de Brasa-Velha (ferrugem_cidade/)
+            case "casa", "predio", "predio_caldris" -> "construcoes";   // R2-02: o prédio de Brasa-Velha (ferrugem_cidade/); F2-02: o de Caldris
             case "objetos" -> "objetos";
             case "moveis" -> "moveis";   // V6: móveis dos interiores (tools/blender/interiores)
             case "paredes" -> "interiores";   // V6: casca dos cômodos (paredes de fundo e de corte)

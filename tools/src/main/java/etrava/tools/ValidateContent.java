@@ -17,7 +17,8 @@ public final class ValidateContent {
         arte = new java.util.ArrayList<>(arte);
         arte.addAll(etrava.tools.art.pixel.ValidaConstrucoes.validar(content,
                 assets.toAbsolutePath().getParent().resolve("tools/blender/construcoes"),
-                assets.toAbsolutePath().getParent().resolve("tools/blender/ferrugem_cidade/construcoes")));
+                assets.toAbsolutePath().getParent().resolve("tools/blender/ferrugem_cidade/construcoes"),
+                assets.toAbsolutePath().getParent().resolve("tools/blender/caldris/construcoes")));
         if (!arte.isEmpty()) {
             System.err.println("Arte inválida (" + arte.size() + " problema(s)):");
             for (String p : arte) System.err.println("  - " + p);

@@ -1,0 +1,15 @@
+# Props de Caldris (Fornal, o Fundo). Arquivo de junção: o props.yaml principal não muda.
+# Pegadas = fichas de tools/blender/caldris/construcoes (VT-07). As luzes são das janelas e do lampião;
+# cor de gás (amarelo-esverdeado, luz_gas), nunca de brasa.
+
+- id: fn_cortico
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 13.0
+  blocks: true
+
+- id: fn_casa_turno
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 10.0
+  blocks: true
