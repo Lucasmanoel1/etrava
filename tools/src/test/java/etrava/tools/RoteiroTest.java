@@ -37,7 +37,8 @@ class RoteiroTest {
             new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"),
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
             new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
-            new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"));
+            new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"),
+            new Condition.Group("turno", 10, null));
 
     private static final List<Effect> EFEITOS = List.of(
             new Effect.SetFlag("a", true), new Effect.SetVar("v", 2), new Effect.AddVar("v", -1),
@@ -50,7 +51,9 @@ class RoteiroTest {
             new Effect.Deed("x"), new Effect.Give("sopa", 1, 3), new Effect.Take(null, 1, 3),
             new Effect.PriceMod("sal", 2), new Effect.Train("labia", 0.5), new Effect.StartJob("oficina"),
             new Effect.StartTrade("taverna"), new Effect.Encounter("e"), new Effect.NpcSchedule("avel", "estrada"),
-            new Effect.Travel("estrada_do_cobre", "posto_encruzilhada"), new Effect.Party("avel", true));
+            new Effect.Travel("estrada_do_cobre", "posto_encruzilhada"), new Effect.Party("avel", true),
+            new Effect.Group("turno", -2), new Effect.IrPara("avel", "porta"), new Effect.Olhar("avel", "player"),
+            new Effect.Esperar(1.5), new Effect.Scene("prova_assembleia", "fornal_fundo"));
 
     @Test
     void todoTipoDeCondicaoTemFrase() {
@@ -115,9 +118,9 @@ class RoteiroTest {
                 List.of(new etrava.sim.content.DialogueDef.Start(Condition.ALWAYS, "a")),
                 new java.util.LinkedHashMap<>(java.util.Map.of(
                         "a", new etrava.sim.content.DialogueDef.Node("a", null, "oi", List.of(), List.of(), null,
-                                List.of(), null, List.of()),
+                                List.of(), null, List.of(), null, null, List.of(), null),
                         "b", new etrava.sim.content.DialogueDef.Node("b", null, "perdido", List.of(), List.of(), null,
-                                List.of(), null, List.of()))));
+                                List.of(), null, List.of(), null, null, List.of(), null))));
         String md = Roteiro.gerar(db.npcs().get("avel"), d, db);
         assertTrue(md.indexOf("## b") > md.indexOf("Nunca é alcançado"), md);
         assertTrue(md.contains("nunca é alcançado"), md);

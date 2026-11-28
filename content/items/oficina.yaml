@@ -1,0 +1,83 @@
+# Peças comuns de oficina (F4-05): saem das receitas de content/recipes.yaml. Ícone: placeholder até o F8.
+- id: dobradica
+  name: Dobradiça
+  description: "Duas abas e um pino. Porta que range é porta que ainda está no lugar."
+  category: material
+  tags: [oficina]
+  weight: 0.2
+  value: 5
+
+- id: cabo_ferramenta
+  name: Cabo de ferramenta
+  description: "Madeira lisa de tanta mão. Serve a martelo, enxada e picareta."
+  category: material
+  tags: [oficina]
+  weight: 0.5
+  value: 3
+
+- id: rebite
+  name: Rebite
+  description: "Um pino de ferro que só é útil depois de amassado."
+  category: material
+  tags: [oficina]
+  weight: 0.05
+  value: 1
+
+- id: gancho
+  name: Gancho de ferro
+  description: "Dobrado a frio num dia ruim. Segura mais do que parece."
+  category: material
+  tags: [oficina]
+  weight: 0.3
+  value: 4
+
+- id: fivela
+  name: Fivela
+  description: "Para cinto, para arreio, para o que precisar ficar apertado."
+  category: material
+  tags: [oficina]
+  weight: 0.1
+  value: 4
+
+- id: corrente
+  name: Palmo de corrente
+  description: "Elos desiguais, todos fechados. Falta o resto dela."
+  category: material
+  tags: [oficina]
+  weight: 0.8
+  value: 7
+
+- id: ferradura
+  name: Ferradura
+  description: "Para animal de carga. Quem tem animal de carga paga sem reclamar."
+  category: material
+  tags: [oficina]
+  weight: 0.6
+  value: 5
+
+- id: grampo
+  name: Grampo
+  description: "Um U de ferro para prender uma coisa em outra."
+  category: material
+  tags: [oficina]
+  weight: 0.1
+  value: 2
+
+- id: cunha
+  name: Cunha de madeira
+  description: "Entra a golpes, sai a golpes. Entre uma coisa e outra, segura."
+  category: material
+  tags: [oficina]
+  weight: 0.3
+  value: 2
+
+- id: faca_simples
+  name: Faca simples
+  description: "Lâmina de sobra num cabo de madeira. Corta, e é só isso que promete."
+  category: arma
+  slot: mainHand
+  weight: 0.3
+  value: 4
+  stats: {dano: 2}
+  durability: 30
+  repairWith: [ferro, sucata]

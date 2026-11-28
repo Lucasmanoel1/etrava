@@ -677,6 +677,24 @@ final class NarrativeValidator {
             if (s.start() == null || !s.start().matches("([01]\\d|2[0-3]):[0-5]\\d"))
                 errors.add("shifts.yaml: " + where + ": start deve ser HH:MM");
         }
+        for (etrava.sim.content.RecipeDef r : db.recipes().values()) {
+            String where = "receita '" + r.id() + "'";
+            if (r.out() == null || r.out().item() == null || r.out().amount() <= 0 || r.inList().isEmpty()
+                    || r.hoursOrDefault() <= 0) {
+                errors.add("recipes.yaml: " + where + ": precisa de out {item, qty > 0}, in (ao menos um) e hours > 0");
+                continue;
+            }
+            item("recipes.yaml", where, r.out().item());
+            for (etrava.sim.content.RecipeDef.Stack s : r.inList()) {
+                item("recipes.yaml", where, s.item());
+                if (s.amount() <= 0) errors.add("recipes.yaml: " + where + ": quantidade de '" + s.item() + "' deve ser > 0");
+            }
+            skill("recipes.yaml", where, r.skillId());
+            if (r.minSkill() < 0 || r.minSkill() > 100)
+                errors.add("recipes.yaml: " + where + ": min deve estar entre 0 e 100");
+            if (r.at() != null && !r.needsBench())
+                errors.add("recipes.yaml: " + where + ": at só aceita 'bancada' (ou ausente)");
+        }
         for (ContainerDef c : db.containers().values()) {
             String where = "contêiner '" + c.id() + "'";
             if (!c.wellFormed()) {
