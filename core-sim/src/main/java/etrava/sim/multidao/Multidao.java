@@ -55,6 +55,9 @@ public final class Multidao {
     private final Map<String, List<Point>> trajetos = new LinkedHashMap<>();
     private String areaAtual;
     private int proximoId;
+    /** Depuração (F3-04): quantos figurantes forçar na área atual; -1 = a faixa da hora manda. */
+    private int forcado = -1;
+    private boolean semearForcado;
 
     public Multidao(ContentDb content, World world) {
         this.content = content;
@@ -63,6 +66,12 @@ public final class Multidao {
 
     /** Os figurantes de agora, em ordem de nascimento. */
     public List<? extends FiguranteView> lista() { return lista; }
+
+    /** Depuração (F3-04, console {@code multidao N}): força N figurantes na área atual até trocar de área; N < 0 desliga. */
+    public void forcar(int quantos) {
+        forcado = quantos < 0 ? -1 : Math.min(quantos, 200);
+        semearForcado = true;
+    }
 
     /** A faixa que vale nesta hora para a área, ou null. */
     public CrowdDef faixa(String areaId, int hora) {
@@ -80,13 +89,21 @@ public final class Multidao {
             areaAtual = area.id();
             lista.clear();
             trajetos.clear();
+            forcado = -1;
+            semearForcado = false;
         }
         CrowdDef faixa = faixa(area.id(), hora);
-        if (nova && faixa != null) {
-            for (int i = 0; i < faixa.quantos(); i++) nascer(area, nav, faixa, rng.nextDouble());
+        if (forcado >= 0 && faixa == null) {
+            for (CrowdDef c : content.crowds().values()) if (area.id().equals(c.area())) { faixa = c; break; }
         }
+        int quantos = forcado >= 0 ? forcado : faixa != null ? faixa.quantos() : 0;
+        if (faixa != null && (nova || semearForcado)) {
+            if (semearForcado) lista.clear();
+            for (int i = 0; i < quantos; i++) nascer(area, nav, faixa, rng.nextDouble());
+        }
+        semearForcado = false;
         andar(passo);
-        if (faixa != null && lista.size() < faixa.quantos() && rng.chance(CHANCE_DE_NASCER)) {
+        if (faixa != null && lista.size() < quantos && rng.chance(CHANCE_DE_NASCER)) {
             nascer(area, nav, faixa, -1);
         }
     }

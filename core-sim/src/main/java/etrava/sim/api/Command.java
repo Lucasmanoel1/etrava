@@ -113,6 +113,9 @@ public sealed interface Command {
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 
+    /** Depuração (F3-04): força N figurantes de fluxo na área atual. Não muda save nem hash. */
+    record ForcarMultidao(int quantos) implements Command {}
+
     /** Um comando e o tick em que foi aplicado. */
     record Timed(long tick, Command command) {}
 }

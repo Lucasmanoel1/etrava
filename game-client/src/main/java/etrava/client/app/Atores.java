@@ -35,6 +35,50 @@ public final class Atores {
         store(v.player());
         for (ActorView a : v.actors()) store(a);
         for (ActorView a : v.enemies()) store(a);
+        var figs = v.figurantes();
+        for (int i = 0; i < figs.size(); i++) {
+            var f = figs.get(i);
+            double[] slot = ctx.previous.computeIfAbsent(f.id(), id -> new double[2]);
+            slot[0] = f.x();
+            slot[1] = f.y();
+        }
+        if (ctx.previous.size() > 400) { // F3-04: quem já saiu da área não fica na memória
+            java.util.Set<String> vivos = new java.util.HashSet<>();
+            for (int i = 0; i < figs.size(); i++) vivos.add(figs.get(i).id());
+            ctx.previous.keySet().removeIf(k -> k.startsWith(PREFIXO_FIGURANTE) && !vivos.contains(k));
+            motion.keySet().removeIf(k -> k.startsWith(PREFIXO_FIGURANTE) && !vivos.contains(k));
+        }
+    }
+
+    /** Id dos figurantes de fluxo (F3-03): {@code fig_N}; não existem em content/npcs. */
+    public static final String PREFIXO_FIGURANTE = "fig_";
+    private final List<ActorDraw> poolFigurantes = new ArrayList<>();
+
+    public static boolean ehFigurante(String id) {
+        return id != null && id.startsWith(PREFIXO_FIGURANTE);
+    }
+
+    /** F3-04: um figurante como ator comum (folha da aparência, andar/parado), mas sem nome nem conversa. */
+    private void figurantes(WorldView v, float alpha) {
+        var figs = v.figurantes();
+        while (poolFigurantes.size() < figs.size()) poolFigurantes.add(new ActorDraw());
+        for (int i = 0; i < figs.size(); i++) {
+            var f = figs.get(i);
+            ActorDraw d = poolFigurantes.get(i);
+            d.id = f.id();
+            d.sprite = f.aparencia();
+            movimento(d, f.id(), f.x(), f.y(), alpha);
+            d.facing = f.direcao();
+            d.moving = f.andando();
+            d.activity = "";
+            d.speed = d.moving ? d.speed : 0;
+            d.flash = 0;
+            d.dano = 0;
+            d.unica = null;
+            d.golpe = null;
+            d.attack = -1f;
+            draws.add(d);
+        }
     }
 
     private void store(ActorView a) {
@@ -94,6 +138,7 @@ public final class Atores {
             copia.facing = d.facing;
         }
         draws.addAll(apres.figuras);
+        figurantes(v, alpha);
         // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
         float dt = Gdx.graphics.getDeltaTime();
         apres.corpos.removeIf(c -> (float) c[1] > (float) c[2]);
@@ -144,18 +189,15 @@ public final class Atores {
         return null;
     }
 
-    private void fill(ActorDraw d, ActorView a, float alpha) {
-        double[] prev = ctx.previous.get(a.id());
-        double px = prev != null ? prev[0] : a.x(), py = prev != null ? prev[1] : a.y();
-        d.id = a.id();
-        d.sprite = a.sprite();
-        d.x = px + (a.x() - px) * alpha;
-        d.y = py + (a.y() - py) * alpha;
-        d.facing = a.facing();
-        d.moving = a.moving();
-        d.activity = a.activity() == null ? "" : a.activity();
-        // distância andada e velocidade (arte da Fase V: o quadro do andar sai da distância)
-        double[] m = motion.computeIfAbsent(a.id(), id -> new double[] {d.x, d.y, 0, 0});
+    private double lastStep;
+
+    /** Posição interpolada, metros andados e velocidade suavizada (arte da Fase V: o quadro do andar sai da distância). */
+    private void movimento(ActorDraw d, String id, double ax, double ay, float alpha) {
+        double[] prev = ctx.previous.get(id);
+        double px = prev != null ? prev[0] : ax, py = prev != null ? prev[1] : ay;
+        d.x = px + (ax - px) * alpha;
+        d.y = py + (ay - py) * alpha;
+        double[] m = motion.computeIfAbsent(id, k -> new double[] {d.x, d.y, 0, 0});
         double step = Math.hypot(d.x - m[0], d.y - m[1]);
         float dt = Math.max(1e-4f, Gdx.graphics.getDeltaTime());
         if (step > 2.0) step = 0; // teleporte, troca de área
@@ -163,11 +205,23 @@ public final class Atores {
         m[3] += (step / dt - m[3]) * Math.min(1.0, dt * 6.0);
         m[0] = d.x;
         m[1] = d.y;
-        // poeira da corrida: um punhado a cada ~0,9 m (V3)
-        if (d.moving && m[3] > 2.4 && ctx.scene != null && Math.floor(m[2] / 0.9) != Math.floor((m[2] - step) / 0.9))
-            ctx.scene.particulas.passo(d.x, d.y, d.facing);
+        lastStep = step;
         d.travel = m[2];
-        d.speed = d.moving ? m[3] : 0;
+        d.speed = m[3];
+    }
+
+    private void fill(ActorDraw d, ActorView a, float alpha) {
+        d.id = a.id();
+        d.sprite = a.sprite();
+        movimento(d, a.id(), a.x(), a.y(), alpha);
+        d.facing = a.facing();
+        d.moving = a.moving();
+        d.speed = d.moving ? d.speed : 0;
+        d.activity = a.activity() == null ? "" : a.activity();
+        // poeira da corrida: um punhado a cada ~0,9 m (V3)
+        double[] m = motion.get(a.id());
+        if (d.moving && m[3] > 2.4 && ctx.scene != null && Math.floor(m[2] / 0.9) != Math.floor((m[2] - lastStep) / 0.9))
+            ctx.scene.particulas.passo(d.x, d.y, d.facing);
         d.flash = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) * 4f);
         d.dano = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) / 0.25f);   // o recuo dura o lampejo
         d.unica = null;
