@@ -179,3 +179,28 @@ Brasa-Velha cresceu **dentro da casca de uma fundição morta**: vermelho-escuro
 - `escoria` (2): só com cinzas, o chão de escória fica igual à chapa e à lousa; dois escuros oliva separam o chão do que está em cima.
 - `chapa` (1): a crista da onda precisa de um claro metálico acima de `7A808A`; o `A39A8A` é pedra.
 Nenhuma é mais saturada que `C47A48` (a maior, `82483A`, S ≈ 0,55). Texturas (Dreamina, só luminância): `tijolo.png`, `chapa.png`, `escoria.png` (`tools/dreamina/texturas_r2.sh`).
+
+## 13. Caldris — Fornal (0.3)
+
+Fornal é cidade viva e **vertical**: tijolo frio e fuligento, ferro pintado de preto-esverdeado, latão, gás amarelo-esverdeado e vapor branco. Prancha aprovada: `docs/visual/caldris/` (D-174).
+
+| Material | Rampa | Onde |
+|---|---|---|
+| tijolo frio | `tijolo_caldris` (nova) | paredes de 3 a 4 andares, cintas, platibanda; fuligem escorrendo dos beirais |
+| ferro pintado | `ferro_pintado` (nova) | caixilho, porta, grade, escada externa, cano, rebite, poste |
+| luz de gás | `luz_gas` (nova) | lampião, janela acesa, poça sob o poste; **nunca laranja** |
+| vapor | `vapor` (nova) | chaminé viva, válvula de cano; branco frio |
+| latão, cobre | `latao`, `agua` (azinhavre) | ficha de turno, corrimão, válvula; cúpulas do Alto |
+| chão | `escoria`/`lousa`, `tijolo_caldris` | paralelepípedo com poça; laje escura junto às fachadas |
+| pedra, tábua, pano | `pedra_clara`, `madeira*`, `tecido_*`, `chapa` | o Alto (só fundo), portas, varal, telhado de folha |
+
+**Silhueta do Fundo.** Vertical: 3 a 4 andares marcados por cinta, janelas altas e estreitas de verga reta, porta direto na rua, telhado quase plano atrás de platibanda. Escada de ferro externa em ziguezague, cano de vapor rente à parede, fiação e varal entre prédios, **chaminé viva com vapor**. Toda construção do Fundo tem ≥ 3 andares ou chaminé viva.
+
+**Não pode parecer Brasa-Velha:** tijolo quente vermelho-marrom, chapa enferrujada de uma água, fogo laranja na rua, ruína reocupada baixa e espalhada. **Nem Pedra-Mansa:** colmo, enxaimel, reboco claro.
+
+**Por que cada rampa nova (14 cores, teto 22):**
+- `tijolo_caldris` (4): maior área; a referência exagera o roxo, então fica cinza-ameixa e puxa só um pouco ao vermelho; `tijolo` e `lousa` não servem (quente / arroxeada demais).
+- `ferro_pintado` (4): o `ferro` é cinza-azulado e igualaria tudo à chapa; o verde-preto separa o metal vivo do enferrujado.
+- `luz_gas` (3): a assinatura noturna; cresce a partir do oliva `6A7440` já existente, sem passar pelo `fogo`.
+- `vapor` (3): branco frio acima de `857D70`, para não virar reboco ou linho.
+Nenhuma é mais saturada que `C47A48`. Texturas (Dreamina, só luminância): `tijolo_caldris`, `paralelepipedo`, `ferro_rebite` (`tools/dreamina/texturas_f2.sh`, 90 créditos).

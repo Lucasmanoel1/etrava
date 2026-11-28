@@ -105,5 +105,12 @@ rampas:
   # escoria_quente (R2-04): chão da rua, só com cores que já existem (cinza-carvão, marrom, ferrugem)
   escoria_quente:   ["14101A", "2A2428", "3D2A1C", "524C46", "6A4A30", "8A4E2E"]
   chapa:            ["1E1A22", "3B4048", "565C66", "7A808A", "9A9E9E"]
+  # --- 0.3: Caldris, Fornal (F2-01, prancha F0-03, D-174). 14 cores novas, teto 22.
+  # tijolo_caldris: parede fria e fuligenta, menos roxa que a referencia; ferro_pintado: preto-esverdeado;
+  # luz_gas: amarelo-esverdeado, nunca laranja; vapor: branco frio (nao confunde com reboco e linho).
+  tijolo_caldris:   ["14101A", "241C22", "342630", "463440", "5A4652"]
+  ferro_pintado:    ["14101A", "1A2220", "26302C", "38443E", "50605A"]
+  luz_gas:          ["6A7440", "A6B070", "D0D898", "EEF0C8"]
+  vapor:            ["857D70", "A4AAAC", "C4CACA", "E2E6E4"]
 
 soltas: ["9C2A2A", "D4B878", "E8D8A0", "A4A866", "ECC8A4", "EEE6D2", "FFE9A8"]
