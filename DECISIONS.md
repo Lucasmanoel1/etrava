@@ -1413,3 +1413,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-27
 - **Decisão:** F1 fechado para a parada. A volta do câmbio paga 80 % (o cambista ganha na volta, não na ida). Quem joga outra origem encontra o aprendiz em Pedra-Mansa como morador comum, com 3 conversas curtas com o Avel (`standIn`). Fornal fica `available: false` (só com `--debug`) até ter conteúdo (F5/F6). O correio entra com `news.yaml` sem portador real, para não mudar as crônicas do Cap. I. O aviso do jogo anterior que sobra depois do comando de depuração `origem` fica registrado e não é corrigido (não acontece pelo menu).
 - **Alternativa descartada:** liberar Fornal na tela agora: seria uma sala vazia com o sprite do aprendiz.
+
+## D-176 — F1 aprovado; F2 aberto (a fatia de Fornal)
+- **Data:** 2026-11-28
+- **Decisão:** o diretor respondeu "continua" à parada do F1: F1 e D-175 aprovados (câmbio de volta a 80 %, aprendiz como morador comum, Fornal `available: false`). Cartões do F2 em `docs/expansao/v0.3/F2.md`: pasta própria `tools/blender/caldris/` com tipo `predio_caldris` (não estende o `predio` de Brasa-Velha, para não arriscar a arte aprovada); 5 construções, 3 objetos de rua, 2 terrenos, 4 pessoas (o operário é o sprite do jogador da origem); área `fornal_fundo` ligada à `fornal_oficina`. Nomes de NPC ficam para o F6 (IDs por papel). Teto de 90 créditos no F2.
+- **Alternativa descartada:** acrescentar andares ao `predio.py` de Brasa-Velha — mexe no construtor de arte já aprovada.
