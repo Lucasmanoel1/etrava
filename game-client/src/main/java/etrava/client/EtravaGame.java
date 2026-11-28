@@ -144,7 +144,8 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.assets = assets;
         atores.vestimenta = etrava.client.render.Vestimenta.carregar(options.assetsDir());
         atores.animacoesCfg = etrava.client.render.Animacoes.carregar(options.assetsDir());
-        assets.preloadSprites();
+        String conjuntoInicial = conjuntoDaArea(options.area());   // F3-01: comum + a arte da região de onde se começa
+        assets.preloadSprites(conjuntoInicial != null ? conjuntoInicial : "ferrugem");
         settings = Settings.load();
         ctx.settings = settings;
         audio = new etrava.client.audio.AudioPlayer(options.assetsDir(), assets.manifest(), settings);
@@ -554,8 +555,18 @@ public final class EtravaGame extends ApplicationAdapter {
         apres.aplicar(events);
     }
 
+    /** A arte ({@code art:} de regions.yaml) da região do lugar desta área; null se a área não tem lugar ou região. */
+    private String conjuntoDaArea(String areaId) {
+        var entrada = areaId == null ? null : ctx.content.areaEntry(areaId);
+        var lugar = entrada == null || entrada.location() == null ? null : ctx.content.locations().get(entrada.location());
+        var regiao = lugar == null || lugar.region() == null ? null : ctx.content.regions().get(lugar.region());
+        return regiao == null || regiao.art() == null || regiao.art().isBlank() ? null : regiao.art();
+    }
+
     private void rebuildScene() {
         if (ctx.scene != null) ctx.scene.dispose();
+        String conjunto = conjuntoDaArea(ctx.sim.view().areaId());   // F3-01: a arte da região, antes de montar a cena
+        if (conjunto != null) assets.trocarConjunto(conjunto);
         var here = ctx.content.areaEntry(ctx.sim.view().areaId());
         ctx.scene = new SceneRenderer(ctx.sim.area(), ctx.content.props(), assets, dayNight,
                 here == null || !here.interior() && !here.dark());

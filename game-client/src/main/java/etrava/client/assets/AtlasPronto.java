@@ -38,11 +38,21 @@ import org.slf4j.LoggerFactory;
  * nem de pasta, o pacote do jogo já leva um atlas pronto em {@code cache/} ({@code gradlew
  * atlasPronto}): a primeira abertura de quem instala também é rápida, se a placa aceitar a mesma
  * página. Arquivo ausente, velho ou estragado nunca é erro: monta-se de novo.
+ *
+ * <p>F3-01: um arquivo por conjunto de atlas ({@code cache/atlas-CONJUNTO-CHAVE.bin}). A paleta
+ * gravada é a inteira no fim da montagem; um conjunto de região só vale se a paleta que o jogo já
+ * tem (a de {@code comum}) for o começo dela.
  */
 final class AtlasPronto {
     private static final Logger LOG = LoggerFactory.getLogger(AtlasPronto.class);
     private static final int MAGIA = 0x45544154;   // "ETAT"
-    private static final int VERSAO = 3;
+    private static final int VERSAO = 4;
+
+    private final String conjunto;
+
+    AtlasPronto(String conjunto) {
+        this.conjunto = conjunto;
+    }
 
     /** Nome do quadro ({@code arquivo#n}) → página, x, y, largura, altura. */
     final Map<String, int[]> retangulos = new HashMap<>();
@@ -51,11 +61,15 @@ final class AtlasPronto {
     final List<Texture> paginas = new ArrayList<>();
     int[] paleta = new int[0];
 
-    /** Impressão digital dos arquivos de sprite, na ordem em que entram no atlas. */
-    static String chave(Path root, List<AssetManifest.Entry> ordem, int pagina) {
+    /**
+     * Impressão digital dos arquivos de sprite, na ordem em que entram no atlas. {@code base} é a chave
+     * do conjunto de que este depende (a paleta de {@code comum}): mudou a base, muda esta.
+     */
+    static String chave(Path root, List<AssetManifest.Entry> ordem, int pagina, String conjunto, String base) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-1");
-            StringBuilder sb = new StringBuilder().append(VERSAO).append('|').append(pagina).append('\n');
+            StringBuilder sb = new StringBuilder().append(VERSAO).append('|').append(pagina).append('|')
+                    .append(conjunto).append('|').append(base).append('\n');
             for (AssetManifest.Entry e : ordem) {
                 sb.append(e.id()).append('|').append(e.frames()).append('|').append(e.scaleOr()).append('\n');
                 List<String> arquivos = new ArrayList<>();
@@ -96,15 +110,15 @@ final class AtlasPronto {
         }
     }
 
-    private static Path arquivo(String chave) {
-        return UserDirs.cache().resolve("atlas-" + chave + ".bin");
+    private Path arquivo(String chave) {
+        return UserDirs.cache().resolve("atlas-" + conjunto + "-" + chave + ".bin");
     }
 
     /**
      * Lê o atlas pronto desta chave e sobe as páginas. Procura na pasta do usuário e depois em
      * {@code instalado} (a pasta {@code cache/} que vem com o jogo). Falso se não há ou falhou.
      */
-    boolean ler(String chave, int pagina, Path instalado) {
+    boolean ler(String chave, int pagina, Path instalado, com.badlogic.gdx.utils.IntArray paletaAtual) {
         Path arq = arquivo(chave);
         if (!Files.isRegularFile(arq) && instalado != null) arq = instalado.resolve(arq.getFileName().toString());
         if (!Files.isRegularFile(arq)) return false;
@@ -113,6 +127,8 @@ final class AtlasPronto {
             if (in.readInt() != MAGIA || in.readInt() != VERSAO || in.readInt() != pagina) return false;
             int[] pal = new int[in.readInt()];
             for (int i = 0; i < pal.length; i++) pal[i] = in.readInt();
+            if (pal.length < paletaAtual.size) return false;
+            for (int i = 0; i < paletaAtual.size; i++) if (pal[i] != paletaAtual.get(i)) return false;
             Map<String, int[]> tam = new HashMap<>();
             for (int i = in.readInt(); i > 0; i--) tam.put(in.readUTF(), new int[] {in.readInt(), in.readInt()});
             Map<String, Boolean> idx = new HashMap<>();
@@ -220,11 +236,13 @@ final class AtlasPronto {
                         out.write(c);
                     }
                 }
-                // um atlas por vez: os de outras chaves são de arte que já mudou
+                // um atlas por conjunto: os de outras chaves são de arte que já mudou (e os da v3, sem conjunto)
                 try (Stream<Path> velhos = Files.list(arq.getParent())) {
                     for (Path p : velhos.toList()) {
                         String nome = p.getFileName().toString();
-                        if (nome.startsWith("atlas-") && nome.endsWith(".bin")) Files.deleteIfExists(p);
+                        if (!nome.endsWith(".bin")) continue;
+                        if (nome.startsWith("atlas-" + conjunto + "-") || nome.matches("atlas-[0-9a-f]{20}\\.bin"))
+                            Files.deleteIfExists(p);
                     }
                 }
                 Files.move(tmp, arq, StandardCopyOption.REPLACE_EXISTING);
