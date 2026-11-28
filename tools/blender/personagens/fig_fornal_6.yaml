@@ -1,0 +1,24 @@
+# fig_fornal_6 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+tipo: personagem
+id: fig_fornal_6
+manifesto: {id: personagem.fig_fornal_6, papel: camada}
+ficha:
+  idade: 15
+  oficio: rapaz de recados
+  traco: bolsa de ofício + boné azul + calça cinza + baixo e magro
+  postura: passo ligeiro
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.52, corpo: magro, cabeca: 1.25}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.14}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: baguncado}
+  - {peca: bone, rampa: tecido_azul, pala: 1.4}
+  - {peca: bolsa_oficio, rampa: terra_seca}

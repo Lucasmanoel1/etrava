@@ -1,0 +1,25 @@
+# fig_fornal_8 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+tipo: personagem
+id: fig_fornal_8
+manifesto: {id: personagem.fig_fornal_8, papel: camada}
+ficha:
+  idade: 44
+  oficio: guarda de capote
+  traco: capote longo azul-escuro + capacete velho + cinto + mãos livres
+  postura: ereto, passo medido
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.78, corpo: largo, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.24}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: casaco, rampa: tecido_azul}
+  - {peca: capacete_velho, rampa: ferro}
+  - {peca: cinto, rampa: madeira_escura}
