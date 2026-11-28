@@ -207,5 +207,5 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F2-03 | Caldeiraria, bar, escada, objetos de rua | livre | etrava-arte | |
 | F2-04 | O chão do Fundo | em andamento | etrava-arte | |
 | F2-05 | Quatro pessoas de Fornal | em andamento | etrava-arte | |
-| F2-06 | Mapa: um quarteirão do Fundo | em andamento | etrava-mapa | |
+| F2-06 | Mapa: um quarteirão do Fundo | feito | etrava-mapa | 54 × 36; porta da oficina na casa de turno do meio; terreno provisório `pedra`/`lajota` (trocar no F2-07); `caldris.yaml` e `pendentes.yaml` provisórios (vale a versão da arte na junção); fumaça só sementes 1–2 |
 | F2-07 | Capturas e parada | livre | orquestrador | |
