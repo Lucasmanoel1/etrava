@@ -218,7 +218,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F4-01 | Reputação por grupo | feito | etrava-codigo | `group` efeito e condição; save só grava o que saiu do `start` (hash igual); tocou `LeituraDeRegras` (switch exaustivo) |
 | F4-02 | Turno com cota e multa | a fazer | etrava-codigo | onda 2 |
 | F4-03 | Aluguel e despejo | a fazer | etrava-codigo | onda 2 |
-| F4-04 | Desgaste e conserto | a fazer | etrava-codigo | onda 1 |
+| F4-04 | Desgaste e conserto | feito | etrava-codigo | faca 40, machadinha 60, cajado 50, gibão 90; martelo e camisa de linho (início do aprendiz e do operário) sem desgaste para não mexer nas crônicas; bancada = prop com `bancada` no id; save só grava se não vazio |
 | F4-05 | Receitas | a fazer | etrava-codigo | onda 2 |
 | F4-06 | Cena de grupo e encenação | a fazer | etrava-codigo | onda 1 |
 | F4-07 | Cliente: turno, aluguel e grupos | a fazer | etrava-codigo | onda 3 |
