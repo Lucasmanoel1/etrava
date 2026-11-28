@@ -16,10 +16,10 @@ jeito: {passada: 1.0, fps: 8, balanco: 1.0}
 corpo: {altura: 1.58, corpo: medio, sexo: f, cabeca: 1.25}
 cores: {pele: pele_escura}
 roupa:
-  - {peca: camisa, rampa: la_crua, manga: arregacada}
+  - {peca: camisa, rampa: linho, manga: arregacada}
   - {peca: saia, rampa: tecido_oliva, comprimento: longa}
   - {peca: botas, rampa: couro, altura: 0.18}
   - {peca: cabelo, rampa: cabelo_preto, estilo: preso}
   - {peca: lenco_cabeca, rampa: tecido_vermelho}
-  - {peca: xale, rampa: tecido_cinza}
-ferramenta: {mao_e: cesto}
+  - {peca: xale, rampa: tecido_azul}
+  - {peca: cesto_carregado, rampa: palha}

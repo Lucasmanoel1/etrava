@@ -20,6 +20,6 @@ roupa:
   - {peca: saia, rampa: la_crua, comprimento: curta}
   - {peca: botas, rampa: couro, altura: 0.20}
   - {peca: cabelo, rampa: cabelo_castanho, estilo: preso}
-  - {peca: paleto_curto, rampa: tecido_azul}
+  - {peca: paleto_curto, rampa: quase_preto}
   - {peca: lenco_cabeca, rampa: tecido_vermelho}
   - {peca: ficha_turno, rampa: latao}

@@ -2826,10 +2826,10 @@
   file: "arte/personagens/fn_ambulante.png"
   meta: "arte/personagens/fn_ambulante.json"
   frame:
-  - 40
+  - 48
   - 62
   anchor:
-  - 20.0
+  - 24.0
   - 56.0
   directions: 8
   animations:
@@ -3481,11 +3481,11 @@
   file: "arte/personagens/operario.png"
   meta: "arte/personagens/operario.json"
   frame:
-  - 64
   - 72
+  - 73
   anchor:
-  - 32.0
-  - 64.0
+  - 36.0
+  - 65.0
   directions: 8
   animations:
     parado:

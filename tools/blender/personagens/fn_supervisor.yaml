@@ -16,8 +16,8 @@ jeito: {passada: 0.95, fps: 8, balanco: 0.7}
 corpo: {altura: 1.78, corpo: largo, barriga: 0.5, cabeca: 1.15}
 cores: {pele: pele_clara}
 roupa:
-  - {peca: camisa, rampa: linho, manga: longa}
-  - {peca: colete, rampa: tecido_cinza}
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: colete, rampa: quase_preto}
   - {peca: calca, rampa: quase_preto}
   - {peca: botas, rampa: couro, altura: 0.22}
   - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
