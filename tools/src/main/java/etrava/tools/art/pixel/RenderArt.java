@@ -373,10 +373,9 @@ public final class RenderArt {
         for (Map.Entry<String, Object> e : todas.entrySet()) {   // F3-01: entrada antiga sem `set` ganha o da pasta da ficha
             @SuppressWarnings("unchecked")
             Map<String, Object> m = (Map<String, Object>) e.getValue();
-            if (m.get("set") == null) {
-                String c = Montagem.conjuntoDaFonte((String) m.get("source"), e.getKey());
-                if (c != null) m.put("set", c);
-            }
+            // F3-02: o conjunto sempre sai da pasta da ficha (a regra de Montagem.conjunto pode mudar: interiores → comum)
+            String c = Montagem.conjuntoDaFonte((String) m.get("source"), e.getKey());
+            if (c != null) m.put("set", c);
         }
         StringBuilder sb = new StringBuilder();
         sb.append("# GERADO por `gradlew renderArt` / `gradlew pixelize` — não edite à mão.\n");

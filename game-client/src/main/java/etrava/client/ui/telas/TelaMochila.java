@@ -298,7 +298,7 @@ public final class TelaMochila {
         for (String slot : DIREITA) dir.add(encaixe(slot, view)).expand().padBottom(2).row();
         dir.add().expandY().row();
         zona.add(esq).growY().padRight(8);
-        Boneco figura = new Boneco(folha, camadas, ampliacao);
+        Boneco figura = new Boneco(assets, folha, camadas, ampliacao);
         zona.add(figura).size(figura.getWidth(), figura.getHeight()).expandY();
         zona.add(dir).growY().padLeft(8);
         return zona;
@@ -322,11 +322,13 @@ public final class TelaMochila {
 
     /** O desenho do jogador parado, de frente, com as camadas de roupa, cabeça e mãos, ampliado por inteiro. */
     private static final class Boneco extends Actor {
+        private final Assets assets;
         private final Assets.Sheet corpo;
         private final List<Assets.Sheet> camadas;
         private final int n;
 
-        Boneco(Assets.Sheet corpo, List<Assets.Sheet> camadas, int n) {
+        Boneco(Assets assets, Assets.Sheet corpo, List<Assets.Sheet> camadas, int n) {
+            this.assets = assets;
             this.corpo = corpo;
             this.camadas = camadas;
             this.n = n;
@@ -346,7 +348,7 @@ public final class TelaMochila {
         }
 
         private void desenhar(Batch batch, Assets.Sheet folha, float peX, float peY) {
-            Texture t = folha.texture();
+            Texture t = assets.texturaDaFolha(folha);
             int dir = Math.floorMod(DIRECAO_FRENTE, Math.max(1, folha.directions()));
             int quadro = folha.anim("parado").start();
             float x = Math.round(peX - folha.anchorX() * n), y = Math.round(peY - (folha.frameH() - folha.anchorY()) * n);

@@ -241,7 +241,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "estrutura.canto_baixo"
   type: "sprite"
   file: "arte/interiores/estr_canto_baixo.png"
@@ -252,7 +252,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "estrutura.frente_x"
   type: "sprite"
   file: "arte/interiores/estr_frente_x_a.png"
@@ -266,7 +266,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "estrutura.frente_y"
   type: "sprite"
   file: "arte/interiores/estr_frente_y_a.png"
@@ -280,7 +280,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "estrutura.parede_x"
   type: "sprite"
   file: "arte/interiores/estr_parede_x_a.png"
@@ -297,7 +297,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "estrutura.parede_y"
   type: "sprite"
   file: "arte/interiores/estr_parede_y_a.png"
@@ -314,7 +314,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "icone.atadura"
   type: "sprite"
   file: "arte/itens/atadura.png"
@@ -4752,7 +4752,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.banca"
   type: "sprite"
   file: "arte/objetos/banca_a.png"
@@ -4777,7 +4777,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.banco"
   type: "sprite"
   file: "arte/objetos/banco.png"
@@ -4810,7 +4810,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bigorna"
   type: "sprite"
   file: "arte/objetos/bigorna.png"
@@ -5103,7 +5103,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_balanca_sal"
   type: "sprite"
   file: "arte/moveis/bv_m_balanca_sal.png"
@@ -5114,7 +5114,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_balcao_rota"
   type: "sprite"
   file: "arte/moveis/bv_m_balcao_rota.png"
@@ -5125,7 +5125,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_banco_tijolo"
   type: "sprite"
   file: "arte/moveis/bv_m_banco_tijolo.png"
@@ -5136,7 +5136,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_cadeira_espaldar"
   type: "sprite"
   file: "arte/moveis/bv_m_cadeira_espaldar.png"
@@ -5148,7 +5148,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_catre_ferro"
   type: "sprite"
   file: "arte/moveis/bv_m_catre_ferro.png"
@@ -5159,7 +5159,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_cofre_ferro"
   type: "sprite"
   file: "arte/moveis/bv_m_cofre_ferro.png"
@@ -5170,7 +5170,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_escada"
   type: "sprite"
   file: "arte/moveis/bv_m_escada.png"
@@ -5181,7 +5181,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_fogareiro_chapa"
   type: "sprite"
   file: "arte/moveis/bv_m_fogareiro_chapa.png"
@@ -5193,7 +5193,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_mesa_cadinho"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_cadinho.png"
@@ -5205,7 +5205,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_mesa_mestres"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_mestres.png"
@@ -5216,7 +5216,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_mesa_pratico"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_pratico.png"
@@ -5227,7 +5227,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_prateleira_chapa"
   type: "sprite"
   file: "arte/moveis/bv_m_prateleira_chapa.png"
@@ -5239,7 +5239,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_sacas_sal"
   type: "sprite"
   file: "arte/moveis/bv_m_sacas_sal.png"
@@ -5250,7 +5250,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_m_sino_mesa"
   type: "sprite"
   file: "arte/moveis/bv_m_sino_mesa.png"
@@ -5261,7 +5261,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.bv_monte_escoria"
   type: "sprite"
   file: "arte/natureza/bv_monte_escoria.png"
@@ -5428,7 +5428,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.carroca"
   type: "sprite"
   file: "arte/objetos/carroca.png"
@@ -5601,7 +5601,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.ervas"
   type: "sprite"
   file: "arte/moveis/ervas.png"
@@ -5612,7 +5612,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.espantalho"
   type: "sprite"
   file: "arte/objetos/espantalho.png"
@@ -5663,7 +5663,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.fn_banca"
   type: "sprite"
   file: "arte/objetos/fn_banca.png"
@@ -5793,7 +5793,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.lampiao"
   type: "sprite"
   file: "arte/objetos/lampiao.png"
@@ -5844,7 +5844,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.luz_buraco"
   type: "sprite"
   file: "arte/interiores/estr_luz_buraco.png"
@@ -5858,7 +5858,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_luz.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.marco"
   type: "sprite"
   file: "arte/objetos/marco.png"
@@ -5887,7 +5887,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.mesa_longa"
   type: "sprite"
   file: "arte/moveis/mesa_longa.png"
@@ -5901,7 +5901,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.mo"
   type: "sprite"
   file: "arte/moveis/mo.png"
@@ -5912,7 +5912,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto"
   type: "sprite"
   file: "arte/interiores/oficina_canto.png"
@@ -5923,7 +5923,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_canto.png"
@@ -5934,7 +5934,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto.png"
@@ -5945,7 +5945,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_frente_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_canto_frente.png"
@@ -5956,7 +5956,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_frente_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto_frente.png"
@@ -5967,7 +5967,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_frente_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_canto_frente.png"
@@ -5978,7 +5978,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_frente_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_canto_frente.png"
@@ -5989,7 +5989,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_frente_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_canto_frente.png"
@@ -6000,7 +6000,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_canto.png"
@@ -6011,7 +6011,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_canto.png"
@@ -6022,7 +6022,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_canto_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_canto.png"
@@ -6033,7 +6033,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_x_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_frente_x_a.png"
@@ -6047,7 +6047,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_x_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_x_a.png"
@@ -6061,7 +6061,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_x_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_frente_x_a.png"
@@ -6075,7 +6075,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_x_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_frente_x_a.png"
@@ -6089,7 +6089,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_x_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_frente_x_a.png"
@@ -6103,7 +6103,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_y_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_frente_y_a.png"
@@ -6117,7 +6117,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_y_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_y_a.png"
@@ -6131,7 +6131,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_y_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_frente_y_a.png"
@@ -6145,7 +6145,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_y_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_frente_y_a.png"
@@ -6159,7 +6159,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_frente_y_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_frente_y_a.png"
@@ -6173,7 +6173,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_ponta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_ponta.png"
@@ -6184,7 +6184,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_ponta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_ponta.png"
@@ -6195,7 +6195,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_ponta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_ponta.png"
@@ -6206,7 +6206,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_ponta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_ponta.png"
@@ -6217,7 +6217,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_ponta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_ponta.png"
@@ -6228,7 +6228,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela"
   type: "sprite"
   file: "arte/interiores/oficina_x_janela.png"
@@ -6239,7 +6239,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_janela.png"
@@ -6250,7 +6250,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_janela.png"
@@ -6261,7 +6261,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_janela.png"
@@ -6272,7 +6272,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_janela.png"
@@ -6283,7 +6283,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_janela_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_janela.png"
@@ -6294,7 +6294,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa"
   type: "sprite"
   file: "arte/interiores/oficina_x_lisa_a.png"
@@ -6309,7 +6309,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_lisa_a.png"
@@ -6324,7 +6324,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_lisa_a.png"
@@ -6339,7 +6339,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_lisa_a.png"
@@ -6354,7 +6354,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_lisa_a.png"
@@ -6369,7 +6369,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_lisa_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_lisa_a.png"
@@ -6384,7 +6384,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta"
   type: "sprite"
   file: "arte/interiores/oficina_x_porta.png"
@@ -6395,7 +6395,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_porta.png"
@@ -6406,7 +6406,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_porta.png"
@@ -6417,7 +6417,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_porta.png"
@@ -6428,7 +6428,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_porta.png"
@@ -6439,7 +6439,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_porta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_porta.png"
@@ -6450,7 +6450,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira"
   type: "sprite"
   file: "arte/interiores/oficina_x_prateleira.png"
@@ -6461,7 +6461,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_prateleira.png"
@@ -6472,7 +6472,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_prateleira.png"
@@ -6483,7 +6483,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_prateleira.png"
@@ -6494,7 +6494,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_prateleira.png"
@@ -6505,7 +6505,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_x_prateleira_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_prateleira.png"
@@ -6516,7 +6516,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela"
   type: "sprite"
   file: "arte/interiores/oficina_y_janela.png"
@@ -6527,7 +6527,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_janela.png"
@@ -6538,7 +6538,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_janela.png"
@@ -6549,7 +6549,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_janela.png"
@@ -6560,7 +6560,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_janela.png"
@@ -6571,7 +6571,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_janela_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_janela.png"
@@ -6582,7 +6582,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa"
   type: "sprite"
   file: "arte/interiores/oficina_y_lisa_a.png"
@@ -6597,7 +6597,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_lisa_a.png"
@@ -6612,7 +6612,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_lisa_a.png"
@@ -6627,7 +6627,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_lisa_a.png"
@@ -6642,7 +6642,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_lisa_a.png"
@@ -6657,7 +6657,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_lisa_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_lisa_a.png"
@@ -6672,7 +6672,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta"
   type: "sprite"
   file: "arte/interiores/oficina_y_porta.png"
@@ -6683,7 +6683,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_porta.png"
@@ -6694,7 +6694,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_porta.png"
@@ -6705,7 +6705,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_porta.png"
@@ -6716,7 +6716,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_porta.png"
@@ -6727,7 +6727,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_porta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_porta.png"
@@ -6738,7 +6738,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira"
   type: "sprite"
   file: "arte/interiores/oficina_y_prateleira.png"
@@ -6749,7 +6749,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_prateleira.png"
@@ -6760,7 +6760,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_prateleira.png"
@@ -6771,7 +6771,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_prateleira.png"
@@ -6782,7 +6782,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_prateleira.png"
@@ -6793,7 +6793,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.parede_y_prateleira_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_prateleira.png"
@@ -6804,7 +6804,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "prop.pedras"
   type: "sprite"
   file: "arte/decoracao/pedras_a.png"
@@ -6956,7 +6956,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_chao.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_lajota"
   type: "tile"
   file: "arte/chao/piso_lajota.png"
@@ -6964,7 +6964,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_pedra"
   type: "tile"
   file: "arte/chao/piso_pedra.png"
@@ -6972,7 +6972,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_tabua"
   type: "tile"
   file: "arte/chao/piso_tabua.png"
@@ -6980,7 +6980,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_tabua_clara"
   type: "tile"
   file: "arte/chao/piso_tabua_clara.png"
@@ -6988,7 +6988,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_terra_batida"
   type: "tile"
   file: "arte/chao/piso_terra_batida.png"
@@ -6996,7 +6996,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.piso_tijolo"
   type: "tile"
   file: "arte/chao/piso_tijolo.png"
@@ -7004,7 +7004,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
-  set: "ferrugem"
+  set: "comum"
 - id: "tile.plantio"
   type: "tile"
   file: "arte/chao/plantio.png"

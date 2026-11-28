@@ -735,8 +735,7 @@ public final class SceneRenderer implements Disposable {
                     if (glow) batch.setColor(0f, 0f, 0f, 1f);
                     else if (mask) batch.setColor(lit, lit, lit, 1f);
                     else if (a.flash > 0) batch.setColor(1f, 1f - a.flash * 0.55f, 1f - a.flash * 0.6f, 1f);
-                    usarShader(null, 0, mask);
-                    drawActor(a, animTime);
+                    drawActor(a, animTime, mask);
                     if (!glow) batch.setColor(1f, 1f, 1f, 1f);
                     if (a == player) playerDrawn = true;
                 }
@@ -899,7 +898,7 @@ public final class SceneRenderer implements Disposable {
         a.assento = melhor;
     }
 
-    private void drawActor(ActorDraw a, float animTime) {
+    private void drawActor(ActorDraw a, float animTime, boolean mask) {
         Assets.Sheet sheet = assets.sheet(a.sprite);
         int dirs = sheet.directions();
         int dir = Math.floorMod((int) Math.round(a.facing / (Math.PI * 2 / dirs)), dirs);
@@ -955,8 +954,9 @@ public final class SceneRenderer implements Disposable {
         int px = sheet.px();
         float x = snap(sx(a.x, a.y) - sheet.anchorX() * px);
         float y = snap(sy(a.x, a.y, a.z) - (sheet.frameH() - sheet.anchorY()) * px);
-        batch.draw(sheet.texture(), x, y, sheet.frameW() * px, sheet.frameH() * px,
-                frame * sheet.frameW(), dir * sheet.frameH(), sheet.frameW(), sheet.frameH(), false, false);
+        TextureRegion corpo = sheet.region(dir, frame);
+        usarShader(corpo, px, mask);
+        batch.draw(corpo, x, y, sheet.frameW() * px, sheet.frameH() * px);
         // camadas (SPEC-visual §6.4): mesma grade de quadros, a âncora da própria camada; cabeça,
         // mão principal e mão secundária, nesta ordem
         for (String camada : a.camadas) {
@@ -965,8 +965,9 @@ public final class SceneRenderer implements Disposable {
             int cpx = c.px();
             float cx = snap(sx(a.x, a.y) - c.anchorX() * cpx);
             float cy = snap(sy(a.x, a.y, a.z) - (c.frameH() - c.anchorY()) * cpx);
-            batch.draw(c.texture(), cx, cy, c.frameW() * cpx, c.frameH() * cpx,
-                    frame * c.frameW(), dir * c.frameH(), c.frameW(), c.frameH(), false, false);
+            TextureRegion rc = c.region(dir, frame);
+            usarShader(rc, cpx, mask);
+            batch.draw(rc, cx, cy, c.frameW() * cpx, c.frameH() * cpx);
         }
     }
 

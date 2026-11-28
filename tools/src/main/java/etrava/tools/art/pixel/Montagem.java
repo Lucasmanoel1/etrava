@@ -271,8 +271,8 @@ final class Montagem {
         String pasta = fichaRelativa.contains("/") ? fichaRelativa.substring(0, fichaRelativa.indexOf('/')) : "";
         return switch (pasta) {
             case "caldris" -> "caldris";
-            case "ferrugem_cidade", "natureza", "construcoes", "chao", "decoracao", "interiores" -> "ferrugem";
-            case "personagens", "criaturas", "itens", "objetos", "anim", "kit_humano" -> "comum";
+            case "ferrugem_cidade", "natureza", "construcoes", "chao", "decoracao" -> "ferrugem";
+            case "personagens", "criaturas", "itens", "objetos", "anim", "kit_humano", "interiores" -> "comum";   // interiores: as paredes aparecem em Fornal e em Pedra-Mansa (F3-02)
             default -> {
                 System.out.printf("  AVISO %s: pasta de ficha desconhecida '%s': conjunto comum%n", id, pasta);
                 yield "comum";

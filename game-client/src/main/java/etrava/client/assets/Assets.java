@@ -63,8 +63,14 @@ public final class Assets implements Disposable {
     public record Tiles(TextureRegion[] variants, int priority, int px, Texture world) {}
 
     /** Folha de sprites de personagem: linhas = direções, colunas = quadros. */
-    public record Sheet(Texture texture, int frameW, int frameH, float anchorX, float anchorY, int directions,
-            Map<String, AssetManifest.Anim> animations, int px) {
+    public record Sheet(String arquivo, TextureRegion[][] quadros, int frameW, int frameH, float anchorX, float anchorY,
+            int directions, Map<String, AssetManifest.Anim> animations, int px) {
+
+        /** O quadro {@code frame} da direção {@code dir} (F3-02: região do atlas {@code comum}); índices fora da grade seguram na borda. */
+        public TextureRegion region(int dir, int frame) {
+            TextureRegion[] linha = quadros[Math.max(0, Math.min(quadros.length - 1, dir))];
+            return linha[Math.max(0, Math.min(linha.length - 1, frame))];
+        }
 
         public AssetManifest.Anim anim(String name) {
             AssetManifest.Anim a = animations.get(name);
@@ -160,7 +166,9 @@ public final class Assets implements Disposable {
      * {@code u} diz a página ({@code paleta.frag} escolhe o sampler). Assim árvores, casas e objetos
      * intercalados na ordem de profundidade não quebram o lote a cada troca de página.
      */
-    public static final int PAGINAS_NO_LOTE = 8;
+    public static final int PAGINAS_MAXIMAS_DO_SHADER = 12;
+    /** Quantas páginas cabem no lote nesta placa: 12 (F3-02), ou 8 se faltam unidades de textura. */
+    public static int PAGINAS_NO_LOTE = 8;
     private final java.util.List<Texture> paginasIdx = new java.util.ArrayList<>();
     /** Largura e altura de cada arquivo de sprite já visto (vai para o atlas pronto: não se decodifica de novo). */
     private final Map<String, int[]> tamanhos = new HashMap<>();
@@ -170,9 +178,26 @@ public final class Assets implements Disposable {
 
     public Assets(Path assetsDir) {
         this.root = assetsDir;
+        PAGINAS_NO_LOTE = paginasNoLote();
         this.manifest = AssetManifest.load(assetsDir);
         for (String p : manifest.problems()) LOG.warn("Manifesto: {}", p);
         LOG.info("Manifesto de assets: {} entradas", manifest.entries().size());
+    }
+
+    /** Lê GL_MAX_TEXTURE_IMAGE_UNITS: o lote usa 1 (paleta) + as páginas; 8 se a placa não der 12 + paleta. */
+    private static int paginasNoLote() {
+        try {
+            java.nio.IntBuffer b = com.badlogic.gdx.utils.BufferUtils.newIntBuffer(16);
+            com.badlogic.gdx.Gdx.gl.glGetIntegerv(0x8872, b);   // GL_MAX_TEXTURE_IMAGE_UNITS
+            int unidades = b.get(0);
+            boolean cabe = unidades >= PAGINAS_MAXIMAS_DO_SHADER + 1;
+            LOG.info("Atlas: GL_MAX_TEXTURE_IMAGE_UNITS = {}; lote de {} páginas indexadas (+ 1 unidade da paleta)",
+                    unidades, cabe ? PAGINAS_MAXIMAS_DO_SHADER : 8);
+            if (!cabe) LOG.warn("Atlas: a placa tem só {} unidades de textura; lote de 8 páginas (acima disso o desenho quebra o lote)", unidades);
+            return cabe ? PAGINAS_MAXIMAS_DO_SHADER : 8;
+        } catch (RuntimeException | UnsatisfiedLinkError e) {
+            return 8;   // sem contexto GL (testes)
+        }
     }
 
     public AssetManifest manifest() { return manifest; }
@@ -238,7 +263,7 @@ public final class Assets implements Disposable {
         sb.append("; total ").append(total).append(" indexada(s) de ").append(PAGINA).append("×").append(PAGINA)
                 .append(" (lote: ").append(PAGINAS_NO_LOTE).append("); paleta com ").append(paletaIdx.size).append(" cores");
         if (total > PAGINAS_NO_LOTE) LOG.error("Atlas: {} páginas indexadas, mais que as {} do lote: o desenho quebra o lote", total, PAGINAS_NO_LOTE);
-        else if (total > 6) LOG.warn("Atlas: {} páginas indexadas (o lote comporta {}; acima de 6 é hora de dividir mais)", total, PAGINAS_NO_LOTE);
+        else if (total > 10) LOG.warn("Atlas: {} páginas indexadas (o lote comporta {}; acima de 10 é hora de dividir mais)", total, PAGINAS_NO_LOTE);
         return sb.toString();
     }
 
@@ -254,7 +279,7 @@ public final class Assets implements Disposable {
         // na ordem de profundidade (eram 276 chamadas por quadro na vila com as casas novas).
         java.util.List<AssetManifest.Entry> ordem = new java.util.ArrayList<>();
         for (AssetManifest.Entry e : manifest.entries().values())
-            if ("sprite".equals(e.type()) && nome.equals(e.conjunto())) ordem.add(e);
+            if (("sprite".equals(e.type()) || "spritesheet".equals(e.type())) && nome.equals(e.conjunto())) ordem.add(e);
         Map<String, Long> peso = new HashMap<>();
         for (AssetManifest.Entry e : ordem) {
             long t = 0;
@@ -294,7 +319,8 @@ public final class Assets implements Disposable {
         int n = 0;
         for (AssetManifest.Entry e : ordem) {
             c.ids.add(e.id());
-            variants(e.id());
+            if ("spritesheet".equals(e.type())) sheet(e.id());
+            else variants(e.id());
             n++;
         }
         deferUpload = false;
@@ -328,7 +354,10 @@ public final class Assets implements Disposable {
                 Thread.currentThread().interrupt();
             }
         }
-        for (String id : c.ids) variants.remove(id);
+        for (String id : c.ids) {
+            variants.remove(id);
+            sheets.remove(id);
+        }
         tamanhos.keySet().removeIf(k -> c.arquivos.contains(arquivoDe(k)));
         arquivoIndexado.keySet().removeIf(c.arquivos::contains);
         retGlobal.keySet().removeIf(c.pronto.retangulos::containsKey);
@@ -432,7 +461,13 @@ public final class Assets implements Disposable {
 
     /** @param indexar pode ir para o atlas indexado (só sprites do mundo; a interface usa o shader padrão) */
     private TextureRegion packed(String id, String file, int frame, int frames, boolean indexar, boolean prop, Conjunto c) {
-        String name = file + "#" + frame;
+        return packed(id, file, frame, frames, 0, 1, indexar, prop, c);
+    }
+
+    /** Uma folha de grade (F3-02): {@code linha} de {@code linhas} (as direções), {@code frame} de {@code frames}. */
+    private TextureRegion packed(String id, String file, int frame, int frames, int linha, int linhas, boolean indexar,
+            boolean prop, Conjunto c) {
+        String name = linhas == 1 ? file + "#" + frame : file + "#" + linha + "x" + frame;
         TextureRegion r = new TextureRegion();
         boolean idx;
         c.arquivos.add(file);
@@ -445,12 +480,12 @@ public final class Assets implements Disposable {
             Pixmap whole = pixmap(id, file);
             if (whole == null) return null;
             idx = indexar && indexavel(file, whole);
-            int fw = whole.getWidth() / frames, h = whole.getHeight();
+            int fw = whole.getWidth() / frames, h = whole.getHeight() / linhas;
             int[] quadro = new int[fw * h];
             java.nio.ByteBuffer src = whole.getPixels();
             int W = whole.getWidth();
             for (int y = 0; y < h; y++)
-                for (int x = 0; x < fw; x++) quadro[y * fw + x] = rgba(src, (y * W + frame * fw + x) * 4);
+                for (int x = 0; x < fw; x++) quadro[y * fw + x] = rgba(src, ((linha * h + y) * W + frame * fw + x) * 4);
             int[][] partes = prop ? partirSombra(quadro) : new int[][] {quadro, null};
             empacotar(name, partes[0], fw, h, idx, c);
             if (partes[1] != null) {
@@ -750,17 +785,47 @@ public final class Assets implements Disposable {
     public Sheet sheet(String id) {
         return sheets.computeIfAbsent(id == null ? "(sem sprite)" : id, key -> {
             AssetManifest.Entry e = manifest.get(key);
-            Texture tex = e == null ? missing(key, "ID fora do manifesto") : load(key, e.file());
-            if (e == null || tex == null || e.frame() == null) {
-                Texture t = placeholderCharacter();
-                return new Sheet(t, t.getWidth(), t.getHeight(), t.getWidth() / 2f, t.getHeight() - 1, 1, Map.of(), 4);
+            if (e == null) missing(key, "ID fora do manifesto");
+            else if (e.file() == null) missing(key, "entrada sem arquivo");
+            if (e == null || e.file() == null || e.frame() == null) return folhaPlaceholder();
+            int fw = e.frame()[0], fh = e.frame()[1];
+            int[] tam = tamanhos.get(e.file());
+            if (tam == null) {
+                Pixmap whole = pixmap(key, e.file());
+                if (whole == null) return folhaPlaceholder();
+                tam = new int[] {whole.getWidth(), whole.getHeight()};
+                tamanhos.put(e.file(), tam);
             }
-            float ax = e.anchor() != null ? (float) e.anchor()[0] : e.frame()[0] / 2f;
-            float ay = e.anchor() != null ? (float) e.anchor()[1] : e.frame()[1];
-            return new Sheet(tex, e.frame()[0], e.frame()[1], ax, ay,
-                    e.directions() != null ? e.directions() : 1,
+            int colunas = Math.max(1, tam[0] / fw), linhas = Math.max(1, tam[1] / fh);
+            Conjunto conj = alvo(e);
+            conj.ids.add(key);
+            conj.arquivos.add(e.file());
+            boolean indexar = e.scaleOr() == 2;
+            TextureRegion[][] q = new TextureRegion[linhas][colunas];
+            boolean defer = deferUpload;
+            deferUpload = true;   // a folha inteira antes de subir
+            for (int d = 0; d < linhas; d++)
+                for (int f = 0; f < colunas; f++) q[d][f] = packed(key, e.file(), f, colunas, d, linhas, indexar, false, conj);
+            deferUpload = defer;
+            if (!defer) flushAtlas();
+            float ax = e.anchor() != null ? (float) e.anchor()[0] : fw / 2f;
+            float ay = e.anchor() != null ? (float) e.anchor()[1] : fh;
+            return new Sheet(e.file(), q, fw, fh, ax, ay, e.directions() != null ? e.directions() : 1,
                     e.animations() != null ? e.animations() : Map.of(), e.scaleOr());
         });
+    }
+
+    private Sheet folhaPlaceholder() {
+        Texture t = placeholderCharacter();
+        return new Sheet(null, new TextureRegion[][] {{new TextureRegion(t)}}, t.getWidth(), t.getHeight(),
+                t.getWidth() / 2f, t.getHeight() - 1, 1, Map.of(), 4);
+    }
+
+    /** A folha inteira como textura solta (fora do atlas): para a interface, que usa o shader padrão. */
+    public Texture texturaDaFolha(Sheet folha) {
+        if (folha.arquivo() == null) return folha.region(0, 0).getTexture();
+        Texture t = load(folha.arquivo(), folha.arquivo());
+        return t != null ? t : placeholderCharacter();
     }
 
     /** Retrato de NPC para a tela de diálogo; xadrez se faltar. */
