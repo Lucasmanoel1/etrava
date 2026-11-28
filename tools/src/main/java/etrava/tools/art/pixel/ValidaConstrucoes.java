@@ -53,7 +53,7 @@ public final class ValidaConstrucoes {
                     for (Path f : s.filter(x -> x.toString().endsWith(".yaml")).sorted().toList()) {
                         JsonNode d = RenderArt.YAML.readTree(f.toFile());
                         String tipo = d.path("tipo").asText();
-                        if (!"casa".equals(tipo) && !"predio".equals(tipo)) continue;
+                        if (!"casa".equals(tipo) && !"predio".equals(tipo) && !"predio_caldris".equals(tipo)) continue;
                         ficha(d, pegadas, mapas, erros);
                     }
                 }
@@ -96,6 +96,9 @@ public final class ValidaConstrucoes {
                         : new double[] {w / 2, cy + cd / 2 - pos};
                 break;
             }
+            // F2-02: o prédio de Caldris declara a porta (sempre na face S) em `porta: {pos}`
+            JsonNode pc = v.has("porta") ? v.get("porta") : d.path("porta");
+            if (porta == null && pc.has("pos")) porta = new double[] {cx - cw / 2 + pc.path("pos").asDouble(), dp / 2};
             if (porta == null && (v.path("sem_porta").asBoolean(false) || d.path("sem_porta").asBoolean(false)))
                 continue;   // ruína ou chaminé morta (R2-03): não tem porta nem a quer
             if (porta == null) {

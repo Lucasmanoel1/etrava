@@ -1,0 +1,43 @@
+# O cortiço do Fundo de Fornal (F2-02): casa de cômodos de 4 andares, escada de ferro externa em
+# ziguezague na face leste, varal na frente. Pegada 8 × 6 m, altura 13 m (content/props/caldris.yaml).
+# Campos: caldris/predio_caldris.py. O corpo deixa 0,5 m de folga ao sul (varal, cano) e 1,1 m a leste
+# (a escada). A porta fica na face sul, no meio do corpo, direto na rua.
+#   a: porta central com lampião; varal no 3º andar; cano no canto oeste; telhado de chapa
+#   b: porta mais para o oeste; varal no 2º andar; cano à direita; chaminé de tijolo e caixa d'água; lousa
+tipo: predio_caldris
+id: fn_cortico
+manifesto: {id: prop.fn_cortico}
+quadro: [860, 600]
+ancora: [330, 500]
+largura: 8.0
+profundidade: 6.0
+altura: 13.0
+andares: 4
+corpo: [6.9, 5.5, -0.55, -0.25]
+escada_externa: true
+escada: {de: 0.3, ate: 5.2, largura: 0.8, patamar: 1.0}
+janela: [0.7, 1.7]
+variantes:
+  - nome: a
+    semente: 61
+    cobertura: chapa
+    fuligem: 0.6
+    porta: {pos: 3.45, largura: 1.2, altura: 2.3}
+    lampiao: {pos: 4.55, z: 2.55}
+    janelas: {S: [1.05, 2.15, 4.75, 5.85], E: [1.2, 2.75, 4.3]}
+    acesas: 5
+    varal: {face: S, de: 4.4, ate: 6.5, andar: 2}
+    cano: {face: S, pos: 0.3}
+  - nome: b
+    semente: 62
+    cobertura: lousa
+    fuligem: 0.8
+    porta: {pos: 2.3, largura: 1.2, altura: 2.3}
+    lampiao: {pos: 3.4, z: 2.55}
+    janelas: {S: [0.95, 4.5, 5.6, 6.5], E: [1.2, 2.75, 4.3]}
+    acesas: 4
+    varal: {face: S, de: 0.6, ate: 2.9, andar: 1}
+    cano: {face: S, pos: 3.85}
+    chamine: {x: -1.5, y: -1.0, acima: 2.4}
+    caixa_dagua: {x: 0.4, y: -1.2}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

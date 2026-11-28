@@ -1,9 +1,20 @@
-# Props de Caldris / Fornal (0.3). PROVISÓRIO do F2-06: só as pegadas e alturas da tabela de docs/expansao/v0.3/F2.md,
-# para o mapa do Fundo validar antes da arte. O F2-02/F2-03 (arte) é dono deste arquivo e acrescenta luzes, pontos de
-# fumaça e variantes: ao juntar, vale a versão do F2-02/03 (mesmos ids e pegadas).
+# Props de Caldris (Fornal, o Fundo). Arquivo de junção: o props.yaml principal não muda.
+# Pegadas = fichas de tools/blender/caldris/construcoes (VT-07). As luzes são das janelas e do lampião;
+# cor de gás (amarelo-esverdeado, luz_gas), nunca de brasa.
 
-- {id: fn_cortico, category: construcao, footprint: [8.0, 6.0], height: 13.0, blocks: true}
-- {id: fn_casa_turno, category: construcao, footprint: [5.0, 6.0], height: 10.0, blocks: true}
+- id: fn_cortico
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 13.0
+  blocks: true
+
+- id: fn_casa_turno
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 10.0
+  blocks: true
+
+# Provisórios do F2-06 (pegadas da tabela do F2): o F2-03 troca pela versão com arte.
 - {id: fn_caldeiraria, category: construcao, footprint: [12.0, 8.0], height: 18.0, blocks: true}
 - {id: fn_bar, category: construcao, footprint: [7.0, 6.0], height: 10.0, blocks: true}
 - {id: fn_escada_meio, category: construcao, footprint: [4.0, 8.0], height: 8.0, blocks: true}

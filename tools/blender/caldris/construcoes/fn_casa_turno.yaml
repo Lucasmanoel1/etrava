@@ -1,0 +1,36 @@
+# A casa de turno do Fundo de Fornal (F2-02): sobrado estreito de 3 andares, porta direto na rua.
+# Pegada 5 × 6 m, altura 10 m (content/props/caldris.yaml). O corpo deixa 0,2 m de folga ao sul e
+# 0,4 m a leste (cano, lampião, cornija). Campos: caldris/predio_caldris.py.
+#   a: porta à esquerda com lampião; chaminé de tijolo; telhado de chapa
+#   b: porta à direita; cano de vapor na face leste; caixa d'água; lousa
+tipo: predio_caldris
+id: fn_casa_turno
+manifesto: {id: prop.fn_casa_turno}
+quadro: [640, 520]
+ancora: [250, 420]
+largura: 5.0
+profundidade: 6.0
+altura: 10.0
+andares: 3
+corpo: [4.6, 5.8, -0.2, -0.1]
+janela: [0.7, 1.7]
+variantes:
+  - nome: a
+    semente: 71
+    cobertura: chapa
+    fuligem: 0.5
+    porta: {pos: 0.95, largura: 1.0, altura: 2.2}
+    lampiao: {pos: 1.85, z: 2.5}
+    janelas: {S: [0.95, 2.6, 3.8], E: [1.1, 2.9, 4.7]}
+    acesas: 3
+    chamine: {x: 1.2, y: -1.8, acima: 2.2}
+  - nome: b
+    semente: 72
+    cobertura: lousa
+    fuligem: 0.7
+    porta: {pos: 3.65, largura: 1.0, altura: 2.2}
+    janelas: {S: [0.8, 2.0, 3.65], E: [1.1, 2.9, 4.5]}
+    acesas: 3
+    cano: {face: E, pos: 5.3}
+    caixa_dagua: {x: -0.2, y: -1.0}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

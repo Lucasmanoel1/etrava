@@ -3,14 +3,6 @@
 # basta salvá-la no caminho indicado em `file`.
 
 # F2-06: os props do Fundo de Fornal ainda sem arte (F2-02/F2-03). Ao entrar a arte, sai daqui e vai para arte.yaml.
-- id: "prop.fn_cortico"
-  type: "sprite"
-  file: "arte/construcoes/fn_cortico.png"
-  license: "proprio"
-- id: "prop.fn_casa_turno"
-  type: "sprite"
-  file: "arte/construcoes/fn_casa_turno.png"
-  license: "proprio"
 - id: "prop.fn_caldeiraria"
   type: "sprite"
   file: "arte/construcoes/fn_caldeiraria.png"

@@ -5023,6 +5023,34 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_casa_turno"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_turno_a.png"
+  variants:
+  - "arte/construcoes/fn_casa_turno_a.png"
+  - "arte/construcoes/fn_casa_turno_b.png"
+  anchor:
+  - 176.0
+  - 370.0
+  emissive: "arte/construcoes/fn_casa_turno_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_turno_a.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_turno.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_cortico"
+  type: "sprite"
+  file: "arte/construcoes/fn_cortico_a.png"
+  variants:
+  - "arte/construcoes/fn_cortico_a.png"
+  - "arte/construcoes/fn_cortico_b.png"
+  anchor:
+  - 214.0
+  - 478.0
+  emissive: "arte/construcoes/fn_cortico_a_brilho.png"
+  meta: "arte/construcoes/fn_cortico_a.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/construcoes/fn_cortico.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.forja"
   type: "sprite"
   file: "arte/objetos/forja.png"
