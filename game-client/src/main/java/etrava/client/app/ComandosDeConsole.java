@@ -449,6 +449,12 @@ public final class ComandosDeConsole {
                 ctx.apres.figuras.add(d);
                 return "figura " + p[1] + " em " + d.x + ", " + d.y;
             }
+            case "multidao": { // depuração (F3-04, bench e capturas): multidao N força N figurantes na área; -1 volta ao normal
+                if (p.length < 2) return "use: multidao N (N = -1 volta à faixa da hora)";
+                int n = (int) num(p, 1);
+                ctx.sim.submit(new Command.ForcarMultidao(n));
+                return n < 0 ? "multidão normal" : "multidão forçada: " + n;
+            }
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];

@@ -24,6 +24,9 @@ public final class Entrada extends InputAdapter {
     private final double[] worldPoint = new double[2];
     private final float[] px = new float[2];
     public String hoverNpc;
+    /** Figurante de fluxo sob o cursor (F3-04), ou null; clique = fala genérica, nunca conversa. */
+    public String hoverFigurante;
+    private int falaDeFigurante;
     /** Contêiner sob o cursor (quando não há NPC), ou null. */
     public String hoverContainer;
     /** Porta ou passagem sob o cursor (saída de área, D-064). */
@@ -75,6 +78,7 @@ public final class Entrada extends InputAdapter {
     /** Qual NPC está sob o cursor (RF-004). Compara em pixels de mundo com o retângulo do sprite. */
     public void updateHover(WorldView v) {
         hoverNpc = null;
+        hoverFigurante = null;
         hoverContainer = null;
         hoverEnemy = null;
         hoverExit = null;
@@ -82,10 +86,19 @@ public final class Entrada extends InputAdapter {
         if (v.dialogue() != null || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen()
                 || (ctx.console != null && ctx.console.isOpen())) return;
         ctx.camera.screenToWorldPx(Gdx.input.getX(), Gdx.input.getY(), px);
-        double best = Double.MAX_VALUE;
+        double best = Double.MAX_VALUE, bestFig = -Double.MAX_VALUE;
         double light = ctx.sim.combat().lightRadius();
         for (ActorDraw d : atores.draws) {
             if (d == atores.draws.get(0)) continue; // o próprio jogador
+            if (Atores.ehFigurante(d.id)) { // figurante: só fala genérica; o da frente
+                float gx = IsoProjection.sx(d.x, d.y), gy = IsoProjection.sy(d.x, d.y, 0);
+                if (px[0] >= gx - 24 && px[0] <= gx + 24 && px[1] >= gy - 8 && px[1] <= gy + 100
+                        && (hoverFigurante == null || d.x + d.y > bestFig)) {
+                    bestFig = d.x + d.y;
+                    hoverFigurante = d.id;
+                }
+                continue;
+            }
             boolean enemy = ctx.sim.combat().enemy(d.id) != null;
             // no escuro, só se mira em quem está no raio de luz (RF-008)
             if (enemy && Math.hypot(d.x - atores.draws.get(0).x, d.y - atores.draws.get(0).y) > light) continue;
@@ -102,6 +115,7 @@ public final class Entrada extends InputAdapter {
             }
         }
         if (hoverEnemy != null) hoverNpc = null;
+        if (hoverNpc != null || hoverEnemy != null) hoverFigurante = null;
         if (hoverNpc != null || hoverEnemy != null) return;
         // sem NPC sob o cursor: algum contêiner perto do ponto do chão apontado?
         ctx.camera.screenToWorld(Gdx.input.getX(), Gdx.input.getY(), worldPoint);
@@ -217,12 +231,21 @@ public final class Entrada extends InputAdapter {
         } else if (hoverNpc != null) {
             boolean ctrl = Gdx.input.isKeyPressed(Input.Keys.CONTROL_LEFT) || Gdx.input.isKeyPressed(Input.Keys.CONTROL_RIGHT);
             ctx.sim.submit(ctrl ? new Command.Strike(hoverNpc) : new Command.Talk(hoverNpc));
+        } else if (hoverFigurante != null) {
+            falarFigurante(hoverFigurante);
         } else if (hoverContainer != null) ctx.sim.submit(new Command.OpenContainer(hoverContainer));
         else if (hoverExit != null) { // anda até a porta; chegando, entra
             var p = ctx.sim.area().spots().get(hoverExit.spot());
             ctx.sim.submit(new Command.MoveTo(p.x(), p.y()));
         } else moveToScreenPoint(screenX, screenY);
         return true;
+    }
+
+    /** F3-04: o passante responde uma das falas genéricas por ~2 s, sem abrir conversa. */
+    private void falarFigurante(String id) {
+        String texto = ctx.texts.get("figurante.fala." + (1 + falaDeFigurante++ % 3));
+        ctx.balloons.removeIf(b -> b[0].equals(id));
+        ctx.balloons.add(new Object[] {id, texto, 2f});
     }
 
     @Override

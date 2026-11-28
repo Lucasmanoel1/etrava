@@ -1,0 +1,16 @@
+# F3-04 — figurantes de Fornal no cliente (docs/expansao/v0.3/F3.md):
+#   gradlew :game-client:captures -Proteiro=f3 -Psaida=build/f3/f3
+# A rua do Fundo em quatro horas, zoom 1 e 3, e uma cena com multidão forçada. Sem a arte do F3-05 os figurantes são placeholder.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 180}
+
+cenas:
+  - {nome: rua_06h_z1, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 6", "zoom 1"]}
+  - {nome: rua_06h_z3, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 6", "zoom 3"]}
+  - {nome: rua_12h_z1, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 12", "zoom 1"]}
+  - {nome: rua_12h_z3, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 12", "zoom 3"]}
+  - {nome: rua_18h_z1, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 18", "zoom 1"]}
+  - {nome: rua_18h_z3, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 18", "zoom 3"]}
+  - {nome: rua_21h_z1, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 21", "zoom 1"]}
+  - {nome: rua_21h_z3, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 21", "zoom 3"]}
+  - {nome: multidao60_z1, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 6", "multidao 60", "zoom 1"]}
+  - {nome: multidao60_z3, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 6", "multidao 60", "zoom 3"]}

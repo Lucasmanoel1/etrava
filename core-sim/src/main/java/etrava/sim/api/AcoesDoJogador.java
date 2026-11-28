@@ -113,6 +113,7 @@ final class AcoesDoJogador {
                     world.hasDestination = false;
                 }
             }
+            case Command.ForcarMultidao f -> { } // tratado em Simulation.apply (depuração, F3-04)
             case Command.Teleport t -> {
                 motor.stopPlayer();
                 if (!motor.nav().isBlockedAt(t.x(), t.y())) {

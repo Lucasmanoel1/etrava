@@ -375,6 +375,10 @@ public final class Simulation {
 
     /** Aplica um comando. Devolve true se ele fez o tempo saltar. */
     private boolean apply(Command c, List<SimEvent> events) {
+        if (c instanceof Command.ForcarMultidao f) { // depuração (F3-04): só a apresentação muda
+            multidao.forcar(f.quantos());
+            return false;
+        }
         return acoes.apply(c, events);
     }
 
