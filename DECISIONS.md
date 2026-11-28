@@ -1428,3 +1428,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-28
 - **Decisão:** o diretor respondeu "continua" à parada do F2: FT-10 e D-177 aprovados (lado sul do Fundo baixo, vapor branco-frio, operário com a própria folha). Arte em massa de Caldris liberada para o F5. Cartões do F3 em `docs/expansao/v0.3/F3.md`: conjuntos de atlas pela pasta da **ficha** (as construções de Caldris dividem a pasta de PNG com Brasa-Velha); figurantes de fluxo no `core-sim` com fluxo de sorteio próprio, fora do save e do hash; 8 aparências de Fornal só com `parado` e `andar`. O `verificar` que o F2 não terminou roda na junção do F3.
 - **Alternativa descartada:** figurantes só no cliente — a §8 da arquitetura quer posição na simulação para a rua cheia contar como testemunha (0.5).
+
+## D-179 — Junção do F3: lote de 12 páginas, interiores no `comum`; F3 na parada
+- **Data:** 2026-11-28
+- **Decisão:** as folhas de personagem no atlas `comum` somam ~1,8 página; com `ferrugem` (7) a vila passaria do lote de 8 (D-140). Em vez de dividir `ferrugem` ou recortar bordas de quadro, o lote sobe para **12 páginas** (`paleta.frag` com `u_pag8..u_pag11`; o shader usa 13 unidades, o mínimo do GL é 16; com menos de 13 cai para 8 com aviso). Vila: 9 páginas; Fornal: 3. A pasta de ficha `interiores` passa a `comum` (as paredes de interior aparecem nas duas regiões). Figurantes com `papel: camada` (o validador não tem `figurante`). Chamadas por quadro: vila 64 → 16; Fundo com 60 figurantes + 20 figuras 174 → 12.
+- **Alternativa descartada:** recortar a borda transparente de cada quadro (ganho incerto, mexe no desenho) e dividir `ferrugem` em dois conjuntos (reabre o F3-01).

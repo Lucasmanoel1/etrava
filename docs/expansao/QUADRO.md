@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177), **aprovado** (D-178). **F3 aberto** (2026-11-28, `v0.3/F3.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177), **aprovado** (D-178). **F3 aberto** (2026-11-28, `v0.3/F3.md`); **F3 na parada** (2026-11-28, D-179). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -210,8 +210,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F2-06 | Mapa: um quarteirão do Fundo | feito | etrava-mapa | 54 × 36; porta da oficina na casa de turno do meio; terreno provisório `pedra`/`lajota` (trocar no F2-07); `caldris.yaml` e `pendentes.yaml` provisórios (vale a versão da arte na junção); fumaça só sementes 1–2 |
 | F2-07 | Capturas e parada | feito em parte | orquestrador | 23 cenas; vapor branco-frio; lado sul baixo (fachada de 10 m cobria a rua); `verificar` morto por memória depois da fumaça (3 sementes ok): VT-01/VT-03/AT-16 e bench pendentes |
 | F3-01 | Conjuntos de atlas | feito | etrava-codigo | v8 24 iguais; comum 1 + ferrugem 7 + caldris 1 páginas; tarefa `:tools:conjuntos`; conflito do manifesto resolvido na junção; `atlasPronto` do pacote só monta a vila |
-| F3-02 | Folhas de personagem no atlas | em andamento | etrava-codigo | |
+| F3-02 | Folhas de personagem no atlas | feito | etrava-codigo | parou certo (9 páginas > 8); lote 12 (D-179); chamadas Fundo 174 → 12; v8 e f3 iguais |
 | F3-03 | Figurantes na simulação | feito | etrava-codigo | fluxo `multidao` efêmero (fora do save/hash); crônicas idênticas com a mesma `hash:` |
 | F3-04 | Figurantes no cliente | feito | etrava-codigo | falas em `ui_pt_BR.properties`; bench 720p com 60+20: 711 / 1 % 117 FPS, 122 chamadas (folhas soltas → F3-02); clique não testado à mão |
 | F3-05 | Oito aparências de Fornal | feito | etrava-arte | `papel: camada` (o validador não tem `figurante`); peças `saco_costas`, `trouxa_costas` |
-| F3-06 | Junção e parada | livre | orquestrador | |
+| F3-06 | Junção e parada | feito em parte | orquestrador | `verificar` morto 2× por memória (fumaça sementes 1–2 ok); VT-01/VT-03/AT-16 e bench 1080p pendentes |

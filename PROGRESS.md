@@ -4,9 +4,24 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). **F3 — multidão e atlas: em andamento** (cartões em `docs/expansao/v0.3/F3.md`).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). **F3 — multidão e atlas: na parada** (2026-11-28, D-179). Próximo: F4 — sistemas da origem, quando o diretor mandar continuar.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F3 (multidão e atlas)
+**Feito (F3-01 a F3-05):**
+- **Conjuntos de atlas:** `comum` (gente, itens, interiores) + o da região (`ferrugem` ou `caldris`), trocados ao entrar numa área de outra região (ida a Caldris ~0,1 s, volta ~0,5 s). Tarefa `gradlew :tools:conjuntos` regrava o `set` do manifesto.
+- **Folhas de personagem no atlas** e lote de 12 páginas (D-179): chamadas por quadro na vila 64 → 16; no Fundo cheio 174 → 12.
+- **Figurantes de fluxo:** `content/crowds.yaml` (Fundo: 40 às 5–7 h, 25 de dia, 60 às 17–19 h, 10 à noite), fluxo de sorteio próprio, fora do save e do hash; clique dá "Licença." / "Tô no turno." / "Hoje não."; console `multidao N`.
+- **8 aparências de Fornal** (só parado e andar): operário, operária, carregador, lavadeira, velho de bengala, rapaz de recados, mulher de xale, guarda.
+
+**Testes:** crônicas do Cap. I com todo evento igual **e a mesma linha `hash:`**; `MultidaoTest`, `ConjuntosTest` verdes; `v8` 24 iguais (antes × depois de F3-01 e de F3-02); `f3` 10 iguais no F3-02. Bench 720p no Fundo, 60 figurantes + 20 figuras: média ~950 FPS, 1 % pior ~105, 12 chamadas. **`gradlew verificar` incompleto**: morto pelo sistema por memória baixa (2× hoje); fumaça sementes 1 e 2 ok (18 áreas, 0 falha, 0 ERROR). Faltam VT-01, VT-03 (com a grade `fundo_rua` do F2), AT-16 e o bench 1080p do FT-08 (`gradlew :game-client:bench -Parea=fornal_fundo -Pcmds="tp 25.5 28.5;hora 18;multidao 60"`).
+
+**Como ver:** capturas `gradlew :game-client:captures -Proteiro=f3 -Psaida=build/f3/f3` (`multidao60_z1.png` é a rua cheia). No IntelliJ: `gradlew run --args="--debug"`, F1 → `origem fornal`, sair da oficina às 6 h ou às 18 h; `multidao 60` no console.
+
+**Problemas conhecidos:** figurantes podem se sobrepor no mesmo ponto; o clique no figurante não foi testado à mão; o pacote (`atlasPronto`) só monta o atlas da vila (Caldris monta na primeira ida, ~0,4 s).
+
+**A aprovar:** D-179. **Falta rodar:** `gradlew verificar` e o bench 1080p com a máquina livre.
 
 ## Parada do F2 (a fatia de Fornal) — portão visual
 **Feito (F2-01 a F2-07):**
