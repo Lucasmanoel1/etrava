@@ -1,0 +1,20 @@
+# Receitas de oficina (F4-05). Comando Craft(id), perto de uma bancada.
+#   out: {item, qty}   o que sai
+#   in:  [{item, qty}] o que se gasta
+#   hours              horas de trabalho (padrão 1)
+#   skill / min        habilidade e valor mínimo (padrão oficio, 15); abaixo, o pedido é recusado com motivo
+#   at: bancada        onde se faz (ausente = em qualquer lugar)
+# Só peças comuns de oficina; a peça feita vale o que o item vale e vende pelo preço do lugar.
+
+- {id: fazer_pregos,     out: {item: pregos, qty: 4},          in: [{item: ferro, qty: 1}],                       hours: 1,   skill: oficio, min: 15, at: bancada}
+- {id: fazer_dobradica,  out: {item: dobradica, qty: 2},      in: [{item: ferro, qty: 1}],                       hours: 1.5, skill: oficio, min: 15, at: bancada}
+- {id: fazer_faca,       out: {item: faca_simples, qty: 1},   in: [{item: ferro, qty: 1}, {item: lenha, qty: 1}], hours: 2,   skill: oficio, min: 20, at: bancada}
+- {id: fazer_cabo,       out: {item: cabo_ferramenta, qty: 2}, in: [{item: lenha, qty: 1}],                      hours: 1,   skill: oficio, min: 15, at: bancada}
+- {id: fazer_rebites,    out: {item: rebite, qty: 5},         in: [{item: sucata, qty: 1}],                      hours: 0.5, skill: oficio, min: 15, at: bancada}
+- {id: fazer_gancho,     out: {item: gancho, qty: 2},         in: [{item: ferro, qty: 1}],                       hours: 1,   skill: oficio, min: 15, at: bancada}
+- {id: fazer_lamparina,  out: {item: lamparina, qty: 1},     in: [{item: sucata, qty: 2}, {item: oleo, qty: 1}], hours: 2,   skill: oficio, min: 25, at: bancada}
+- {id: fazer_fivela,     out: {item: fivela, qty: 1},         in: [{item: sucata, qty: 2}],                      hours: 1,   skill: oficio, min: 15, at: bancada}
+- {id: fazer_corrente,   out: {item: corrente, qty: 1},       in: [{item: ferro, qty: 1}, {item: sucata, qty: 1}], hours: 2,   skill: oficio, min: 30, at: bancada}
+- {id: fazer_ferradura,  out: {item: ferradura, qty: 2},     in: [{item: ferro, qty: 1}],                       hours: 1.5, skill: oficio, min: 20, at: bancada}
+- {id: fazer_grampos,    out: {item: grampo, qty: 3},         in: [{item: sucata, qty: 1}],                      hours: 0.5, skill: oficio, min: 15, at: bancada}
+- {id: fazer_cunhas,     out: {item: cunha, qty: 3},          in: [{item: lenha, qty: 1}],                       hours: 0.5, skill: oficio, min: 15, at: bancada}

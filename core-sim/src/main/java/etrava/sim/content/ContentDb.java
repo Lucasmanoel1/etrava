@@ -81,6 +81,7 @@ public final class ContentDb {
     private final Map<String, ItemDef> items = new LinkedHashMap<>();
     private final Map<String, MerchantDef> merchants = new LinkedHashMap<>();
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
+    private final Map<String, RecipeDef> recipes = new LinkedHashMap<>();
     private final Map<String, ContainerDef> containers = new LinkedHashMap<>();
     private final Map<String, EnemyDef> enemies = new LinkedHashMap<>();
     private final Map<String, AllyDef> allies = new LinkedHashMap<>();
@@ -271,6 +272,7 @@ public final class ContentDb {
         list(contentDir, "merchants", new TypeReference<List<MerchantDef>>() {}, MerchantDef::id, merchants,
                 "comerciante");
         list(contentDir, "jobs", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
+        list(contentDir, "recipes", new TypeReference<List<RecipeDef>>() {}, RecipeDef::id, recipes, "receita");
         list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
                 "contêiner");
         Path economyFile = contentDir.resolve(ECONOMY_FILE);
@@ -409,6 +411,9 @@ public final class ContentDb {
         return null;
     }
     public Map<String, JobDef> jobs() { return jobs; }
+
+    /** Receitas de oficina (content/recipes.yaml, F4-05). */
+    public Map<String, RecipeDef> recipes() { return recipes; }
     public Map<String, ContainerDef> containers() { return containers; }
     public SkillsDef skills() { return skills; }
     /** Comunidades que têm ao menos um NPC (para relatórios de reputação). */

@@ -99,6 +99,9 @@ public sealed interface SimEvent {
     /** Um item gastou até a marca de 50 % ou de 100 % (F4-04). */
     record ItemWorn(String itemId, int marca) implements SimEvent {}
 
+    /** O jogador fez uma peça numa receita (F4-05). */
+    record Crafted(String recipeId, String itemId, int qty) implements SimEvent {}
+
     /** O jogador comeu, bebeu ou usou um item. */
     record ItemUsed(String itemId) implements SimEvent {}
 

@@ -113,6 +113,9 @@ public sealed interface Command {
     /** Consertar um tipo de item na bancada (F4-04): 1 material, 1 hora, Ofício. */
     record Repair(String itemId) implements Command {}
 
+    /** Fazer uma peça de content/recipes.yaml na bancada (F4-05). */
+    record Craft(String recipeId) implements Command {}
+
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 

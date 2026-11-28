@@ -55,7 +55,7 @@ final class AcoesDoJogador {
             if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
         }
         boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
-                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.Craft || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
         if (needsPeace && combat.inCombat()) {
             events.add(new SimEvent.Refused("combate.agora_nao"));
             return false;
@@ -166,6 +166,7 @@ final class AcoesDoJogador {
             case Command.Unequip u -> economy.unequip(u.slot());
             case Command.Work w -> world.pendingJob = w.jobId();
             case Command.Repair r -> { return repair(r.itemId(), events); }
+            case Command.Craft k -> { return craft(k.recipeId(), events); }
             case Command.OpenTrade o -> economy.openTrade(o.merchantId(), events);
             case Command.Buy b -> economy.buy(b.itemId());
             case Command.Sell s -> economy.sell(s.itemId());
@@ -275,11 +276,7 @@ final class AcoesDoJogador {
             events.add(new SimEvent.Refused("conserto.nada"));
             return false;
         }
-        boolean perto = false;
-        for (etrava.sim.content.PropPlacement p : motor.area().props())
-            if (p.propId().contains("bancada")
-                    && Math.hypot(p.x() - world.player.x, p.y() - world.player.y) <= BANCADA_ALCANCE) perto = true;
-        if (!perto) {
+        if (!pertoDeBancada()) {
             events.add(new SimEvent.Refused("conserto.sem_bancada"));
             return false;
         }
@@ -296,6 +293,48 @@ final class AcoesDoJogador {
         economy.desgaste().consertar(itemId, economy.skill("oficio"));
         economy.train("oficio", 1.0);
         boolean interrupted = motor.skipTime(world.clock.ticksPerHour(), true);
+        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+        return true;
+    }
+
+    /** Há um prop de bancada ao alcance do jogador (F4-04, F4-05). */
+    private boolean pertoDeBancada() {
+        for (etrava.sim.content.PropPlacement p : motor.area().props())
+            if (p.propId().contains("bancada")
+                    && Math.hypot(p.x() - world.player.x, p.y() - world.player.y) <= BANCADA_ALCANCE) return true;
+        return false;
+    }
+
+    /**
+     * Receita (F4-05): perto da bancada, com o material e o Ofício mínimo; gasta os materiais, leva as horas,
+     * entrega a peça e treina o Ofício. A recusa diz o motivo.
+     */
+    private boolean craft(String recipeId, List<SimEvent> events) {
+        etrava.sim.content.RecipeDef r = content.recipes().get(recipeId);
+        if (r == null) {
+            events.add(new SimEvent.Refused("receita.desconhecida"));
+            return false;
+        }
+        if (r.needsBench() && !pertoDeBancada()) {
+            events.add(new SimEvent.Refused("receita.sem_bancada"));
+            return false;
+        }
+        if (economy.skill(r.skillId()) < r.minSkill()) {
+            events.add(new SimEvent.Refused("receita.sem_oficio"));
+            return false;
+        }
+        for (etrava.sim.content.RecipeDef.Stack s : r.inList())
+            if (world.inventory.getOrDefault(s.item(), 0) < s.amount()) {
+                events.add(new SimEvent.Refused("receita.sem_material"));
+                return false;
+            }
+        for (etrava.sim.content.RecipeDef.Stack s : r.inList()) economy.take(s.item(), s.amount());
+        motor.stopPlayer();
+        long from = world.clock.tick();
+        economy.give(r.out().item(), r.out().amount());
+        economy.train(r.skillId(), 1.0);
+        events.add(new SimEvent.Crafted(r.id(), r.out().item(), r.out().amount()));
+        boolean interrupted = motor.skipTime(Math.round(r.hoursOrDefault() * world.clock.ticksPerHour()), true);
         events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
         return true;
     }
