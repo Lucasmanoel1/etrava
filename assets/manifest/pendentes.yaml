@@ -2,28 +2,4 @@
 # O jogo mostra um placeholder e avisa no log (RF-421). Quando a imagem existir,
 # basta salvá-la no caminho indicado em `file`.
 
-# F2-06: os props do Fundo de Fornal ainda sem arte (F2-02/F2-03). Ao entrar a arte, sai daqui e vai para arte.yaml.
-- id: "prop.fn_caldeiraria"
-  type: "sprite"
-  file: "arte/construcoes/fn_caldeiraria.png"
-  license: "proprio"
-- id: "prop.fn_bar"
-  type: "sprite"
-  file: "arte/construcoes/fn_bar.png"
-  license: "proprio"
-- id: "prop.fn_escada_meio"
-  type: "sprite"
-  file: "arte/construcoes/fn_escada_meio.png"
-  license: "proprio"
-- id: "prop.fn_poste_gas"
-  type: "sprite"
-  file: "arte/objetos/fn_poste_gas.png"
-  license: "proprio"
-- id: "prop.fn_cano"
-  type: "sprite"
-  file: "arte/objetos/fn_cano.png"
-  license: "proprio"
-- id: "prop.fn_banca"
-  type: "sprite"
-  file: "arte/objetos/fn_banca.png"
-  license: "proprio"
+[]

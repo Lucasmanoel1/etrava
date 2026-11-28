@@ -1,23 +1,79 @@
 # Props de Caldris (Fornal, o Fundo). Arquivo de junção: o props.yaml principal não muda.
-# Pegadas = fichas de tools/blender/caldris/construcoes (VT-07). As luzes são das janelas e do lampião;
-# cor de gás (amarelo-esverdeado, luz_gas), nunca de brasa.
+# Pegadas = fichas de tools/blender/caldris/construcoes (VT-07). As luzes são as das janelas acesas, dos
+# lampiões, da vitrine e da boca da caldeira (pontos `luzN` do JSON da variante `a` de cada prop); cor de
+# gás (amarelo-esverdeado, rampa luz_gas), nunca de brasa. A fumaça (`fumacaN`) vem do JSON da folha.
 
 - id: fn_cortico
   category: construcao
   footprint: [8.0, 6.0]
   height: 13.0
   blocks: true
+  lights:
+    - {offset: [0.55, 3.1, 2.4], radius: 4.8, color: [0.78, 0.84, 0.5]}
+    - {offset: [-2.95, 3.1, 5.015], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [-2.95, 3.1, 11.005], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [0.75, 3.1, 11.005], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [3.5, 1.3, 5.015], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [3.5, -0.25, 8.01], radius: 3.4, color: [0.78, 0.84, 0.5]}
 
 - id: fn_casa_turno
   category: construcao
   footprint: [5.0, 6.0]
   height: 10.0
   blocks: true
+  lights:
+    - {offset: [-0.65, 3.4, 2.35], radius: 4.8, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.7, 1.7, 8.007], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.7, -0.1, 5.013], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.7, -1.9, 5.013], radius: 3.4, color: [0.78, 0.84, 0.5]}
 
-# Provisórios do F2-06 (pegadas da tabela do F2): o F2-03 troca pela versão com arte.
-- {id: fn_caldeiraria, category: construcao, footprint: [12.0, 8.0], height: 18.0, blocks: true}
-- {id: fn_bar, category: construcao, footprint: [7.0, 6.0], height: 10.0, blocks: true}
-- {id: fn_escada_meio, category: construcao, footprint: [4.0, 8.0], height: 8.0, blocks: true}
-- {id: fn_poste_gas, category: objeto, footprint: [1.0, 1.0], height: 4.0, blocks: true}
-- {id: fn_cano, category: objeto, footprint: [1.0, 4.0], height: 2.0, blocks: true}
-- {id: fn_banca, category: objeto, footprint: [2.0, 1.0], height: 2.0, blocks: true}
+- id: fn_caldeiraria
+  category: construcao
+  footprint: [12.0, 8.0]
+  height: 18.0
+  blocks: true
+  lights:
+    - {offset: [-0.4, 4.6, 1.4], radius: 8.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.1, 4.4, 6.91], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [4.6, 4.4, 6.91], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [6.2, 2.2, 6.91], radius: 3.4, color: [0.78, 0.84, 0.5]}
+
+- id: fn_bar
+  category: construcao
+  footprint: [7.0, 6.0]
+  height: 10.0
+  blocks: true
+  lights:
+    - {offset: [0.3, 3.4, 2.35], radius: 5.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [-1.55, 3.5, 1.375], radius: 6.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [-2.6, 3.4, 5.013], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [-1.1, 3.4, 8.007], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [0.4, 3.4, 8.007], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [1.9, 3.4, 5.013], radius: 3.4, color: [0.78, 0.84, 0.5]}
+
+- id: fn_escada_meio
+  category: construcao
+  footprint: [4.0, 8.0]
+  height: 8.0
+  blocks: true
+
+- id: fn_poste_gas
+  category: objeto
+  footprint: [1.0, 1.0]
+  height: 4.0
+  blocks: true
+  lights:
+    # a lanterna de gás: amarelo-esverdeado, alcance largo para acender o calçamento em volta
+    - {offset: [0.0, 0.0, 3.5], radius: 6.0, color: [0.78, 0.84, 0.5]}
+
+- id: fn_cano
+  category: objeto
+  footprint: [1.0, 4.0]
+  height: 2.0
+  blocks: true
+
+- id: fn_banca
+  category: objeto
+  footprint: [2.0, 1.0]
+  height: 2.0
+  blocks: true
