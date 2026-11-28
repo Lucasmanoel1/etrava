@@ -212,6 +212,6 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F3-01 | Conjuntos de atlas | em andamento | etrava-codigo | |
 | F3-02 | Folhas de personagem no atlas | livre | etrava-codigo | |
 | F3-03 | Figurantes na simulação | feito | etrava-codigo | fluxo `multidao` efêmero (fora do save/hash); crônicas idênticas com a mesma `hash:` |
-| F3-04 | Figurantes no cliente | em andamento | etrava-codigo | |
-| F3-05 | Oito aparências de Fornal | em andamento | etrava-arte | |
+| F3-04 | Figurantes no cliente | feito | etrava-codigo | falas em `ui_pt_BR.properties`; bench 720p com 60+20: 711 / 1 % 117 FPS, 122 chamadas (folhas soltas → F3-02); clique não testado à mão |
+| F3-05 | Oito aparências de Fornal | feito | etrava-arte | `papel: camada` (o validador não tem `figurante`); peças `saco_costas`, `trouxa_costas` |
 | F3-06 | Junção e parada | livre | orquestrador | |
