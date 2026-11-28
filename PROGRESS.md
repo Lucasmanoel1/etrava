@@ -4,7 +4,7 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). **F2 — a fatia de Fornal: na parada, portão visual FT-10** (2026-11-28, D-177). Próximo: F3 — multidão e atlas, só depois do ok visual.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). **F3 — multidão e atlas: em andamento** (cartões em `docs/expansao/v0.3/F3.md`).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 

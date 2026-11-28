@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177, portão visual FT-10). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177), **aprovado** (D-178). **F3 aberto** (2026-11-28, `v0.3/F3.md`). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -209,3 +209,9 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F2-05 | Quatro pessoas de Fornal | feito | etrava-arte | voltou 1× (claro demais); operário sem camadas de mão por enquanto |
 | F2-06 | Mapa: um quarteirão do Fundo | feito | etrava-mapa | 54 × 36; porta da oficina na casa de turno do meio; terreno provisório `pedra`/`lajota` (trocar no F2-07); `caldris.yaml` e `pendentes.yaml` provisórios (vale a versão da arte na junção); fumaça só sementes 1–2 |
 | F2-07 | Capturas e parada | feito em parte | orquestrador | 23 cenas; vapor branco-frio; lado sul baixo (fachada de 10 m cobria a rua); `verificar` morto por memória depois da fumaça (3 sementes ok): VT-01/VT-03/AT-16 e bench pendentes |
+| F3-01 | Conjuntos de atlas | em andamento | etrava-codigo | |
+| F3-02 | Folhas de personagem no atlas | livre | etrava-codigo | |
+| F3-03 | Figurantes na simulação | em andamento | etrava-codigo | |
+| F3-04 | Figurantes no cliente | livre | etrava-codigo | |
+| F3-05 | Oito aparências de Fornal | em andamento | etrava-arte | |
+| F3-06 | Junção e parada | livre | orquestrador | |
