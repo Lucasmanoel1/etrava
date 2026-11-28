@@ -2821,6 +2821,117 @@
   scale: 2
   source: "Blender (tools/blender/personagens/firmino.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.fn_ambulante"
+  type: "spritesheet"
+  file: "arte/personagens/fn_ambulante.png"
+  meta: "arte/personagens/fn_ambulante.json"
+  frame:
+  - 48
+  - 62
+  anchor:
+  - 24.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9294
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fn_ambulante.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fn_colega"
+  type: "spritesheet"
+  file: "arte/personagens/fn_colega.png"
+  meta: "arte/personagens/fn_colega.json"
+  frame:
+  - 42
+  - 59
+  anchor:
+  - 21.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9412
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fn_colega.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fn_supervisor"
+  type: "spritesheet"
+  file: "arte/personagens/fn_supervisor.png"
+  meta: "arte/personagens/fn_supervisor.json"
+  frame:
+  - 46
+  - 71
+  anchor:
+  - 23.0
+  - 68.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9947
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  source: "Blender (tools/blender/personagens/fn_supervisor.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.garran"
   type: "spritesheet"
   file: "arte/personagens/garran.png"
@@ -3364,6 +3475,88 @@
   role: "comum"
   scale: 2
   source: "Blender (tools/blender/personagens/nono.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.operario"
+  type: "spritesheet"
+  file: "arte/personagens/operario.png"
+  meta: "arte/personagens/operario.json"
+  frame:
+  - 72
+  - 73
+  anchor:
+  - 36.0
+  - 65.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 10.0
+      stride: 1.15
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.5
+      stride: 1.9
+    sentar:
+      start: 24
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 27
+      frames: 4
+      fps: 3.0
+    trabalhar_bancada:
+      start: 31
+      frames: 8
+      fps: 7.0
+    trabalhar_martelo:
+      start: 39
+      frames: 8
+      fps: 8.0
+    trabalhar_chao:
+      start: 47
+      frames: 8
+      fps: 6.0
+    dormir:
+      start: 55
+      frames: 4
+      fps: 2.0
+    golpe_corte:
+      start: 59
+      frames: 6
+      fps: 12.0
+    golpe_estocada:
+      start: 65
+      frames: 6
+      fps: 12.0
+    golpe_pesado:
+      start: 71
+      frames: 6
+      fps: 10.0
+    dano:
+      start: 77
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 80
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 86
+      frames: 1
+      fps: 1.0
+    levantar:
+      start: 87
+      frames: 5
+      fps: 8.0
+  role: "jogador"
+  scale: 2
+  source: "Blender (tools/blender/personagens/operario.yaml) + pixelizador"
   license: "proprio"
 - id: "personagem.pipo"
   type: "spritesheet"

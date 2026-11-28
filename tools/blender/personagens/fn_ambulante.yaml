@@ -1,0 +1,25 @@
+# fn_ambulante (F2-05): gente de Fornal, camada B. Silhueta propria, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_ambulante
+manifesto: {id: personagem.fn_ambulante, papel: comum}
+ficha:
+  idade: 40
+  oficio: ambulante
+  traco: lenço de cabeça vermelho + cesto grande no braço + xale de lã + saia longa
+  postura: inclinada para o lado do cesto, passo miúdo
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.58, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: saia, rampa: tecido_oliva, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.18}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: preso}
+  - {peca: lenco_cabeca, rampa: tecido_vermelho}
+  - {peca: xale, rampa: tecido_azul}
+  - {peca: cesto_carregado, rampa: palha}
