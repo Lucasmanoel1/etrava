@@ -535,6 +535,25 @@ def fardo(c, r, mat):
     _caixa("fardo_tira", (0.04 * k, 0.28 * k, 0.04 * k), (-0.10 * k, 0, T * 0.60), _mat_linho(), c.j["peito"], sub=0)
 
 
+def paleto_curto(c, r, mat):
+    """F2-05: paletó curto de lã (Fornal): tronco justo, aba até o quadril e gola baixa; sem avental."""
+    k, L = c.k, c.largo_quadril
+    _grupo(c, "paleto", TRONCO).append(_sobre_tronco(c, "paleto", mat, 0.016, z0=-0.05, z1=0.97))
+    aba = _cone_aberto("paleto_aba", 0.07 * k, -0.13 * k, 0.165 * k * L, 0.19 * k * L, mat, c.j["quadril"],
+                       prof=0.8, segs=16, fenda=0.05, esp=0.03)
+    _grupo(c, "paleto_aba", SAIA).append(aba)
+    _tubo("paleto_gola", 0.04 * k, 0.065 * k, 0.078 * k, mat, c.j["pescoco"], z0=0.03 * k, sub=1)
+
+
+def ficha_turno(c, r, mat):
+    """F2-05: ficha de turno de latão no pescoço, a marca do operário de Fornal. Placa de ~4,5 cm (cerca de 2 px
+    na folha) num cordão curto; o decalque de uma cor só fica por conta da rampa latao."""
+    k = c.k
+    _tubo("ficha_cordao", 0.05 * k, 0.058 * k, 0.062 * k, _mat_linho(), c.j["pescoco"], z0=0.03 * k, sub=0, segmentos=10)
+    _bola("ficha_turno", 0.026 * k, mat, c.j["peito"], centro=(0.112 * k, 0, c.tronco * 0.60),
+          escala=(0.35, 1.0, 1.15), sub=0, segs=8)
+
+
 PECAS = {
     "saia": (saia, "tecido_marrom"), "corpete": (corpete, "tecido_marrom"), "colete": (colete, "tecido_marrom"),
     "gibao": (gibao, "couro"), "casaco": (casaco, "tecido_cinza"), "capa": (capa, "tecido_marrom"),
@@ -547,4 +566,5 @@ PECAS = {
     "capacete_velho": (capacete_velho, "ferro"), "faixa_braco": (faixa_braco, "tecido_vermelho"),
     "faixa_rota": (faixa_rota, "tecido_vermelho"), "fita_braco": (fita_braco, "quase_preto"),
     "corrente_relogio": (corrente_relogio, "latao"), "bolsa_moedas": (bolsa_moedas, "couro"), "fardo": (fardo, "linho"),
+    "paleto_curto": (paleto_curto, "tecido_cinza"), "ficha_turno": (ficha_turno, "latao"),
 }

@@ -1,0 +1,25 @@
+# fn_colega (F2-05): gente de Fornal, camada B. Silhueta propria, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_colega
+manifesto: {id: personagem.fn_colega, papel: comum}
+ficha:
+  idade: 34
+  oficio: operária de turno
+  traco: lenço na cabeça + paletó curto azul-escuro + ficha de latão + saia de lona curta + trança
+  postura: ombros caídos de fim de turno, passo arrastado
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.60, corpo: magro, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: saia, rampa: la_crua, comprimento: curta}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: preso}
+  - {peca: paleto_curto, rampa: tecido_azul}
+  - {peca: lenco_cabeca, rampa: tecido_vermelho}
+  - {peca: ficha_turno, rampa: latao}

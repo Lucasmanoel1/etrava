@@ -1,0 +1,42 @@
+# O operário de Fornal (F2-05): o jogador da origem Fornal. Mesma folha de animações do aprendiz, para o cliente
+# trocar o sprite sem código. Paletó curto de lã escura, camisa sem gola, calça de lona, boné e a ficha de latão.
+tipo: personagem
+id: operario
+manifesto:
+  - {id: personagem.operario, papel: jogador, folhas: [operario]}
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+animacoes:
+  - {nome: parado, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 10, passada: 1.15}
+  - {nome: correr, quadros: 8, fps: 12.5, passada: 1.9}
+  # V2 (SPEC-visual §6.2, jogador): vida comum
+  - {nome: sentar, quadros: 3, fps: 6}
+  - {nome: sentado, quadros: 4, fps: 3}
+  - {nome: trabalhar_bancada, quadros: 8, fps: 7}
+  - {nome: trabalhar_martelo, quadros: 8, fps: 8}
+  - {nome: trabalhar_chao, quadros: 8, fps: 6}
+  - {nome: dormir, quadros: 4, fps: 2}
+  # V3 (SPEC-visual §6.2, jogador): golpes por classe de arma, dano, queda, caído e levantar
+  - {nome: golpe_corte, quadros: 6, fps: 12}
+  - {nome: golpe_estocada, quadros: 6, fps: 12}
+  - {nome: golpe_pesado, quadros: 6, fps: 10}
+  - {nome: dano, quadros: 3, fps: 10}
+  - {nome: cair, quadros: 6, fps: 10}
+  - {nome: caido, quadros: 1, fps: 1}
+  - {nome: levantar, quadros: 5, fps: 8}
+corpo: {altura: 1.70, corpo: medio, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada, luz_min: 0.55, barra: 0.20}
+  - {peca: calca, rampa: la_crua}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: baguncado}
+  - {peca: paleto_curto, rampa: tecido_cinza}
+  - {peca: bone, rampa: quase_preto}
+  - {peca: ficha_turno, rampa: latao}
+  - {peca: cinto, rampa: couro}
+# o jogador lê mais claro que o chão em toda hora (VT-03, D-090)
+pixelizador: {ambiente: 0.42, difusa: 0.62}
