@@ -22,7 +22,7 @@ class ValidaArteTest {
                 new int[] {64, 80}, 8, Map.of(
                         "parado", new AssetManifest.Anim(0, N, 5, null),
                         "andar", new AssetManifest.Anim(N, N, 10, STRIDE)),
-                null, null, null, 2, null, "x.json", "comum", null, null);
+                null, null, null, 2, null, "x.json", "comum", null, null, null);
     }
 
     /**
