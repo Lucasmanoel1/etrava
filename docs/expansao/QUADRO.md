@@ -215,3 +215,13 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F3-04 | Figurantes no cliente | feito | etrava-codigo | falas em `ui_pt_BR.properties`; bench 720p com 60+20: 711 / 1 % 117 FPS, 122 chamadas (folhas soltas → F3-02); clique não testado à mão |
 | F3-05 | Oito aparências de Fornal | feito | etrava-arte | `papel: camada` (o validador não tem `figurante`); peças `saco_costas`, `trouxa_costas` |
 | F3-06 | Junção e parada | feito em parte | orquestrador | `verificar` morto 2× por memória (fumaça sementes 1–2 ok); VT-01/VT-03/AT-16 e bench 1080p pendentes |
+| F4-01 | Reputação por grupo | a fazer | etrava-codigo | onda 1 |
+| F4-02 | Turno com cota e multa | a fazer | etrava-codigo | onda 2 |
+| F4-03 | Aluguel e despejo | a fazer | etrava-codigo | onda 2 |
+| F4-04 | Desgaste e conserto | a fazer | etrava-codigo | onda 1 |
+| F4-05 | Receitas | a fazer | etrava-codigo | onda 2 |
+| F4-06 | Cena de grupo e encenação | a fazer | etrava-codigo | onda 1 |
+| F4-07 | Cliente: turno, aluguel e grupos | a fazer | etrava-codigo | onda 3 |
+| F4-08 | Cliente: bancada e cena de grupo | a fazer | etrava-codigo | onda 3 |
+| F4-09 | Conteúdo de prova de Fornal | a fazer | etrava-conteudo | onda 3 |
+| F4-10 | Junção e parada | a fazer | orquestrador | — |
