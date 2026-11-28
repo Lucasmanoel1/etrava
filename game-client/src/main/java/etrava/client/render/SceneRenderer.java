@@ -144,7 +144,7 @@ public final class SceneRenderer implements Disposable {
     /** Opção "Detalhes do ambiente": baixo desliga a vida ambiente. */
     public boolean ambienteLigado = true;
     private final List<Ambiente.Ponto> pontosArvore = new ArrayList<>(), pontosFlor = new ArrayList<>(),
-            pontosLampiao = new ArrayList<>(), pontosFumaca = new ArrayList<>();
+            pontosLampiao = new ArrayList<>(), pontosFumaca = new ArrayList<>(), pontosVapor = new ArrayList<>();
     private final Texture shadowTexture;
     private ShaderProgram postShader, silhouetteShader, paletaShader;
     private final Animacoes animacoes;
@@ -269,7 +269,7 @@ public final class SceneRenderer implements Disposable {
             boolean daArte = false;
             for (Map.Entry<String, double[]> w : sprite.world().entrySet()) {
                 double[] o = w.getValue();
-                if (w.getKey().startsWith("fumaca")) pontosFumaca.add(new Ambiente.Ponto(p.x() + o[0], p.y() + o[1], o[2]));
+                if (w.getKey().startsWith("fumaca")) (def.id().startsWith("fn_") ? pontosVapor : pontosFumaca).add(new Ambiente.Ponto(p.x() + o[0], p.y() + o[1], o[2]));
                 else if (w.getKey().startsWith("luz") && !def.lightList().isEmpty()) {
                     PropDef.Light l = def.lightList().get(0);
                     double[] c = l.color();
@@ -314,7 +314,7 @@ public final class SceneRenderer implements Disposable {
         }
         feixe.fechar(area.props());
         if (outdoor) {
-            ambiente = new Ambiente(pontosArvore, pontosFlor, pontosLampiao, pontosFumaca);
+            ambiente = new Ambiente(pontosArvore, pontosFlor, pontosLampiao, pontosFumaca, pontosVapor);   // F2: fn_* = vapor de Caldris
         } else {
             ambiente = null;
         }

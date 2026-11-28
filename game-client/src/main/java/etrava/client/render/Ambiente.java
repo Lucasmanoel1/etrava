@@ -26,6 +26,8 @@ final class Ambiente {
     private static final Color MARIPOSA = Color.valueOf("C4BBA8");
     /** V5: fumaça de chaminé e de forja, em dois cinzas da paleta. */
     private static final Color[] FUMACA = {Color.valueOf("A39A8A"), Color.valueOf("C4BBA8")};
+    /** F2: o vapor de Caldris, branco frio (rampa `vapor`), para não ler como a fumaça quente de Ferrugem. */
+    private static final Color[] VAPOR = {Color.valueOf("C4CACA"), Color.valueOf("E2E6E4")};
 
     private enum Tipo { FOLHA, PASSARO, BORBOLETA, VAGALUME, MARIPOSA, FUMACA }
 
@@ -39,14 +41,19 @@ final class Ambiente {
     /** Ponto de origem: árvore (x, y, altura da copa), flor ou lampião. */
     record Ponto(double x, double y, double z) {}
 
-    private final List<Ponto> arvores, flores, lampioes, chamines;
+    private final List<Ponto> arvores, flores, lampioes, chamines, vapores;
     private final List<P> vivas = new ArrayList<>();
     private final Random rnd = new Random(11);
     private float acum;
     private boolean aquecido;
 
     Ambiente(List<Ponto> arvores, List<Ponto> flores, List<Ponto> lampioes, List<Ponto> chamines) {
+        this(arvores, flores, lampioes, chamines, List.of());
+    }
+
+    Ambiente(List<Ponto> arvores, List<Ponto> flores, List<Ponto> lampioes, List<Ponto> chamines, List<Ponto> vapores) {
         this.chamines = chamines;
+        this.vapores = vapores;
         this.arvores = arvores;
         this.flores = flores;
         this.lampioes = lampioes;
@@ -72,9 +79,12 @@ final class Ambiente {
         while (acum >= 0.1f) {
             acum -= 0.1f;
             // fumaça: cada chaminé à vista solta um floco de vez em quando (não disputa o teto com o resto)
-            for (Ponto c : chamines) {
+            for (int ci = 0; ci < chamines.size() + vapores.size(); ci++) {
+                boolean vapor = ci >= chamines.size();
+                Ponto c = vapor ? vapores.get(ci - chamines.size()) : chamines.get(ci);
                 if (rnd.nextDouble() >= 0.3) continue;   // mesmo fora da vista: ao chegar, a fumaça já está lá
-                P p = nova(Tipo.FUMACA, FUMACA[rnd.nextInt(FUMACA.length)], 4.5f + rnd.nextFloat() * 2f);
+                Color[] cores = vapor ? VAPOR : FUMACA;
+                P p = nova(Tipo.FUMACA, cores[rnd.nextInt(cores.length)], 4.5f + rnd.nextFloat() * 2f);
                 p.x = c.x() + (rnd.nextDouble() - 0.5) * 0.25;
                 p.y = c.y() + (rnd.nextDouble() - 0.5) * 0.25;
                 p.z = c.z();
