@@ -108,6 +108,8 @@ public final class World implements WorldView {
     public final Map<String, Double> skills = new TreeMap<>();
     /** Fome de 0 (satisfeito) a 100 (faminto). Sobe com o tempo; cai ao comer. */
     public double hunger;
+    /** Tipo de item → desgaste de 0 a 100 (F4-04, D-180); ausente = 0. */
+    public final Map<String, Double> desgaste = new TreeMap<>();
     /** Trabalho → último dia em que foi feito (um por dia). */
     public final Map<String, Integer> jobDay = new TreeMap<>();
 

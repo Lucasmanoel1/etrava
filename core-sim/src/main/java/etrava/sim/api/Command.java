@@ -110,6 +110,9 @@ public sealed interface Command {
     /** Dispensar o companheiro: sai do grupo e o jogo segue (R4-02). */
     record DismissCompanion(String npc) implements Command {}
 
+    /** Consertar um tipo de item na bancada (F4-04): 1 material, 1 hora, Ofício. */
+    record Repair(String itemId) implements Command {}
+
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 

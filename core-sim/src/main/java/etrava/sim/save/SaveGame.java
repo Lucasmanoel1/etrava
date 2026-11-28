@@ -418,6 +418,10 @@ public final class SaveGame {
         w.skills.forEach(skills::put);
         ObjectNode jobDay = life.putObject("jobDay");
         w.jobDay.forEach(jobDay::put);
+        if (!w.desgaste.isEmpty()) { // só quando há desgaste: save e hash de quem não gastou nada ficam como eram
+            ObjectNode desgaste = life.putObject("desgaste");
+            w.desgaste.forEach(desgaste::put);
+        }
 
         ObjectNode combat = root.putObject("combat");
         combat.put("health", w.health).put("stamina", w.stamina).put("nextEnemySeq", w.nextEnemySeq)
@@ -616,6 +620,7 @@ public final class SaveGame {
         life.path("equipment").properties().forEach(e -> w.equipment.put(e.getKey(), e.getValue().asText()));
         life.path("skills").properties().forEach(e -> w.skills.put(e.getKey(), e.getValue().asDouble()));
         life.path("jobDay").properties().forEach(e -> w.jobDay.put(e.getKey(), e.getValue().asInt()));
+        life.path("desgaste").properties().forEach(e -> w.desgaste.put(e.getKey(), e.getValue().asDouble())); // F4-04: padrão = sem desgaste
         JsonNode combat = root.path("combat");
         // -1 (save migrado da versão 4) = cheio; a Simulation ajusta ao máximo verdadeiro ao carregar
         w.health = combat.path("health").asDouble(-1);
