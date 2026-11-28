@@ -402,6 +402,9 @@ final class NarrativeValidator {
                 if (db.npcs().values().stream().noneMatch(n -> r.faction().equals(n.faction())))
                     errors.add(file + ": " + where + ": comunidade sem nenhum NPC '" + r.faction() + "'");
             }
+            case Condition.Group g -> {
+                if (!db.groups().containsKey(g.id())) errors.add(file + ": " + where + ": grupo inexistente '" + g.id() + "' (ver world/groups.yaml)");
+            }
             case Condition.Job j -> {
                 if (!db.jobs().containsKey(j.id())) errors.add(file + ": " + where + ": trabalho inexistente '" + j.id() + "'");
             }
@@ -472,6 +475,9 @@ final class NarrativeValidator {
                     if (db.items().values().stream().noneMatch(i -> i.hasTag(pm.tag())))
                         warnings.add(file + ": " + where + ": priceMod em '" + pm.tag()
                                 + "', mas nenhum item tem essa categoria ou marca");
+                }
+                case Effect.Group g -> {
+                    if (!db.groups().containsKey(g.id())) errors.add(file + ": " + where + ": grupo inexistente '" + g.id() + "' (ver world/groups.yaml)");
                 }
                 case Effect.Train t -> skill(file, where, t.skill());
                 case Effect.StartJob j -> {
@@ -811,6 +817,12 @@ final class NarrativeValidator {
                 errors.add(areasFile + ": " + where + " não tem 'location' (todo mapa pertence a um lugar)");
             else if (!db.locations().containsKey(e.location()))
                 errors.add(areasFile + ": " + where + ": lugar inexistente '" + e.location() + "' (ver world/locations.yaml)");
+        }
+        for (etrava.sim.content.GroupDef g : db.groups().values()) {
+            if (!db.regions().containsKey(g.region()))
+                errors.add("world/groups.yaml: grupo '" + g.id() + "': região inexistente '" + g.region() + "'");
+            if (g.start() < -100 || g.start() > 100)
+                errors.add("world/groups.yaml: grupo '" + g.id() + "': start fora de -100..100");
         }
         for (etrava.sim.content.RegionDef r : db.regions().values()) {
             if (!db.currencies().containsKey(r.moedaOuPadrao()))

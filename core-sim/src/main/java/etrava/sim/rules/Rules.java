@@ -57,6 +57,7 @@ public final class Rules {
             case "has" -> new Condition.Has(optional(v, "item"), v.path("qty").asInt(1), integer(v, "money"));
             case "skill" -> new Condition.Skill(text(v, "name"), number(v, "min"), number(v, "max"));
             case "reputation" -> new Condition.Reputation(text(v, "faction"), integer(v, "min"), integer(v, "max"));
+            case "group" -> new Condition.Group(text(v, "id"), integer(v, "min"), integer(v, "max"));
             case "job" -> new Condition.Job(v.isTextual() ? v.asText() : text(v, "id"));
             case "here" -> new Condition.Here(v.isTextual() ? v.asText() : text(v, "area"));
             case "location" -> location(v);
@@ -139,6 +140,7 @@ public final class Rules {
             case "npcSchedule" -> new Effect.NpcSchedule(text(v, "npc"), text(v, "set"));
             case "travel" -> new Effect.Travel(text(v, "route"), optional(v, "to"));
             case "party" -> party(v);
+            case "group" -> new Effect.Group(text(v, "id"), v.path("add").asInt(0));
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
     }
@@ -178,6 +180,7 @@ public final class Rules {
             case Effect.StartTrade t -> root.putObject("startTrade").put("id", t.id());
             case Effect.Encounter en -> root.putObject("encounter").put("id", en.id());
             case Effect.NpcSchedule ns -> root.putObject("npcSchedule").put("npc", ns.npc()).put("set", ns.set());
+            case Effect.Group g -> root.putObject("group").put("id", g.id()).put("add", g.add());
             case Effect.Party p -> root.putObject("party").put(p.add() ? "add" : "remove", p.npc());
             case Effect.Travel tr -> {
                 ObjectNode n = root.putObject("travel").put("route", tr.route());

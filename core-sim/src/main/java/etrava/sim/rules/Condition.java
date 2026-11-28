@@ -69,6 +69,9 @@ public sealed interface Condition {
     /** Reputação do jogador numa comunidade: média das opiniões dos membros presentes (RF-280). */
     record Reputation(String faction, Integer min, Integer max) implements Condition {}
 
+    /** Reputação guardada do jogador num grupo de content/world/groups.yaml dentro de [min, max] (F4-01). */
+    record Group(String id, Integer min, Integer max) implements Condition {}
+
     /** O trabalho pode começar agora: na janela de horário, com quem o dá disponível, ainda não feito hoje. */
     record Job(String id) implements Condition {}
 

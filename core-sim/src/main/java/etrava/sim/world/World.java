@@ -169,6 +169,14 @@ public final class World implements WorldView {
         }
     }
 
+    /** Reputação por grupo (F4-01): id → −100..100. Começa no {@code start} de groups.yaml. */
+    public final Map<String, Integer> grupos = new java.util.LinkedHashMap<>();
+
+    /** O {@code start} de cada grupo (não é salvo; a simulação preenche): o save só guarda o que saiu dele. */
+    public final Map<String, Integer> gruposInicio = new java.util.LinkedHashMap<>();
+
+    @Override public Map<String, Integer> grupos() { return grupos; }
+
     /** NPCs no grupo do jogador, na ordem em que entraram. */
     public final List<String> party = new ArrayList<>();
     /** Vida e estado de cada aliado do grupo. */

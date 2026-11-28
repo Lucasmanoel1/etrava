@@ -165,6 +165,10 @@ public final class Story {
                 int value = economy.reputation(r.faction());
                 yield (r.min() == null || value >= r.min()) && (r.max() == null || value <= r.max());
             }
+            case Condition.Group g -> {
+                int value = world.grupos.getOrDefault(g.id(), 0);
+                yield (g.min() == null || value >= g.min()) && (g.max() == null || value <= g.max());
+            }
             case Condition.Job j -> economy.canWork(content.jobs().get(j.id()));
             case Condition.Here h -> h.area().equals(world.areaId);
             case Condition.Location l -> {
@@ -268,6 +272,7 @@ public final class Story {
             case Effect.Travel tr -> {
                 if (viagem != null) viagem.pedir(tr.route(), tr.to());
             }
+            case Effect.Group g -> reputacaoDeGrupo(g.id(), g.add(), events);
             case Effect.Party p -> grupo(resolve(p.npc(), npc), p.add(), events);
         }
     }
@@ -301,6 +306,26 @@ public final class Story {
             world.vars.remove(npcId + "_dias_sem_pagar");
             if (events != null) events.add(new SimEvent.PartyChanged(npcId, false));
         }
+    }
+
+    /** Soma à reputação do grupo (limitada a ±100); só cruzar ±25 / ±50 vira crônica (F4-01). */
+    public void reputacaoDeGrupo(String id, int add, List<SimEvent> events) {
+        etrava.sim.content.GroupDef def = content.groups().get(id);
+        if (def == null) {
+            org.slf4j.LoggerFactory.getLogger(Story.class).warn("group: '{}' não existe; efeito ignorado", id);
+            return;
+        }
+        int de = world.grupos.getOrDefault(id, def.start());
+        int para = Math.max(-100, Math.min(100, de + add));
+        world.grupos.put(id, para);
+        if (para == de) return;
+        for (int limiar : new int[] {-50, -25, 25, 50}) {
+            boolean cruzou = limiar > 0 ? de < limiar && para >= limiar : de > limiar && para <= limiar;
+            String texto = def.cronicas().get(String.valueOf(limiar));
+            if (cruzou && texto != null)
+                world.chronicle.add(new ChronicleEntry(world.clock.tick(), "grupo", id, texto));
+        }
+        if (events != null) events.add(new SimEvent.GroupChanged(id, de, para));
     }
 
     public void applyAll(List<Effect> effects, String npc, String source, List<SimEvent> events) {

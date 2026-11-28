@@ -96,6 +96,7 @@ public final class Simulation {
     private Simulation(ContentDb content, World world) {
         this.content = content;
         this.world = world;
+        for (etrava.sim.content.GroupDef g : content.groups().values()) { world.gruposInicio.put(g.id(), g.start()); world.grupos.putIfAbsent(g.id(), g.start()); } // F4-01: save sem o campo = o start
         this.story = new Story(content, world, this::schedule);
         this.arcs = new Arcs(content, world, story);
         this.economy = new Economy(content, world, story);

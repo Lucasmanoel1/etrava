@@ -1,0 +1,28 @@
+# Grupos de Caldris (F4-01): reputação guardada por grupo, de -100 a 100.
+#   id:      identificador
+#   region:  região a que o grupo pertence
+#   name:    nome mostrado
+#   start:   valor inicial
+#   cronicas: texto da crônica quando o valor cruza ±25 / ±50 (chave = limiar com sinal; ausente = sem crônica)
+# Texto provisório até a F6.
+
+- id: turno
+  region: caldris
+  name: o turno
+  start: 0
+  cronicas: {"25": "O turno passou a confiar em você.", "50": "O turno te tem como um dos seus.", "-25": "O turno passou a desconfiar de você.", "-50": "O turno te vira a cara."}
+- id: sindicato
+  region: caldris
+  name: o sindicato
+  start: 0
+  cronicas: {"25": "O sindicato passou a confiar em você.", "50": "O sindicato conta com você.", "-25": "O sindicato passou a desconfiar de você.", "-50": "O sindicato te trata como inimigo."}
+- id: companhia
+  region: caldris
+  name: a Companhia
+  start: 0
+  cronicas: {"25": "A Companhia passou a confiar em você.", "50": "A Companhia te tem como pessoa de confiança.", "-25": "A Companhia passou a desconfiar de você.", "-50": "A Companhia te marcou como problema."}
+- id: guarda
+  region: caldris
+  name: a guarda
+  start: 0
+  cronicas: {"25": "A guarda passou a confiar em você.", "50": "A guarda fecha os olhos por você.", "-25": "A guarda passou a desconfiar de você.", "-50": "A guarda te procura pelo nome."}

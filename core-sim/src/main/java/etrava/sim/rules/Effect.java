@@ -77,6 +77,9 @@ public sealed interface Effect {
     /** Põe o jogador em viagem por uma rota de content/world/routes.yaml, rumo ao lugar {@code to} (null = o fim da rota). */
     record Travel(String route, String to) implements Effect {}
 
+    /** Soma à reputação guardada do jogador num grupo (F4-01); o valor fica entre −100 e 100. */
+    record Group(String id, int add) implements Effect {}
+
     /** O NPC entra ({@code add}) ou sai do grupo do jogador (R4-02); só muda {@code party}/{@code allies}. */
     record Party(String npc, boolean add) implements Effect {}
 }

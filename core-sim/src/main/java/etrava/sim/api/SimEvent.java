@@ -153,6 +153,9 @@ public sealed interface SimEvent {
     /** O jogador se rendeu; os saqueadores levaram isto. */
     record PlayerSurrendered(int moneyLost) implements SimEvent {}
 
+    /** A reputação do jogador num grupo mudou (F4-01). */
+    record GroupChanged(String id, int de, int para) implements SimEvent {}
+
     // ---- grupo (0.2, R4-02)
 
     /** O grupo mudou: {@code entrou} = true quando o NPC entrou; false quando saiu. */

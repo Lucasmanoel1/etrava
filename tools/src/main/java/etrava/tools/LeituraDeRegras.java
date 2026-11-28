@@ -97,6 +97,7 @@ public final class LeituraDeRegras {
             case Effect.StartTrade x -> "abre o comércio \"" + x.id() + "\" ao fim da conversa";
             case Effect.Encounter x -> "inicia o encontro \"" + x.id() + "\"";
             case Effect.NpcSchedule x -> quem(x.npc(), db) + " passa a seguir a agenda \"" + x.set() + "\"";
+            case Effect.Group x -> "a reputação do jogador com o grupo \"" + x.id() + "\" muda em " + (x.add() > 0 ? "+" : "") + x.add();
             case Effect.Party x -> quem(x.npc(), db) + (x.add() ? " entra no grupo do jogador" : " sai do grupo do jogador");
             case Effect.Travel x -> {
                 var r = db.routes().get(x.route());
@@ -153,6 +154,8 @@ public final class LeituraDeRegras {
             }
             case Condition.Skill x -> "a habilidade \"" + x.name() + "\" do jogador " + faixa(x.min(), x.max());
             case Condition.Reputation x -> "a reputação do jogador em \"" + x.faction() + "\" "
+                    + faixa(x.min() == null ? null : (double) x.min(), x.max() == null ? null : (double) x.max());
+            case Condition.Group x -> "a reputação do jogador com o grupo \"" + x.id() + "\" "
                     + faixa(x.min() == null ? null : (double) x.min(), x.max() == null ? null : (double) x.max());
             case Condition.Job x -> {
                 var j = db.jobs().get(x.id());
