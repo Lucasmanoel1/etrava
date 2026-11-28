@@ -135,6 +135,16 @@ tasks.register<JavaExec>("pixelize") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+tasks.register<JavaExec>("conjuntos") {
+    group = "assets"
+    description = "F3-01: preenche `set` (conjunto de atlas) nas entradas de arte.yaml que ainda não o têm, sem render."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.art.pixel.RenderArt")
+    args(rootDir.absolutePath, "conjuntos")
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Djava.awt.headless=true")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
+
 tasks.register<JavaExec>("sheets") {
     group = "assets"
     description = "Folhas de contato e GIFs da arte nova em build/revisao (SPEC-visual §9.2)."

@@ -76,6 +76,10 @@ public final class RenderArt {
             else if (args[i].equals("--rebase")) rebase = true;
         }
         RenderArt r = new RenderArt(raiz);
+        if (modo.equals("conjuntos")) {   // F3-01: só preenche `set` nas entradas que ainda não o têm, sem render
+            r.escreverManifesto();
+            return;
+        }
         List<Objeto> objetos = r.objetos(so);
         if (objetos.isEmpty()) {
             System.out.println("Nada a fazer (nenhum objeto em tools/blender/**/*.yaml" + (so.isEmpty() ? "" : " com " + so) + ").");
@@ -366,6 +370,14 @@ public final class RenderArt {
             if (velho != null) for (JsonNode e : velho) todas.put(e.path("id").asText(), YAML.convertValue(e, Map.class));
         }
         todas.putAll(manifesto);
+        for (Map.Entry<String, Object> e : todas.entrySet()) {   // F3-01: entrada antiga sem `set` ganha o da pasta da ficha
+            @SuppressWarnings("unchecked")
+            Map<String, Object> m = (Map<String, Object>) e.getValue();
+            if (m.get("set") == null) {
+                String c = Montagem.conjuntoDaFonte((String) m.get("source"), e.getKey());
+                if (c != null) m.put("set", c);
+            }
+        }
         StringBuilder sb = new StringBuilder();
         sb.append("# GERADO por `gradlew renderArt` / `gradlew pixelize` — não edite à mão.\n");
         sb.append("# Arte da Fase V: Blender (tools/blender) + pixelizador, densidade dobrada (D-086):\n");

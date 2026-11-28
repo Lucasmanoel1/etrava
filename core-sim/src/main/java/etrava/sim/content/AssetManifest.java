@@ -47,17 +47,24 @@ public final class AssetManifest {
      * @param role       papel do personagem (SPEC-visual §6.2): jogador, comum, saqueador…
      * @param frames     sprite animado em laço (vento, fogo): quadros lado a lado na imagem
      * @param fps        velocidade desse laço
+     * @param set        conjunto de atlas (F3-01): {@code comum} ou a arte de uma região ({@code ferrugem}, {@code caldris});
+     *                   escrito pelo pixelizador a partir da pasta da ficha; ausente = {@code comum}
      */
     public record Entry(String id, String type, String file, List<String> files, double[] anchor, String emissive,
             int[] frame, Integer directions, Map<String, Anim> animations, Integer priority,
             String source, String license, Integer scale, List<String> variants, String meta, String role,
-            Integer frames, Double fps) {
+            Integer frames, Double fps, String set) {
 
         public Entry(String id, String type, String file, List<String> files, double[] anchor, String emissive,
                 int[] frame, Integer directions, Map<String, Anim> animations, Integer priority,
                 String source, String license) {
             this(id, type, file, files, anchor, emissive, frame, directions, animations, priority, source, license,
-                    null, null, null, null, null, null);
+                    null, null, null, null, null, null, null);
+        }
+
+        /** Conjunto de atlas desta entrada: o campo {@code set}, ou {@code comum} se ausente. */
+        public String conjunto() {
+            return set != null && !set.isBlank() ? set : "comum";
         }
 
         /** Px de mundo por px de arte desta entrada. */
