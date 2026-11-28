@@ -1,0 +1,12 @@
+# Props de Caldris / Fornal (0.3). PROVISÓRIO do F2-06: só as pegadas e alturas da tabela de docs/expansao/v0.3/F2.md,
+# para o mapa do Fundo validar antes da arte. O F2-02/F2-03 (arte) é dono deste arquivo e acrescenta luzes, pontos de
+# fumaça e variantes: ao juntar, vale a versão do F2-02/03 (mesmos ids e pegadas).
+
+- {id: fn_cortico, category: construcao, footprint: [8.0, 6.0], height: 13.0, blocks: true}
+- {id: fn_casa_turno, category: construcao, footprint: [5.0, 6.0], height: 10.0, blocks: true}
+- {id: fn_caldeiraria, category: construcao, footprint: [12.0, 8.0], height: 18.0, blocks: true}
+- {id: fn_bar, category: construcao, footprint: [7.0, 6.0], height: 10.0, blocks: true}
+- {id: fn_escada_meio, category: construcao, footprint: [4.0, 8.0], height: 8.0, blocks: true}
+- {id: fn_poste_gas, category: objeto, footprint: [1.0, 1.0], height: 4.0, blocks: true}
+- {id: fn_cano, category: objeto, footprint: [1.0, 4.0], height: 2.0, blocks: true}
+- {id: fn_banca, category: objeto, footprint: [2.0, 1.0], height: 2.0, blocks: true}
