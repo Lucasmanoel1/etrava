@@ -215,7 +215,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F3-04 | Figurantes no cliente | feito | etrava-codigo | falas em `ui_pt_BR.properties`; bench 720p com 60+20: 711 / 1 % 117 FPS, 122 chamadas (folhas soltas → F3-02); clique não testado à mão |
 | F3-05 | Oito aparências de Fornal | feito | etrava-arte | `papel: camada` (o validador não tem `figurante`); peças `saco_costas`, `trouxa_costas` |
 | F3-06 | Junção e parada | feito em parte | orquestrador | `verificar` morto 2× por memória (fumaça sementes 1–2 ok); VT-01/VT-03/AT-16 e bench 1080p pendentes |
-| F4-01 | Reputação por grupo | a fazer | etrava-codigo | onda 1 |
+| F4-01 | Reputação por grupo | feito | etrava-codigo | `group` efeito e condição; save só grava o que saiu do `start` (hash igual); tocou `LeituraDeRegras` (switch exaustivo) |
 | F4-02 | Turno com cota e multa | a fazer | etrava-codigo | onda 2 |
 | F4-03 | Aluguel e despejo | a fazer | etrava-codigo | onda 2 |
 | F4-04 | Desgaste e conserto | a fazer | etrava-codigo | onda 1 |
