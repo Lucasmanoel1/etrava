@@ -49,8 +49,14 @@ public final class Atores {
         while (draws.size() > n) draws.remove(draws.size() - 1);
         fill(draws.get(0), v.player(), alpha);
         ActorDraw jogador = draws.get(0);
-        jogador.sprite = vestimenta.corpo(v.equipment(), jogador.sprite, ctx.assets::temEntrada);
-        jogador.camadas = vestimenta.camadas(v.equipment(), ctx.assets::temEntrada);
+        // F2-07: as folhas de roupa e as camadas de mão (config/jogador.yaml) são do aprendiz; outra origem
+        // (o operário de Fornal) usa a própria folha, sem camadas, até ter as suas.
+        if (etrava.sim.content.OriginDef.SPRITE_PADRAO.equals(jogador.sprite)) {
+            jogador.sprite = vestimenta.corpo(v.equipment(), jogador.sprite, ctx.assets::temEntrada);
+            jogador.camadas = vestimenta.camadas(v.equipment(), ctx.assets::temEntrada);
+        } else {
+            jogador.camadas = java.util.List.of();
+        }
         // V3: o golpe pela arma na mão principal; o pesado quando foi o golpe forte
         jogador.golpe = jogador.attack >= 0 ? animacoesCfg.golpe(v.equipment() == null ? null
                 : v.equipment().get("mainHand"), apres.pesados.getOrDefault(Combat.PLAYER, false)) : null;

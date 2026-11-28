@@ -21,7 +21,7 @@ import java.util.ArrayDeque;
  * construção fica centrada em (cx, cy) e a porta na face sul (y maior); o ponto "_porta" a 0,7 m dela.
  */
 public final class GenerateFornalFundo {
-    private static final int W = 54, H = 43;
+    private static final int W = 54, H = 36;
     /**
      * Terrenos finais: "paralelepipedo" (rua) e "laje_caldris" (calçada), do F2-04. Enquanto não têm arte,
      * o validador os rejeita: provisório com terrenos que já existem (pedra e lajota). Troque ao juntar o F2-04.
@@ -85,15 +85,13 @@ public final class GenerateFornalFundo {
         objeto(m, "fn_banca", 10.0, 33.6, 2, 1);
         objeto(m, "fn_banca", 31.0, 33.6, 2, 1);
         objeto(m, "fn_banca", 44.0, 25.2, 2, 1);
-        // F2-07: o lado sul da rua tem fachadas também (o Fundo é apertado); de costas para a câmera, a oclusão cuida.
-        m.prop("fn_casa_turno", 4.5, 38.5);
-        m.prop("fn_cortico", 11.5, 38.5);
-        m.prop("fn_casa_turno", 18.5, 38.5);
-        m.prop("fn_casa_turno", 23.5, 38.5);
-        m.prop("fn_cortico", 30.5, 38.5);
-        m.prop("fn_casa_turno", 37.5, 38.5);
-        m.prop("fn_cortico", 44.5, 38.5);
-        m.prop("fn_casa_turno", 51.0, 38.5);
+        // F2-07: o lado sul fica baixo (parapeito sobre o Fundo que desce): fachada de 10 m ali cobriria
+        // 15 m de rua na tela. Caixotes, bancas e postes no parapeito; a cidade densa é o lado norte.
+        for (double x = 2; x < 52; x += 4) {
+            if (x == 10 || x == 30) continue;   // as bancas
+            m.prop("caixote", x, 35.6);
+        }
+        for (double x : new double[] {6, 18, 42}) objeto(m, "fn_poste_gas", x, 34.6, 1, 1);
         m.prop("barril", 37.5, 13.2);
 
         // ---- pontos
