@@ -211,7 +211,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F2-07 | Capturas e parada | feito em parte | orquestrador | 23 cenas; vapor branco-frio; lado sul baixo (fachada de 10 m cobria a rua); `verificar` morto por memória depois da fumaça (3 sementes ok): VT-01/VT-03/AT-16 e bench pendentes |
 | F3-01 | Conjuntos de atlas | em andamento | etrava-codigo | |
 | F3-02 | Folhas de personagem no atlas | livre | etrava-codigo | |
-| F3-03 | Figurantes na simulação | em andamento | etrava-codigo | |
-| F3-04 | Figurantes no cliente | livre | etrava-codigo | |
+| F3-03 | Figurantes na simulação | feito | etrava-codigo | fluxo `multidao` efêmero (fora do save/hash); crônicas idênticas com a mesma `hash:` |
+| F3-04 | Figurantes no cliente | em andamento | etrava-codigo | |
 | F3-05 | Oito aparências de Fornal | em andamento | etrava-arte | |
 | F3-06 | Junção e parada | livre | orquestrador | |
