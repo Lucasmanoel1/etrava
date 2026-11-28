@@ -5,6 +5,7 @@
 #   food:     quanto a fome cai ao comer
 #   use:      efeitos ao usar (vocabulário de CONTENT.md)
 #   stats:    números para o combate e a escuridão (M6): dano, protecao, luz; `carga` soma à capacidade
+#   durability / repairWith / repairSkill: usos até 100 % de desgaste (ausente = não gasta); materiais do conserto (padrão sucata); Ofício mínimo (padrão 10)
 # O ícone é o asset icone.<id> (placeholder até a arte existir).
 # Documentos e itens especiais entram no M7, com A2 e A3.
 
@@ -117,6 +118,13 @@
   weight: 2.0
   value: 8
 
+- id: sucata
+  name: Sucata
+  description: "Ferro torto, cabo quebrado, uma dobradiça. A bancada aproveita tudo."
+  category: material
+  weight: 0.6
+  value: 1
+
 - id: pregos
   name: Punhado de pregos
   description: "Uns tortos. Todos úteis."
@@ -180,6 +188,8 @@
   weight: 0.3
   value: 6
   stats: {dano: 3}
+  durability: 40            # F4-04: 40 golpes até perder o corte
+  repairWith: [ferro, sucata]
 
 - id: machadinha
   name: Machadinha
@@ -189,6 +199,8 @@
   weight: 1.5
   value: 14
   stats: {dano: 7}
+  durability: 60
+  repairWith: [ferro, sucata]
 
 - id: cajado
   name: Cajado de viagem
@@ -198,6 +210,7 @@
   weight: 1.8
   value: 4
   stats: {dano: 4}
+  durability: 50
 
 - id: lamparina
   name: Lamparina
@@ -224,6 +237,9 @@
   weight: 3.0
   value: 22
   stats: {protecao: 3}
+  durability: 90            # roupa: 1 uso por dia no corpo
+  repairWith: [pele_lobo, sucata]
+  repairSkill: 20
 
 - id: chapeu_feltro
   name: Chapéu de feltro

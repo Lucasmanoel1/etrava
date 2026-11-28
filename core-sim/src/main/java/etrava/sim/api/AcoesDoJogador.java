@@ -55,7 +55,7 @@ final class AcoesDoJogador {
             if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
         }
         boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
-                || c instanceof Command.Work || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
         if (needsPeace && combat.inCombat()) {
             events.add(new SimEvent.Refused("combate.agora_nao"));
             return false;
@@ -165,6 +165,7 @@ final class AcoesDoJogador {
             case Command.Equip e -> economy.equip(e.itemId());
             case Command.Unequip u -> economy.unequip(u.slot());
             case Command.Work w -> world.pendingJob = w.jobId();
+            case Command.Repair r -> { return repair(r.itemId(), events); }
             case Command.OpenTrade o -> economy.openTrade(o.merchantId(), events);
             case Command.Buy b -> economy.buy(b.itemId());
             case Command.Sell s -> economy.sell(s.itemId());
@@ -254,7 +255,47 @@ final class AcoesDoJogador {
         boolean interrupted = motor.skipTime(Math.round(job.hours() * world.clock.ticksPerHour()), true);
         double worked = (world.clock.tick() - from) / (double) world.clock.ticksPerHour();
         events.add(economy.finishJob(job, worked, hungry, interrupted, events));
+        economy.desgaste().trabalho(worked, events); // F4-04: a ferramenta na mão gasta por hora
         motor.react(events, false);
+        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+        return true;
+    }
+
+    /** Alcance, em metros, para usar uma bancada (F4-04). */
+    static final double BANCADA_ALCANCE = 2.5;
+
+    /**
+     * Conserto (F4-04): perto de um prop {@code bancada} (o prop não tem tags: vale o id conter "bancada"),
+     * 1 material, 1 hora, e o Ofício decide se zera o desgaste ou só metade. Treina Ofício.
+     */
+    private boolean repair(String itemId, List<SimEvent> events) {
+        ItemDef item = content.items().get(itemId);
+        boolean temItem = world.inventory.getOrDefault(itemId, 0) > 0 || world.equipment.containsValue(itemId);
+        if (item == null || !item.wears() || !temItem || economy.desgaste().de(itemId) <= 0) {
+            events.add(new SimEvent.Refused("conserto.nada"));
+            return false;
+        }
+        boolean perto = false;
+        for (etrava.sim.content.PropPlacement p : motor.area().props())
+            if (p.propId().contains("bancada")
+                    && Math.hypot(p.x() - world.player.x, p.y() - world.player.y) <= BANCADA_ALCANCE) perto = true;
+        if (!perto) {
+            events.add(new SimEvent.Refused("conserto.sem_bancada"));
+            return false;
+        }
+        String material = null;
+        for (String m : item.repairMaterials())
+            if (world.inventory.getOrDefault(m, 0) > 0) { material = m; break; }
+        if (material == null) {
+            events.add(new SimEvent.Refused("conserto.sem_material"));
+            return false;
+        }
+        economy.take(material, 1);
+        motor.stopPlayer();
+        long from = world.clock.tick();
+        economy.desgaste().consertar(itemId, economy.skill("oficio"));
+        economy.train("oficio", 1.0);
+        boolean interrupted = motor.skipTime(world.clock.ticksPerHour(), true);
         events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
         return true;
     }

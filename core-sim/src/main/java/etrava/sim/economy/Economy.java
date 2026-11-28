@@ -53,12 +53,16 @@ public final class Economy {
     private final ContentDb content;
     private final World world;
     private final Story story;
+    private final Desgaste desgaste;
 
     public Economy(ContentDb content, World world, Story story) {
         this.content = content;
         this.world = world;
         this.story = story;
+        this.desgaste = new Desgaste(content, world);
     }
+
+    public Desgaste desgaste() { return desgaste; }
 
     // ---------------------------------------------------------------- início
 
@@ -210,6 +214,7 @@ public final class Economy {
                 taken++;
             }
         }
+        desgaste.aoPerder(itemId);
         return taken;
     }
 
@@ -359,7 +364,7 @@ public final class Economy {
      */
     public int sellPrice(MerchantDef m, ItemDef item) {
         double price = item.value() * regional(item) * modLugar(m, item) * escassez(m, item) * SELL_RATIO
-                * (1 + opinionFactor(m)) * (1 + skill(COMMERCE) * COMMERCE_WEIGHT);
+                * (1 + opinionFactor(m)) * (1 + skill(COMMERCE) * COMMERCE_WEIGHT) * desgaste.fatorVenda(item.id());
         return Math.max(0, (int) Math.floor(price));
     }
 
@@ -472,6 +477,7 @@ public final class Economy {
         int price = sellPrice(m, item);
         if (price <= 0 || s.cash < price) return false;
         removeOne(itemId);
+        desgaste.aoPerder(itemId);
         s.cash -= price;
         s.stock.merge(itemId, 1, Integer::sum);
         world.somar(price);

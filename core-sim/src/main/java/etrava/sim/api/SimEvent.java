@@ -96,6 +96,9 @@ public sealed interface SimEvent {
 
     record TradeClosed(String partnerId) implements SimEvent {}
 
+    /** Um item gastou até a marca de 50 % ou de 100 % (F4-04). */
+    record ItemWorn(String itemId, int marca) implements SimEvent {}
+
     /** O jogador comeu, bebeu ou usou um item. */
     record ItemUsed(String itemId) implements SimEvent {}
 

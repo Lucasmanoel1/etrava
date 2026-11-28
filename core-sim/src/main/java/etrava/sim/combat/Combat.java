@@ -74,6 +74,7 @@ public final class Combat {
     private final World world;
     private final Story story;
     private final Economy economy;
+    private final etrava.sim.economy.Desgaste desgaste;
     private final Supplier<NavGrid> nav;
     private final Supplier<AreaDef> area;
     private final Aliados aliados;
@@ -84,6 +85,7 @@ public final class Combat {
         this.world = world;
         this.story = story;
         this.economy = economy;
+        this.desgaste = economy.desgaste();
         this.nav = nav;
         this.area = area;
         this.aliados = new Aliados(content, world, nav, this, story);
@@ -105,7 +107,7 @@ public final class Combat {
         double total = 0;
         for (String item : world.equipment.values()) {
             ItemDef def = content.items().get(item);
-            if (def != null) total += def.stat(stat);
+            if (def != null) total += def.stat(stat) * ("dano".equals(stat) || "protecao".equals(stat) ? desgaste.fator(item) : 1.0);
         }
         return total;
     }
@@ -114,7 +116,7 @@ public final class Combat {
     public double weaponDamage() {
         String item = world.equipment.get("mainHand");
         ItemDef def = item == null ? null : content.items().get(item);
-        return def != null && def.stat("dano") > 0 ? def.stat("dano") : FIST_DAMAGE;
+        return def != null && def.stat("dano") > 0 ? def.stat("dano") * desgaste.fator(item) : FIST_DAMAGE;
     }
 
     /** Segundos entre golpes: armas mais pesadas são mais lentas. */
@@ -544,6 +546,7 @@ public final class Combat {
     private void strikeEnemy(EnemyState e, double mult, boolean heavy, List<SimEvent> events) {
         EnemyDef d = def(e);
         if (d == null) return;
+        desgaste.golpe(events); // F4-04: o golpe gasta a arma, acerte ou erre
         double chance = 0.72 + (luta() - d.skill()) / 200;
         if (darkArea() && !carriesLight()) chance -= 0.2; // no escuro, sem luz, se erra mais
         chance = clamp(chance, 0.15, 0.95);

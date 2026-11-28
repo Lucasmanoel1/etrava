@@ -19,10 +19,13 @@ import java.util.Map;
  * @param icon     ID do asset do ícone; se omitido, vale {@code icone.<id>}
  * @param stats    números para sistemas futuros (dano, proteção, luz — M6)
  * @param text     o que está escrito, para documentos (RF-124): aparece ao ler, e o papel não se gasta
+ * @param durability usos até 100 % de desgaste (F4-04); ausente = não se gasta
+ * @param repairWith materiais que servem ao conserto; ausente = {@code sucata}
+ * @param repairSkill Ofício mínimo para consertar por inteiro; ausente = 10
  */
 public record ItemDef(String id, String name, String description, double weight, int value, String category,
         List<String> tags, String slot, int food, JsonNode use, String icon, Map<String, Double> stats,
-        String text) {
+        String text, Integer durability, List<String> repairWith, Integer repairSkill) {
 
     public static final List<String> CATEGORIES = List.of("arma", "armadura", "ferramenta", "consumivel",
             "material", "mercadoria", "documento", "especial");
@@ -44,6 +47,11 @@ public record ItemDef(String id, String name, String description, double weight,
     public boolean document() { return "documento".equals(category) || text != null; }
     public List<Effect> useEffects() { return Rules.effects(use); }
     public double stat(String name) { return stats != null ? stats.getOrDefault(name, 0.0) : 0.0; }
+
+    /** Gasta com o uso (F4-04). */
+    public boolean wears() { return durability != null && durability > 0; }
+    public List<String> repairMaterials() { return repairWith != null && !repairWith.isEmpty() ? repairWith : List.of("sucata"); }
+    public int repairSkillMin() { return repairSkill != null ? repairSkill : 10; }
 
     /** A categoria e as marcas: é por elas que os modificadores de preço pegam o item. */
     public boolean hasTag(String tag) { return tag.equals(category) || tagList().contains(tag); }
