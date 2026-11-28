@@ -1,0 +1,27 @@
+# Aluguéis (F4-03): quarto com cama e baú, cobrado a cada `period` dias. Só vale para a origem.
+#   id:       identificador (a flag do despejo é `despejado.<id>`)
+#   origin:   origem a que vale
+#   landlord: NPC senhorio ou null (guarda a memória do atraso)
+#   room:     área do quarto; bed: ponto da cama (Sleep recusado ali depois do despejo)
+#   chest:    contêiner do baú (esvazia no despejo); street: contêiner da rua (recebe o conteúdo)
+#   price/currency: preço de cada período
+#   period:   dias por período (vence no último dia pago); grace: dias de atraso até o despejo
+#   group:    grupo que perde 5 de reputação no despejo
+#   cronicas: texto provisório até o F4-09 / F6
+# Entrada de PROVA (F4-03): o F4-09 escreve o conteúdo final.
+
+- id: prova_quarto
+  origin: fornal
+  landlord: null
+  room: fornal_oficina
+  bed: cama
+  chest: bau_quarto
+  street: rua_quarto
+  price: 6
+  currency: ficha
+  period: 7
+  grace: 3
+  group: companhia
+  cronicas:
+    aviso: "O aluguel do quarto venceu e ficou sem pagar."
+    despejo: "Despejado do quarto: o baú foi para a rua."

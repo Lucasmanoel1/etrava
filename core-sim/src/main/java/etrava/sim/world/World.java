@@ -169,6 +169,12 @@ public final class World implements WorldView {
         }
     }
 
+    /** Aluguéis da origem (F4-03): id → pago até o dia e avisos. */
+    public final Map<String, etrava.sim.economy.Aluguel.Estado> aluguel = new java.util.LinkedHashMap<>();
+
+    /** O {@code pagoAte} de partida de cada aluguel (não é salvo): o save só guarda o que saiu dele. */
+    public final Map<String, Integer> aluguelInicio = new java.util.LinkedHashMap<>();
+
     /** Reputação por grupo (F4-01): id → −100..100. Começa no {@code start} de groups.yaml. */
     public final Map<String, Integer> grupos = new java.util.LinkedHashMap<>();
 

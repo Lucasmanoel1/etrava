@@ -818,6 +818,18 @@ final class NarrativeValidator {
             else if (!db.locations().containsKey(e.location()))
                 errors.add(areasFile + ": " + where + ": lugar inexistente '" + e.location() + "' (ver world/locations.yaml)");
         }
+        for (etrava.sim.content.RentDef r : db.rents().values()) { // F4-03
+            String onde = "rents.yaml: aluguel '" + r.id() + "': ";
+            if (!db.origins().containsKey(r.origin())) errors.add(onde + "origem inexistente '" + r.origin() + "'");
+            if (r.landlord() != null) npc("rents.yaml", "aluguel '" + r.id() + "'", r.landlord());
+            if (db.area(r.room()) == null) errors.add(onde + "área inexistente '" + r.room() + "'");
+            else if (!db.area(r.room()).spots().containsKey(r.bed())) errors.add(onde + "ponto da cama inexistente '" + r.bed() + "'");
+            if (!db.containers().containsKey(r.chest())) errors.add(onde + "baú inexistente '" + r.chest() + "'");
+            if (!db.containers().containsKey(r.street())) errors.add(onde + "contêiner da rua inexistente '" + r.street() + "'");
+            if (!db.currencies().containsKey(r.currency())) errors.add(onde + "moeda inexistente '" + r.currency() + "'");
+            if (r.price() <= 0) errors.add(onde + "price precisa ser maior que 0");
+            if (r.group() != null && !db.groups().containsKey(r.group())) errors.add(onde + "grupo inexistente '" + r.group() + "'");
+        }
         for (etrava.sim.content.GroupDef g : db.groups().values()) {
             if (!db.regions().containsKey(g.region()))
                 errors.add("world/groups.yaml: grupo '" + g.id() + "': região inexistente '" + g.region() + "'");

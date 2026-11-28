@@ -95,3 +95,19 @@
     - {item: lasca_fibra, qty: 2}
     - {item: placa_simbolos, qty: 1}
     - {item: oleo, qty: 1}
+
+# F4-03 (prova): o baú do quarto alugado na oficina de Fornal e o que vai para a rua no despejo.
+# O F4-09 escreve o conteúdo de verdade. Só existem na partida da origem do aluguel (rents.yaml).
+- id: bau_quarto
+  name: Baú do quarto
+  at: fornal_oficina/bau
+  restockDays: 0
+  items:
+    - {item: pregos, qty: 2}
+    - {item: pao, qty: 1}
+
+- id: rua_quarto
+  name: Pertences na rua
+  at: fornal_fundo/oficina_porta
+  restockDays: 0
+  when: {flag: despejado.prova_quarto}

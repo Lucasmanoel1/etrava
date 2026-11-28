@@ -153,6 +153,15 @@ public sealed interface SimEvent {
     /** O jogador se rendeu; os saqueadores levaram isto. */
     record PlayerSurrendered(int moneyLost) implements SimEvent {}
 
+    /** O aluguel venceu hoje (F4-03). */
+    record RentDue(String id, int price) implements SimEvent {}
+
+    /** O aluguel está atrasado há {@code atraso} dias (F4-03). */
+    record RentWarning(String id, int atraso) implements SimEvent {}
+
+    /** O jogador foi despejado: o baú foi para a rua (F4-03). */
+    record Evicted(String id) implements SimEvent {}
+
     /** A reputação do jogador num grupo mudou (F4-01). */
     record GroupChanged(String id, int de, int para) implements SimEvent {}
 
