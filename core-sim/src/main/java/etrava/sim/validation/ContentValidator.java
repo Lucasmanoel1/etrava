@@ -67,6 +67,27 @@ public final class ContentValidator {
             checkPoints(problems, file, "ponto", area.spots(), nav);
         }
         for (NpcDef npc : db.npcs().values()) checkNpc(problems, db, npc);
+        for (etrava.sim.content.CrowdDef c : db.crowds().values()) {
+            String file = "crowds.yaml (" + c.area() + " " + c.de() + "-" + c.ate() + ")";
+            AreaDef area = db.area(c.area());
+            if (area == null) {
+                problems.add(file + ": área inexistente '" + c.area() + "'");
+                continue;
+            }
+            if (c.quantos() < 0) problems.add(file + ": quantos negativo");
+            if (c.de() < 0 || c.de() > 23 || c.ate() < 0 || c.ate() > 24) problems.add(file + ": hora fora de 0 a 24");
+            if (c.quantos() > 0 && c.rotaList().isEmpty()) problems.add(file + ": sem rotas");
+            if (c.quantos() > 0 && c.aparenciaList().isEmpty()) problems.add(file + ": sem aparências");
+            for (List<String> rota : c.rotaList()) {
+                if (rota == null || rota.size() != 2) {
+                    problems.add(file + ": rota precisa de dois pontos: " + rota);
+                    continue;
+                }
+                for (String ponto : rota)
+                    if (!area.spots().containsKey(ponto))
+                        problems.add(file + ": ponto inexistente '" + ponto + "' em " + c.area());
+            }
+        }
         NarrativeValidator.validate(db, problems, warnings);
         return problems;
     }
@@ -111,6 +132,12 @@ public final class ContentValidator {
                 requireAsset(errors, manifest, file, "retrato do NPC '" + npc.id() + "'", npc.portraitId());
             }
         }
+        // F3-03: aparência de figurante ausente do manifesto é só aviso (a arte vem de outro cartão; o jogo usa placeholder)
+        java.util.Set<String> semAparencia = new java.util.TreeSet<>();
+        for (etrava.sim.content.CrowdDef c : db.crowds().values())
+            for (String id : c.aparenciaList()) if (!manifest.has(id)) semAparencia.add(id);
+        for (String id : semAparencia)
+            warnings.add("crowds.yaml: aparência '" + id + "' ainda não está no manifesto — o jogo usa placeholder");
         for (AssetManifest.Entry entry : manifest.entries().values()) {
             for (String f : entry.allFiles()) {
                 if (!Files.exists(assetsDir.resolve(f)))

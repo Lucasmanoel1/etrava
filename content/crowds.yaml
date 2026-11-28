@@ -1,0 +1,67 @@
+# F3-03: figurantes de fluxo (ARQUITETURA §8). Gente sem arquivo, memória nem conhecimento: nasce numa ponta
+# de uma rota, anda pelo caminho do Pathfinder e some ao chegar. Só existe na área carregada; não entra no save.
+#
+# Uma faixa por área e hora:
+#   area:       id da área (areas.yaml)
+#   de, ate:    horas [de, ate); se ate <= de, a faixa atravessa a meia-noite
+#   quantos:    figurantes andando ao mesmo tempo
+#   aparencias: ids de manifesto (personagem.*), sorteados por figurante
+#   rotas:      pares [ponto, ponto] de pontos do mapa da área; o sentido é sorteado
+#
+# Aparências de Fornal: feitas pelo F3-05; enquanto faltarem no manifesto o validador só avisa (placeholder).
+
+- area: fornal_fundo            # manhã de turno
+  de: 5
+  ate: 7
+  quantos: 40
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [chegada, escada]
+    - [chegada, caldeiraria]
+    - [escada, oficina_porta]
+    - [bar_porta, chegada]
+    - [caldeiraria, escada]
+    - [oficina_porta, bar_porta]
+    - [rua, escada]
+
+- area: fornal_fundo            # dia
+  de: 7
+  ate: 17
+  quantos: 25
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [chegada, escada]
+    - [chegada, caldeiraria]
+    - [escada, oficina_porta]
+    - [bar_porta, chegada]
+    - [caldeiraria, escada]
+    - [oficina_porta, bar_porta]
+    - [rua, escada]
+
+- area: fornal_fundo            # fim de turno
+  de: 17
+  ate: 19
+  quantos: 60
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [chegada, escada]
+    - [chegada, caldeiraria]
+    - [escada, oficina_porta]
+    - [bar_porta, chegada]
+    - [caldeiraria, escada]
+    - [oficina_porta, bar_porta]
+    - [rua, escada]
+
+- area: fornal_fundo            # noite
+  de: 19
+  ate: 5
+  quantos: 10
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [chegada, escada]
+    - [chegada, caldeiraria]
+    - [escada, oficina_porta]
+    - [bar_porta, chegada]
+    - [caldeiraria, escada]
+    - [oficina_porta, bar_porta]
+    - [rua, escada]

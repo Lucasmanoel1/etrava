@@ -79,6 +79,7 @@ public final class Simulation {
     private final World world;
     private final TrocaDeArea troca;
     private final Agendas agendas;
+    private final etrava.sim.multidao.Multidao multidao;
 
     private final List<Command> pending = new ArrayList<>();
     private final List<Command.Timed> commandLog = new ArrayList<>();
@@ -102,6 +103,8 @@ public final class Simulation {
         this.avanco = new Avanco(content, world, story, new Rumores(content, world, story), arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
         this.agendas = new Agendas(content, world, story, troca);
+        this.multidao = new etrava.sim.multidao.Multidao(content, world);
+        world.figurantes = multidao.lista();
         this.viagem = new Viagem(content, world, story, avanco, troca, combat, economy);
         this.acoes = new AcoesDoJogador(world, content, story, economy, combat, new Motor());
         story.setArcs(arcs);
@@ -157,6 +160,7 @@ public final class Simulation {
         sim.story.takeDirty();
         sim.story.takeAgendaDirty();
         sim.agendas.atualizar(true);
+        sim.multidao.atualizar(sim.troca.area(), sim.troca.nav(), world.clock.hour(), 0);
         sim.troca.refreshVisible();
         return sim;
     }
@@ -190,6 +194,7 @@ public final class Simulation {
                 sim.agendas.chegarAoAlvo(npc);
             }
         }
+        sim.multidao.atualizar(sim.troca.area(), sim.troca.nav(), world.clock.hour(), 0); // renasce distribuída
         sim.troca.refreshVisible();
         return sim;
     }
@@ -273,6 +278,7 @@ public final class Simulation {
             }
             agendas.seguirGrupo();
             agendas.separar(); // ninguém fica em cima de ninguém (dois blocos no mesmo ponto)
+            multidao.atualizar(troca.area(), troca.nav(), world.clock.hour(), DT); // F3-03: fora do save e do hash
             EnemyState winner = combat.enemiesTick(events);
             if (world.health <= 0) {
                 defeat(winner, events);

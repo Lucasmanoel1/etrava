@@ -203,6 +203,9 @@ public final class World implements WorldView {
     /** NPCs visíveis na área carregada; recalculado pela simulação. */
     public final List<ActorState> visible = new ArrayList<>();
 
+    /** Figurantes de fluxo da área carregada; a {@code Multidao} é quem os move. Fora do save e do hash. */
+    public List<? extends etrava.sim.api.FiguranteView> figurantes = List.of();
+
     public World(long seed, long ticksPerDay) {
         this.seed = seed;
         this.fluxos = new Fluxos(seed);
@@ -214,6 +217,7 @@ public final class World implements WorldView {
     @Override public String areaId() { return areaId; }
     @Override public ActorView player() { return player; }
     @Override public List<ActorState> actors() { return visible; }
+    @Override public List<? extends etrava.sim.api.FiguranteView> figurantes() { return figurantes; }
     @Override public double playerX() { return player.x; }
     @Override public double playerY() { return player.y; }
     @Override public double playerFacing() { return player.facing; }

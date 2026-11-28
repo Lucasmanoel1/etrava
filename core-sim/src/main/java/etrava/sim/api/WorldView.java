@@ -12,6 +12,8 @@ public interface WorldView {
     ActorView player();
     /** NPCs visíveis na área carregada. */
     List<? extends ActorView> actors();
+    /** Figurantes de fluxo da área carregada (F3-03); não são NPCs e não vão para o save. */
+    List<? extends FiguranteView> figurantes();
     double playerX();
     double playerY();
     /** Direção para onde o jogador está virado, em radianos no plano do mundo. */

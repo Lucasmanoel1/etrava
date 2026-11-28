@@ -38,6 +38,15 @@ public final class Fluxos {
         return fluxos.computeIfAbsent(nome, n -> new SplitMix64(mix(sementeDoMundo ^ fnv1a64(n))));
     }
 
+    /**
+     * Gerador de um fluxo que não é registrado: não entra em {@link #estados()}, então não vai para o save nem
+     * para o hash, e não mexe nos outros fluxos. Para sistemas só de apresentação (multidão de figurantes).
+     * A cada chamada devolve um gerador novo, na mesma semente.
+     */
+    public SplitMix64 efemero(String nome) {
+        return new SplitMix64(mix(sementeDoMundo ^ fnv1a64(nome)));
+    }
+
     /** Estado atual de cada fluxo já criado, em ordem de nome (para o save). */
     public SortedMap<String, Long> estados() {
         SortedMap<String, Long> r = new TreeMap<>();
