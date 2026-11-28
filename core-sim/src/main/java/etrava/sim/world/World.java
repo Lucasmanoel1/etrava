@@ -216,6 +216,12 @@ public final class World implements WorldView {
     /** Conversa com o jogador em andamento; não vai para o save. */
     public DialogueSession dialogue;
 
+    /** Há conversa aberta que para o mundo? A cena de grupo (F4-06) não para: o tempo corre. */
+    public boolean conversaParaMundo() { return dialogue != null && !dialogue.cena; }
+
+    /** O NPC está sendo encenado por uma cena aberta (a agenda não mexe nele). */
+    public boolean encenado(String npcId) { return dialogue != null && dialogue.encenados.contains(npcId); }
+
     public String areaId;
     public boolean hasDestination;
     public double destinationX;

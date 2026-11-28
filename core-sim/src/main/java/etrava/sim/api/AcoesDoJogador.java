@@ -41,7 +41,8 @@ final class AcoesDoJogador {
     /** Aplica um comando. Devolve true se ele fez o tempo saltar. */
     boolean apply(Command c, List<SimEvent> events) {
         ActorState player = world.player;
-        boolean talking = world.dialogue != null, trading = world.trade != null;
+        boolean cenaAberta = world.dialogue != null && world.dialogue.cena; // F4-06: a cena não prende o jogador
+        boolean talking = world.dialogue != null && !cenaAberta, trading = world.trade != null;
         boolean talkCommand = c instanceof Command.Choose || c instanceof Command.Advance
                 || c instanceof Command.LeaveDialogue || c instanceof Command.AskAbout;
         boolean tradeCommand = c instanceof Command.Buy || c instanceof Command.Sell || c instanceof Command.Cambiar || c instanceof Command.TakeItem
@@ -49,13 +50,14 @@ final class AcoesDoJogador {
         // valem a qualquer hora, até com o jogo parado: caderno e mochila
         boolean anytime = c instanceof Command.MarkFact || c instanceof Command.UseItem || c instanceof Command.Equip
                 || c instanceof Command.Unequip;
-        if (!anytime && (talking != talkCommand || trading != tradeCommand)) return false; // comando fora de hora
+        if (!anytime && ((talkCommand ? !(talking || cenaAberta) : talking) || trading != tradeCommand)) return false; // comando fora de hora
         if (!anytime && !talkCommand && !tradeCommand) {
             if (!(c instanceof Command.Talk)) world.pendingTalk = null;
             if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
         }
         boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
                 || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+        if (cenaAberta && (needsPeace || c instanceof Command.Travel)) return false; // durante a cena, nada de espera, trabalho ou comércio
         if (needsPeace && combat.inCombat()) {
             events.add(new SimEvent.Refused("combate.agora_nao"));
             return false;

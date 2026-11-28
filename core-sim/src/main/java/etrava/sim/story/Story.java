@@ -21,6 +21,7 @@ import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.MemoryEntry;
 import etrava.sim.world.DialogueSession;
 import etrava.sim.world.KnowledgeEntry;
+import etrava.sim.time.GameClock;
 import etrava.sim.world.World;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -86,6 +87,8 @@ public final class Story {
     public void setEconomy(Economy economy) { this.economy = economy; }
     public void setCombat(etrava.sim.combat.Combat combat) { this.combat = combat; }
     public void setViagem(etrava.sim.travel.Viagem viagem) { this.viagem = viagem; }
+    public void setAgendas(etrava.sim.npc.Agendas agendas) { this.agendas = agendas; }
+    private etrava.sim.npc.Agendas agendas;
 
     /** Devolve true (uma vez) se algum efeito foi aplicado desde a última consulta. */
     public boolean takeDirty() {
@@ -274,6 +277,17 @@ public final class Story {
             }
             case Effect.Group g -> reputacaoDeGrupo(g.id(), g.add(), events);
             case Effect.Party p -> grupo(resolve(p.npc(), npc), p.add(), events);
+            case Effect.IrPara x -> irPara(resolve(x.npc(), npc), x.ponto());
+            case Effect.Olhar x -> {
+                ActorState quem = world.npcs.get(resolve(x.npc(), npc));
+                if (quem != null && agendas != null && world.dialogue != null && world.dialogue.cena)
+                    agendas.encenarOlhar(quem, resolve(x.alvo(), npc));
+            }
+            case Effect.Esperar x -> {
+                if (world.dialogue != null && world.dialogue.cena)
+                    world.dialogue.extraTicks += Math.round(Math.max(0, x.segundos()) * GameClock.TICKS_PER_SECOND);
+            }
+            case Effect.Scene x -> abrirCena(x.id(), x.at(), events != null ? events : new ArrayList<>());
         }
     }
 
@@ -519,8 +533,11 @@ public final class Story {
             return;
         }
         String text = node.text();
+        session.extraTicks = 0; // F4-06: o efeito esperar do nó soma aqui
+        session.autoAt = -1;
         if (!node.branch().isEmpty()) { // desvio: a sorte ou o estado do mundo decidem o próximo nó
             applyAll(node.effects(), session.npcId, "npc:" + session.npcId, events);
+            applyAll(node.stage(), session.npcId, "npc:" + session.npcId, events);
             for (DialogueDef.Start b : node.branch()) {
                 if (test(b.when(), session.npcId)) {
                     enter(session, dialogue, b.target(), events);
@@ -545,11 +562,16 @@ public final class Story {
         }
         session.nodeId = nodeId;
         String speaker = node.speaker() != null ? node.speaker() : session.npcId;
-        if (node.branch().isEmpty()) applyAll(node.effects(), session.npcId, "npc:" + speaker, events);
-        NpcDef speakerDef = content.npcs().get(speaker);
+        if (node.branch().isEmpty()) {
+            applyAll(node.effects(), session.npcId, "npc:" + speaker, events);
+            applyAll(node.stage(), session.npcId, "npc:" + speaker, events);
+        }
+        NpcDef speakerDef = speaker == null ? null : content.npcs().get(speaker);
         session.speakerName = speakerDef != null ? speakerDef.displayName() : session.npcName;
+        session.speakerId = speaker;
+        atualizarFalante(session);
         session.text = text;
-        session.history.add(new DialogueView.Line(session.speakerName, text));
+        if (!text.isBlank()) session.history.add(new DialogueView.Line(session.speakerName, text));
         session.choices.clear();
         session.choiceIndex.clear();
         for (int i = 0; i < node.choices().size(); i++) {
@@ -560,6 +582,120 @@ public final class Story {
             }
         }
         session.canContinue = session.choices.isEmpty();
+        if (session.cena) { // a cena segue sozinha: no tempo da fala ou no prazo da escolha (sem escolher, o ramo padrão)
+            long tick = world.clock.tick();
+            session.agora = tick;
+            if (!session.choices.isEmpty()) {
+                if (node.deadline() != null) session.autoAt = tick + Math.round(node.deadline() * GameClock.TICKS_PER_SECOND);
+            } else {
+                double segundos = node.segundosAuto() > 0 ? node.segundosAuto() : text.isBlank() ? 0 : FALA_CENA_SEGUNDOS;
+                session.autoAt = tick + Math.round(segundos * GameClock.TICKS_PER_SECOND) + session.extraTicks;
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- cenas de grupo (F4-06)
+
+    private static final double FALA_CENA_SEGUNDOS = 3;
+
+    private void atualizarFalante(DialogueSession s) {
+        ActorState quem = s.speakerId == null ? null : world.npcs.get(s.speakerId);
+        if (quem != null) {
+            s.speakerX = quem.x;
+            s.speakerY = quem.y;
+        }
+    }
+
+    private void irPara(String npcId, String ponto) {
+        DialogueSession s = world.dialogue;
+        ActorState quem = world.npcs.get(npcId);
+        if (s == null || !s.cena || agendas == null || quem == null || !quem.present() || ponto == null) return;
+        String area = s.areaCena;
+        int barra = ponto.indexOf('/');
+        if (barra >= 0) {
+            area = ponto.substring(0, barra);
+            ponto = ponto.substring(barra + 1);
+        }
+        s.encenados.add(quem.id);
+        agendas.encenarIrPara(quem, area, ponto);
+    }
+
+    /**
+     * Efeito {@code scene}: com o jogador na área, abre a cena (o mundo corre, a conversa avança por tempo); sem
+     * ele, ou com outra conversa ou comércio aberto, a cena roda inteira agora, só com efeitos e crônica.
+     */
+    private boolean abrirCena(String id, String areaId, List<SimEvent> events) {
+        DialogueDef dialogue = content.dialogues().get(id);
+        if (dialogue == null) {
+            org.slf4j.LoggerFactory.getLogger(Story.class).warn("scene: diálogo '{}' não existe; efeito ignorado", id);
+            return false;
+        }
+        String inicio = null;
+        for (DialogueDef.Start st : dialogue.start()) {
+            if (test(st.when(), null)) {
+                inicio = st.target();
+                break;
+            }
+        }
+        if (inicio == null) return false;
+        boolean comJogador = world.dialogue == null && world.trade == null && areaId != null && areaId.equals(world.areaId);
+        if (!comJogador) {
+            rodarSemJogador(dialogue, inicio, events);
+            registrarCena(dialogue.id(), false);
+            return true;
+        }
+        DialogueDef.Node primeiro = dialogue.nodes().get(inicio);
+        String falante = primeiro != null && primeiro.speaker() != null ? primeiro.speaker() : null;
+        NpcDef def = falante == null ? null : content.npcs().get(falante);
+        DialogueSession session = new DialogueSession(dialogue.id(), falante, def != null ? def.displayName() : "",
+                def != null ? def.portraitId() : null);
+        session.cena = true;
+        session.areaCena = areaId;
+        world.dialogue = session;
+        events.add(new SimEvent.DialogueOpened(falante));
+        enter(session, dialogue, inicio, events);
+        return true;
+    }
+
+    /** Roda os nós a partir de {@code no} pelo ramo padrão (o {@code next}), sem tela e sem encenação. */
+    private void rodarSemJogador(DialogueDef dialogue, String no, List<SimEvent> events) {
+        String atual = no;
+        for (int guarda = 0; atual != null && guarda < MAX_NOS_CENA; guarda++) {
+            DialogueDef.Node node = dialogue.nodes().get(atual);
+            if (node == null) return;
+            String falante = node.speaker();
+            applyAll(node.effects(), falante, "npc:" + falante, events);
+            String desvio = null;
+            for (DialogueDef.Start b : node.branch()) {
+                if (test(b.when(), falante)) {
+                    desvio = b.target();
+                    break;
+                }
+            }
+            atual = desvio != null ? desvio : node.next();
+        }
+    }
+
+    private static final int MAX_NOS_CENA = 500;
+
+    private void registrarCena(String id, boolean comJogador) {
+        world.chronicle.add(new ChronicleEntry(world.clock.tick(), "cena", id,
+                content.text(comJogador ? "cena.com_jogador" : "cena.sem_jogador",
+                        comJogador ? "A cena aconteceu diante do jogador." : "A cena aconteceu sem o jogador.")));
+    }
+
+    /** A cena aberta anda um passo no tempo (todo tick, com o relógio rodando). */
+    public void tickCena(List<SimEvent> events) {
+        DialogueSession s = world.dialogue;
+        if (s == null || !s.cena) return;
+        long tick = world.clock.tick();
+        s.agora = tick;
+        atualizarFalante(s);
+        if (s.autoAt < 0 || tick < s.autoAt) return;
+        DialogueDef.Node node = currentNode();
+        s.autoAt = -1;
+        if (node == null || node.next() == null) close(events);
+        else enter(s, content.dialogues().get(s.dialogueId), node.next(), events);
     }
 
     /**
@@ -617,6 +753,9 @@ public final class Story {
         if (s == null) return;
         DialogueDef.Node node = currentNode();
         if (node != null) applyAll(node.onLeave(), s.npcId, "npc:" + s.npcId, events);
+        if (s.cena && node != null && node.next() != null) { // a cena não espera por ele: o resto roda sem tela
+            rodarSemJogador(content.dialogues().get(s.dialogueId), node.next(), events);
+        }
         close(events);
     }
 
@@ -650,9 +789,21 @@ public final class Story {
 
     private void close(List<SimEvent> events) {
         if (world.dialogue == null) return;
-        String npcId = world.dialogue.npcId;
+        DialogueSession fechada = world.dialogue;
+        String npcId = fechada.npcId;
         events.add(new SimEvent.DialogueClosed(npcId));
         world.dialogue = null;
+        if (fechada.cena) { // F4-06: os encenados voltam à agenda e a crônica registra
+            if (agendas != null) {
+                for (String id : fechada.encenados) {
+                    ActorState a = world.npcs.get(id);
+                    if (a != null) agendas.encenarLiberar(a);
+                }
+            }
+            agendaDirty = true;
+            registrarCena(fechada.dialogueId, true);
+            return;
+        }
         grupo.aoFecharConversa(npcId, events);
     }
 

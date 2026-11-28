@@ -82,4 +82,19 @@ public sealed interface Effect {
 
     /** O NPC entra ({@code add}) ou sai do grupo do jogador (R4-02); só muda {@code party}/{@code allies}. */
     record Party(String npc, boolean add) implements Effect {}
+
+    /** Encenação (F4-06): o NPC anda até o ponto da área da cena. Só vale dentro de uma cena. */
+    record IrPara(String npc, String ponto) implements Effect {}
+
+    /** Encenação (F4-06): o NPC vira o rosto para outro NPC, para {@code player} ou para um ponto da área. */
+    record Olhar(String npc, String alvo) implements Effect {}
+
+    /** Encenação (F4-06): a fala do nó dura mais estes segundos antes de a cena seguir sozinha. */
+    record Esperar(double segundos) implements Effect {}
+
+    /**
+     * Cena de grupo (F4-06): abre o diálogo {@code id} se o jogador está na área {@code at}; senão roda por inteiro
+     * sem ele (só efeitos e crônica, sem tela).
+     */
+    record Scene(String id, String at) implements Effect {}
 }

@@ -141,6 +141,10 @@ public final class Rules {
             case "travel" -> new Effect.Travel(text(v, "route"), optional(v, "to"));
             case "party" -> party(v);
             case "group" -> new Effect.Group(text(v, "id"), v.path("add").asInt(0));
+            case "irPara" -> new Effect.IrPara(text(v, "npc"), text(v, "ponto"));
+            case "olhar" -> new Effect.Olhar(text(v, "npc"), text(v, "alvo"));
+            case "esperar" -> new Effect.Esperar(v.isNumber() ? v.asDouble() : v.path("segundos").asDouble());
+            case "scene" -> new Effect.Scene(text(v, "id"), text(v, "at"));
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
     }
@@ -182,6 +186,10 @@ public final class Rules {
             case Effect.NpcSchedule ns -> root.putObject("npcSchedule").put("npc", ns.npc()).put("set", ns.set());
             case Effect.Group g -> root.putObject("group").put("id", g.id()).put("add", g.add());
             case Effect.Party p -> root.putObject("party").put(p.add() ? "add" : "remove", p.npc());
+            case Effect.IrPara x -> root.putObject("irPara").put("npc", x.npc()).put("ponto", x.ponto());
+            case Effect.Olhar x -> root.putObject("olhar").put("npc", x.npc()).put("alvo", x.alvo());
+            case Effect.Esperar x -> root.putObject("esperar").put("segundos", x.segundos());
+            case Effect.Scene x -> root.putObject("scene").put("id", x.id()).put("at", x.at());
             case Effect.Travel tr -> {
                 ObjectNode n = root.putObject("travel").put("route", tr.route());
                 if (tr.to() != null) n.put("to", tr.to());

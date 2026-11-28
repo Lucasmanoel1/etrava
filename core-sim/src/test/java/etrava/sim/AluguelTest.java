@@ -46,6 +46,9 @@ class AluguelTest {
         return eventos;
     }
 
+    /** O operário também falta ao turno nestes dias (F4-02): −3 na companhia por falta. */
+    private static int companhiaDoTurno(World w) { return -3 * w.turno.values().stream().mapToInt(Integer::intValue).sum(); }
+
     private static long quantos(List<SimEvent> eventos, Class<?> tipo) { return eventos.stream().filter(tipo::isInstance).count(); }
 
     @Test
@@ -66,7 +69,7 @@ class AluguelTest {
         assertTrue(w.containers.get("bau_quarto").isEmpty(), "o baú esvaziou");
         assertEquals(2, w.containers.get("rua_quarto").get("pregos"));
         assertEquals(1, w.containers.get("rua_quarto").get("pao"));
-        assertEquals(-5, w.grupos.get("companhia"));
+        assertEquals(-5 + companhiaDoTurno(w), w.grupos.get("companhia"), "só o despejo, fora as faltas ao turno (F4-02)");
         assertTrue(w.chronicle.stream().anyMatch(c -> c.type().equals("despejo")));
         assertEquals(20, w.dinheiro("ficha"), "nenhum pagamento");
     }
@@ -83,7 +86,7 @@ class AluguelTest {
         assertFalse(w.flag("despejado." + ID));
         assertEquals(0, quantos(eventos, SimEvent.Evicted.class));
         assertEquals(2, w.containers.get("bau_quarto").get("pregos"), "o baú ficou onde estava");
-        assertEquals(0, w.grupos.get("companhia"));
+        assertEquals(companhiaDoTurno(w), w.grupos.get("companhia"), "sem despejo; só as faltas ao turno (F4-02)");
     }
 
     @Test

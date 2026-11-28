@@ -20,4 +20,14 @@ public interface DialogueView {
     /** Sem escolhas: a conversa segue (ou termina) quando o jogador avança. */
     boolean canContinue();
     List<Line> history();
+
+    /** Cena de grupo (F4-06): o mundo segue andando e a conversa avança por tempo; sem tela cheia. */
+    default boolean cena() { return false; }
+    /** Id de quem fala agora (o balão fica sobre ele); null se não se sabe. */
+    default String speakerId() { return null; }
+    /** Posição de quem fala agora, na área carregada (vale quando {@link #speakerId()} não é null). */
+    default double speakerX() { return 0; }
+    default double speakerY() { return 0; }
+    /** Segundos que faltam para a cena seguir sozinha (fala, pausa ou prazo da escolha); 0 = espera o jogador. */
+    default double segundosRestantes() { return 0; }
 }

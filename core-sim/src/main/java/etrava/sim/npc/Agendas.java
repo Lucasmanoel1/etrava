@@ -57,6 +57,7 @@ public final class Agendas {
         for (ActorState npc : world.npcs.values()) {
             if (world.noGrupo(npc.id)) continue; // no grupo a agenda fica suspensa (R4-03)
             if (!npc.present()) continue; // partiu, morreu ou está fora: não segue agenda (RF-087)
+            if (world.encenado(npc.id)) continue; // numa cena (F4-06): a agenda volta quando ela acaba
             NpcDef.Block block = bloco(npc); // null também para NPC do save que saiu do conteúdo
             if (block == null) continue;
             boolean placed = npc.areaId != null;
@@ -152,7 +153,8 @@ public final class Agendas {
         String area = troca.area().id();
         java.util.List<ActorState> aqui = new java.util.ArrayList<>();
         for (ActorState npc : world.npcs.values()) {
-            if (!area.equals(npc.areaId) || !npc.present() || npc.hidden || world.noGrupo(npc.id)) continue;
+            if (!area.equals(npc.areaId) || !npc.present() || npc.hidden || world.noGrupo(npc.id)
+                    || world.encenado(npc.id)) continue;
             aqui.add(npc);
         }
         for (int i = 1; i < aqui.size(); i++) {
@@ -215,6 +217,11 @@ public final class Agendas {
 
     /** O NPC chegou ao fim do caminho. */
     public void chegou(ActorState npc) {
+        if (world.encenado(npc.id)) { // chegou ao ponto da cena: fica ali até ela acabar
+            npc.moving = false;
+            npc.activity = "";
+            return;
+        }
         if (npc.leaving) {
             chegarAoAlvo(npc);
             return;
@@ -240,6 +247,51 @@ public final class Agendas {
         npc.x = p.x();
         npc.y = p.y();
         assentar(npc);
+    }
+
+    // ---------------------------------------------------------------- encenação (F4-06)
+
+    /** O NPC vai ao ponto da cena: anda se está na área carregada, senão aparece lá. */
+    public void encenarIrPara(ActorState npc, String areaId, String spot) {
+        Point p = ponto(areaId, spot);
+        npc.leaving = false;
+        npc.hidden = false;
+        npc.path.clear();
+        if (areaId.equals(npc.areaId) && troca.area().id().equals(areaId)) {
+            npc.path.addAll(Pathfinder.findPath(troca.nav(), npc.x, npc.y, p.x(), p.y()));
+            npc.moving = !npc.path.isEmpty();
+            npc.activity = npc.moving ? Simulation.WALKING : "";
+        } else {
+            npc.areaId = areaId;
+            npc.x = p.x();
+            npc.y = p.y();
+            npc.moving = false;
+            npc.activity = "";
+        }
+    }
+
+    /** O NPC vira o rosto para o alvo: {@code player}, outro NPC ou um ponto da área dele. */
+    public void encenarOlhar(ActorState npc, String alvo) {
+        double x, y;
+        ActorState outro = "player".equals(alvo) ? world.player : world.npcs.get(alvo);
+        if (outro != null) {
+            x = outro.x;
+            y = outro.y;
+        } else {
+            Point p = ponto(npc.areaId, alvo);
+            x = p.x();
+            y = p.y();
+        }
+        if (Math.hypot(x - npc.x, y - npc.y) > 1e-9) npc.facing = Math.atan2(y - npc.y, x - npc.x);
+    }
+
+    /** Fim da cena: o NPC esquece o ponto da cena e a próxima conferência da agenda o leva de volta. */
+    public void encenarLiberar(ActorState npc) {
+        npc.path.clear();
+        npc.moving = false;
+        npc.leaving = false;
+        npc.activity = "";
+        npc.target = null;
     }
 
     /** Assume a atividade do bloco atual, se o NPC estiver onde o bloco manda. */

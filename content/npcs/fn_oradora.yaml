@@ -1,0 +1,10 @@
+# Oradora — NPC de PROVA do F4-06 (cena de grupo). O F5/F6 troca por quem de verdade está na assembleia de Fornal.
+id: fn_oradora
+name: Oradora
+layer: B
+sprite: personagem.tisa
+faction: fornal
+opinion: 0
+about: "Figura de prova da assembleia do turno (provisório)."
+schedule:
+  - {from: "00:00", to: "23:59", do: esperar, at: fornal_fundo/gente_1}
