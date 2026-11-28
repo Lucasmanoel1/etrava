@@ -1,0 +1,15 @@
+# A escadaria do Fundo que sobe ao Meio (F2-03): escada de ferro pintado de dois voos e um patamar,
+# colada a um muro de arrimo de tijolo (a oeste), com o portão fechado no alto: nesta fatia só cenário.
+# Pegada 4 × 8 m, altura 8 m (content/props/caldris.yaml). Peça única (caldris/escadaria_caldris.py).
+tipo: predio_caldris
+id: fn_escada_meio
+manifesto: {id: prop.fn_escada_meio}
+forma: escadaria
+quadro: [600, 520]
+ancora: [260, 400]
+largura: 4.0
+profundidade: 8.0
+altura: 8.0
+semente: 91
+sem_porta: true   # escadaria: sem porta (o portão do alto está fechado)
+pixelizador: {ambiente: 0.30, difusa: 0.52}

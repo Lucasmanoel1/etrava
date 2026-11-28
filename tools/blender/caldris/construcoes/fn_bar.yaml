@@ -1,0 +1,41 @@
+# O bar do turno do Fundo de Fornal (F2-03): térreo com vitrine iluminada, lampião de gás e porta; dois
+# andares de moradia em cima; placa de ferro com um caneco de latão (sem letra legível).
+# Pegada 7 × 6 m, altura 10 m (content/props/caldris.yaml). O corpo deixa 0,2 m de folga ao sul e 0,4 m a
+# leste. Campos: caldris/predio_caldris.py.
+#   a: vitrine à esquerda, porta à direita; telhado de chapa; chaminé de tijolo
+#   b: porta à esquerda, vitrine à direita; lousa; cano de vapor na face leste
+tipo: predio_caldris
+id: fn_bar
+manifesto: {id: prop.fn_bar}
+quadro: [760, 620]
+ancora: [300, 470]
+largura: 7.0
+profundidade: 6.0
+altura: 10.0
+andares: 3
+corpo: [6.6, 5.8, -0.2, -0.1]
+janela: [0.7, 1.7]
+variantes:
+  - nome: a
+    semente: 91
+    cobertura: chapa
+    fuligem: 0.4
+    vitrine: {pos: 1.95, largura: 3.0, z: 0.55, altura: 1.65}
+    placa: {pos: 1.95, largura: 3.0, z: 2.3, altura: 0.5}
+    lampiao: {pos: 3.8, z: 2.5}
+    porta: {pos: 4.8, largura: 1.1, altura: 2.2}
+    janelas: {S: [0.9, 2.4, 3.9, 5.4], E: [1.2, 2.9, 4.6]}
+    acesas: 4
+    chamine: {x: 1.8, y: -1.8, acima: 2.0}
+  - nome: b
+    semente: 92
+    cobertura: lousa
+    fuligem: 0.55
+    porta: {pos: 1.6, largura: 1.1, altura: 2.2}
+    lampiao: {pos: 2.6, z: 2.5}
+    vitrine: {pos: 4.65, largura: 3.0, z: 0.55, altura: 1.65}
+    placa: {pos: 4.65, largura: 3.0, z: 2.3, altura: 0.5}
+    janelas: {S: [0.8, 2.2, 3.6, 5.0], E: [1.2, 2.9, 4.6]}
+    acesas: 4
+    cano: {face: E, pos: 5.4}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

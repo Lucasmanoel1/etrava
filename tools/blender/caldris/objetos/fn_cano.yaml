@@ -1,0 +1,11 @@
+# F2-03: O cano de vapor rente à parede, com válvula de latão. Pegada 1 × 4 m, altura 2 m.
+# Formas em caldris/objetos.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_cano
+quadro: [260, 220]
+ancora: [130, 160]
+manifesto:
+  - {id: prop.fn_cano, folhas: [fn_cano]}
+elementos:
+  - {nome: fn_cano, forma: cano_vapor}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

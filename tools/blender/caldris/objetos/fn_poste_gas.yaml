@@ -1,0 +1,11 @@
+# F2-03: O poste de gás de ferro pintado do Fundo: lanterna de vidro aceso em luz_gas (amarelo-esverdeado). Pegada 1 × 1 m, altura 4 m.
+# Formas em caldris/objetos.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_poste_gas
+quadro: [280, 260]
+ancora: [110, 215]
+manifesto:
+  - {id: prop.fn_poste_gas, folhas: [fn_poste_gas]}
+elementos:
+  - {nome: fn_poste_gas, forma: poste_gas}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

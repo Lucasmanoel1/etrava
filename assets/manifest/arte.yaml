@@ -5023,6 +5023,54 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_banca"
+  type: "sprite"
+  file: "arte/objetos/fn_banca.png"
+  anchor:
+  - 50.0
+  - 80.0
+  meta: "arte/objetos/fn_banca.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/objetos/fn_banca.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_bar"
+  type: "sprite"
+  file: "arte/construcoes/fn_bar_a.png"
+  variants:
+  - "arte/construcoes/fn_bar_a.png"
+  - "arte/construcoes/fn_bar_b.png"
+  anchor:
+  - 208.0
+  - 386.0
+  emissive: "arte/construcoes/fn_bar_a_brilho.png"
+  meta: "arte/construcoes/fn_bar_a.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/construcoes/fn_bar.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_caldeiraria"
+  type: "sprite"
+  file: "arte/construcoes/fn_caldeiraria_a.png"
+  variants:
+  - "arte/construcoes/fn_caldeiraria_a.png"
+  - "arte/construcoes/fn_caldeiraria_b.png"
+  anchor:
+  - 320.0
+  - 630.0
+  emissive: "arte/construcoes/fn_caldeiraria_a_brilho.png"
+  meta: "arte/construcoes/fn_caldeiraria_a.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/construcoes/fn_caldeiraria.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_cano"
+  type: "sprite"
+  file: "arte/objetos/fn_cano.png"
+  anchor:
+  - 79.0
+  - 95.0
+  meta: "arte/objetos/fn_cano.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/objetos/fn_cano.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_casa_turno"
   type: "sprite"
   file: "arte/construcoes/fn_casa_turno_a.png"
@@ -5050,6 +5098,27 @@
   meta: "arte/construcoes/fn_cortico_a.json"
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_cortico.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_escada_meio"
+  type: "sprite"
+  file: "arte/construcoes/fn_escada_meio.png"
+  anchor:
+  - 194.0
+  - 311.0
+  meta: "arte/construcoes/fn_escada_meio.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_poste_gas"
+  type: "sprite"
+  file: "arte/objetos/fn_poste_gas.png"
+  anchor:
+  - 25.0
+  - 115.0
+  emissive: "arte/objetos/fn_poste_gas_brilho.png"
+  meta: "arte/objetos/fn_poste_gas.json"
+  scale: 2
+  source: "Blender (tools/blender/caldris/objetos/fn_poste_gas.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.forja"
   type: "sprite"
