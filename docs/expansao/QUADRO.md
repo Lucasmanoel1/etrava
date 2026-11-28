@@ -202,10 +202,10 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F1-05 | Tela de novo jogo e a moeda no cliente | feito | etrava-codigo | `origem ID`, `cambista`, `dinheiro MOEDA`; o aviso "Lugar anotado: Pedra-Mansa" do jogo anterior sobra na tela depois de `origem fornal` |
 | F1-06 | O correio entre regiões | feito | etrava-codigo | `news.yaml` vazio até existir `caldris` (F1-04) |
 | F1-07 | Junção e parada | feito | orquestrador | `verificar` verde 11 min 53 s; crônicas: só `hash:`; saves do esquema 8 ok; D-175 |
-| F2-01 | Rampas e o STYLE de Caldris | em andamento | etrava-arte | |
-| F2-02 | Kit de Caldris e dois prédios | livre | etrava-arte | |
+| F2-01 | Rampas e o STYLE de Caldris | feito | etrava-arte | 14 cores (teto 22); 90 créditos (0.3: 210 de 900) |
+| F2-02 | Kit de Caldris e dois prédios | em andamento | etrava-arte | |
 | F2-03 | Caldeiraria, bar, escada, objetos de rua | livre | etrava-arte | |
-| F2-04 | O chão do Fundo | livre | etrava-arte | |
-| F2-05 | Quatro pessoas de Fornal | livre | etrava-arte | |
+| F2-04 | O chão do Fundo | em andamento | etrava-arte | |
+| F2-05 | Quatro pessoas de Fornal | em andamento | etrava-arte | |
 | F2-06 | Mapa: um quarteirão do Fundo | em andamento | etrava-mapa | |
 | F2-07 | Capturas e parada | livre | orquestrador | |
