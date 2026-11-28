@@ -250,11 +250,44 @@ final class Montagem {
                 }
             }
             m.put("scale", 2);
+            m.put("set", conjunto(ra.blenderDir.relativize(o.yaml()).toString().replace('\\', '/'), id));
             m.put("source", fonte);
             m.put("license", "proprio");
             manifesto.put(id, m);
         }
         System.out.printf("  %s: %d folha(s), quadro %d×%d, âncora (%.0f, %.0f)%n", o.id(), arquivos.size(), fw, fh, ax, ay);
+    }
+
+    /** Terrenos que só existem em Caldris: o chão não tem ficha própria por região, então vale o terreno (F3-01). */
+    static final java.util.Set<String> TERRENOS_DE_CALDRIS = java.util.Set.of("tile.paralelepipedo", "tile.laje_caldris");
+
+    /**
+     * O conjunto de atlas (F3-01) de uma entrada: sai da pasta da ficha ({@code fichaRelativa}, a partir de
+     * tools/blender), porque os PNGs de Caldris e de Brasa-Velha dividem assets/arte/construcoes/. Pasta
+     * desconhecida: {@code comum}, com aviso.
+     */
+    static String conjunto(String fichaRelativa, String id) {
+        if (TERRENOS_DE_CALDRIS.contains(id)) return "caldris";
+        String pasta = fichaRelativa.contains("/") ? fichaRelativa.substring(0, fichaRelativa.indexOf('/')) : "";
+        return switch (pasta) {
+            case "caldris" -> "caldris";
+            case "ferrugem_cidade", "natureza", "construcoes", "chao", "decoracao", "interiores" -> "ferrugem";
+            case "personagens", "criaturas", "itens", "objetos", "anim", "kit_humano" -> "comum";
+            default -> {
+                System.out.printf("  AVISO %s: pasta de ficha desconhecida '%s': conjunto comum%n", id, pasta);
+                yield "comum";
+            }
+        };
+    }
+
+    /** O mesmo, a partir do campo {@code source} de uma entrada já gravada ("Blender (tools/blender/PASTA/x.yaml) + ..."). */
+    static String conjuntoDaFonte(String source, String id) {
+        String marca = "tools/blender/";
+        int i = source == null ? -1 : source.indexOf(marca);
+        if (i < 0) return TERRENOS_DE_CALDRIS.contains(id) ? "caldris" : null;
+        String resto = source.substring(i + marca.length());
+        int fim = resto.indexOf(')');
+        return conjunto(fim < 0 ? resto : resto.substring(0, fim), id);
     }
 
     private static final java.util.regex.Pattern NUMERO_FINAL = java.util.regex.Pattern.compile("_([0-9]+)$");

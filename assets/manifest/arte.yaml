@@ -17,6 +17,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/arbustos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.arbusto"
   type: "sprite"
   file: "arte/natureza/sabugueiro_a.png"
@@ -34,6 +35,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/arbustos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.capim"
   type: "sprite"
   file: "arte/decoracao/capim_1.png"
@@ -49,6 +51,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.capim_seco"
   type: "sprite"
   file: "arte/decoracao/capim_seco_1.png"
@@ -61,6 +64,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.cogumelo"
   type: "sprite"
   file: "arte/decoracao/cogumelos_1.png"
@@ -74,6 +78,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.flor"
   type: "sprite"
   file: "arte/decoracao/flor_violeta.png"
@@ -88,6 +93,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/chao_vila.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.flor_campo"
   type: "sprite"
   file: "arte/decoracao/flor_azul.png"
@@ -104,6 +110,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.folhas"
   type: "sprite"
   file: "arte/decoracao/folhas_1.png"
@@ -118,6 +125,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.junco"
   type: "sprite"
   file: "arte/decoracao/junco_1.png"
@@ -133,6 +141,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.pedregulho"
   type: "sprite"
   file: "arte/decoracao/pedregulho_1.png"
@@ -147,6 +156,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/pedras.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.pedrinhas"
   type: "sprite"
   file: "arte/decoracao/pedrinhas_1.png"
@@ -160,6 +170,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/chao_vila.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.samambaia"
   type: "sprite"
   file: "arte/decoracao/samambaia_1.png"
@@ -175,6 +186,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/miudos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.tronco"
   type: "sprite"
   file: "arte/decoracao/tronco_1.png"
@@ -188,6 +200,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/pedras.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.tufo"
   type: "sprite"
   file: "arte/decoracao/tufo_1.png"
@@ -204,6 +217,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/chao_vila.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "deco.tufo_seco"
   type: "sprite"
   file: "arte/decoracao/tufo_seco_1.png"
@@ -216,6 +230,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/chao_vila.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.canto"
   type: "sprite"
   file: "arte/interiores/estr_canto.png"
@@ -226,6 +241,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.canto_baixo"
   type: "sprite"
   file: "arte/interiores/estr_canto_baixo.png"
@@ -236,6 +252,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.frente_x"
   type: "sprite"
   file: "arte/interiores/estr_frente_x_a.png"
@@ -249,6 +266,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.frente_y"
   type: "sprite"
   file: "arte/interiores/estr_frente_y_a.png"
@@ -262,6 +280,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.parede_x"
   type: "sprite"
   file: "arte/interiores/estr_parede_x_a.png"
@@ -278,6 +297,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "estrutura.parede_y"
   type: "sprite"
   file: "arte/interiores/estr_parede_y_a.png"
@@ -294,6 +314,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_paredes.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "icone.atadura"
   type: "sprite"
   file: "arte/itens/atadura.png"
@@ -304,6 +325,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.avental_couro"
   type: "sprite"
   file: "arte/itens/avental_couro.png"
@@ -314,6 +336,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.bilhete_avel"
   type: "sprite"
   file: "arte/itens/bilhete_avel.png"
@@ -324,6 +347,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.biscoito"
   type: "sprite"
   file: "arte/itens/biscoito.png"
@@ -334,6 +358,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.bolsa_cinto"
   type: "sprite"
   file: "arte/itens/bolsa_cinto.png"
@@ -344,6 +369,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.cajado"
   type: "sprite"
   file: "arte/itens/cajado.png"
@@ -354,6 +380,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.camisa_linho"
   type: "sprite"
   file: "arte/itens/camisa_linho.png"
@@ -364,6 +391,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.cantil_chapa"
   type: "sprite"
   file: "arte/itens/cantil_chapa.png"
@@ -374,6 +402,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.canto_carta"
   type: "sprite"
   file: "arte/itens/canto_carta.png"
@@ -384,6 +413,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.capuz_la"
   type: "sprite"
   file: "arte/itens/capuz_la.png"
@@ -394,6 +424,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.carne_salgada"
   type: "sprite"
   file: "arte/itens/carne_salgada.png"
@@ -404,6 +435,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.carta_iria"
   type: "sprite"
   file: "arte/itens/carta_iria.png"
@@ -414,6 +446,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.carta_selada"
   type: "sprite"
   file: "arte/itens/carta_selada.png"
@@ -424,6 +457,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.carvao"
   type: "sprite"
   file: "arte/itens/carvao.png"
@@ -434,6 +468,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.cerveja"
   type: "sprite"
   file: "arte/itens/cerveja.png"
@@ -444,6 +479,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.cha_ervas"
   type: "sprite"
   file: "arte/itens/cha_ervas.png"
@@ -454,6 +490,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.chapeu_feltro"
   type: "sprite"
   file: "arte/itens/chapeu_feltro.png"
@@ -464,6 +501,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.convite_despedida"
   type: "sprite"
   file: "arte/itens/convite_despedida.png"
@@ -474,6 +512,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.corda"
   type: "sprite"
   file: "arte/itens/corda.png"
@@ -484,6 +523,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.couro"
   type: "sprite"
   file: "arte/itens/couro.png"
@@ -494,6 +534,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.edital_caldris"
   type: "sprite"
   file: "arte/itens/edital_caldris.png"
@@ -504,6 +545,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.ervas"
   type: "sprite"
   file: "arte/itens/ervas.png"
@@ -514,6 +556,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.esboco_simbolos"
   type: "sprite"
   file: "arte/itens/esboco_simbolos.png"
@@ -524,6 +567,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.escoria_vidrada"
   type: "sprite"
   file: "arte/itens/escoria_vidrada.png"
@@ -534,6 +578,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.estaca_agrimensor"
   type: "sprite"
   file: "arte/itens/estaca_agrimensor.png"
@@ -544,6 +589,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.faca"
   type: "sprite"
   file: "arte/itens/faca.png"
@@ -554,6 +600,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.farinha"
   type: "sprite"
   file: "arte/itens/farinha.png"
@@ -564,6 +611,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.ferro"
   type: "sprite"
   file: "arte/itens/ferro.png"
@@ -574,6 +622,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.ficha_turno"
   type: "sprite"
   file: "arte/itens/ficha_turno.png"
@@ -584,6 +633,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.gibao_couro"
   type: "sprite"
   file: "arte/itens/gibao_couro.png"
@@ -594,6 +644,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lamparina"
   type: "sprite"
   file: "arte/itens/lamparina.png"
@@ -604,6 +655,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lampiao_chapa"
   type: "sprite"
   file: "arte/itens/lampiao_chapa.png"
@@ -614,6 +666,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lanca_curta"
   type: "sprite"
   file: "arte/itens/lanca_curta.png"
@@ -624,6 +677,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lasca_fibra"
   type: "sprite"
   file: "arte/itens/lasca_fibra.png"
@@ -634,6 +688,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.legumes"
   type: "sprite"
   file: "arte/itens/legumes.png"
@@ -644,6 +699,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lenco_fuligem"
   type: "sprite"
   file: "arte/itens/lenco_fuligem.png"
@@ -654,6 +710,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lenha"
   type: "sprite"
   file: "arte/itens/lenha.png"
@@ -664,6 +721,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lingote_ferro"
   type: "sprite"
   file: "arte/itens/lingote_ferro.png"
@@ -674,6 +732,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.lista_oren"
   type: "sprite"
   file: "arte/itens/lista_oren.png"
@@ -684,6 +743,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.livro_enterros"
   type: "sprite"
   file: "arte/itens/livro_enterros.png"
@@ -694,6 +754,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.luvas_forja"
   type: "sprite"
   file: "arte/itens/luvas_forja.png"
@@ -704,6 +765,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.maca"
   type: "sprite"
   file: "arte/itens/maca.png"
@@ -714,6 +776,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.machadinha"
   type: "sprite"
   file: "arte/itens/machadinha.png"
@@ -724,6 +787,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.mapa_quirino_a"
   type: "sprite"
   file: "arte/itens/mapa_quirino_a.png"
@@ -734,6 +798,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.mapa_quirino_b"
   type: "sprite"
   file: "arte/itens/mapa_quirino_b.png"
@@ -744,6 +809,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.mapa_quirino_c"
   type: "sprite"
   file: "arte/itens/mapa_quirino_c.png"
@@ -754,6 +820,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.martelo"
   type: "sprite"
   file: "arte/itens/martelo.png"
@@ -764,6 +831,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.moeda_caldris"
   type: "sprite"
   file: "arte/itens/moeda_caldris.png"
@@ -774,6 +842,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.oleo"
   type: "sprite"
   file: "arte/itens/oleo.png"
@@ -784,6 +853,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.pao"
   type: "sprite"
   file: "arte/itens/pao.png"
@@ -794,6 +864,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.pao_preto"
   type: "sprite"
   file: "arte/itens/pao_preto.png"
@@ -804,6 +875,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.papeis_avel"
   type: "sprite"
   file: "arte/itens/papeis_avel.png"
@@ -814,6 +886,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.pele_lobo"
   type: "sprite"
   file: "arte/itens/pele_lobo.png"
@@ -824,6 +897,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.pinca_forja"
   type: "sprite"
   file: "arte/itens/pinca_forja.png"
@@ -834,6 +908,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.placa_simbolos"
   type: "sprite"
   file: "arte/itens/placa_simbolos.png"
@@ -844,6 +919,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.pregos"
   type: "sprite"
   file: "arte/itens/pregos.png"
@@ -854,6 +930,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.queijo"
   type: "sprite"
   file: "arte/itens/queijo.png"
@@ -864,6 +941,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.recibo_rota"
   type: "sprite"
   file: "arte/itens/recibo_rota.png"
@@ -874,6 +952,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.saco_sal"
   type: "sprite"
   file: "arte/itens/saco_sal.png"
@@ -884,6 +963,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.sal_medicinal"
   type: "sprite"
   file: "arte/itens/sal_medicinal.png"
@@ -894,6 +974,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.sopa"
   type: "sprite"
   file: "arte/itens/sopa.png"
@@ -904,6 +985,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.sopa_cadinho"
   type: "sprite"
   file: "arte/itens/sopa_cadinho.png"
@@ -914,6 +996,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.tracado_agrimensora"
   type: "sprite"
   file: "arte/itens/tracado_agrimensora.png"
@@ -924,6 +1007,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.unguento_queimadura"
   type: "sprite"
   file: "arte/itens/unguento_queimadura.png"
@@ -934,6 +1018,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "icone.unguento_sal"
   type: "sprite"
   file: "arte/itens/unguento_sal.png"
@@ -944,6 +1029,7 @@
   scale: 2
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "natureza.castanheiro"
   type: "sprite"
   file: "arte/natureza/castanheiro_jovem.png"
@@ -960,6 +1046,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/castanheiro.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "natureza.freixo"
   type: "sprite"
   file: "arte/natureza/freixo_jovem.png"
@@ -976,6 +1063,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/freixo.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "natureza.pinheiro"
   type: "sprite"
   file: "arte/natureza/pinheiro_jovem.png"
@@ -992,6 +1080,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/pinheiro.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "natureza.salgueiro"
   type: "sprite"
   file: "arte/natureza/salgueiro_a.png"
@@ -1007,6 +1096,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/salgueiro.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "personagem.abdon"
   type: "spritesheet"
   file: "arte/personagens/abdon.png"
@@ -1044,6 +1134,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/abdon.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.agrimensora"
   type: "spritesheet"
   file: "arte/personagens/agrimensora.png"
@@ -1085,6 +1176,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/agrimensora.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aldea"
   type: "spritesheet"
   file: "arte/personagens/aldea.png"
@@ -1126,6 +1218,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aldea.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.anselmo"
   type: "spritesheet"
   file: "arte/personagens/anselmo.png"
@@ -1163,6 +1256,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/anselmo.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz"
   type: "spritesheet"
   file: "arte/personagens/aprendiz.png"
@@ -1245,6 +1339,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_avental"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_avental.png"
@@ -1327,6 +1422,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_avental.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_cajado"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_cajado_cajado.png"
@@ -1409,6 +1505,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_cajado.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_capuz"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_capuz_capuz.png"
@@ -1491,6 +1588,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_capuz.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_chapeu"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_chapeu_chapeu.png"
@@ -1573,6 +1671,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_chapeu.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_faca"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_faca_faca.png"
@@ -1655,6 +1754,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_faca.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_gibao"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_gibao.png"
@@ -1737,6 +1837,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_gibao.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_lamparina"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_lamparina_lamparina.png"
@@ -1819,6 +1920,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_lamparina.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_lanca_curta"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_lanca_curta_lanca_curta.png"
@@ -1901,6 +2003,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_lanca_curta.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_machadinha"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_machadinha_machadinha.png"
@@ -1983,6 +2086,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_machadinha.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.aprendiz_martelo"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_martelo_martelo.png"
@@ -2065,6 +2169,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/aprendiz_c_martelo.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.avel"
   type: "spritesheet"
   file: "arte/personagens/avel.png"
@@ -2115,6 +2220,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/avel.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.belmiro"
   type: "spritesheet"
   file: "arte/personagens/belmiro.png"
@@ -2152,6 +2258,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/belmiro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.bento"
   type: "spritesheet"
   file: "arte/personagens/bento.png"
@@ -2193,6 +2300,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/bento.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.cao"
   type: "spritesheet"
   file: "arte/personagens/cao.png"
@@ -2243,6 +2351,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/cao.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.caolho"
   type: "spritesheet"
   file: "arte/personagens/caolho.png"
@@ -2277,6 +2386,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/caolho.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.caravaneira"
   type: "spritesheet"
   file: "arte/personagens/caravaneira.png"
@@ -2314,6 +2424,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/caravaneira.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.carroceiro"
   type: "spritesheet"
   file: "arte/personagens/carroceiro.png"
@@ -2351,6 +2462,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/carroceiro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.ciro"
   type: "spritesheet"
   file: "arte/personagens/ciro.png"
@@ -2392,6 +2504,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/ciro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.comerciante"
   type: "spritesheet"
   file: "arte/personagens/comerciante.png"
@@ -2433,6 +2546,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/comerciante.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.curandeira"
   type: "spritesheet"
   file: "arte/personagens/curandeira.png"
@@ -2478,6 +2592,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.dalva"
   type: "spritesheet"
   file: "arte/personagens/dalva.png"
@@ -2519,6 +2634,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/dalva.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.desertor_a"
   type: "spritesheet"
   file: "arte/personagens/desertor_a.png"
@@ -2565,6 +2681,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/desertor_a.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.desertor_b"
   type: "spritesheet"
   file: "arte/personagens/desertor_b.png"
@@ -2611,6 +2728,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/desertor_b.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.desertor_c"
   type: "spritesheet"
   file: "arte/personagens/desertor_c.png"
@@ -2657,6 +2775,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/desertor_c.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.estranho"
   type: "spritesheet"
   file: "arte/personagens/estranho.png"
@@ -2694,6 +2813,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/estranho.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.estudioso"
   type: "spritesheet"
   file: "arte/personagens/estudioso.png"
@@ -2739,6 +2859,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/estudioso.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.ferreiro"
   type: "spritesheet"
   file: "arte/personagens/ferreiro.png"
@@ -2780,6 +2901,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_1"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_1.png"
@@ -2805,6 +2927,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_1.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_2"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_2.png"
@@ -2830,6 +2953,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_2.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_3"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_3.png"
@@ -2855,6 +2979,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_3.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_4"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_4.png"
@@ -2880,6 +3005,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_4.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_5"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_5.png"
@@ -2905,6 +3031,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_5.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_6"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_6.png"
@@ -2930,6 +3057,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_6.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_7"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_7.png"
@@ -2955,6 +3083,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_7.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fig_fornal_8"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_8.png"
@@ -2980,6 +3109,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fig_fornal_8.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.firmino"
   type: "spritesheet"
   file: "arte/personagens/firmino.png"
@@ -3021,6 +3151,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/firmino.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fn_ambulante"
   type: "spritesheet"
   file: "arte/personagens/fn_ambulante.png"
@@ -3058,6 +3189,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fn_ambulante.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fn_colega"
   type: "spritesheet"
   file: "arte/personagens/fn_colega.png"
@@ -3095,6 +3227,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fn_colega.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.fn_supervisor"
   type: "spritesheet"
   file: "arte/personagens/fn_supervisor.png"
@@ -3132,6 +3265,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/fn_supervisor.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.garran"
   type: "spritesheet"
   file: "arte/personagens/garran.png"
@@ -3169,6 +3303,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/garran.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.gil"
   type: "spritesheet"
   file: "arte/personagens/gil.png"
@@ -3210,6 +3345,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/gil.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.guarda_caravana_a"
   type: "spritesheet"
   file: "arte/personagens/guarda_caravana_a.png"
@@ -3256,6 +3392,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/guarda_caravana_a.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.guarda_caravana_b"
   type: "spritesheet"
   file: "arte/personagens/guarda_caravana_b.png"
@@ -3302,6 +3439,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/guarda_caravana_b.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.ilda"
   type: "spritesheet"
   file: "arte/personagens/ilda.png"
@@ -3343,6 +3481,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/ilda.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.juna_calder"
   type: "spritesheet"
   file: "arte/personagens/juna_calder.png"
@@ -3380,6 +3519,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/juna_calder.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.lauro"
   type: "spritesheet"
   file: "arte/personagens/lauro.png"
@@ -3421,6 +3561,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/lauro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.lina"
   type: "spritesheet"
   file: "arte/personagens/lina.png"
@@ -3462,6 +3603,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/lina.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.lobo"
   type: "spritesheet"
   file: "arte/personagens/lobo.png"
@@ -3512,6 +3654,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/lobo.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.mina"
   type: "spritesheet"
   file: "arte/personagens/mina.png"
@@ -3549,6 +3692,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/mina.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.moleiro"
   type: "spritesheet"
   file: "arte/personagens/moleiro.png"
@@ -3594,6 +3738,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/moleiro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.nalia"
   type: "spritesheet"
   file: "arte/personagens/nalia.png"
@@ -3639,6 +3784,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/nalia.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.nono"
   type: "spritesheet"
   file: "arte/personagens/nono.png"
@@ -3676,6 +3822,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/nono.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.operario"
   type: "spritesheet"
   file: "arte/personagens/operario.png"
@@ -3758,6 +3905,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/operario.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.pipo"
   type: "spritesheet"
   file: "arte/personagens/pipo.png"
@@ -3804,6 +3952,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/pipo.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.quirino"
   type: "spritesheet"
   file: "arte/personagens/quirino.png"
@@ -3841,6 +3990,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/quirino.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.rede_saran"
   type: "spritesheet"
   file: "arte/personagens/rede_saran.png"
@@ -3878,6 +4028,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/rede_saran.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.registrador"
   type: "spritesheet"
   file: "arte/personagens/registrador.png"
@@ -3919,6 +4070,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/registrador.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.rui"
   type: "spritesheet"
   file: "arte/personagens/rui.png"
@@ -3956,6 +4108,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/rui.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.saqueador"
   type: "spritesheet"
   file: "arte/personagens/saqueador.png"
@@ -4002,6 +4155,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/saqueador.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.saqueador_b"
   type: "spritesheet"
   file: "arte/personagens/saqueador_b.png"
@@ -4048,6 +4202,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/saqueador_b.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.saqueador_c"
   type: "spritesheet"
   file: "arte/personagens/saqueador_c.png"
@@ -4094,6 +4249,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/saqueador_c.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.silvana"
   type: "spritesheet"
   file: "arte/personagens/silvana.png"
@@ -4131,6 +4287,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/silvana.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.taberneira"
   type: "spritesheet"
   file: "arte/personagens/taberneira.png"
@@ -4172,6 +4329,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/taberneira.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.teodoro"
   type: "spritesheet"
   file: "arte/personagens/teodoro.png"
@@ -4209,6 +4367,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/teodoro.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.tisa"
   type: "spritesheet"
   file: "arte/personagens/tisa.png"
@@ -4246,6 +4405,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/tisa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.tobias"
   type: "spritesheet"
   file: "arte/personagens/tobias.png"
@@ -4287,6 +4447,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/tobias.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.vessa"
   type: "spritesheet"
   file: "arte/personagens/vessa.png"
@@ -4345,6 +4506,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/vessa.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.viajante"
   type: "spritesheet"
   file: "arte/personagens/viajante.png"
@@ -4382,6 +4544,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/viajante.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.vicente"
   type: "spritesheet"
   file: "arte/personagens/vicente.png"
@@ -4419,6 +4582,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/vicente.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "personagem.vulto"
   type: "spritesheet"
   file: "arte/personagens/vulto.png"
@@ -4456,6 +4620,7 @@
   scale: 2
   source: "Blender (tools/blender/personagens/vulto.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.arvore"
   type: "sprite"
   file: "arte/natureza/carvalho_jovem.png"
@@ -4473,6 +4638,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/carvalho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_b"
   type: "sprite"
   file: "arte/natureza/betula_jovem.png"
@@ -4490,6 +4656,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/betula.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_fruto"
   type: "sprite"
   file: "arte/natureza/macieira_a.png"
@@ -4505,6 +4672,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/macieira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_fruto_b"
   type: "sprite"
   file: "arte/natureza/pereira_a.png"
@@ -4520,6 +4688,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/pereira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_morta"
   type: "sprite"
   file: "arte/natureza/seca_carvalho.png"
@@ -4534,6 +4703,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/seca.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_nalia_cortada"
   type: "sprite"
   file: "arte/natureza/nalia_cortada.png"
@@ -4544,6 +4714,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/arvore_nalia.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_nalia_morta"
   type: "sprite"
   file: "arte/natureza/nalia_morta.png"
@@ -4554,6 +4725,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/arvore_nalia.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.arvore_nalia_viva"
   type: "sprite"
   file: "arte/natureza/nalia_viva.png"
@@ -4566,6 +4738,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/arvore_nalia.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.balcao"
   type: "sprite"
   file: "arte/moveis/balcao.png"
@@ -4579,6 +4752,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.banca"
   type: "sprite"
   file: "arte/objetos/banca_a.png"
@@ -4592,6 +4766,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.bancada"
   type: "sprite"
   file: "arte/moveis/bancada.png"
@@ -4602,6 +4777,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.banco"
   type: "sprite"
   file: "arte/objetos/banco.png"
@@ -4612,6 +4788,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.barril"
   type: "sprite"
   file: "arte/objetos/barril.png"
@@ -4622,6 +4799,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.bau"
   type: "sprite"
   file: "arte/moveis/bau.png"
@@ -4632,6 +4810,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bigorna"
   type: "sprite"
   file: "arte/objetos/bigorna.png"
@@ -4642,6 +4821,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.buraco_terra"
   type: "sprite"
   file: "arte/objetos/buraco_terra.png"
@@ -4652,6 +4832,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.bv_banca_escoria"
   type: "sprite"
   file: "arte/natureza/bv_banca_escoria.png"
@@ -4663,6 +4844,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_barreira_pedagio"
   type: "sprite"
   file: "arte/natureza/bv_barreira_pedagio.png"
@@ -4673,6 +4855,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_bigorna_rua"
   type: "sprite"
   file: "arte/natureza/bv_bigorna_rua.png"
@@ -4684,6 +4867,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_cadinho"
   type: "sprite"
   file: "arte/construcoes/bv_cadinho.png"
@@ -4695,6 +4879,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_cadinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_carrinho_escoria"
   type: "sprite"
   file: "arte/natureza/bv_carrinho_escoria.png"
@@ -4706,6 +4891,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casa_fornos"
   type: "sprite"
   file: "arte/construcoes/bv_casa_fornos.png"
@@ -4718,6 +4904,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_fornos.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casa_pratico"
   type: "sprite"
   file: "arte/construcoes/bv_casa_pratico.png"
@@ -4730,6 +4917,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_pratico.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casa_rota"
   type: "sprite"
   file: "arte/construcoes/bv_casa_rota.png"
@@ -4742,6 +4930,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_rota.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casa_tijolo"
   type: "sprite"
   file: "arte/construcoes/bv_casa_tijolo_a.png"
@@ -4758,6 +4947,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_tijolo.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casca_parede"
   type: "sprite"
   file: "arte/construcoes/bv_casca_parede_a.png"
@@ -4773,6 +4963,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_casca_parede_y"
   type: "sprite"
   file: "arte/construcoes/bv_casca_parede_y_a.png"
@@ -4788,6 +4979,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_casca_parede_y.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_cesto_carvao"
   type: "sprite"
   file: "arte/natureza/bv_cesto_carvao.png"
@@ -4799,6 +4991,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_entreposto"
   type: "sprite"
   file: "arte/construcoes/bv_entreposto.png"
@@ -4811,6 +5004,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_entreposto.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_estacas"
   type: "sprite"
   file: "arte/natureza/bv_estacas.png"
@@ -4821,6 +5015,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_fole"
   type: "sprite"
   file: "arte/natureza/bv_fole.png"
@@ -4832,6 +5027,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_forno_de_todos"
   type: "sprite"
   file: "arte/construcoes/bv_forno_de_todos.png"
@@ -4844,6 +5040,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_de_todos.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_forno_morto"
   type: "sprite"
   file: "arte/construcoes/bv_forno_morto.png"
@@ -4859,6 +5056,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_forno_morto_sete"
   type: "sprite"
   file: "arte/construcoes/bv_forno_morto_sete.png"
@@ -4870,6 +5068,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_forno_morto_sete.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_lingoteira"
   type: "sprite"
   file: "arte/natureza/bv_lingoteira.png"
@@ -4881,6 +5080,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_lingotes"
   type: "sprite"
   file: "arte/natureza/bv_lingotes.png"
@@ -4892,6 +5092,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_armario_frascos"
   type: "sprite"
   file: "arte/moveis/bv_m_armario_frascos.png"
@@ -4902,6 +5103,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_balanca_sal"
   type: "sprite"
   file: "arte/moveis/bv_m_balanca_sal.png"
@@ -4912,6 +5114,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_balcao_rota"
   type: "sprite"
   file: "arte/moveis/bv_m_balcao_rota.png"
@@ -4922,6 +5125,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_banco_tijolo"
   type: "sprite"
   file: "arte/moveis/bv_m_banco_tijolo.png"
@@ -4932,6 +5136,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_cadeira_espaldar"
   type: "sprite"
   file: "arte/moveis/bv_m_cadeira_espaldar.png"
@@ -4943,6 +5148,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_catre_ferro"
   type: "sprite"
   file: "arte/moveis/bv_m_catre_ferro.png"
@@ -4953,6 +5159,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_cofre_ferro"
   type: "sprite"
   file: "arte/moveis/bv_m_cofre_ferro.png"
@@ -4963,6 +5170,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_escada"
   type: "sprite"
   file: "arte/moveis/bv_m_escada.png"
@@ -4973,6 +5181,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_fogareiro_chapa"
   type: "sprite"
   file: "arte/moveis/bv_m_fogareiro_chapa.png"
@@ -4984,6 +5193,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_mesa_cadinho"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_cadinho.png"
@@ -4995,6 +5205,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_mesa_mestres"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_mestres.png"
@@ -5005,6 +5216,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_mesa_pratico"
   type: "sprite"
   file: "arte/moveis/bv_m_mesa_pratico.png"
@@ -5015,6 +5227,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_prateleira_chapa"
   type: "sprite"
   file: "arte/moveis/bv_m_prateleira_chapa.png"
@@ -5026,6 +5239,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_sacas_sal"
   type: "sprite"
   file: "arte/moveis/bv_m_sacas_sal.png"
@@ -5036,6 +5250,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_m_sino_mesa"
   type: "sprite"
   file: "arte/moveis/bv_m_sino_mesa.png"
@@ -5046,6 +5261,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_ferrugem.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_monte_escoria"
   type: "sprite"
   file: "arte/natureza/bv_monte_escoria.png"
@@ -5057,6 +5273,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_palicada"
   type: "sprite"
   file: "arte/construcoes/bv_palicada.png"
@@ -5068,6 +5285,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_palicada_canto"
   type: "sprite"
   file: "arte/construcoes/bv_palicada_canto.png"
@@ -5079,6 +5297,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada_canto.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_palicada_y"
   type: "sprite"
   file: "arte/construcoes/bv_palicada_y.png"
@@ -5090,6 +5309,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_palicada_y.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_pilha_carvao"
   type: "sprite"
   file: "arte/natureza/bv_pilha_carvao.png"
@@ -5101,6 +5321,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml)\
     \ + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_ponte_caida"
   type: "sprite"
   file: "arte/natureza/bv_ponte_caida.png"
@@ -5111,6 +5332,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_portao"
   type: "sprite"
   file: "arte/construcoes/bv_portao.png"
@@ -5122,6 +5344,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_portao.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_quadro_turnos"
   type: "sprite"
   file: "arte/natureza/bv_quadro_turnos.png"
@@ -5133,6 +5356,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_tenda_agrimensor"
   type: "sprite"
   file: "arte/natureza/bv_tenda_agrimensor.png"
@@ -5143,6 +5367,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_tina_tempera"
   type: "sprite"
   file: "arte/natureza/bv_tina_tempera.png"
@@ -5154,6 +5379,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_trilho_solto"
   type: "sprite"
   file: "arte/natureza/bv_trilho_solto.png"
@@ -5165,6 +5391,7 @@
   source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) +\
     \ pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.bv_velha"
   type: "sprite"
   file: "arte/construcoes/bv_velha.png"
@@ -5175,6 +5402,7 @@
   scale: 2
   source: "Blender (tools/blender/ferrugem_cidade/construcoes/bv_velha.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.caixote"
   type: "sprite"
   file: "arte/objetos/caixote.png"
@@ -5185,6 +5413,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.cama"
   type: "sprite"
   file: "arte/moveis/cama_a.png"
@@ -5199,6 +5428,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.carroca"
   type: "sprite"
   file: "arte/objetos/carroca.png"
@@ -5209,6 +5439,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.casa_curandeira"
   type: "sprite"
   file: "arte/construcoes/casa_curandeira.png"
@@ -5220,6 +5451,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_estreita"
   type: "sprite"
   file: "arte/construcoes/casa_estreita_a.png"
@@ -5234,6 +5466,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_estreita.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_media"
   type: "sprite"
   file: "arte/construcoes/casa_media_a.png"
@@ -5249,6 +5482,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_media.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_moinho"
   type: "sprite"
   file: "arte/construcoes/casa_moinho.png"
@@ -5262,6 +5496,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_oficina"
   type: "sprite"
   file: "arte/construcoes/casa_oficina.png"
@@ -5273,6 +5508,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_pequena"
   type: "sprite"
   file: "arte/construcoes/casa_pequena_a.png"
@@ -5288,6 +5524,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_pequena.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_posto"
   type: "sprite"
   file: "arte/construcoes/casa_posto.png"
@@ -5299,6 +5536,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_posto.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.casa_taverna"
   type: "sprite"
   file: "arte/construcoes/casa_taverna.png"
@@ -5310,6 +5548,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/casa_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.celeiro"
   type: "sprite"
   file: "arte/construcoes/celeiro.png"
@@ -5320,6 +5559,7 @@
   scale: 2
   source: "Blender (tools/blender/construcoes/celeiro.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.cerca_x"
   type: "sprite"
   file: "arte/objetos/cerca_x_a.png"
@@ -5333,6 +5573,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.cerca_y"
   type: "sprite"
   file: "arte/objetos/cerca_y_a.png"
@@ -5346,6 +5587,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.entulho"
   type: "sprite"
   file: "arte/interiores/estr_entulho_a.png"
@@ -5359,6 +5601,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.ervas"
   type: "sprite"
   file: "arte/moveis/ervas.png"
@@ -5369,6 +5612,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.espantalho"
   type: "sprite"
   file: "arte/objetos/espantalho.png"
@@ -5379,6 +5623,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.estaca"
   type: "sprite"
   file: "arte/objetos/estaca.png"
@@ -5389,6 +5634,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.feno"
   type: "sprite"
   file: "arte/objetos/feno_a.png"
@@ -5402,6 +5648,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.fibra"
   type: "sprite"
   file: "arte/interiores/estr_fibra_a.png"
@@ -5416,6 +5663,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.fn_banca"
   type: "sprite"
   file: "arte/objetos/fn_banca.png"
@@ -5426,6 +5674,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/objetos/fn_banca.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_bar"
   type: "sprite"
   file: "arte/construcoes/fn_bar_a.png"
@@ -5440,6 +5689,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_bar.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_caldeiraria"
   type: "sprite"
   file: "arte/construcoes/fn_caldeiraria_a.png"
@@ -5454,6 +5704,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_caldeiraria.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_cano"
   type: "sprite"
   file: "arte/objetos/fn_cano.png"
@@ -5464,6 +5715,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/objetos/fn_cano.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_casa_turno"
   type: "sprite"
   file: "arte/construcoes/fn_casa_turno_a.png"
@@ -5478,6 +5730,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_casa_turno.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_cortico"
   type: "sprite"
   file: "arte/construcoes/fn_cortico_a.png"
@@ -5492,6 +5745,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_cortico.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_escada_meio"
   type: "sprite"
   file: "arte/construcoes/fn_escada_meio.png"
@@ -5502,6 +5756,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.fn_poste_gas"
   type: "sprite"
   file: "arte/objetos/fn_poste_gas.png"
@@ -5513,6 +5768,7 @@
   scale: 2
   source: "Blender (tools/blender/caldris/objetos/fn_poste_gas.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "prop.forja"
   type: "sprite"
   file: "arte/objetos/forja.png"
@@ -5526,6 +5782,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.laje_simbolos"
   type: "sprite"
   file: "arte/interiores/estr_laje.png"
@@ -5536,6 +5793,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.lampiao"
   type: "sprite"
   file: "arte/objetos/lampiao.png"
@@ -5547,6 +5805,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.lapide"
   type: "sprite"
   file: "arte/objetos/lapide_a.png"
@@ -5560,6 +5819,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.lapide_b"
   type: "sprite"
   file: "arte/objetos/lapide_b.png"
@@ -5570,6 +5830,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.lareira"
   type: "sprite"
   file: "arte/moveis/lareira.png"
@@ -5583,6 +5844,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.luz_buraco"
   type: "sprite"
   file: "arte/interiores/estr_luz_buraco.png"
@@ -5596,6 +5858,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_luz.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.marco"
   type: "sprite"
   file: "arte/objetos/marco.png"
@@ -5606,6 +5869,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.mesa"
   type: "sprite"
   file: "arte/moveis/mesa_a.png"
@@ -5623,6 +5887,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.mesa_longa"
   type: "sprite"
   file: "arte/moveis/mesa_longa.png"
@@ -5636,6 +5901,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.mo"
   type: "sprite"
   file: "arte/moveis/mo.png"
@@ -5646,6 +5912,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/moveis.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto"
   type: "sprite"
   file: "arte/interiores/oficina_canto.png"
@@ -5656,6 +5923,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_canto.png"
@@ -5666,6 +5934,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto.png"
@@ -5676,6 +5945,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_frente_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_canto_frente.png"
@@ -5686,6 +5956,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_frente_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto_frente.png"
@@ -5696,6 +5967,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_frente_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_canto_frente.png"
@@ -5706,6 +5978,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_frente_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_canto_frente.png"
@@ -5716,6 +5989,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_frente_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_canto_frente.png"
@@ -5726,6 +6000,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_canto.png"
@@ -5736,6 +6011,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_canto.png"
@@ -5746,6 +6022,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_canto_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_canto.png"
@@ -5756,6 +6033,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_x_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_frente_x_a.png"
@@ -5769,6 +6047,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_x_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_x_a.png"
@@ -5782,6 +6061,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_x_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_frente_x_a.png"
@@ -5795,6 +6075,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_x_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_frente_x_a.png"
@@ -5808,6 +6089,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_x_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_frente_x_a.png"
@@ -5821,6 +6103,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_y_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_frente_y_a.png"
@@ -5834,6 +6117,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_y_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_y_a.png"
@@ -5847,6 +6131,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_y_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_frente_y_a.png"
@@ -5860,6 +6145,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_y_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_frente_y_a.png"
@@ -5873,6 +6159,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_frente_y_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_frente_y_a.png"
@@ -5886,6 +6173,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_ponta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_ponta.png"
@@ -5896,6 +6184,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_ponta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_ponta.png"
@@ -5906,6 +6195,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_ponta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_ponta.png"
@@ -5916,6 +6206,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_ponta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_ponta.png"
@@ -5926,6 +6217,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_ponta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_ponta.png"
@@ -5936,6 +6228,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela"
   type: "sprite"
   file: "arte/interiores/oficina_x_janela.png"
@@ -5946,6 +6239,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_janela.png"
@@ -5956,6 +6250,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_janela.png"
@@ -5966,6 +6261,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_janela.png"
@@ -5976,6 +6272,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_janela.png"
@@ -5986,6 +6283,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_janela_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_janela.png"
@@ -5996,6 +6294,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa"
   type: "sprite"
   file: "arte/interiores/oficina_x_lisa_a.png"
@@ -6010,6 +6309,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_lisa_a.png"
@@ -6024,6 +6324,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_lisa_a.png"
@@ -6038,6 +6339,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_lisa_a.png"
@@ -6052,6 +6354,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_lisa_a.png"
@@ -6066,6 +6369,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_lisa_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_lisa_a.png"
@@ -6080,6 +6384,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta"
   type: "sprite"
   file: "arte/interiores/oficina_x_porta.png"
@@ -6090,6 +6395,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_porta.png"
@@ -6100,6 +6406,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_porta.png"
@@ -6110,6 +6417,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_porta.png"
@@ -6120,6 +6428,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_porta.png"
@@ -6130,6 +6439,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_porta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_porta.png"
@@ -6140,6 +6450,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira"
   type: "sprite"
   file: "arte/interiores/oficina_x_prateleira.png"
@@ -6150,6 +6461,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_x_prateleira.png"
@@ -6160,6 +6472,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_prateleira.png"
@@ -6170,6 +6483,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_x_prateleira.png"
@@ -6180,6 +6494,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_x_prateleira.png"
@@ -6190,6 +6505,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_x_prateleira_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_x_prateleira.png"
@@ -6200,6 +6516,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela"
   type: "sprite"
   file: "arte/interiores/oficina_y_janela.png"
@@ -6210,6 +6527,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_janela.png"
@@ -6220,6 +6538,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_janela.png"
@@ -6230,6 +6549,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_janela.png"
@@ -6240,6 +6560,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_janela.png"
@@ -6250,6 +6571,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_janela_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_janela.png"
@@ -6260,6 +6582,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa"
   type: "sprite"
   file: "arte/interiores/oficina_y_lisa_a.png"
@@ -6274,6 +6597,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_lisa_a.png"
@@ -6288,6 +6612,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_lisa_a.png"
@@ -6302,6 +6627,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_lisa_a.png"
@@ -6316,6 +6642,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_lisa_a.png"
@@ -6330,6 +6657,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_lisa_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_lisa_a.png"
@@ -6344,6 +6672,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta"
   type: "sprite"
   file: "arte/interiores/oficina_y_porta.png"
@@ -6354,6 +6683,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_porta.png"
@@ -6364,6 +6694,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_porta.png"
@@ -6374,6 +6705,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_porta.png"
@@ -6384,6 +6716,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_porta.png"
@@ -6394,6 +6727,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_porta_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_porta.png"
@@ -6404,6 +6738,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira"
   type: "sprite"
   file: "arte/interiores/oficina_y_prateleira.png"
@@ -6414,6 +6749,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira_brasa"
   type: "sprite"
   file: "arte/interiores/brasa_y_prateleira.png"
@@ -6424,6 +6760,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_prateleira.png"
@@ -6434,6 +6771,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira_moinho"
   type: "sprite"
   file: "arte/interiores/moinho_y_prateleira.png"
@@ -6444,6 +6782,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira_oficina"
   type: "sprite"
   file: "arte/interiores/oficina_y_prateleira.png"
@@ -6454,6 +6793,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.parede_y_prateleira_taverna"
   type: "sprite"
   file: "arte/interiores/taverna_y_prateleira.png"
@@ -6464,6 +6804,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.pedras"
   type: "sprite"
   file: "arte/decoracao/pedras_a.png"
@@ -6477,6 +6818,7 @@
   scale: 2
   source: "Blender (tools/blender/decoracao/pedras.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "prop.placa"
   type: "sprite"
   file: "arte/objetos/placa.png"
@@ -6487,6 +6829,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.poco"
   type: "sprite"
   file: "arte/objetos/poco.png"
@@ -6497,6 +6840,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.sacos"
   type: "sprite"
   file: "arte/objetos/sacos.png"
@@ -6507,6 +6851,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.tenda"
   type: "sprite"
   file: "arte/objetos/tenda.png"
@@ -6517,6 +6862,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.terra_remexida"
   type: "sprite"
   file: "arte/objetos/terra_remexida.png"
@@ -6527,6 +6873,7 @@
   scale: 2
   source: "Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador"
   license: "proprio"
+  set: "comum"
 - id: "prop.toco"
   type: "sprite"
   file: "arte/natureza/toco_carvalho.png"
@@ -6537,6 +6884,7 @@
   scale: 2
   source: "Blender (tools/blender/natureza/toco.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.agua"
   type: "tile"
   file: "arte/chao/agua.png"
@@ -6544,6 +6892,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.agua_rasa"
   type: "tile"
   file: "arte/chao/agua_rasa.png"
@@ -6551,6 +6900,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.escoria"
   type: "tile"
   file: "arte/chao/escoria.png"
@@ -6558,6 +6908,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.grama"
   type: "tile"
   file: "arte/chao/grama.png"
@@ -6565,6 +6916,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.laje_caldris"
   type: "tile"
   file: "arte/chao/laje_caldris.png"
@@ -6572,6 +6924,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "tile.lajota"
   type: "tile"
   file: "arte/chao/lajota.png"
@@ -6579,6 +6932,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.paralelepipedo"
   type: "tile"
   file: "arte/chao/paralelepipedo.png"
@@ -6586,6 +6940,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "caldris"
 - id: "tile.pedra"
   type: "tile"
   file: "arte/chao/pedra.png"
@@ -6593,6 +6948,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.pedra.estrutura"
   type: "tile"
   file: "arte/interiores/estr_chao.png"
@@ -6600,6 +6956,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/estrutura_chao.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_lajota"
   type: "tile"
   file: "arte/chao/piso_lajota.png"
@@ -6607,6 +6964,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_pedra"
   type: "tile"
   file: "arte/chao/piso_pedra.png"
@@ -6614,6 +6972,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_tabua"
   type: "tile"
   file: "arte/chao/piso_tabua.png"
@@ -6621,6 +6980,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_tabua_clara"
   type: "tile"
   file: "arte/chao/piso_tabua_clara.png"
@@ -6628,6 +6988,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_terra_batida"
   type: "tile"
   file: "arte/chao/piso_terra_batida.png"
@@ -6635,6 +6996,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.piso_tijolo"
   type: "tile"
   file: "arte/chao/piso_tijolo.png"
@@ -6642,6 +7004,7 @@
   scale: 2
   source: "Blender (tools/blender/interiores/pisos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.plantio"
   type: "tile"
   file: "arte/chao/plantio.png"
@@ -6649,6 +7012,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.tabuas"
   type: "tile"
   file: "arte/chao/tabuas.png"
@@ -6656,6 +7020,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.terra"
   type: "tile"
   file: "arte/chao/terra.png"
@@ -6663,6 +7028,7 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
 - id: "tile.tijolo"
   type: "tile"
   file: "arte/chao/tijolo.png"
@@ -6670,3 +7036,4 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+  set: "ferrugem"
