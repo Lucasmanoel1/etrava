@@ -111,6 +111,7 @@ public final class Simulation {
         story.setEconomy(economy);
         story.setCombat(combat);
         story.setViagem(viagem);
+        story.setAgendas(agendas);
     }
 
     public static Simulation newGame(ContentDb content, long seed, String areaId) {
@@ -265,7 +266,8 @@ public final class Simulation {
         skipped |= acoes.startPending(events);
         skipped |= viagem.iniciarPendente(events);
         // durante uma conversa com o jogador, ou com o comércio aberto, o mundo fica parado (RF-105, RF-324)
-        if (!skipped && world.dialogue == null && world.trade == null) { // um salto de tempo já consumiu este passo
+        // a cena de grupo (F4-06) não para o mundo: o tempo corre e quem manda é o relógio da cena
+        if (!skipped && !world.conversaParaMundo() && world.trade == null) { // um salto de tempo já consumiu este passo
             if (!combat.playerTick(events)) movePlayer(events); // esquivando, o combate já moveu o personagem
             for (ActorState npc : world.npcs.values()) {
                 if (!npc.path.isEmpty() && troca.area().id().equals(npc.areaId)) {
@@ -291,9 +293,10 @@ public final class Simulation {
             acoes.approachContainer(events);
             acoes.approachStrike(events);
             troca.takeExit(events);
-            if (world.dialogue == null && world.trade == null) {
+            if (!world.conversaParaMundo() && world.trade == null) {
                 avanco.advanceTo(world.clock.tick() + 1, false);
-                story.tickAmbient(events);
+                if (world.dialogue == null) story.tickAmbient(events);
+                else story.tickCena(events);
             }
         }
         events.addAll(buffered);

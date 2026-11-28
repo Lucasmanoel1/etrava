@@ -98,6 +98,10 @@ public final class LeituraDeRegras {
             case Effect.Encounter x -> "inicia o encontro \"" + x.id() + "\"";
             case Effect.NpcSchedule x -> quem(x.npc(), db) + " passa a seguir a agenda \"" + x.set() + "\"";
             case Effect.Party x -> quem(x.npc(), db) + (x.add() ? " entra no grupo do jogador" : " sai do grupo do jogador");
+            case Effect.IrPara x -> quem(x.npc(), db) + " anda até o ponto \"" + x.ponto() + "\"";
+            case Effect.Olhar x -> quem(x.npc(), db) + " olha para \"" + x.alvo() + "\"";
+            case Effect.Esperar x -> "a cena espera " + num(x.segundos()) + " s";
+            case Effect.Scene x -> "começa a cena \"" + x.id() + "\" em " + x.at();
             case Effect.Travel x -> {
                 var r = db.routes().get(x.route());
                 yield "o jogador viaja pela rota \"" + (r != null && r.name() != null ? r.name() : x.route()) + "\""

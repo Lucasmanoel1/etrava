@@ -1,0 +1,53 @@
+# F4-06: cena de PROVA (4 falantes, texto provisório). O F6 escreve a assembleia de verdade.
+# Sem o jogador a cena roda inteira pelo ramo padrão (goto de cada nó); com ele, a escolha `interrupt`
+# corta a cena e leva ao outro ramo. Passado o prazo sem escolher, a cena segue sozinha pelo `goto` do nó.
+id: prova_assembleia
+start:
+  - goto: abre
+nodes:
+  abre:
+    speaker: fn_oradora
+    text: "Quietos. A cota subiu de novo."
+    stage:
+      - irPara: {npc: fn_oradora, ponto: caldeiraria}
+      - olhar: {npc: fn_capataz, alvo: fn_oradora}
+    wait: 3
+    goto: capataz
+  capataz:
+    speaker: fn_capataz
+    text: "Subiu porque a caldeira pede. Não sou eu que escrevo."
+    stage:
+      - olhar: {npc: fn_operario, alvo: fn_capataz}
+    wait: 3
+    goto: pausa
+  pausa:
+    speaker: fn_operario
+    pause: 2
+    goto: operario
+  operario:
+    speaker: fn_operario
+    text: "E o turno que não fecha, quem paga?"
+    stage:
+      - olhar: {npc: fn_fiscal, alvo: fn_operario}
+      - esperar: 1
+    wait: 2
+    goto: fiscal
+  fiscal:
+    speaker: fn_fiscal
+    text: "A companhia anota quem falta. Só isso."
+    deadline: 6
+    goto: fecha
+    choices:
+      - text: "Esperem. Ninguém aqui falou do que importa."
+        interrupt: true
+        goto: interrompida
+  fecha:
+    speaker: fn_oradora
+    text: "Então está dito. Voltem aos postos."
+    effects: [{setFlag: prova_assembleia_seguiu}]
+    wait: 2
+  interrompida:
+    speaker: fn_capataz
+    text: "Quem é você para pedir silêncio?"
+    effects: [{setFlag: prova_assembleia_interrompida}]
+    wait: 2

@@ -306,6 +306,7 @@ final class NarrativeValidator {
             }
             effects(file, where, node.effects(), "dialogo:" + d.id());
             effects(file, where, node.onLeave(), "dialogo:" + d.id());
+            effects(file, where, node.stage(), "dialogo:" + d.id());
             for (DialogueDef.Start b : node.branch()) condition(file, where, b.when());
             for (DialogueDef.Choice c : node.choices()) {
                 condition(file, where, c.when());
@@ -480,6 +481,18 @@ final class NarrativeValidator {
                 case Effect.StartTrade t -> {
                     if (!db.merchants().containsKey(t.id()))
                         errors.add(file + ": " + where + ": comerciante inexistente '" + t.id() + "'");
+                }
+                case Effect.Scene sc -> {
+                    if (!db.dialogues().containsKey(sc.id()))
+                        errors.add(file + ": " + where + ": scene: diálogo inexistente '" + sc.id() + "'");
+                    if (db.area(sc.at()) == null)
+                        errors.add(file + ": " + where + ": scene: área inexistente '" + sc.at() + "'");
+                }
+                case Effect.IrPara ip -> {
+                    if (!ip.npc().equals("npc")) npc(file, where, ip.npc());
+                }
+                case Effect.Olhar ol -> {
+                    if (!ol.npc().equals("npc")) npc(file, where, ol.npc());
                 }
                 case Effect.Encounter en -> {
                     if (!db.encounters().containsKey(en.id()))
