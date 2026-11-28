@@ -384,6 +384,14 @@ public final class SaveGame {
         ObjectNode grupos = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode(); // F4-01
         w.grupos.forEach((id, v) -> { if (!v.equals(w.gruposInicio.get(id))) grupos.put(id, v); });
         if (!grupos.isEmpty()) root.set("grupos", grupos); // só o que saiu do start: sem grupo mexido, o save fica como era
+        if (w.turnoConferido > 0 || !w.turno.isEmpty() || !w.dividas.isEmpty()) { // F4-02: só se o turno agiu
+            ObjectNode t = root.putObject("turno");
+            t.put("conferido", w.turnoConferido);
+            ObjectNode faltas = t.putObject("faltas");
+            w.turno.forEach(faltas::put);
+            ObjectNode dv = t.putObject("dividas");
+            w.dividas.forEach(dv::put);
+        }
         if (!w.party.isEmpty()) { // R4-02: sem grupo, o save fica como era
             ArrayNode party = root.putArray("party");
             w.party.forEach(party::add);
@@ -588,6 +596,10 @@ public final class SaveGame {
                     journey.path("hoursDone").asDouble(), text(journey, "mode"));
         }
         root.path("grupos").properties().forEach(e -> w.grupos.put(e.getKey(), e.getValue().asInt())); // F4-01: ausente = o start
+        JsonNode turno = root.path("turno"); // F4-02: ausente = sem faltas nem dívidas
+        w.turnoConferido = turno.path("conferido").asInt();
+        turno.path("faltas").properties().forEach(e -> w.turno.put(e.getKey(), e.getValue().asInt()));
+        turno.path("dividas").properties().forEach(e -> w.dividas.put(e.getKey(), e.getValue().asInt()));
         for (JsonNode n : root.path("party")) w.party.add(n.asText()); // R4-02: ausente = grupo vazio
         root.path("allies").properties().forEach(e -> w.allies.put(e.getKey(),
                 new World.AllyState(e.getValue().path("vida").asDouble(), e.getValue().path("estado").asText(World.DE_PE))));

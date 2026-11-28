@@ -570,6 +570,9 @@ public final class Economy {
         double fraction = Math.max(0, Math.min(1, hoursWorked / job.hours()));
         double skillBonus = job.paySkill() == null ? 0 : skill(job.paySkill()) / 100 * PAY_SKILL_BONUS;
         int pay = (int) Math.round(job.pay() * fraction * (1 + skillBonus) * (hungry ? 0.5 : 1));
+        Turno turnos = new Turno(content, world, story); // F4-02: o turno tem cota e multa
+        etrava.sim.content.ShiftDef turno = turnos.doTrabalho(job.id());
+        if (turno != null) pay = turnos.terminar(turno, hoursWorked, skill("oficio"), skill("vigor"), pay, events);
         world.somar(pay);
         world.jobDay.put(job.id(), world.clock.day());
         for (Map.Entry<String, Double> t : job.trainMap().entrySet()) train(t.getKey(), t.getValue() * hoursWorked);

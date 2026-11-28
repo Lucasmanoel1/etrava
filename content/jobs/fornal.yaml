@@ -1,0 +1,10 @@
+# O turno do operário de Fornal (F4-02, prova; o F4-09 refaz o texto e o lugar). Regras em shifts.yaml.
+- id: turno_caldeiraria
+  name: Turno na caldeiraria
+  giver: ferreiro
+  at: fornal_oficina/porta
+  from: "06:00"
+  to: "06:30"
+  hours: 6
+  pay: 6
+  train: {oficio: 0.5, vigor: 0.5}
