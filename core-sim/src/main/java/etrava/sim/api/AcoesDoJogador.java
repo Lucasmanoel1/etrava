@@ -128,7 +128,16 @@ final class AcoesDoJogador {
                 events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
                 return true;
             }
+            case Command.PayRent p -> {
+                String motivo = new etrava.sim.economy.Aluguel(content, world, story).pagar(p.rentId());
+                if (motivo != null) events.add(new SimEvent.Refused(motivo));
+            }
             case Command.Sleep s -> {
+                String recusa = new etrava.sim.economy.Aluguel(content, world, story).recusaDeSono(); // F4-03
+                if (recusa != null) {
+                    events.add(new SimEvent.Refused(recusa));
+                    return false;
+                }
                 long from = world.clock.tick(), day = world.clock.ticksPerDay();
                 long wake = day * SLEEP_UNTIL_HOUR / 24;
                 long delta = Math.floorMod(wake - from % day, day);

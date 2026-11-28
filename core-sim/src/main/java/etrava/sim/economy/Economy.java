@@ -92,7 +92,7 @@ public final class Economy {
             world.merchants.put(m.id(), s);
         }
         for (ContainerDef c : content.containers().values()) {
-            if (world.containers.containsKey(c.id())) continue;
+            if (world.containers.containsKey(c.id()) || Aluguel.deOutraOrigem(content, world, c.id())) continue; // F4-03
             world.containers.put(c.id(), fill(c));
             world.containerRestock.put(c.id(), world.clock.day());
         }

@@ -92,6 +92,7 @@ public final class ContentDb {
     private final Map<String, CurrencyDef> currencies = new LinkedHashMap<>();
     private final Map<String, GroupDef> groups = new LinkedHashMap<>();
     private final Map<String, ShiftDef> shifts = new LinkedHashMap<>();
+    private final Map<String, RentDef> rents = new LinkedHashMap<>();
     private final Map<String, LocationDef> locations = new LinkedHashMap<>();
     private final Map<String, RouteDef> routes = new LinkedHashMap<>();
     private final Map<String, DangerDef> dangers = new LinkedHashMap<>();
@@ -244,6 +245,7 @@ public final class ContentDb {
     /** Regiões, lugares, rotas, perigos e números da viagem (content/world/). Arquivo ausente = lista vazia. */
     private void loadMap(Path contentDir) {
         list(contentDir, "world/currencies", new TypeReference<List<CurrencyDef>>() {}, CurrencyDef::id, currencies, "moeda");
+        list(contentDir, "rents", new TypeReference<List<RentDef>>() {}, RentDef::id, rents, "aluguel");
         list(contentDir, "world/groups", new TypeReference<List<GroupDef>>() {}, GroupDef::id, groups, "grupo");
         list(contentDir, "world/regions", new TypeReference<List<RegionDef>>() {}, RegionDef::id, regions, "região");
         list(contentDir, "world/locations", new TypeReference<List<LocationDef>>() {}, LocationDef::id, locations,
@@ -436,6 +438,8 @@ public final class ContentDb {
     /** Regiões do mundo (content/world/regions). */
     public Map<String, RegionDef> regions() { return regions; }
 
+    /** Aluguéis (content/rents.yaml, F4-03). */
+    public Map<String, RentDef> rents() { return rents; }
     /** Grupos com reputação guardada (content/world/groups, F4-01). */
     public Map<String, GroupDef> groups() { return groups; }
     /** Moedas do mundo (content/world/currencies). */

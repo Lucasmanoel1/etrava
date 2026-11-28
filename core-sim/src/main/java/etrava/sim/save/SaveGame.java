@@ -392,6 +392,12 @@ public final class SaveGame {
             ObjectNode dv = t.putObject("dividas");
             w.dividas.forEach(dv::put);
         }
+        ObjectNode alugueis = com.fasterxml.jackson.databind.node.JsonNodeFactory.instance.objectNode(); // F4-03
+        w.aluguel.forEach((id, e) -> {
+            if (e.pagoAte != w.aluguelInicio.getOrDefault(id, e.pagoAte) || e.avisos != 0)
+                alugueis.putObject(id).put("pagoAte", e.pagoAte).put("avisos", e.avisos);
+        });
+        if (!alugueis.isEmpty()) root.set("aluguel", alugueis); // só o que saiu do padrão: sem mexida, o save fica como era
         if (!w.party.isEmpty()) { // R4-02: sem grupo, o save fica como era
             ArrayNode party = root.putArray("party");
             w.party.forEach(party::add);
@@ -604,6 +610,8 @@ public final class SaveGame {
         w.turnoConferido = turno.path("conferido").asInt();
         turno.path("faltas").properties().forEach(e -> w.turno.put(e.getKey(), e.getValue().asInt()));
         turno.path("dividas").properties().forEach(e -> w.dividas.put(e.getKey(), e.getValue().asInt()));
+        root.path("aluguel").properties().forEach(e -> w.aluguel.put(e.getKey(), // F4-03: ausente = o padrão
+                new etrava.sim.economy.Aluguel.Estado(e.getValue().path("pagoAte").asInt(), e.getValue().path("avisos").asInt())));
         for (JsonNode n : root.path("party")) w.party.add(n.asText()); // R4-02: ausente = grupo vazio
         root.path("allies").properties().forEach(e -> w.allies.put(e.getKey(),
                 new World.AllyState(e.getValue().path("vida").asDouble(), e.getValue().path("estado").asText(World.DE_PE))));

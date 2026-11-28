@@ -97,6 +97,7 @@ public final class Simulation {
         this.content = content;
         this.world = world;
         for (etrava.sim.content.GroupDef g : content.groups().values()) { world.gruposInicio.put(g.id(), g.start()); world.grupos.putIfAbsent(g.id(), g.start()); } // F4-01: save sem o campo = o start
+        etrava.sim.economy.Aluguel.iniciar(content, world); // F4-03: só os aluguéis da origem
         this.story = new Story(content, world, this::schedule);
         this.arcs = new Arcs(content, world, story);
         this.economy = new Economy(content, world, story);
