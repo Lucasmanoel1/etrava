@@ -19,6 +19,9 @@ manifesto:
   # 0.2 (R5-14c): o rio do vau; a água fica por baixo de tudo (a margem de grama e de terra a come)
   - {id: tile.agua, folhas: [agua], prioridade: -1}
   - {id: tile.agua_rasa, folhas: [agua_rasa], prioridade: 0}
+  # 0.3 (F2-04): o chao do Fundo de Fornal; laje > paralelepipedo > terra
+  - {id: tile.paralelepipedo, folhas: [paralelepipedo], prioridade: 9}
+  - {id: tile.laje_caldris, folhas: [laje_caldris], prioridade: 10}
 terrenos:
   - {nome: grama, rampa: grama, textura: grama.png, escala: 0.75, escala2: 0.125, peso2: 0.16, k: 1.35}
   - {nome: terra, rampa: terra, textura: terra.png, escala: 0.625, escala2: 0.125, peso2: 0.18, k: 1.15}
@@ -34,3 +37,6 @@ terrenos:
   # 0.2 (R5-14c) — o vau: rio fundo (escuro, quase parado) e passagem rasa (clara, com cascalho); procedurais.py
   - {nome: agua, rampa: agua, textura: agua.png, escala: 0.25, escala2: 0.125, peso2: 0.0, k: 1.0, pontilhar: false}
   - {nome: agua_rasa, rampa: agua, textura: agua_rasa.png, escala: 0.375, escala2: 0.125, peso2: 0.0, k: 1.0, pontilhar: false}
+  # 0.3 (F2-04) — Fornal, o Fundo: paralelepipedo molhado (rua) e laje grande (calcada junto das portas)
+  - {nome: paralelepipedo, rampa: ferro_pintado, textura: paralelepipedo.png, escala: 0.5, escala2: 0.125, peso2: 0.0, k: 1.3, pontilhar: false}
+  - {nome: laje_caldris, rampa: tijolo_caldris, textura: lajota.png, escala: 0.125, escala2: 0.125, peso2: 0.0, k: 1.2, pontilhar: false}

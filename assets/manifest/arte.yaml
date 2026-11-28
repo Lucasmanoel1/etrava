@@ -6075,10 +6075,24 @@
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
+- id: "tile.laje_caldris"
+  type: "tile"
+  file: "arte/chao/laje_caldris.png"
+  priority: 10
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
 - id: "tile.lajota"
   type: "tile"
   file: "arte/chao/lajota.png"
   priority: 4
+  scale: 2
+  source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
+  license: "proprio"
+- id: "tile.paralelepipedo"
+  type: "tile"
+  file: "arte/chao/paralelepipedo.png"
+  priority: 9
   scale: 2
   source: "Blender (tools/blender/chao/terrenos.yaml) + pixelizador"
   license: "proprio"
