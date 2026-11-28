@@ -1,12 +1,30 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-27
+Última atualização: 2026-11-28
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). **F1 — Origens no motor: na parada** (2026-11-27, D-175). Próximo: F2 — a fatia de Fornal (portão visual), só quando o diretor mandar continuar.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). **F2 — a fatia de Fornal: na parada, portão visual FT-10** (2026-11-28, D-177). Próximo: F3 — multidão e atlas, só depois do ok visual.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F2 (a fatia de Fornal) — portão visual
+**Feito (F2-01 a F2-07):**
+- **Cores de Caldris** (14, teto 22): `tijolo_caldris`, `ferro_pintado`, `luz_gas`, `vapor`; `STYLE.md` §13; 3 texturas (90 créditos; 0.3: 210 de 900).
+- **Kit próprio** `tools/blender/caldris/` (tipo `predio_caldris`): cortiço de 4 andares, sobrado de turno, caldeiraria com chaminé de 18 m e boca de caldeira em gás, o bar com vitrine, a escada ao Meio; poste de gás, cano, banca. Nada de Brasa-Velha nem Pedra-Mansa mudou.
+- **Chão:** `tile.paralelepipedo` e `tile.laje_caldris`.
+- **Gente:** o operário (sprite do jogador da origem Fornal), a colega, o supervisor e a ambulante. Roupa escura, ficha de latão no peito.
+- **Mapa** `fornal_fundo` (54 × 36), ligado à oficina provisória pela porta do sobrado do meio. O vapor das chaminés de Fornal sai branco-frio.
+
+**Testes:** `validateContent` 0 aviso. `gradlew verificar` **incompleto**: o sistema matou por memória baixa depois da fumaça (3 sementes: 18 áreas, 0 falha, 0 ERROR); VT-01, VT-03 (grade nova `fundo_rua`), AT-16 e o bench em Fornal não rodaram.
+
+**Como ver:**
+- Capturas: `docs/capturas/f2/` — `lado_a_lado.png` (vila × Brasa-Velha × Fornal, dia e noite), `rua_*`, `fundo_longe_*`, `caldeiraria_*`, `bar_noite`, `pessoas_*`, `operario_jogador*`. Regerar: `gradlew :game-client:captures -Proteiro=f2_fatia -Psaida=docs/capturas/f2`.
+- No IntelliJ: `gradlew run --args="--debug"`, F1 → `origem fornal`, sair pela porta da oficina.
+
+**Problemas conhecidos:** a rua do Fundo tem muito chão vazio no quadro e o lado sul é parapeito aberto (D-177); a laje repete uma mancha; o operário não mostra arma/ferramenta na mão (sem camadas próprias); na cena `operario_jogador*` ele aparece na porta da oficina, atrás da parede transparente.
+
+**A aprovar:** FT-10, o portão visual de Caldris (`lado_a_lado.png` primeiro); D-177. **Falta rodar:** `gradlew verificar` com a máquina livre.
 
 ## Parada do F1 (origens no motor)
 **Feito (F1-01 a F1-07):**

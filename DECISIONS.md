@@ -1418,3 +1418,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-11-28
 - **Decisão:** o diretor respondeu "continua" à parada do F1: F1 e D-175 aprovados (câmbio de volta a 80 %, aprendiz como morador comum, Fornal `available: false`). Cartões do F2 em `docs/expansao/v0.3/F2.md`: pasta própria `tools/blender/caldris/` com tipo `predio_caldris` (não estende o `predio` de Brasa-Velha, para não arriscar a arte aprovada); 5 construções, 3 objetos de rua, 2 terrenos, 4 pessoas (o operário é o sprite do jogador da origem); área `fornal_fundo` ligada à `fornal_oficina`. Nomes de NPC ficam para o F6 (IDs por papel). Teto de 90 créditos no F2.
 - **Alternativa descartada:** acrescentar andares ao `predio.py` de Brasa-Velha — mexe no construtor de arte já aprovada.
+
+## D-177 — Junção do F2: a fatia de Fornal na parada (portão visual)
+- **Data:** 2026-11-28
+- **Decisão:** F2 na parada. (1) O lado sul da rua do Fundo fica **baixo** (parapeito com caixotes, bancas e postes, o Fundo descendo): um prédio de 10 m ao sul cobre ~15 m de chão na tela e a rua sumia; a densidade vertical fica no lado norte e no fundo da rua. (2) O vapor das construções `fn_*` sai branco-frio (`vapor`), pela lista própria no `Ambiente`. (3) A origem que não usa `personagem.aprendiz` desenha a própria folha, sem as roupas e camadas de mão do `config/jogador.yaml` (eram do aprendiz e apagavam o operário); camadas do operário ficam para quando a origem for jogável (F4/F5). (4) A laje e o paralelepípedo aceitos como estão (o paralelepípedo com `k` 1,25). Dreamina no F2: 90 créditos (0.3: 210 de 900).
+- **Alternativa descartada:** fachadas dos dois lados com a oclusão cuidando (testada: o jogador ficava sempre atrás de uma parede transparente).

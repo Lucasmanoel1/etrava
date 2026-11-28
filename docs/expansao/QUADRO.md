@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-11-27. **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177, portão visual FT-10). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -204,8 +204,8 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F1-07 | Junção e parada | feito | orquestrador | `verificar` verde 11 min 53 s; crônicas: só `hash:`; saves do esquema 8 ok; D-175 |
 | F2-01 | Rampas e o STYLE de Caldris | feito | etrava-arte | 14 cores (teto 22); 90 créditos (0.3: 210 de 900) |
 | F2-02 | Kit de Caldris e dois prédios | feito | etrava-arte | cortiço 4 andares, casa de turno 3; tocou `ValidaConstrucoes` (tipo novo); luzes de janela faltaram → F2-03 |
-| F2-03 | Caldeiraria, bar, escada, objetos de rua | em andamento | etrava-arte | |
+| F2-03 | Caldeiraria, bar, escada, objetos de rua | feito | etrava-arte | luzes de gás de todos os props; vapor pelos pontos `fumaca*` da folha |
 | F2-04 | O chão do Fundo | feito | etrava-arte | voltou 1× (verde liso, laje roxa); laje ainda repete mancha: julgar no jogo (F2-07) |
-| F2-05 | Quatro pessoas de Fornal | em andamento | etrava-arte | |
+| F2-05 | Quatro pessoas de Fornal | feito | etrava-arte | voltou 1× (claro demais); operário sem camadas de mão por enquanto |
 | F2-06 | Mapa: um quarteirão do Fundo | feito | etrava-mapa | 54 × 36; porta da oficina na casa de turno do meio; terreno provisório `pedra`/`lajota` (trocar no F2-07); `caldris.yaml` e `pendentes.yaml` provisórios (vale a versão da arte na junção); fumaça só sementes 1–2 |
-| F2-07 | Capturas e parada | livre | orquestrador | |
+| F2-07 | Capturas e parada | feito em parte | orquestrador | 23 cenas; vapor branco-frio; lado sul baixo (fachada de 10 m cobria a rua); `verificar` morto por memória depois da fumaça (3 sementes ok): VT-01/VT-03/AT-16 e bench pendentes |
