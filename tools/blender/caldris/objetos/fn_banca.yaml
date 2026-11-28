@@ -1,0 +1,11 @@
+# F2-03: A banca de rua do Fundo (lata, pão, fumo). Pegada 2 × 1 m, altura 2 m.
+# Formas em caldris/objetos.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_banca
+quadro: [220, 200]
+ancora: [110, 150]
+manifesto:
+  - {id: prop.fn_banca, folhas: [fn_banca]}
+elementos:
+  - {nome: fn_banca, forma: banca_rua}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -1,0 +1,39 @@
+# A caldeiraria do Fundo de Fornal (F2-03): casa de caldeiras de fachada de fábrica, portão de ferro
+# gradeado com a boca da caldeira acesa atrás (luz_gas: amarelo-esverdeado, nunca laranja), chaminé de
+# tijolo de 18 m com cintas de ferro e tubos de escape de vapor no telhado.
+# Pegada 12 × 8 m, altura 10 m (content/props/caldris.yaml); a chaminé sobe a 18 m dentro da pegada.
+# O corpo deixa 0,2 m de folga ao sul e 0,4 m a leste (portão, cornija). Campos: caldris/predio_caldris.py.
+#   a: telhado de chapa; chaminé a oeste; portão à esquerda do meio
+#   b: telhado de lousa, mais fuligem; chaminé a leste; portão um pouco à direita
+tipo: predio_caldris
+id: fn_caldeiraria
+manifesto: {id: prop.fn_caldeiraria}
+quadro: [1000, 900]
+ancora: [400, 720]
+largura: 12.0
+profundidade: 8.0
+altura: 10.0
+andares: 2
+sem_porta: true   # o portão gradeado (pos 5,6 m na variante a, 5,9 na b) não é porta de gente: VT-07 não confere
+corpo: [11.6, 7.8, -0.2, -0.1]
+janela: [1.0, 2.5]
+variantes:
+  - nome: a
+    semente: 81
+    cobertura: chapa
+    fuligem: 0.7
+    portao: {pos: 5.6, largura: 3.2, altura: 3.7}
+    janelas: {S: [1.1, 2.5, 3.9, 8.1, 9.6, 10.6], E: [1.6, 3.9, 6.2]}
+    acesas: 3
+    respiros: [{x: 1.0, y: 0.6, acima: 1.9}, {x: 3.0, y: 0.6, acima: 1.4}]
+    chamine_alta: {x: -4.1, y: -2.5, altura: 18.0, base: 0.9, topo: 0.58, cintas: [11.6, 14.6, 17.2]}
+  - nome: b
+    semente: 82
+    cobertura: lousa
+    fuligem: 0.85
+    portao: {pos: 5.9, largura: 3.2, altura: 3.7}
+    janelas: {S: [0.9, 2.3, 3.7, 8.4, 9.8, 10.8], E: [1.6, 3.9, 6.2]}
+    acesas: 3
+    respiros: [{x: -2.0, y: 0.4, acima: 1.7}]
+    chamine_alta: {x: 3.8, y: -2.4, altura: 18.0, base: 0.95, topo: 0.6, cintas: [12.0, 14.8, 17.2]}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

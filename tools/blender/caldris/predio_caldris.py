@@ -30,6 +30,13 @@ Campos da ficha (além de largura, profundidade, quadro, âncora e variantes):
   cano           {face, pos}: cano de vapor rente à parede, com válvula de latão
   chamine        {x, y, acima}: chaminé de tijolo (vira ponto de fumaça)
   caixa_dagua    {x, y}: caixa d'água de ferro no telhado, sobre pés
+Campos do F2-03 (pecas_caldris.py; só acréscimos):
+  vitrine        {pos, largura, z, altura}: vitrine iluminada no térreo da face S
+  placa          {pos, largura, z, altura}: placa de ferro com um caneco de latão (sem letra legível)
+  portao         {pos, largura, altura}: portão gradeado na face S com a boca da caldeira acesa (luz_gas)
+  chamine_alta   {x, y, altura, base, topo, cintas}: chaminé de tijolo cônica, cintas de ferro (fumaça)
+  respiros       [{x, y, acima}]: tubos de escape de vapor no telhado (pontos de fumaça)
+  forma          "escadaria": outra peça, a escadaria junto ao muro de arrimo (escadaria_caldris.py)
 """
 import math
 import random
@@ -40,6 +47,7 @@ from mathutils import Vector
 from construcoes.casa import _bm_caixa, _diagonal, _objeto_de
 from ferrugem_cidade.predio import _caixa_local, _poligono_local, _recozidos, _sistema
 from nucleo import geo, materiais
+from caldris import pecas_caldris
 
 BASE = 0.32          # altura da base de laje (m)
 PLAT_ESP = 0.28      # espessura da platibanda (m)
@@ -71,6 +79,9 @@ def _materiais(p):
     else:
         m["teto"] = materiais.material("cald_chapa", "chapa", k=0.3, textura="chapa.png", escala=0.24, oa=0.9,
                                        tons=[0, 3])
+    m["boca"] = materiais.material("cald_boca", "luz_gas", k=0.1, emissivo=True, contorno=False, linhas=False,
+                                   rampa_brilho="luz_gas")
+    m["vazio"] = materiais.material("cald_vazio", "quase_preto", k=0.0, oa=0.0, linhas=False, contorno=False)
     m["latao"] = materiais.material("cald_latao", "latao", k=0.2, oa=0.5)
     m["linho"] = materiais.material("cald_linho", "linho", k=0.2, oa=0.8, luz_min=0.15)
     m["pano"] = materiais.material("cald_pano", "tecido_cinza", k=0.2, oa=0.8, luz_min=0.1)
@@ -285,6 +296,9 @@ def _cano(a, P, alto, nivel, nand, M):
 
 def construir(p):
     """Monta o prédio e devolve os pontos em metros do jogo: {"luzN": [x, y, z], "fumacaN": …}."""
+    if p.get("forma") == "escadaria":
+        from caldris import escadaria_caldris
+        return escadaria_caldris.construir(p)
     rng = random.Random(p.get("semente", 3))
     w, d = p["largura"], p["profundidade"]
     corpo = p.get("corpo", [w, d, 0.0, 0.0])
@@ -367,6 +381,17 @@ def construir(p):
         mundo["luz%d" % k_luz] = [round(v.x, 3), round(-v.y, 3), round(v.z, 3)]
         k_luz += 1
 
+    if p.get("vitrine"):
+        v = pecas_caldris.vitrine(p["vitrine"], S, M)
+        mundo["luz%d" % k_luz] = [round(v.x, 3), round(-v.y, 3), round(v.z, 3)]
+        k_luz += 1
+    if p.get("placa"):
+        pecas_caldris.placa(p["placa"], S, M)
+    if p.get("portao"):
+        v = pecas_caldris.portao(p["portao"], S, M)
+        mundo["luz%d" % k_luz] = [round(v.x, 3), round(-v.y, 3), round(v.z, 3)]
+        k_luz += 1
+
     # --- escada externa, depois as janelas (que fogem dos patamares)
     patamares = []
     if p.get("escada_externa"):
@@ -384,6 +409,11 @@ def construir(p):
                 if face == "S" and k == 0 and lamp and abs(pos - lamp["pos"]) < 0.5:
                     continue
                 if face == "E" and any(kk == k and abs(pos - u) < 0.95 for u, kk in patamares):
+                    continue
+                vt, pg = p.get("vitrine"), p.get("portao")
+                if face == "S" and k == 0 and vt and abs(pos - vt["pos"]) < vt["largura"] / 2 + 0.55:
+                    continue
+                if face == "S" and k == 0 and pg and abs(pos - pg["pos"]) < pg.get("largura", 3.2) / 2 + 0.55:
                     continue
                 cand.append((face, pos, k))
     acesas = p.get("acesas", 4)
@@ -424,6 +454,13 @@ def construir(p):
                    M["recozido"])
         geo.vazio("ponto.fumaca0", local=(cx, cy, topo + 0.1))
         mundo["fumaca0"] = [round(cx, 3), round(-cy, 3), round(topo + 0.15, 3)]
+    k_fum = 1 if p.get("chamine") else 0
+    if p.get("chamine_alta"):
+        mundo["fumaca%d" % k_fum] = pecas_caldris.chamine_alta(p["chamine_alta"], parede, M)
+        k_fum += 1
+    for pt in (pecas_caldris.respiros(p["respiros"], parede, M) if p.get("respiros") else []):
+        mundo["fumaca%d" % k_fum] = pt
+        k_fum += 1
     if p.get("caixa_dagua"):
         c = p["caixa_dagua"]
         cx, cy = c["x"], -c["y"]
