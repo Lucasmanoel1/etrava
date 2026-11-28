@@ -26,7 +26,7 @@ public final class GenerateFornalFundo {
      * Terrenos finais: "paralelepipedo" (rua) e "laje_caldris" (calçada), do F2-04. Enquanto não têm arte,
      * o validador os rejeita: provisório com terrenos que já existem (pedra e lajota). Troque ao juntar o F2-04.
      */
-    private static final String RUA = "pedra", CALCADA = "lajota";
+    private static final String RUA = "paralelepipedo", CALCADA = "laje_caldris";
 
     public static void main(String[] args) throws IOException {
         Path saida = Path.of(args.length > 0 ? args[0] : "content/areas/fornal_fundo.tmj");
