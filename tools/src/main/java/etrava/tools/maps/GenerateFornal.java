@@ -22,12 +22,15 @@ public final class GenerateFornal {
         Arrays.fill(norte, "lisa");
         norte[3] = "janela";
         norte[10] = "janela";
+        norte[6] = "porta";   // F2-06: a saída para o Fundo, em x = 7,5
         String[] oeste = new String[10];
         Arrays.fill(oeste, "lisa");
         oeste[4] = "janela";
         m.room(1, 1, 15, 11, LAJOTA, norte, oeste);
         m.prop("caixote", 13.4, 2.0);
         m.prop("barril", 2.0, 2.0);
+        m.spot("porta", 7.5, 1.5);
+        m.spawn("porta", 7.5, 2.9);
         m.spawn("jogador", 7.5, 5.5);
         return m;
     }
