@@ -42,7 +42,7 @@ public final class ComandosDeConsole {
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
-                        + "grupo ID N (reputação do grupo) | aluguel atrasar N | turno faltar (F4-07)";
+                        + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
             case "tp":
@@ -369,9 +369,10 @@ public final class ComandosDeConsole {
                 }
                 if (alvo == null) return "nenhum aluguel nesta partida (a origem não tem aluguel)";
                 var e = w.aluguel.get(alvo.id());
-                e.pagoAte = w.clock.day() - Math.max(0, (int) num(p, 2));
+                int atraso = (int) num(p, 2); // negativo = ainda faltam |N| dias para vencer
+                e.pagoAte = w.clock.day() - atraso;
                 e.avisos = 0;
-                return "aluguel " + alvo.id() + " vence há " + Math.max(0, (int) num(p, 2)) + " dias (o despejo vem no próximo passo de dia)";
+                return "aluguel " + alvo.id() + (atraso >= 0 ? " vence há " + atraso + " dias (o despejo vem no próximo passo de dia)" : " vence em " + -atraso + " dias");
             }
             case "turno": { // F4-07: turno faltar → marca a falta de hoje, como o passo de dia faria
                 if (p.length < 2 || !p[1].equals("faltar")) return "use: turno faltar";

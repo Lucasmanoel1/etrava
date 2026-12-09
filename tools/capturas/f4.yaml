@@ -1,0 +1,18 @@
+# F4-07 — turno, aluguel e grupos no cliente (docs/expansao/v0.4/F4.md):
+#   gradlew :game-client:captures -Proteiro=f4 -Psaida=build/f4/f4
+# Origem fornal (o comando "origem" é o do console de depuração). Dia 1 é segunda: dia de turno (06:00, tolerância 0,5 h).
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  # de manhã cedo num dia de turno: "Turno 06:00" sob a plaquinha do topo
+  - {nome: turno_manha, area: vila, cmds: ["origem fornal", "hora 5", "zoom 2"]}
+  # depois da hora do turno a linha some
+  - {nome: turno_passou, area: vila, cmds: ["origem fornal", "hora 10", "zoom 2"]}
+  # o aluguel vence em 2 dias (e, no mesmo dia, o turno de manhã)
+  - {nome: aluguel_2dias, area: vila, cmds: ["origem fornal", "hora 5", "aluguel atrasar -2", "zoom 2"]}
+  - {nome: aluguel_atrasado, area: vila, cmds: ["origem fornal", "hora 10", "aluguel atrasar 1", "zoom 2"]}
+  # o caderno na aba Grupos, só a palavra de cada grupo
+  - {nome: caderno_grupos, area: vila, cmds: ["origem fornal", "hora 10", "grupo turno 60", "grupo sindicato -20", "grupo companhia 20", "grupo guarda -70", "caderno 5"]}
+  - {nome: caderno_grupos_neutros, area: vila, cmds: ["origem fornal", "hora 10", "caderno 5"]}
+  # despejo: atrasa 4 dias e deixa a noite passar; o aviso fica no HUD
+  - {nome: despejo, area: vila, cmds: ["origem fornal", "hora 10", "aluguel atrasar 4", "hora 9", "zoom 2"]}

@@ -3,5 +3,6 @@
 - id: caixa_aluguel
   category: objeto
   footprint: [0.6, 0.5]
+  sprite: prop.caixote   # arte provisória: o caixote; a arte própria vem no F4-09 / F5
   height: 1.0
   blocks: true
