@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import etrava.client.ui.Foco;
+import etrava.client.ui.Rotina;
 import etrava.client.ui.Ui;
 import etrava.sim.api.Command;
 import etrava.sim.api.WorldView;
@@ -35,9 +36,9 @@ import java.util.function.Consumer;
  * o fato escolhido (ou abre o documento), Esc fecha.
  */
 public final class TelaCaderno {
-    public static final int ABAS = 5;
-    /** As abas, na ordem: 0 ouvi dizer, 1 vi e li, 2 pessoas, 3 lugares, 4 documentos. */
-    private static final String[] NOMES = {"ouvi", "vi", "pessoas", "lugares", "documentos"};
+    public static final int ABAS = 6;
+    /** As abas, na ordem: 0 ouvi dizer, 1 vi e li, 2 pessoas, 3 lugares, 4 documentos, 5 grupos (F4-07; some sem grupos). */
+    private static final String[] NOMES = {"ouvi", "vi", "pessoas", "lugares", "documentos", "grupos"};
 
     /** Onde o foco do teclado fica depois de refazer a tela. */
     private enum ModoFoco { MANTER, ABA, PRIMEIRO, NENHUM }
@@ -52,6 +53,8 @@ public final class TelaCaderno {
     private Runnable aoFechar = () -> { };
 
     private int aba;
+    /** Quantas abas aparecem: a de grupos só existe para quem tem grupos (F4-07). */
+    private int visiveis = ABAS - 1;
     private final String[] escolhaPorAba = new String[ABAS];
     private boolean pendente = true;
     private String assinatura = "";
@@ -101,7 +104,7 @@ public final class TelaCaderno {
     }
 
     public void mudarAba(int delta) {
-        irParaAba(aba + delta);
+        irParaAba(Math.floorMod(aba + delta, visiveis));
     }
 
     /** Monta (se algo mudou) ou esconde. */
@@ -110,7 +113,9 @@ public final class TelaCaderno {
             Ui.esconder(raiz);
             return;
         }
-        String sig = view.knowledge().size() + "|" + view.markedFacts().size();
+        visiveis = gruposVisiveis(view).isEmpty() ? ABAS - 1 : ABAS;
+        if (aba >= visiveis) aba = 0;
+        String sig = view.knowledge().size() + "|" + view.markedFacts().size() + "|" + visiveis + "|" + view.grupos();
         if (pendente || !sig.equals(assinatura)) {
             assinatura = sig;
             pendente = false;
@@ -208,7 +213,7 @@ public final class TelaCaderno {
         // as abas-fita saem da borda direita do livro, por cima dele
         Table abas = new Table();
         abas.top().left();
-        for (int i = 0; i < ABAS; i++) {
+        for (int i = 0; i < visiveis; i++) {
             int destino = i;
             final TextButton[] ref = new TextButton[1];
             TextButton b = new TextButton(c.texts.get("caderno.aba." + NOMES[i]), c.tema.aba);
@@ -234,7 +239,7 @@ public final class TelaCaderno {
         raiz.addActor(foco);
 
         selecionar(escolhaPorAba[aba]);
-        int n = itens.size(), total2 = n + 1 + ABAS;
+        int n = itens.size(), total2 = n + 1 + visiveis;
         switch (modo) {
             case MANTER -> foco.restaurar(focado < total2 ? focado : -1);
             case ABA -> foco.restaurar(n + 1 + aba);
@@ -301,6 +306,12 @@ public final class TelaCaderno {
                             String.join("\n", partes), false, null, null));
                 }
             }
+            case 5 -> {
+                for (var g : gruposVisiveis(view)) {
+                    String palavra = c.texts.get("grupo.palavra." + Rotina.palavraDoGrupo(view.grupos().getOrDefault(g.id(), g.start())));
+                    r.add(new Item(g.id(), g.name(), true, palavra, g.name(), "", c.texts.get("grupo.detalhe", palavra), false, null, null));
+                }
+            }
             default -> {
                 for (String id : view.inventory().keySet()) {
                     var item = c.content.items().get(id);
@@ -312,6 +323,12 @@ public final class TelaCaderno {
             }
         }
         return r;
+    }
+
+    /** Os grupos do caderno: os da região da origem e os que já mudaram (sem número, só a palavra). */
+    private List<etrava.sim.content.GroupDef> gruposVisiveis(WorldView view) {
+        String origem = view instanceof etrava.sim.world.World w ? w.origin : null;
+        return Rotina.gruposVisiveis(c.content.groups(), view.grupos(), Rotina.regiaoDaOrigem(c.content, origem));
     }
 
     /** "Fulano disse:", "Ouvi de passagem:"… — de onde veio a anotação (RF-104). */

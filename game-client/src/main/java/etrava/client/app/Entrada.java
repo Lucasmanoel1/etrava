@@ -29,6 +29,9 @@ public final class Entrada extends InputAdapter {
     private int falaDeFigurante;
     /** Contêiner sob o cursor (quando não há NPC), ou null. */
     public String hoverContainer;
+    /** F4-07: a caixa de aluguel sob o cursor (id do aluguel desta área), ou null; clique = pagar. */
+    public String hoverCaixa;
+    private double caixaX, caixaY;
     /** Porta ou passagem sob o cursor (saída de área, D-064). */
     public etrava.sim.content.ContentDb.Exit hoverExit;
     /** Inimigo sob o cursor, ou null. */
@@ -57,7 +60,7 @@ public final class Entrada extends InputAdapter {
         } else if (!overInterface()) {
             if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
             else if (hoverNpc != null) tipo = etrava.client.ui.Ui.Tipo.FALAR;
-            else if (hoverContainer != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
+            else if (hoverContainer != null || hoverCaixa != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
             else if (hoverExit != null) tipo = etrava.client.ui.Ui.Tipo.ENTRAR;
         }
         ctx.hud.ui().cursor(tipo);
@@ -80,6 +83,7 @@ public final class Entrada extends InputAdapter {
         hoverNpc = null;
         hoverFigurante = null;
         hoverContainer = null;
+        hoverCaixa = null;
         hoverEnemy = null;
         hoverExit = null;
         if (v.dead() || ctx.ui.epilogueOpen()) return;
@@ -124,6 +128,8 @@ public final class Entrada extends InputAdapter {
             if (p != null && Math.hypot(p[0] - worldPoint[0], p[1] - worldPoint[1]) <= 0.9) hoverContainer = c.id();
         }
         if (hoverContainer != null) return;
+        achaCaixaDeAluguel();
+        if (hoverCaixa != null) return;
         // portas: o ponto fica no chão, diante da porta; vale apontar para a porta desenhada, logo acima
         for (var exit : ctx.sim.openExits()) {
             var p = ctx.sim.area().spots().get(exit.spot());
@@ -234,11 +240,35 @@ public final class Entrada extends InputAdapter {
         } else if (hoverFigurante != null) {
             falarFigurante(hoverFigurante);
         } else if (hoverContainer != null) ctx.sim.submit(new Command.OpenContainer(hoverContainer));
+        else if (hoverCaixa != null) pagarAluguel();
         else if (hoverExit != null) { // anda até a porta; chegando, entra
             var p = ctx.sim.area().spots().get(hoverExit.spot());
             ctx.sim.submit(new Command.MoveTo(p.x(), p.y()));
         } else moveToScreenPoint(screenX, screenY);
         return true;
+    }
+
+    /** F4-07: há um prop {@code caixa_aluguel} perto do ponto apontado, numa área com aluguel da partida? */
+    private void achaCaixaDeAluguel() {
+        String area = ctx.sim.view().areaId();
+        String rentId = null;
+        for (var r : ctx.content.rents().values())
+            if (r.room().equals(area) && ctx.sim.stateWorld().aluguel.containsKey(r.id())) rentId = r.id();
+        if (rentId == null) return;
+        for (var pr : ctx.sim.area().props()) {
+            if (!"caixa_aluguel".equals(pr.propId()) || Math.hypot(pr.x() - worldPoint[0], pr.y() - worldPoint[1]) > 1.2) continue;
+            hoverCaixa = rentId;
+            caixaX = pr.x();
+            caixaY = pr.y();
+        }
+    }
+
+    /** F4-07: perto da caixa paga um período; longe, anda até ela (o motivo de recusar vem como aviso, Refused). */
+    private void pagarAluguel() {
+        var v = ctx.sim.view();
+        if (Math.hypot(caixaX - v.playerX(), caixaY - v.playerY()) <= etrava.sim.economy.Economy.CONTAINER_RANGE)
+            ctx.sim.submit(new Command.PayRent(hoverCaixa));
+        else ctx.sim.submit(new Command.MoveTo(caixaX, caixaY));
     }
 
     /** F3-04: o passante responde uma das falas genéricas por ~2 s, sem abrir conversa. */
@@ -260,7 +290,7 @@ public final class Entrada extends InputAdapter {
     public boolean touchDragged(int screenX, int screenY, int pointer) {
         if (ctx.paused || !Gdx.input.isButtonPressed(Input.Buttons.LEFT)) return false;
         if (ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen()
-                || ctx.ui.characterOpen() || hoverNpc != null || hoverContainer != null || attacking) return true;
+                || ctx.ui.characterOpen() || hoverNpc != null || hoverContainer != null || hoverCaixa != null || attacking) return true;
         long tick = ctx.sim.view().clock().tick();
         if (tick - lastDragTick >= 6) { // segurar o botão: recalcula o caminho 5 vezes por segundo
             lastDragTick = tick;

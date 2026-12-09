@@ -606,6 +606,7 @@ public final class EtravaGame extends ApplicationAdapter {
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
             ctx.hud.topo(v.clock().format(), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
+            ctx.hud.rotina(etrava.client.ui.Rotina.linhasDoHud(ctx.content, ctx.sim.stateWorld(), ctx.texts)); // F4-07
             if (v.dialogue() == null && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela
                 String habilidades = v.enemies().isEmpty() ? null // as teclas de luta só aparecem quando há com quem lutar
                         : ctx.texts.get("hud.habilidades", cooldownText(Combat.HEAVY), cooldownText(Combat.PUSH));

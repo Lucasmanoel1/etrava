@@ -52,6 +52,8 @@ public final class Hud implements Disposable {
     private float fase = -1f;
     private float numeroT;
     private int ultimaVida = Integer.MIN_VALUE;
+    /** Onde acaba a plaquinha do topo (e a linha de depuração): as linhas da rotina (F4-07) começam abaixo. */
+    private float baixoDoTopo;
 
     private static final class Aviso {
         final String texto;
@@ -156,7 +158,18 @@ public final class Hud implements Disposable {
         peca("ui.bolsa", Math.round(bx), iy, ICONE, ICONE, 1f);
         texto(tinta, dinheiro, cClara, 1f, bx + ICONE + 4, centro + cap / 2f);
         if (tem) texto(tinta, status, cClara, 0.85f, cx, base - (lh - cap) / 2f);
-        if (depuracao != null && !depuracao.isEmpty()) texto(claro, depuracao, cClara, 1f, x, y - 4);
+        boolean temDep = depuracao != null && !depuracao.isEmpty();
+        if (temDep) texto(claro, depuracao, cClara, 1f, x, y - 4);
+        baixoDoTopo = y - (temDep ? lh + 4 : 0);
+    }
+
+    /** F4-07: linhas discretas sob a plaquinha do topo (turno do dia, aluguel, despejo): texto claro com sombra, sem peça. */
+    public void rotina(List<String> linhas) {
+        float lh = claro.getLineHeight(), y = baixoDoTopo - 6;
+        for (String l : linhas) {
+            texto(claro, l, cClara, 0.9f, M + 4, y);
+            y -= lh;
+        }
     }
 
     // ---------------------------------------------------------------- canto de baixo: vida e fôlego
