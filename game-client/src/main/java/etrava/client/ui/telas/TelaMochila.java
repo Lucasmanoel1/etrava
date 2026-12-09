@@ -38,6 +38,8 @@ public final class TelaMochila {
     private static final String[] ESQUERDA = {"head", "body", "accessory"}, DIREITA = {"mainHand", "offHand"};
     /** Direção do quadro do boneco: de frente para quem olha (a tela do jogo é isométrica, o sul é a direção 1 de 8). */
     private static final int DIRECAO_FRENTE = 1;
+    /** Desgaste, em %, a partir do qual a barrinha aparece sob o ícone (F4-08). */
+    private static final double BARRA_DESGASTE_MINIMO = 25;
 
     private final Contexto c;
     private final Assets assets;
@@ -242,6 +244,18 @@ public final class TelaMochila {
             q.setFontScale(tema.fonte.getData().scaleX * 0.8f);
             canto.add(q).pad(0, 0, 3, 5);
             pilha.add(canto);
+        }
+        double gasto = itemId == null || ultimaEco == null ? 0 : ultimaEco.desgaste().de(itemId);
+        if (gasto >= BARRA_DESGASTE_MINIMO) { // F4-08: a barrinha sob o ícone; cheia = gasto
+            Table barraDesgaste = new Table();
+            barraDesgaste.setTouchable(Touchable.disabled);
+            barraDesgaste.bottom();
+            Table fundoBarra = new Table();
+            fundoBarra.setBackground(tema.peca("ui.barra_fundo"));
+            fundoBarra.pad(1);
+            fundoBarra.add(new Image(tema.peca("ui.barra_vida"))).width(Math.max(1f, (float) (gasto / 100.0 * 24))).height(2).left().expandX();
+            barraDesgaste.add(fundoBarra).size(26, 4).padBottom(2);
+            pilha.add(barraDesgaste);
         }
         if (encaixeDeCorpo) {
             Image moldura = new Image(tema.peca("ui.moldura_icone"));

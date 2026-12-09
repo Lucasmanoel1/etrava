@@ -41,6 +41,7 @@ public final class ComandosDeConsole {
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
+                        + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
                         + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
@@ -274,6 +275,38 @@ public final class ComandosDeConsole {
                 if (what.equals("caderno") || what.equals("tudo")) ctx.ui.toggleNotebook();
                 return "massa do VT-08: " + what + " (só na tela; o jogo não muda)";
             }
+            case "cena": { // F4-08: abre a cena (diálogo com efeito scene) na área atual
+                if (p.length < 2 || !ctx.content.dialogues().containsKey(p[1]))
+                    return "use: cena ID (diálogos: " + String.join(", ", ctx.content.dialogues().keySet()) + ")";
+                fecharTudo();
+                if (p.length > 2 && !p[2].equals(v.areaId())) { // cena numa área onde o jogador está prestes a entrar (roteiros de captura)
+                    ctx.sim.schedule(v.clock().tick() + 3, false, List.of(new Effect.Scene(p[1], p[2])));
+                    return "cena " + p[1] + " agendada para daqui a 3 ticks, em " + p[2];
+                }
+                ctx.sim.applyNow(List.of(new Effect.Scene(p[1], v.areaId())));
+                return "cena " + p[1] + (ctx.sim.view().dialogue() != null ? " aberta" : " rodou sem a tela");
+            }
+            case "gastar": { // F4-08: põe o desgaste do item em N (0 a 100)
+                var def = p.length < 3 ? null : ctx.content.items().get(p[1]);
+                if (def == null || !def.wears()) return "use: gastar ITEM N (itens com durabilidade: "
+                        + ctx.content.items().values().stream().filter(i -> i.wears()).map(i -> i.id()).collect(java.util.stream.Collectors.joining(", ")) + ")";
+                double n = Math.max(0, Math.min(100, num(p, 2)));
+                if (n <= 0) ctx.sim.stateWorld().desgaste.remove(p[1]);
+                else ctx.sim.stateWorld().desgaste.put(p[1], n);
+                return p[1] + " com " + Math.round(n) + "% de desgaste";
+            }
+            case "habilidade": { // F4-08: põe uma habilidade em N (depuração e capturas)
+                if (p.length < 3 || ctx.content.skills().list().stream().noneMatch(s -> s.id().equals(p[1])))
+                    return "use: habilidade ID N (" + ctx.content.skills().list().stream().map(s -> s.id()).collect(java.util.stream.Collectors.joining(", ")) + ")";
+                ctx.sim.stateWorld().skills.put(p[1], num(p, 2));
+                return p[1] + " = " + num(p, 2);
+            }
+            case "bancada": { // F4-08: abre a tela da bancada (depuração); vale a aba pedida
+                fecharTudo();
+                ctx.ui.abaDaBancada(p.length > 1 ? p[1] : "consertar");
+                ctx.ui.abrirBancada();
+                return "";
+            }
             case "dar":
                 if (p.length < 2 || !ctx.content.items().containsKey(p[1]))
                     return "itens: " + String.join(", ", ctx.content.items().keySet());
@@ -486,7 +519,7 @@ public final class ComandosDeConsole {
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
-                ctx.sim.submit(new Command.EnterArea(p[1], null));
+                ctx.sim.submit(new Command.EnterArea(p[1], p.length > 2 ? p[2] : null));
                 return "indo para " + p[1];
             case "salvar":
                 if (p.length < 2) { // sem nome: a tela de salvar

@@ -35,6 +35,8 @@ public final class TelaConversa {
     private IntConsumer aoEscolher = i -> { };
     private Object mostrada;
     private int linhas = -1;
+    /** O contador do prazo da escolha na cena de grupo (F4-08); null fora dela. */
+    private Label prazo;
 
     public TelaConversa(Contexto c) {
         this.c = c;
@@ -62,6 +64,19 @@ public final class TelaConversa {
             Ui.esconder(raiz);
             mostrada = null;
             linhas = -1;
+            prazo = null;
+        } else if (d.cena()) { // F4-08: cena de grupo: o balão está no mundo; a caixa só existe com escolha
+            if (d.choices().isEmpty()) {
+                Ui.esconder(raiz);
+                mostrada = null;
+                linhas = -1;
+                prazo = null;
+            } else if (d != mostrada || d.history().size() != linhas) {
+                montarCena(d);
+                mostrada = d;
+                linhas = d.history().size();
+            }
+            if (prazo != null) prazo.setText(c.texts.get("cena.prazo", (int) Math.ceil(d.segundosRestantes())));
         } else if (d != mostrada || d.history().size() != linhas) {
             montar(view, d);
             mostrada = d;
@@ -129,6 +144,37 @@ public final class TelaConversa {
         corpo.add(caixa).growX().bottom();
         raiz.add(corpo).width(largura);
         corpo.addActor(foco);
+    }
+
+    /** A escolha numa cena de grupo: caixa estreita no pé da tela, sem retrato, com o prazo correndo. */
+    private void montarCena(DialogueView d) {
+        raiz.clearChildren();
+        raiz.setVisible(true);
+        var tema = c.tema;
+        Foco foco = c.ui.foco();
+        Table texto = new Table();
+        texto.top().left();
+        texto.defaults().left().growX();
+        Label fala = new Label(d.text() == null ? "" : d.text(), tema.tintaSuave);
+        fala.setWrap(true);
+        texto.add(fala).padBottom(6).row();
+        List<String> rotulos = new ArrayList<>();
+        for (DialogueView.Choice o : d.choices()) rotulos.add((o.tag() != null ? "[" + o.tag() + "] " : "") + o.text());
+        float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00." : "0.").width;
+        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).row();
+
+        Table caixa = c.ui.fundo("ui.pergaminho");
+        Table cabeca = new Table();
+        cabeca.add(new Label(d.speakerName(), tema.titulo)).left();
+        cabeca.add().growX();
+        prazo = new Label(c.texts.get("cena.prazo", (int) Math.ceil(d.segundosRestantes())), tema.ferrugem);
+        if (d.segundosRestantes() > 0) cabeca.add(prazo).right();
+        else prazo = null;
+        caixa.add(cabeca).growX().row();
+        caixa.add(c.ui.divisoria()).growX().padTop(1).padBottom(3).row();
+        caixa.add(c.ui.rolagem(texto)).growX().maxHeight(Math.max(4 * tema.fonte.getLineHeight(), c.stage.getHeight() * 0.22f)).row();
+        raiz.add(caixa).width(c.ui.largura(c.stage, 0.6f, 40));
+        caixa.addActor(foco);
     }
 
     private Table opcao(int indice, String rotulo, float larguraNumero, Foco foco) {
