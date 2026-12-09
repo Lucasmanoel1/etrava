@@ -173,7 +173,7 @@ public final class TelaConversa {
         caixa.add(cabeca).growX().row();
         caixa.add(c.ui.divisoria()).growX().padTop(1).padBottom(3).row();
         caixa.add(c.ui.rolagem(texto)).growX().maxHeight(Math.max(4 * tema.fonte.getLineHeight(), c.stage.getHeight() * 0.22f)).row();
-        raiz.add(caixa).width(c.ui.largura(c.stage, 0.7f, 40));
+        raiz.add(caixa).width(c.ui.largura(c.stage, 0.6f, 40));
         caixa.addActor(foco);
     }
 

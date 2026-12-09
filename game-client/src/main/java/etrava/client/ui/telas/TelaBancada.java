@@ -178,7 +178,7 @@ public final class TelaBancada {
                     : c.texts.get("bancada.metade", def.repairSkillMin());
             Runnable acao = pode ? () -> c.comando.accept(new Command.Repair(id)) : null;
             itens.add(linha(id, nomeDe(id) + "  " + c.texts.get("bancada.desgaste", Math.round(gasto)), linha2, linha3,
-                    pode, acao)).padBottom(2).row();
+                    pode, !pode || oficio < def.repairSkillMin(), acao)).padBottom(2).row();
             n++;
         }
         return n;
@@ -205,7 +205,7 @@ public final class TelaBancada {
             String nome = nomeDe(r.out().item()) + (r.out().amount() > 1 ? " x" + r.out().amount() : "");
             String linha2 = c.texts.get("bancada.receita", in, horas, nomeDaHabilidade(r.skillId()), r.minSkill());
             Runnable acao = motivo != null ? null : () -> c.comando.accept(new Command.Craft(r.id()));
-            itens.add(linha(r.out().item(), nome, linha2, motivo, motivo == null, acao)).padBottom(2).row();
+            itens.add(linha(r.out().item(), nome, linha2, motivo, motivo == null, true, acao)).padBottom(2).row();
         }
         return feitas.size();
     }
@@ -222,7 +222,8 @@ public final class TelaBancada {
     // ---------------------------------------------------------------- linha
 
     /** Uma linha de lista: ícone emoldurado, até três linhas de texto; cinza e sem ação quando não dá. */
-    private Table linha(String itemId, String titulo, String segunda, String terceira, boolean pode, Runnable acao) {
+    private Table linha(String itemId, String titulo, String segunda, String terceira, boolean pode,
+            boolean alerta, Runnable acao) {
         var tema = c.tema;
         Table linha = new Table();
         linha.left();
@@ -240,7 +241,7 @@ public final class TelaBancada {
             info.add(l).row();
         }
         if (terceira != null) {
-            Label l = new Label(terceira, tema.ferrugem);
+            Label l = new Label(terceira, alerta ? tema.ferrugem : tema.tintaSuave);
             l.setWrap(true);
             info.add(l).row();
         }

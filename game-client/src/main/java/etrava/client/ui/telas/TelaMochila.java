@@ -250,9 +250,11 @@ public final class TelaMochila {
             Table barraDesgaste = new Table();
             barraDesgaste.setTouchable(Touchable.disabled);
             barraDesgaste.bottom();
-            Table fundoBarra = c.ui.fundo("ui.barra_fundo");
-            fundoBarra.add(new Image(tema.peca("ui.barra_vida"))).width(Math.max(2f, (float) (gasto / 100.0 * 26))).height(2).left().expandX();
-            barraDesgaste.add(fundoBarra).width(30).padBottom(3);
+            Table fundoBarra = new Table();
+            fundoBarra.setBackground(tema.peca("ui.barra_fundo"));
+            fundoBarra.pad(1);
+            fundoBarra.add(new Image(tema.peca("ui.barra_vida"))).width(Math.max(1f, (float) (gasto / 100.0 * 24))).height(2).left().expandX();
+            barraDesgaste.add(fundoBarra).size(26, 4).padBottom(2);
             pilha.add(barraDesgaste);
         }
         if (encaixeDeCorpo) {

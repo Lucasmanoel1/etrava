@@ -41,7 +41,7 @@ public final class ComandosDeConsole {
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
-                        + "cena ID | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
+                        + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
@@ -278,6 +278,10 @@ public final class ComandosDeConsole {
                 if (p.length < 2 || !ctx.content.dialogues().containsKey(p[1]))
                     return "use: cena ID (diálogos: " + String.join(", ", ctx.content.dialogues().keySet()) + ")";
                 fecharTudo();
+                if (p.length > 2 && !p[2].equals(v.areaId())) { // cena numa área onde o jogador está prestes a entrar (roteiros de captura)
+                    ctx.sim.schedule(v.clock().tick() + 3, false, List.of(new Effect.Scene(p[1], p[2])));
+                    return "cena " + p[1] + " agendada para daqui a 3 ticks, em " + p[2];
+                }
                 ctx.sim.applyNow(List.of(new Effect.Scene(p[1], v.areaId())));
                 return "cena " + p[1] + (ctx.sim.view().dialogue() != null ? " aberta" : " rodou sem a tela");
             }
@@ -289,6 +293,12 @@ public final class ComandosDeConsole {
                 if (n <= 0) ctx.sim.stateWorld().desgaste.remove(p[1]);
                 else ctx.sim.stateWorld().desgaste.put(p[1], n);
                 return p[1] + " com " + Math.round(n) + "% de desgaste";
+            }
+            case "habilidade": { // F4-08: põe uma habilidade em N (depuração e capturas)
+                if (p.length < 3 || ctx.content.skills().list().stream().noneMatch(s -> s.id().equals(p[1])))
+                    return "use: habilidade ID N (" + ctx.content.skills().list().stream().map(s -> s.id()).collect(java.util.stream.Collectors.joining(", ")) + ")";
+                ctx.sim.stateWorld().skills.put(p[1], num(p, 2));
+                return p[1] + " = " + num(p, 2);
             }
             case "bancada": { // F4-08: abre a tela da bancada (depuração); vale a aba pedida
                 fecharTudo();
@@ -481,7 +491,7 @@ public final class ComandosDeConsole {
             case "area":
                 if (p.length < 2) return "áreas: " + String.join(", ", ctx.content.areas().keySet());
                 if (ctx.content.area(p[1]) == null) return "área inexistente: " + p[1];
-                ctx.sim.submit(new Command.EnterArea(p[1], null));
+                ctx.sim.submit(new Command.EnterArea(p[1], p.length > 2 ? p[2] : null));
                 return "indo para " + p[1];
             case "salvar":
                 if (p.length < 2) { // sem nome: a tela de salvar
