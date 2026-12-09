@@ -221,7 +221,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F4-04 | Desgaste e conserto | feito | etrava-codigo | faca 40, machadinha 60, cajado 50, gibão 90; martelo e camisa de linho (início do aprendiz e do operário) sem desgaste para não mexer nas crônicas; bancada = prop com `bancada` no id; save só grava se não vazio |
 | F4-05 | Receitas | feito | etrava-codigo | 12 receitas, 10 itens novos (ícone placeholder); teste de preço usa o comerciante do posto (Fornal não tem) |
 | F4-06 | Cena de grupo e encenação | feito | etrava-codigo | 4 NPCs de prova em Fornal (`fn_oradora`, `fn_capataz`, `fn_operario`, `fn_fiscal`): crônicas com todo evento igual, só `hash:` regravada |
-| F4-07 | Cliente: turno, aluguel e grupos | a fazer | etrava-codigo | onda 3 |
-| F4-08 | Cliente: bancada e cena de grupo | a fazer | etrava-codigo | onda 3 |
-| F4-09 | Conteúdo de prova de Fornal | a fazer | etrava-conteudo | onda 3 |
-| F4-10 | Junção e parada | a fazer | orquestrador | — |
+| F4-07 | Cliente: turno, aluguel e grupos | feito | etrava-codigo | HUD com turno/aluguel/despejo, aba Grupos (palavra, sem número), caixa `caixa_aluguel` (arte do caixote) na oficina; consoles `grupo ID N`, `aluguel atrasar N`, `turno faltar` (`Simulation.faltarAoTurnoHoje`) |
+| F4-08 | Cliente: bancada e cena de grupo | feito | etrava-codigo | tela Bancada (Consertar/Fazer, motivo em cinza), barrinha de desgaste, cena no mundo **não modal**; consoles `cena`, `gastar`, `bancada`, `habilidade`; ícones das receitas novas em placeholder |
+| F4-09 | Conteúdo de prova de Fornal | feito | orquestrador | `fn_supervisor` + 3 falas; turno na caldeiraria do Fundo; turno 10, guarda −5; retrato pelo Blender (Dreamina sem crédito, D-181) |
+| F4-10 | Junção e parada | feito | orquestrador | testes verdes, 0 aviso, capturas olhadas; `verificar` não rodou (memória); parada com D-181 |

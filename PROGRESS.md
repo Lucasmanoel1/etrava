@@ -1,12 +1,29 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-11-28
+Última atualização: 2026-12-09
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). **F4 — sistemas da origem: em andamento** (cartões em `docs/expansao/v0.3/F4.md`; onda 1: F4-01, F4-04, F4-06).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). **F4 — sistemas da origem: na parada** (cartões em `docs/expansao/v0.3/F4.md`; F4-01 a F4-10 feitos; D-181 a aprovar).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F4 (sistemas da origem)
+**Feito (F4-01 a F4-09):**
+- **Grupos** (`turno`, `sindicato`, `companhia`, `guarda`): valor guardado de −100 a 100, efeito e condição `group`, crônica ao cruzar ±25/±50. No caderno, aba **Grupos** com uma palavra (hostil, desconfiado, neutro, confia, dos seus), sem número. Começos: turno 10, guarda −5.
+- **Turno com cota e multa** (`content/shifts.yaml`): seg a sáb, 06:00, na caldeiraria do Fundo, dado pelo **supervisor** (`fn_supervisor`, NPC novo, 3 falas: a cota, a cota baixa, a falta). Falta roda no passo de dia sem o jogador: multa vira dívida na Companhia. HUD mostra "Turno 06:00".
+- **Aluguel e despejo** (`content/rents.yaml`): quarto provisório na oficina de Fornal, 6 fichas a cada 7 dias, despejo 3 dias depois do vencimento (baú vai para a rua, cama recusa). HUD avisa a partir de 2 dias antes. Paga-se na **caixa de aluguel** (arte do caixote, provisória).
+- **Desgaste e conserto** + **12 receitas**: tela **Bancada** (abas Consertar e Fazer, o que falta em cinza com o motivo); barrinha de desgaste na mochila.
+- **Cena de grupo** (`prova_assembleia`): roda inteira sem o jogador; com ele na área, balão sobre quem fala, caixa só quando há escolha, com prazo; **não é modal** (anda-se durante a cena).
+- **Retrato do supervisor pelo Blender** (`gradlew :tools:renderRetrato -Pnpc=ID`): a Dreamina recusou (Seedream 5.5 pede VIP; sem créditos). Funciona, mas fica bem abaixo dos retratos da Dreamina (parece boneco 3D). Ver `build/retrato_f4/prancha.png`.
+
+**Testes:** `:core-sim:test`, `:game-client:test` verdes; `validateContent` 0 aviso; crônicas do Cap. I com todo evento igual (só `hash:` regravada, NPC novo); capturas `f4` (7) e `f4_bancada` (7) olhadas. `gradlew verificar` não rodou (máquina com pouca memória, D-179).
+
+**Como ver:** capturas `gradlew :game-client:captures -Proteiro=f4 -Psaida=build/f4/f4` e `-Proteiro=f4_bancada -Psaida=build/f4/f4b`. No IntelliJ: `gradlew run --args="--debug"`, F1 → `origem fornal`; consoles `grupo ID N`, `aluguel atrasar N`, `turno faltar`, `bancada`, `gastar ITEM N`, `cena prova_assembleia fornal_fundo`, `habilidade oficio N`.
+
+**Problemas conhecidos:** o clique na caixa de aluguel e na bancada não foi testado à mão; pagar o aluguel não dá aviso (só o HUD muda); o ramo "interrompida" da cena não tem captura (o teste `CenaTest` cobre); ícones das receitas novas em placeholder magenta; Fornal não tem bancada (a captura usa a oficina de Avel); console `npcs` dá erro na origem padrão (antigo); o toast "Lugar anotado: Pedra-Mansa" aparece em Fornal nas capturas.
+
+**A aprovar:** D-181 — principalmente **o caminho dos retratos de Caldris** (F5/F6 terão vários): (a) Blender como está, (b) recarregar a Dreamina, (c) outro caminho.
 
 ## Parada do F3 (multidão e atlas)
 **Feito (F3-01 a F3-05):**
