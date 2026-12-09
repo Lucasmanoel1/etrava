@@ -1,4 +1,4 @@
-# Gerado por `gradlew importPortraits`. Não edite à mão.
+# Gerado por `gradlew importPortraits` (e `renderRetrato` para os do Blender). Não edite à mão.
 - id: retrato.abdon
   type: portrait
   file: retratos/abdon.png
@@ -89,6 +89,11 @@
   file: retratos/firmino.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.fn_supervisor
+  type: portrait
+  file: retratos/fn_supervisor.png
+  source: "Blender (tools/blender/retratos/fn_supervisor.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.garran
   type: portrait
   file: retratos/garran.png

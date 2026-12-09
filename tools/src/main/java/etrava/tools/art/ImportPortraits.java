@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
@@ -69,19 +70,51 @@ public final class ImportPortraits {
         }
     }
 
+    /** Os retratos do Blender (F4-09: `source` começa com "Blender") não vêm de arte-bruta e sobrevivem à regeração. */
     private static void writeManifest(Path manifest, List<Path> portraits) throws IOException {
         Files.createDirectories(manifest.getParent());
-        StringBuilder sb = new StringBuilder();
-        sb.append("# Gerado por `gradlew importPortraits`. Não edite à mão.\n");
+        List<String> blocos = new ArrayList<>();
         for (Path p : portraits) {
             String file = p.getFileName().toString();
             String id = file.substring(0, file.length() - 4);
-            sb.append("- id: retrato.").append(id).append('\n');
-            sb.append("  type: portrait\n");
-            sb.append("  file: retratos/").append(file).append('\n');
-            sb.append("  source: \"Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo\"\n");
-            sb.append("  license: \"Dreamina — conferir termos de uso comercial antes do release\"\n");
+            blocos.add("- id: retrato." + id + "\n"
+                    + "  type: portrait\n"
+                    + "  file: retratos/" + file + "\n"
+                    + "  source: \"Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo\"\n"
+                    + "  license: \"Dreamina — conferir termos de uso comercial antes do release\"\n");
         }
+        for (String b : lerBlocos(manifest)) {
+            if (b.contains("source: \"Blender")) {
+                String idb = b.lines().findFirst().orElse("");
+                blocos.removeIf(x -> x.lines().findFirst().orElse("").equals(idb));
+                blocos.add(b);
+            }
+        }
+        escreverBlocos(manifest, blocos);
+    }
+
+    /** Lê o manifesto como blocos "- id: ..." (texto de cada entrada, com a quebra de linha final). */
+    public static List<String> lerBlocos(Path manifest) throws IOException {
+        List<String> blocos = new ArrayList<>();
+        if (!Files.exists(manifest)) return blocos;
+        StringBuilder atual = null;
+        for (String l : Files.readAllLines(manifest, StandardCharsets.UTF_8)) {
+            if (l.startsWith("- id:")) {
+                if (atual != null) blocos.add(atual.toString());
+                atual = new StringBuilder();
+            }
+            if (atual != null) atual.append(l).append('\n');
+        }
+        if (atual != null) blocos.add(atual.toString());
+        return blocos;
+    }
+
+    /** Grava o cabeçalho e os blocos ordenados pelo nome do arquivo (a ordem de sempre do manifesto). */
+    public static void escreverBlocos(Path manifest, List<String> blocos) throws IOException {
+        List<String> ord = new ArrayList<>(blocos);
+        ord.sort(java.util.Comparator.comparing(b -> b.lines().skip(2).findFirst().orElse("")));
+        StringBuilder sb = new StringBuilder("# Gerado por `gradlew importPortraits` (e `renderRetrato` para os do Blender). Não edite à mão.\n");
+        ord.forEach(sb::append);
         Files.writeString(manifest, sb.toString(), StandardCharsets.UTF_8);
     }
 }

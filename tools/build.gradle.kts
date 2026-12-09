@@ -125,6 +125,18 @@ tasks.register<JavaExec>("renderArt") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+// F4-09: retrato de NPC feito no Blender (busto) + pixelizador. -Pnpc=fn_supervisor[,outro]; -PsoPixel só repixeliza.
+tasks.register<JavaExec>("renderRetrato") {
+    group = "assets"
+    description = "Retrato 96x128 de NPC pelo Blender (tools/blender/retratos/<npc>.yaml) e pixelizador; atualiza retratos.yaml. -Pnpc=id[,id]."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.art.pixel.RetratoBlender")
+    val npc = (project.findProperty("npc") as String?) ?: ""
+    args(listOfNotNull(rootDir.absolutePath, npc, if (project.hasProperty("soPixel")) "--so-pixel" else null))
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Djava.awt.headless=true", "-Xmx2g")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
+
 tasks.register<JavaExec>("pixelize") {
     group = "assets"
     description = "Só o pixelizador, sobre os passes já renderizados em build/render (itera no visual sem o Blender)."
