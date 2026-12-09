@@ -1,0 +1,12 @@
+# O supervisor do turno da caldeiraria (F4-09, prova). Dá o turno ao operário; o F5/F6 o põe na fábrica de verdade.
+id: fn_supervisor
+name: Supervisor
+layer: B
+sprite: personagem.fn_supervisor
+dialogue: fn_supervisor
+faction: fornal
+opinion: 0
+about: "Supervisor do turno da caldeiraria. Responde à Companhia pela cota, não pelos homens."
+schedule:
+  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_fundo/caldeiraria}
+  - {from: "14:00", to: "05:30", do: dormir, at: fornal_fundo/escada, hidden: true}

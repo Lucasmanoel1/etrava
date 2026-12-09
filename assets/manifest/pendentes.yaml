@@ -2,4 +2,9 @@
 # O jogo mostra um placeholder e avisa no log (RF-421). Quando a imagem existir,
 # basta salvá-la no caminho indicado em `file`.
 
-[]
+# F4-09: retrato do supervisor do turno de Fornal. A Dreamina ficou sem créditos (2026-12-09);
+# o retrato sai do Blender (busto do próprio personagem) e vem para retratos.yaml.
+- id: "retrato.fn_supervisor"
+  type: "portrait"
+  file: "retratos/fn_supervisor.png"
+  license: "proprio"

@@ -54,8 +54,8 @@ class GrupoReputacaoTest {
         Story story = story(sim);
         List<SimEvent> eventos = new ArrayList<>();
         story.apply(efeito("{group: {id: turno, add: 30}}"), null, "teste", eventos);
-        assertEquals(30, sim.stateWorld().grupos.get("turno"));
-        assertTrue(eventos.contains(new SimEvent.GroupChanged("turno", 0, 30)));
+        assertEquals(40, sim.stateWorld().grupos.get("turno")); // começa em 10 (F4-09)
+        assertTrue(eventos.contains(new SimEvent.GroupChanged("turno", 10, 40)));
         story.apply(efeito("{group: {id: turno, add: 500}}"), null, "teste", eventos);
         assertEquals(100, sim.stateWorld().grupos.get("turno"));
         story.apply(efeito("{group: {id: guarda, add: -500}}"), null, "teste", eventos);
@@ -77,10 +77,10 @@ class GrupoReputacaoTest {
         World w = sim.stateWorld();
         story.apply(efeito("{group: {id: turno, add: 10}}"), null, "t", null);
         assertEquals(0, cronicas(w));
-        story.apply(efeito("{group: {id: turno, add: 20}}"), null, "t", null); // 30: cruzou +25
+        story.apply(efeito("{group: {id: turno, add: 20}}"), null, "t", null); // 10 + 10 + 20 = 40: cruzou +25
         assertEquals(1, cronicas(w));
         assertTrue(w.chronicle.stream().anyMatch(c -> c.text().equals("O turno passou a confiar em você.")));
-        story.apply(efeito("{group: {id: turno, add: 5}}"), null, "t", null); // 35: nada
+        story.apply(efeito("{group: {id: turno, add: 5}}"), null, "t", null); // 45: nada
         assertEquals(1, cronicas(w));
         story.apply(efeito("{group: {id: turno, add: 70}}"), null, "t", null); // 100: cruzou +50
         assertEquals(2, cronicas(w));

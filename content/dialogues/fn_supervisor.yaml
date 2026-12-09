@@ -1,0 +1,28 @@
+# Supervisor do turno (F4-09, prova): três falas — a cota, a cota que faltou, a falta.
+id: fn_supervisor
+start:
+  - {when: {group: {id: companhia, max: -1}}, goto: falta}
+  - {when: {group: {id: turno, max: 9}}, goto: cota_baixa}
+  - {goto: cota}
+nodes:
+  cota:
+    text: "Seis horas, a cota está na lousa. O que faltar sai da sua paga, não da minha."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Já volto."}
+  cota_baixa:
+    text: "Ontem o vizinho de fornalha bateu a sua parte e a dele. Ele não reclamou. Ainda."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Já volto."}
+  falta:
+    text: "Seu lugar ficou vazio e a Companhia anotou antes de mim. Eu só assino embaixo."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Não vai se repetir."}

@@ -8,7 +8,8 @@
 #   period:   dias por período (vence no último dia pago); grace: dias de atraso até o despejo
 #   group:    grupo que perde 5 de reputação no despejo
 #   cronicas: texto provisório até o F4-09 / F6
-# Entrada de PROVA (F4-03): o F4-09 escreve o conteúdo final.
+# F4-09: o quarto do operário, provisório na oficina de Fornal (o F5 faz o quarto de verdade).
+# Sem senhorio por enquanto: paga-se na caixa de aluguel do quarto.
 
 - id: prova_quarto
   origin: fornal
@@ -23,5 +24,5 @@
   grace: 3
   group: companhia
   cronicas:
-    aviso: "O aluguel do quarto venceu e ficou sem pagar."
-    despejo: "Despejado do quarto: o baú foi para a rua."
+    aviso: "O aluguel do quarto venceu. Alguém passou um bilhete por baixo da porta."
+    despejo: "Trocaram a fechadura do quarto. O que estava no baú foi posto na calçada."

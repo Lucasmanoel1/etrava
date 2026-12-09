@@ -5,7 +5,7 @@
 #   start:      hora de começar; tolerance: horas de folga (a janela do trabalho deve acabar em start + tolerance)
 #   quota:      produção mínima; fine: multa (da paga se abaixo da cota; dívida na companhia se faltar)
 #   currency:   moeda da multa; group: reputação que sobe (+1) ou desce (−2) com a cota
-# Entrada de prova: o F4-09 escreve o conteúdo final.
+# F4-09: o turno do operário, seg a sáb, na caldeiraria do Fundo (job turno_caldeiraria, dado pelo supervisor).
 
 - id: turno_caldeiraria
   job: turno_caldeiraria
