@@ -58,7 +58,7 @@ public final class ImportPortraits {
             count++;
         }
 
-        writeManifest(assets.resolve("manifest").resolve("retratos.yaml"), listPngs(outDir));
+        writeManifest(assets.resolve("manifest").resolve("retratos.yaml"), listPngs(outDir), files);
         System.out.println("Pronto: " + count + " retrato(s) importado(s); manifesto retratos.yaml atualizado.");
     }
 
@@ -70,25 +70,27 @@ public final class ImportPortraits {
         }
     }
 
-    /** Os retratos do Blender (F4-09: `source` começa com "Blender") não vêm de arte-bruta e sobrevivem à regeração. */
-    private static void writeManifest(Path manifest, List<Path> portraits) throws IOException {
+    /** Regrava o manifesto: cada entrada antiga fica como está, exceto o provisório do Blender que ganhou PNG bruto (D-181). */
+    private static void writeManifest(Path manifest, List<Path> portraits, List<Path> files) throws IOException {
         Files.createDirectories(manifest.getParent());
+        // Entradas já no manifesto guardam a origem (Dreamina, Blender). Retrato novo de arte-bruta vale como
+        // "IA externa" e passa por cima do provisório do Blender; o do Blender sem PNG bruto sobrevive.
+        java.util.Map<String, String> antigos = new java.util.LinkedHashMap<>();
+        for (String b : lerBlocos(manifest)) antigos.put(b.lines().findFirst().orElse("").trim(), b);
+        java.util.Set<String> brutos = new java.util.HashSet<>();
+        for (Path f : files) { String n = f.getFileName().toString(); brutos.add("- id: retrato." + n.substring(0, n.length() - 4)); }
         List<String> blocos = new ArrayList<>();
         for (Path p : portraits) {
             String file = p.getFileName().toString();
             String id = file.substring(0, file.length() - 4);
-            blocos.add("- id: retrato." + id + "\n"
+            String chave = "- id: retrato." + id;
+            String velho = antigos.get(chave);
+            if (velho != null && (!velho.contains("source: \"Blender") || !brutos.contains(chave))) { blocos.add(velho); continue; }
+            blocos.add(chave + "\n"
                     + "  type: portrait\n"
                     + "  file: retratos/" + file + "\n"
-                    + "  source: \"Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo\"\n"
-                    + "  license: \"Dreamina — conferir termos de uso comercial antes do release\"\n");
-        }
-        for (String b : lerBlocos(manifest)) {
-            if (b.contains("source: \"Blender")) {
-                String idb = b.lines().findFirst().orElse("");
-                blocos.removeIf(x -> x.lines().findFirst().orElse("").equals(idb));
-                blocos.add(b);
-            }
+                    + "  source: \"Gerado por IA externa (prompt em docs/arte/retratos-prompts.md) e convertido para a paleta do jogo\"\n"
+                    + "  license: \"conferir termos de uso comercial da ferramenta antes do release\"\n");
         }
         escreverBlocos(manifest, blocos);
     }
