@@ -67,14 +67,35 @@ public final class Turno {
             for (ShiftDef s : content.shifts().values()) {
                 if (!s.valeParaOrigem(world.origin) || !s.diaDeTurno(d)) continue;
                 if (world.jobDay.getOrDefault(s.job(), 0) == d) continue;
-                world.dividas.merge(COMPANHIA, s.fine(), Integer::sum);
-                world.turno.merge(s.id(), 1, Integer::sum);
-                story.reputacaoDeGrupo(COMPANHIA, -3, events);
-                world.chronicle.add(new ChronicleEntry(world.clock.tick(), "turno", s.id(),
-                        "Faltou ao turno do dia " + d + "; multa de " + s.fine() + " na dívida da companhia."));
-                events.add(new SimEvent.ShiftMissed(s.id(), d, s.fine()));
+                faltar(s, d, events);
             }
         }
         world.turnoConferido = hoje - 1;
+    }
+
+    /** A falta de um dia de turno: multa vira dívida, grupo −3, crônica e evento. */
+    private void faltar(ShiftDef s, int d, List<SimEvent> events) {
+        world.dividas.merge(COMPANHIA, s.fine(), Integer::sum);
+        world.turno.merge(s.id(), 1, Integer::sum);
+        story.reputacaoDeGrupo(COMPANHIA, -3, events);
+        world.chronicle.add(new ChronicleEntry(world.clock.tick(), "turno", s.id(),
+                "Faltou ao turno do dia " + d + "; multa de " + s.fine() + " na dívida da companhia."));
+        events.add(new SimEvent.ShiftMissed(s.id(), d, s.fine()));
+    }
+
+    /**
+     * Depuração (console {@code turno faltar}, F4-07): marca a falta de hoje nos turnos da origem que caem hoje e ainda
+     * não foram feitos, como o passo de dia faria. Marca o dia como feito para o passo de dia não cobrar de novo.
+     * Devolve quantos turnos faltaram.
+     */
+    public int faltarHoje(List<SimEvent> events) {
+        int hoje = world.clock.day(), n = 0;
+        for (ShiftDef s : content.shifts().values()) {
+            if (!s.valeParaOrigem(world.origin) || !s.diaDeTurno(hoje) || world.jobDay.getOrDefault(s.job(), 0) == hoje) continue;
+            faltar(s, hoje, events);
+            world.jobDay.put(s.job(), hoje);
+            n++;
+        }
+        return n;
     }
 }

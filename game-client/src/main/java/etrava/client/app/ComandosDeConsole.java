@@ -32,7 +32,7 @@ public final class ComandosDeConsole {
             case "ajuda":
                 return "pos | tp X Y | ir X Y | area ID | hora [H] | avancar HORAS | esperar HORAS | dormir\n"
                         + "salvar [NOME] | carregar [NOME] | saves | npcs | cronica | agendar HORAS TEXTO\n"
-                        + "falar NPC | escolher N | caderno [ABA 0-4] | sabe NPC\n"
+                        + "falar NPC | escolher N | caderno [ABA 0-5] | sabe NPC\n"
                         + "telas (depuração): mochila | ficha | caderno [ABA] | mapa [comarca|regiao] | comercio ID | conteiner ID | conversa NPC | pausa\n"
                         + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
                         + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
@@ -41,7 +41,8 @@ public final class ComandosDeConsole {
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
-                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar";
+                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
+                        + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
             case "tp":
@@ -358,6 +359,26 @@ public final class ComandosDeConsole {
             case "esperar":
                 ctx.sim.submit(new Command.Wait((int) num(p, 1)));
                 return "esperando";
+            case "aluguel": { // F4-07: aluguel atrasar N → o aluguel desta área (ou da origem) vence há N dias
+                if (p.length < 3 || !p[1].equals("atrasar")) return "use: aluguel atrasar N";
+                var w = ctx.sim.stateWorld();
+                etrava.sim.content.RentDef alvo = null;
+                for (var r : ctx.content.rents().values()) {
+                    if (!w.aluguel.containsKey(r.id())) continue;
+                    if (alvo == null || r.room().equals(v.areaId())) alvo = r;
+                }
+                if (alvo == null) return "nenhum aluguel nesta partida (a origem não tem aluguel)";
+                var e = w.aluguel.get(alvo.id());
+                int atraso = (int) num(p, 2); // negativo = ainda faltam |N| dias para vencer
+                e.pagoAte = w.clock.day() - atraso;
+                e.avisos = 0;
+                return "aluguel " + alvo.id() + (atraso >= 0 ? " vence há " + atraso + " dias (o despejo vem no próximo passo de dia)" : " vence em " + -atraso + " dias");
+            }
+            case "turno": { // F4-07: turno faltar → marca a falta de hoje, como o passo de dia faria
+                if (p.length < 2 || !p[1].equals("faltar")) return "use: turno faltar";
+                int n = ctx.sim.faltarAoTurnoHoje();
+                return n == 0 ? "nenhum turno a faltar hoje (não é dia de turno, ou já feito)" : "faltou a " + n + " turno(s) de hoje";
+            }
             case "dormir":
                 ctx.sim.submit(new Command.Sleep());
                 return "dormindo até de manhã";
@@ -396,8 +417,15 @@ public final class ComandosDeConsole {
             case "grupo": { // R4-07 (depuração, capturas): aliada de mentira no grupo, sem dado real no content/
                 // grupo teste [NPC]  → faz de NPC (o primeiro da área, se não disser) companheira de teste e a põe no grupo, ao lado do jogador
                 // grupo cair | grupo levantar → derruba ou levanta a aliada (e injeta o evento do aviso)
-                if (p.length < 2) return "use: grupo teste [NPC] | grupo cair | grupo levantar";
+                if (p.length < 2) return "use: grupo teste [NPC] | grupo cair | grupo levantar | grupo ID N";
                 var w = ctx.sim.stateWorld();
+                if (ctx.content.groups().containsKey(p[1])) { // F4-07: grupo ID N → põe a reputação do grupo no valor N (−100..100)
+                    if (p.length < 3) return p[1] + " = " + w.grupos.getOrDefault(p[1], ctx.content.groups().get(p[1]).start());
+                    int alvo = Math.max(-100, Math.min(100, (int) num(p, 2)));
+                    int atual = w.grupos.getOrDefault(p[1], ctx.content.groups().get(p[1]).start());
+                    ctx.sim.applyNow(List.of(new Effect.Group(p[1], alvo - atual)));
+                    return "grupo " + p[1] + " = " + w.grupos.get(p[1]);
+                }
                 switch (p[1]) {
                     case "teste" -> {
                         String id = p.length > 2 ? p[2] : v.actors().isEmpty() ? null : v.actors().get(0).id();

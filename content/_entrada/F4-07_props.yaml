@@ -1,0 +1,8 @@
+# F4-07: a caixa onde se paga o aluguel do quarto (cola em content/props.yaml na junção).
+# Interagir com ela dispara PayRent do aluguel cujo `room` é a área atual.
+- id: caixa_aluguel
+  category: objeto
+  footprint: [0.6, 0.5]
+  sprite: prop.caixote   # arte provisória: o caixote; a arte própria vem no F4-09 / F5
+  height: 1.0
+  blocks: true
