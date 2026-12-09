@@ -347,6 +347,11 @@ public final class Simulation {
         troca.refreshVisible();
     }
 
+    /** Depuração (F4-07): falta ao(s) turno(s) de hoje, como o passo de dia faria. Devolve quantos turnos faltaram. */
+    public int faltarAoTurnoHoje() {
+        return new etrava.sim.economy.Turno(content, world, story).faltarHoje(buffered);
+    }
+
     /** O epílogo como sairia agora, sem encerrar o capítulo (depuração). */
     public List<String> previewEpilogue() {
         return story.composeEpilogue();
