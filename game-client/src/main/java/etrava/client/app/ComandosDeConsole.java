@@ -41,6 +41,7 @@ public final class ComandosDeConsole {
                         + "fome N | vida | precos\n"
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
+                        + "cena ID | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
@@ -272,6 +273,28 @@ public final class ComandosDeConsole {
                 ctx.massa.ligar(what);
                 if (what.equals("caderno") || what.equals("tudo")) ctx.ui.toggleNotebook();
                 return "massa do VT-08: " + what + " (só na tela; o jogo não muda)";
+            }
+            case "cena": { // F4-08: abre a cena (diálogo com efeito scene) na área atual
+                if (p.length < 2 || !ctx.content.dialogues().containsKey(p[1]))
+                    return "use: cena ID (diálogos: " + String.join(", ", ctx.content.dialogues().keySet()) + ")";
+                fecharTudo();
+                ctx.sim.applyNow(List.of(new Effect.Scene(p[1], v.areaId())));
+                return "cena " + p[1] + (ctx.sim.view().dialogue() != null ? " aberta" : " rodou sem a tela");
+            }
+            case "gastar": { // F4-08: põe o desgaste do item em N (0 a 100)
+                var def = p.length < 3 ? null : ctx.content.items().get(p[1]);
+                if (def == null || !def.wears()) return "use: gastar ITEM N (itens com durabilidade: "
+                        + ctx.content.items().values().stream().filter(i -> i.wears()).map(i -> i.id()).collect(java.util.stream.Collectors.joining(", ")) + ")";
+                double n = Math.max(0, Math.min(100, num(p, 2)));
+                if (n <= 0) ctx.sim.stateWorld().desgaste.remove(p[1]);
+                else ctx.sim.stateWorld().desgaste.put(p[1], n);
+                return p[1] + " com " + Math.round(n) + "% de desgaste";
+            }
+            case "bancada": { // F4-08: abre a tela da bancada (depuração); vale a aba pedida
+                fecharTudo();
+                ctx.ui.abaDaBancada(p.length > 1 ? p[1] : "consertar");
+                ctx.ui.abrirBancada();
+                return "";
             }
             case "dar":
                 if (p.length < 2 || !ctx.content.items().containsKey(p[1]))

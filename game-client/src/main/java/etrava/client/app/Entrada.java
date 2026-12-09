@@ -29,6 +29,14 @@ public final class Entrada extends InputAdapter {
     private int falaDeFigurante;
     /** Contêiner sob o cursor (quando não há NPC), ou null. */
     public String hoverContainer;
+    /** F4-08: a bancada sob o cursor (id do prop e posição), ou null. */
+    public String hoverBancada;
+    private double[] bancadaPos;
+    /** F4-08: a bancada para onde se anda; abre a tela ao chegar perto. */
+    private double[] bancadaPendente;
+    private int semDestino;
+    /** Alcance, em metros, para usar a bancada (o mesmo do core-sim). */
+    private static final double ALCANCE_BANCADA = 2.3;
     /** Porta ou passagem sob o cursor (saída de área, D-064). */
     public etrava.sim.content.ContentDb.Exit hoverExit;
     /** Inimigo sob o cursor, ou null. */
@@ -57,7 +65,7 @@ public final class Entrada extends InputAdapter {
         } else if (!overInterface()) {
             if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
             else if (hoverNpc != null) tipo = etrava.client.ui.Ui.Tipo.FALAR;
-            else if (hoverContainer != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
+            else if (hoverContainer != null || hoverBancada != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
             else if (hoverExit != null) tipo = etrava.client.ui.Ui.Tipo.ENTRAR;
         }
         ctx.hud.ui().cursor(tipo);
@@ -82,8 +90,10 @@ public final class Entrada extends InputAdapter {
         hoverContainer = null;
         hoverEnemy = null;
         hoverExit = null;
+        hoverBancada = null;
+        seguirBancada(v);
         if (v.dead() || ctx.ui.epilogueOpen()) return;
-        if (v.dialogue() != null || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen()
+        if (conversaModal(v) || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()
                 || (ctx.console != null && ctx.console.isOpen())) return;
         ctx.camera.screenToWorldPx(Gdx.input.getX(), Gdx.input.getY(), px);
         double best = Double.MAX_VALUE, bestFig = -Double.MAX_VALUE;
@@ -124,6 +134,13 @@ public final class Entrada extends InputAdapter {
             if (p != null && Math.hypot(p[0] - worldPoint[0], p[1] - worldPoint[1]) <= 0.9) hoverContainer = c.id();
         }
         if (hoverContainer != null) return;
+        for (var pr : ctx.sim.area().props()) { // F4-08: a bancada (o id contém "bancada", como no core-sim)
+            if (pr.propId().contains("bancada") && Math.hypot(pr.x() - worldPoint[0], pr.y() - worldPoint[1]) <= 1.3) {
+                hoverBancada = pr.propId();
+                bancadaPos = new double[] {pr.x(), pr.y()};
+            }
+        }
+        if (hoverBancada != null) return;
         // portas: o ponto fica no chão, diante da porta; vale apontar para a porta desenhada, logo acima
         for (var exit : ctx.sim.openExits()) {
             var p = ctx.sim.area().spots().get(exit.spot());
@@ -135,7 +152,7 @@ public final class Entrada extends InputAdapter {
     /** WASD relativo à câmera (RF-002): "cima" na tela é noroeste→(-1,-1) no mundo isométrico. */
     public void pollMovementKeys() {
         double dx = 0, dy = 0;
-        boolean busy = ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen()
+        boolean busy = conversaModal(ctx.sim.view()) || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.bancadaOpen()
                 || (ctx.console != null && ctx.console.isOpen());
         if (!busy) {
             if (Gdx.input.isKeyPressed(Input.Keys.W)) { dx -= 1; dy -= 1; }
@@ -162,7 +179,13 @@ public final class Entrada extends InputAdapter {
             return true;
         }
         if (ctx.sim.view().dead()) return true;
-        if (ctx.sim.view().dialogue() != null) { // na conversa, o teclado só escolhe falas
+        var cena = ctx.sim.view().dialogue();
+        if (cena != null && cena.cena()) { // F4-08: na cena de grupo o mundo segue; só as teclas 1 a 9 escolhem, e só se há escolha
+            if (!cena.choices().isEmpty() && keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) {
+                acoes.chooseDialogue(keycode - Input.Keys.NUM_1);
+                return true;
+            }
+        } else if (ctx.sim.view().dialogue() != null) { // na conversa, o teclado só escolhe falas
             if (keycode >= Input.Keys.NUM_1 && keycode <= Input.Keys.NUM_9) acoes.chooseDialogue(keycode - Input.Keys.NUM_1);
             else if (keycode == Input.Keys.SPACE || keycode == Input.Keys.ENTER) acoes.chooseDialogue(0);
             return true;
@@ -192,7 +215,7 @@ public final class Entrada extends InputAdapter {
             ctx.ui.notebookTab(keycode == Input.Keys.LEFT ? -1 : 1);
             return true;
         }
-        if (ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) return true;
+        if (ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen() || ctx.ui.bancadaOpen()) return true;
         if (keycode == Input.Keys.SPACE) {
             ctx.paused = !ctx.paused;
             return true;
@@ -217,8 +240,8 @@ public final class Entrada extends InputAdapter {
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         if (button != Input.Buttons.LEFT || ctx.paused) return false;
-        if (ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.epilogueOpen()
-                || ctx.ui.inventoryOpen() || ctx.ui.characterOpen()) return true;
+        if (conversaModal(ctx.sim.view()) || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.epilogueOpen()
+                || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()) return true;
         if (hoverEnemy != null) {
             EnemyState e = ctx.sim.combat().enemy(hoverEnemy);
             if (e != null && EnemyState.SURRENDERED.equals(e.state)) {
@@ -234,11 +257,49 @@ public final class Entrada extends InputAdapter {
         } else if (hoverFigurante != null) {
             falarFigurante(hoverFigurante);
         } else if (hoverContainer != null) ctx.sim.submit(new Command.OpenContainer(hoverContainer));
+        else if (hoverBancada != null) usarBancada();
         else if (hoverExit != null) { // anda até a porta; chegando, entra
             var p = ctx.sim.area().spots().get(hoverExit.spot());
             ctx.sim.submit(new Command.MoveTo(p.x(), p.y()));
         } else moveToScreenPoint(screenX, screenY);
         return true;
+    }
+
+    /** Posição da bancada sob o cursor. */
+    public double[] posicaoBancada() { return bancadaPos; }
+
+    /** A conversa que ocupa a tela e para o mundo; a cena de grupo (F4-06) não é modal. */
+    private static boolean conversaModal(WorldView v) {
+        var d = v.dialogue();
+        return d != null && !d.cena();
+    }
+
+    /** F4-08: perto da bancada abre a tela; longe, anda até ela e abre ao chegar. */
+    private void usarBancada() {
+        double[] a = bancadaPos;
+        var v = ctx.sim.view();
+        if (Math.hypot(a[0] - v.playerX(), a[1] - v.playerY()) <= ALCANCE_BANCADA) {
+            ctx.ui.abrirBancada();
+            return;
+        }
+        double d = Math.max(0.1, Math.hypot(a[0] - v.playerX(), a[1] - v.playerY()));
+        double alvoX = a[0] + (v.playerX() - a[0]) / d * 1.5, alvoY = a[1] + (v.playerY() - a[1]) / d * 1.5;
+        bancadaPendente = a;
+        semDestino = 0;
+        ctx.sim.submit(new Command.MoveTo(alvoX, alvoY));
+    }
+
+    /** Anda até a bancada pedida; abre a tela ao chegar, desiste se o personagem parou longe. */
+    private void seguirBancada(WorldView v) {
+        if (bancadaPendente == null) return;
+        if (Math.hypot(bancadaPendente[0] - v.playerX(), bancadaPendente[1] - v.playerY()) <= ALCANCE_BANCADA) {
+            bancadaPendente = null;
+            ctx.ui.abrirBancada();
+        } else if (v.hasDestination()) {
+            semDestino = 0;
+        } else if (++semDestino > 30) {
+            bancadaPendente = null;
+        }
     }
 
     /** F3-04: o passante responde uma das falas genéricas por ~2 s, sem abrir conversa. */
@@ -259,8 +320,8 @@ public final class Entrada extends InputAdapter {
     @Override
     public boolean touchDragged(int screenX, int screenY, int pointer) {
         if (ctx.paused || !Gdx.input.isButtonPressed(Input.Buttons.LEFT)) return false;
-        if (ctx.sim.view().dialogue() != null || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen()
-                || ctx.ui.characterOpen() || hoverNpc != null || hoverContainer != null || attacking) return true;
+        if (conversaModal(ctx.sim.view()) || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen()
+                || ctx.ui.characterOpen() || ctx.ui.bancadaOpen() || hoverNpc != null || hoverContainer != null || hoverBancada != null || attacking) return true;
         long tick = ctx.sim.view().clock().tick();
         if (tick - lastDragTick >= 6) { // segurar o botão: recalcula o caminho 5 vezes por segundo
             lastDragTick = tick;

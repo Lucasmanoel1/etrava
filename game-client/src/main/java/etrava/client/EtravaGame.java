@@ -426,7 +426,7 @@ public final class EtravaGame extends ApplicationAdapter {
         WorldView v = ctx.sim.view();
         if (!ctx.menu.isOpen()) sessao.playedSeconds += dt;
 
-        if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen()) {
+        if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen() || ctx.ui.bancadaOpen()) {
             // mundo parado (pausa, epílogo, mochila, ficha): só os comandos de mochila valem, sem gastar tempo
             List<SimEvent> events = ctx.sim.stepPaused();
             if (!events.isEmpty()) handleEvents(events);
@@ -592,7 +592,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private void drawHud(WorldView v) {
         float dt = Gdx.graphics.getDeltaTime();
         // com painel grande aberto (mochila, ficha, caderno...) o HUD de baixo e do canto não aparece: o painel é o foco
-        boolean painel = ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.notebookOpen() || ctx.ui.mapOpen()
+        boolean painel = ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen() || ctx.ui.notebookOpen() || ctx.ui.mapOpen()
                 || ctx.ui.epilogueOpen() || ctx.ui.deathOpen() || ctx.ui.pageOpen() || ctx.menu.isOpen()
                 || v.trade() != null || ctx.massa.ligada() && ctx.massa.comercio() != null
                 || ctx.apres.viagemNaEstrada(); // R1-07: na estrada a tela de viagem é o foco, sem HUD por baixo
@@ -606,7 +606,7 @@ public final class EtravaGame extends ApplicationAdapter {
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
             ctx.hud.topo(v.clock().format(), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
-            if (v.dialogue() == null && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela
+            if ((v.dialogue() == null || v.dialogue().cena()) && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela; a cena de grupo não
                 String habilidades = v.enemies().isEmpty() ? null // as teclas de luta só aparecem quando há com quem lutar
                         : ctx.texts.get("hud.habilidades", cooldownText(Combat.HEAVY), cooldownText(Combat.PUSH));
                 ctx.hud.barras((float) v.health(), (float) ctx.sim.combat().maxHealth(), (float) v.stamina(), (float) ctx.sim.combat().maxStamina(),
@@ -744,6 +744,19 @@ public final class EtravaGame extends ApplicationAdapter {
             }
             ActorDraw who = drawOf((String) b[0]);
             if (who != null && headAnchor(who)) ctx.hud.balao(px[0], px[1], (String) b[1], Math.min(1f, (float) b[2] / 0.4f));
+        }
+        DialogueView cena = v.dialogue(); // F4-08: cena de grupo: o balão fica sobre quem fala; "…" na pausa
+        if (cena != null && cena.cena() && cena.speakerId() != null) {
+            ActorDraw quem = drawOf(cena.speakerId());
+            String fala = cena.text() == null || cena.text().isBlank() ? ctx.texts.get("cena.pausa") : cena.text();
+            if (quem != null && headAnchor(quem)) ctx.hud.balao(px[0], px[1], fala, 1f);
+        }
+        if (entrada.hoverBancada != null) {
+            ActorDraw prop = new ActorDraw();
+            var pos = entrada.posicaoBancada();
+            prop.x = pos[0];
+            prop.y = pos[1];
+            if (headAnchor(prop)) ctx.hud.rotulo(px[0], px[1], ctx.texts.get("bancada.titulo"), 1f);
         }
         if (entrada.hoverNpc != null && drawOf(entrada.hoverNpc) != null && ctx.balloons.stream().noneMatch(b -> b[0].equals(entrada.hoverNpc))) {
             var def = ctx.content.npcs().get(entrada.hoverNpc);

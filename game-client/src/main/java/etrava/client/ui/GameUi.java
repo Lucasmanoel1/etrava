@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import etrava.client.assets.Assets;
 import etrava.client.ui.telas.Contexto;
+import etrava.client.ui.telas.TelaBancada;
 import etrava.client.ui.telas.TelaCaderno;
 import etrava.client.ui.telas.TelaComercio;
 import etrava.client.ui.telas.TelaConversa;
@@ -51,6 +52,9 @@ public final class GameUi implements Disposable {
     private final TelaConversa conversa;
     private final TelaComercio comercio;
     private final TelaMochila mochila;
+    /** F4-08: a bancada (consertar e fazer), aberta ao usar um prop de bancada. */
+    private final TelaBancada bancada;
+    private boolean bancadaOpen;
     private final TelaCaderno caderno;
     private final TelaMapa mapa;
     private final TelaPagina pagina;
@@ -95,6 +99,8 @@ public final class GameUi implements Disposable {
         comercio = new TelaComercio(ctx);
         mochila = new TelaMochila(ctx, assets);
         mochila.aoFechar(() -> inventoryOpen = false);
+        bancada = new TelaBancada(ctx);
+        bancada.aoFechar(() -> bancadaOpen = false);
         caderno = new TelaCaderno(ctx);
         caderno.aoFechar(() -> notebookOpen = false);
         mapa = new TelaMapa(ctx);
@@ -107,6 +113,7 @@ public final class GameUi implements Disposable {
         stage.addActor(conversa.raiz());
         stage.addActor(caderno.raiz());
         stage.addActor(mochila.raiz());
+        stage.addActor(bancada.raiz());
         stage.addActor(characterRoot);
         stage.addActor(comercio.raiz());
         stage.addActor(mapa.raiz());
@@ -129,11 +136,25 @@ public final class GameUi implements Disposable {
     public boolean inventoryOpen() { return inventoryOpen; }
     public boolean characterOpen() { return characterOpen; }
     public boolean mapOpen() { return mapOpen; }
+    public boolean bancadaOpen() { return bancadaOpen; }
+
+    /** Abre a bancada (F4-08); fecha as outras janelas. */
+    public void abrirBancada() {
+        closeWindows();
+        bancadaOpen = true;
+        bancada.invalidar();
+    }
+
+    /** Vai direto a uma aba da bancada ({@code consertar} ou {@code fazer}); para o console e as capturas. */
+    public void abaDaBancada(String nome) {
+        bancada.aba(nome);
+    }
+
 
     /** Mapa ilustrado (M, RF-385): os lugares por onde já se passou e onde se está. Nenhum objetivo. */
     public void toggleMap() {
         mapOpen = !mapOpen;
-        inventoryOpen = characterOpen = false;
+        inventoryOpen = characterOpen = bancadaOpen = false;
         mapShown = "";
     }
 
@@ -146,20 +167,22 @@ public final class GameUi implements Disposable {
     /** Mochila (I) e ficha (C) param o relógio enquanto abertas, como o caderno não para. */
     public void toggleInventory() {
         inventoryOpen = !inventoryOpen;
+        bancadaOpen = false;
         characterOpen = false;
         inventoryShown = "";
     }
 
     public void toggleCharacter() {
         characterOpen = !characterOpen;
+        bancadaOpen = false;
         inventoryOpen = false;
         characterShown = "";
     }
 
     /** Fecha mochila e ficha; devolve true se alguma estava aberta. */
     public boolean closeWindows() {
-        boolean was = inventoryOpen || characterOpen || mapOpen;
-        inventoryOpen = characterOpen = mapOpen = false;
+        boolean was = inventoryOpen || characterOpen || mapOpen || bancadaOpen;
+        inventoryOpen = characterOpen = mapOpen = bancadaOpen = false;
         return was;
     }
     public List<String> askFacts() { return conversa.perguntas(); }
@@ -283,6 +306,7 @@ public final class GameUi implements Disposable {
         ui.escala(Escala.aplicar(stage.getViewport(), width, height));
         conversa.invalidar();
         comercio.invalidar();
+        bancada.invalidar();
         caderno.invalidar();
         pagina.remontar();
         if (refazerCreditos != null) refazerCreditos.run();
@@ -311,13 +335,15 @@ public final class GameUi implements Disposable {
         comercio.atualizar(view, trade, eco);
         boolean showInventory = inventoryOpen && eco != null && trade == null && !epilogueOpen;
         if (showInventory) {
-            String sig = view.moedas() + "|" + view.moedaLocal() + "|" + view.inventory() + "|" + view.equipment() + "|" + Math.round(view.hunger());
+            String sig = view.moedas() + "|" + view.moedaLocal() + "|" + view.inventory() + "|" + view.equipment() + "|" + Math.round(view.hunger())
+                    + "|" + desgastes(view, eco);
             if (!sig.equals(inventoryShown)) {
                 mochila.montar(view, eco);
                 inventoryShown = sig;
             }
         }
         mochila.mostrar(showInventory);
+        bancada.atualizar(view, eco, bancadaOpen && eco != null && trade == null && !epilogueOpen && !(view.dialogue() != null && !view.dialogue().cena()));
         boolean showCharacter = characterOpen && trade == null && !epilogueOpen;
         if (showCharacter) {
             String sig = view.skills().toString() + Math.round(view.hunger());
@@ -339,6 +365,14 @@ public final class GameUi implements Disposable {
         DialogueView d = view.dialogue();
         conversa.atualizar(view, d);
         caderno.atualizar(view, notebookOpen && d == null && !epilogueOpen);
+    }
+
+    /** O desgaste (arredondado) do que se tem, para a mochila remontar quando ele muda (F4-08). */
+    private static String desgastes(WorldView view, Economy eco) {
+        StringBuilder sb = new StringBuilder();
+        view.equipment().values().stream().filter(java.util.Objects::nonNull).forEach(id -> sb.append(id).append(Math.round(eco.desgaste().de(id))).append(';'));
+        view.inventory().keySet().forEach(id -> sb.append(id).append(Math.round(eco.desgaste().de(id))).append(';'));
+        return sb.toString();
     }
 
     /** "1 moeda", "12 moedas" (ou fichas), na moeda do lugar. */
