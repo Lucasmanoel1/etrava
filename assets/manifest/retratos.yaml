@@ -92,7 +92,7 @@
 - id: retrato.fn_supervisor
   type: portrait
   file: retratos/fn_supervisor.png
-  source: "Blender (tools/blender/retratos/fn_supervisor.yaml) + pixelizador"
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
   license: "proprio"
 - id: retrato.garran
   type: portrait

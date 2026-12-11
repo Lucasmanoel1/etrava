@@ -85,7 +85,7 @@ public final class ImportPortraits {
             String id = file.substring(0, file.length() - 4);
             String chave = "- id: retrato." + id;
             String velho = antigos.get(chave);
-            if (velho != null && (!velho.contains("source: \"Blender") || !brutos.contains(chave))) { blocos.add(velho); continue; }
+            if (velho != null && (!(velho.contains("source: \"Blender") || velho.contains("source: \"Vazio")) || !brutos.contains(chave))) { blocos.add(velho); continue; }
             blocos.add(chave + "\n"
                     + "  type: portrait\n"
                     + "  file: retratos/" + file + "\n"

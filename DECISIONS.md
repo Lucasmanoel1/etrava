@@ -1448,3 +1448,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-09
 - **Decisão:** o diretor reprovou o retrato do Blender ("da forma que está não rola"). Retratos novos: eu escrevo prompt, estilo, proporção e caminho em `docs/arte/retratos-prompts.md`; o diretor gera na IA que quiser, salva em `arte-bruta/retratos/<id>.png`, e `importPortraits` reduz para 96×128 na paleta. O provisório do Blender (`renderRetrato`) fica só até a imagem chegar e é substituído sozinho; a origem dos retratos antigos (Dreamina) é preservada no manifesto. A outra via (pixel art mais realista por ferramenta/skill local) fica em aberto.
 - **Alternativa descartada:** seguir com o busto do Blender — boneco 3D ao lado de retratos pintados.
+
+## D-183 — F4 aprovado; retrato vazio até a imagem do diretor; F5 aberto com o elenco de Fornal
+- **Data:** 2026-12-11
+- **Decisão:** (1) O diretor mandou seguir: o F4 e D-181/D-182 ficam aprovados. (2) Enquanto a imagem não chega, o retrato de quem não tem é **vazio** (PNG escuro liso 96 × 128, `source: "Vazio: …"` no manifesto), não o busto do Blender; `importPortraits` troca o vazio como trocava o provisório. O `fn_supervisor` já passou para o vazio. (3) F5 em `docs/expansao/v0.3/F5.md`, com o elenco de Fornal (11 nomeados: Brenn Hask, Ilka Morn, Tavo Gerst, Jonas e Emil Kell, Rosa Trenk, Wern Adal, Hedda Lom, Gaspar Ruhl, Nena, Cabo Varn), nomes no padrão de Caldris (Juna Calder, Aurel Dask, Mara Voss). O começo e o aluguel saem da oficina provisória para o quarto do cortiço; a oficina ganha a bancada.
+- **Alternativa descartada:** xadrez de asset ausente no diálogo (parece erro) ou esconder a moldura (muda o layout da conversa).
