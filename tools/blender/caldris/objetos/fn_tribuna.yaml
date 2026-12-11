@@ -1,0 +1,11 @@
+# F5-01: Tribuna da assembleia. Pegada 3 x 2 m, altura 1.75 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_tribuna
+quadro: [290, 209]
+ancora: [145, 129]
+manifesto:
+  - {id: prop.fn_tribuna, folhas: [fn_tribuna]}
+elementos:
+  - {nome: fn_tribuna, forma: tribuna}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

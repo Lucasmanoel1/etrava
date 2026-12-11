@@ -1,0 +1,11 @@
+# F5-01: Bau de tabuas com cintas de ferro. Pegada 1 x 1 m, altura 0.65 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_bau
+quadro: [194, 130]
+ancora: [97, 74]
+manifesto:
+  - {id: prop.fn_bau, folhas: [fn_bau]}
+elementos:
+  - {nome: fn_bau, forma: bau}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

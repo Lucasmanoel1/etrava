@@ -1,0 +1,11 @@
+# F5-01: Bancada de oficina com morsa. Pegada 2 x 1 m, altura 1.4 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_bancada_ferro
+quadro: [226, 167]
+ancora: [113, 103]
+manifesto:
+  - {id: prop.fn_bancada_ferro, folhas: [fn_bancada_ferro]}
+elementos:
+  - {nome: fn_bancada_ferro, forma: bancada_ferro}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -77,3 +77,74 @@
   footprint: [2.0, 1.0]
   height: 2.0
   blocks: true
+
+# F5-01: kit de interior de Caldris (formas em tools/blender/caldris/interior.py)
+
+- id: fn_cama_ferro
+  category: mobilia
+  footprint: [1.0, 2.0]
+  height: 1.1
+  blocks: true
+
+- id: fn_bau
+  category: mobilia
+  footprint: [1.0, 1.0]
+  height: 0.65
+  blocks: true
+
+- id: fn_caixa_aluguel
+  category: objeto
+  footprint: [1.0, 1.0]
+  height: 2.0
+  blocks: true
+
+- id: fn_mesa_tabua
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.0
+  blocks: true
+
+- id: fn_banco_comprido
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 0.5
+  blocks: true
+
+- id: fn_prensa
+  category: mobilia
+  footprint: [3.0, 2.0]
+  height: 2.9
+  blocks: true
+
+- id: fn_caldeira_int
+  category: mobilia
+  footprint: [2.0, 2.0]
+  height: 2.4
+  blocks: true
+  lights:
+    # a boca da caldeira: luz de gas (amarelo-esverdeado), nunca brasa
+    - {offset: [0.0, 0.7, 0.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+
+- id: fn_bancada_ferro
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.4
+  blocks: true
+
+- id: fn_balcao_bar
+  category: mobilia
+  footprint: [3.0, 1.0]
+  height: 2.0
+  blocks: true
+
+- id: fn_tribuna
+  category: mobilia
+  footprint: [3.0, 2.0]
+  height: 1.75
+  blocks: true
+
+- id: fn_cartaz
+  category: objeto
+  footprint: [1.0, 1.0]
+  height: 2.0
+  blocks: true

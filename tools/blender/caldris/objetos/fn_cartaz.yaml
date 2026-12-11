@@ -1,0 +1,11 @@
+# F5-01: Edital pregado (sem texto legivel). Pegada 1 x 1 m, altura 2.0 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_cartaz
+quadro: [194, 168]
+ancora: [97, 112]
+manifesto:
+  - {id: prop.fn_cartaz, folhas: [fn_cartaz]}
+elementos:
+  - {nome: fn_cartaz, forma: cartaz}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
