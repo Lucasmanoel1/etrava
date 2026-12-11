@@ -20,7 +20,5 @@ cenas:
   - {nome: caldeiraria_turno, area: vila, cmds: ["origem fornal", "area fornal_caldeiraria porta", "hora 9", "zoom 1"]}
   - {nome: bar_noite, area: vila, cmds: ["origem fornal", "area fornal_bar porta", "hora 20", "zoom 1"]}
   - {nome: assembleia_vazia, area: vila, cmds: ["origem fornal", "area fornal_assembleia porta", "hora 10", "zoom 1"]}
-  # quarta (dia 3), 19 h: a assembleia cheia
-  - {nome: assembleia_quarta, area: vila, cmds: ["origem fornal", "area fornal_assembleia porta", "hora 19", "hora 19", "hora 19", "zoom 1"]}
   # gente de volta às 19 h no Meio
   - {nome: meio_19h, area: vila, cmds: ["origem fornal", "area fornal_meio escada_fundo", "tp 30 24", "hora 19", "zoom 1"]}

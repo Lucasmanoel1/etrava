@@ -5968,17 +5968,6 @@
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
-- id: "prop.fn_balcao_bar"
-  type: "sprite"
-  file: "arte/objetos/fn_balcao_bar.png"
-  anchor:
-  - 61.0
-  - 86.0
-  meta: "arte/objetos/fn_balcao_bar.json"
-  scale: 2
-  set: "caldris"
-  source: "Blender (tools/blender/caldris/objetos/fn_balcao_bar.yaml) + pixelizador"
-  license: "proprio"
 - id: "prop.fn_alto_fundo"
   type: "sprite"
   file: "arte/objetos/fn_alto_fundo.png"
@@ -5990,6 +5979,17 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_alto_fundo.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_balcao_bar"
+  type: "sprite"
+  file: "arte/objetos/fn_balcao_bar.png"
+  anchor:
+  - 61.0
+  - 86.0
+  meta: "arte/objetos/fn_balcao_bar.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_balcao_bar.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_banca"
   type: "sprite"
@@ -6186,17 +6186,6 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
-- id: "prop.fn_mesa_tabua"
-  type: "sprite"
-  file: "arte/objetos/fn_mesa_tabua.png"
-  anchor:
-  - 45.0
-  - 47.0
-  meta: "arte/objetos/fn_mesa_tabua.json"
-  scale: 2
-  set: "caldris"
-  source: "Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador"
-  license: "proprio"
 - id: "prop.fn_mercado"
   type: "sprite"
   file: "arte/objetos/fn_mercado.png"
@@ -6207,6 +6196,17 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_mercado.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_mesa_tabua"
+  type: "sprite"
+  file: "arte/objetos/fn_mesa_tabua.png"
+  anchor:
+  - 45.0
+  - 47.0
+  meta: "arte/objetos/fn_mesa_tabua.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_oficinas"
   type: "sprite"
@@ -6431,6 +6431,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_canto_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_canto.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_canto.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_canto_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto.png"
@@ -6453,6 +6464,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_canto_frente_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_canto_frente.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_canto_frente.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_canto_frente_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_canto_frente.png"
@@ -6544,6 +6566,20 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_frente_x_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_frente_x_a.png"
+  variants:
+  - "arte/interiores/caldris_frente_x_a.png"
+  - "arte/interiores/caldris_frente_x_b.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_frente_x_a.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_frente_x_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_x_a.png"
@@ -6614,6 +6650,20 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_frente_y_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_frente_y_a.png"
+  variants:
+  - "arte/interiores/caldris_frente_y_a.png"
+  - "arte/interiores/caldris_frente_y_b.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_frente_y_a.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_frente_y_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_frente_y_a.png"
@@ -6681,6 +6731,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_ponta_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_ponta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_ponta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_ponta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_ponta.png"
@@ -6747,6 +6808,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_x_janela_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_x_janela.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_x_janela.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_janela.png"
@@ -6821,6 +6893,21 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_x_lisa_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_x_lisa_a.png"
+  variants:
+  - "arte/interiores/caldris_x_lisa_a.png"
+  - "arte/interiores/caldris_x_lisa_b.png"
+  - "arte/interiores/caldris_x_lisa_c.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_x_lisa_a.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_lisa_a.png"
@@ -6903,6 +6990,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_x_porta_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_x_porta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_x_porta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_porta.png"
@@ -6969,6 +7067,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_x_prateleira_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_x_prateleira.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_x_prateleira.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_x_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_x_prateleira.png"
@@ -7035,6 +7144,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_y_janela_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_y_janela.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_y_janela.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_y_janela_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_janela.png"
@@ -7109,6 +7229,21 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_y_lisa_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_y_lisa_a.png"
+  variants:
+  - "arte/interiores/caldris_y_lisa_a.png"
+  - "arte/interiores/caldris_y_lisa_b.png"
+  - "arte/interiores/caldris_y_lisa_c.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_y_lisa_a.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_y_lisa_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_lisa_a.png"
@@ -7191,6 +7326,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_y_porta_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_y_porta.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_y_porta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_y_porta_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_porta.png"
@@ -7257,6 +7403,17 @@
   source: "Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.parede_y_prateleira_caldris"
+  type: "sprite"
+  file: "arte/interiores/caldris_y_prateleira.png"
+  anchor:
+  - 27.0
+  - 105.0
+  meta: "arte/interiores/caldris_y_prateleira.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.parede_y_prateleira_curandeira"
   type: "sprite"
   file: "arte/interiores/curandeira_y_prateleira.png"

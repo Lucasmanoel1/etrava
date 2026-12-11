@@ -225,3 +225,13 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F4-08 | Cliente: bancada e cena de grupo | feito | etrava-codigo | tela Bancada (Consertar/Fazer, motivo em cinza), barrinha de desgaste, cena no mundo **não modal**; consoles `cena`, `gastar`, `bancada`, `habilidade`; ícones das receitas novas em placeholder |
 | F4-09 | Conteúdo de prova de Fornal | feito | orquestrador | `fn_supervisor` + 3 falas; turno na caldeiraria do Fundo; turno 10, guarda −5; retrato pelo Blender (Dreamina sem crédito, D-181) |
 | F4-10 | Junção e parada | feito | orquestrador | testes verdes, 0 aviso, capturas olhadas; `verificar` não rodou (memória); parada com D-181 |
+| F5-01 | Kit de interior de Caldris | feito | etrava-arte | 11 props; prancha `kit_interior.png` |
+| F5-02 | O Meio e o Alto | feito | etrava-arte | 6 peças; `fn_alto_fundo` sem pegada, `ss: 2`; tijolo ainda arroxeado |
+| F5-03 | Oito moradores | feito | etrava-arte | 3 peças novas no kit humano (pasta, cassetete, chaveiro); bengala/caneca só no trabalho |
+| F5-04 | O Fundo completo | feito | etrava-mapa | saídas comentadas até a junção; mureta ao sul |
+| F5-05 | O Meio | feito | etrava-mapa | na junção: spawn `assembleia_porta`; vão sem chão ao norte; praça mais cheia (F5-10) |
+| F5-06 | Quatro interiores | feito | etrava-mapa | tocou `Entrada.java` (caixa de aluguel por `contains`); paredes de Caldris na junção (F5-10) |
+| F5-07 | Moradores com agenda | feito | etrava-conteudo | sem dia da semana (D-184); `falar`/`rondar` trocados por `conversar`/`vigiar` na junção; crônicas: só `hash:` |
+| F5-08 | Som de Fornal | feito | orquestrador | 3 faixas + 2 ambientes |
+| F5-09 | Prompts dos retratos | feito | orquestrador | 11 seções |
+| F5-10 | Capturas e parada | feito | orquestrador | `paredes_caldris` novo; `verificar` não rodou |

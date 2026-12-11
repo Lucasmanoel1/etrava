@@ -16,3 +16,9 @@ bv_pratico:    {paredes: brasa, piso: {tabuas: piso_tabua}}
 bv_entreposto: {paredes: brasa, piso: {lajota: piso_tijolo}}
 bv_casa_fornos: {paredes: brasa, piso: {lajota: piso_tijolo}}
 bv_rota:       {paredes: brasa, piso: {lajota: piso_tijolo}}
+# Fornal (F5-10): tijolo de Caldris; a caldeiraria em ladrilho de tijolo, o resto em assoalho.
+fornal_oficina:     {paredes: caldris, piso: {tabuas: piso_tabua, lajota: piso_tijolo}}
+fornal_quarto:      {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_caldeiraria: {paredes: caldris, piso: {lajota: piso_tijolo}}
+fornal_assembleia:  {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_bar:         {paredes: caldris, piso: {tabuas: piso_tabua}}

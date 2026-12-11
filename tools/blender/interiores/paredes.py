@@ -99,6 +99,9 @@ def _materiais(p):
         from ferrugem_cidade import predio
         t = predio._materiais({})
         m["tijolo"], m["recozido"] = t["tijolo"], t["recozido"]
+        if p.get("cultura") == "caldris":   # F5-10: o tijolo de Caldris (rampa e textura próprias, STYLE §13)
+            m["tijolo"] = M("parede_tijolo_caldris", "tijolo_caldris", k=0.75, textura="tijolo_caldris.png",
+                            escala=0.38, oa=0.85, linhas=False)
         m["mancha"] = M("parede_mancha", p.get("reboco", "pedra"), k=0.5, textura="reboco.png", escala=0.7, oa=0.9,
                         linhas=False, tons=p.get("tons_reboco", [1, 3]))
     return m

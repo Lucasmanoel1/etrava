@@ -1,12 +1,29 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-12-09
+Última atualização: 2026-12-11
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). **F4 — sistemas da origem: na parada** (cartões em `docs/expansao/v0.3/F4.md`; F4-01 a F4-10 feitos; D-181 a aprovar).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). **F5 — Fornal inteira: na parada** (cartões em `docs/expansao/v0.3/F5.md`; F5-01 a F5-10 feitos; D-184 a aprovar).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F5 (Fornal inteira)
+**Feito (F5-01 a F5-10):**
+- **O Fundo completo:** portas do cortiço (quarto), da caldeiraria e do bar; a escada sobe ao Meio; mureta ao sul (D-177), rua mais cheia.
+- **O Meio** (56 × 40): rua das oficinas, praça com o mercado e bancas, a casa da assembleia, mureta ao sul. **O Alto** ao norte, do outro lado de um vão escuro (sem chão), com o relógio e janelas acesas à noite; não se entra.
+- **Quatro interiores** com paredes de tijolo de Caldris (conjunto novo `paredes_caldris`): o **quarto alugado** (onde o operário acorda; cama, baú, caixa de aluguel), a **caldeiraria** (2 caldeiras, a prensa do C1, o turno), a **casa da assembleia** (tribuna, bancos, editais), o **bar**. A oficina ganhou a bancada.
+- **11 moradores nomeados** com sprite e agenda (casa → turno → bar/assembleia): Brenn Hask (supervisor), Ilka Morn, Tavo Gerst, Jonas e Emil Kell, Rosa Trenk, Wern Adal, Hedda Lom, Gaspar Ruhl, Nena, Cabo Varn. Saíram os 4 NPCs de prova; a cena `prova_assembleia` usa gente de verdade.
+- **Retratos vazios** para os 11 e o operário (D-183); prompts prontos em `docs/arte/retratos-prompts.md`.
+- **Som de Fornal:** `musica.fornal` ("Industrial Revolution", "Long Note Four", "Dark Walk", de Kevin MacLeod), `amb.fornal_rua`, `amb.fabrica` (caldeiraria).
+
+**Testes:** `:core-sim:test`, `:game-client:test` verdes; `validateContent` 0 aviso; crônicas do Cap. I com todo evento igual (só `hash:` regravada, NPCs novos); fumaça com as 22 áreas (sementes 1–3, 0 falha, nos cartões); capturas `f5` (12) olhadas. `gradlew verificar` não rodou.
+
+**Como ver:** capturas `docs/capturas/f5/` (`fundo.png`, `interiores.png`, `meio_alto_noite.png`, `elenco.png`, `kit_*.png`); regerar com `gradlew :game-client:captures -Proteiro=f5 -Psaida=build/f5/f5`. No IntelliJ: `gradlew run --args="--debug"`, F1 → `origem fornal` (acorda no quarto); sair pela porta, a escada fica no leste do Fundo.
+
+**Problemas conhecidos:** **sem dia da semana nas agendas** (D-184): a assembleia não é só na quarta e os moradores trabalham no domingo; o toast "Lugar anotado: Pedra-Mansa" aparece em Fornal (antigo); interiores da caldeiraria e da assembleia ainda vazios de objeto; a escada e as portas não foram andadas à mão; Gerst e Ruhl só mostram bengala/caneca quando trabalham; ícones das receitas em placeholder.
+
+**A aprovar:** D-184 (condição de dia da semana entra no F6, junto com a assembleia e a greve).
 
 ## Parada do F4 (sistemas da origem)
 **Feito (F4-01 a F4-09):**
