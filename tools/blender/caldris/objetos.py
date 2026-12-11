@@ -170,3 +170,7 @@ def banca_rua(el, fase):
 
 
 FORMAS = {f.__name__: f for f in (poste_gas, cano_vapor, banca_rua)}
+
+
+from caldris import meio as _meio  # noqa: E402  (F5-02: o Meio e o Alto)
+FORMAS.update(_meio.FORMAS)

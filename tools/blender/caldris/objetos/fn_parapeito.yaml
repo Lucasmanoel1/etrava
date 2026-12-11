@@ -1,0 +1,11 @@
+# F5-02: Mureta de ferro de 2 m (ao longo de x). Pegada 2 × 0,5 m, altura 1,25 m.
+# Formas em caldris/meio.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_parapeito
+quadro: [140, 120]
+ancora: [70, 80]
+manifesto:
+  - {id: prop.fn_parapeito, folhas: [fn_parapeito]}
+elementos:
+  - {nome: fn_parapeito, forma: parapeito}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -1,0 +1,28 @@
+# As oficinas do Meio de Fornal (F5-02): fileira de duas portas largas de oficina (uma de tábua e ferro, outra
+# aberta com a boca da forja acesa) e um andar de moradia em cima; chaminé de tijolo. Dois andares altos.
+# Pegada 12 × 6 m, altura 9 m (content/props/caldris.yaml). O corpo deixa 0,3 m de folga ao sul e 0,2 m nos lados.
+# Campos: caldris/predio_caldris.py.
+tipo: predio_caldris
+id: fn_oficinas
+manifesto: {id: prop.fn_oficinas}
+quadro: [920, 680]
+ancora: [330, 490]
+largura: 12.0
+profundidade: 6.0
+altura: 9.0
+andares: 2
+corpo: [11.6, 5.6, 0.0, -0.1]
+janela: [0.8, 1.9]
+variantes:
+  - nome: a
+    semente: 131
+    cobertura: chapa
+    fuligem: 0.7
+    porta: {pos: 2.9, largura: 2.6, altura: 2.9}
+    portao: {pos: 8.7, largura: 2.6, altura: 2.9}
+    lampiao: {pos: 5.8, z: 2.6}
+    janelas: {S: [1.0, 4.4, 5.8, 7.2, 10.6], E: [1.4, 3.0, 4.6]}
+    acesas: 4
+    chamine: {x: -3.5, y: -1.4, acima: 2.4}
+    cano: {face: E, pos: 4.2}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -148,3 +148,59 @@
   footprint: [1.0, 1.0]
   height: 2.0
   blocks: true
+# F5-02: o Meio e o Alto (exteriores). Fichas em tools/blender/caldris/construcoes e objetos; formas em caldris/meio.py.
+- id: fn_oficinas
+  category: construcao
+  footprint: [12.0, 6.0]
+  height: 9.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.3, 2.45], radius: 4.8, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.9, 3.5, 1.4], radius: 8.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [-4.8, 3.3, 6.11], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [-1.4, 3.3, 6.11], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [1.4, 3.3, 6.11], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [6.4, 1.3, 6.11], radius: 3.4, color: [0.78, 0.84, 0.5]}
+
+- id: fn_casa_assembleia
+  category: construcao
+  footprint: [10.0, 8.0]
+  height: 9.2
+  blocks: true
+  lights:
+    - {offset: [-1.6, 4.2, 2.45], radius: 4.8, color: [0.78, 0.84, 0.5]}
+    - {offset: [-2.4, 4.2, 2.57], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [2.4, 4.2, 2.57], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [5.4, 2.1, 2.57], radius: 3.4, color: [0.78, 0.84, 0.5]}
+    - {offset: [5.4, -2.5, 2.57], radius: 3.4, color: [0.78, 0.84, 0.5]}
+
+- id: fn_mercado
+  category: construcao
+  footprint: [10.0, 6.0]
+  height: 4.7
+  blocks: true
+  lights:
+    - {offset: [-3.4, 1.52, 3.55], radius: 5.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [0.0, 1.52, 3.55], radius: 5.0, color: [0.78, 0.84, 0.5]}
+    - {offset: [3.4, 1.52, 3.55], radius: 5.0, color: [0.78, 0.84, 0.5]}
+
+- id: fn_escada_fundo
+  category: construcao
+  footprint: [4.0, 3.0]
+  height: 2.0
+  blocks: true
+  lights:
+    - {offset: [1.5, 1.3, 1.35], radius: 4.0, color: [0.78, 0.84, 0.5]}
+
+- id: fn_parapeito
+  category: objeto
+  footprint: [2.0, 0.5]
+  height: 1.25
+  blocks: true
+
+# O Alto: sem pegada (fica fora do chão andável, na borda norte do Meio, desenhado atrás de tudo).
+- id: fn_alto_fundo
+  category: construcao
+  footprint: [0.0, 0.0]
+  height: 24.0
+  blocks: false

@@ -5675,6 +5675,18 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_balcao_bar.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_alto_fundo"
+  type: "sprite"
+  file: "arte/objetos/fn_alto_fundo.png"
+  anchor:
+  - 521.0
+  - 669.0
+  emissive: "arte/objetos/fn_alto_fundo_brilho.png"
+  meta: "arte/objetos/fn_alto_fundo.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_alto_fundo.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_banca"
   type: "sprite"
   file: "arte/objetos/fn_banca.png"
@@ -5805,6 +5817,18 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_cartaz.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_casa_assembleia"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_assembleia_a.png"
+  anchor:
+  - 288.0
+  - 339.0
+  emissive: "arte/construcoes/fn_casa_assembleia_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_assembleia_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_assembleia.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_casa_turno"
   type: "sprite"
   file: "arte/construcoes/fn_casa_turno_a.png"
@@ -5835,6 +5859,18 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_cortico.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_escada_fundo"
+  type: "sprite"
+  file: "arte/objetos/fn_escada_fundo.png"
+  anchor:
+  - 113.0
+  - 113.0
+  emissive: "arte/objetos/fn_escada_fundo_brilho.png"
+  meta: "arte/objetos/fn_escada_fundo.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_escada_fundo.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_escada_meio"
   type: "sprite"
   file: "arte/construcoes/fn_escada_meio.png"
@@ -5856,6 +5892,40 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_mercado"
+  type: "sprite"
+  file: "arte/objetos/fn_mercado.png"
+  anchor:
+  - 258.0
+  - 232.0
+  meta: "arte/objetos/fn_mercado.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_mercado.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_oficinas"
+  type: "sprite"
+  file: "arte/construcoes/fn_oficinas_a.png"
+  anchor:
+  - 278.0
+  - 394.0
+  emissive: "arte/construcoes/fn_oficinas_a_brilho.png"
+  meta: "arte/construcoes/fn_oficinas_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_oficinas.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_parapeito"
+  type: "sprite"
+  file: "arte/objetos/fn_parapeito.png"
+  anchor:
+  - 41.0
+  - 54.0
+  meta: "arte/objetos/fn_parapeito.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_parapeito.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_poste_gas"
   type: "sprite"
