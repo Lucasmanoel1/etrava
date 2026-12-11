@@ -1,0 +1,26 @@
+# A casa da assembleia do Meio de Fornal (F5-02): salão de tijolo de um andar alto, frontão triangular com o
+# letreiro em branco (sem texto), porta dupla de ferro e tábua, janelas altas, lampião ao lado da porta.
+# Pegada 10 × 8 m, altura 9,2 m até a ponta do frontão (content/props/caldris.yaml). O corpo deixa 0,4 m de
+# folga ao sul (o frontão e o degrau) e 0,2 m nos lados. Campos: caldris/predio_caldris.py.
+tipo: predio_caldris
+id: fn_casa_assembleia
+manifesto: {id: prop.fn_casa_assembleia}
+quadro: [900, 640]
+ancora: [320, 470]
+largura: 10.0
+profundidade: 8.0
+altura: 7.0
+andares: 1
+corpo: [9.6, 7.6, 0.0, -0.2]
+janela: [0.9, 2.8]
+variantes:
+  - nome: a
+    semente: 141
+    cobertura: lousa
+    fuligem: 0.35
+    porta: {pos: 4.8, largura: 2.2, altura: 3.0, dupla: true}
+    frontao: {pos: 4.8, largura: 9.6, altura: 2.0, letreiro: [1.4, 0.8]}
+    lampiao: {pos: 3.2, z: 2.6}
+    janelas: {S: [1.3, 2.4, 7.2, 8.3], E: [1.5, 3.8, 6.1]}
+    acesas: 4
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -1,0 +1,11 @@
+# F5-02: O telheiro de ferro sobre três bancas, aberto. Pegada 10 × 6 m, altura 4,7 m.
+# Formas em caldris/meio.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_mercado
+quadro: [680, 500]
+ancora: [300, 340]
+manifesto:
+  - {id: prop.fn_mercado, folhas: [fn_mercado]}
+elementos:
+  - {nome: fn_mercado, forma: mercado}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

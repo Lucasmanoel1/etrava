@@ -11,7 +11,7 @@ import random
 import bmesh
 from mathutils import Vector
 
-from construcoes.casa import _bm_caixa, _objeto_de
+from construcoes.casa import _bm_caixa, _diagonal, _objeto_de
 from ferrugem_cidade.predio import _caixa_local, _poligono_local
 from nucleo import geo
 
@@ -161,3 +161,43 @@ def respiros(lista, parede, M):
         geo.vazio("ponto.fumaca_respiro", local=(r["x"], -r["y"], z))
         pontos.append([round(r["x"], 3), round(r["y"], 3), round(z + 0.05, 3)])
     return pontos
+
+
+def frontao(a, P, M, z0):
+    """Frontão triangular de tijolo sobre a face S (F5-02), com a cornija inclinada e o letreiro de ferro em
+    branco (sem texto). a: {pos, largura, altura, prof}; z0 = topo da platibanda. Fica dentro da folga
+    da frente (n de 0 a `prof`)."""
+    pos, larg, alt = a["pos"], a["largura"], a.get("altura", 2.0)
+    prof = a.get("prof", 0.25)
+    u0, u1 = pos - larg / 2, pos + larg / 2
+
+    def prisma(bm):
+        fr = [bm.verts.new(P(u, prof, z)) for u, z in ((u0, z0), (u1, z0), (pos, z0 + alt))]
+        tr = [bm.verts.new(P(u, 0.0, z)) for u, z in ((u0, z0), (u1, z0), (pos, z0 + alt))]
+        bm.faces.new(fr)
+        bm.faces.new(tr[::-1])
+        for i in range(3):
+            j = (i + 1) % 3
+            bm.faces.new([tr[i], tr[j], fr[j], fr[i]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    _objeto_de("frontao", prisma, M["tijolo"])
+
+    def cornija(bm):
+        for s in (-1, 1):
+            ub = pos + s * (larg / 2 + 0.1)
+            a0 = Vector(P(ub, prof + 0.12, z0 - 0.05))
+            a1 = Vector(P(pos, prof + 0.12, z0 + alt + 0.1))
+            _diagonal(bm, a0, a1, 0.2)
+        _caixa_local(bm, P, u0 - 0.15, u1 + 0.15, -0.01, prof + 0.14, z0 - 0.12, z0 + 0.04)
+    _objeto_de("frontao_cornija", cornija, M["cinta"])
+    ly, lh = a.get("letreiro", [0.8, 0.9])
+    zc = z0 + 0.35
+    _objeto_de("letreiro", lambda bm: _caixa_local(bm, P, pos - ly, pos + ly, prof, prof + 0.06, zc, zc + lh),
+               M["caixilho"])
+
+    def moldura(bm):
+        for (ua, ub, za, zb) in ((pos - ly - 0.08, pos + ly + 0.08, zc - 0.07, zc),
+                                 (pos - ly - 0.08, pos + ly + 0.08, zc + lh, zc + lh + 0.07),
+                                 (pos - ly - 0.08, pos - ly, zc, zc + lh), (pos + ly, pos + ly + 0.08, zc, zc + lh)):
+            _caixa_local(bm, P, ua, ub, prof, prof + 0.1, za, zb)
+    _objeto_de("letreiro_moldura", moldura, M["latao"])

@@ -36,6 +36,8 @@ Campos do F2-03 (pecas_caldris.py; só acréscimos):
   portao         {pos, largura, altura}: portão gradeado na face S com a boca da caldeira acesa (luz_gas)
   chamine_alta   {x, y, altura, base, topo, cintas}: chaminé de tijolo cônica, cintas de ferro (fumaça)
   respiros       [{x, y, acima}]: tubos de escape de vapor no telhado (pontos de fumaça)
+  frontao        {pos, largura, altura, prof, letreiro}: frontão triangular sobre a face S, com letreiro em branco (F5-02)
+  porta.dupla    true: folha dupla (tira de ferro ao meio e duas fileiras de rebites)
   forma          "escadaria": outra peça, a escadaria junto ao muro de arrimo (escadaria_caldris.py)
 """
 import math
@@ -170,6 +172,15 @@ def _porta(porta, P, M, z0=0.0, nome="porta", soleira=True):
         for z in (0.55, 0.95, 1.35, 1.75):                                 # fileira de rebites
             _caixa_local(bm, P, pos - 0.02, pos + 0.02, 0.006, 0.035, z0 + z, z0 + z + 0.04)
     _objeto_de(nome + "_ferro", ferro, M["ferro"])
+    if porta.get("dupla"):
+        def meio(bm):
+            _caixa_local(bm, P, pos - 0.04, pos + 0.04, 0.006, 0.05, z0, z0 + alt)
+            for dx in (-1, 1):
+                for z in (0.9, 1.5, 2.1):
+                    if z < alt - 0.2:
+                        _caixa_local(bm, P, pos + dx * hl * 0.5 - 0.03, pos + dx * hl * 0.5 + 0.03, 0.006, 0.04,
+                                     z0 + z, z0 + z + 0.06)
+        _objeto_de(nome + "_meio", meio, M["ferro"])
     if soleira:
         _objeto_de(nome + "_soleira", lambda bm: _caixa_local(bm, P, pos - hl - 0.15, pos + hl + 0.15, -0.01, 0.2,
                                                             0.0, 0.09), M["base"])
@@ -356,6 +367,9 @@ def construir(p):
     # o tapete do telhado (quase plano, com uma queda mínima para o fundo da platibanda)
     _objeto_de("telhado", lambda bm: _bm_caixa(bm, bx0 + PLAT_ESP, bx1 - PLAT_ESP, by0 + PLAT_ESP, by1 - PLAT_ESP,
                                                parede, parede + 0.14), M["teto"])
+
+    if p.get("frontao"):
+        pecas_caldris.frontao(p["frontao"], S, M, parede + plat + 0.06)
 
     # --- fuligem: tijolos recozidos e escorridos sob a cornija
     _recozidos("recozidos", [(S, 0.0, comp["S"], 0.0, lambda u: parede), (E, 0.0, comp["E"], 0.0, lambda u: parede)],

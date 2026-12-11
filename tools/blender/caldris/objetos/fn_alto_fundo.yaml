@@ -1,0 +1,12 @@
+# F5-02: O Alto: silhueta de prédios de escritório (~30 m), SEM pegada. Fica atrás de tudo, na borda norte do Meio.
+# Formas em caldris/meio.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_alto_fundo
+quadro: [1160, 1000]
+ancora: [580, 700]
+ss: 2
+manifesto:
+  - {id: prop.fn_alto_fundo, folhas: [fn_alto_fundo]}
+elementos:
+  - {nome: fn_alto_fundo, forma: alto_fundo}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

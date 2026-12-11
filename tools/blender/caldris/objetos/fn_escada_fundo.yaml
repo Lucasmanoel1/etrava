@@ -1,0 +1,11 @@
+# F5-02: O topo da escada que desce ao Fundo, par do fn_escada_meio. Pegada 4 × 3 m, altura 2 m.
+# Formas em caldris/meio.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_escada_fundo
+quadro: [300, 240]
+ancora: [150, 150]
+manifesto:
+  - {id: prop.fn_escada_fundo, folhas: [fn_escada_fundo]}
+elementos:
+  - {nome: fn_escada_fundo, forma: escada_topo}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
