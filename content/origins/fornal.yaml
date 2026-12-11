@@ -2,9 +2,9 @@
 id: fornal
 name: O operário de Fornal
 description: "Você trabalha numa oficina que conserta as máquinas das fábricas de Fornal, uma cidade barulhenta que se empilha em níveis. Aprendeu a ouvir uma engrenagem antes de ela falhar, e há uma que anda falhando."
-start: fornal_oficina/jogador
+start: fornal_quarto/jogador
 sprite: personagem.operario
-portrait: retrato.aprendiz
+portrait: retrato.operario
 chapter: cap1_fornal
 comarca: fornal
 available: false

@@ -100,7 +100,7 @@
 # O F4-09 escreve o conteúdo de verdade. Só existem na partida da origem do aluguel (rents.yaml).
 - id: bau_quarto
   name: Baú do quarto
-  at: fornal_oficina/bau
+  at: fornal_quarto/bau
   restockDays: 0
   items:
     - {item: pregos, qty: 2}
@@ -108,6 +108,6 @@
 
 - id: rua_quarto
   name: Pertences na rua
-  at: fornal_fundo/oficina_porta
+  at: fornal_fundo/cortico_porta
   restockDays: 0
   when: {flag: despejado.prova_quarto}

@@ -254,8 +254,57 @@
   ambience: amb.fornal_rua
   exits:
     - {spot: oficina_porta, to: fornal_oficina, spawn: porta}
-    # F5-04: pontos prontos no mapa; a junção liga quando as áreas existirem.
-    # F5-06: - {spot: cortico_porta, to: fornal_quarto, spawn: porta}
-    # F5-06: - {spot: caldeiraria_porta, to: fornal_caldeiraria, spawn: porta}
-    # F5-06: - {spot: bar_porta, to: fornal_bar, spawn: porta}
+    - {spot: cortico_porta, to: fornal_quarto, spawn: porta}
+    - {spot: caldeiraria_porta, to: fornal_caldeiraria, spawn: porta}
+    - {spot: bar_porta, to: fornal_bar, spawn: porta}
     # F5-05: - {spot: escada, to: fornal_meio, spawn: escada_fundo}
+
+# F5-06: os quatro interiores de Fornal.
+- id: fornal_quarto
+  name: O quarto alugado
+  place: Fornal
+  location: fornal
+  map: fornal_quarto.tmj
+  mapPos: [0.5, 0.52]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: cortico_porta}
+
+- id: fornal_caldeiraria
+  name: A caldeiraria
+  place: Fornal
+  location: fornal
+  map: fornal_caldeiraria.tmj
+  mapPos: [0.54, 0.48]
+  interior: true
+  music: musica.fornal
+  ambience: amb.fabrica
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: caldeiraria_porta}
+
+- id: fornal_assembleia
+  name: A casa da assembleia
+  place: Fornal
+  location: fornal
+  map: fornal_assembleia.tmj
+  mapPos: [0.56, 0.46]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  # F5-05: ainda sem saída (o Meio não existe); a junção liga a linha abaixo quando existir:
+  # exits:
+  #   - {spot: porta, to: fornal_meio, spawn: assembleia_porta}
+
+- id: fornal_bar
+  name: O bar
+  place: Fornal
+  location: fornal
+  map: fornal_bar.tmj
+  mapPos: [0.55, 0.52]
+  interior: true
+  music: musica.taverna
+  ambience: amb.taverna
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: bar_porta}

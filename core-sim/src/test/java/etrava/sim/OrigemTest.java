@@ -87,7 +87,7 @@ class OrigemTest {
         Simulation sim = Simulation.newGame(real, 4, null, Simulation.PACE_NORMAL, "fornal");
         World w = sim.stateWorld();
         assertEquals("fornal", w.origin);
-        assertEquals("fornal_oficina", w.areaId);
+        assertEquals("fornal_quarto", w.areaId);
         assertEquals("cap1_fornal", w.playerChapter);
         assertTrue(w.flag("operario_de_fornal"));
         assertFalse(w.flag("aprendiz_de_avel"));
