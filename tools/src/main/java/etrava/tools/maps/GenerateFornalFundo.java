@@ -87,10 +87,16 @@ public final class GenerateFornalFundo {
         objeto(m, "fn_banca", 44.0, 25.2, 2, 1);
         // F2-07: o lado sul fica baixo (parapeito sobre o Fundo que desce): fachada de 10 m ali cobriria
         // 15 m de rua na tela. Caixotes, bancas e postes no parapeito; a cidade densa é o lado norte.
-        for (double x = 2; x < 52; x += 4) {
-            if (x == 10 || x == 30) continue;   // as bancas
-            m.prop("caixote", x, 35.6);
-        }
+        // F5-04: o lado sul fecha com mureta de ferro (fn_parapeito, 2 x 0,5 ao longo de x), contínua
+        for (double x = 2; x < 53; x += 2) m.prop("fn_parapeito", x, 35.5);
+        for (double x : new double[] {4, 14, 22, 38, 47}) m.prop("caixote", x, 34.4);
+        // F5-04: a rua mais cheia: caixotes, barris e canos onde estava vazia
+        for (double[] p : new double[][] {{2.5, 26.6}, {12.0, 26.5}, {20.0, 26.6}, {29.5, 26.6}, {40.5, 26.6}, {51.5, 26.6}})
+            m.prop("caixote", p[0], p[1]);
+        for (double[] p : new double[][] {{16.2, 26.4}, {37.5, 26.5}, {49.5, 31.5}}) m.prop("barril", p[0], p[1]);
+        objeto(m, "fn_cano", 12.5, 20.0, 1, 4);
+        objeto(m, "fn_cano", 38.5, 20.0, 1, 4);
+        objeto(m, "fn_banca", 20.0, 25.2, 2, 1);
         for (double x : new double[] {6, 18, 42}) objeto(m, "fn_poste_gas", x, 34.6, 1, 1);
         m.prop("barril", 37.5, 13.2);
 
@@ -99,9 +105,21 @@ public final class GenerateFornalFundo {
         m.spot("chegada", 4.5, 29.0);
         m.spot("oficina_porta", 14.5, 24.7);         // a casa de turno do meio: a oficina de máquinas
         m.spawn("oficina_porta", 14.5, 25.9);
+        m.spot("cortico_porta", 8.0, 24.7);          // F5-04: -> fornal_quarto
+        m.spawn("cortico_porta", 8.0, 25.9);
         m.spot("bar_porta", 32.5, 24.7);
+        m.spawn("bar_porta", 32.5, 25.9);
+        m.spot("caldeiraria_porta", 25.5, 13.0);     // F5-04: -> fornal_caldeiraria
+        m.spawn("caldeiraria_porta", 25.5, 13.9);
         m.spot("caldeiraria", 25.5, 13.0);
-        m.spot("escada", 50.0, 24.7);
+        m.spot("escada", 50.0, 24.7);                // F5-04: -> fornal_meio (e o Meio volta aqui)
+        m.spawn("escada", 50.0, 25.9);
+        m.spot("cortico_escada", 10.5, 25.3);        // Gerst sentado
+        m.spot("lom_porta", 6.5, 25.3);              // a senhoria
+        m.spot("ronda_1", 6.0, 29.0);
+        m.spot("ronda_2", 25.5, 29.5);
+        m.spot("ronda_3", 46.0, 29.0);
+        m.spot("ambulante", 31.0, 32.4);
         m.spot("rua", 25.5, 28.5);
         m.spot("gente_1", 8.0, 25.2);
         m.spot("gente_2", 21.0, 27.5);
