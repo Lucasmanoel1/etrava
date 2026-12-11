@@ -2,7 +2,7 @@
 - id: turno_caldeiraria
   name: Turno na caldeiraria
   giver: fn_supervisor
-  at: fornal_fundo/caldeiraria
+  at: fornal_caldeiraria/supervisor
   from: "06:00"
   to: "06:30"
   hours: 6

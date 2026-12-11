@@ -53,7 +53,7 @@ class RoteiroTest {
             new Effect.StartTrade("taverna"), new Effect.Encounter("e"), new Effect.NpcSchedule("avel", "estrada"),
             new Effect.Travel("estrada_do_cobre", "posto_encruzilhada"), new Effect.Party("avel", true),
             new Effect.Group("turno", -2), new Effect.IrPara("avel", "porta"), new Effect.Olhar("avel", "player"),
-            new Effect.Esperar(1.5), new Effect.Scene("prova_assembleia", "fornal_fundo"));
+            new Effect.Esperar(1.5), new Effect.Scene("prova_assembleia", "fornal_assembleia"));
 
     @Test
     void todoTipoDeCondicaoTemFrase() {

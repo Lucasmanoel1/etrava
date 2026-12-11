@@ -1,0 +1,14 @@
+# Nena (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_ambulante
+name: Nena
+layer: B
+sprite: personagem.fn_ambulante
+faction: fornal
+portrait: retrato.fn_ambulante
+opinion: 0
+about: "Ambulante. Vende na rua do Fundo de manhã e no mercado do Meio depois."
+schedule:
+  - {from: "06:00", to: "09:00", do: vender, at: fornal_fundo/ambulante}
+  - {from: "09:00", to: "10:00", do: andar, at: fornal_meio/escada_fundo}
+  - {from: "10:00", to: "17:00", do: vender, at: fornal_meio/banca_1}
+  - {from: "17:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

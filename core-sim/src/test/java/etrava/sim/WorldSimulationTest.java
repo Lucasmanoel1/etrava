@@ -58,7 +58,7 @@ class WorldSimulationTest {
 
     @Test
     void agendaDosNpcsCobreODiaInteiro() {
-        assertEquals(49, content.npcs().size()); // 43 + o aprendiz (F1-02) + 4 de prova da cena de grupo (F4-06) + o supervisor (F4-09)
+        assertEquals(55, content.npcs().size()); // 43 + o aprendiz (F1-02) + os 11 de Fornal (F5-07)
         for (NpcDef npc : content.npcs().values()) {
             for (int minute = 0; minute < 1440; minute += 5) {
                 assertNotNull(npc.blockAt(minute), npc.id() + " sem bloco no minuto " + minute);

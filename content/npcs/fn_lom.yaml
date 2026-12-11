@@ -1,0 +1,12 @@
+# Hedda Lom (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_lom
+name: Hedda Lom
+layer: B
+sprite: personagem.fn_lom
+faction: fornal
+portrait: retrato.fn_lom
+opinion: 0
+about: "Dona do cortiço. Cobra o aluguel na porta, de xale e com o molho de chaves."
+schedule:
+  - {from: "08:00", to: "20:00", do: trabalhar, at: fornal_fundo/lom_porta}
+  - {from: "20:00", to: "08:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

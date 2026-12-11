@@ -1,0 +1,12 @@
+# Wern Adal (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_adal
+name: Wern Adal
+layer: B
+sprite: personagem.fn_adal
+faction: fornal
+portrait: retrato.fn_adal
+opinion: 0
+about: "Fiscal da Companhia. Anda limpo, com uma pasta, e traz os editais ao Meio."
+schedule:
+  - {from: "09:00", to: "17:00", do: trabalhar, at: fornal_meio/adal_mesa}
+  - {from: "17:00", to: "09:00", do: dormir, at: fornal_meio/alto_subida, hidden: true}
