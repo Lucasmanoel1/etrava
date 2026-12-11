@@ -8,13 +8,13 @@
 #   period:   dias por período (vence no último dia pago); grace: dias de atraso até o despejo
 #   group:    grupo que perde 5 de reputação no despejo
 #   cronicas: texto provisório até o F4-09 / F6
-# F4-09: o quarto do operário, provisório na oficina de Fornal (o F5 faz o quarto de verdade).
+# F5-06: o quarto do operário, no cortiço de Fornal (fornal_quarto); a rua é a calçada do cortiço.
 # Sem senhorio por enquanto: paga-se na caixa de aluguel do quarto.
 
 - id: prova_quarto
   origin: fornal
   landlord: null
-  room: fornal_oficina
+  room: fornal_quarto
   bed: cama
   chest: bau_quarto
   street: rua_quarto

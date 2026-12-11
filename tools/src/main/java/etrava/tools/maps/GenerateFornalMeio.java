@@ -93,6 +93,7 @@ public final class GenerateFornalMeio {
         m.spawn("escada_fundo", 8.0, 33.0);
         m.spot("escada_fundo", 8.0, 33.0);
         m.spot("assembleia_porta", 48.0, 26.7);
+        m.spawn("assembleia_porta", 48.0, 28.0);   // quem sai da assembleia aparece na praça
         m.spot("mercado", 34.0, 32.6);
         m.spot("banca_1", 31.0, 34.8);
         m.spot("banca_2", 34.0, 34.8);

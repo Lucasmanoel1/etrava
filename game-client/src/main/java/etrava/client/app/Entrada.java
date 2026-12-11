@@ -280,7 +280,7 @@ public final class Entrada extends InputAdapter {
             if (r.room().equals(area) && ctx.sim.stateWorld().aluguel.containsKey(r.id())) rentId = r.id();
         if (rentId == null) return;
         for (var pr : ctx.sim.area().props()) {
-            if (!"caixa_aluguel".equals(pr.propId()) || Math.hypot(pr.x() - worldPoint[0], pr.y() - worldPoint[1]) > 1.2) continue;
+            if (!pr.propId().contains("caixa_aluguel") || Math.hypot(pr.x() - worldPoint[0], pr.y() - worldPoint[1]) > 1.2) continue;
             hoverCaixa = rentId;
             caixaX = pr.x();
             caixaY = pr.y();

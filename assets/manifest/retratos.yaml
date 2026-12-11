@@ -154,6 +154,11 @@
   file: retratos/nono.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.operario
+  type: portrait
+  file: retratos/operario.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
 - id: retrato.pipo
   type: portrait
   file: retratos/pipo.png

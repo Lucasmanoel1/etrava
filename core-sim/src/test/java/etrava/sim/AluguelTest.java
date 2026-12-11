@@ -96,8 +96,8 @@ class AluguelTest {
         ate(sim, 11);
         assertTrue(w.flag("despejado." + ID));
         // dormir na cama do quarto despejado é recusado com motivo
-        var cama = db.area("fornal_oficina").spots().get("cama");
-        sim.submit(new Command.EnterArea("fornal_oficina", "porta"));
+        var cama = db.area("fornal_quarto").spots().get("cama");
+        sim.submit(new Command.EnterArea("fornal_quarto", "porta"));
         sim.step();
         w.player.x = cama.x();
         w.player.y = cama.y();

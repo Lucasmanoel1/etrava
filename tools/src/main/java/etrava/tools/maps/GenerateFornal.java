@@ -29,10 +29,8 @@ public final class GenerateFornal {
         m.room(1, 1, 15, 11, LAJOTA, norte, oeste);
         m.prop("caixote", 13.4, 2.0);
         m.prop("barril", 2.0, 2.0);
-        m.prop("caixa_aluguel", 4.5, 2.4);   // F4-07: onde se paga o aluguel do quarto, entre a cama e o baú
+        m.prop("fn_bancada_ferro", 4.5, 2.5);   // F5-06: a bancada da oficina (a caixa de aluguel foi para o quarto)
         m.spot("porta", 7.5, 1.5);
-        m.spot("cama", 3.5, 3.5);            // F4-03: a cama e o baú do quarto alugado (estavam só no .tmj)
-        m.spot("bau", 5.5, 3.5);
         m.spawn("porta", 7.5, 2.9);
         m.spawn("jogador", 7.5, 5.5);
         return m;
