@@ -243,14 +243,14 @@
   exits:
     - {spot: porta, to: fornal_fundo, spawn: oficina_porta}   # F2-06: a porta para o Fundo
 
-# F2-06: o Fundo de Fornal (quarteirão da fatia). Música e ambiente emprestados até a Fase F4.
+# F2-06: o Fundo de Fornal. Som de Fornal desde o F5-08.
 - id: fornal_fundo
   name: O Fundo
   place: Fornal
   location: fornal
   map: fornal_fundo.tmj
   mapPos: [0.52, 0.5]
-  music: musica.estrada
-  ambience: amb.vila
+  music: musica.fornal
+  ambience: amb.fornal_rua
   exits:
     - {spot: oficina_porta, to: fornal_oficina, spawn: porta}

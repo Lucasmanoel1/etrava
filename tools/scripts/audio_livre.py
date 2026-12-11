@@ -78,6 +78,8 @@ MUSICAS = {
     "musica.ruina": ["Ossuary 5 - Rest", "Ossuary 6 - Air", "Gathering Darkness", "Rites"],
     "musica.combate": ["Crossing the Chasm", "Five Armies", "Prelude and Action"],
     "musica.menu": ["Heavy Heart"],
+    # F5-08: Fornal (Caldris) — metal e drone, sem a gaita da vila
+    "musica.fornal": ["Industrial Revolution", "Long Note Four", "Dark Walk"],
 }
 VOLUME_MUSICA = {"musica.combate": -18.0}   # dB RMS; o resto em -20
 
@@ -373,6 +375,32 @@ def fazer_ambientes(entradas):
                              credito("commons_restaurant", "pagdev_fire", "tinysized", "kenney_rpg"))
     # estrutura enterrada: o laço de masmorra como veio (vento baixo e gotas)
     feitos["amb.ruina"] = (laco(nivelar(caverna, -28), 4), credito("jaggedstone_dungeon"))
+
+    # F5-08: Fornal. Ronco de máquina (o vento só no grave), vapor (ruído agudo que sobe e desce),
+    # gente ao longe e marteladas de ferro espalhadas; a fábrica é o mesmo mais perto e com fogo.
+    martelo = [aparar(ler(fonte(T + "metal-hammer-hit-0%d.wav" % i))) for i in (1, 2)]
+    ferro = martelo + [aparar(ler(fonte(K + "metalPot%d.ogg" % i))) for i in (1, 2, 3)] + \
+            [aparar(ler(fonte(K + "metalLatch.ogg")))]
+
+    def vapor(seg, db):
+        n = int(seg * SR)
+        ruido = RNG.standard_normal((n, 2)).astype("float32")
+        env = np.zeros(n, dtype="float32")
+        for _ in range(int(seg / 7)):   # um jato a cada ~7 s: sobe rápido, some devagar
+            a = int(RNG.integers(0, n)); d = int(RNG.uniform(1.5, 4.0) * SR)
+            curva = np.concatenate([np.linspace(0, 1, d // 5), np.linspace(1, 0, d - d // 5)])
+            env[a: a + d] += curva[: n - a] * RNG.uniform(0.4, 1.0)
+        return nivelar(filtro(ruido * env[:, None], agudo=2500, grave=9000), db)
+
+    seg = 64
+    ronco = nivelar(filtro(trecho(vento, seg + 6, 10), grave=160, agudo=30), -30)
+    gente = nivelar(filtro(repetir(murmurio, seg + 6), grave=1400, agudo=200), -36)[: len(ronco)]
+    x = espalhar(ronco + gente + vapor(len(ronco) / SR, -40), ferro, 14, (0.04, 0.12))
+    feitos["amb.fornal_rua"] = (laco(x, 5), credito("commons_wind", "commons_restaurant", "tinysized", "kenney_rpg"))
+    ronco = nivelar(filtro(trecho(vento, seg + 6, 30), grave=220, agudo=30), -25)
+    f = nivelar(repetir(fogo, seg + 8), -31)[: len(ronco)]
+    x = espalhar(ronco + f + vapor(len(ronco) / SR, -34), martelo, 30, (0.10, 0.30))
+    feitos["amb.fabrica"] = (laco(x, 5), credito("commons_wind", "pagdev_fire", "tinysized"))
 
     for aid, (x, cred) in feitos.items():
         rel = "audio/livre/ambiente/" + aid.replace("amb.", "").replace(".", "_") + ".ogg"

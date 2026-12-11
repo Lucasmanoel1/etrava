@@ -3,54 +3,6 @@
 # efeitos e ambientes CC0 ou em domínio público. Tem prioridade sobre audio.yaml (a síntese
 # do M8). Em música, `files` é uma lista de faixas: o jogo sorteia, respira e toca outra.
 
-- id: musica.vila
-  type: music
-  files: [audio/livre/musica/angevin_b.ogg, audio/livre/musica/suonatore_di_liuto.ogg, audio/livre/musica/teller_of_the_tales.ogg, audio/livre/musica/pippin_the_hunchback.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Angevin B', 'Suonatore di Liuto', 'Teller of the Tales', 'Pippin the Hunchback'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.noite
-  type: music
-  files: [audio/livre/musica/evening_fall_harp.ogg, audio/livre/musica/midnight_tale.ogg, audio/livre/musica/decline.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Evening Fall - Harp', 'Midnight Tale', 'Decline'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.casa
-  type: music
-  files: [audio/livre/musica/lord_of_the_land.ogg, audio/livre/musica/village_consort.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Lord of the Land', 'Village Consort'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.taverna
-  type: music
-  files: [audio/livre/musica/master_of_the_feast.ogg, audio/livre/musica/folk_round.ogg, audio/livre/musica/achaidh_cheide.ogg, audio/livre/musica/thatched_villagers.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Master of the Feast', 'Folk Round', 'Achaidh Cheide', 'Thatched Villagers'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.estrada
-  type: music
-  files: [audio/livre/musica/moorland.ogg, audio/livre/musica/skye_cuillin.ogg, audio/livre/musica/dark_times.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Moorland', 'Skye Cuillin', 'Dark Times'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.ruina
-  type: music
-  files: [audio/livre/musica/ossuary_5_rest.ogg, audio/livre/musica/ossuary_6_air.ogg, audio/livre/musica/gathering_darkness.ogg, audio/livre/musica/rites.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Ossuary 5 - Rest', 'Ossuary 6 - Air', 'Gathering Darkness', 'Rites'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.combate
-  type: music
-  files: [audio/livre/musica/crossing_the_chasm.ogg, audio/livre/musica/five_armies.ogg, audio/livre/musica/prelude_and_action.ogg]
-  source: "Kevin MacLeod (incompetech.com): 'Crossing the Chasm', 'Five Armies', 'Prelude and Action'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
-- id: musica.menu
-  type: music
-  file: audio/livre/musica/heavy_heart.ogg
-  source: "Kevin MacLeod (incompetech.com): 'Heavy Heart'. Convertido para OGG e nivelado"
-  license: CC-BY-4.0
-
 - id: sfx.passo.terra
   type: sound
   files: [audio/livre/efeitos/passo_terra_1.ogg, audio/livre/efeitos/passo_terra_2.ogg, audio/livre/efeitos/passo_terra_3.ogg, audio/livre/efeitos/passo_terra_4.ogg, audio/livre/efeitos/passo_terra_5.ogg]
@@ -159,6 +111,60 @@
   source: "U.S. National Park Service (commons.wikimedia.org/wiki/File:Wolf_howls.ogg, Domínio público). Recortado e nivelado"
   license: dominio-publico
 
+- id: musica.vila
+  type: music
+  files: [audio/livre/musica/angevin_b.ogg, audio/livre/musica/suonatore_di_liuto.ogg, audio/livre/musica/teller_of_the_tales.ogg, audio/livre/musica/pippin_the_hunchback.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Angevin B', 'Suonatore di Liuto', 'Teller of the Tales', 'Pippin the Hunchback'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.noite
+  type: music
+  files: [audio/livre/musica/evening_fall_harp.ogg, audio/livre/musica/midnight_tale.ogg, audio/livre/musica/decline.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Evening Fall - Harp', 'Midnight Tale', 'Decline'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.casa
+  type: music
+  files: [audio/livre/musica/lord_of_the_land.ogg, audio/livre/musica/village_consort.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Lord of the Land', 'Village Consort'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.taverna
+  type: music
+  files: [audio/livre/musica/master_of_the_feast.ogg, audio/livre/musica/folk_round.ogg, audio/livre/musica/achaidh_cheide.ogg, audio/livre/musica/thatched_villagers.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Master of the Feast', 'Folk Round', 'Achaidh Cheide', 'Thatched Villagers'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.estrada
+  type: music
+  files: [audio/livre/musica/moorland.ogg, audio/livre/musica/skye_cuillin.ogg, audio/livre/musica/dark_times.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Moorland', 'Skye Cuillin', 'Dark Times'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.ruina
+  type: music
+  files: [audio/livre/musica/ossuary_5_rest.ogg, audio/livre/musica/ossuary_6_air.ogg, audio/livre/musica/gathering_darkness.ogg, audio/livre/musica/rites.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Ossuary 5 - Rest', 'Ossuary 6 - Air', 'Gathering Darkness', 'Rites'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.combate
+  type: music
+  files: [audio/livre/musica/crossing_the_chasm.ogg, audio/livre/musica/five_armies.ogg, audio/livre/musica/prelude_and_action.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Crossing the Chasm', 'Five Armies', 'Prelude and Action'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.menu
+  type: music
+  file: audio/livre/musica/heavy_heart.ogg
+  source: "Kevin MacLeod (incompetech.com): 'Heavy Heart'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
+- id: musica.fornal
+  type: music
+  files: [audio/livre/musica/industrial_revolution.ogg, audio/livre/musica/long_note_four.ogg, audio/livre/musica/dark_walk.ogg]
+  source: "Kevin MacLeod (incompetech.com): 'Industrial Revolution', 'Long Note Four', 'Dark Walk'. Convertido para OGG e nivelado"
+  license: CC-BY-4.0
+
 - id: amb.vila.dia
   type: music
   file: audio/livre/ambiente/vila_dia.ogg
@@ -199,4 +205,16 @@
   type: music
   file: audio/livre/ambiente/ruina.ogg
   source: "JaggedStone (opengameart.org/content/loopable-dungeon-ambience, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.fornal_rua
+  type: music
+  file: audio/livre/ambiente/fornal_rua.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); stephan (PDSounds) (commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg, Domínio público); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.fabrica
+  type: music
+  file: audio/livre/ambiente/fabrica.ogg
+  source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); PagDev (opengameart.org/content/fireplace-sound-loop, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Montado em laço"
   license: CC0
