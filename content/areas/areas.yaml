@@ -254,3 +254,8 @@
   ambience: amb.fornal_rua
   exits:
     - {spot: oficina_porta, to: fornal_oficina, spawn: porta}
+    # F5-04: pontos prontos no mapa; a junção liga quando as áreas existirem.
+    # F5-06: - {spot: cortico_porta, to: fornal_quarto, spawn: porta}
+    # F5-06: - {spot: caldeiraria_porta, to: fornal_caldeiraria, spawn: porta}
+    # F5-06: - {spot: bar_porta, to: fornal_bar, spawn: porta}
+    # F5-05: - {spot: escada, to: fornal_meio, spawn: escada_fundo}
