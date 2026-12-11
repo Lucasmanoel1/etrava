@@ -1,0 +1,25 @@
+# fn_emil (F5-03): Emil Kell, irmão de Jonas, carregador do mercado. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_emil
+manifesto: {id: personagem.fn_emil, papel: comum}
+ficha:
+  idade: 27
+  oficio: carregador do mercado
+  traco: faixa na testa + colete marrom + corpo largo + barba por fazer; parecido com o irmão, mais largo, sem ficha
+  postura: passo pesado, ombros abertos
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8, balanco: 1.2}
+corpo: {altura: 1.76, corpo: largo, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: baguncado}
+  - {peca: barba, rampa: cabelo_castanho, estilo: por_fazer}
+  - {peca: colete, rampa: tecido_marrom}
+  - {peca: faixa_testa, rampa: la_crua}

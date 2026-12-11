@@ -589,6 +589,34 @@ def trouxa_costas(c, r, mat):
     _bola("trouxa_no", 0.05 * k, mat, c.j["peito"], centro=(-0.15 * k, -0.03 * k, T * 0.88), escala=(1.0, 1.0, 0.9), sub=1, segs=8)
 
 
+def pasta_carregada(c, r, mat):
+    """F5-03: pasta de couro do fiscal, sempre na mão direita (a `ferramenta` só aparece no trabalho, D-113)."""
+    k = c.k
+    _caixa("pasta_carregada", (0.06 * k, 0.34 * k, 0.26 * k), (0.0, 0, -0.14 * k), mat, c.j["mao_d"], sub=0)
+    _caixa("pasta_fecho", (0.07 * k, 0.05 * k, 0.04 * k), (0.0, 0, -0.04 * k), _mat("ferr_pasta_fecho", "latao"),
+           c.j["mao_d"], sub=0)
+
+
+def cassetete_cinto(c, r, mat):
+    """F5-03: cassetete pendurado no cinto, do lado direito, comprido o bastante para aparecer de frente e de lado."""
+    k = c.k
+    L = c.largo_quadril
+    _tubo("cassetete", 0.34 * k, 0.030 * k, 0.026 * k, mat, c.j["quadril"], z0=0.04 * k, sub=0,
+          segmentos=8).location = (0.05 * k * L, 0.17 * k * L, 0.0)
+
+
+def chaveiro_cinto(c, r, mat):
+    """F5-03: molho de chaves da senhoria, argola de ferro com chaves de latão pendendo do quadril."""
+    k = c.k
+    L = c.largo_quadril
+    cx, cy = 0.12 * k * L, -0.15 * k * L
+    _bola("chaveiro_argola", 0.050 * k, _mat("ferr_argola", "ferro", k=0.05), c.j["quadril"], centro=(cx, cy, -0.02 * k),
+          escala=(0.5, 1.0, 1.0), sub=0, segs=8)
+    for i, dy in enumerate((-0.035, 0.0, 0.035)):
+        _caixa("chave_%d" % i, (0.025 * k, 0.03 * k, 0.12 * k), (cx + 0.01 * k, cy + dy * k, -0.12 * k), mat,
+               c.j["quadril"], sub=0)
+
+
 PECAS = {
     "saia": (saia, "tecido_marrom"), "corpete": (corpete, "tecido_marrom"), "colete": (colete, "tecido_marrom"),
     "gibao": (gibao, "couro"), "casaco": (casaco, "tecido_cinza"), "capa": (capa, "tecido_marrom"),
@@ -603,5 +631,7 @@ PECAS = {
     "corrente_relogio": (corrente_relogio, "latao"), "bolsa_moedas": (bolsa_moedas, "couro"), "fardo": (fardo, "linho"),
     "paleto_curto": (paleto_curto, "tecido_cinza"), "ficha_turno": (ficha_turno, "latao"),
     "cesto_carregado": (cesto_carregado, "palha"),
+    "pasta_carregada": (pasta_carregada, "couro"), "cassetete_cinto": (cassetete_cinto, "madeira_escura"),
+    "chaveiro_cinto": (chaveiro_cinto, "latao"),
     "saco_costas": (saco_costas, "linho"), "trouxa_costas": (trouxa_costas, "la_crua"),
 }

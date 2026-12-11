@@ -1,0 +1,27 @@
+# fn_gerst (F5-03): Tavo Gerst, velho de turno. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_gerst
+manifesto: {id: personagem.fn_gerst, papel: comum}
+ficha:
+  idade: 68
+  oficio: operário velho de turno
+  traco: boné cinza + barba grisalha cheia + paletó curto cinza + bengala + ficha de latão
+  postura: curvado, passo curto e lento
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.80, fps: 8, balanco: 0.8}
+corpo: {altura: 1.66, corpo: magro, cabeca: 1.22}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: ralo}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: cheia}
+  - {peca: paleto_curto, rampa: tecido_cinza}
+  - {peca: bone, rampa: tecido_cinza, pala: 1.4}
+  - {peca: ficha_turno, rampa: latao}
+ferramenta: {mao_d: bengala}

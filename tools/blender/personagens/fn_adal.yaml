@@ -1,0 +1,26 @@
+# fn_adal (F5-03): Wern Adal, fiscal da Companhia. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_adal
+manifesto: {id: personagem.fn_adal, papel: comum}
+ficha:
+  idade: 45
+  oficio: fiscal da Companhia
+  traco: casaco claro (o único limpo) + chapéu de aba + pasta de couro + bigode; sem ficha
+  postura: muito reto, passo medido, pasta junto ao corpo
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8, balanco: 0.6}
+corpo: {altura: 1.80, corpo: magro, cabeca: 1.15}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: curto}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: bigode}
+  - {peca: casaco, rampa: la_crua}
+  - {peca: chapeu_aba, rampa: la_crua}
+  - {peca: pasta_carregada, rampa: couro}

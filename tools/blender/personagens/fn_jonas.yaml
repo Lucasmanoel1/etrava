@@ -1,0 +1,26 @@
+# fn_jonas (F5-03): Jonas Kell, colega que aceita a transferência. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_jonas
+manifesto: {id: personagem.fn_jonas, papel: comum}
+ficha:
+  idade: 31
+  oficio: operário do segundo turno
+  traco: boné azul + barba por fazer + paletó curto escuro + ficha de latão; parecido com o irmão, mais magro
+  postura: ombros erguidos, mãos tensas, passo decidido
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.05, fps: 8, balanco: 1.0}
+corpo: {altura: 1.74, corpo: medio, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: baguncado}
+  - {peca: barba, rampa: cabelo_castanho, estilo: por_fazer}
+  - {peca: paleto_curto, rampa: quase_preto}
+  - {peca: bone, rampa: tecido_azul, pala: 1.4}
+  - {peca: ficha_turno, rampa: latao}
