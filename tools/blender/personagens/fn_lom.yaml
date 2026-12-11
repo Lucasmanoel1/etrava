@@ -1,0 +1,24 @@
+# fn_lom (F5-03): Hedda Lom, a senhoria. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_lom
+manifesto: {id: personagem.fn_lom, papel: comum}
+ficha:
+  idade: 58
+  oficio: senhoria do cortiço
+  traco: xale marrom + saia longa escura + molho de chaves no quadril + cabelo grisalho preso
+  postura: ereta, queixo alto, passo seco
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.90, fps: 8, balanco: 0.8}
+corpo: {altura: 1.58, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: saia, rampa: quase_preto, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.18}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: xale, rampa: tecido_marrom}
+  - {peca: chaveiro_cinto, rampa: latao}

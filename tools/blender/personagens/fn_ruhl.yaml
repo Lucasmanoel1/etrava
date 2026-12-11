@@ -1,0 +1,25 @@
+# fn_ruhl (F5-03): Gaspar Ruhl, dono do bar. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_ruhl
+manifesto: {id: personagem.fn_ruhl, papel: comum}
+ficha:
+  idade: 52
+  oficio: dono do bar
+  traco: avental claro comprido + camisa arregaçada + barriga + bigode + caneca na mão
+  postura: passo arrastado de quem fica atrás do balcão
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 0.90, fps: 8, balanco: 1.2}
+corpo: {altura: 1.72, corpo: largo, barriga: 1.0, cabeca: 1.22}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: arregacada}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: ralo}
+  - {peca: barba, rampa: cabelo_preto, estilo: bigode}
+  - {peca: avental, rampa: linho, comprimento: longo, so_cintura: true}
+ferramenta: {mao_d: caneca}

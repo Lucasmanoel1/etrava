@@ -1,0 +1,25 @@
+# fn_trenk (F5-03): Rosa Trenk, voz do sindicato. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_trenk
+manifesto: {id: personagem.fn_trenk, papel: comum}
+ficha:
+  idade: 39
+  oficio: operária de oficina, fala pelo sindicato
+  traco: paletó curto azul + faixa vermelha no braço + saia longa escura + ficha de latão + cabelo preso
+  postura: ereta, queixo firme, passo largo
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.05, fps: 8, balanco: 1.0}
+corpo: {altura: 1.66, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: saia, rampa: quase_preto, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: preso}
+  - {peca: paleto_curto, rampa: tecido_azul}
+  - {peca: faixa_braco, rampa: tecido_vermelho}
+  - {peca: ficha_turno, rampa: latao}

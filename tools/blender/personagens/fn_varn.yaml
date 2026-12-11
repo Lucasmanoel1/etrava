@@ -1,0 +1,27 @@
+# fn_varn (F5-03): Cabo Varn, guarda do Fundo. Gente de Fornal, camada B; roupa escura de Caldris, sem avental de couro nem luva de forja.
+tipo: personagem
+id: fn_varn
+manifesto: {id: personagem.fn_varn, papel: comum}
+ficha:
+  idade: 40
+  oficio: guarda do Fundo
+  traco: capote azul-escuro + capacete velho + cinto + cassetete no quadril
+  postura: ereto, mão perto do cassetete, passo de ronda
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 0.9}
+corpo: {altura: 1.78, corpo: largo, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.24}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: barba, rampa: cabelo_preto, estilo: bigode}
+  - {peca: casaco, rampa: tecido_azul}
+  - {peca: capacete_velho, rampa: ferro}
+  - {peca: cinto, rampa: madeira_escura}
+  - {peca: cassetete_cinto, rampa: madeira_escura}
