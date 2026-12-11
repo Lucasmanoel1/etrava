@@ -1,0 +1,17 @@
+# Cabo Varn (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_varn
+name: Cabo Varn
+layer: B
+sprite: personagem.fn_varn
+faction: fornal
+portrait: retrato.fn_varn
+opinion: 0
+about: "Guarda do Fundo. Faz a ronda entre o Fundo e o Meio."
+schedule:
+  - {from: "08:00", to: "10:00", do: rondar, at: fornal_fundo/ronda_1}
+  - {from: "10:00", to: "12:00", do: rondar, at: fornal_fundo/ronda_2}
+  - {from: "12:00", to: "14:00", do: rondar, at: fornal_fundo/ronda_3}
+  - {from: "14:00", to: "16:00", do: rondar, at: fornal_meio/rua}
+  - {from: "16:00", to: "18:00", do: rondar, at: fornal_meio/mercado}
+  - {from: "18:00", to: "20:00", do: rondar, at: fornal_fundo/ronda_1}
+  - {from: "20:00", to: "08:00", do: dormir, at: fornal_fundo/escada, hidden: true}

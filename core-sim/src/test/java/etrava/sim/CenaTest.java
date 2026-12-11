@@ -20,8 +20,8 @@ import org.junit.jupiter.api.Test;
 /** F4-06 / FT-12: cena de grupo com encenação (content/dialogues/prova_assembleia.yaml, 4 falantes). */
 class CenaTest {
     private static final String CENA = "prova_assembleia";
-    private static final String AREA = "fornal_fundo";
-    private static final String[] ELENCO = {"fn_oradora", "fn_capataz", "fn_operario", "fn_fiscal"};
+    private static final String AREA = "fornal_assembleia";
+    private static final String[] ELENCO = {"fn_trenk", "fn_adal", "fn_colega", "fn_gerst"};
     private static ContentDb content;
 
     @BeforeAll
@@ -79,8 +79,8 @@ class CenaTest {
         abrir(sim);
         assertNotNull(sim.view().dialogue(), "o jogador está na área: a cena abre");
         assertTrue(sim.view().dialogue().cena());
-        assertEquals("fn_oradora", sim.view().dialogue().speakerId());
-        ActorState oradora = sim.stateWorld().npcs.get("fn_oradora");
+        assertEquals("fn_trenk", sim.view().dialogue().speakerId());
+        ActorState oradora = sim.stateWorld().npcs.get("fn_trenk");
         Point inicial = new Point(oradora.x, oradora.y);
 
         int ticks = ate(sim, 6000); // ninguém toca em nada
@@ -93,18 +93,16 @@ class CenaTest {
 
         // encenados voltam à agenda: a oradora foi à caldeiraria e agora volta ao ponto dela
         for (int i = 0; i < 6000; i++) sim.step();
-        Point casa = content.area(AREA).spots().get("gente_1");
-        assertEquals(0, Math.hypot(oradora.x - casa.x(), oradora.y - casa.y()), 0.6, "voltou à agenda");
-        assertEquals(inicial.x(), oradora.x, 0.6);
+        assertEquals("fornal_meio", oradora.areaId, "voltou à agenda: o lugar de Trenk não é a assembleia a essa hora");
     }
 
     @Test
     void aEncenacaoMoveEOlha() {
         Simulation sim = noFundo();
         abrir(sim);
-        ActorState oradora = sim.stateWorld().npcs.get("fn_oradora");
-        ActorState capataz = sim.stateWorld().npcs.get("fn_capataz");
-        Point alvo = content.area(AREA).spots().get("caldeiraria");
+        ActorState oradora = sim.stateWorld().npcs.get("fn_trenk");
+        ActorState capataz = sim.stateWorld().npcs.get("fn_adal");
+        Point alvo = content.area(AREA).spots().get("tribuna");
         for (int i = 0; i < 60; i++) sim.step(); // o primeiro nó dura 3 s (90 ticks)
         assertTrue(oradora.moving || Math.hypot(oradora.x - alvo.x(), oradora.y - alvo.y()) < 0.6, "a oradora vai à caldeiraria");
         double esperado = Math.atan2(oradora.y - capataz.y, oradora.x - capataz.x);
@@ -120,10 +118,10 @@ class CenaTest {
         abrir(sim);
         for (int i = 0; i < 6000 && sim.view().dialogue().choices().isEmpty(); i++) sim.step();
         assertEquals(1, sim.view().dialogue().choices().size(), "a escolha com prazo apareceu");
-        assertEquals("fn_fiscal", sim.view().dialogue().speakerId());
+        assertEquals("fn_gerst", sim.view().dialogue().speakerId());
         sim.submit(new Command.Choose(0));
         sim.step();
-        assertEquals("fn_capataz", sim.view().dialogue().speakerId(), "caiu no ramo da interrupção");
+        assertEquals("fn_adal", sim.view().dialogue().speakerId(), "caiu no ramo da interrupção");
         ate(sim, 6000);
         assertNull(sim.view().dialogue());
         assertTrue(sim.view().flag("prova_assembleia_interrompida"));

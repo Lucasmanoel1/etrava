@@ -1,0 +1,12 @@
+# Gaspar Ruhl (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_ruhl
+name: Gaspar Ruhl
+layer: B
+sprite: personagem.fn_ruhl
+faction: fornal
+portrait: retrato.fn_ruhl
+opinion: 0
+about: "Dono do bar do Fundo. Mora nos fundos do balcão."
+schedule:
+  - {from: "12:00", to: "02:00", do: trabalhar, at: fornal_bar/balcao}
+  - {from: "02:00", to: "12:00", do: dormir, at: fornal_bar/balcao, hidden: true}

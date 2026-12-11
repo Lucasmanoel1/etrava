@@ -8,6 +8,6 @@ cenas:
   - {nome: bancada_fazer, area: oficina, cmds: ["hora 10", "tp 7.5 3.6", "habilidade oficio 16", "dar ferro 1", "bancada fazer"]}
   - {nome: bancada_fazer_sem_oficio, area: oficina, cmds: ["hora 10", "tp 7.5 3.6", "habilidade oficio 5", "dar ferro 2", "dar lenha 1", "dar sucata 2", "bancada fazer"]}
   - {nome: mochila_faca_gasta, area: oficina, cmds: ["hora 10", "dar faca", "dar machadinha", "gastar faca 80", "gastar machadinha 30", "mochila"]}
-  - {nome: cena_1_inicio, area: fornal_fundo, quadros: 40, cmds: ["origem fornal", "hora 10", "area fornal_fundo rua", "zoom 0", "cena prova_assembleia fornal_fundo"]}
-  - {nome: cena_2_escolha, area: fornal_fundo, quadros: 190, cmds: ["origem fornal", "hora 10", "area fornal_fundo rua", "zoom 0", "vel 4", "cena prova_assembleia fornal_fundo"]}
-  - {nome: cena_3_fim, area: fornal_fundo, quadros: 260, cmds: ["origem fornal", "hora 10", "area fornal_fundo rua", "zoom 0", "vel 8", "cena prova_assembleia fornal_fundo"]}
+  - {nome: cena_1_inicio, area: fornal_assembleia, quadros: 40, cmds: ["origem fornal", "hora 10", "area fornal_assembleia jogador", "zoom 0", "cena prova_assembleia fornal_assembleia"]}
+  - {nome: cena_2_escolha, area: fornal_assembleia, quadros: 190, cmds: ["origem fornal", "hora 10", "area fornal_assembleia jogador", "zoom 0", "vel 4", "cena prova_assembleia fornal_assembleia"]}
+  - {nome: cena_3_fim, area: fornal_assembleia, quadros: 260, cmds: ["origem fornal", "hora 10", "area fornal_assembleia jogador", "zoom 0", "vel 8", "cena prova_assembleia fornal_assembleia"]}

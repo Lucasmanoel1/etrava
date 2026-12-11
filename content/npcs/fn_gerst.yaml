@@ -1,0 +1,14 @@
+# Tavo Gerst (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_gerst
+name: Tavo Gerst
+layer: B
+sprite: personagem.fn_gerst
+faction: fornal
+portrait: retrato.fn_gerst
+opinion: 0
+about: "Velho de turno. Diz que a máquina cansa, como gente."
+schedule:
+  - {from: "06:00", to: "14:00", do: trabalhar, at: fornal_caldeiraria/turno_2}
+  - {from: "14:00", to: "15:00", do: descansar, at: fornal_fundo/gente_2}
+  - {from: "15:00", to: "21:00", do: sentar, at: fornal_fundo/cortico_escada}
+  - {from: "21:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

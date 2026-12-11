@@ -1,0 +1,14 @@
+# Emil Kell (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_emil
+name: Emil Kell
+layer: B
+sprite: personagem.fn_emil
+faction: fornal
+portrait: retrato.fn_emil
+opinion: 0
+about: "Carregador do mercado do Meio. Largo de ombros, irmão de Jonas."
+schedule:
+  - {from: "06:00", to: "14:00", do: trabalhar, at: fornal_meio/banca_1}
+  - {from: "14:00", to: "19:00", do: descansar, at: fornal_fundo/gente_3}
+  - {from: "19:00", to: "22:00", do: beber, at: fornal_bar/mesa_3}
+  - {from: "22:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

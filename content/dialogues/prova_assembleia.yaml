@@ -6,34 +6,34 @@ start:
   - goto: abre
 nodes:
   abre:
-    speaker: fn_oradora
+    speaker: fn_trenk
     text: "Quietos. A cota subiu de novo."
     stage:
-      - irPara: {npc: fn_oradora, ponto: caldeiraria}
-      - olhar: {npc: fn_capataz, alvo: fn_oradora}
+      - irPara: {npc: fn_trenk, ponto: tribuna}
+      - olhar: {npc: fn_adal, alvo: fn_trenk}
     wait: 3
     goto: capataz
   capataz:
-    speaker: fn_capataz
+    speaker: fn_adal
     text: "Subiu porque a caldeira pede. Não sou eu que escrevo."
     stage:
-      - olhar: {npc: fn_operario, alvo: fn_capataz}
+      - olhar: {npc: fn_colega, alvo: fn_adal}
     wait: 3
     goto: pausa
   pausa:
-    speaker: fn_operario
+    speaker: fn_colega
     pause: 2
     goto: operario
   operario:
-    speaker: fn_operario
+    speaker: fn_colega
     text: "E o turno que não fecha, quem paga?"
     stage:
-      - olhar: {npc: fn_fiscal, alvo: fn_operario}
+      - olhar: {npc: fn_gerst, alvo: fn_colega}
       - esperar: 1
     wait: 2
     goto: fiscal
   fiscal:
-    speaker: fn_fiscal
+    speaker: fn_gerst
     text: "A companhia anota quem falta. Só isso."
     deadline: 6
     goto: fecha
@@ -42,12 +42,12 @@ nodes:
         interrupt: true
         goto: interrompida
   fecha:
-    speaker: fn_oradora
+    speaker: fn_trenk
     text: "Então está dito. Voltem aos postos."
     effects: [{setFlag: prova_assembleia_seguiu}]
     wait: 2
   interrompida:
-    speaker: fn_capataz
+    speaker: fn_adal
     text: "Quem é você para pedir silêncio?"
     effects: [{setFlag: prova_assembleia_interrompida}]
     wait: 2

@@ -1,0 +1,14 @@
+# Ilka Morn (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
+id: fn_colega
+name: Ilka Morn
+layer: B
+sprite: personagem.fn_colega
+faction: fornal
+portrait: retrato.fn_colega
+opinion: 0
+about: "Colega de turno da caldeiraria. Jura que a prensa não falha sozinha."
+schedule:
+  - {from: "06:00", to: "14:00", do: trabalhar, at: fornal_caldeiraria/turno_1}
+  - {from: "14:00", to: "19:00", do: descansar, at: fornal_fundo/gente_1}
+  - {from: "19:00", to: "22:00", do: beber, at: fornal_bar/mesa_1}
+  - {from: "22:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

@@ -1,12 +1,14 @@
-# O supervisor do turno da caldeiraria (F4-09, prova). Dá o turno ao operário; o F5/F6 o põe na fábrica de verdade.
+# Brenn Hask (F5-07, elenco de Fornal). Agenda pela espinha do F5; as falas são do F6.
 id: fn_supervisor
-name: Supervisor
+name: Brenn Hask
 layer: B
 sprite: personagem.fn_supervisor
 dialogue: fn_supervisor
 faction: fornal
+portrait: retrato.fn_supervisor
 opinion: 0
 about: "Supervisor do turno da caldeiraria. Responde à Companhia pela cota, não pelos homens."
 schedule:
-  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_fundo/caldeiraria}
-  - {from: "14:00", to: "05:30", do: dormir, at: fornal_fundo/escada, hidden: true}
+  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_caldeiraria/supervisor}
+  - {from: "14:00", to: "20:00", do: descansar, at: fornal_meio/rua}
+  - {from: "20:00", to: "05:30", do: dormir, at: fornal_meio/casa_hask, hidden: true}
