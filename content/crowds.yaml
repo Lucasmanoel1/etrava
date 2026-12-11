@@ -65,3 +65,57 @@
     - [caldeiraria, escada]
     - [oficina_porta, bar_porta]
     - [rua, escada]
+
+# F5-05: o Meio (20 de dia, 35 no fim do turno, 5 à noite).
+
+- area: fornal_meio             # manhã
+  de: 5
+  ate: 7
+  quantos: 20
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [escada_fundo, mercado]
+    - [escada_fundo, assembleia_porta]
+    - [mercado, oficina_trenk]
+    - [rua, escada_fundo]
+    - [assembleia_porta, gente_3]
+    - [gente_1, gente_4]
+
+- area: fornal_meio             # dia
+  de: 7
+  ate: 17
+  quantos: 20
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [escada_fundo, mercado]
+    - [escada_fundo, assembleia_porta]
+    - [mercado, oficina_trenk]
+    - [rua, escada_fundo]
+    - [assembleia_porta, gente_3]
+    - [gente_1, gente_4]
+
+- area: fornal_meio             # fim de turno
+  de: 17
+  ate: 19
+  quantos: 35
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [escada_fundo, mercado]
+    - [escada_fundo, assembleia_porta]
+    - [mercado, oficina_trenk]
+    - [rua, escada_fundo]
+    - [assembleia_porta, gente_3]
+    - [gente_1, gente_4]
+
+- area: fornal_meio             # noite
+  de: 19
+  ate: 5
+  quantos: 5
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [escada_fundo, mercado]
+    - [escada_fundo, assembleia_porta]
+    - [mercado, oficina_trenk]
+    - [rua, escada_fundo]
+    - [assembleia_porta, gente_3]
+    - [gente_1, gente_4]

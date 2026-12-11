@@ -322,3 +322,14 @@ tasks.register<JavaExec>("generateFornalFundo") {
     jvmArgs("-Dstdout.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// F5-05
+tasks.register<JavaExec>("generateFornalMeio") {
+    group = "assets"
+    description = "Gera o mapa do Meio de Fornal (content/areas/fornal_meio.tmj). Sobrescreve o arquivo."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateFornalMeio")
+    args(rootProject.file("content/areas/fornal_meio.tmj").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}

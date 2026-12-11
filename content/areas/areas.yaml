@@ -254,3 +254,18 @@
   ambience: amb.fornal_rua
   exits:
     - {spot: oficina_porta, to: fornal_oficina, spawn: porta}
+
+# F5-05: o Meio de Fornal (56 x 40 m).
+- id: fornal_meio
+  name: O Meio
+  place: Fornal
+  location: fornal
+  map: fornal_meio.tmj
+  mapPos: [0.52, 0.42]
+  music: musica.fornal
+  ambience: amb.fornal_rua
+  exits:
+    # F5-04: descomentar quando o Fundo tiver o spawn "escada" (a saída do Meio é escada_fundo -> fornal_fundo/escada)
+    # - {spot: escada_fundo, to: fornal_fundo, spawn: escada}
+    # F5-06: descomentar quando fornal_assembleia existir (spawn porta)
+    # - {spot: assembleia_porta, to: fornal_assembleia, spawn: porta}
