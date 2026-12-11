@@ -5664,6 +5664,17 @@
   source: "Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.fn_balcao_bar"
+  type: "sprite"
+  file: "arte/objetos/fn_balcao_bar.png"
+  anchor:
+  - 61.0
+  - 86.0
+  meta: "arte/objetos/fn_balcao_bar.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_balcao_bar.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_banca"
   type: "sprite"
   file: "arte/objetos/fn_banca.png"
@@ -5675,6 +5686,28 @@
   source: "Blender (tools/blender/caldris/objetos/fn_banca.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_bancada_ferro"
+  type: "sprite"
+  file: "arte/objetos/fn_bancada_ferro.png"
+  anchor:
+  - 45.0
+  - 53.0
+  meta: "arte/objetos/fn_bancada_ferro.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_bancada_ferro.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_banco_comprido"
+  type: "sprite"
+  file: "arte/objetos/fn_banco_comprido.png"
+  anchor:
+  - 38.0
+  - 33.0
+  meta: "arte/objetos/fn_banco_comprido.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_banco_comprido.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_bar"
   type: "sprite"
   file: "arte/construcoes/fn_bar_a.png"
@@ -5690,6 +5723,40 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_bar.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_bau"
+  type: "sprite"
+  file: "arte/objetos/fn_bau.png"
+  anchor:
+  - 26.0
+  - 32.0
+  meta: "arte/objetos/fn_bau.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_bau.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_caixa_aluguel"
+  type: "sprite"
+  file: "arte/objetos/fn_caixa_aluguel.png"
+  anchor:
+  - 8.0
+  - 73.0
+  meta: "arte/objetos/fn_caixa_aluguel.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_caixa_aluguel.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_caldeira_int"
+  type: "sprite"
+  file: "arte/objetos/fn_caldeira_int.png"
+  anchor:
+  - 54.0
+  - 76.0
+  emissive: "arte/objetos/fn_caldeira_int_brilho.png"
+  meta: "arte/objetos/fn_caldeira_int.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_caldeira_int.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_caldeiraria"
   type: "sprite"
   file: "arte/construcoes/fn_caldeiraria_a.png"
@@ -5705,6 +5772,17 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_caldeiraria.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_cama_ferro"
+  type: "sprite"
+  file: "arte/objetos/fn_cama_ferro.png"
+  anchor:
+  - 47.0
+  - 55.0
+  meta: "arte/objetos/fn_cama_ferro.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_cama_ferro.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_cano"
   type: "sprite"
   file: "arte/objetos/fn_cano.png"
@@ -5716,6 +5794,17 @@
   source: "Blender (tools/blender/caldris/objetos/fn_cano.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_cartaz"
+  type: "sprite"
+  file: "arte/objetos/fn_cartaz.png"
+  anchor:
+  - 17.0
+  - 65.0
+  meta: "arte/objetos/fn_cartaz.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_cartaz.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_casa_turno"
   type: "sprite"
   file: "arte/construcoes/fn_casa_turno_a.png"
@@ -5757,6 +5846,17 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_mesa_tabua"
+  type: "sprite"
+  file: "arte/objetos/fn_mesa_tabua.png"
+  anchor:
+  - 45.0
+  - 47.0
+  meta: "arte/objetos/fn_mesa_tabua.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_poste_gas"
   type: "sprite"
   file: "arte/objetos/fn_poste_gas.png"
@@ -5769,6 +5869,28 @@
   source: "Blender (tools/blender/caldris/objetos/fn_poste_gas.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_prensa"
+  type: "sprite"
+  file: "arte/objetos/fn_prensa.png"
+  anchor:
+  - 74.0
+  - 99.0
+  meta: "arte/objetos/fn_prensa.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_prensa.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_tribuna"
+  type: "sprite"
+  file: "arte/objetos/fn_tribuna.png"
+  anchor:
+  - 78.0
+  - 85.0
+  meta: "arte/objetos/fn_tribuna.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_tribuna.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.forja"
   type: "sprite"
   file: "arte/objetos/forja.png"
