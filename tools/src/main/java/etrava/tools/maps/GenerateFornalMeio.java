@@ -54,6 +54,7 @@ public final class GenerateFornalMeio {
         // ---- o chão: a praça de laje; a rua das oficinas em paralelepípedo
         abrir(m, 1, 11, 55, 39, LAJOTA);
         abrir(m, 1, 20, 43, 23, TERRA);
+        m.rect(0, 0, W, 10, MapBuilder.NONE); // além do parapeito, o vão: sem chão, o Alto fica do outro lado (F5-10)
         abrir(m, 38, 8, 41, 11, LAJOTA);      // o beco do norte, sem saída: a grade da subida ao Alto
 
         // ---- construções (pegadas do cartão de arte); as oficinas e a casa da assembleia fecham a pegada
@@ -85,9 +86,21 @@ public final class GenerateFornalMeio {
         objeto(m, "fn_banca", 34.0, 33.5, 2, 1);
         objeto(m, "fn_banca", 37.0, 33.5, 2, 1);
         for (double[] p : new double[][] {{3.0, 12.5}, {14.5, 12.5}, {26.0, 12.5}, {45.0, 12.5}, {54.0, 36.0},
-                {20.0, 38.0}, {44.0, 37.5}})
+                {20.0, 37.0}, {44.0, 37.0}})
             m.prop("caixote", p[0], p[1]);
         m.prop("barril", 15.0, 20.2);
+        // F5-10: a praça tinha muito chão vazio. Bancas de fora do telheiro, mercadoria empilhada, a borda sul
+        // em mureta (o Meio é um degrau acima do Fundo), barris junto da assembleia.
+        objeto(m, "fn_banca", 18.0, 30.5, 2, 1);
+        objeto(m, "fn_banca", 21.5, 30.5, 2, 1);
+        objeto(m, "fn_banca", 25.0, 30.5, 2, 1);
+        for (double[] p : new double[][] {{18.0, 32.0}, {24.0, 33.5}, {25.0, 34.2}, {40.5, 30.5}, {41.2, 31.4},
+                {13.5, 25.5}, {50.0, 33.5}})
+            objeto(m, "caixote", p[0], p[1], 1, 1);
+        for (double[] p : new double[][] {{42.0, 27.0}, {42.8, 27.6}, {54.0, 24.0}, {47.0, 36.0}, {28.0, 24.5}})
+            objeto(m, "barril", p[0], p[1], 1, 1);
+        objeto(m, "fn_cano", 54.0, 19.5, 1, 4);
+        for (int x = 12; x <= 54; x += 2) objeto(m, "fn_parapeito", x, 38.75, 2, 0.5);
 
         // ---- pontos
         m.spawn("escada_fundo", 8.0, 33.0);
