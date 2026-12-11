@@ -1,0 +1,11 @@
+# F5-01: Mesa de tabua com caneca e prato. Pegada 2 x 1 m, altura 1.0 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_mesa_tabua
+quadro: [226, 156]
+ancora: [113, 92]
+manifesto:
+  - {id: prop.fn_mesa_tabua, folhas: [fn_mesa_tabua]}
+elementos:
+  - {nome: fn_mesa_tabua, forma: mesa_tabua}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

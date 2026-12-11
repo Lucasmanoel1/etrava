@@ -1,0 +1,11 @@
+# F5-01: Banco comprido de tabua. Pegada 2 x 1 m, altura 0.5 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_banco_comprido
+quadro: [226, 142]
+ancora: [113, 78]
+manifesto:
+  - {id: prop.fn_banco_comprido, folhas: [fn_banco_comprido]}
+elementos:
+  - {nome: fn_banco_comprido, forma: banco_comprido}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

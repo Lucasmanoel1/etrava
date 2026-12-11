@@ -1,0 +1,11 @@
+# F5-01: Cama de ferro do quarto alugado. Pegada 1 x 2 m, altura 1.1 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_cama_ferro
+quadro: [226, 158]
+ancora: [113, 94]
+manifesto:
+  - {id: prop.fn_cama_ferro, folhas: [fn_cama_ferro]}
+elementos:
+  - {nome: fn_cama_ferro, forma: cama_ferro}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

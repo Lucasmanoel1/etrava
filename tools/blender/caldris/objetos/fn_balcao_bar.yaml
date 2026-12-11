@@ -1,0 +1,11 @@
+# F5-01: Balcao de bar com prateleira. Pegada 3 x 1 m, altura 2.0 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_balcao_bar
+quadro: [258, 200]
+ancora: [129, 128]
+manifesto:
+  - {id: prop.fn_balcao_bar, folhas: [fn_balcao_bar]}
+elementos:
+  - {nome: fn_balcao_bar, forma: balcao_bar}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

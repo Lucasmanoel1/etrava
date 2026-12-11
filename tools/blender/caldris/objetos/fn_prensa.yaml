@@ -1,0 +1,11 @@
+# F5-01: A prensa do C1. Pegada 3 x 2 m, altura 2.9 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_prensa
+quadro: [290, 241]
+ancora: [145, 161]
+manifesto:
+  - {id: prop.fn_prensa, folhas: [fn_prensa]}
+elementos:
+  - {nome: fn_prensa, forma: prensa}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

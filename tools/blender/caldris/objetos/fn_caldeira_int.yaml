@@ -1,0 +1,11 @@
+# F5-01: Boca de caldeira com luz de gas. Pegada 2 x 2 m, altura 2.4 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_caldeira_int
+quadro: [258, 211]
+ancora: [129, 139]
+manifesto:
+  - {id: prop.fn_caldeira_int, folhas: [fn_caldeira_int]}
+elementos:
+  - {nome: fn_caldeira_int, forma: caldeira_int}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

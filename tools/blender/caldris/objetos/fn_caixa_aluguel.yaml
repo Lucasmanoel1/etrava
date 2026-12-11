@@ -1,0 +1,11 @@
+# F5-01: Caixa de latao do aluguel, na parede. Pegada 1 x 1 m, altura 2.0 m.
+# Formas em caldris/interior.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_caixa_aluguel
+quadro: [194, 168]
+ancora: [97, 112]
+manifesto:
+  - {id: prop.fn_caixa_aluguel, folhas: [fn_caixa_aluguel]}
+elementos:
+  - {nome: fn_caixa_aluguel, forma: caixa_aluguel}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
