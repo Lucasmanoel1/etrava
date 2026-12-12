@@ -4,9 +4,26 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). **F5 — Fornal inteira: na parada** (cartões em `docs/expansao/v0.3/F5.md`; F5-01 a F5-10 feitos; D-184 a aprovar).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). **F6+F7 — conteúdo, calendário e integração: na parada** (D-185: os dois marcos juntos; cartões em `docs/expansao/v0.3/F6.md`, F6-01 a F6-06 feitos). Próximo: **F8, polimento e 0.3.0**.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F6+F7 (conteúdo de Fornal, calendário, integração)
+**Feito (F6-01 a F6-06, agentes em paralelo):**
+- **Motor:** condição `{weekday: [qua]}` e `days:` nas agendas (assembleia só na quarta, domingo sem turno); meses por cultura (`content/world/calendars.yaml`) e HUD "dia N de <mês>"; clima por região (`regions.yaml`, `world/Clima`, ainda sem efeito na tela); `gradlew desfechos` com 20 sementes × 60 dias e a conta de trágicos por lugar (FT-06). Epílogo por capítulo da origem (`Story.composeEpilogue`); o correio não devolve notícia à região de onde veio.
+- **C1 a prensa** (`c1_prensa`): para no d~2, d~9, d~16; Hask, Ilka, Gerst; consertar direito (ofício 30 + peça boa de Gerst), denunciar, calar.
+- **C2 o irmão** (`c2_irmao`): Jonas some no d~15–18; o papel de transferência com o carimbo redondo sem letra (no caixote dele); carta de Jonas se o papel chega à assembleia.
+- **C3 o traçado** (`c3_tracado`): edital assinado por Mara Voss (d~3), voto (d~9), greve (d~13), desfecho no d~25; duas cenas de assembleia com interrupção; lê as flags do C1 e do C2.
+- **Menores** (`c_fornal_menores`): escória (10), carvão (20), ponte (25), rifa, gato, banda; falas de Lom, Ruhl, Nena, Varn; conversas de rua.
+- **Integração:** notícias Ferrugem ↔ Caldris com portadores; a história de Nalia chega torta a Nena (d~46); a agrimensora em Fornal nos dias 1–6; epílogo `cap1_fornal` (C1 e C2 com fragmentos).
+
+**Testes:** `:core-sim:test`, `:game-client:test`, `:tools:test` verdes; `validateContent` 0 aviso; referência regravada (das linhas antigas só o `hash:` mudou; 436 linhas novas); `desfechos`: Fornal com 1,4 trágico de 9 arcos em média, nenhuma semente passa da metade; capturas `f6` (8) olhadas. `gradlew verificar` não rodou.
+
+**Como ver:** `docs/capturas/f6/`; regerar com `gradlew :game-client:captures -Proteiro=f6 -Psaida=build/f6/f6`. No IntelliJ: `gradlew run --args="--debug"`, F1 → `origem fornal`; `avancar 48` e ir à assembleia às 19 h (quarta); `arco c1_prensa para_um`; `documento edital_tracado`.
+
+**Problemas conhecidos:** o C3 está `major: false` (sem fragmento no epílogo; entra no F8); o clima existe no motor mas não aparece na tela; nomes dos meses e do clima provisórios; Tavo Gerst repete o nome do fundidor Tavo de Brasa-Velha; a carta de fim de capítulo do operário usa remetente de Pedra-Mansa; o toast "Lugar anotado: Pedra-Mansa" nas capturas de Fornal (antigo); as cenas e escolhas novas não foram jogadas à mão.
+
+**A aprovar:** D-185 já registrada; decidir no F8 se Gerst muda de nome.
 
 ## Parada do F5 (Fornal inteira)
 **Feito (F5-01 a F5-10):**

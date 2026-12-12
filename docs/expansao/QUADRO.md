@@ -235,3 +235,14 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F5-08 | Som de Fornal | feito | orquestrador | 3 faixas + 2 ambientes |
 | F5-09 | Prompts dos retratos | feito | orquestrador | 11 seções |
 | F5-10 | Capturas e parada | feito | orquestrador | `paredes_caldris` novo; `verificar` não rodou |
+
+### F6+F7 — Conteúdo, calendário e integração (D-185)
+| Cartão | O quê | Estado | Agente | Nota |
+|---|---|---|---|---|
+| F6-01 | Dia da semana, meses, clima, `desfechos` | feito | etrava-codigo | agente parou antes da aceitação; orquestrador rodou e fez o commit |
+| F6-02 | C1 a prensa | feito | etrava-conteudo | `major` no F6-06 |
+| F6-03 | C2 o irmão | feito | etrava-conteudo | carimbo em V1 (o Cap. I não aceita V2) |
+| F6-04 | Menores e falas da rua | feito | etrava-conteudo | 6 arcos, 3 leves |
+| F6-05 | C3 o traçado | feito | etrava-conteudo | `major: false` até o F8; `days:` nas 11 agendas |
+| F6-06 | Integração (F7) | feito | etrava-conteudo | tocou `Story`, `NarrativeValidator`, `Correio` |
+| junção | referência, contagem, capturas `f6` | feito | orquestrador | só `hash:` nas linhas antigas |
