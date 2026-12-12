@@ -3,6 +3,7 @@ id: fn_ruhl
 name: Gaspar Ruhl
 layer: B
 sprite: personagem.fn_ruhl
+dialogue: fn_ruhl
 faction: fornal
 portrait: retrato.fn_ruhl
 opinion: 0

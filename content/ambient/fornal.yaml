@@ -1,0 +1,61 @@
+# Conversas ambientes de Fornal (F6-04): frases soltas da rua, entre os NPCs da rua (Nena, Lom, Varn, Ruhl).
+# Só tocam quando os participantes estão juntos pela agenda (Nena e Lom no Fundo de manhã; Nena e Varn no Meio à tarde;
+# Lom e Varn na ronda do Fundo; Ruhl sozinho no balcão). Rumor, nunca verdade.
+
+- id: fn_aluguel_da_rua
+  participants: [fn_lom, fn_ambulante]
+  when: {time: {hourFrom: 8, hourTo: 9}}
+  cooldownHours: 72
+  lines:
+    - {speaker: fn_ambulante, text: "Dona Lom, o aluguel sobe com a chuva?"}
+    - {speaker: fn_lom, text: "Sobe com o preço do tijolo. Chuva só molha."}
+    - {speaker: fn_ambulante, text: "E o tijolo, sobe com quê?"}
+    - {speaker: fn_lom, text: "Com a ferrovia, quando ela vier. Pergunte ao Meio."}
+
+- id: fn_escoria_na_rua
+  participants: [fn_ambulante, fn_varn]
+  when: {all: [{time: {hourFrom: 8, hourTo: 9}}, {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}]}
+  cooldownHours: 96
+  lines:
+    - {speaker: fn_ambulante, text: "A carroça do homem da escória já passou, cabo?"}
+    - {speaker: fn_varn, text: "Passou, parou, pagou. Eu anoto placa, não pergunto motivo."}
+    - {speaker: fn_ambulante, text: "Nem eu. Mas quem pergunta, ganha da gente uma fatia da história."}
+  facts: [fm_escoria_comprada]
+
+- id: fn_ronda_na_tarde
+  participants: [fn_ambulante, fn_varn]
+  when: {time: {hourFrom: 16, hourTo: 17}}
+  cooldownHours: 48
+  lines:
+    - {speaker: fn_varn, text: "Cesto fora da faixa, senhora."}
+    - {speaker: fn_ambulante, text: "A faixa mudou de lugar, cabo?"}
+    - {speaker: fn_varn, text: "A faixa não muda. Quem muda é a senhora, de dez em dez minutos."}
+    - {speaker: fn_ambulante, text: "É o ofício. Quem vende não se acomoda."}
+
+- id: fn_lom_e_a_ronda
+  participants: [fn_lom, fn_varn]
+  when: {time: {hourFrom: 8, hourTo: 10}}
+  cooldownHours: 72
+  lines:
+    - {speaker: fn_lom, text: "O Fundo anda quieto, cabo. Quieto demais me dá desconfiança."}
+    - {speaker: fn_varn, text: "Quieto é o relatório que eu gosto de escrever."}
+    - {speaker: fn_lom, text: "Quieto é quando o povo está pensando em outra coisa."}
+
+- id: fn_ponte_no_cortico
+  participants: [fn_lom, fn_varn]
+  when: {all: [{time: {hourFrom: 8, hourTo: 10}}, {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: fn_lom, text: "A ponte, cabo. O pessoal do outro lado já dorme aqui na calçada."}
+    - {speaker: fn_varn, text: "É por segurança. Eu repito, não explico."}
+    - {speaker: fn_lom, text: "Segurança de quem?"}
+    - {speaker: fn_varn, text: "A mesma de sempre. Passa pela escada."}
+  facts: [fm_ponte_fechada]
+
+- id: fn_balcao_sozinho
+  participants: [fn_ruhl]
+  when: {time: {hourFrom: 20, hourTo: 23}}
+  cooldownHours: 96
+  lines:
+    - {speaker: fn_ruhl, text: "Meia hora e a casa enche. Bota a cerveja na mesa e a conversa vem junto."}
+    - {speaker: fn_ruhl, text: "Dizem que bar escuta tudo. Escuta, mas só devolve pelo preço."}

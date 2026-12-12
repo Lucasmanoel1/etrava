@@ -1,0 +1,55 @@
+# Cabo Varn, guarda do Fundo (F6-04). Voz: de farda, formal, frase de ronda; nunca diz de quem é a ordem.
+# Fontes de rua: m25_ponte (o laudo), m_banda (o alvará de boca), m20_carvao, m10_escoria.
+id: fn_varn
+start:
+  - {when: {arc: {id: m25_ponte, stage: reaberta_a_pe}}, goto: ponte_reaberta}
+  - {when: {arc: {id: m_banda, stage: toca_na_quarta}}, goto: banda_tocou}
+  - {goto: ronda}
+nodes:
+  ronda:
+    text: "Ronda do Fundo ao Meio, de manhã e de tarde. Está em ordem, e vai continuar assim enquanto eu estiver nele."
+    choices:
+      - text: "Por que a ponte do canal fechou?"
+        when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
+        goto: ponte
+      - text: "O bar de Ruhl tem banda. A guarda se importa?"
+        when: {all: [{arc: {id: m_banda, stage: ensaios}}, {flag: banda_pediu}, {not: {flag: banda_alvara}}]}
+        goto: banda
+      - text: "Viu a briga do carvão?"
+        when: {arc: {id: m20_carvao, stage: [preco, no_tracado, rachado, paz_no_balcao]}}
+        goto: carvao
+      - text: "Esse comprador de escória..."
+        when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
+        goto: escoria
+      - {text: "Boa ronda."}
+  ponte:
+    text: "Fechada por segurança. O assoalho cede, e eu senti com o pé."
+    effects: [{learn: {who: player, fact: fm_ponte_fechada, certainty: claim}}]
+    choices:
+      - {text: "É pela ferrovia?", goto: ponte_ferrovia}
+      - text: "Deixa eu olhar a madeira."
+        tag: Ofício
+        when: {all: [{skill: {name: oficio, min: 30}}, {not: {flag: m25_laudo}}]}
+        effects: [{setFlag: m25_laudo}, {learn: {who: player, fact: fm_ponte_ferrovia, version: guarda, certainty: claim}}]
+        goto: laudo
+      - {text: "Entendi."}
+  ponte_ferrovia:
+    text: "Isso não é da minha conta, e não é da sua. Eu guardo o cordão."
+    effects: [{learn: {who: player, fact: fm_ponte_ferrovia, version: guarda, certainty: claim}}]
+  laudo:
+    text: "Olhe. Se disser que aguenta uma pessoa por vez, eu levo a palavra ao fiscal, com o seu nome embaixo."
+  ponte_reaberta:
+    text: "Aberta a pé, uma pessoa por vez. Quem passar com carga eu mando voltar, sem discussão."
+    effects: [{learn: {who: player, fact: fm_ponte_reaberta, certainty: witnessed}}]
+  banda:
+    text: "O pedido é do Ruhl? Por escrito não existe. De boca, eu ouvi e esqueci. Na quarta eu fico à porta, e do lado de fora o barulho não existe."
+    effects: [{setFlag: banda_alvara}, {learn: {who: player, fact: fm_banda_ensaia, certainty: witnessed}}]
+  banda_tocou:
+    text: "Eu estava na porta. Contei quatro sopros e um tambor, e todos fora do compasso. Anotei como ordem."
+    effects: [{learn: {who: player, fact: fm_banda_toca, certainty: witnessed}}]
+  carvao:
+    text: "Dois do Meio, a manhã inteira. Eu fiz o que faço: fiquei entre os dois, de farda, e esperei cansar."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: witnessed}}]
+  escoria:
+    text: "Compra, paga em dia, não vende. Eu anoto placa de carroça, não pergunto de comprador."
+    effects: [{learn: {who: player, fact: fm_escoria_comprada, certainty: claim}}]

@@ -3,6 +3,7 @@ id: fn_ambulante
 name: Nena
 layer: B
 sprite: personagem.fn_ambulante
+dialogue: fn_ambulante
 faction: fornal
 portrait: retrato.fn_ambulante
 opinion: 0

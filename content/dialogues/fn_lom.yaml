@@ -1,0 +1,58 @@
+# Hedda Lom, a senhoria do cortiço (F6-04). Voz: seca, de quem faz conta; fala de aluguel antes de tudo.
+# Fontes de rua: m10_escoria, m20_carvao, m25_ponte (o abaixo-assinado), m_banda.
+id: fn_lom
+start:
+  - {when: {flag: despejado.prova_quarto}, goto: despejo}
+  - {when: {arc: {id: m25_ponte, stage: reaberta_a_pe}}, goto: ponte_reaberta}
+  - {goto: porta}
+nodes:
+  porta:
+    text: "Seis fichas por semana, na caixa do quarto. Na minha mão eu não pego, e na minha porta eu não discuto."
+    choices:
+      - {text: "E se eu atrasar?", goto: atraso}
+      - text: "Soube de algo pela rua?"
+        goto: rua
+      - {text: "Até mais."}
+  atraso:
+    text: "Três dias de graça, depois eu troco a fechadura. Não é maldade, é a conta que tenho com o telhado."
+  rua:
+    text: "Eu sento nesta porta o dia inteiro. Passa tudo, e eu só anoto o que paga."
+    choices:
+      - text: "Quem anda comprando escória?"
+        when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
+        goto: escoria
+      - text: "A ponte do canal fechou."
+        when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
+        goto: ponte
+      - text: "Houve gritaria por carvão no Meio."
+        when: {arc: {id: m20_carvao, stage: [preco, no_tracado, rachado]}}
+        goto: carvao
+      - text: "Tem gente tocando no bar."
+        when: {arc: {id: m_banda, stage: ensaios}}
+        goto: banda
+      - {text: "Nada. Até mais."}
+  escoria:
+    text: "A carroça do homem da escória não para na minha porta. Se parasse, eu cobrava a calçada."
+    effects: [{learn: {who: player, fact: fm_escoria_comprada, certainty: rumor}}]
+  ponte:
+    text: "Fecharam e não disseram quem manda. O pessoal do outro lado pôs um papel para o cabo, e eu assino quando pagam a semana em dia."
+    effects: [{learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}]
+    choices:
+      - text: "Assino. Estou em dia."
+        when: {not: {flag: despejado.prova_quarto}}
+        effects: [{setFlag: m25_assinou}, {learn: {who: player, fact: fm_ponte_fechada, certainty: claim}}]
+        goto: assinou
+      - {text: "Depois."}
+  assinou:
+    text: "Aqui, embaixo do meu nome. Pelo menos o cabo vai ver que tem gente atrás do papel."
+  carvao:
+    text: "No Fundo o carvão a gente conta, não grita. Quem grita é quem tem galpão para vender."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: rumor}}]
+  banda:
+    text: "Eu durmo com tijolo na orelha, não ouço. Mas pagam a cerveja em dia, então não reclamo."
+    effects: [{learn: {who: player, fact: fm_banda_ensaia, certainty: rumor}}]
+  despejo:
+    text: "Chaves trocadas. O baú está na calçada, com tudo dentro. Se precisar, pague a semana inteira, sem desconto."
+  ponte_reaberta:
+    text: "A ponte abriu para quem anda a pé, uma pessoa por vez. Pelo menos agora quem atrasa o aluguel não tem desculpa de canal."
+    effects: [{learn: {who: player, fact: fm_ponte_reaberta, certainty: claim}}]
