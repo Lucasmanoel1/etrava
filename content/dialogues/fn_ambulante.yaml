@@ -1,0 +1,64 @@
+# Nena, a ambulante (F6-04). Voz: rápida, apregoa, conta o que viu como quem oferece mercadoria.
+# Fontes de rua: m10_escoria (viu o comprador), m20_carvao, m25_ponte, m_rifa, m_gato, m_banda.
+id: fn_ambulante
+start:
+  - {when: {arc: {id: m_rifa, stage: ganhou_nena}}, goto: ganhei}
+  - {when: {arc: {id: m_gato, stage: gato_da_nena}}, goto: gato_ombro}
+  - {goto: rua}
+nodes:
+  rua:
+    text: "Fita, agulha, botão, sal grosso! O que o senhor não achar, eu trago amanhã."
+    choices:
+      - text: "Quem compra escória das carroças?"
+        when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
+        goto: escoria
+      - text: "O que foi a gritaria do carvão?"
+        when: {arc: {id: m20_carvao, stage: preco}}
+        goto: carvao
+      - text: "E os dois do carvão, no fim?"
+        when: {arc: {id: m20_carvao, stage: [no_tracado, rachado, paz_no_balcao]}}
+        goto: carvao_fim
+      - text: "A ponte do canal fechou."
+        when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
+        goto: ponte
+      - text: "Tem rifa no bar?"
+        when: {arc: {id: m_rifa, stage: aberta}}
+        goto: rifa
+      - text: "Um gato no telhado da caldeira?"
+        when: {arc: {id: m_gato, stage: no_telhado}}
+        goto: gato
+      - text: "Tem música saindo do bar."
+        when: {arc: {id: m_banda, stage: ensaios}}
+        goto: banda
+      - {text: "Só passando."}
+  escoria:
+    text: "Um homem de casaco gasto. Chega com a carroça, aponta, conta a ficha e some. Nunca pediu desconto, e é isso que me assusta."
+    effects:
+      - {learn: {who: player, fact: fm_escoria_comprada, certainty: claim}}
+      - {learn: {who: player, fact: fm_escoria_sem_nome, version: nena, certainty: claim}}
+  carvao:
+    text: "Um chamou o outro de ladrão de peso, e o outro respondeu com a balança. A banca virou plateia, e eu vendi três sacos de botão."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: witnessed}}]
+  carvao_fim:
+    text: "Depende de quem a gente pergunta. Um ficou sem ponto no Meio, o outro ficou com dinheiro e sem amigo. Sempre é assim."
+    effects: [{learn: {who: player, fact: fm_carvao_tracado, certainty: claim}}]
+  ponte:
+    text: "Dei a volta pela escada com o cesto, meia hora a mais. Dizem que foi a ferrovia, e o cabo diz que é madeira podre. Os dois dizem com a mesma cara."
+    effects:
+      - {learn: {who: player, fact: fm_ponte_fechada, certainty: witnessed}}
+      - {learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}
+  rifa:
+    text: "Com o Ruhl. Eu compro bilhete toda semana e nunca ganhei, que alguém tem que perder para o pote crescer."
+    effects: [{learn: {who: player, fact: fm_rifa_aberta, certainty: claim}}]
+  gato:
+    text: "Magro que nem prego. Eu levo cabeça de peixe, e ele aceita como pagamento atrasado."
+    effects: [{learn: {who: player, fact: fm_gato_telhado, certainty: witnessed}}]
+  banda:
+    text: "Escuto do cesto, de graça. O do sopro erra mais, e é o que mais tenta."
+    effects: [{learn: {who: player, fact: fm_banda_ensaia, certainty: claim}}]
+  ganhei:
+    text: "Eu! O pote inteiro! Paguei a rodada do bar e o resto foi para o aluguel, que a Lom não perdoa nem em festa."
+    effects: [{learn: {who: player, fact: fm_rifa_nena, certainty: witnessed}}]
+  gato_ombro:
+    text: "Ele sobe no meu ombro de manhã e não pergunta. Eu também não, e o cesto ficou mais quente."
+    effects: [{learn: {who: player, fact: fm_gato_da_nena, certainty: witnessed}}]

@@ -1,0 +1,218 @@
+# Fatos das histórias menores de Fornal (F6-04): escória (gancho 10), carvão (20), ponte (25), rifa, gato, banda.
+# Todos do Capítulo I de Fornal (cap1_fornal), V0 ou V1 não verificado; nada sobre para quê serve a escória.
+# Texto do caderno: uma frase no indicativo, nunca instrução.
+
+# ---------------------------------------------------------------- 10 — o comerciante silencioso
+- id: fm_escoria_comprada
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, escoria, fundo]
+  versions:
+    - {id: base, text: "Alguém compra escória de cobre das carroças que chegam ao Fundo, e paga em ficha na hora."}
+
+- id: fm_escoria_sem_nome
+  layer: V1
+  truth: unknown
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, escoria]
+  versions:
+    - {id: base, text: "O comprador de escória não deixa nome nem diz para quê quer tanta."}
+    - {id: nena, text: "Nena diz que o comprador só aponta a carroça e conta as fichas, sem uma palavra."}
+
+- id: fm_escoria_segue
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, escoria]
+  versions:
+    - {id: base, text: "A compra de escória continua, e as carroças já chegam ao Fundo contadas antes de abrir a feira."}
+
+# ---------------------------------------------------------------- 20 — a negociação fracassada
+- id: fm_carvao_briga
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, carvao, meio]
+  versions:
+    - {id: base, text: "Dois mercadores do Meio brigaram na banca pelo preço do carvão, e a rua inteira ouviu."}
+
+- id: fm_carvao_tracado
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, carvao, ferrovia]
+  versions:
+    - {id: base, text: "A briga do carvão acabou no traçado da ferrovia: um dos mercadores vendeu o galpão à Companhia e o outro ficou sem ponto."}
+
+- id: fm_carvao_rachado
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, carvao]
+  versions:
+    - {id: base, text: "Os dois mercadores do carvão racharam a diferença do preço e voltaram a se cumprimentar."}
+
+- id: fm_carvao_paz_no_balcao
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, carvao, bar]
+  versions:
+    - {id: base, text: "Os mercadores do carvão fizeram as pazes no balcão de Ruhl, com o preço dividido ao meio."}
+
+# ---------------------------------------------------------------- 25 — a ponte fechada
+- id: fm_ponte_fechada
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, ponte, canal]
+  versions:
+    - {id: base, text: "A ponte do canal amanheceu fechada com um cordão e um guarda, \"por segurança\"."}
+
+- id: fm_ponte_ferrovia
+  layer: V1
+  truth: unknown
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, ponte, ferrovia]
+  versions:
+    - {id: base, text: "No Fundo dizem que a ponte fechou por causa da ferrovia, não por segurança."}
+    - {id: guarda, text: "A guarda diz que o assoalho da ponte está podre e que o fechamento é só por isso."}
+
+- id: fm_ponte_reaberta
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, ponte, canal]
+  versions:
+    - {id: base, text: "A ponte do canal reabriu para quem passa a pé, uma pessoa por vez."}
+
+- id: fm_ponte_segue_fechada
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, ponte, canal]
+  versions:
+    - {id: base, text: "A ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada."}
+
+- id: fm_ponte_carregador
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, ponte, canal]
+  versions:
+    - {id: base, text: "Um carregador cruzou a ponte fechada de noite, escorregou da prancha e quebrou a perna."}
+
+# ---------------------------------------------------------------- a rifa do turno
+- id: fm_rifa_aberta
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, rifa, bar]
+  versions:
+    - {id: base, text: "Ruhl vende bilhete de rifa no balcão: o pote do turno, tirado no fim da semana."}
+
+- id: fm_rifa_nena
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, rifa]
+  versions:
+    - {id: base, text: "Nena ganhou o pote da rifa do turno e pagou a rodada inteira no bar."}
+
+- id: fm_rifa_bar
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, rifa, bar]
+  versions:
+    - {id: base, text: "O pote da rifa saiu no bilhete de Ruhl, e ele jura que o saco estava limpo."}
+
+- id: fm_rifa_operario
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, rifa, turno]
+  versions:
+    - {id: base, text: "O pote da rifa saiu no bilhete de alguém do próprio turno, e o bar passou a noite brindando."}
+
+# ---------------------------------------------------------------- o gato do telhado da caldeira
+- id: fm_gato_telhado
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, gato, caldeira]
+  versions:
+    - {id: base, text: "Um gato magro mora no telhado da caldeira, onde o ferro esquenta, e vive de sobra de comida."}
+
+- id: fm_gato_do_bar
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, gato, bar]
+  versions:
+    - {id: base, text: "O gato da caldeira desceu para o bar de Ruhl e cuida dos ratos da despensa."}
+
+- id: fm_gato_da_nena
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, gato]
+  versions:
+    - {id: base, text: "O gato da caldeira anda no ombro de Nena de manhã e dorme no cesto dela no mercado."}
+
+- id: fm_gato_sumiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, gato, caldeira]
+  versions:
+    - {id: base, text: "O gato do telhado da caldeira sumiu com o frio, e deixaram a lata de sobra lá em cima."}
+
+# ---------------------------------------------------------------- a banda da fábrica
+- id: fm_banda_ensaia
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, banda, bar]
+  versions:
+    - {id: base, text: "Gente do turno ensaia no fundo do bar de Ruhl depois do expediente, com sopro, tambor e uma chapa de caldeira."}
+
+- id: fm_banda_toca
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [fornal, banda, bar]
+  versions:
+    - {id: base, text: "A banda da fábrica tocou numa quarta, no bar, e o cabo ficou à porta batendo o pé."}
+
+- id: fm_banda_interrompida
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, banda, guarda]
+  versions:
+    - {id: base, text: "A guarda mandou parar o ensaio da banda no meio da música, por barulho depois da hora."}

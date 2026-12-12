@@ -1,0 +1,98 @@
+# Gaspar Ruhl, dono do bar (F6-04). Voz: curta, de balcão; humor seco, sem pergunta desnecessária.
+# Fontes de rua: m_rifa (o bilhete), m_banda, m_gato, m20_carvao (a mediação), m10_escoria, m25_ponte.
+id: fn_ruhl
+start:
+  - {when: {all: [{arc: {id: m_banda, stage: toca_na_quarta}}, {not: {flag: ruhl_falou_banda}}]}, goto: banda_tocou}
+  - {when: {arc: {id: m_gato, stage: gato_do_bar}}, goto: gato_no_bar}
+  - {goto: balcao}
+nodes:
+  balcao:
+    text: "Cerveja é uma ficha. Silêncio é de graça."
+    choices:
+      - text: "Uma cerveja."
+        when: {has: {money: 1}}
+        effects: [{take: {money: 1}}]
+        goto: cerveja
+      - text: "Que rifa é essa?"
+        when: {all: [{arc: {id: m_rifa, stage: aberta}}, {not: {flag: rifa_bilhete}}]}
+        goto: rifa
+      - text: "Meu bilhete está no saco?"
+        when: {all: [{arc: {id: m_rifa, stage: aberta}}, {flag: rifa_bilhete}]}
+        goto: bilhete
+      - text: "Tem gente tocando no fundo."
+        when: {arc: {id: m_banda, stage: ensaios}}
+        goto: banda
+      - text: "Os dois do carvão vêm aqui?"
+        when: {arc: {id: m20_carvao, stage: preco}}
+        goto: carvao
+      - text: "Aquele gato no telhado da caldeira."
+        when: {arc: {id: m_gato, stage: no_telhado}}
+        goto: gato
+      - text: "Quem compra escória e não bebe?"
+        when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
+        goto: escoria
+      - text: "A ponte fechou. Isso muda a sua casa?"
+        when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
+        goto: ponte
+      - {text: "Só olhando."}
+  cerveja:
+    text: "Uma ficha. Senta onde quiser, só não na cadeira do fundo. Aquela é do Gerst, mesmo quando ele não vem."
+  rifa:
+    text: "Uma ficha o bilhete. O pote é do turno, e sai quando o saco encher."
+    choices:
+      - text: "Quero um."
+        when: {has: {money: 1}}
+        effects:
+          - {take: {money: 1}}
+          - {setFlag: rifa_bilhete}
+          - {learn: {who: player, fact: fm_rifa_aberta, certainty: witnessed}}
+        goto: comprou
+      - {text: "Depois."}
+  comprou:
+    text: "Tá no saco. Qual é, eu também não sei, e é por isso que ninguém reclama."
+  bilhete:
+    text: "Está. Se ganhar, a primeira cerveja é minha. Se eu ganhar, a primeira é minha também."
+  banda:
+    text: "Pessoal do turno. Tocam mal e bebem bem, o que equilibra."
+    effects: [{learn: {who: player, fact: fm_banda_ensaia, certainty: witnessed}}]
+    choices:
+      - {text: "O cabo não reclama?", goto: banda_cabo}
+      - {text: "Boa sorte."}
+  banda_cabo:
+    text: "Reclama de tudo depois das dez. Se alguém convencesse ele a fechar o olho numa quarta, eu servia de graça."
+    effects: [{setFlag: banda_pediu}]
+  banda_tocou:
+    text: "Quarta cheia. O cabo ficou na porta batendo o pé, e o pé estava no compasso errado."
+    effects: [{setFlag: ruhl_falou_banda}, {learn: {who: player, fact: fm_banda_toca, certainty: witnessed}}]
+  carvao:
+    text: "Servi os dois ontem, em pontas opostas do balcão. Se sentassem juntos eu dividia a conta e fingia que foi sorte."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: claim}}]
+    choices:
+      - text: "Eu falo com eles."
+        tag: Lábia
+        when: {all: [{skill: {name: labia, min: 15}}, {not: {flag: m20_mediou}}]}
+        effects: [{setFlag: m20_mediou}, {opinion: {npc: npc, add: 3}}]
+        goto: mediou
+      - {text: "Boa sorte com isso."}
+  mediou:
+    text: "Se der certo, a cerveja dos dois sai pela casa. Se não der, você não esteve aqui."
+  gato:
+    text: "Eu desço uma lata de sobra de vez em quando. Se o bicho descer sozinho, entra. Eu não vou buscar."
+    effects: [{learn: {who: player, fact: fm_gato_telhado, certainty: witnessed}}]
+    choices:
+      - text: "Levo leite para ele."
+        when: {not: {flag: gato_leite}}
+        effects: [{setFlag: gato_leite}]
+        goto: leite
+      - {text: "Deixa ele lá."}
+  leite:
+    text: "Gato é como freguês: volta onde dão de comer."
+  gato_no_bar:
+    text: "O bicho mora na despensa e come mais do que paga. Mas o rato sumiu, então ele está em dia comigo."
+    effects: [{learn: {who: player, fact: fm_gato_do_bar, certainty: witnessed}}]
+  escoria:
+    text: "Compra e não bebe. Quem anda com ficha e não bebe me dá mais medo que quem bebe."
+    effects: [{learn: {who: player, fact: fm_escoria_sem_nome, certainty: rumor}}]
+  ponte:
+    text: "O outro lado do canal bebe mais perto da casa dele e menos aqui. Quem fecha é o Varn, pergunte a ele."
+    effects: [{learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}]

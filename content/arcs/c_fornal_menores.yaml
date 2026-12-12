@@ -1,0 +1,317 @@
+# Histórias menores de Fornal (F6-04, Capítulo I do operário, cap1_fornal). Todas kind: mundo: andam sozinhas, nenhuma
+# exige luta, e o jogador só muda o fim por conversa e por flag. Dias contados desde o começo do jogo.
+#
+# Linha do tempo sem o jogador (dias aproximados):
+#   m10_escoria  d~3 aparece o comprador · d~17 segue comprando
+#   m_gato       d~2 gato no telhado · d~9 desce para o bar, vai com Nena ou some
+#   m_rifa       d~4 Ruhl abre a rifa · d~12 sai o pote
+#   m_banda      d~6 ensaios no bar · d~14 toca numa quarta (ou a guarda corta)
+#   m20_carvao   d~5 briga do carvão · d~9 termina no traçado (ou racham o preço)
+#   m25_ponte    d~11 ponte fechada · d~19 reaberta a pé, segue fechada ou alguém cai
+#
+# Desfechos:
+#   m10_escoria  segue_comprando neutro
+#   m20_carvao   no_tracado ambiguo (padrão) · rachado leve · paz_no_balcao leve (só com o jogador)
+#   m25_ponte    segue_fechada ambiguo (padrão) · reaberta_a_pe leve (laudo ou abaixo-assinado) · carregador_cai tragico (peso 1)
+#   m_rifa       ganhou_nena leve · ganhou_o_operario leve (bilhete do jogador) · ganhou_o_bar ambiguo
+#   m_gato       gato_do_bar leve · gato_da_nena leve · gato_some neutro
+#   m_banda      toca_na_quarta leve · interrompida ambiguo
+#
+# Flags dos diálogos (fn_lom, fn_ruhl, fn_ambulante, fn_varn): m20_mediou, m25_laudo, m25_assinou, rifa_bilhete,
+# gato_leite, banda_pediu, banda_alvara. Nenhum nome próprio novo: os mercadores, o comprador e o gato não têm nome.
+
+# ---------------------------------------------------------------- 10 — o comerciante silencioso
+- id: m10_escoria
+  name: O comerciante silencioso
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 3, jitterHours: 48}, to: comprando}
+
+    comprando:
+      chronicle: alguém passou a comprar escória de cobre das carroças do Fundo, e paga em ficha na hora
+      onEnter:
+        - {setFlag: m10_comprador}
+        - {learn: {who: fn_ambulante, fact: fm_escoria_comprada, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_escoria_sem_nome, version: nena, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_escoria_comprada, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_escoria_comprada, certainty: rumor}}
+        - {learn: {who: fn_ruhl, fact: fm_escoria_sem_nome, certainty: rumor}}
+      timeout: {after: {days: 14, jitterHours: 72}, to: segue_comprando}
+
+    segue_comprando:
+      terminal: true
+      outcome: neutro
+      chronicle: a compra de escória continua no Fundo, e ninguém sabe dizer para quê
+      onEnter:
+        - {setFlag: m10_segue}
+        - {learn: {who: fn_ambulante, fact: fm_escoria_segue, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_escoria_segue, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_escoria_segue, certainty: rumor}}
+
+# ---------------------------------------------------------------- 20 — a negociação fracassada
+- id: m20_carvao
+  name: A negociação fracassada
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 5, jitterHours: 48}, to: preco}
+
+    preco:
+      chronicle: dois mercadores do Meio brigaram em plena banca pelo preço do carvão
+      onEnter:
+        - {setFlag: m20_briga}
+        - {learn: {who: fn_ambulante, fact: fm_carvao_briga, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_carvao_briga, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_carvao_briga, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_carvao_briga, certainty: rumor}}
+      transitions:
+        - {when: {flag: m20_mediou}, to: paz_no_balcao}
+      timeout:
+        after: {days: 4, jitterHours: 36}
+        choose:
+          - {weight: 4, to: no_tracado}
+          - {weight: 1, to: rachado}
+
+    no_tracado:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a briga do carvão acabou no traçado da ferrovia, com um mercador vendendo o galpão e o outro sem ponto
+      onEnter:
+        - {setFlag: m20_no_tracado}
+        - {learn: {who: fn_ambulante, fact: fm_carvao_tracado, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_carvao_tracado, certainty: claim}}
+        - {learn: {who: fn_varn, fact: fm_carvao_tracado, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_carvao_tracado, certainty: rumor}}
+
+    rachado:
+      terminal: true
+      outcome: leve
+      chronicle: os dois mercadores racharam a diferença do carvão e voltaram a se cumprimentar
+      onEnter:
+        - {setFlag: m20_rachado}
+        - {learn: {who: fn_ambulante, fact: fm_carvao_rachado, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_carvao_rachado, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_carvao_rachado, certainty: rumor}}
+
+    paz_no_balcao:
+      terminal: true
+      outcome: leve
+      chronicle: os mercadores do carvão fizeram as pazes no balcão de Ruhl, com o preço dividido ao meio
+      onEnter:
+        - {learn: {who: fn_ruhl, fact: fm_carvao_paz_no_balcao, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_carvao_paz_no_balcao, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_carvao_paz_no_balcao, certainty: rumor}}
+        - {opinion: {npc: fn_ruhl, add: 6}}
+
+# ---------------------------------------------------------------- 25 — a ponte fechada
+- id: m25_ponte
+  name: A ponte fechada
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 11, jitterHours: 48}, to: fechada}
+
+    fechada:
+      chronicle: a ponte do canal amanheceu fechada com um cordão, por segurança, e o Fundo achou que era pela ferrovia
+      onEnter:
+        - {setFlag: m25_ponte_fechada}
+        - {learn: {who: fn_varn, fact: fm_ponte_fechada, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_ponte_ferrovia, version: guarda, certainty: claim}}
+        - {learn: {who: fn_ambulante, fact: fm_ponte_fechada, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_ponte_fechada, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_ponte_ferrovia, certainty: claim}}
+        - {learn: {who: fn_ruhl, fact: fm_ponte_ferrovia, certainty: rumor}}
+      transitions:
+        - {when: {any: [{flag: m25_laudo}, {flag: m25_assinou}]}, to: reaberta_a_pe}
+      timeout:
+        after: {days: 8, jitterHours: 48}
+        choose:
+          - {weight: 4, to: segue_fechada}
+          - {weight: 2, to: reaberta_a_pe}
+          - {weight: 1, to: carregador_cai}
+
+    reaberta_a_pe:
+      terminal: true
+      outcome: leve
+      chronicle: a ponte do canal reabriu para quem passa a pé, uma pessoa por vez
+      onEnter:
+        - {setFlag: m25_reaberta}
+        - {learn: {who: fn_varn, fact: fm_ponte_reaberta, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_ponte_reaberta, certainty: claim}}
+        - {learn: {who: fn_ambulante, fact: fm_ponte_reaberta, certainty: witnessed}}
+
+    segue_fechada:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada
+      onEnter:
+        - {learn: {who: fn_ambulante, fact: fm_ponte_segue_fechada, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_ponte_segue_fechada, certainty: claim}}
+        - {learn: {who: fn_varn, fact: fm_ponte_segue_fechada, certainty: witnessed}}
+
+    carregador_cai:
+      terminal: true
+      outcome: tragico
+      chronicle: um carregador cruzou a ponte fechada de noite, escorregou da prancha e quebrou a perna
+      onEnter:
+        - {learn: {who: fn_varn, fact: fm_ponte_carregador, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_ponte_carregador, certainty: claim}}
+        - {learn: {who: fn_ambulante, fact: fm_ponte_carregador, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_ponte_carregador, certainty: rumor}}
+
+# ---------------------------------------------------------------- a rifa do turno (leve)
+- id: m_rifa
+  name: A rifa do turno
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 4, jitterHours: 36}, to: aberta}
+
+    aberta:
+      chronicle: Ruhl abriu uma rifa no balcão, com o pote do turno de prêmio
+      onEnter:
+        - {setFlag: m_rifa_aberta}
+        - {learn: {who: fn_ruhl, fact: fm_rifa_aberta, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_rifa_aberta, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_rifa_aberta, certainty: rumor}}
+      timeout:
+        after: {days: 8, jitterHours: 48}
+        choose:
+          - when: {flag: rifa_bilhete}
+            weight: 6
+            to: ganhou_o_operario
+          - {weight: 3, to: ganhou_nena}
+          - {weight: 1, to: ganhou_o_bar}
+
+    ganhou_o_operario:
+      terminal: true
+      outcome: leve
+      chronicle: o pote da rifa saiu no bilhete de alguém do próprio turno, e o bar brindou a noite toda
+      onEnter:
+        - {give: {money: 12}}
+        - {group: {id: turno, add: 2}}
+        - {learn: {who: fn_ruhl, fact: fm_rifa_operario, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_rifa_operario, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_rifa_operario, certainty: rumor}}
+
+    ganhou_nena:
+      terminal: true
+      outcome: leve
+      chronicle: Nena ganhou o pote da rifa do turno e pagou uma rodada para o bar inteiro
+      onEnter:
+        - {learn: {who: fn_ruhl, fact: fm_rifa_nena, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_rifa_nena, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_rifa_nena, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_rifa_nena, certainty: rumor}}
+
+    ganhou_o_bar:
+      terminal: true
+      outcome: ambiguo
+      chronicle: o pote da rifa saiu no bilhete de Ruhl, que jurou que o saco estava limpo e ninguém quis conferir
+      onEnter:
+        - {learn: {who: fn_ruhl, fact: fm_rifa_bar, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_rifa_bar, certainty: claim}}
+        - {learn: {who: fn_varn, fact: fm_rifa_bar, certainty: rumor}}
+        - {learn: {who: fn_lom, fact: fm_rifa_bar, certainty: rumor}}
+
+# ---------------------------------------------------------------- o gato do telhado da caldeira (leve)
+- id: m_gato
+  name: O gato do telhado da caldeira
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 2, jitterHours: 36}, to: no_telhado}
+
+    no_telhado:
+      chronicle: um gato magro apareceu no telhado da caldeira, onde o ferro esquenta
+      onEnter:
+        - {setFlag: m_gato_telhado}
+        - {learn: {who: fn_ruhl, fact: fm_gato_telhado, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_gato_telhado, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: fm_gato_telhado, certainty: rumor}}
+      transitions:
+        - {when: {flag: gato_leite}, to: gato_do_bar}
+      timeout:
+        after: {days: 7, jitterHours: 48}
+        choose:
+          - {weight: 3, to: gato_do_bar}
+          - {weight: 3, to: gato_da_nena}
+          - {weight: 1, to: gato_some}
+
+    gato_do_bar:
+      terminal: true
+      outcome: leve
+      chronicle: o gato do telhado da caldeira desceu para o bar de Ruhl e passou a cuidar dos ratos da despensa
+      onEnter:
+        - {learn: {who: fn_ruhl, fact: fm_gato_do_bar, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_gato_do_bar, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_gato_do_bar, certainty: rumor}}
+
+    gato_da_nena:
+      terminal: true
+      outcome: leve
+      chronicle: o gato do telhado da caldeira foi morar no cesto de Nena e passou a andar no ombro dela
+      onEnter:
+        - {learn: {who: fn_ambulante, fact: fm_gato_da_nena, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_gato_da_nena, certainty: claim}}
+        - {learn: {who: fn_varn, fact: fm_gato_da_nena, certainty: rumor}}
+
+    gato_some:
+      terminal: true
+      outcome: neutro
+      chronicle: o gato do telhado da caldeira sumiu com o frio, e deixaram a lata de sobra lá em cima
+      onEnter:
+        - {learn: {who: fn_ambulante, fact: fm_gato_sumiu, certainty: witnessed}}
+        - {learn: {who: fn_ruhl, fact: fm_gato_sumiu, certainty: claim}}
+
+# ---------------------------------------------------------------- a banda da fábrica (leve)
+- id: m_banda
+  name: A banda da fábrica
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 6, jitterHours: 36}, to: ensaios}
+
+    ensaios:
+      chronicle: gente do turno passou a ensaiar no fundo do bar de Ruhl depois do expediente
+      onEnter:
+        - {setFlag: m_banda_ensaia}
+        - {learn: {who: fn_ruhl, fact: fm_banda_ensaia, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_banda_ensaia, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_banda_ensaia, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_banda_ensaia, certainty: rumor}}
+      transitions:
+        - {when: {flag: banda_alvara}, to: toca_na_quarta}
+      timeout:
+        after: {days: 8, jitterHours: 48}
+        choose:
+          - {weight: 3, to: toca_na_quarta}
+          - {weight: 1, to: interrompida}
+
+    toca_na_quarta:
+      terminal: true
+      outcome: leve
+      chronicle: a banda da fábrica tocou numa quarta, no bar, e a guarda ficou à porta batendo o pé
+      onEnter:
+        - {setFlag: m_banda_tocou}
+        - {learn: {who: fn_ruhl, fact: fm_banda_toca, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_banda_toca, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_banda_toca, certainty: claim}}
+        - {learn: {who: fn_lom, fact: fm_banda_toca, certainty: rumor}}
+        - {group: {id: turno, add: 1}}
+
+    interrompida:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a guarda mandou parar o ensaio da banda no meio da música, por barulho depois da hora
+      onEnter:
+        - {learn: {who: fn_ruhl, fact: fm_banda_interrompida, certainty: witnessed}}
+        - {learn: {who: fn_varn, fact: fm_banda_interrompida, certainty: witnessed}}
+        - {learn: {who: fn_ambulante, fact: fm_banda_interrompida, certainty: rumor}}

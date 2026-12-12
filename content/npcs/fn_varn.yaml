@@ -3,6 +3,7 @@ id: fn_varn
 name: Cabo Varn
 layer: B
 sprite: personagem.fn_varn
+dialogue: fn_varn
 faction: fornal
 portrait: retrato.fn_varn
 opinion: 0
