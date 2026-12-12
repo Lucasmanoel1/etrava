@@ -1,0 +1,8 @@
+# C2 (F6-03): o caixote de Jonas Kell, embaixo da escada do cortiço. Só existe depois que ele some; sem dono (ele partiu).
+- id: caixote_jonas
+  name: Caixote de Jonas
+  at: fornal_fundo/cortico_escada
+  restockDays: 0
+  when: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe, na_assembleia, emil_desiste, emil_some, carta_de_jonas]}}
+  items:
+    - {item: papel_transferencia, qty: 1}

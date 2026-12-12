@@ -3,6 +3,7 @@ id: fn_jonas
 name: Jonas Kell
 layer: B
 sprite: personagem.fn_jonas
+dialogue: fn_jonas
 faction: fornal
 portrait: retrato.fn_jonas
 opinion: 0
