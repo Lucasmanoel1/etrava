@@ -409,6 +409,13 @@ final class NarrativeValidator {
             case Condition.Job j -> {
                 if (!db.jobs().containsKey(j.id())) errors.add(file + ": " + where + ": trabalho inexistente '" + j.id() + "'");
             }
+            case Condition.Weekday w -> {
+                if (w.days().isEmpty()) errors.add(file + ": " + where + ": weekday sem dias");
+                for (String d : w.days())
+                    if (!etrava.sim.content.ShiftDef.SEMANA.contains(d))
+                        errors.add(file + ": " + where + ": dia da semana inválido '" + d + "' (use "
+                                + String.join(", ", etrava.sim.content.ShiftDef.SEMANA) + ")");
+            }
             case Condition.Here h -> {
                 if (db.area(h.area()) == null) errors.add(file + ": " + where + ": área inexistente '" + h.area() + "'");
             }
@@ -884,7 +891,26 @@ final class NarrativeValidator {
             if (g.start() < -100 || g.start() > 100)
                 errors.add("world/groups.yaml: grupo '" + g.id() + "': start fora de -100..100");
         }
+        for (etrava.sim.content.CalendarDef c : db.calendars().values()) {
+            String onde = "world/calendars.yaml: calendário '" + c.id() + "': ";
+            if (c.months() == null || c.months().isEmpty()) errors.add(onde + "sem meses");
+            else if (c.months().stream().anyMatch(m -> m == null || m.isBlank())) errors.add(onde + "mês sem nome");
+            if (c.diasPorMes() < 1) errors.add(onde + "daysPerMonth precisa ser maior que 0");
+        }
         for (etrava.sim.content.RegionDef r : db.regions().values()) {
+            if (r.calendar() != null && !db.calendars().containsKey(r.calendar()))
+                errors.add("world/regions.yaml: região '" + r.id() + "': calendário inexistente '" + r.calendar()
+                        + "' (ver world/calendars.yaml)");
+            if (r.weather() != null) {
+                double soma = 0;
+                for (var e : r.weather().entrySet()) {
+                    if (e.getValue() == null || e.getValue() < 0)
+                        errors.add("world/regions.yaml: região '" + r.id() + "': clima '" + e.getKey() + "' com chance negativa");
+                    else soma += e.getValue();
+                }
+                if (Math.abs(soma - 1.0) > 1e-6)
+                    errors.add("world/regions.yaml: região '" + r.id() + "': as chances do clima somam " + soma + " (devem somar 1)");
+            }
             if (!db.currencies().containsKey(r.moedaOuPadrao()))
                 errors.add("world/regions.yaml: região '" + r.id() + "': moeda inexistente '" + r.moedaOuPadrao()
                         + "' (ver world/currencies.yaml)");

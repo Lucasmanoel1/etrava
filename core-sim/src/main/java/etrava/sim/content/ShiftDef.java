@@ -20,10 +20,13 @@ public record ShiftDef(String id, String job, String origin, JsonNode days, Stri
         int quota, int fine, String currency, String group) {
     public static final List<String> SEMANA = List.of("seg", "ter", "qua", "qui", "sex", "sab", "dom");
 
+    /** Nome do dia da semana ({@code seg}…{@code dom}); {@code dia} começa em 1 (segunda). */
+    public static String nomeDoDia(int dia) { return SEMANA.get(Math.floorMod(dia - 1, 7)); }
+
     /** É dia de turno? {@code dia} começa em 1 (segunda). */
     public boolean diaDeTurno(int dia) {
         if (todos()) return true;
-        String nome = SEMANA.get(Math.floorMod(dia - 1, 7));
+        String nome = nomeDoDia(dia);
         for (JsonNode d : days) if (nome.equals(d.asText())) return true;
         return false;
     }

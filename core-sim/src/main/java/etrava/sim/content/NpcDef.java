@@ -74,13 +74,21 @@ public record NpcDef(String id, String name, String layer, String sprite, String
      * @param hidden   true quando o NPC está dentro de uma construção sem interior jogável
      * @param when     condição para o bloco valer (ex.: estágio de um arco). Blocos com condição
      *                 vêm antes na lista e sobrepõem a rotina normal (RF-083); null = sempre
+     * @param days     dias da semana em que o bloco vale ({@code seg…dom}); null = todo dia (F6-01).
+     *                 Bloco com {@code days} conta como condicional: a agenda precisa de rotina de todo dia
      */
     public record Block(String from, String to, @JsonProperty("do") String activity, String at, boolean hidden,
-            JsonNode when) {
+            JsonNode when, List<String> days) {
 
-        public boolean conditional() { return when != null && !when.isNull(); }
+        public boolean conditional() { return temWhen() || days != null; }
 
-        public Condition condition() { return Rules.condition(when); }
+        private boolean temWhen() { return when != null && !when.isNull(); }
+
+        public Condition condition() {
+            if (days == null) return Rules.condition(when);
+            Condition semana = new Condition.Weekday(days);
+            return temWhen() ? new Condition.All(List.of(semana, Rules.condition(when))) : semana;
+        }
 
         public int fromMinute() { return minutes(from); }
         public int toMinute() { return minutes(to); }

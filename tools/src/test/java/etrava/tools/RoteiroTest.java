@@ -38,7 +38,7 @@ class RoteiroTest {
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
             new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
             new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"),
-            new Condition.Group("turno", 10, null));
+            new Condition.Group("turno", 10, null), new Condition.Weekday(List.of("qua", "dom")));
 
     private static final List<Effect> EFEITOS = List.of(
             new Effect.SetFlag("a", true), new Effect.SetVar("v", 2), new Effect.AddVar("v", -1),

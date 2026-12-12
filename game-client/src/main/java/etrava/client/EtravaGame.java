@@ -555,6 +555,15 @@ public final class EtravaGame extends ApplicationAdapter {
         apres.aplicar(events);
     }
 
+    /** "dia N de <mês>, HH:MM" no calendário da cultura da região do jogador (F6-01); sem calendário, o relógio de sempre. */
+    private String relogioDoHud(etrava.sim.api.WorldView v) {
+        var cal = etrava.sim.world.Clima.calendario(ctx.content, etrava.sim.world.Clima.regiaoDaArea(ctx.content, v.areaId()));
+        if (cal == null) return v.clock().format();
+        int dia = v.clock().day();
+        return ctx.texts.get("hud.data", String.valueOf(cal.diaDoMes(dia)), cal.mes(dia),
+                String.format(Locale.ROOT, "%02d:%02d", v.clock().hour(), v.clock().minute()));
+    }
+
     /** A arte ({@code art:} de regions.yaml) da região do lugar desta área; null se a área não tem lugar ou região. */
     private String conjuntoDaArea(String areaId) {
         var entrada = areaId == null ? null : ctx.content.areaEntry(areaId);
@@ -605,7 +614,7 @@ public final class EtravaGame extends ApplicationAdapter {
             String depuracao = !debug.panelVisible() ? null : String.format(Locale.ROOT,
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
-            ctx.hud.topo(v.clock().format(), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
+            ctx.hud.topo(relogioDoHud(v), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
             ctx.hud.rotina(etrava.client.ui.Rotina.linhasDoHud(ctx.content, ctx.sim.stateWorld(), ctx.texts)); // F4-07
             if ((v.dialogue() == null || v.dialogue().cena()) && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela; a cena de grupo não
                 String habilidades = v.enemies().isEmpty() ? null // as teclas de luta só aparecem quando há com quem lutar

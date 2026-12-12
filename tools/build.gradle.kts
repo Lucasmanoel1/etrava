@@ -213,13 +213,13 @@ tasks.register<JavaExec>("generateUi") {
 // P3-03: desfechos
 tasks.register<JavaExec>("desfechos") {
     group = "verification"
-    description = "Matriz arco x desfecho x frequência: gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado]"
+    description = "Matriz arco x desfecho x frequência: gradlew :tools:desfechos [-Pdias=60] [-Psementes=20] [-Ppolitica=parado]"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("etrava.tools.Desfechos")
     workingDir = rootDir
     args(
-        "--dias", (project.findProperty("dias") ?: "30").toString(),
-        "--sementes", (project.findProperty("sementes") ?: "50").toString(),
+        "--dias", (project.findProperty("dias") ?: "60").toString(),
+        "--sementes", (project.findProperty("sementes") ?: "20").toString(),
         "--politica", (project.findProperty("politica") ?: "parado").toString(),
         "--ritmo", (project.findProperty("ritmo") ?: "normal").toString(),
         "--saida", rootProject.file("build/relatorio/desfechos.md").absolutePath

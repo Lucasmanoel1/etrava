@@ -37,6 +37,9 @@ public sealed interface Condition {
     /** Dia e hora do jogo; a faixa de horas pode atravessar a meia-noite. */
     record Time(Integer dayMin, Integer dayMax, Double hourFrom, Double hourTo) implements Condition {}
 
+    /** Hoje é um destes dias da semana ({@code seg ter qua qui sex sab dom}; o dia 1 é segunda), F6-01. */
+    record Weekday(List<String> days) implements Condition {}
+
     /** O NPC está numa área. */
     record NpcIn(String npc, String area) implements Condition {}
 
