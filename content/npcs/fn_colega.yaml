@@ -9,6 +9,8 @@ portrait: retrato.fn_colega
 opinion: 0
 about: "Colega de turno da caldeiraria. Jura que a prensa não falha sozinha."
 schedule:
+  - {from: "06:00", to: "14:00", do: descansar, at: fornal_fundo/gente_1, days: [dom]}
+  - {from: "18:00", to: "21:00", do: sentar, at: fornal_assembleia/plateia_3, days: [qua]}
   - {from: "06:00", to: "14:00", do: trabalhar, at: fornal_caldeiraria/turno_1}
   - {from: "14:00", to: "19:00", do: descansar, at: fornal_fundo/gente_1}
   - {from: "19:00", to: "22:00", do: beber, at: fornal_bar/mesa_1}

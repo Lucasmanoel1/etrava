@@ -1,0 +1,70 @@
+# F6-05: a assembleia de quarta em que Trenk chama a greve contra o traçado. Sem o jogador a cena termina com
+# o salão dividido e o turno decidindo sozinho. Com ele, a escolha interrompe: sustentar a greve ou ir ao turno.
+id: assembleia_greve
+start:
+  - goto: abre
+nodes:
+  abre:
+    speaker: fn_trenk
+    text: "Chamei a greve. Sem a prensa e sem a fornalha, a Companhia vai ter que fazer conta."
+    stage:
+      - irPara: {npc: fn_trenk, ponto: tribuna}
+      - olhar: {npc: fn_adal, alvo: fn_trenk}
+    wait: 3
+    goto: aviso
+  aviso:
+    speaker: fn_adal
+    text: "O aviso está na parede. O turno que não se apresentar paga a multa do turno."
+    stage:
+      - olhar: {npc: fn_colega, alvo: fn_adal}
+    wait: 3
+    goto: ilka
+  ilka:
+    speaker: fn_colega
+    text: "Multa a gente paga. Casa, a gente não refaz."
+    stage:
+      - olhar: {npc: fn_emil, alvo: fn_colega}
+    wait: 2
+    goto: emil
+  emil:
+    speaker: fn_emil
+    text: "Eu paro. O saco de carvão espera, o aluguel é que não."
+    stage:
+      - olhar: {npc: fn_trenk, alvo: fn_emil}
+      - esperar: 1
+    wait: 2
+    goto: pergunta
+  pergunta:
+    speaker: fn_trenk
+    text: "Quem fica no piquete, levanta a mão agora."
+    deadline: 7
+    goto: sem_voz
+    choices:
+      - text: "Eu fico no piquete."
+        interrupt: true
+        goto: sustenta
+      - text: "Eu vou ao turno. Preciso da paga."
+        interrupt: true
+        goto: fura
+  sem_voz:
+    speaker: fn_trenk
+    text: "Quem não levanta a mão, o turno conta depois."
+    effects: [{setFlag: assembleia_greve_ouvida}]
+    wait: 2
+  sustenta:
+    speaker: fn_trenk
+    text: "Seu nome vai na lista. Seis da manhã, no portão do Meio."
+    effects:
+      - {setFlag: assembleia_greve_ouvida}
+      - {setFlag: sustentou_greve}
+      - {group: {id: turno, add: 3}}
+      - {group: {id: guarda, add: -1}}
+    wait: 2
+  fura:
+    speaker: fn_adal
+    text: "Anotado. A administração conhece quem se apresenta."
+    effects:
+      - {setFlag: assembleia_greve_ouvida}
+      - {setFlag: furou_greve}
+      - {group: {id: turno, add: -2}}
+    wait: 2

@@ -9,6 +9,7 @@ portrait: retrato.fn_supervisor
 opinion: 0
 about: "Supervisor do turno da caldeiraria. Responde à Companhia pela cota, não pelos homens."
 schedule:
+  - {from: "05:30", to: "14:00", do: descansar, at: fornal_meio/rua, days: [dom]}
   - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_caldeiraria/supervisor}
   - {from: "14:00", to: "20:00", do: descansar, at: fornal_meio/rua}
   - {from: "20:00", to: "05:30", do: dormir, at: fornal_meio/casa_hask, hidden: true}

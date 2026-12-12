@@ -1,0 +1,78 @@
+# F6-05: a assembleia de quarta que vota o primeiro traçado da ferrovia (sucessora da prova_assembleia, que fica só
+# como fixture de teste da cena de grupo). Sem o jogador a cena roda pelo ramo padrão: o traçado passa. Com ele,
+# uma das duas escolhas interrompe e a sala o ouve. O arco c3_tracado já votou por conta própria (d~8).
+id: assembleia_tracado
+start:
+  - goto: abre
+nodes:
+  abre:
+    speaker: fn_trenk
+    text: "Quietos. O edital está na parede, e a conta é de hoje."
+    stage:
+      - irPara: {npc: fn_trenk, ponto: tribuna}
+      - olhar: {npc: fn_adal, alvo: fn_trenk}
+    wait: 3
+    goto: fiscal
+  fiscal:
+    speaker: fn_adal
+    text: "Quem tem casa no traçado recebe em ficha, na ordem da medição. Está escrito."
+    stage:
+      - olhar: {npc: fn_colega, alvo: fn_adal}
+    wait: 3
+    goto: ilka
+  ilka:
+    speaker: fn_colega
+    text: "Ficha compra pão. Telhado, ninguém vende."
+    stage:
+      - olhar: {npc: fn_emil, alvo: fn_colega}
+    wait: 2
+    goto: emil
+  emil:
+    speaker: fn_emil
+    text: "Eu carrego o que mandarem. Só queria saber quem carrega a casa dos outros."
+    stage:
+      - olhar: {npc: fn_trenk, alvo: fn_emil}
+      - esperar: 1
+    wait: 2
+    goto: voto
+  voto:
+    speaker: fn_trenk
+    text: "Quem é contra, braço para cima. Eu conto duas vezes."
+    deadline: 7
+    goto: passa
+    choices:
+      - text: "O lado leste não foi chamado. Quem mora lá devia falar."
+        interrupt: true
+        goto: fala_fundo
+      - text: "O traçado traz obra. Obra é paga de semana."
+        interrupt: true
+        goto: fala_companhia
+  passa:
+    speaker: fn_trenk
+    text: "Passa. Contei de novo e passa."
+    effects: [{setFlag: assembleia_voto_ouvida}]
+    wait: 2
+    goto: fim
+  fim:
+    speaker: fn_adal
+    text: "Registrado. A administração agradece o salão."
+    wait: 2
+  fala_fundo:
+    speaker: fn_trenk
+    text: "Está na ata. Não muda o voto, mas o salão sabe quem falou."
+    effects:
+      - {setFlag: assembleia_voto_ouvida}
+      - {setFlag: falou_assembleia}
+      - {group: {id: sindicato, add: 4}}
+      - {group: {id: companhia, add: -2}}
+    wait: 2
+    goto: fim
+  fala_companhia:
+    speaker: fn_adal
+    text: "Anotado. A administração lembra de quem pesa os dois lados."
+    effects:
+      - {setFlag: assembleia_voto_ouvida}
+      - {setFlag: falou_pela_companhia}
+      - {group: {id: companhia, add: 4}}
+      - {group: {id: sindicato, add: -3}}
+    wait: 2

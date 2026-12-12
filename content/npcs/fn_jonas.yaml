@@ -9,6 +9,7 @@ portrait: retrato.fn_jonas
 opinion: 0
 about: "Trabalha no segundo turno da caldeiraria. Tem um irmão carregador no Meio."
 schedule:
+  - {from: "14:00", to: "22:00", do: descansar, at: fornal_fundo/gente_4, days: [dom]}
   - {from: "14:00", to: "22:00", do: trabalhar, at: fornal_caldeiraria/turno_3}
   - {from: "22:00", to: "24:00", do: beber, at: fornal_bar/mesa_2}
   - {from: "00:00", to: "10:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}

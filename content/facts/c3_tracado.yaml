@@ -1,0 +1,101 @@
+# Fatos de C3 — o traçado (F6-05). Capítulo I de Fornal: nada acima de V1, e V1 só como "alguém me afirmou".
+# O edital leva a assinatura de Mara Voss e nada mais: quem ela é, o que a Companhia ganha e por que o traçado
+# passa pelo Fundo nunca é dito. O texto é o que vai ao caderno; nunca instrução.
+
+- id: edital_tracado
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [ferrovia, documento, fornal, c3]
+  versions:
+    - {id: base, text: "Um edital pregado no Meio manda abrir o primeiro traçado da ferrovia pelo lado leste do Fundo. Leva a assinatura de Mara Voss."}
+    - {id: adal, text: "Adal diz que o edital só repete o que já estava decidido."}
+
+- id: tracado_votado
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [ferrovia, assembleia, fornal, c3]
+  versions:
+    - {id: base, text: "A assembleia do Meio votou o primeiro traçado da ferrovia, e ele passou."}
+    - {id: trenk, text: "Trenk diz que perdeu por poucos votos e que contou duas vezes."}
+
+- id: casas_do_fundo
+  layer: V0
+  truth: partial
+  spread: local
+  chapter: cap1_fornal
+  tags: [ferrovia, fundo, fornal, c3]
+  versions:
+    - {id: base, text: "As casas do lado leste do Fundo ficam no caminho da ferrovia."}
+    - {id: trenk, text: "Trenk diz que a Companhia ainda não pagou ninguém por casa nenhuma."}
+    - {id: adal, text: "Adal diz que as casas serão pagas em ficha, na ordem do edital."}
+
+- id: greve_chamada
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [greve, sindicato, fornal, c3]
+  versions:
+    - {id: base, text: "O sindicato chamou greve do turno contra o traçado."}
+
+- id: multa_para_quem_para
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [greve, companhia, fornal, c3]
+  versions:
+    - {id: base, text: "A Companhia avisou que o turno que parar paga multa e perde a semana."}
+    - {id: adal, text: "Adal diz que o aviso é só o que está escrito, e que o resto é com a guarda."}
+
+# o que só se afirma (V1: claim, nunca verified no Cap. I). Fontes: Trenk e o próprio edital, lido.
+- id: tracado_por_cima_do_fundo
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [ferrovia, fundo, fornal, c3]
+  versions:
+    - {id: base, text: "O traçado foi riscado por cima do Fundo, embora haja chão livre ao norte."}
+    - {id: trenk, text: "Trenk diz que mediu a pé o chão ao norte e que ele está vazio."}
+
+# desfechos
+- id: tracado_passou_sem_greve
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [ferrovia, fundo, fornal, c3]
+  versions:
+    - {id: base, text: "O turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa."}
+
+- id: greve_perdida
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [greve, guarda, fornal, c3]
+  versions:
+    - {id: base, text: "A greve durou três dias, a guarda desmontou o piquete, e o turno pagou a multa do turno inteiro."}
+
+- id: greve_acordo
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [greve, fundo, fornal, c3]
+  versions:
+    - {id: base, text: "A Companhia pagou o realojamento das casas do Fundo antes de abrir a vala. O traçado passou do mesmo jeito."}
+
+- id: greve_rachou
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [greve, turno, fornal, c3]
+  versions:
+    - {id: base, text: "A greve rachou na segunda manhã, quando metade do turno voltou à fornalha. O traçado passou."}
