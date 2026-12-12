@@ -23,3 +23,12 @@ schedule:
   - {from: "13:00", to: "17:00", do: medir, at: vila/cemiterio}
   - {from: "17:00", to: "19:00", do: perguntar, at: taverna/balcao}
   - {from: "19:00", to: "22:00", do: jantar, at: taverna/mesa_janela}
+# F6-06: nos dias 1 a 6 ela mede o Meio de Fornal (arco f7_agrimensora troca para este conjunto e, ao sair, volta a `padrao`).
+schedules:
+  fornal:
+    - {from: "22:00", to: "06:00", do: dormir, at: fornal_meio/gente_4, hidden: true}
+    - {from: "06:00", to: "12:00", do: medir, at: fornal_meio/rua}
+    - {from: "12:00", to: "13:00", do: comer, at: fornal_meio/banca_2}
+    - {from: "13:00", to: "17:00", do: medir, at: fornal_meio/assembleia_porta}
+    - {from: "17:00", to: "19:00", do: perguntar, at: fornal_meio/adal_mesa}
+    - {from: "19:00", to: "22:00", do: escrever, at: fornal_meio/mercado}

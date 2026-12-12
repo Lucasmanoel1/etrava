@@ -22,7 +22,7 @@
 - id: c1_prensa
   name: A máquina que quebra
   kind: mundo
-  major: false
+  major: true
   start: antes
   stages:
     antes:

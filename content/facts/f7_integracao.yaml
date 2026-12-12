@@ -1,0 +1,15 @@
+# F6-06 (F7): o que viaja entre o interior e Fornal. Um fato só, contado de dois jeitos.
+# A versão `base` é o que se sabe no moinho; a versão `fornal` é o que chega a Fornal depois de passar de boca em
+# boca (a facção `fornal` a recebe no lugar da base, ver content/world/news.yaml). Nada aqui explica a árvore,
+# o preço do que ela cobra ou quem sabe disso.
+
+- id: f7_nalia_moinho
+  layer: V0
+  truth: partial
+  spread: wide
+  chapter: cap2
+  tags: [moinho, arvore, fornal]
+  interpretations: {fornal: fornal}
+  versions:
+    - {id: base, text: "Uma menina de um moinho do interior fez uma árvore morta brotar e passou a dormir mal desde então."}
+    - {id: fornal, text: "Contam em Fornal que uma bruxinha de um moinho do interior manda numa árvore, que a árvore come quem dorme perto, e que o pai dela cobra para deixar ver."}

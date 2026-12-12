@@ -452,7 +452,9 @@ public final class Story {
      * coisa contada por carta, para quem está fora da comarca) e, sem ele, o {@code text}.
      */
     public List<String> composeEpilogue(boolean carta) {
-        return compor(content.epilogue(etrava.sim.content.ChapterDef.CAP1), carta);
+        // F6-06: o epílogo é o do capítulo de quem joga (o operário de Fornal lê o cap1_fornal); sem ele, o do Cap. I
+        EpilogueDef proprio = content.epilogue(world.playerChapter);
+        return compor(proprio != null ? proprio : content.epilogue(etrava.sim.content.ChapterDef.CAP1), carta);
     }
 
     /** A mesma regra de espaços e fragmentos para qualquer texto no formato do epílogo (o balanço, R6-02). */

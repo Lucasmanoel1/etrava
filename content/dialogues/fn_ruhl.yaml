@@ -34,6 +34,9 @@ nodes:
       - text: "A ponte fechou. Isso muda a sua casa?"
         when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
         goto: ponte
+      - text: "Alguma conversa de fora?"
+        when: {any: [{knows: {who: fn_ruhl, fact: f7_nalia_moinho}}, {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}]}
+        goto: moinho_de_fora
       - {text: "Só olhando."}
   cerveja:
     text: "Uma ficha. Senta onde quiser, só não na cadeira do fundo. Aquela é do Gerst, mesmo quando ele não vem."
@@ -96,3 +99,7 @@ nodes:
   ponte:
     text: "O outro lado do canal bebe mais perto da casa dele e menos aqui. Quem fecha é o Varn, pergunte a ele."
     effects: [{learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}]
+  # F6-06: a mesma história, no balcão (a versão de Nena, mais comprida a cada cerveja)
+  moinho_de_fora:
+    text: "A Nena anda contando de uma menina com uma árvore, lá no interior. Cada vez que conta, a árvore come mais gente. Eu cobro só a cerveja."
+    effects: [{learn: {who: player, fact: f7_nalia_moinho, version: fornal, certainty: rumor}}]

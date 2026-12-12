@@ -30,6 +30,9 @@ nodes:
       - text: "Tem música saindo do bar."
         when: {arc: {id: m_banda, stage: ensaios}}
         goto: banda
+      - text: "Chegou notícia de fora?"
+        when: {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}
+        goto: moinho_de_fora
       - {text: "Só passando."}
   escoria:
     text: "Um homem de casaco gasto. Chega com a carroça, aponta, conta a ficha e some. Nunca pediu desconto, e é isso que me assusta."
@@ -62,3 +65,7 @@ nodes:
   gato_ombro:
     text: "Ele sobe no meu ombro de manhã e não pergunta. Eu também não, e o cesto ficou mais quente."
     effects: [{learn: {who: player, fact: fm_gato_da_nena, certainty: witnessed}}]
+  # F6-06: a história de Nalia chega por carroça, torta (news.yaml; fato f7_nalia_moinho)
+  moinho_de_fora:
+    text: "Um carroceiro contou. Uma bruxinha num moinho lá no interior, que manda numa árvore, e a árvore come quem dorme perto. O pai cobra para olhar, diz ele."
+    effects: [{learn: {who: player, fact: f7_nalia_moinho, version: fornal, certainty: rumor}}]

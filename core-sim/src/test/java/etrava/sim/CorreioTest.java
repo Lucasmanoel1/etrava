@@ -47,6 +47,8 @@ class CorreioTest {
                 }
             }
         }
+        // F6-06: o conteúdo real já tem correio (interior <-> Caldris); o teste isola as regiões de teste
+        Files.delete(copia.resolve("world/news.yaml"));
         Path extra = Path.of(CorreioTest.class.getResource("/correio").toURI());
         for (String f : List.of("world/regions/correio.yaml", "world/locations/correio.yaml", "world/news/correio.yaml",
                 "facts/correio.yaml")) {

@@ -89,6 +89,8 @@ public final class Correio {
         for (ActorState a : world.npcs.values()) {
             KnowledgeEntry k = world.npcKnowledge(a.id).get(fato);
             if (k == null || (melhor != null && k.day() >= melhor.day())) continue;
+            // F6-06: o que chegou pelo próprio correio não volta como notícia nova (sem eco entre as regiões)
+            if (k.source() != null && k.source().startsWith("correio:")) continue;
             if (regiao.equals(regiaoDe(a, lugares))) melhor = k;
         }
         return melhor;
