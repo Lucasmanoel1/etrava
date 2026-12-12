@@ -23,7 +23,7 @@ import java.util.concurrent.Future;
 /**
  * Matriz arco x desfecho x frequência (ARQUITETURA 1.7, teste ET-11): roda N sementes por D dias,
  * uma {@code Simulation} por linha de execução, e escreve {@code build/relatorio/desfechos.md}.
- * Uso: {@code gradlew :tools:desfechos [-Pdias=30] [-Psementes=50] [-Ppolitica=parado|trabalhador|viajante] [-Pritmo=normal|contemplativo|explorador]}.
+ * Uso: {@code gradlew :tools:desfechos [-Pdias=60] [-Psementes=20] [-Ppolitica=parado|trabalhador|viajante] [-Pritmo=normal|contemplativo|explorador]}.
  * Argumentos: {@code --dias N --sementes N --politica P --ritmo R --conteudo DIR --saida ARQUIVO}.
  */
 public final class Desfechos {
@@ -42,7 +42,7 @@ public final class Desfechos {
     public static void main(String[] args) throws Exception {
         Path conteudo = Path.of("content");
         Path saida = Path.of("build/relatorio/desfechos.md");
-        int dias = 30, sementes = 50;
+        int dias = 60, sementes = 20;
         String politica = "parado";
         double ritmo = Simulation.PACE_NORMAL;
         for (int i = 0; i + 1 < args.length; i++) {
@@ -82,8 +82,10 @@ public final class Desfechos {
         for (ArcDef def : db.arcs().values()) matriz.put(def.id(), new LinkedHashMap<>());
         Map<String, Map<String, Integer>> porEstagio = new LinkedHashMap<>();
         for (ArcDef def : db.arcs().values()) porEstagio.put(def.id(), new LinkedHashMap<>());
+        List<Map<String, Resultado>> porSemente = new ArrayList<>();
         for (Future<Map<String, Resultado>> f : futuros) {
-            for (Map.Entry<String, Resultado> e : f.get().entrySet()) {
+            porSemente.add(f.get());
+            for (Map.Entry<String, Resultado> e : porSemente.get(porSemente.size() - 1).entrySet()) {
                 porEstagio.get(e.getKey()).merge(e.getValue().estagio(), 1, Integer::sum);
                 Acumulado a = matriz.get(e.getKey()).computeIfAbsent(e.getValue().desfecho(), k -> new Acumulado());
                 a.quantas++;
@@ -143,10 +145,69 @@ public final class Desfechos {
         md.append(String.format(Locale.ROOT, "Arcos com desfecho trágico em mais da metade das sementes: %d de %d%s%n",
                 tragicos.size(), db.arcs().size(), tragicos.isEmpty() ? "." : " (" + String.join(", ", tragicos) + ")."));
 
+        Map<String, String> lugarDoArco = new LinkedHashMap<>();
+        for (ArcDef def : db.arcs().values()) lugarDoArco.put(def.id(), lugarDoArco(db, def));
+        String lugares = porLugar(db, porSemente, lugarDoArco, sementes);
+        md.append('\n').append(lugares);
+        StringBuilder resumo = new StringBuilder();
+        resumo.append(String.format(Locale.ROOT, "desfechos: %d dias, %d sementes, política %s%n", dias, sementes, politica));
+        for (ArcDef def : db.arcs().values()) {
+            StringBuilder linha = new StringBuilder();
+            for (Map.Entry<String, Acumulado> e : matriz.get(def.id()).entrySet())
+                linha.append(' ').append(e.getKey()).append('=').append(e.getValue().quantas);
+            resumo.append(String.format(Locale.ROOT, "  %-24s [%s]%s%n", def.id(), lugarDoArco.get(def.id()), linha));
+        }
+        resumo.append(lugares);
+        System.out.print(resumo);
+
         Path pai = saida.toAbsolutePath().getParent();
         if (pai != null) Files.createDirectories(pai);
         Files.write(saida, md.toString().getBytes(StandardCharsets.UTF_8));
         System.out.printf(Locale.ROOT, "Relatório: %s (%.1f s)%n", saida, (System.nanoTime() - inicio) / 1e9);
+    }
+
+    /**
+     * O lugar (comarca) de um arco: o da maioria dos NPCs que ele cita nas condições e efeitos (empate: o primeiro),
+     * pela área da primeira entrada da agenda do NPC. Sem NPC citado, "sem lugar".
+     */
+    static String lugarDoArco(ContentDb db, ArcDef def) {
+        StringBuilder texto = new StringBuilder();
+        for (ArcDef.Stage st : def.stages().values())
+            texto.append(st.onEnter()).append(st.onExit()).append(st.transitions()).append(st.timeout());
+        String t = texto.toString();
+        Map<String, Integer> votos = new LinkedHashMap<>();
+        for (var npc : db.npcs().values()) {
+            if (npc.blocks().isEmpty() || !java.util.regex.Pattern.compile("\\b" + java.util.regex.Pattern.quote(npc.id()) + "\\b").matcher(t).find()) continue;
+            var entrada = db.areaEntry(npc.blocks().get(0).area());
+            var lugar = entrada == null || entrada.location() == null ? null : db.locations().get(entrada.location());
+            if (lugar != null) votos.merge(lugar.comarca() != null ? lugar.comarca() : lugar.id(), 1, Integer::sum);
+        }
+        String melhor = "sem lugar";
+        int max = 0;
+        for (Map.Entry<String, Integer> e : votos.entrySet()) if (e.getValue() > max) { max = e.getValue(); melhor = e.getKey(); }
+        return melhor;
+    }
+
+    /** FT-06: por lugar, em cada semente, os arcos trágicos não passam de metade dos que terminaram. */
+    private static String porLugar(ContentDb db, List<Map<String, Resultado>> porSemente,
+            Map<String, String> lugarDoArco, int sementes) {
+        Map<String, List<String>> arcosDoLugar = new LinkedHashMap<>();
+        lugarDoArco.forEach((arco, lugar) -> arcosDoLugar.computeIfAbsent(lugar, k -> new ArrayList<>()).add(arco));
+        StringBuilder md = new StringBuilder("## Trágicos por lugar (FT-06: no máximo metade dos arcos do lugar)\n\n");
+        md.append("| lugar | arcos | trágicos (média por semente) | sementes com mais da metade trágica |\n|---|---:|---:|---:|\n");
+        for (Map.Entry<String, List<String>> e : arcosDoLugar.entrySet()) {
+            int ruins = 0;
+            long tragicos = 0;
+            for (Map<String, Resultado> r : porSemente) {
+                int t = 0;
+                for (String arco : e.getValue()) if ("tragico".equals(r.get(arco).desfecho())) t++;
+                tragicos += t;
+                if (t * 2 > e.getValue().size()) ruins++;
+            }
+            md.append(String.format(Locale.ROOT, "| %s | %d | %.2f | %d de %d |%n", e.getKey(), e.getValue().size(),
+                    (double) tragicos / sementes, ruins, sementes));
+        }
+        return md.toString();
     }
 
     private static double ritmoDe(String nome) {

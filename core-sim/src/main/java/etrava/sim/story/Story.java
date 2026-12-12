@@ -133,6 +133,7 @@ public final class Story {
                 }
                 yield dayOk && hourOk;
             }
+            case Condition.Weekday w -> w.days().contains(etrava.sim.content.ShiftDef.nomeDoDia(world.clock.day()));
             case Condition.NpcIn n -> {
                 ActorState actor = world.npcs.get(resolve(n.npc(), npc));
                 yield actor != null && n.area().equals(actor.areaId);

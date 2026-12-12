@@ -1,0 +1,12 @@
+# Calendários por cultura (F6-01). Cada região aponta o seu em regions.yaml (`calendar`).
+#   months:       nomes dos meses, em ordem (o dia 1 do jogo é o 1º dia do 1º mês; depois do último, recomeça)
+#   daysPerMonth: dias por mês (padrão 30)
+# Nomes provisórios.
+
+- id: ferrugem
+  daysPerMonth: 30
+  months: [Gelo, Lama, Semente, Broto, Verde, Sol, Calor, Seca, Colheita, Ferrugem, Cinza, Escuro]
+
+- id: caldris
+  daysPerMonth: 30
+  months: [Primeiro, Segundo, Terceiro, Quarto, Quinto, Sexto, Sétimo, Oitavo, Nono, Décimo, Onze, Doze]

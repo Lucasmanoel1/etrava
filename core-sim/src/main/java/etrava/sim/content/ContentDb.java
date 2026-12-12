@@ -90,6 +90,7 @@ public final class ContentDb {
     private OriginDef origin = OriginDef.EMPTY;
     private final Map<String, OriginDef> origins = new LinkedHashMap<>();
     private final Map<String, RegionDef> regions = new LinkedHashMap<>();
+    private final Map<String, CalendarDef> calendars = new LinkedHashMap<>();
     private final Map<String, CurrencyDef> currencies = new LinkedHashMap<>();
     private final Map<String, GroupDef> groups = new LinkedHashMap<>();
     private final Map<String, ShiftDef> shifts = new LinkedHashMap<>();
@@ -248,6 +249,7 @@ public final class ContentDb {
         list(contentDir, "world/currencies", new TypeReference<List<CurrencyDef>>() {}, CurrencyDef::id, currencies, "moeda");
         list(contentDir, "rents", new TypeReference<List<RentDef>>() {}, RentDef::id, rents, "aluguel");
         list(contentDir, "world/groups", new TypeReference<List<GroupDef>>() {}, GroupDef::id, groups, "grupo");
+        list(contentDir, "world/calendars", new TypeReference<List<CalendarDef>>() {}, CalendarDef::id, calendars, "calendário");
         list(contentDir, "world/regions", new TypeReference<List<RegionDef>>() {}, RegionDef::id, regions, "região");
         list(contentDir, "world/locations", new TypeReference<List<LocationDef>>() {}, LocationDef::id, locations,
                 "lugar");
@@ -442,6 +444,9 @@ public final class ContentDb {
     public Map<String, EncounterDef> encounters() { return encounters; }
     /** Regiões do mundo (content/world/regions). */
     public Map<String, RegionDef> regions() { return regions; }
+
+    /** Calendários por cultura (world/calendars.yaml, F6-01). */
+    public Map<String, CalendarDef> calendars() { return calendars; }
 
     /** Aluguéis (content/rents.yaml, F4-03). */
     public Map<String, RentDef> rents() { return rents; }

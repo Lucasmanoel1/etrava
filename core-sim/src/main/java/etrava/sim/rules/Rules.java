@@ -47,6 +47,7 @@ public final class Rules {
             case "opinion" -> new Condition.Opinion(v.path("npc").asText("npc"), integer(v, "min"), integer(v, "max"));
             case "time" -> new Condition.Time(integer(v, "dayMin"), integer(v, "dayMax"),
                     number(v, "hourFrom"), number(v, "hourTo"));
+            case "weekday" -> new Condition.Weekday(strings(v));
             case "npc" -> v.has("status") ? new Condition.NpcStatus(text(v, "id"), text(v, "status"))
                     : new Condition.NpcIn(text(v, "id"), text(v, "area"));
             case "arc" -> new Condition.Arc(text(v, "id"), strings(v.get("stage")), optional(v, "outcome"));
