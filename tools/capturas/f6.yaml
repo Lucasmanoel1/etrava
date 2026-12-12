@@ -1,0 +1,21 @@
+# F6/F7 — conteúdo de Fornal, calendário e integração (docs/expansao/v0.3/F6.md):
+#   gradlew :game-client:captures -Proteiro=f6 -Psaida=build/f6/f6
+# Origem fornal; o dia 1 é segunda. "avancar N" anda N horas; "hora N" vai até o relógio marcar N.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  # HUD com o mês de Caldris, na rua do Fundo
+  - {nome: hud_mes_caldris, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "zoom 1"]}
+  # quarta (dia 3): a assembleia cheia às 19 h
+  - {nome: assembleia_quarta, area: vila, cmds: ["origem fornal", "avancar 48", "area fornal_assembleia porta", "hora 19", "zoom 1"]}
+  # quinta (dia 4): o salão vazio no mesmo horário
+  - {nome: assembleia_quinta, area: vila, cmds: ["origem fornal", "avancar 72", "area fornal_assembleia porta", "hora 19", "zoom 1"]}
+  # domingo (dia 7): caldeiraria sem turno
+  - {nome: caldeiraria_domingo, area: vila, cmds: ["origem fornal", "avancar 144", "area fornal_caldeiraria porta", "hora 9", "zoom 1"]}
+  # a prensa parada (C1)
+  - {nome: prensa_parada, area: vila, cmds: ["origem fornal", "arco c1_prensa para_um", "area fornal_caldeiraria porta", "hora 9", "zoom 1"]}
+  # documentos: o edital assinado por Mara Voss (C3) e o papel de transferência (C2)
+  - {nome: doc_edital, area: vila, cmds: ["origem fornal", "area fornal_meio escada_fundo", "hora 10", "documento edital_tracado"]}
+  - {nome: doc_transferencia, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "hora 10", "documento papel_transferencia"]}
+  # o Meio de noite (clima de Caldris)
+  - {nome: meio_noite, area: vila, cmds: ["origem fornal", "area fornal_meio escada_fundo", "tp 28 16", "hora 21", "zoom 0"]}
