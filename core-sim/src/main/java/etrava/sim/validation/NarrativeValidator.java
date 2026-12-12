@@ -178,6 +178,10 @@ final class NarrativeValidator {
     private void epilogue() {
         Set<String> covered = new HashSet<>();
         epilogue(db.epilogue(), db.epilogueFile(etrava.sim.content.ChapterDef.CAP1), covered, true);
+        // F6-06: o epílogo de cada outro capítulo de origem (cap1_fornal) também cobre arco maior
+        for (etrava.sim.content.ChapterDef cap : db.chapters().values())
+            if (!etrava.sim.content.ChapterDef.CAP1.equals(cap.id()) && db.epilogue(cap.id()) != null)
+                epilogue(db.epilogue(cap.id()), db.epilogueFile(cap.id()), covered, true);
         // R6: o balanço da estação de cada capítulo também cobre arco maior (os do Cap. II fecham nele)
         for (etrava.sim.content.ChapterDef cap : db.chapters().values())
             if (db.balanco(cap.id()) != null) epilogue(db.balanco(cap.id()), cap.arquivoDoBalanco(), covered, false);

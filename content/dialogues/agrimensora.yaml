@@ -4,6 +4,8 @@ id: agrimensora
 start:
   # Capítulo II (R7-04): o acampamento do vau
   - {when: {all: [{here: cobre_vau}, {time: {dayMin: 31}}]}, goto: vau}
+  # F6-06: nos dias 1 a 6 ela está em Fornal
+  - {when: {arc: {id: f7_agrimensora, stage: em_fornal}}, goto: fornal}
   - {goto: oi}
 nodes:
   oi:
@@ -99,3 +101,11 @@ nodes:
       - {text: "Entendo."}
   pergunta_dela:
     text: "Foi. Eu não sabia que pergunta tinha pés."
+  # ---- F6-06: Fornal, dias 1 a 6
+  fornal:
+    text: "Corda de nós. O Meio tem rua reta, e o Fundo só tem vontade de ter."
+    choices:
+      - {text: "Mede para quê?", goto: fornal_medir}
+      - {text: "Boa medida."}
+  fornal_medir:
+    text: "Para o papel. O papel mede para o resto."

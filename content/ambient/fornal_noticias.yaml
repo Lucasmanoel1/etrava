@@ -1,0 +1,13 @@
+# Conversa de rua de Fornal que só acontece depois que a história do moinho chega pelo correio (F6-06).
+# Nena conta; Lom duvida. Rumor torto, nunca verdade.
+
+- id: fn_historia_do_moinho
+  participants: [fn_ambulante, fn_lom]
+  when: {all: [{time: {hourFrom: 8, hourTo: 9}}, {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}]}
+  cooldownHours: 120
+  lines:
+    - {speaker: fn_ambulante, text: "Dona Lom, a senhora soube do moinho? Uma menina que manda numa árvore."}
+    - {speaker: fn_lom, text: "Soube que o aluguel de lá não sobe com árvore nenhuma."}
+    - {speaker: fn_ambulante, text: "Dizem que o pai cobra para olhar."}
+    - {speaker: fn_lom, text: "Aí já é gente sensata."}
+  facts: [f7_nalia_moinho:fornal]

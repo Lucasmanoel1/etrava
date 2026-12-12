@@ -20,7 +20,7 @@
 - id: c2_irmao
   name: O irmão transferido
   kind: pessoal
-  major: false
+  major: true
   start: antes
   stages:
     antes:

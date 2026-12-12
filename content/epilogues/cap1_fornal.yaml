@@ -1,0 +1,197 @@
+# Epílogo do Capítulo I de Fornal (F6-06, RF-163). Mesmo formato de epilogues/cap1.yaml; entra em lugar dele
+# para quem começou como operário (Story.composeEpilogue usa o epílogo do capítulo do jogador).
+# Aparece ao fim do dia `endsAfterDay` do cap1_fornal (30); o jogo continua depois.
+#
+# `slots` dá a ordem do texto. Em cada espaço entra UM fragmento: o de maior `priority` cuja condição (`when`)
+# passa; empate = o que vem primeiro no arquivo. Espaço de arco (`arc`) precisa de um fragmento sem condição.
+# C3, o traçado, ainda não tem espaço aqui (entra com o cartão F6-05).
+#
+# Tom de Fornal: seco, de fábrica; o que ficou, não o que se devia ter feito. Nenhum V2 dito: do carimbo
+# redondo só o que se viu. Mara Voss não aparece.
+
+slots:
+  - abertura
+  - {id: c1_prensa, arc: c1_prensa}
+  - {id: c2_irmao, arc: c2_irmao}
+  - escoria
+  - carvao
+  - ponte
+  - rifa
+  - gato
+  - banda
+  - turno
+  - vida
+  - caderno
+  - fecho
+
+fragments:
+  - slot: abertura
+    text: "Trinta dias em Fornal. O apito tocou sessenta vezes, de manhã e de tarde, e a cidade não parou por nenhuma delas."
+    letter: "Faz um mês e Fornal continua do mesmo tamanho: o apito toca, o turno entra, o turno sai."
+
+  # ---- C1: a prensa
+  - slot: c1_prensa
+    priority: 10
+    when: {arc: {id: c1_prensa, stage: conserto_direito}}
+    text: "A prensa foi aberta antes do turno e fechada com a peça boa. Hask nunca soube quem, e ela não parou mais. Gerst diz que a máquina descansou. Você deixa."
+    letter: "Dizem que consertaram a prensa antes do turno, com peça boa, e que o Hask nunca soube quem. Ela não parou mais."
+  - slot: c1_prensa
+    priority: 10
+    when: {arc: {id: c1_prensa, stage: denunciada}}
+    text: "A assembleia de quarta anotou a peça. A Companhia mandou conferir o lote e a linha ficou parada três dias, sem cota e sem castigo. Foi o mais perto de justiça que o Fundo viu este mês."
+    letter: "A assembleia anotou a peça ruim, a Companhia mandou conferir o lote, e a linha parou três dias. Para o Fundo, foi quase justiça."
+  - slot: c1_prensa
+    priority: 10
+    when: {arc: {id: c1_prensa, stage: peca_ruim}}
+    text: "A prensa foi remendada com a mesma peça, e um rapaz do turno da tarde perdeu a mão nela. Ilka diz sabotagem; Gerst diz que a máquina cansou. Hask marca a cota na lousa e não olha a lousa."
+    letter: "Remendaram a prensa com a mesma peça, e um rapaz da tarde perdeu a mão. Cada um conta o motivo de um jeito."
+  - slot: c1_prensa
+    priority: 10
+    when: {arc: {id: c1_prensa, stage: linha_parada}}
+    text: "A Companhia mandou parar a linha da prensa. O turno perdeu a semana e a cota, e passou o resto do mês pagando em hora extra o que a máquina devia."
+    letter: "A Companhia parou a linha da prensa, e o turno perdeu a semana e a cota. Ainda estão pagando."
+  - slot: c1_prensa
+    text: "A prensa continua parando a cada semana, quando não se espera. O turno aprendeu a trabalhar de ouvido."
+    letter: "A prensa segue parando de semana em semana, e o turno aprendeu a trabalhar de ouvido."
+
+  # ---- C2: o irmão
+  - slot: c2_irmao
+    priority: 10
+    when: {arc: {id: c2_irmao, stage: carta_de_jonas}}
+    text: "Chegou uma carta curta de Jonas, de um lugar sem nome. Emil leu quatro vezes, no portão, e guardou no bolso de dentro. Não disse o que tinha escrito, e ninguém perguntou."
+    letter: "Chegou carta do Jonas, curta, de um lugar sem nome. O Emil leu quatro vezes e guardou no bolso de dentro."
+  - slot: c2_irmao
+    priority: 10
+    when: {arc: {id: c2_irmao, stage: emil_desiste}}
+    text: "Emil voltou ao mercado e parou de perguntar pelo irmão. A cama de Jonas, no cortiço, continua feita. A portaria diz que ele pediu demissão."
+    letter: "O Emil voltou ao mercado e parou de perguntar pelo Jonas. A portaria diz que o homem pediu demissão."
+  - slot: c2_irmao
+    priority: 10
+    when: {arc: {id: c2_irmao, stage: emil_some}}
+    text: "Emil gritou pelo irmão no portão da Companhia, e a guarda o levou. Ninguém o viu depois. A banca dele no mercado ficou aberta um dia, com o toldo caído, e foi vendida."
+    letter: "O Emil gritou pelo irmão no portão e a guarda o levou. A banca dele foi vendida na semana seguinte."
+  - slot: c2_irmao
+    priority: 8
+    when: {all: [{arc: {id: c2_irmao, stage: na_assembleia}}]}
+    text: "O papel de Jonas foi lido na assembleia, e o fiscal da Companhia saiu antes do fim. Ninguém soube dizer de quem era o carimbo redondo. Vários olharam para a porta."
+    letter: "Leram o papel do Jonas na assembleia, e o fiscal saiu antes do fim. O carimbo redondo, ninguém soube de quem era."
+  - slot: c2_irmao
+    text: "Jonas continua sem aparecer. A portaria diz que pediu demissão e Emil diz que foi preso, e o carimbo redondo do papel não é de nenhum dos dois."
+    letter: "Do Jonas não se soube mais nada. A portaria e o irmão contam versões que não fecham."
+
+  # ---- as histórias da rua
+  - slot: escoria
+    when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
+    text: "Continuam comprando escória de cobre das carroças do Fundo, e pagando na hora. Ninguém sabe para quê. As carroças já chegam contadas."
+    letter: "Seguem comprando escória de cobre no Fundo. Ninguém sabe para quê."
+
+  - slot: carvao
+    priority: 10
+    when: {arc: {id: m20_carvao, stage: no_tracado}}
+    text: "A briga do carvão acabou no traçado da ferrovia: um mercador vendeu o galpão à Companhia, e o outro ficou sem ponto no Meio."
+    letter: "A briga do carvão acabou no traçado da ferrovia, com um mercador rico e o outro sem ponto."
+  - slot: carvao
+    priority: 5
+    when: {arc: {id: m20_carvao, stage: [rachado, paz_no_balcao]}}
+    text: "Os dois do carvão racharam a diferença e voltaram a se cumprimentar. Ruhl diz que foi mérito do balcão."
+    letter: "Os dois do carvão fizeram as pazes e racharam a diferença."
+
+  - slot: ponte
+    priority: 10
+    when: {arc: {id: m25_ponte, stage: carregador_cai}}
+    text: "Um carregador cruzou a ponte fechada de noite e escorregou da prancha. Quebrou a perna e perdeu o mês. A ponte continua fechada."
+    letter: "Um carregador atravessou a ponte fechada de noite e quebrou a perna. A ponte segue fechada."
+  - slot: ponte
+    priority: 8
+    when: {arc: {id: m25_ponte, stage: reaberta_a_pe}}
+    text: "A ponte do canal reabriu para quem vai a pé, uma pessoa por vez. A fila aprendeu a ser fila."
+    letter: "Reabriram a ponte do canal só para pedestre, um por vez."
+  - slot: ponte
+    priority: 5
+    when: {arc: {id: m25_ponte, stage: segue_fechada}}
+    text: "A ponte do canal continua fechada por segurança. Quem mora do outro lado dá a volta pela escada, meia hora a mais, e culpa a ferrovia."
+    letter: "A ponte do canal ainda está fechada, e o povo do outro lado dá a volta pela escada."
+
+  - slot: rifa
+    priority: 10
+    when: {arc: {id: m_rifa, stage: ganhou_o_operario}}
+    text: "O pote da rifa saiu no seu bilhete. O bar brindou a noite toda, e a primeira cerveja foi de Ruhl, como combinado."
+    letter: "O pote da rifa saiu para alguém do turno, e o bar brindou a noite toda."
+  - slot: rifa
+    priority: 8
+    when: {arc: {id: m_rifa, stage: ganhou_nena}}
+    text: "Nena ganhou o pote da rifa e pagou uma rodada para o bar inteiro. O resto foi para o aluguel, que a Lom não perdoa."
+    letter: "A Nena ganhou a rifa e pagou uma rodada para o bar inteiro."
+  - slot: rifa
+    priority: 5
+    when: {arc: {id: m_rifa, stage: ganhou_o_bar}}
+    text: "O pote da rifa saiu no bilhete de Ruhl, que jurou que o saco estava limpo. Ninguém quis conferir."
+    letter: "A rifa saiu no bilhete do Ruhl, que jura que estava limpa."
+
+  - slot: gato
+    priority: 10
+    when: {arc: {id: m_gato, stage: gato_do_bar}}
+    text: "O gato do telhado da caldeira desceu para o bar de Ruhl e cuida dos ratos da despensa. Ruhl diz que não é dele."
+    letter: "O gato do telhado da caldeira foi morar no bar do Ruhl, que diz que não é dele."
+  - slot: gato
+    priority: 8
+    when: {arc: {id: m_gato, stage: gato_da_nena}}
+    text: "O gato do telhado da caldeira foi morar no cesto de Nena e anda no ombro dela pela rua."
+    letter: "O gato do telhado da caldeira anda no ombro da Nena pela rua."
+  - slot: gato
+    priority: 5
+    when: {arc: {id: m_gato, stage: gato_some}}
+    text: "O gato do telhado sumiu com o frio. A lata de sobra continua lá em cima, e alguém ainda a enche."
+    letter: "O gato do telhado da caldeira sumiu. Alguém ainda enche a lata."
+
+  - slot: banda
+    priority: 10
+    when: {arc: {id: m_banda, stage: toca_na_quarta}}
+    text: "A banda da fábrica tocou numa quarta, no bar. A guarda ficou na porta batendo o pé, no compasso errado."
+    letter: "A banda da fábrica tocou numa quarta, e a guarda ficou na porta batendo o pé."
+  - slot: banda
+    priority: 5
+    when: {arc: {id: m_banda, stage: interrompida}}
+    text: "A guarda mandou parar o ensaio da banda no meio da música, por barulho depois da hora. Eles terminaram assobiando."
+    letter: "A guarda mandou parar o ensaio da banda por barulho. Terminaram assobiando."
+
+  # ---- como a rua olha para o operário
+  - slot: turno
+    priority: 10
+    when: {all: [{group: {id: sindicato, min: 4}}, {group: {id: turno, min: 3}}]}
+    text: "Na casa da assembleia sabem o seu nome, e no turno guardam o seu lugar no banco. Hask também sabe, e anota."
+    letter: "Na assembleia já sabem seu nome, e no turno guardam seu lugar no banco. O Hask anota."
+  - slot: turno
+    priority: 8
+    when: {group: {id: companhia, max: -4}}
+    text: "A portaria da Companhia demora um pouco mais para abrir quando é você."
+    letter: "Dizem que a portaria da Companhia demora mais para abrir quando é você."
+  - slot: turno
+    when: {group: {id: turno, min: 3}}
+    text: "No turno, ninguém explica duas vezes. A prensa também não."
+    letter: "No turno já ninguém lhe explica duas vezes."
+
+  # ---- a vida do próprio operário
+  - slot: vida
+    priority: 10
+    when: {has: {money: 30}}
+    text: "No fundo do bolso sobrou ficha. É a primeira vez que sobra, e você ainda não decidiu se conta a alguém."
+    letter: "Disseram que sobrou ficha no seu bolso, pela primeira vez."
+  - slot: vida
+    priority: 5
+    when: {has: {money: 0, item: pao}}
+    text: "Pelo menos um pão ficou no bolso. Dá para o dia seguinte."
+    letter: "Ao menos pão não faltou, nos dias que correram."
+
+  - slot: caderno
+    when: {knows: {who: player, fact: papel_com_dois_carimbos}}
+    text: "No caderno ficou um desenho: um carimbo redondo, sem letra. Você ainda não sabe de quem é, e não pergunta em voz alta."
+    letter: "Dizem que você anda com um caderno e desenhou nele um carimbo redondo. Guardei a curiosidade para mim."
+  - slot: caderno
+    when: {knows: {who: player, fact: peca_barata}}
+    text: "No caderno ficou uma linha sobre uma peça barata. Você a relê às vezes, quando ouve a prensa."
+    letter: "Dizem que você anotou uma coisa sobre a peça da prensa. Não perguntei."
+
+  - slot: fecho
+    text: "O apito tocou de novo. O Fundo entrou no turno, como sempre entra."
+    letter: "O apito tocou de novo e o Fundo entrou no turno, como sempre."

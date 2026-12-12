@@ -1,0 +1,45 @@
+# F7 — Integração entre o interior e Fornal (F6-06). Dois arcos de mundo, sem o jogador, neutros.
+#
+# f7_agrimensora   a agrimensora de Caldris aparece em Fornal nos dias 1 a 6 (mede o Meio, pergunta ao fiscal) e
+#                  então segue para o interior: some de Fornal e volta a `away`, de onde a comitiva (A2, d~7) a
+#                  põe em Pedra-Mansa como sempre. Não mexe em nenhum estágio nem sorteio de Pedra-Mansa.
+# f7_nalia_chega   perto do d30 o povo do vilarejo já conta a história do moinho a quem passa; o correio
+#                  (news.yaml, atraso de 9 a 14 dias) a leva a Fornal, torta, por volta dos d38–48. Não depende
+#                  do desfecho de A1: a versão torta nunca fala do que aconteceu depois.
+
+- id: f7_agrimensora
+  name: A agrimensora em Fornal
+  kind: mundo
+  start: abre
+  stages:
+    abre:
+      timeout: {after: {hours: 1}, to: em_fornal}
+    em_fornal:
+      chronicle: a agrimensora de Caldris mede o Meio de Fornal com a corda de nós
+      onEnter:
+        - {npcStatus: {id: agrimensora, status: present}}
+        - {npcSchedule: {npc: agrimensora, set: fornal}}
+      # dias 1 a 6: sai na noite do dia 6, antes de a comitiva chegar ao interior (A2, d~7 no mínimo)
+      timeout: {after: {hours: 140}, to: segue}
+    segue:
+      terminal: true
+      outcome: neutro
+      chronicle: a agrimensora de Caldris deixou Fornal e seguiu para o interior
+      onEnter:
+        - {npcStatus: {id: agrimensora, status: away}}
+        - {npcSchedule: {npc: agrimensora, set: padrao}}
+
+- id: f7_nalia_chega
+  name: A história do moinho
+  kind: mundo
+  start: dormente
+  stages:
+    dormente:
+      timeout: {after: {days: 29, jitterHours: 120}, to: contada}
+    contada:
+      terminal: true
+      outcome: neutro
+      chronicle: a história da menina e da árvore do moinho já corre pelo interior, e quem passa a leva consigo
+      onEnter:
+        - {learn: {who: aldea, fact: f7_nalia_moinho, version: base, certainty: witnessed}}
+        - {learn: {who: taberneira, fact: f7_nalia_moinho, version: base, certainty: rumor}}
