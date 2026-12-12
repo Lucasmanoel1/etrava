@@ -1458,3 +1458,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-11
 - **Decisão:** (1) Os interiores de Fornal usam um conjunto de paredes próprio (`paredes_caldris`: o tijolo de Brasa-Velha na rampa e textura de Caldris, opção `cultura: caldris` em `interiores/paredes.py`); o enxaimel de Pedra-Mansa saiu de Fornal. (2) O Alto fica do outro lado de um **vão sem chão** ao norte do Meio: lê como longe e alto, e não como prédio vizinho. (3) O motor não tem condição de dia da semana; no F5 a assembleia acontece todo dia (Trenk na tribuna das 18 às 21) e os moradores trabalham no domingo. A condição `weekday` entra no F6, que precisa dela para a assembleia de quarta e a greve. (4) Atividades de agenda sem animação (`falar`, `rondar`) viram `conversar` e `vigiar`.
 - **Alternativa descartada:** abrir um cartão de código no F5 só para o dia da semana — o F6 mexe na mesma agenda e no mesmo motor.
+
+## D-185 — F5 aprovado; F6 e F7 correm juntos, com agentes em paralelo
+- **Data:** 2026-12-11
+- **Decisão:** O diretor mandou continuar (aprova D-184 e o F5) e pediu para "englobar mais coisas para finalizar logo". O F6 (conteúdo) e o F7 (clima, calendário, integração) viram um marco só, com uma parada no fim (`v0.3/F6.md`). Os cartões rodam em duas levas de agentes em worktrees separados; arquivos compartilhados (glossário, textos, notícias, capítulos) ficam com o orquestrador na junção, e a referência das crônicas é regravada uma vez só, depois da junção. No máximo 4 agentes por vez (D-179, memória).
+- **Alternativa descartada:** F6 e F7 separados, com duas paradas — mais lento, e o F7 depende da mesma agenda e do mesmo calendário que o F6 abre.
