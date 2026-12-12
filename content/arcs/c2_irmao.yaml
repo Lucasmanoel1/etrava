@@ -1,0 +1,106 @@
+# C2 — O irmão transferido (F6-03, Capítulo I de Fornal). Arco pessoal.
+#
+# Linha do tempo sem o jogador (dias aproximados): Jonas Kell assina uma transferência para "uma instalação
+# distante" (d~11); desaparece de Fornal (d~15); Emil diz que o levaram preso, a portaria diz que pediu demissão;
+# por volta do d~21 Emil desiste ou faz barulho e some também.
+#
+# Limite de revelação (cap1_fornal: até V1, nada verified): o papel de transferência tem dois carimbos, um deles
+# redondo e sem letra. É a pista, só vista, e ninguém diz de quem é. Nunca: quem carimba, para onde Jonas foi,
+# por que a Companhia ou outro o quer.
+#
+# Desfechos:
+#   emil_desiste   ambiguo  Emil volta ao mercado e para de perguntar, peso 3 (o mais provável sozinho)
+#   emil_some      tragico  Emil faz barulho no portão e some também, peso 2
+#   carta_de_jonas leve     chega uma carta curta de Jonas, de um lugar sem nome (só com o jogador: papel levado à assembleia)
+#
+# O jogador abre o caminho achando o papel (caixote de Jonas, embaixo da escada do cortiço; fato caixote_de_jonas
+# dito por Jonas e por Emil), mostrando-o a Emil (flag papel_mostrado_a_emil) e levando-o à assembleia
+# (flag papel_levado_assembleia, posta no diálogo de Emil, no salão).
+
+- id: c2_irmao
+  name: O irmão transferido
+  kind: pessoal
+  major: false
+  start: antes
+  stages:
+    antes:
+      chronicle: Jonas Kell, da caldeiraria, foi chamado ao escritório da Companhia numa tarde sem motivo
+      timeout: {after: {days: 11, jitterHours: 72}, to: assinou}
+
+    assinou:
+      chronicle: Jonas Kell assinou um papel de transferência e ainda não contou ao irmão
+      onEnter:
+        - {learn: {who: fn_jonas, fact: jonas_assinou_papel, certainty: witnessed}}
+        - {learn: {who: fn_jonas, fact: caixote_de_jonas, certainty: witnessed}}
+        - {learn: {who: fn_emil, fact: caixote_de_jonas, certainty: witnessed}}
+      timeout: {after: {days: 4, jitterHours: 24}, to: sumiu}
+
+    sumiu:
+      chronicle: Jonas Kell sumiu do cortiço sem levar as coisas; o irmão diz que foi preso e a portaria, que pediu demissão
+      onEnter:
+        - {npcStatus: {id: fn_jonas, status: departed}}
+        - {learn: {who: fn_emil, fact: jonas_transferido, version: emil, certainty: claim}}
+        - {learn: {who: fn_emil, fact: jonas_assinou_papel, certainty: claim}}
+        - {learn: {who: fn_gerst, fact: jonas_transferido, version: companhia, certainty: rumor}}
+        - {learn: {who: fn_colega, fact: jonas_transferido, version: companhia, certainty: rumor}}
+        - {learn: {who: fn_lom, fact: jonas_transferido, version: companhia, certainty: rumor}}
+      transitions:
+        - {when: {flag: papel_levado_assembleia}, to: na_assembleia}
+        - {when: {flag: papel_mostrado_a_emil}, to: emil_sabe}
+      timeout:
+        after: {days: 6, jitterHours: 48}
+        choose:
+          - {weight: 3, to: emil_desiste}
+          - {weight: 2, to: emil_some}
+
+    emil_sabe:
+      chronicle: Emil Kell viu o papel do irmão e anda pelo mercado perguntando de um carimbo redondo
+      onEnter:
+        - {learn: {who: fn_emil, fact: papel_com_dois_carimbos, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: papel_com_dois_carimbos, certainty: rumor}}
+      transitions:
+        - {when: {flag: papel_levado_assembleia}, to: na_assembleia}
+      timeout:
+        after: {days: 5, jitterHours: 24}
+        choose:
+          - {weight: 1, to: emil_desiste}
+          - {weight: 1, to: emil_some}
+
+    na_assembleia:
+      chronicle: o papel de Jonas Kell foi lido na assembleia, e o fiscal da Companhia saiu antes do fim
+      onEnter:
+        - {group: {id: sindicato, add: 4}}
+        - {group: {id: companhia, add: -4}}
+        - {learn: {who: fn_emil, fact: papel_com_dois_carimbos, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: papel_com_dois_carimbos, certainty: rumor}}
+      timeout: {after: {days: 4, jitterHours: 24}, to: carta_de_jonas}
+
+    emil_desiste:
+      terminal: true
+      outcome: ambiguo
+      chronicle: Emil Kell voltou ao mercado e parou de perguntar pelo irmão
+      onEnter:
+        - {learn: {who: fn_emil, fact: emil_desistiu, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: emil_desistiu, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: emil_desistiu, certainty: rumor}}
+
+    emil_some:
+      terminal: true
+      outcome: tragico
+      chronicle: Emil Kell gritou pelo irmão no portão da Companhia e a guarda o levou; ninguém o viu depois
+      onEnter:
+        - {npcStatus: {id: fn_emil, status: departed}}
+        - {learn: {who: fn_lom, fact: emil_deixou_fornal, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: emil_deixou_fornal, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: emil_deixou_fornal, certainty: rumor}}
+
+    carta_de_jonas:
+      terminal: true
+      outcome: leve
+      chronicle: chegou uma carta curta de Jonas Kell, de um lugar sem nome, e Emil leu quatro vezes
+      onEnter:
+        - {setFlag: carta_de_jonas_chegou}
+        - {group: {id: turno, add: 3}}
+        - {learn: {who: fn_emil, fact: carta_de_jonas, certainty: witnessed}}
+        - {learn: {who: fn_lom, fact: carta_de_jonas, certainty: rumor}}
+        - {learn: {who: fn_gerst, fact: carta_de_jonas, certainty: rumor}}

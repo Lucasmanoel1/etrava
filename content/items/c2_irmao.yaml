@@ -1,0 +1,13 @@
+# C2 (F6-03): o papel de transferência de Jonas Kell. O carimbo redondo é só pista (V1): ninguém diz de quem é.
+- id: papel_transferencia
+  name: Papel de transferência
+  description: "Folha da Companhia, dobrada em três e amassada de ser relida. O nome é J. Kell."
+  category: documento
+  tags: [jonas, c2]
+  weight: 0.05
+  value: 0
+  text: "TRANSFERÊNCIA DE PESSOAL. Operário: J. Kell, caldeiraria, segundo turno. Destino: instalação distante, a critério da administração. Seguirá no dia designado, sem acerto de contas local. (No pé do papel há dois carimbos. Um é o da Companhia, de barra. O outro é redondo, um círculo dentro de outro, sem uma letra.)"
+  use:
+    - {learn: {who: player, fact: jonas_assinou_papel, certainty: read}}
+    - {learn: {who: player, fact: papel_com_dois_carimbos, certainty: read}}
+    - {setFlag: leu_papel_transferencia}

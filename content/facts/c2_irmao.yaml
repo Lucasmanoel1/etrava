@@ -1,0 +1,68 @@
+# Fatos de C2 (o irmão transferido), F6-03. Capítulo I de Fornal: até V1, nada verified.
+# O carimbo redondo é pista (só visto), nunca dito de quem é. O texto é o que vai ao caderno.
+
+- id: jonas_transferido
+  layer: V0
+  truth: partial
+  spread: local
+  chapter: cap1_fornal
+  tags: [jonas, fornal, c2]
+  versions:
+    - {id: base, text: "Jonas Kell, da caldeiraria, foi transferido para longe e ninguém o viu partir."}
+    - {id: emil, text: "Emil diz que levaram o irmão Jonas preso."}
+    - {id: companhia, text: "Na portaria dizem que Jonas Kell pediu demissão e que o acerto foi pago."}
+
+- id: jonas_assinou_papel
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [jonas, fornal, c2]
+  versions:
+    - {id: base, text: "Jonas Kell assinou um papel de transferência dias antes de sumir."}
+
+- id: caixote_de_jonas
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [jonas, cortico, c2]
+  versions:
+    - {id: base, text: "Jonas Kell guardava as coisas dele num caixote embaixo da escada do cortiço."}
+
+# pista: uma coisa vista, sem dizer de quem é
+- id: papel_com_dois_carimbos
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [jonas, documento, c2]
+  versions:
+    - {id: base, text: "No papel de transferência de Jonas há dois carimbos: o da Companhia e outro, redondo, sem letra."}
+
+- id: emil_desistiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [emil, fornal, c2]
+  versions:
+    - {id: base, text: "Emil Kell voltou a carregar no mercado e parou de perguntar pelo irmão."}
+
+- id: emil_deixou_fornal
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [emil, fornal, c2]
+  versions:
+    - {id: base, text: "Emil Kell gritou pelo irmão no portão da Companhia e depois ninguém mais o viu."}
+
+- id: carta_de_jonas
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [jonas, emil, c2]
+  versions:
+    - {id: base, text: "Chegou uma carta de Jonas Kell para o irmão: está vivo e tem serviço, num lugar que não diz."}

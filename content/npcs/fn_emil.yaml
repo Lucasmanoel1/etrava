@@ -3,6 +3,7 @@ id: fn_emil
 name: Emil Kell
 layer: B
 sprite: personagem.fn_emil
+dialogue: fn_emil
 faction: fornal
 portrait: retrato.fn_emil
 opinion: 0

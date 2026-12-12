@@ -1,0 +1,35 @@
+# Jonas Kell, colega do segundo turno e irmão de Emil. F6-03 (C2). Fala de lado, fino, brinca seco e desvia.
+# O que ele corta: o que assinou. Depois que assina, some (npcStatus departed), e esta árvore deixa de abrir.
+id: fn_jonas
+start:
+  - {when: {arc: {id: c2_irmao, stage: assinou}}, goto: assinou}
+  - {goto: turno}
+nodes:
+  turno:
+    text: "Entro às duas, quando a caldeira já está quente e todo mundo já gritou o que tinha para gritar. Dá para trabalhar em paz."
+    choices:
+      - text: "Tem gente sua em Fornal?"
+        when: {not: {flag: jonas_falou_irmao}}
+        goto: irmao
+      - {text: "Bom turno."}
+  irmao:
+    text: "Um irmão. Largo, barulhento, carrega o mercado nas costas e acha que eu esqueço de comer."
+    effects: [{setFlag: jonas_falou_irmao}, {opinion: {npc: npc, add: 2}}]
+  assinou:
+    text: "Assinei um papel. Instalação distante, paga melhor. O Emil ainda não sabe, e eu não achei jeito de dizer."
+    choices:
+      - text: "Para onde vão te mandar?"
+        goto: onde
+      - text: "E as suas coisas?"
+        goto: coisas
+      - {text: "Bom serviço lá."}
+  onde:
+    text: "Não diz. 'A critério da administração.' Se eu não gostar, volto."
+    effects:
+      - {learn: {who: player, fact: jonas_assinou_papel, certainty: claim}}
+      - {opinion: {npc: npc, add: 1}}
+  coisas:
+    text: "O que sobrar eu deixo no caixote embaixo da escada. O Emil sabe qual."
+    effects:
+      - {learn: {who: player, fact: caixote_de_jonas, certainty: claim}}
+      - {opinion: {npc: npc, add: 1}}

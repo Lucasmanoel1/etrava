@@ -1,0 +1,108 @@
+# Emil Kell, carregador do mercado do Meio, irmão de Jonas. F6-03 (C2). Largo, direto, fala alto e repete o que importa.
+# Não pede ajuda: conta o que houve e continua carregando. O caminho do jogador: achar o papel no caixote de Jonas,
+# mostrá-lo (papel_mostrado_a_emil), levá-lo à assembleia (papel_levado_assembleia).
+id: fn_emil
+start:
+  - {when: {all: [{flag: carta_de_jonas_chegou}, {not: {flag: emil_leu_carta}}]}, goto: carta}
+  - {when: {flag: carta_de_jonas_chegou}, goto: depois_da_carta}
+  - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, goto: desiste}
+  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, goto: falou}
+  - {when: {any: [{flag: papel_mostrado_a_emil}, {arc: {id: c2_irmao, stage: emil_sabe}}]}, goto: sabe}
+  - {when: {arc: {id: c2_irmao, stage: sumiu}}, goto: procura}
+  - {when: {arc: {id: c2_irmao, stage: assinou}}, goto: prato}
+  - {goto: carregador}
+nodes:
+  carregador:
+    text: "Caixa de ferro, saco de carvão, caixa de ferro. O Jonas diz que eu falo alto. Eu falo do tamanho que eu sou."
+    choices:
+      - text: "Jonas, da caldeiraria, é seu irmão?"
+        when: {not: {flag: emil_falou_jonas}}
+        goto: jonas
+      - {text: "Bom dia."}
+  jonas:
+    text: "É. Segundo turno, come mal, e eu já falei. Dormimos no mesmo corredor desde que a mãe se foi."
+    effects: [{setFlag: emil_falou_jonas}, {opinion: {npc: npc, add: 3}}]
+
+  prato:
+    text: "O Jonas tem um jeito de olhar o prato quando esconde coisa. Ontem olhou o prato o jantar inteiro."
+    choices:
+      - text: "Ele não disse nada?"
+        goto: prato_dois
+      - {text: "Deixa ele."}
+  prato_dois:
+    text: "Disse que o trabalho vai melhorar. Eu não perguntei como, e agora acho que devia."
+    effects: [{opinion: {npc: npc, add: 1}}]
+
+  procura:
+    text: "Levaram o Jonas. Na portaria dizem que ele pediu demissão e que o acerto está pago. Meu irmão não pede nada a ninguém, e acerto eu não recebi."
+    effects:
+      - {learn: {who: player, fact: jonas_transferido, version: emil, certainty: claim}}
+      - {learn: {who: player, fact: jonas_transferido, version: companhia, certainty: claim}}
+    choices:
+      - text: "Quando foi a última vez que você o viu?"
+        goto: ultimo
+      - text: "Achei isto no caixote dele."
+        when: {has: {item: papel_transferencia}}
+        goto: mostrar
+      - {text: "Sinto muito."}
+  ultimo:
+    text: "Domingo à noite. Jantou, lavou o prato e foi para o turno como sempre. Disse que tinha assinado um papel, só isso, e as coisas dele estão no caixote embaixo da escada."
+    effects:
+      - {learn: {who: player, fact: jonas_assinou_papel, certainty: claim}}
+      - {learn: {who: player, fact: caixote_de_jonas, certainty: claim}}
+      - {opinion: {npc: npc, add: 2}}
+  mostrar:
+    text: "Dois carimbos. Esse redondo eu nunca vi na portaria, e eu vivo na portaria. Deixa comigo."
+    effects:
+      - {setFlag: papel_mostrado_a_emil}
+      - {learn: {who: player, fact: papel_com_dois_carimbos, certainty: claim}}
+      - {opinion: {npc: npc, add: 10}}
+
+  sabe:
+    text: "Quarta tem assembleia. Se alguém me mandar calar, pelo menos vai ter ouvido o papel."
+    choices:
+      - text: "Leva o papel. Eu falo junto."
+        when:
+          all:
+            - {here: fornal_assembleia}
+            - {has: {item: papel_transferencia}}
+        relevant: true
+        channels: [npc, caderno, dialogue]
+        goto: levar
+      - text: "Mostra de novo, quero olhar o carimbo."
+        when: {has: {item: papel_transferencia}}
+        goto: carimbo
+      - {text: "Vai com cuidado."}
+  carimbo:
+    text: "Olha à vontade. Um círculo dentro de outro e nenhuma letra. Papel da Companhia com carimbo que não é da Companhia."
+    effects: [{learn: {who: player, fact: papel_com_dois_carimbos, certainty: claim}}]
+  levar:
+    text: "Então vamos. Pelo menos o salão inteiro vai saber que ele existiu."
+    effects:
+      - {setFlag: papel_levado_assembleia}
+      - {take: {item: papel_transferencia}}
+      - {group: {id: sindicato, add: 4}}
+      - {group: {id: companhia, add: -4}}
+      - {opinion: {npc: npc, add: 8}}
+
+  falou:
+    text: "Falei na tribuna. O fiscal saiu antes do fim e a Rosa Trenk anotou meu nome. Agora é esperar, e eu sou ruim nisso."
+
+  desiste:
+    text: "Voltei para o mercado. Peso é peso e não pergunta nada. O que o Jonas quis, quis."
+    choices:
+      - text: "Você parou de procurar?"
+        goto: parou
+      - {text: "Boa carga."}
+  parou:
+    text: "Procurar onde? Cada porta que eu bati, bateram de volta mais forte. Eu tenho dois ombros e só um nome."
+    effects: [{opinion: {npc: npc, add: 1}}]
+
+  carta:
+    text: "Chegou. Um menino de carroça deixou na banca e foi embora sem nome. Diz que está vivo e que tem serviço, num lugar que não pode dizer, e que eu coma direito."
+    effects:
+      - {setFlag: emil_leu_carta}
+      - {learn: {who: player, fact: carta_de_jonas, certainty: claim}}
+      - {opinion: {npc: npc, add: 5}}
+  depois_da_carta:
+    text: "Eu li quatro vezes. Come direito, ele diz, e eu como."
