@@ -9,6 +9,7 @@ portrait: retrato.fn_gerst
 opinion: 0
 about: "Velho de turno. Diz que a máquina cansa, como gente."
 schedule:
+  - {from: "06:00", to: "14:00", do: descansar, at: fornal_fundo/cortico_escada, days: [dom]}
   - {from: "06:00", to: "14:00", do: trabalhar, at: fornal_caldeiraria/turno_2}
   - {from: "14:00", to: "15:00", do: descansar, at: fornal_fundo/gente_2}
   - {from: "15:00", to: "21:00", do: sentar, at: fornal_fundo/cortico_escada}

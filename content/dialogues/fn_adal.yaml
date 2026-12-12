@@ -1,0 +1,56 @@
+# Wern Adal (F6-05, C3). Fiscal da Companhia, o único limpo do Meio. Fala em voz passiva, educado e frio.
+# Prega os editais; o que ele sabe é o que está escrito, e diz que é só isso.
+id: fn_adal
+start:
+  - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, goto: depois_perdida}
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, goto: depois_acordo}
+  - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, goto: depois_rachou}
+  - {when: {arc: {id: c3_tracado, stage: sem_greve}}, goto: depois_sem}
+  - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, goto: aviso}
+  - {when: {arc: {id: c3_tracado, stage: votada}}, goto: votada}
+  - {when: {arc: {id: c3_tracado, stage: edital}}, goto: edital}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "A pasta pesa mais do que parece. Peço licença, estou a caminho."
+    choices:
+      - {text: "Boa tarde."}
+
+  edital:
+    text: "O edital foi afixado conforme o regulamento. Se foi arrancado, afixa-se outro. Não é tarefa que eu escolha."
+    choices:
+      - text: "As casas do traçado, como ficam?"
+        goto: casas
+      - text: "A assinatura no pé, de quem é?"
+        when: {has: {item: edital_tracado}}
+        goto: assinatura
+      - {text: "Não o detenho."}
+  casas:
+    text: "Indenizadas em ficha, na ordem da medição. Não decido a ordem, só a leio."
+    effects: [{learn: {who: player, fact: casas_do_fundo, version: adal, certainty: claim}}]
+  assinatura:
+    text: "É a assinatura da administração. Não me cabe dizer mais do que isso."
+    effects: [{learn: {who: player, fact: edital_tracado, version: adal, certainty: claim}}]
+
+  votada:
+    text: "A assembleia votou, e o resultado está registrado. A obra começa na ordem que o edital diz."
+    effects: [{learn: {who: player, fact: tracado_votado, certainty: claim}}]
+    choices:
+      - {text: "Soube que a Trenk contou duas vezes."}
+      - {text: "Bom trabalho."}
+
+  aviso:
+    text: "O aviso está na parede, em letra legível. O turno que parar responde pela multa. O resto é com a guarda, não comigo."
+    effects: [{learn: {who: player, fact: multa_para_quem_para, version: adal, certainty: claim}}]
+    choices:
+      - {text: "E se alguém parar mesmo assim?"}
+      - {text: "Entendi."}
+
+  depois_perdida:
+    text: "A multa foi lançada em folha. Lamento a forma, mas a forma é a que há."
+  depois_acordo:
+    text: "O realojamento foi autorizado. Não pergunte por quem, que eu só recebi o papel."
+  depois_rachou:
+    text: "O turno voltou na segunda manhã. Mais uma pasta fechada."
+  depois_sem:
+    text: "Tudo conforme o edital. As fichas saíram na ordem, e eu não ouvi reclamação por escrito."

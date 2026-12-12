@@ -5,10 +5,13 @@ layer: B
 sprite: personagem.fn_trenk
 faction: fornal
 portrait: retrato.fn_trenk
+dialogue: fn_trenk
 opinion: 0
 about: "Trabalha numa oficina do Meio e fala pelo sindicato na casa da assembleia."
 schedule:
+  - {from: "07:00", to: "15:00", do: descansar, at: fornal_meio/gente_1, days: [dom]}
+  - {from: "18:00", to: "21:00", do: conversar, at: fornal_assembleia/tribuna, days: [qua]}
   - {from: "07:00", to: "15:00", do: trabalhar, at: fornal_meio/oficina_trenk}
   - {from: "15:00", to: "18:00", do: descansar, at: fornal_meio/gente_1}
-  - {from: "18:00", to: "21:00", do: conversar, at: fornal_assembleia/tribuna}
+  - {from: "18:00", to: "21:00", do: descansar, at: fornal_meio/gente_1}
   - {from: "21:00", to: "07:00", do: dormir, at: fornal_meio/casa_hask, hidden: true}

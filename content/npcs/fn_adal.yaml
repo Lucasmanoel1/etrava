@@ -5,8 +5,11 @@ layer: B
 sprite: personagem.fn_adal
 faction: fornal
 portrait: retrato.fn_adal
+dialogue: fn_adal
 opinion: 0
 about: "Fiscal da Companhia. Anda limpo, com uma pasta, e traz os editais ao Meio."
 schedule:
+  - {from: "09:00", to: "17:00", do: dormir, at: fornal_meio/alto_subida, days: [dom], hidden: true}
+  - {from: "18:00", to: "21:00", do: sentar, at: fornal_assembleia/plateia_1, days: [qua]}
   - {from: "09:00", to: "17:00", do: trabalhar, at: fornal_meio/adal_mesa}
   - {from: "17:00", to: "09:00", do: dormir, at: fornal_meio/alto_subida, hidden: true}

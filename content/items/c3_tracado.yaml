@@ -1,0 +1,13 @@
+# C3 (F6-05): o edital do traçado. Assinado por Mara Voss, que não aparece; é só a assinatura.
+- id: edital_tracado
+  name: Edital do traçado
+  description: "Folha impressa da Companhia, pregada e depois arrancada por alguém. A tinta do fim é a mais nova."
+  category: documento
+  tags: [ferrovia, c3]
+  weight: 0.05
+  value: 0
+  text: "EDITAL. Fica aberto o primeiro traçado da ferrovia, do Meio até o rio, por sobre o lado leste do Fundo. As casas do traçado serão indenizadas em ficha, na ordem de medição, a critério da administração. O turno que deixar de se apresentar responde pela multa do turno. Pela administração, Mara Voss. Fiscal de campo: W. Adal."
+  use:
+    - {learn: {who: player, fact: edital_tracado, certainty: read}}
+    - {learn: {who: player, fact: casas_do_fundo, version: adal, certainty: read}}
+    - {learn: {who: player, fact: multa_para_quem_para, certainty: read}}

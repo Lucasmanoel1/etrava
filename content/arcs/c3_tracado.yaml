@@ -1,0 +1,135 @@
+# C3 — O traçado (F6-05, Capítulo I de Fornal). Arco de mundo: a ferrovia, a assembleia e a greve.
+#
+# Linha do tempo sem o jogador (dias aproximados): Adal prega o edital do traçado, assinado por Mara Voss (d~2);
+# a assembleia do Meio vota o primeiro traçado (d~8) e ele passa por cima do lado leste do Fundo; Trenk chama
+# a greve (d~12); entre o d~20 e o d~30 a greve acontece ou não. O traçado passa de qualquer jeito: o que muda é
+# quem paga (as casas do Fundo, a multa do turno, a guarda no piquete).
+#
+# Limite de revelação (cap1_fornal, V1 só como "alguém me afirmou"): nunca quem é Mara Voss, nem por que o traçado
+# vai por cima do Fundo e não pelo chão livre. O jogador só tem tracado_por_cima_do_fundo como claim (Trenk).
+#
+# Desfechos:
+#   sem_greve      ambiguo  o turno não para; as famílias do lado leste saem com uma ficha por casa, peso 3
+#   greve_perdida  tragico  três dias de greve, a guarda desmonta o piquete, o turno paga a multa, peso 2
+#   greve_acordo   leve     realojamento pago antes da vala (greve sustentada + o papel do C2 ou a peça do C1
+#                           levados à assembleia; sem as flags, é um dos resultados da greve de pé) 
+#   greve_rachou   ambiguo  a greve racha quando metade do turno volta (flag furou_greve)
+#
+# Flags que o jogador põe: falou_assembleia, falou_pela_companhia (cena do voto), sustentou_greve, furou_greve
+# (cena da greve ou fala de Trenk). Lê, dos outros arcos: papel_levado_assembleia (C2), denunciou_peca (C1).
+# Grupos mexidos nas cenas e falas: turno, sindicato, companhia, guarda.
+# Liga ao e1_ferrovia: o voto traz o fato ferrovia_aprovada a quem estava na sala.
+
+- id: c3_tracado
+  name: O traçado
+  kind: mundo
+  major: false
+  start: antes
+  stages:
+    antes:
+      chronicle: agrimensores da Companhia mediram o lado leste do Fundo de ponta a ponta sem dizer para quê
+      timeout: {after: {days: 2, jitterHours: 24}, to: edital}
+
+    edital:
+      chronicle: Wern Adal pregou no Meio o edital do traçado da ferrovia, assinado por Mara Voss
+      onEnter:
+        - {learn: {who: fn_adal, fact: edital_tracado, version: adal, certainty: witnessed}}
+        - {learn: {who: fn_trenk, fact: edital_tracado, certainty: witnessed}}
+        - {learn: {who: fn_trenk, fact: casas_do_fundo, version: trenk, certainty: claim}}
+        - {learn: {who: fn_adal, fact: casas_do_fundo, version: adal, certainty: claim}}
+        - {learn: {who: fn_trenk, fact: tracado_por_cima_do_fundo, version: trenk, certainty: claim}}
+      timeout: {after: {days: 6, jitterHours: 48}, to: votada}
+
+    votada:
+      chronicle: a assembleia do Meio votou o primeiro traçado da ferrovia, e ele passou por cima do lado leste do Fundo
+      onEnter:
+        - {learn: {who: fn_trenk, fact: tracado_votado, version: trenk, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: tracado_votado, certainty: witnessed}}
+        - {learn: {who: fn_trenk, fact: ferrovia_aprovada, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: ferrovia_aprovada, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: tracado_votado, certainty: witnessed}}
+        - {learn: {who: fn_emil, fact: tracado_votado, certainty: witnessed}}
+      timeout: {after: {days: 4, jitterHours: 48}, to: greve_em_pauta}
+
+    greve_em_pauta:
+      chronicle: Rosa Trenk chamou greve do turno contra o traçado, e a Companhia avisou da multa
+      onEnter:
+        - {learn: {who: fn_trenk, fact: greve_chamada, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: multa_para_quem_para, version: adal, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: greve_chamada, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: greve_chamada, certainty: rumor}}
+        - {learn: {who: fn_supervisor, fact: multa_para_quem_para, certainty: witnessed}}
+      transitions:
+        - {when: {flag: furou_greve}, to: greve_rachou}
+        - {when: {flag: sustentou_greve}, to: greve_de_pe}
+      timeout:
+        after: {days: 9, jitterHours: 96}
+        choose:
+          - {weight: 3, to: sem_greve}
+          - {weight: 2, to: greve_perdida}
+
+    greve_de_pe:
+      chronicle: o turno da caldeiraria largou a prensa e foi para o piquete do Meio
+      onEnter:
+        - {group: {id: sindicato, add: 4}}
+        - {group: {id: companhia, add: -3}}
+        - {learn: {who: fn_trenk, fact: greve_chamada, certainty: witnessed}}
+      transitions:
+        - {when: {flag: furou_greve}, to: greve_rachou}
+        - when:
+            all:
+              - {flag: sustentou_greve}
+              - {any: [{flag: papel_levado_assembleia}, {flag: denunciou_peca}]}
+          to: greve_acordo
+      timeout:
+        after: {days: 3, jitterHours: 24}
+        choose:
+          - {weight: 2, to: greve_perdida}
+          - {weight: 1, to: greve_acordo}
+
+    sem_greve:
+      terminal: true
+      outcome: ambiguo
+      chronicle: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa
+      onEnter:
+        - {group: {id: guarda, add: 2}}
+        - {learn: {who: fn_trenk, fact: tracado_passou_sem_greve, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: tracado_passou_sem_greve, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: tracado_passou_sem_greve, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: tracado_passou_sem_greve, certainty: rumor}}
+
+    greve_perdida:
+      terminal: true
+      outcome: tragico
+      chronicle: a greve durou três dias, a guarda desmontou o piquete, e o turno inteiro pagou a multa
+      onEnter:
+        - {group: {id: guarda, add: -4}}
+        - {group: {id: turno, add: -2}}
+        - {learn: {who: fn_trenk, fact: greve_perdida, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: greve_perdida, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: greve_perdida, certainty: witnessed}}
+        - {learn: {who: fn_supervisor, fact: greve_perdida, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: greve_perdida, certainty: rumor}}
+
+    greve_acordo:
+      terminal: true
+      outcome: leve
+      chronicle: a Companhia pagou o realojamento das casas do Fundo antes de abrir a vala, e o traçado passou do mesmo jeito
+      onEnter:
+        - {group: {id: turno, add: 4}}
+        - {learn: {who: fn_trenk, fact: greve_acordo, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: greve_acordo, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: greve_acordo, certainty: witnessed}}
+        - {learn: {who: fn_emil, fact: greve_acordo, certainty: rumor}}
+
+    greve_rachou:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a greve rachou na segunda manhã, quando metade do turno voltou à fornalha, e o traçado passou
+      onEnter:
+        - {group: {id: turno, add: -3}}
+        - {group: {id: companhia, add: 2}}
+        - {learn: {who: fn_trenk, fact: greve_rachou, certainty: witnessed}}
+        - {learn: {who: fn_adal, fact: greve_rachou, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: greve_rachou, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: greve_rachou, certainty: rumor}}

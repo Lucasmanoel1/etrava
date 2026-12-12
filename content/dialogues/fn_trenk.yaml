@@ -1,0 +1,119 @@
+# Rosa Trenk (F6-05, C3). Fala pelo sindicato; conta tudo, duas vezes. Seca, curta, sem adjetivo.
+# Do arco c3_tracado: edital, voto, greve. A cena da assembleia só se oferece na quarta, no salão.
+id: fn_trenk
+start:
+  - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, goto: depois_perdida}
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, goto: depois_acordo}
+  - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, goto: depois_rachou}
+  - {when: {arc: {id: c3_tracado, stage: sem_greve}}, goto: depois_sem}
+  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, goto: piquete}
+  - {when: {arc: {id: c3_tracado, stage: greve_em_pauta}}, goto: greve}
+  - {when: {arc: {id: c3_tracado, stage: votada}}, goto: votada}
+  - {when: {arc: {id: c3_tracado, stage: edital}}, goto: edital}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "Oficina de sete às três, assembleia de seis às nove. A conta fecha porque eu não durmo muito."
+    choices:
+      - {text: "Boa tarde."}
+
+  edital:
+    text: "Arrancaram o edital da parede na primeira noite. Eu fiquei com a cópia, porque alguém precisa ler o que assinam por nós."
+    choices:
+      - text: "Posso ler?"
+        when: {all: [{not: {has: {item: edital_tracado}}}, {not: {flag: trenk_deu_edital}}]}
+        goto: copia
+      - text: "Por que o Fundo?"
+        when: {not: {flag: trenk_falou_norte}}
+        goto: norte
+      - text: "Posso ouvir a assembleia?"
+        when:
+          all:
+            - {weekday: [qua]}
+            - {here: fornal_assembleia}
+            - {not: {flag: assembleia_voto_ouvida}}
+        goto: ouvir_voto
+      - {text: "Depois."}
+  copia:
+    text: "Leia e não perca. Tem a assinatura no pé, e é só o que a gente sabe de quem mandou."
+    effects:
+      - {setFlag: trenk_deu_edital}
+      - {give: {item: edital_tracado}}
+      - {learn: {who: player, fact: edital_tracado, certainty: claim}}
+      - {opinion: {npc: npc, add: 2}}
+  norte:
+    text: "Medi o chão ao norte a pé, de ponta a ponta. Está vazio. O traçado não precisava descer."
+    effects:
+      - {setFlag: trenk_falou_norte}
+      - {learn: {who: player, fact: tracado_por_cima_do_fundo, version: trenk, certainty: claim}}
+      - {learn: {who: player, fact: casas_do_fundo, version: trenk, certainty: claim}}
+  ouvir_voto:
+    text: "Sente na fileira de trás. Se for falar, fale curto."
+    effects: [{scene: {id: assembleia_tracado, at: fornal_assembleia}}]
+
+  votada:
+    text: "Perdi por poucos. Contei duas vezes e perdi duas vezes. Agora vem a conta das casas."
+    effects:
+      - {learn: {who: player, fact: tracado_votado, version: trenk, certainty: claim}}
+    choices:
+      - text: "As casas, quem paga?"
+        goto: casas
+      - text: "Posso ouvir a assembleia?"
+        when:
+          all:
+            - {weekday: [qua]}
+            - {here: fornal_assembleia}
+            - {not: {flag: assembleia_greve_ouvida}}
+        goto: ouvir_greve
+      - {text: "Passo depois."}
+  casas:
+    text: "Quem mora nelas. Ficha por casa, e a Companhia ainda não pagou nenhuma."
+    effects: [{learn: {who: player, fact: casas_do_fundo, version: trenk, certainty: claim}}]
+  ouvir_greve:
+    text: "Entre. Hoje se decide se o turno para."
+    effects: [{scene: {id: assembleia_greve, at: fornal_assembleia}}]
+
+  greve:
+    text: "Chamei a greve. Não gosto, o turno também não, mas parado o ferro ainda é nosso."
+    effects: [{learn: {who: player, fact: greve_chamada, certainty: claim}}]
+    choices:
+      - text: "Conte comigo no piquete."
+        when: {not: {flag: sustentou_greve}}
+        goto: sustentar
+      - text: "Preciso da paga. Vou ao turno."
+        when: {not: {flag: furou_greve}}
+        goto: furar
+      - text: "Posso ouvir a assembleia?"
+        when:
+          all:
+            - {weekday: [qua]}
+            - {here: fornal_assembleia}
+            - {not: {flag: assembleia_greve_ouvida}}
+        goto: ouvir_greve
+      - {text: "Vou pensar."}
+  sustentar:
+    text: "Seu nome vai na lista. Seis da manhã, no portão do Meio, e leve casaco."
+    effects:
+      - {setFlag: sustentou_greve}
+      - {group: {id: sindicato, add: 3}}
+      - {opinion: {npc: npc, add: 6}}
+  furar:
+    text: "Eu sei o que é a paga. Só não peça para eu gostar."
+    effects:
+      - {setFlag: furou_greve}
+      - {group: {id: turno, add: -2}}
+      - {opinion: {npc: npc, add: -6}}
+
+  piquete:
+    text: "Aqui o turno é pouco e o frio é muito. A guarda passa de hora em hora, só olhando."
+    choices:
+      - {text: "Aguento."}
+
+  depois_perdida:
+    text: "Três dias, e a guarda levou as tábuas do piquete. A multa vem do turno de todo mundo, não só dos que gritaram."
+  depois_acordo:
+    text: "Pagaram o realojamento. Não era o que eu queria, mas foi mais do que o edital prometia. Abriram a vala igual."
+  depois_rachou:
+    text: "Na segunda manhã, metade voltou à fornalha. Não vou dizer que eu não entendo."
+  depois_sem:
+    text: "Ninguém parou. As famílias saíram com a ficha na mão, e a vala abriu numa terça."
