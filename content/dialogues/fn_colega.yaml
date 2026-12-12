@@ -1,0 +1,70 @@
+# Ilka Morn (F6-02). Jura que a prensa é sabotada. Fala curta, de queixo erguido; o que ela vê muda quando alguém lhe mostra o ferro.
+id: fn_colega
+start:
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, goto: depois_mao}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
+  - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
+  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, goto: sabotagem}
+  - {goto: turno}
+nodes:
+  turno:
+    text: "Se for falar do turno, fala trabalhando. Eu falo assim."
+    choices:
+      - {text: "Passo depois."}
+  sabotagem:
+    text: "Máquina não para toda semana por vontade. Alguém põe o dedo nela de noite. Eu sei quem sai por último."
+    effects: [{learn: {who: player, fact: prensa_sabotada, certainty: claim}}]
+    choices:
+      - {text: "E o Gerst diz que ela cansa.", goto: gerst}
+      - text: "Olhei a peça trocada. Tem rebarba."
+        when: {flag: gerst_mostrou_peca}
+        goto: rebarba
+      - text: "Levo a queixa da peça na assembleia, na quarta."
+        when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}]}
+        goto: denunciar
+      - {text: "Cuida do seu turno."}
+  gerst:
+    text: "O Gerst fala com ferro do jeito que fala com gato. Bonito, e a cota não sai."
+    effects: [{learn: {who: player, fact: maquina_cansa, certainty: claim}}]
+    choices:
+      - {text: "Ele guarda peça de antes, dizem.", goto: guardou}
+      - {text: "Pode ser."}
+  guardou:
+    text: "Guarda. Aquele velho não joga fora nem prego torto."
+    effects: [{learn: {who: player, fact: gerst_guardou_peca, version: ilka, certainty: claim}}]
+  rebarba:
+    text: "Rebarba. Então não foi pé de ninguém, foi o ferro que chegou torto. Um parente meu carrega no almoxarifado e falou de lote barato."
+    effects:
+      - {learn: {who: player, fact: peca_barata, version: ilka, certainty: claim}}
+      - {opinion: {npc: npc, add: 4}}
+    choices:
+      - text: "Levo isso à assembleia, na quarta."
+        when: {not: {flag: denunciou_peca}}
+        goto: denunciar
+      - {text: "Fica entre a gente por enquanto."}
+  denunciar:
+    text: "Leva escrito, que falado a Companhia não ouve. Eu assino do lado, e depois cada um que se vire."
+    effects:
+      - {setFlag: denunciou_peca}
+      - {group: {id: sindicato, add: 8}}
+      - {group: {id: companhia, add: -6}}
+      - {group: {id: turno, add: 3}}
+      - {opinion: {npc: npc, add: 6}}
+
+  depois_conserto:
+    text: "A prensa anda e ninguém sabe por quê. Eu sei que não foi sorte."
+    choices:
+      - {text: "Foi ferro bom."}
+  depois_denuncia:
+    text: "Falamos na quarta. A Companhia mandou conferir e eles conferem devagar. Pelo menos agora está no papel."
+    choices:
+      - {text: "No papel é mais do que ontem."}
+  depois_linha:
+    text: "A semana inteira sem cota. Disse que era sabotagem e agora é prejuízo. Tanto faz o nome."
+    choices:
+      - {text: "Tanto faz."}
+  depois_mao:
+    text: "Eu avisei que era a prensa. O rapaz tinha vinte anos e a mão direita. Sai da minha frente."
+    choices:
+      - {text: "Desculpa."}

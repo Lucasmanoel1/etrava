@@ -1,0 +1,116 @@
+# C1 — A máquina que quebra (F6-02, Capítulo I de Fornal). A prensa da caldeiraria para toda semana.
+#
+# Linha do tempo sem o jogador (dias aproximados): a prensa para pela primeira vez (d~2), de novo (d~9) e de novo
+# (d~16). Hask quer a cota; Ilka jura sabotagem; Gerst diz que a máquina "cansa". Por volta do d~21 a coisa se
+# resolve sem ninguém: ou se remenda com a mesma peça ruim e um rapaz do turno da tarde perde a mão, ou a Companhia
+# manda parar a linha e o turno perde a semana e a cota.
+#
+# Limite de revelação (Cap. I, V1 só como "alguém me afirmou"): o jogador só tem peca_barata como claim (Gerst,
+# Hask, Ilka depois de ver a rebarba). O que ele confere com os olhos é V0: a rebarba na peça (Ofício >= 30).
+# Nunca: por que a Companhia compra barato, quem se beneficia, ligação com a ferrovia ou com Mara Voss.
+#
+# Desfechos:
+#   conserto_direito  leve      peça boa de Gerst + Ofício >= 30 (flag consertou_prensa)   (só com o jogador)
+#   denunciada        ambiguo   a assembleia anota a peça, a Companhia manda conferir o lote, a linha para três dias
+#                               (flag denunciou_peca)                                       (só com o jogador)
+#   peca_ruim         tragico   remendo com a mesma peça; um rapaz da tarde perde a mão, peso 3 (o mais provável)
+#                               (com o jogador: flag calou_peca leva direto)
+#   linha_parada      ambiguo   a Companhia para a linha; o turno perde a semana e a cota, peso 2
+#
+# Grupos (reputação do jogador, mexidos nas falas): turno, companhia, sindicato.
+
+- id: c1_prensa
+  name: A máquina que quebra
+  kind: mundo
+  major: false
+  start: antes
+  stages:
+    antes:
+      chronicle: a prensa da caldeiraria ainda anda, do jeito que velho anda
+      transitions:
+        - {when: {flag: consertou_prensa}, to: conserto_direito}
+      timeout: {after: {days: 2, jitterHours: 24}, to: para_um}
+
+    para_um:
+      chronicle: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
+      onEnter:
+        - {learn: {who: fn_supervisor, fact: prensa_parou, version: hask, certainty: witnessed}}
+        - {learn: {who: fn_supervisor, fact: cota_nao_para, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_sabotada, certainty: claim}}
+        - {learn: {who: fn_gerst, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: maquina_cansa, certainty: claim}}
+        - {learn: {who: fn_gerst, fact: gerst_guardou_peca, certainty: witnessed}}
+      transitions:
+        - {when: {flag: consertou_prensa}, to: conserto_direito}
+        - {when: {flag: denunciou_peca}, to: denunciada}
+        - {when: {flag: calou_peca}, to: peca_ruim}
+      timeout: {after: {days: 7, jitterHours: 24}, to: para_dois}
+
+    para_dois:
+      chronicle: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
+      onEnter:
+        - {learn: {who: fn_supervisor, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: peca_barata, version: gerst, certainty: claim}}
+        - {learn: {who: fn_supervisor, fact: peca_barata, version: hask, certainty: claim}}
+      transitions:
+        - {when: {flag: consertou_prensa}, to: conserto_direito}
+        - {when: {flag: denunciou_peca}, to: denunciada}
+        - {when: {flag: calou_peca}, to: peca_ruim}
+      timeout: {after: {days: 7, jitterHours: 24}, to: para_tres}
+
+    para_tres:
+      chronicle: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
+      onEnter:
+        - {learn: {who: fn_supervisor, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_parou, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: prensa_parou, certainty: witnessed}}
+      transitions:
+        - {when: {flag: consertou_prensa}, to: conserto_direito}
+        - {when: {flag: denunciou_peca}, to: denunciada}
+        - {when: {flag: calou_peca}, to: peca_ruim}
+      timeout:
+        after: {days: 5, jitterHours: 24}
+        choose:
+          - {weight: 3, to: peca_ruim}
+          - {weight: 2, to: linha_parada}
+
+    conserto_direito:
+      terminal: true
+      outcome: leve
+      chronicle: a prensa foi aberta antes do turno e fechada com peça boa; ninguém contou a Hask como
+      onEnter:
+        - {learn: {who: fn_gerst, fact: prensa_consertada, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_consertada, certainty: witnessed}}
+        - {learn: {who: fn_supervisor, fact: prensa_consertada, version: hask, certainty: witnessed}}
+
+    denunciada:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a assembleia de quarta anotou a peça; a Companhia mandou conferir o lote e a linha ficou parada três dias
+      onEnter:
+        - {learn: {who: fn_colega, fact: assembleia_anotou_peca, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: assembleia_anotou_peca, certainty: witnessed}}
+        - {learn: {who: fn_supervisor, fact: assembleia_anotou_peca, certainty: witnessed}}
+        - {learn: {who: fn_supervisor, fact: linha_parada_semana, version: tres_dias, certainty: witnessed}}
+
+    peca_ruim:
+      terminal: true
+      outcome: tragico
+      chronicle: a prensa foi remendada com a mesma peça, e um rapaz do turno da tarde perdeu a mão nela
+      onEnter:
+        - {learn: {who: fn_supervisor, fact: mao_perdida, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: mao_perdida, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: mao_perdida, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: prensa_sabotada, version: depois, certainty: claim}}
+
+    linha_parada:
+      terminal: true
+      outcome: ambiguo
+      chronicle: a Companhia mandou parar a linha da prensa, e o turno perdeu a semana e a cota
+      onEnter:
+        - {learn: {who: fn_supervisor, fact: linha_parada_semana, certainty: witnessed}}
+        - {learn: {who: fn_colega, fact: linha_parada_semana, certainty: witnessed}}
+        - {learn: {who: fn_gerst, fact: linha_parada_semana, certainty: witnessed}}

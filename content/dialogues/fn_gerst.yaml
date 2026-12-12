@@ -1,0 +1,87 @@
+# Tavo Gerst (F6-02). Velho de turno; fala de máquina como de gente. Guarda a peça boa de antes da troca.
+id: fn_gerst
+start:
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, goto: depois_mao}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
+  - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
+  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, goto: cansa}
+  - {goto: antes}
+nodes:
+  antes:
+    text: "Ainda anda, a danada. Anda do jeito que velho anda."
+    choices:
+      - {text: "Boa tarde, seu Gerst."}
+  cansa:
+    text: "Ela cansa. Eu ouço no volante, uma semana antes. Máquina é como gente: pedem demais, e ela diz que não do jeito dela."
+    effects: [{learn: {who: player, fact: maquina_cansa, certainty: claim}}]
+    choices:
+      - text: "Cansa por quê, se foi trocada?"
+        when: {not: {flag: gerst_falou_troca}}
+        goto: trocada
+      - text: "Posso ver a peça trocada?"
+        when: {all: [{skill: {name: oficio, min: 30}}, {not: {flag: gerst_mostrou_peca}}]}
+        goto: olhar
+      - text: "O senhor guarda uma peça boa, dizem."
+        when: {all: [{flag: gerst_falou_troca}, {not: {flag: gerst_deu_peca}}]}
+        goto: peca
+      - text: "Vou abrir a prensa antes do turno, com a peça boa."
+        when: {all: [{has: {item: engrenagem_boa}}, {skill: {name: oficio, min: 30}}, {not: {flag: consertou_prensa}}]}
+        goto: consertar
+      - text: "Vou abrir a prensa antes do turno."
+        when: {all: [{has: {item: engrenagem_boa}}, {skill: {name: oficio, max: 29.99}}]}
+        goto: mao_curta
+      - {text: "Deixo o senhor ouvindo."}
+  trocada:
+    text: "Trocaram a engrenagem faz um mês. Veio um caixote do almoxarifado com um selo que eu não conhecia, e eu disse que o ferro estava claro demais. Disse a quem não perguntou."
+    effects:
+      - {setFlag: gerst_falou_troca}
+      - {learn: {who: player, fact: peca_barata, version: gerst, certainty: claim}}
+      - {opinion: {npc: npc, add: 4}}
+  olhar:
+    text: "Olha, olha. A sua mão sabe, vejo daqui."
+    effects:
+      - {setFlag: gerst_mostrou_peca}
+      - {learn: {who: player, fact: peca_com_rebarba, certainty: witnessed}}
+      - {train: {skill: oficio, amount: 1}}
+      - {opinion: {npc: npc, add: 4}}
+    choices:
+      - text: "Tem rebarba, e o ferro está fora de esquadro."
+        goto: rebarba
+      - {text: "Obrigado."}
+  rebarba:
+    text: "Pois é. Não é cansaço, é ferro ruim. Mas cansaço é o nome que cabe no livro."
+  peca:
+    text: "Guardei uma, de antes da troca. Está no baú da escada, embrulhada em pano. Se usar, usa direito."
+    effects:
+      - {setFlag: gerst_deu_peca}
+      - {give: {item: engrenagem_boa}}
+      - {learn: {who: player, fact: gerst_guardou_peca, certainty: witnessed}}
+  consertar:
+    text: "Então vai de manhã, antes de o Hask chegar na lousa. Eu seguro a luz e não vi nada."
+    effects:
+      - {take: {item: engrenagem_boa}}
+      - {setFlag: consertou_prensa}
+      - {train: {skill: oficio, amount: 3}}
+      - {group: {id: turno, add: 8}}
+      - {group: {id: companhia, add: -2}}
+      - {opinion: {npc: npc, add: 6}}
+  mao_curta:
+    text: "Com essa mão você perde a sua, e a peça junto. Faz outro trabalho antes, e volta."
+
+  depois_conserto:
+    text: "Ela ronrona. Não conta a ninguém, que ela cansa de teimosia."
+    choices:
+      - {text: "Não conto."}
+  depois_denuncia:
+    text: "Falaram na quarta, e a Companhia mandou conferir o lote. Máquina não melhora com conferência."
+    choices:
+      - {text: "Mas ficou dito."}
+  depois_linha:
+    text: "Parou a semana toda. A máquina descansou; a gente, não."
+    choices:
+      - {text: "Voltam logo."}
+  depois_mao:
+    text: "O rapaz da tarde. Eu falei do ferro, e falei para a parede, que era quem escutava."
+    choices:
+      - {text: "Sinto muito."}

@@ -1,0 +1,9 @@
+# C1 — a máquina que quebra (F6-02). A peça boa que Gerst guardou.
+
+- id: engrenagem_boa
+  name: Engrenagem de prensa
+  description: "Ferro de antes da troca, com a marca do fundidor velho na face. Pesa na mão do jeito certo."
+  category: material
+  tags: [fornal, prensa]
+  weight: 2.5
+  value: 18

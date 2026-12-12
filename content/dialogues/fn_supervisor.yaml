@@ -1,6 +1,11 @@
-# Supervisor do turno (F4-09, prova): três falas — a cota, a cota que faltou, a falta.
+# Supervisor do turno (F4-09 + F6-02): as três falas de turno do F4 (cota, cota baixa, falta) ficam; com a prensa
+# parada (C1) entra a conversa da máquina e, depois do desfecho, uma fala do que ficou.
 id: fn_supervisor
 start:
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, goto: depois_mao}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
+  - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
   - {when: {group: {id: companhia, max: -1}}, goto: falta}
   - {when: {group: {id: turno, max: 9}}, goto: cota_baixa}
   - {goto: cota}
@@ -11,6 +16,9 @@ nodes:
       - text: "Pego agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
+      - text: "A prensa parou de novo."
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        goto: prensa
       - {text: "Já volto."}
   cota_baixa:
     text: "Ontem o vizinho de fornalha bateu a sua parte e a dele. Ele não reclamou. Ainda."
@@ -18,6 +26,9 @@ nodes:
       - text: "Pego agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
+      - text: "A prensa parou de novo."
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        goto: prensa
       - {text: "Já volto."}
   falta:
     text: "Seu lugar ficou vazio e a Companhia anotou antes de mim. Eu só assino embaixo."
@@ -25,4 +36,72 @@ nodes:
       - text: "Pego agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
+      - text: "A prensa parou de novo."
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        goto: prensa
       - {text: "Não vai se repetir."}
+
+  prensa:
+    text: "Parou, eu sei, escrevi no livro. A cota não lê o livro."
+    effects: [{learn: {who: player, fact: cota_nao_para, certainty: claim}}]
+    choices:
+      - {text: "Dizem que é sabotagem.", goto: sabotagem}
+      - text: "A peça trocada veio ruim."
+        when: {knows: {who: player, fact: peca_barata}}
+        goto: peca
+      - {text: "Deixo o senhor com a lousa."}
+  sabotagem:
+    text: "Quem diz sabotagem quer um culpado que não seja a lousa. Eu preciso de uma prensa, não de um culpado."
+    choices:
+      - {text: "E se a peça for o problema?", goto: peca}
+      - {text: "Entendo."}
+  peca:
+    text: "Pedi outra ao almoxarifado, por escrito. Veio a mesma, com selo novo. O que a Companhia paga, eu assino."
+    effects:
+      - {learn: {who: player, fact: peca_barata, version: hask, certainty: claim}}
+      - {opinion: {npc: npc, add: 2}}
+    choices:
+      - {text: "Então digo na assembleia, na quarta.", goto: assembleia}
+      - text: "Deixa como está. Conta como cansaço."
+        when: {not: {flag: calou_peca}}
+        goto: calar
+      - {text: "Então é isso."}
+  assembleia:
+    text: "Diga. Eu não fui feito para ser ouvido lá, e a minha assinatura está em tudo o que parou."
+    effects: [{opinion: {npc: npc, add: 1}}]
+  calar:
+    text: "Cansaço cabe no relatório. Obrigado."
+    effects:
+      - {setFlag: calou_peca}
+      - {group: {id: companhia, add: 6}}
+      - {group: {id: turno, add: -6}}
+      - {opinion: {npc: npc, add: 4}}
+
+  depois_conserto:
+    text: "A prensa anda. Não vou perguntar quem abriu antes de eu chegar. A lousa está contente."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Bom."}
+  depois_denuncia:
+    text: "Foi falado na quarta, e a Companhia mandou conferir o lote. Parou a linha, e a cota correu do mesmo jeito."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Já volto."}
+  depois_linha:
+    text: "A Companhia mandou parar a linha. A semana saiu da paga de todo mundo, a minha também, se serve."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Não serve."}
+  depois_mao:
+    text: "O rapaz da tarde perdeu a mão. Escrevi no livro. A cota da semana foi batida."
+    choices:
+      - text: "Pego agora."
+        when: {job: turno_caldeiraria}
+        effects: [{startJob: turno_caldeiraria}]
+      - {text: "Já volto."}

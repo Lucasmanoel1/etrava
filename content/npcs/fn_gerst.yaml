@@ -3,6 +3,7 @@ id: fn_gerst
 name: Tavo Gerst
 layer: B
 sprite: personagem.fn_gerst
+dialogue: fn_gerst
 faction: fornal
 portrait: retrato.fn_gerst
 opinion: 0

@@ -3,6 +3,7 @@ id: fn_colega
 name: Ilka Morn
 layer: B
 sprite: personagem.fn_colega
+dialogue: fn_colega
 faction: fornal
 portrait: retrato.fn_colega
 opinion: 0

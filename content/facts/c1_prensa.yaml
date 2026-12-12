@@ -1,0 +1,114 @@
+# Fatos de C1 — a máquina que quebra (F6-02). Capítulo I de Fornal: nada acima de V1, e V1 só como "alguém me afirmou".
+# O que o jogador confere com os olhos é V0 (a rebarba na peça). O que a Companhia fez (peca_barata) fica claim.
+# O texto é o que vai ao caderno; nunca instrução.
+
+- id: prensa_parou
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, caldeiraria, fornal]
+  versions:
+    - {id: base, text: "A prensa da caldeiraria parou no meio do turno, de novo."}
+    - {id: hask, text: "Hask diz que a prensa parou e que a cota da semana não parou com ela."}
+
+- id: cota_nao_para
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, turno, fornal]
+  versions:
+    - {id: base, text: "A cota da semana não muda, com a prensa parada ou não."}
+
+- id: prensa_sabotada
+  layer: V0
+  truth: false
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, turno, fornal]
+  versions:
+    - {id: base, text: "Ilka jura que alguém mexe na prensa de noite."}
+    - {id: depois, text: "Ilka diz que sempre soube: mão de gente não deixa uma máquina assim."}
+
+- id: maquina_cansa
+  layer: V0
+  truth: partial
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, fornal]
+  versions:
+    - {id: base, text: "Gerst diz que a prensa cansa, como gente, e que o ouvido dele sabe quando."}
+
+# o que se confere com a mão (Ofício >= 30)
+- id: peca_com_rebarba
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [prensa, oficio, fornal]
+  versions:
+    - {id: base, text: "A engrenagem trocada na prensa tem rebarba, e o ferro está fora de esquadro."}
+
+# o que só se afirma (V1: claim, nunca verified no Cap. I). Fontes: Gerst, Hask e Ilka (depois de ver a rebarba).
+- id: peca_barata
+  layer: V1
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [prensa, companhia, fornal]
+  versions:
+    - {id: base, text: "A peça de reposição da prensa veio do almoxarifado da Companhia, de lote barato."}
+    - {id: gerst, text: "Gerst diz que viu o caixote da peça chegar com um selo que ele não conhecia."}
+    - {id: hask, text: "Hask diz que pediu outra peça por escrito e veio a mesma, com selo novo."}
+    - {id: ilka, text: "Ilka diz que um parente dela no almoxarifado falou de um lote comprado barato."}
+
+# o que abre o caminho do conserto (2 fontes: Gerst e Ilka)
+- id: gerst_guardou_peca
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [prensa, fornal]
+  versions:
+    - {id: base, text: "Gerst guardou uma engrenagem boa, de antes da troca, no baú da escada do cortiço."}
+    - {id: ilka, text: "Ilka diz que o velho Gerst não joga fora peça nenhuma."}
+
+# ---------------------------------------------------------------- desfechos
+- id: prensa_consertada
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, fornal]
+  versions:
+    - {id: base, text: "A prensa foi aberta antes do turno e fechada com peça boa; desde então não parou."}
+    - {id: hask, text: "Hask diz que a prensa está andando e que não vai perguntar por quê."}
+
+- id: assembleia_anotou_peca
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [prensa, assembleia, fornal]
+  versions:
+    - {id: base, text: "A assembleia anotou a queixa da peça; a Companhia mandou conferir o lote."}
+
+- id: mao_perdida
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [prensa, turno, fornal]
+  versions:
+    - {id: base, text: "Um rapaz do turno da tarde perdeu a mão na prensa remendada."}
+
+- id: linha_parada_semana
+  layer: V0
+  truth: true
+  spread: wide
+  chapter: cap1_fornal
+  tags: [prensa, turno, fornal]
+  versions:
+    - {id: base, text: "A Companhia parou a linha da prensa; o turno perdeu a semana e a cota."}
+    - {id: tres_dias, text: "A linha da prensa ficou parada três dias para conferirem o lote."}
