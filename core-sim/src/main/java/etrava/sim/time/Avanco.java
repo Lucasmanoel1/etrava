@@ -170,6 +170,14 @@ public final class Avanco {
      * ele indo embora); senão a taberneira; ninguém (só rumor) se o jogador saiu brigado com ela.
      */
     private String remetenteDaCarta() {
+        var proprios = content.origin(world.origin).letterFromList();
+        if (!proprios.isEmpty()) {   // F8: a origem diz quem escreve (Fornal não tem Avel)
+            for (String id : proprios) {
+                ActorState npc = world.npcs.get(id);
+                if (npc != null && "present".equals(npc.status) && world.opinion(id) >= 0) return id;
+            }
+            return null;
+        }
         ArcState a2 = world.arcs.get("a2_avel");
         boolean avelFoiEmbora = a2 != null && ("partiu".equals(a2.stage()) || "averiguacao".equals(a2.stage()));
         if (world.opinion("avel") >= OPINIAO_AVEL_CARTA && !avelFoiEmbora) return "avel";

@@ -19,11 +19,14 @@ import java.util.Map;
  * @param comarca   a comarca desse primeiro capítulo (padrão pedra_mansa)
  * @param available aparece na escolha de origem (padrão true)
  * @param flags     flags ligadas no início (o que a origem é: "aprendiz_de_avel")
+ * @param letterFrom quem escreve a carta de fim do Cap. I a quem está fora, em ordem de preferência: o
+ *                  primeiro presente que não desgosta do jogador (opinião ≥ 0); vazio = a regra de
+ *                  Pedra-Mansa (Avel ou a taberneira) (F8)
  */
 public record OriginDef(String id, String name, String description, int money, List<ItemDef.Stack> items,
         Map<String, String> equipment, Map<String, Double> skills, String start, List<String> knows,
         Map<String, Integer> opinions, List<String> flags, String sprite, String portrait, String chapter,
-        String comarca, Boolean available) {
+        String comarca, Boolean available, List<String> letterFrom) {
 
     /** A origem padrão: o aprendiz de Pedra-Mansa. */
     public static final String PADRAO = "pedra_mansa";
@@ -31,7 +34,7 @@ public record OriginDef(String id, String name, String description, int money, L
 
     public static final OriginDef EMPTY = new OriginDef("vazia", null, null, 0, List.of(), Map.of(), Map.of(), null,
             List.of(), Map.of(), List.of(),
-            null, null, null, null, null);
+            null, null, null, null, null, null);
 
     public String spriteOuPadrao() { return sprite != null ? sprite : SPRITE_PADRAO; }
     public String chapterOuPadrao() { return chapter != null ? chapter : ChapterDef.CAP1; }
@@ -41,6 +44,7 @@ public record OriginDef(String id, String name, String description, int money, L
 
     public List<String> knowList() { return knows != null ? knows : List.of(); }
     public Map<String, Integer> opinionMap() { return opinions != null ? opinions : Map.of(); }
+    public List<String> letterFromList() { return letterFrom != null ? letterFrom : List.of(); }
     public List<String> flagList() { return flags != null ? flags : List.of(); }
     public String startArea() { return start == null || start.indexOf('/') < 0 ? start : start.substring(0, start.indexOf('/')); }
     public String startSpawn() { return start == null || start.indexOf('/') < 0 ? null : start.substring(start.indexOf('/') + 1); }

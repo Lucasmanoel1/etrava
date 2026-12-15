@@ -642,6 +642,7 @@ final class NarrativeValidator {
                 errors.add(file + ": start: área '" + o.startArea() + "' não existe");
             if (o.chapter() != null && !db.chapters().containsKey(o.chapter()))
                 errors.add(file + ": chapter: capítulo '" + o.chapter() + "' não existe");
+            for (String n : o.letterFromList()) npc(file, "letterFrom", n);
         }
         for (MerchantDef m : db.merchants().values()) {
             String where = "comerciante '" + m.id() + "'";

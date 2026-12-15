@@ -249,6 +249,9 @@ public final class Hud implements Disposable {
         avisos.add(new Aviso(texto));
     }
 
+    /** Tira todos os avisos da tela (novo jogo pelo console: o bilhete do jogo anterior não fica). */
+    public void limparAvisos() { avisos.clear(); }
+
     /** Bilhetes no canto de cima à direita: o mais novo no alto, os outros descem; ninguém se sobrepõe. */
     public void avisos(float dt) {
         for (int i = avisos.size() - 1; i >= 0; i--) {

@@ -4,7 +4,6 @@
 #
 # `slots` dá a ordem do texto. Em cada espaço entra UM fragmento: o de maior `priority` cuja condição (`when`)
 # passa; empate = o que vem primeiro no arquivo. Espaço de arco (`arc`) precisa de um fragmento sem condição.
-# C3, o traçado, ainda não tem espaço aqui (entra com o cartão F6-05).
 #
 # Tom de Fornal: seco, de fábrica; o que ficou, não o que se devia ter feito. Nenhum V2 dito: do carimbo
 # redondo só o que se viu. Mara Voss não aparece.
@@ -13,6 +12,7 @@ slots:
   - abertura
   - {id: c1_prensa, arc: c1_prensa}
   - {id: c2_irmao, arc: c2_irmao}
+  - {id: c3_tracado, arc: c3_tracado}
   - escoria
   - carvao
   - ponte
@@ -79,6 +79,31 @@ fragments:
     text: "Jonas continua sem aparecer. A portaria diz que pediu demissão e Emil diz que foi preso, e o carimbo redondo do papel não é de nenhum dos dois."
     letter: "Do Jonas não se soube mais nada. A portaria e o irmão contam versões que não fecham."
 
+
+  # ---- C3: o traçado (F8)
+  - slot: c3_tracado
+    priority: 10
+    when: {arc: {id: c3_tracado, stage: greve_acordo}}
+    text: "A Companhia pagou o realojamento antes de abrir a vala. O traçado passou do mesmo jeito, mas as famílias do lado leste saíram com carroça e não com trouxa. Trenk não chama isso de vitória. Também não desmente."
+    letter: "A Companhia acabou pagando o realojamento antes de abrir a vala. O traçado passou, mas o lado leste saiu de carroça."
+  - slot: c3_tracado
+    priority: 10
+    when: {arc: {id: c3_tracado, stage: greve_perdida}}
+    text: "A greve durou três dias. A guarda desmontou o piquete numa madrugada, e a multa veio no envelope de todo mundo, até de quem não parou. Onde era o lado leste do Fundo, agora é vala."
+    letter: "A greve durou três dias e a guarda desmontou o piquete. A multa veio para todos. O lado leste do Fundo virou vala."
+  - slot: c3_tracado
+    priority: 10
+    when: {arc: {id: c3_tracado, stage: greve_rachou}}
+    text: "A greve rachou na segunda manhã, quando metade do turno voltou para a fornalha. Ninguém fala de quem voltou primeiro. O traçado passou, e no bar as duas metades bebem em mesas separadas."
+    letter: "A greve rachou na segunda manhã e o traçado passou. No bar, quem parou e quem voltou bebem em mesas separadas."
+  - slot: c3_tracado
+    priority: 10
+    when: {arc: {id: c3_tracado, stage: sem_greve}}
+    text: "Ninguém parou. O traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa. A assembleia de quarta segue cheia, só que mais quieta."
+    letter: "Não houve greve. O traçado passou, e o lado leste do Fundo saiu com uma ficha por casa."
+  - slot: c3_tracado
+    text: "O edital do traçado continua pregado no Meio, com a assinatura de uma mulher que ninguém de Fornal viu. Na assembleia, cada quarta termina mais tarde."
+    letter: "O edital do traçado continua pregado no Meio, e a assembleia de quarta termina cada vez mais tarde."
   # ---- as histórias da rua
   - slot: escoria
     when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}

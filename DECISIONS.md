@@ -1473,3 +1473,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-15
 - **Decisão:** A pedido do diretor, o `renderArt` só abre mais um Blender se houver `blender.reserva_mb` livres (padrão 2500 MB, em `local.properties`) e se o último aberto já tiver 3 s de vida (para a memória dele aparecer). Sozinho, abre sempre. Quem falha com outros abertos roda de novo, um por vez, no fim, no mesmo dispositivo (VT-16 intacto). Testado com reserva impossível: o segundo esperou o primeiro e os dois terminaram.
 - **Alternativa descartada:** baixar `blender.processos` de vez — perde velocidade nos trabalhos leves, que são a maioria.
+
+## D-188 — F6+F7 aprovados; F8 aberto com os remates
+- **Data:** 2026-12-15
+- **Decisão:** O diretor mandou continuar (aprova D-185 e a parada do F6+F7). F8 em `docs/expansao/v0.3/F8.md`. Remates decididos pelo orquestrador: (1) o Tavo Gerst de Fornal vira **Otmar Gerst** (Tavo é o fundidor morto de Brasa-Velha; o sobrenome, que é como o chamam, fica); (2) a carta de fim do Cap. I passa a ter remetente por origem (`letterFrom`; Fornal: Ilka Morn, senão Hedda Lom; ninguém, se as duas desgostam do jogador ou se foram); (3) os meses de Caldris são numerados de verdade (Primeiro … Duodécimo): a Companhia numera turnos, galpões e meses; (4) C3 entra no epílogo (`major: true`). Os retratos seguem vazios até a imagem do diretor (D-183).
+- **Alternativa descartada:** retrato por busto do Blender para fechar a 0.3.0 — o diretor pediu as imagens dele (D-183).

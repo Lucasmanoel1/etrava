@@ -1,4 +1,4 @@
-# Tavo Gerst (F6-02). Velho de turno; fala de máquina como de gente. Guarda a peça boa de antes da troca.
+# Otmar Gerst (F6-02). Velho de turno; fala de máquina como de gente. Guarda a peça boa de antes da troca.
 id: fn_gerst
 start:
   - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, goto: depois_mao}

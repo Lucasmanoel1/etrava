@@ -23,7 +23,7 @@
 - id: c3_tracado
   name: O traçado
   kind: mundo
-  major: false
+  major: true
   start: antes
   stages:
     antes:

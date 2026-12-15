@@ -332,6 +332,7 @@ public final class ComandosDeConsole {
                 if (p.length < 2 || !ctx.content.origins().containsKey(p[1]))
                     return "origens: " + String.join(", ", ctx.content.origins().keySet());
                 fecharTudo();
+                ctx.hud.limparAvisos();
                 acoes.menuActions().newGame("", etrava.sim.api.Simulation.PACE_NORMAL, p[1]);
                 return "novo jogo na origem " + p[1];
             }

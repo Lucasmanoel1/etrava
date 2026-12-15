@@ -24,3 +24,5 @@ skills:
 knows: []
 opinions: {}
 flags: [operario_de_fornal, visitou.local.fornal]
+# F8: quem escreve a carta do fim do Cap. I se o operário estiver longe (a colega de turno; senão a senhoria)
+letterFrom: [fn_colega, fn_lom]
