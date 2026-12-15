@@ -234,20 +234,64 @@ public final class RenderArt {
         for (String d : new java.util.LinkedHashSet<>(vagas))
             pools.put(d, Executors.newFixedThreadPool((int) vagas.stream().filter(d::equals).count()));
         System.out.println("Render: " + vagas.size() + " Blender ao mesmo tempo " + vagas);
+        if (local("blender.reserva_mb") != null) reservaMb = Long.parseLong(local("blender.reserva_mb").trim());
         List<Future<String>> fut = new ArrayList<>();
         long t0 = System.currentTimeMillis();
         for (Objeto o : objetos) {
             String d = vagas.get(Math.floorMod(o.id().hashCode(), vagas.size()));
             fut.add(pools.get(d).submit(() -> renderizarUm(exe, o, force, d)));
         }
+        List<Objeto> falhos = new ArrayList<>();
+        for (int i = 0; i < fut.size(); i++) if (fut.get(i).get() != null) falhos.add(objetos.get(i));
+        pools.values().forEach(ExecutorService::shutdown);
+        // quem falhou com outros Blender abertos pode ter sido só falta de memória: de novo, um por vez,
+        // no mesmo dispositivo (VT-16). Erro de script falha outra vez e aparece abaixo.
         List<String> erros = new ArrayList<>();
-        for (Future<String> f : fut) {
-            String e = f.get();
+        for (Objeto o : falhos) {
+            String d = vagas.get(Math.floorMod(o.id().hashCode(), vagas.size()));
+            System.out.println("  " + o.id() + ": falhou; tentando de novo sozinho");
+            String e = renderizarUm(exe, o, force, d);
             if (e != null) erros.add(e);
         }
-        pools.values().forEach(ExecutorService::shutdown);
         System.out.printf("Render: %d objeto(s) em %.1f s%n", objetos.size(), (System.currentTimeMillis() - t0) / 1000.0);
         if (!erros.isEmpty()) throw new IllegalStateException("Falhou no Blender:\n" + String.join("\n", erros));
+    }
+
+    /** Memória livre mínima (MB) para abrir mais um Blender quando já há outro rodando (blender.reserva_mb). */
+    static long reservaMb = 2500;
+    private final Object portao = new Object();
+    private int rodando = 0;
+    private long ultimaPartida = 0;
+
+    /**
+     * Espera a vez de abrir um Blender: com outro rodando, só abre se houver {@link #reservaMb} livres
+     * e o último aberto já tiver tido 3 s para ocupar a memória dele. Sozinho, abre sempre.
+     */
+    private void entrar(String id) throws InterruptedException {
+        synchronized (portao) {
+            boolean avisou = false;
+            while (rodando > 0 && (livreMb() < reservaMb || System.currentTimeMillis() - ultimaPartida < 3000)) {
+                if (!avisou && livreMb() < reservaMb) {
+                    System.out.printf("  %s: %d MB livres; esperando outro Blender terminar%n", id, livreMb());
+                    avisou = true;
+                }
+                portao.wait(500);
+            }
+            rodando++;
+            ultimaPartida = System.currentTimeMillis();
+        }
+    }
+
+    private void sair() {
+        synchronized (portao) {
+            rodando--;
+            portao.notifyAll();
+        }
+    }
+
+    static long livreMb() {
+        var os = (com.sun.management.OperatingSystemMXBean) java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+        return os.getFreeMemorySize() / (1024 * 1024);
     }
 
     /**
@@ -309,8 +353,15 @@ public final class RenderArt {
         if (o.desc().path("spike").asBoolean(false)) {
             pb.environment().put("BLENDER_USER_RESOURCES", raiz.resolve("build/blender-ext").toString());
         }
-        Process pr = pb.start();
-        int code = pr.waitFor();
+        entrar(o.id());
+        t0 = System.currentTimeMillis();
+        int code;
+        try {
+            Process pr = pb.start();
+            code = pr.waitFor();
+        } finally {
+            sair();
+        }
         if (code != 0 || !Files.exists(pasta.resolve("render.json"))) {
             List<String> log = Files.readAllLines(pasta.resolve("blender.log"));
             return o.id() + " (código " + code + "):\n    "
