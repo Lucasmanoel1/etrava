@@ -241,7 +241,7 @@ public final class Apresentador {
                 case SimEvent.AllyDied g -> showNotice(ctx.texts.get("grupo.morreu", nomeDoNpc(g.npc())));
                 case SimEvent.ChapterEnded c -> {
                     if (c.balanco()) ctx.ui.showBalanco(c.epilogue());   // R6-02
-                    else ctx.ui.showEpilogue(c.epilogue());
+                    else ctx.ui.showEpilogue(c.epilogue(), ctx.sim.stateWorld().origin);
                     acoes.autosave();
                 }
                 default -> { /* nada a fazer na apresentação */ }

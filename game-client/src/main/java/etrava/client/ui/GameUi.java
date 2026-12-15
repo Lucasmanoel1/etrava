@@ -227,13 +227,28 @@ public final class GameUi implements Disposable {
         abrirPagina(title, List.of(text), texts.get("documento.dica"), List.of(fechar("pagina.fechar")), null, List.of(), true);
     }
 
+    /** A origem do último epílogo aberto (a volta dos créditos refaz a mesma tela). */
+    private String origemDoEpilogo;
+
     /** Tela do fim do capítulo (RF-163): os trechos do epílogo, um por parágrafo. O jogo continua depois. */
     public void showEpilogue(List<String> lines) {
-        // painéis ilustrados entre os parágrafos (PRD 10.2): a vila no começo, a árvore no meio
-        abrirPagina(texts.get("epilogo.titulo"), lines, texts.get("epilogo.dica"),
+        showEpilogue(lines, origemDoEpilogo);
+    }
+
+    /**
+     * O epílogo da origem: o aprendiz (null ou {@code pedra_mansa}) tem os painéis da vila e da árvore
+     * (PRD 10.2) e o rodapé de Pedra-Mansa; outra origem usa {@code epilogo.dica.<origem>} e fica sem
+     * painel até ter ilustração própria (F8).
+     */
+    public void showEpilogue(List<String> lines, String origem) {
+        origemDoEpilogo = origem;
+        boolean aprendiz = origem == null || origem.equals(etrava.sim.content.OriginDef.PADRAO);
+        String dica = aprendiz ? texts.get("epilogo.dica") : texts.get("epilogo.dica." + origem);
+        if (dica.equals("epilogo.dica." + origem)) dica = texts.get("epilogo.dica_geral");
+        abrirPagina(texts.get("epilogo.titulo"), lines, dica,
                 List.of(fechar("pagina.continuar"),
                         new TelaPagina.Opcao(texts.get("menu.creditos"), () -> abrirCreditos(lines))), null,
-                List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore"), false);
+                aprendiz ? List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore") : List.of(), false);
     }
 
     /** R6-02: o balanço da estação, na mesma página do epílogo, sem as ilustrações e sem os créditos. */

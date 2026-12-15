@@ -91,11 +91,14 @@ public final class ClimaTela implements Disposable {
         if (fumaca > 0.01f) {
             batch.setColor(FUMACA.r, FUMACA.g, FUMACA.b, 0.10f * fumaca);
             batch.draw(ponto, 0, 0, w, h);
-            int faixas = 10; // gradiente: mais denso perto do chão (embaixo da tela)
+            // gradiente: mais denso perto do chão (embaixo da tela); faixas finas com bordas inteiras e sem
+            // sobreposição (sobrepor dobra o alfa e desenha uma linha a cada faixa)
+            int alto = Math.round(h * 0.6f), faixas = Math.max(1, alto / 4);
             for (int i = 0; i < faixas; i++) {
-                float t = 1f - i / (float) (faixas - 1);
+                int y0 = Math.round(i * alto / (float) faixas), y1 = Math.round((i + 1) * alto / (float) faixas);
+                float t = 1f - (i + 0.5f) / faixas;
                 batch.setColor(FUMACA.r, FUMACA.g, FUMACA.b, 0.20f * t * fumaca);
-                batch.draw(ponto, 0, i * (h * 0.6f / faixas), w, h * 0.6f / faixas + 1);
+                batch.draw(ponto, 0, y0, w, y1 - y0);
             }
         }
         if (particulas) {

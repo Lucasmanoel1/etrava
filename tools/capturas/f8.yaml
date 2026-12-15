@@ -14,4 +14,4 @@ cenas:
   # o epílogo de Fornal com o C3 (greve com acordo)
   - {nome: epilogo_fornal, tela: epilogo, area: vila, cmds: ["origem fornal", "arco c3_tracado greve_acordo", "arco c1_prensa conserto_direito", "hora 10", "epilogo"]}
   # o operário longe no dia 30: a carta (Ilka escreve)
-  - {nome: carta_operario, area: vila, cmds: ["origem fornal", "area vila chegada", "hora 10", "avancar 760", "fechar", "documento carta_cap1"]}
+  - {nome: carta_operario, area: vila, cmds: ["origem fornal", "area vila chegada", "hora 10", "avancar 760", "fechar", "documento carta_cap1_fornal"]}

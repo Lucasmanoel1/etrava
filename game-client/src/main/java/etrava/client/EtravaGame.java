@@ -350,7 +350,9 @@ public final class EtravaGame extends ApplicationAdapter {
                 out.add(new MenuUi.Origem(o.id(), o.name() != null ? o.name() : o.id(),
                         o.description() != null ? o.description() : "", regiao, o.disponivel()));
             }
-            out.sort(java.util.Comparator.comparing(o -> !o.disponivel())); // as abertas primeiro; a ordem do conteúdo se mantém
+            // as abertas primeiro, e entre elas a origem padrão (o aprendiz); no mais, a ordem do conteúdo se mantém
+            out.sort(java.util.Comparator.<MenuUi.Origem, Boolean>comparing(o -> !o.disponivel())
+                    .thenComparing(o -> !etrava.sim.content.OriginDef.PADRAO.equals(o.id())));
             return out;
         }
         @Override public boolean depuracao() { return debug.enabled(); }

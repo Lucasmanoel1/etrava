@@ -118,4 +118,24 @@ class OrigemTest {
         assertEquals("personagem.teste", volta.stateWorld().player.sprite);
         assertEquals(sim.stateHash(), volta.stateHash());
     }
+
+    /** F8: o operário longe de Fornal no dia 30 recebe carta, e quem escreve é de Fornal (Ilka), não o Avel. */
+    @Test
+    void operarioForaDeFornalRecebeCartaDeIlka() {
+        Simulation sim = Simulation.newGame(real, 4, null, Simulation.PACE_NORMAL, "fornal");
+        sim.stepPaused();
+        sim.submit(new etrava.sim.api.Command.EnterArea("vila", null));
+        sim.step();
+        World w = sim.stateWorld();
+        assertEquals("vila", w.areaId);
+        var eventos = new java.util.ArrayList<etrava.sim.api.SimEvent>();
+        for (int i = 0; i < 40 && w.clock.day() <= 31; i++) {
+            sim.fastForward(w.clock.ticksPerDay());
+            eventos.addAll(sim.stepPaused());
+        }
+        assertTrue(eventos.stream().noneMatch(e -> e instanceof etrava.sim.api.SimEvent.ChapterEnded), "fora de Fornal não há tela");
+        var carta = w.pendingLetters.stream().filter(c -> "carta_cap1_fornal".equals(c.get("letterId"))).findFirst().orElseThrow();
+        assertEquals("fn_colega", carta.get("fromNpc"));
+        assertTrue(w.epilogues.get("carta_cap1_fornal").get(0).contains("Fornal"), "o texto é o epílogo de Fornal");
+    }
 }

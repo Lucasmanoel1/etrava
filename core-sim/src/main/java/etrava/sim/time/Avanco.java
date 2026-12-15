@@ -138,9 +138,12 @@ public final class Avanco {
             return true;
         }
         // o texto da carta é o mundo do dia 30, congelado aqui; o R3-06 só entrega (D-152)
-        world.epilogues.put(CARTA_CAP1, story.composeEpilogue(true));
+        // F8: cada capítulo de origem tem a sua carta (o aprendiz, carta_cap1; o operário, carta_cap1_fornal)
+        String capDaOrigem = content.origin(world.origin).chapterOuPadrao();
+        String idCarta = ChapterDef.CAP1.equals(capDaOrigem) ? CARTA_CAP1 : "carta_" + capDaOrigem;
+        world.epilogues.put(idCarta, story.composeEpilogue(true));
         Map<String, String> carta = new LinkedHashMap<>();
-        carta.put("letterId", CARTA_CAP1);
+        carta.put("letterId", idCarta);
         carta.put("capId", cap.id());
         carta.put("fromNpc", remetenteDaCarta());
         carta.put("dia", Integer.toString(world.clock.day())); // R3-06: conta os dias até o viajante

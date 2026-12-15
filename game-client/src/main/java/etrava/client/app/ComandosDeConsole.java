@@ -134,7 +134,7 @@ public final class ComandosDeConsole {
             case "epilogo": {
                 List<String> lines = v.epilogue().isEmpty() ? ctx.sim.previewEpilogue() : v.epilogue();
                 if (lines.isEmpty()) return "sem epílogo no conteúdo";
-                ctx.ui.showEpilogue(lines);
+                ctx.ui.showEpilogue(lines, ctx.sim.stateWorld().origin);
                 return v.epilogue().isEmpty() ? "prévia: o capítulo ainda não terminou" : "";
             }
             case "sabe": {
@@ -209,7 +209,7 @@ public final class ComandosDeConsole {
                 if (p.length > 1 && p[1].equals("epilogo")) {
                     List<String> lines = v.epilogue().isEmpty() ? ctx.sim.previewEpilogue() : v.epilogue();
                     if (lines.isEmpty()) return "sem epílogo no conteúdo";
-                    ctx.ui.showEpilogue(lines);
+                    ctx.ui.showEpilogue(lines, ctx.sim.stateWorld().origin);
                     ctx.ui.abrirCreditos(lines);
                     return "";
                 }
@@ -583,6 +583,8 @@ public final class ComandosDeConsole {
                 return "agendado para daqui a " + p[1] + " h";
             }
             case "avancar":
+                // o que já foi pedido (ex.: "area X") vale antes de avançar: o tempo passa em X (F8)
+                ctx.apres.aplicar(ctx.sim.stepPaused());
                 ctx.sim.fastForward((long) (num(p, 1) * v.clock().ticksPerHour()));
                 return "agora: " + v.clock().format();
             case "vel":
