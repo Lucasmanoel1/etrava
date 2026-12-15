@@ -129,6 +129,7 @@ public final class Ui {
             @Override
             public void draw(Batch batch, float x, float y, float w, float h) {
                 moldura.draw(batch, x, y, w, h);
+                if (tema.pele() != null) return; // pele escura: o miolo é o fundo da própria moldura, sem trama de papel
                 // por dentro da madeira e da sombra que ela joga no papel (13 px em cima e à esquerda, 12 embaixo e à direita)
                 float ix = x + 13, iy = y + 12, iw = w - 25, ih = h - 25;
                 if (iw > 0 && ih > 0) batch.draw(textura, ix, iy, iw, ih, 0f, ih / alt, iw / larg, 0f);

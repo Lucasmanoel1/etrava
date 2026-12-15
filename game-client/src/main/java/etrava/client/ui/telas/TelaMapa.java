@@ -184,7 +184,7 @@ public final class TelaMapa {
         }
 
         if (reg != null) {
-            Label nome = new Label(reg.name() != null ? reg.name() : reg.id(), tema.titulo);
+            Label nome = new Label(reg.name() != null ? reg.name() : reg.id(), tema.tituloPapel);
             nome.pack();
             nome.setPosition(10, Math.round(h - nome.getHeight() - 6));
             nome.setTouchable(Touchable.disabled);

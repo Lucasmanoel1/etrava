@@ -169,6 +169,7 @@ public final class MenuUi implements Disposable {
 
     public void showMain(boolean canContinue) {
         inGame = false;
+        tema.pele("ferrugem");   // U1: o menu principal tem a pele própria
         open(() -> buildMain(canContinue));
     }
 

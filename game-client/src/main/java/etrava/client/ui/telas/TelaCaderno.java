@@ -153,13 +153,13 @@ public final class TelaCaderno {
         // página da esquerda: a lista
         Table esq = c.ui.fundo("ui.livro_esq");
         esq.top();
-        esq.add(new Label(c.texts.get("caderno.aba." + NOMES[aba]), tema.titulo)).left().growX().row();
+        esq.add(new Label(c.texts.get("caderno.aba." + NOMES[aba]), tema.tituloPapel)).left().growX().row();
         esq.add(c.ui.divisoria()).growX().padTop(2).padBottom(4).row();
         Table col = new Table();
         col.top().left();
         col.defaults().left().growX();
         if (itens.isEmpty()) {
-            Label vazio = new Label(c.texts.get("caderno.vazio"), tema.tintaSuave);
+            Label vazio = new Label(c.texts.get("caderno.vazio"), tema.tintaPapelSuave);
             vazio.setWrap(true);
             col.add(vazio).padTop(4).row();
         }
@@ -170,13 +170,13 @@ public final class TelaCaderno {
         // página da direita: o detalhe
         Table dir = c.ui.fundo("ui.livro_dir");
         dir.top();
-        dTitulo = new Label("", tema.titulo);
+        dTitulo = new Label("", tema.tituloPapel);
         dTitulo.setWrap(true);
-        dSub = new Label("", tema.tintaSuave);
+        dSub = new Label("", tema.tintaPapelSuave);
         dSub.setWrap(true);
-        dNota = new Label(c.texts.get("caderno.marcado"), tema.ferrugem);
+        dNota = new Label(c.texts.get("caderno.marcado"), tema.ferrugemPapel);
         dNota.setWrap(true);
-        dCorpo = new Label("", tema.tinta);
+        dCorpo = new Label("", tema.tintaPapel);
         dCorpo.setWrap(true);
         dir.add(dTitulo).growX().row();
         dir.add(c.ui.divisoria()).growX().padTop(2).padBottom(4).row();
@@ -191,7 +191,7 @@ public final class TelaCaderno {
         dir.add(detalhe).grow().row();
         dAcao = c.botao("", this::acionar);
         dir.add(dAcao).right().padTop(6).row();
-        Label dica = new Label(c.texts.get("caderno.dica"), tema.tintaSuave);
+        Label dica = new Label(c.texts.get("caderno.dica"), tema.tintaPapelSuave);
         dica.setWrap(true);
         dica.setAlignment(Align.right);
         dir.add(dica).growX().padTop(4);
@@ -361,13 +361,13 @@ public final class TelaCaderno {
 
     private Table linha(Item it) {
         var tema = c.tema;
-        var sobre = tema.peca("ui.pergaminho_escuro");
+        var sobre = tema.peca(tema.pele() == null ? "ui.pergaminho_escuro" : "ui.bilhete"); // na pele escura o poço escuro não serve de fundo para tinta de papel
         Table l = new Table();
         l.pad(3, 6, 4, 6);
         l.left();
         l.defaults().left().growX();
-        Label a = new Label(it.linha1(), it.destaque() || it.marcado() ? tema.ferrugem : tema.tintaSuave);
-        Label b = new Label(previa(it.linha2()), it.marcado() ? tema.ferrugem : tema.tinta);
+        Label a = new Label(it.linha1(), it.destaque() || it.marcado() ? tema.ferrugemPapel : tema.tintaPapelSuave);
+        Label b = new Label(previa(it.linha2()), it.marcado() ? tema.ferrugemPapel : tema.tintaPapel);
         a.setWrap(true);
         b.setWrap(true);
         l.add(a).row();
@@ -401,7 +401,7 @@ public final class TelaCaderno {
         Item sel = null;
         for (int i = 0; i < itens.size(); i++) {
             boolean s = itens.get(i).chave().equals(chave);
-            linhas.get(i).setBackground(s ? c.tema.peca("ui.encaixe") : null);
+            linhas.get(i).setBackground(s ? c.tema.peca(c.tema.pele() == null ? "ui.encaixe" : "ui.bilhete") : null);
             if (s) sel = itens.get(i);
         }
         boolean mudou = sel != null && !sel.titulo().contentEquals(dTitulo.getText());

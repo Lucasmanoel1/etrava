@@ -47,6 +47,7 @@ import org.slf4j.LoggerFactory;
  * cursores:
  *   ui.cursor_apontar: {ponto: [x, y]}
  * cores: {tinta: "241C18", tinta_suave: "...", ferrugem: "...", tinta_clara: "...", desativado: "..."}
+ * Peles (U1): {@code config/ui_peles.yaml} troca peças e cores por região; {@link #pele(String)} aplica sem refazer widgets.
  * </pre>
  * Tudo em pixels de arte: com a escala da interface ({@link Escala}) um pixel de arte é uma unidade do Stage.
  */
@@ -106,18 +107,58 @@ public final class Tema implements Disposable {
 
     private record Meta(int[] split, int[] pad) {}
 
+    /** Uma pele (assets/config/ui_peles.yaml): as peças que ela troca e as cores de texto. */
+    private record Pele(Map<String, Meta> pecas, Map<String, Color> cores) {}
+
+    /**
+     * A peça que o código guarda: o objeto é sempre o mesmo e o desenho de dentro troca com a pele,
+     * então os widgets que já a usam não precisam ser refeitos.
+     */
+    private static final class Peca extends BaseDrawable {
+        private Drawable atual;
+
+        Peca(Drawable inicial) { trocar(inicial); }
+
+        void trocar(Drawable novo) {
+            atual = novo;
+            setLeftWidth(novo.getLeftWidth());
+            setRightWidth(novo.getRightWidth());
+            setTopHeight(novo.getTopHeight());
+            setBottomHeight(novo.getBottomHeight());
+            setMinWidth(novo.getMinWidth());
+            setMinHeight(novo.getMinHeight());
+        }
+
+        @Override
+        public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float width, float height) {
+            atual.draw(batch, x, y, width, height);
+        }
+    }
+
     private final Path raiz;
     private final AssetManifest manifesto;
     private final Map<String, Meta> metas = new HashMap<>();
     private final Map<String, int[]> pontos = new HashMap<>();
+    /** Cores de hoje (config/ui.yaml e padrões embutidos): valem sem pele. */
+    private final Map<String, Color> coresBase = new HashMap<>();
+    /** Cores em vigor: as de hoje com as da pele por cima. */
     private final Map<String, Color> cores = new HashMap<>();
-    private final Map<String, Drawable> pecas = new HashMap<>();
+    /** Os {@link Color} entregues aos estilos, por nome: a troca de pele muda o valor no lugar. */
+    private final Map<String, List<Color>> vivas = new HashMap<>();
+    private final Map<String, Peca> pecas = new HashMap<>();
     private final Map<String, int[]> pads = new HashMap<>();
-    private final List<Texture> texturas = new ArrayList<>();
+    /** Texturas das peças de hoje e dos placeholders, por ID (carregadas uma vez). */
+    private final Map<String, Texture> texturasBase = new HashMap<>();
+    /** Texturas da pele em vigor: liberadas na troca. */
+    private final List<Texture> texturasPele = new ArrayList<>();
+    private final Map<String, Pele> peles = new HashMap<>();
+    private String peleAtual;
     private final Map<String, Cursor> cursores = new HashMap<>();
     private final Set<String> avisados = new HashSet<>();
 
     public final Label.LabelStyle tinta, tintaSuave, ferrugem, tintaClara, desativado;
+    /** Tinta sobre papel (caderno, documento, balão, dica, bilhete): escura em qualquer pele. */
+    public final Label.LabelStyle tintaPapel, tintaPapelSuave, tituloPapel, ferrugemPapel;
     /** Título de painel e de tela: a fonte de título do jogo (Alegreya SC) em ferrugem. */
     public final Label.LabelStyle titulo;
     /** Botão com os quatro estados (normal, sobre, pressionado, desativado). */
@@ -147,22 +188,29 @@ public final class Tema implements Disposable {
         this.manifesto = manifesto;
         this.fonte = fonte;
         lerConfig();
-        Color c = cor("tinta");
+        lerPeles();
+        cores.putAll(coresBase);
+        Color c = viva("tinta");
+        BitmapFont fTitulo = fonteTitulo != null ? fonteTitulo : fonte;
         tinta = new Label.LabelStyle(fonte, c);
-        tintaSuave = new Label.LabelStyle(fonte, cor("tinta_suave"));
-        ferrugem = new Label.LabelStyle(fonte, cor("ferrugem"));
-        tintaClara = new Label.LabelStyle(fonte, cor("tinta_clara"));
-        desativado = new Label.LabelStyle(fonte, cor("desativado"));
-        titulo = new Label.LabelStyle(fonteTitulo != null ? fonteTitulo : fonte, cor("ferrugem"));
+        tintaSuave = new Label.LabelStyle(fonte, viva("tinta_suave"));
+        ferrugem = new Label.LabelStyle(fonte, viva("ferrugem"));
+        tintaClara = new Label.LabelStyle(fonte, viva("tinta_clara"));
+        desativado = new Label.LabelStyle(fonte, viva("desativado"));
+        titulo = new Label.LabelStyle(fTitulo, viva("ferrugem"));
+        tintaPapel = new Label.LabelStyle(fonte, viva("tinta_papel"));
+        tintaPapelSuave = new Label.LabelStyle(fonte, viva("tinta_papel_suave"));
+        tituloPapel = new Label.LabelStyle(fTitulo, viva("ferrugem_papel"));
+        ferrugemPapel = new Label.LabelStyle(fonte, viva("ferrugem_papel"));
 
         botao = new TextButton.TextButtonStyle(peca("ui.botao"), peca("ui.botao_press"), null, fonte);
         botao.over = peca("ui.botao_sobre");
         botao.disabled = peca("ui.botao_desativado");
-        Color clara = cor("tinta_clara"); // botão e aba são de madeira escura e fita vermelha: letra clara
+        Color clara = viva("tinta_clara"); // botão e aba são de madeira escura e fita vermelha: letra clara
         botao.fontColor = clara;
         botao.overFontColor = clara;
         botao.downFontColor = clara;
-        botao.disabledFontColor = cor("desativado");
+        botao.disabledFontColor = viva("desativado");
         aba = new TextButton.TextButtonStyle(peca("ui.aba"), peca("ui.aba_ativa"), peca("ui.aba_ativa"), fonte);
         aba.fontColor = clara;
         aba.checkedFontColor = Color.WHITE; // a aba marcada se destaca das outras
@@ -175,17 +223,26 @@ public final class Tema implements Disposable {
         caixa = new CheckBox.CheckBoxStyle(peca("ui.caixa"), peca("ui.caixa_marcada"), fonte, c);
         deslizante = new Slider.SliderStyle(peca("ui.deslizante_trilho"), peca("ui.deslizante_pino"));
 
-        dica = new TextTooltip.TextTooltipStyle(new Label.LabelStyle(fonte, c), peca("ui.dica"));
+        dica = new TextTooltip.TextTooltipStyle(new Label.LabelStyle(fonte, viva("tinta_clara")), peca("ui.dica"));
     }
 
     // ---------------------------------------------------------------- configuração
 
     private void lerConfig() {
-        cores.put("tinta", Color.valueOf("241C18"));
-        cores.put("tinta_suave", Color.valueOf("5A4636"));
-        cores.put("ferrugem", Color.valueOf("6E2C22"));
-        cores.put("tinta_clara", Color.valueOf("EEE6D2"));
-        cores.put("desativado", Color.valueOf("8A7C68"));
+        coresBase.put("tinta", Color.valueOf("241C18"));
+        coresBase.put("tinta_suave", Color.valueOf("5A4636"));
+        coresBase.put("ferrugem", Color.valueOf("6E2C22"));
+        coresBase.put("tinta_clara", Color.valueOf("EEE6D2"));
+        coresBase.put("desativado", Color.valueOf("8A7C68"));
+        lerArquivoConfig();
+        // tinta de papel: sem valor próprio, é a tinta de hoje
+        coresBase.putIfAbsent("tinta_papel", new Color(coresBase.get("tinta")));
+        coresBase.putIfAbsent("tinta_papel_suave", new Color(coresBase.get("tinta_suave")));
+        coresBase.putIfAbsent("ferrugem_papel", new Color(coresBase.get("ferrugem")));
+        coresBase.putIfAbsent("brasa", Color.valueOf("FF7828"));
+    }
+
+    private void lerArquivoConfig() {
         Path arquivo = raiz.resolve("config/ui.yaml");
         if (!Files.exists(arquivo)) {
             LOG.warn("Tema: {} ausente; usando os padrões embutidos", arquivo);
@@ -207,7 +264,7 @@ public final class Tema implements Disposable {
             for (var it = no.path("cores").fields(); it.hasNext(); ) {
                 var e = it.next();
                 try {
-                    cores.put(e.getKey(), Color.valueOf(e.getValue().asText()));
+                    coresBase.put(e.getKey(), Color.valueOf(e.getValue().asText()));
                 } catch (RuntimeException ex) {
                     LOG.warn("Tema: cor '{}' inválida ({})", e.getKey(), e.getValue().asText());
                 }
@@ -226,17 +283,55 @@ public final class Tema implements Disposable {
 
     // ---------------------------------------------------------------- consulta
 
-    /** Cor de tinta pelo nome ({@code tinta, tinta_suave, ferrugem, tinta_clara, desativado}); sempre uma cópia. */
+    /** Cor de tinta pelo nome ({@code tinta, tinta_suave, ferrugem, tinta_clara, desativado, tinta_papel, ...}); sempre uma cópia. */
     public Color cor(String nome) {
         Color c = cores.get(nome);
         return c == null ? new Color(Color.WHITE) : new Color(c);
     }
 
-    /** A peça pelo ID ({@code ui.painel_madeira}); placeholder se faltar. Nunca null. */
+    /** Uma cor que acompanha a troca de pele (a mesma instância muda de valor). */
+    public Color corViva(String nome) { return viva(nome); }
+
+    private Color viva(String nome) {
+        Color c = cor(nome);
+        vivas.computeIfAbsent(nome, k -> new ArrayList<>()).add(c);
+        return c;
+    }
+
+    /** A pele em vigor; null é o tema de hoje (sem pele). */
+    public String pele() { return peleAtual; }
+
+    /**
+     * Troca a pele (ex.: {@code ferrugem}, {@code caldris}) sem refazer widgets: as peças já entregues
+     * mudam o desenho por dentro e as cores dos estilos mudam no lugar. Libera as texturas da pele
+     * anterior. Pele desconhecida (ou null) volta ao tema de hoje, com aviso no log; nunca lança.
+     */
+    public void pele(String id) {
+        String novo = id;
+        if (novo != null && !peles.containsKey(novo)) {
+            if (avisados.add("pele:" + novo)) LOG.warn("Tema: pele '{}' ausente em config/ui_peles.yaml — usando o tema de hoje", novo);
+            novo = null;
+        }
+        if (java.util.Objects.equals(novo, peleAtual)) return;
+        peleAtual = novo;
+        cores.clear();
+        cores.putAll(coresBase);
+        if (novo != null) cores.putAll(peles.get(novo).cores());
+        for (var e : vivas.entrySet()) {
+            Color alvo = cores.get(e.getKey());
+            if (alvo != null) for (Color c : e.getValue()) c.set(alvo);
+        }
+        List<Texture> velhas = new ArrayList<>(texturasPele);
+        texturasPele.clear();
+        for (var e : pecas.entrySet()) e.getValue().trocar(carregar(e.getKey()));
+        for (Texture t : velhas) t.dispose();
+    }
+
+    /** A peça pelo ID ({@code ui.painel_madeira}); placeholder se faltar. Nunca null; é sempre o mesmo objeto. */
     public Drawable peca(String id) {
-        Drawable d = pecas.get(id);
+        Peca d = pecas.get(id);
         if (d == null) {
-            d = montar(id);
+            d = new Peca(carregar(id));
             pecas.put(id, d);
         }
         return d;
@@ -252,6 +347,65 @@ public final class Tema implements Disposable {
         if (avisados.add(id)) LOG.warn("Tema: peça '{}': {} — usando placeholder", id, motivo);
     }
 
+    /** A peça na pele em vigor; o que a pele não tem vale a peça de hoje. */
+    private Drawable carregar(String id) {
+        Pele pele = peleAtual == null ? null : peles.get(peleAtual);
+        Meta meta = pele == null ? null : pele.pecas().get(id);
+        if (meta != null) {
+            String nome = id.startsWith("ui.") ? id.substring(3) : id;
+            Path arquivo = raiz.resolve("ui/peles/" + peleAtual + "/" + nome + ".png");
+            if (Files.exists(arquivo)) {
+                try {
+                    Texture t = new Texture(Gdx.files.absolute(arquivo.toString()));
+                    t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+                    texturasPele.add(t);
+                    return montarPeca(id, new TextureRegion(t), meta.split(), meta.pad(), null);
+                } catch (RuntimeException ex) {
+                    avisarPele(id, "falha ao carregar: " + ex.getMessage());
+                }
+            } else {
+                avisarPele(id, "arquivo ausente");
+            }
+        }
+        return montar(id);
+    }
+
+    private void avisarPele(String id, String motivo) {
+        if (avisados.add(peleAtual + ":" + id))
+            LOG.warn("Tema: pele '{}': peça '{}': {} — usando a peça de hoje", peleAtual, id, motivo);
+    }
+
+    private void lerPeles() {
+        Path arquivo = raiz.resolve("config/ui_peles.yaml");
+        if (!Files.exists(arquivo)) return;
+        try {
+            JsonNode no = new ObjectMapper(new YAMLFactory()).readTree(arquivo.toFile());
+            if (no == null) return;
+            for (var it = no.path("peles").fields(); it.hasNext(); ) {
+                var e = it.next();
+                Map<String, Meta> mp = new HashMap<>();
+                for (var ip = e.getValue().path("pecas").fields(); ip.hasNext(); ) {
+                    var p = ip.next();
+                    mp.put(p.getKey(), new Meta(inteiros(p.getValue().path("split"), 4), inteiros(p.getValue().path("pad"), 4)));
+                }
+                Map<String, Color> mc = new HashMap<>();
+                for (var ic = e.getValue().path("cores").fields(); ic.hasNext(); ) {
+                    var c = ic.next();
+                    try {
+                        mc.put(c.getKey(), Color.valueOf(c.getValue().asText()));
+                    } catch (RuntimeException ex) {
+                        LOG.warn("Tema: pele '{}': cor '{}' inválida ({})", e.getKey(), c.getKey(), c.getValue().asText());
+                    }
+                }
+                peles.put(e.getKey(), new Pele(mp, mc));
+            }
+        } catch (Exception ex) {
+            LOG.warn("Tema: {} não pôde ser lido ({}); sem peles", arquivo, ex.getMessage());
+            peles.clear();
+        }
+    }
+
+    /** A peça de hoje ({@code assets/ui/}) ou, faltando, o placeholder. */
     private Drawable montar(String id) {
         AssetManifest.Entry e = manifesto == null ? null : manifesto.get(id);
         Meta meta = metas.get(id);
@@ -262,9 +416,12 @@ public final class Tema implements Disposable {
         else if (meta == null && !SIMPLES.contains(id)) motivo = "sem metadado em config/ui.yaml";
         if (motivo == null) {
             try {
-                Texture t = new Texture(Gdx.files.absolute(arquivo.toString()));
-                t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-                texturas.add(t);
+                Texture t = texturasBase.get(id);
+                if (t == null) {
+                    t = new Texture(Gdx.files.absolute(arquivo.toString()));
+                    t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+                    texturasBase.put(id, t);
+                }
                 return montarPeca(id, new TextureRegion(t), meta == null ? null : meta.split(), meta == null ? null : meta.pad(), null);
             } catch (RuntimeException ex) {
                 motivo = "falha ao carregar: " + ex.getMessage();
@@ -296,6 +453,11 @@ public final class Tema implements Disposable {
     private Drawable placeholder(String id) {
         Padrao ph = PADROES.getOrDefault(id, GENERICO);
         int b = Math.max(ph.b(), 1), lado = 2 * b + 2;
+        Texture guardada = texturasBase.get(id);
+        if (guardada != null) {
+            int[] sp = SIMPLES.contains(id) ? null : new int[] {b, b, b, b};
+            return montarPeca(id, new TextureRegion(guardada), sp, new int[] {ph.pad(), ph.pad(), ph.pad(), ph.pad()}, ph);
+        }
         Pixmap px = new Pixmap(lado, lado, Pixmap.Format.RGBA8888);
         px.setBlending(Pixmap.Blending.None);
         px.setColor(Color.valueOf(ph.borda()));
@@ -305,7 +467,7 @@ public final class Tema implements Disposable {
         Texture t = new Texture(px);
         px.dispose();
         t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
-        texturas.add(t);
+        texturasBase.put(id, t);
         int[] split = SIMPLES.contains(id) ? null : new int[] {b, b, b, b};
         int[] pad = {ph.pad(), ph.pad(), ph.pad(), ph.pad()};
         return montarPeca(id, new TextureRegion(t), split, pad, ph);
@@ -347,8 +509,10 @@ public final class Tema implements Disposable {
 
     @Override
     public void dispose() {
-        for (Texture t : texturas) t.dispose();
-        texturas.clear();
+        for (Texture t : texturasBase.values()) t.dispose();
+        texturasBase.clear();
+        for (Texture t : texturasPele) t.dispose();
+        texturasPele.clear();
         for (Cursor c : cursores.values()) if (c != null) c.dispose();
         cursores.clear();
         pecas.clear();

@@ -86,8 +86,8 @@ public final class Hud implements Disposable {
         this.ui = new Ui(tema);
         this.tinta = tinta;
         this.claro = claro;
-        this.cTinta = tema.cor("tinta");
-        this.cClara = tema.cor("tinta_clara");
+        this.cTinta = tema.corViva("tinta_papel");   // balões e bilhetes são papel
+        this.cClara = tema.corViva("tinta_clara");
     }
 
     public Tema tema() { return tema; }

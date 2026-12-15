@@ -42,7 +42,7 @@ public final class ComandosDeConsole {
                         + "encontro ID | saude N | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
-                        + "aviso TEXTO | balao ID TEXTO | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
+                        + "aviso TEXTO | balao ID TEXTO | pele [ferrugem|caldris|nenhuma] (U1) | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
                         + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
@@ -722,6 +722,12 @@ public final class ComandosDeConsole {
                     }
                 }
                 return "";
+            }
+            case "pele": { // U1: troca a pele da interface (ferrugem | caldris | nenhuma = o tema de hoje)
+                var tema = ctx.hud.tema();
+                if (p.length < 2) return "pele atual: " + (tema.pele() == null ? "nenhuma" : tema.pele());
+                tema.pele(p[1].equalsIgnoreCase("nenhuma") ? null : p[1]);
+                return "pele: " + (tema.pele() == null ? "nenhuma (tema de hoje)" : tema.pele());
             }
             case "cursor": // depuração (V7): o cursor atual e se o mouse está sobre a interface
                 return ctx.hud.ui().cursorAtual() + (acoes.overInterface() ? " (sobre a interface)" : "");

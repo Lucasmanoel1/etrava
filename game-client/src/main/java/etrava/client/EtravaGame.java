@@ -221,6 +221,8 @@ public final class EtravaGame extends ApplicationAdapter {
         titleFont = fonts.title(Math.max(1f, alturaFonte / 720f), escalaK);
         panelTitleFont = fonts.panelTitle(porAltura / escalaK, escalaK);
         tema = new etrava.client.ui.Tema(assets.root(), assets.manifest(), font, panelTitleFont);
+        tema.pele("ferrugem");
+        peleAplicada = null;   // tema novo: a próxima área reaplica a pele da região
         ctx.hud = new etrava.client.ui.Hud(tema, font, menuOverlayFont);
         ctx.hud.ui().escala(escalaK);
         if (debug.enabled()) {
@@ -414,6 +416,8 @@ public final class EtravaGame extends ApplicationAdapter {
 
     /** R8-05: a área desenhada no quadro anterior. */
     private String areaDoQuadro;
+    /** A pele da região já aplicada ao tema (null = ainda não / voltou ao menu). */
+    private String peleAplicada;
 
     @Override
     public void render() {
@@ -422,10 +426,12 @@ public final class EtravaGame extends ApplicationAdapter {
         if (uiDirty) buildUi();
         automatico.update(dt);
         if (ctx.sim == null || (ctx.menu.isOpen() && !ctx.menu.inGame())) {
+            peleAplicada = null;   // saiu do jogo: o menu principal usa a pele própria (MenuUi) e a área reaplica a dela
             renderMenuScreen(dt);
             return;
         }
         WorldView v = ctx.sim.view();
+        aplicarPeleDaArea(v.areaId());
         if (!ctx.menu.isOpen()) sessao.playedSeconds += dt;
 
         if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen() || ctx.ui.bancadaOpen()) {
@@ -587,6 +593,15 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     /** A arte ({@code art:} de regions.yaml) da região do lugar desta área; null se a área não tem lugar ou região. */
+    /** U1: a pele da interface da região da área; só troca quando a pele da região muda (o comando {@code pele} vale até lá). */
+    private void aplicarPeleDaArea(String areaId) {
+        var regiao = etrava.sim.world.Clima.regiaoDaArea(ctx.content, areaId);
+        String alvo = regiao == null || regiao.uiPele() == null || regiao.uiPele().isBlank() ? "ferrugem" : regiao.uiPele();
+        if (alvo.equals(peleAplicada)) return;
+        peleAplicada = alvo;
+        if (tema != null) tema.pele(alvo);
+    }
+
     private String conjuntoDaArea(String areaId) {
         var entrada = areaId == null ? null : ctx.content.areaEntry(areaId);
         var lugar = entrada == null || entrada.location() == null ? null : ctx.content.locations().get(entrada.location());

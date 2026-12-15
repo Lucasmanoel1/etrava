@@ -12,6 +12,7 @@
   currency: cobre
   calendar: ferrugem          # F6-01: meses da cultura (world/calendars.yaml)
   weather: {sol: 0.5, nublado: 0.3, chuva: 0.2}   # chance por dia, na ordem; soma 1
+  ui_pele: ferrugem           # U1: pele da interface (assets/config/ui_peles.yaml)
 
 # F1-04: a República de Caldris, provisória (só Fornal, só para quem começa lá).
 - id: caldris
@@ -21,3 +22,4 @@
   currency: ficha
   calendar: caldris
   weather: {fumaca: 0.4, nublado: 0.3, chuva_fina: 0.3}
+  ui_pele: caldris

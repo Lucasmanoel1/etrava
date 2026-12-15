@@ -78,7 +78,7 @@ public final class TelaPagina {
         float alturaMax = c.ui.altura(stage, 0.94f, 40);
         float interno = largura - p[0] - p[1] - 2 * respiro - 12; // 12: a barra de rolagem
 
-        Label cabeca = new Label(titulo, tema.titulo);
+        Label cabeca = new Label(titulo, carta ? tema.tituloPapel : tema.titulo);
         cabeca.setWrap(true);
         pagina.add(cabeca).growX().row();
         pagina.add(c.ui.divisoria()).growX().padTop(2).padBottom(6).row();
@@ -92,7 +92,7 @@ public final class TelaPagina {
                 Texture tex = c.assets.texture(arte.get(quadro));
                 if (tex != null) corpo.add(ilustracao(tex, interno)).center().fill(false).padBottom(10).row();
             }
-            Label paragrafo = new Label(linhas.get(i), tema.tinta);
+            Label paragrafo = new Label(linhas.get(i), carta ? tema.tintaPapel : tema.tinta);
             paragrafo.setWrap(true);
             corpo.add(paragrafo).padBottom(8).row();
         }
@@ -115,11 +115,11 @@ public final class TelaPagina {
             }
             pagina.add(botoes).growX().padTop(8).row();
         } else if (semOpcoes != null) {
-            Label sem = new Label(semOpcoes, tema.tintaSuave);
+            Label sem = new Label(semOpcoes, carta ? tema.tintaPapelSuave : tema.tintaSuave);
             sem.setWrap(true);
             pagina.add(sem).growX().padTop(8).row();
         }
-        Label dicaLabel = new Label(dica, tema.tintaSuave);
+        Label dicaLabel = new Label(dica, carta ? tema.tintaPapelSuave : tema.tintaSuave);
         dicaLabel.setWrap(true);
         dicaLabel.setAlignment(Align.right);
         pagina.add(dicaLabel).growX().padTop(4);
