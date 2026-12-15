@@ -199,6 +199,14 @@ tasks.register<JavaExec>("importTextures") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+// ---- Fase U (U1-01): kit da interface pelo Blender, duas peles. Um Blender só; ~1,5 min.
+tasks.register<Exec>("uiKit") {
+    group = "assets"
+    description = "Renderiza o kit da interface no Blender e pixeliza: assets/ui/peles/<pele>/, assets/config/ui_peles.yaml, docs/capturas/u1/prancha_kit.png."
+    workingDir = rootProject.projectDir
+    commandLine(System.getenv("ETRAVA_PYTHON") ?: "python", "tools/blender/ui/gerar_kit.py")
+}
+
 // ---- V7: tema da interface (9-patches, botões, molduras, cursores) desenhado por código na paleta v3.
 tasks.register<JavaExec>("generateUi") {
     group = "assets"

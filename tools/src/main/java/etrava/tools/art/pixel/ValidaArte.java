@@ -65,6 +65,9 @@ public final class ValidaArte {
             if (!som && e.source() != null && (e.source().contains("GenerateArt") || e.source().contains("provisóri")))
                 erros.add(e.id() + ": ainda vem da arte provisória do MVP (VT-06): " + e.source());
             if (e.scaleOr() != 2) continue;
+            // Fase U (D-191): o kit da interface vem do Blender com a direção aprovada no U0 (brasa, latão, vidro), que
+            // não é a paleta v3 do mundo; fica fora do VT-04, que continua valendo para o tema antigo em ui/.
+            if ("ui".equals(e.type()) && e.file() != null && e.file().startsWith("ui/peles/")) continue;
             for (String f : e.allFiles()) {
                 if (!f.endsWith(".png")) continue;
                 Path p = assets.resolve(f);
