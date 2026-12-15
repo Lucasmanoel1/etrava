@@ -141,6 +141,9 @@ public final class SceneRenderer implements Disposable {
     public final Particulas particulas = new Particulas();
     /** V4: folhas, pássaros, borboletas, vaga-lumes e mariposas (só ao ar livre). */
     private final Ambiente ambiente;
+    /** F8: multiplicador da luz ambiente pelo tempo do dia (null = sem clima); só em área de fora. */
+    public float[] climaLuz;
+    private static final float[] SEM_CLIMA = {1f, 1f, 1f};
     /** Opção "Detalhes do ambiente": baixo desliga a vida ambiente. */
     public boolean ambienteLigado = true;
     private final List<Ambiente.Ponto> pontosArvore = new ArrayList<>(), pontosFlor = new ArrayList<>(),
@@ -444,7 +447,14 @@ public final class SceneRenderer implements Disposable {
             lightFbo.begin();
             if (darkArea) ScreenUtils.clear(DARK_AMBIENT[0], DARK_AMBIENT[1], DARK_AMBIENT[2], 1f);
             else if (interior) ScreenUtils.clear(INTERIOR_AMBIENT[0], INTERIOR_AMBIENT[1], INTERIOR_AMBIENT[2], 1f);
-            else ScreenUtils.clear((float) light.ambient()[0], (float) light.ambient()[1], (float) light.ambient()[2], 1f);
+            else {   // F8: o tempo do dia (ClimaTela.luz) multiplica o céu da hora; o piso de presença não muda
+                // o tempo pesa de dia e some no escuro: nublado de madrugada é só madrugada (e a margem do VT-03 é menor)
+                float[] c = climaLuz != null ? climaLuz : SEM_CLIMA;
+                float dia = 1f - night;
+                ScreenUtils.clear((float) light.ambient()[0] * (1f - (1f - c[0]) * dia),
+                        (float) light.ambient()[1] * (1f - (1f - c[1]) * dia),
+                        (float) light.ambient()[2] * (1f - (1f - c[2]) * dia), 1f);
+            }
             if (night > 0.01f) {
                 batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
                 batch.begin();

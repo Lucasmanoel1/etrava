@@ -460,8 +460,9 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.scene.interior = areaEntry != null && areaEntry.interior();
         ctx.scene.playerLight = ctx.sim.combat().lightRadius();
         ctx.scene.playerLamp = ctx.sim.combat().equipped("luz") > 0;
+        atualizarClima(v);
         ctx.scene.render(ctx.camera, atores.draws, hour, animTime, v.hasDestination(), v.destinationX(), v.destinationY());
-        atualizarClima(v, dt);
+        desenharClima(dt);
         if (!v.areaId().equals(areaDoQuadro)) {
             if (areaDoQuadro != null) LOG.info("ÁREA {} -> {}: quadro da troca {} ms (simulação, carga e primeiro desenho)",
                     areaDoQuadro, v.areaId(), (System.nanoTime() - inicioQuadro) / 1_000_000);
@@ -558,15 +559,25 @@ public final class EtravaGame extends ApplicationAdapter {
         apres.aplicar(events);
     }
 
-    /** F8-02: o clima da área de fora por cima do mundo (e por baixo da interface); interior não tem nada. */
-    private void atualizarClima(WorldView v, float dt) {
-        if (!ctx.areaDeFora) return;
+    /**
+     * F8-02: o tempo do dia na área de fora; interior não tem nada. Antes da cena: o tom vai na luz ambiente
+     * ({@code SceneRenderer.climaLuz}). Depois da cena ({@link #desenharClima}): só os traços de chuva.
+     */
+    private void atualizarClima(WorldView v) {
+        if (!ctx.areaDeFora) {
+            ctx.scene.climaLuz = null;
+            return;
+        }
         int dia = v.clock().day();
         String hoje = etrava.client.render.ClimaTela.tempoDe(ctx.content, v.areaId(), v.seed(), dia, ctx.climaForcado);
         String ontem = ctx.climaForcado != null ? hoje
                 : etrava.client.render.ClimaTela.tempoDe(ctx.content, v.areaId(), v.seed(), dia - 1, null);
         ctx.clima.definir(hoje, ontem, v.clock().minuteOfDay());
-        ctx.clima.desenhar(dt, settings.detalhesAmbiente);
+        ctx.scene.climaLuz = ctx.clima.luz();
+    }
+
+    private void desenharClima(float dt) {
+        if (ctx.areaDeFora) ctx.clima.desenhar(dt, settings.detalhesAmbiente);
     }
 
     /** "dia N de <mês>, HH:MM" no calendário da cultura da região do jogador (F6-01); sem calendário, o relógio de sempre. */

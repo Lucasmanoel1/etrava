@@ -1,7 +1,7 @@
 # Origem II — O operário de Fornal (F1-04). Sprite próprio (F2-05); escolhível no novo jogo desde a 0.3.0 (F8).
 id: fornal
 name: O operário de Fornal
-description: "Você trabalha numa oficina que conserta as máquinas das fábricas de Fornal, uma cidade barulhenta que se empilha em níveis. Aprendeu a ouvir uma engrenagem antes de ela falhar, e há uma que anda falhando."
+description: "Você aluga um quarto no Fundo de Fornal, uma cidade barulhenta que se empilha em níveis, e trabalha no turno da caldeiraria. Aprendeu a ouvir uma engrenagem antes de ela falhar, e há uma que anda falhando."
 start: fornal_quarto/jogador
 sprite: personagem.operario
 portrait: retrato.operario

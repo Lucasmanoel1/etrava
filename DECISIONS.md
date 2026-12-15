@@ -1478,3 +1478,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-15
 - **Decisão:** O diretor mandou continuar (aprova D-185 e a parada do F6+F7). F8 em `docs/expansao/v0.3/F8.md`. Remates decididos pelo orquestrador: (1) o Tavo Gerst de Fornal vira **Otmar Gerst** (Tavo é o fundidor morto de Brasa-Velha; o sobrenome, que é como o chamam, fica); (2) a carta de fim do Cap. I passa a ter remetente por origem (`letterFrom`; Fornal: Ilka Morn, senão Hedda Lom; ninguém, se as duas desgostam do jogador ou se foram); (3) os meses de Caldris são numerados de verdade (Primeiro … Duodécimo): a Companhia numera turnos, galpões e meses; (4) C3 entra no epílogo (`major: true`). Os retratos seguem vazios até a imagem do diretor (D-183).
 - **Alternativa descartada:** retrato por busto do Blender para fechar a 0.3.0 — o diretor pediu as imagens dele (D-183).
+
+## D-189 — O tempo do dia vai na luz, não num véu
+- **Data:** 2026-12-15
+- **Decisão:** O `gradlew verificar` reprovou no VT-03 com o clima do F8-02: 57 de 176 medidas abaixo do mínimo, e 0 no código de antes do clima. O véu de cor por cima da tela (nublado a 34 %) achatava o contraste de tudo, o jogador junto, e a folga do VT-03 é pequena em toda hora (0,62–0,65 para o mínimo de 0,60). Agora nublado, chuva e fumaça multiplicam a **luz ambiente** da cena de fora (`SceneRenderer.climaLuz`), onde o piso de presença (D-090) já segura a luz em quem aparece; o efeito some conforme a noite (nublado de madrugada é só madrugada). Por cima da tela ficam só os traços de chuva. Resultado: 0 falha no VT-03.
+- **Alternativa descartada:** forçar sol nas capturas do VT-03 — esconderia o problema do jogador de verdade.

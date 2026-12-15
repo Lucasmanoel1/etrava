@@ -1,12 +1,29 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-12-11
+Última atualização: 2026-12-15
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). **F6+F7 — conteúdo, calendário e integração: na parada** (D-185: os dois marcos juntos; cartões em `docs/expansao/v0.3/F6.md`, F6-01 a F6-06 feitos). Próximo: **F8, polimento e 0.3.0**.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). **F8 — polimento e 0.3.0: na parada de fim de versão** (cartões em `docs/expansao/v0.3/F8.md`). Falta o ok do diretor para a etiqueta `v0.3.0`.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do F8 (polimento e 0.3.0) — fim de versão
+**Feito:**
+- **Fornal escolhível no novo jogo** (`available: true`; o aprendiz vem primeiro na lista).
+- **Clima na tela** (F8-02, agente): o HUD mostra o tempo ("dia 1 de Primeiro · chuva fina · 10:02"); em área de fora, nublado, chuva e fumaça baixam e tingem a luz ambiente (somem de noite; D-189), chuva e chuva fina caem em traços; nada em interior; `detalhesAmbiente` desliga os traços; troca de tempo em 30 min de jogo; comando `clima <id>`.
+- **Remates do F6+F7:** C3 no epílogo de Fornal (`major: true`, 4 desfechos + padrão); Tavo Gerst → Otmar Gerst; meses de Caldris Primeiro … Duodécimo; o comando `origem` limpa os avisos.
+- **Epílogo e carta por origem:** a tela de fim do Cap. I do operário fica sem as ilustrações de Pedra-Mansa e com rodapé próprio; longe de Fornal, ele recebe a **Carta de Fornal** (item próprio, crônica "Chegou uma carta de Fornal."), escrita por Ilka Morn ou, se não, por Hedda Lom (`letterFrom` na origem). O aprendiz não muda.
+- `avancar` do console aplica antes os comandos pedidos (a captura "ir para X e avançar" avança em X).
+- Descrição da origem do operário atualizada (o quarto no Fundo, o turno da caldeiraria).
+- `PLAYTEST.md` da 0.3 (metade aprendiz, metade operário; onde olhar); versão **0.3.0**.
+- Fora do marco, a pedido do diretor: `renderArt` espera memória livre antes de abrir outro Blender e refaz sozinho quem falhou (D-187); Sculta testado e descartado (D-186).
+
+**Testes:** `validateContent` 0 aviso; `:core-sim:test`, `:game-client:test` verdes (teste novo: o operário fora de Fornal recebe a carta de Ilka, sem tela); referência das crônicas intacta; capturas `f8` (6) olhadas, três rodadas de correção (epílogo/carta, faixas da fumaça, ordem das origens; o véu do clima reprovava o VT-03 em 57 medidas e virou luz, D-189).
+
+**Como ver:** `docs/capturas/f8/`; regerar com `gradlew :game-client:captures -Proteiro=f8 -Psaida=build/f8/f8`. No IntelliJ: `gradlew run`, Novo jogo → O operário de Fornal.
+
+**Problemas conhecidos:** retratos de Fornal e do operário vazios até as imagens do diretor (D-183; `gradlew importPortraits`); bench de FPS com chuva não medido à parte (o efeito é ~150 quads por quadro); o epílogo de Fornal não tem ilustração própria.
 
 ## Parada do F6+F7 (conteúdo de Fornal, calendário, integração)
 **Feito (F6-01 a F6-06, agentes em paralelo):**

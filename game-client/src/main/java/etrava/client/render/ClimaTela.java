@@ -22,8 +22,6 @@ public final class ClimaTela implements Disposable {
     public static final int TRANSICAO_MINUTOS = 30;
     private static final Color CHUVA = Color.valueOf("7A808A");      // ardósia
     private static final Color FINA = Color.valueOf("A39A8A");       // pedra clara
-    private static final Color NUBLADO = Color.valueOf("3B4048");    // ardósia escura, fria
-    private static final Color FUMACA = Color.valueOf("8C7E66");     // reboco, cinza-amarelado
 
     private SpriteBatch batch;
     private Texture ponto;
@@ -62,8 +60,29 @@ public final class ClimaTela implements Disposable {
         return (id.equals(hoje) ? w : 0f) + (id.equals(ontem) ? 1f - w : 0f);
     }
 
+    /**
+     * O tempo na luz ambiente da cena de fora: multiplicador RGB (1 = sem mudança). Nublado e chuva baixam e
+     * esfriam a luz; fumaça baixa e amarela. Vai na passada de luz da {@link SceneRenderer}, onde o piso de
+     * presença (D-090) segura a luz em quem aparece: o mundo escurece e as pessoas continuam legíveis (VT-03).
+     * Um véu por cima da tela achatava o contraste de tudo, o jogador junto.
+     */
+    public float[] luz() {
+        float[] m = {1f, 1f, 1f};
+        tom(m, nublado, 0.80f, 0.83f, 0.90f);
+        tom(m, chuva, 0.74f, 0.77f, 0.86f);
+        tom(m, fina, 0.86f, 0.88f, 0.93f);
+        tom(m, fumaca, 0.86f, 0.81f, 0.70f);
+        return m;
+    }
+
+    private static void tom(float[] m, float peso, float r, float g, float b) {
+        m[0] -= peso * (1f - r);
+        m[1] -= peso * (1f - g);
+        m[2] -= peso * (1f - b);
+    }
+
     public void desenhar(float dt, boolean particulas) {
-        if (chuva + fina + nublado + fumaca < 0.01f) return;
+        if (!particulas || chuva + fina < 0.01f) return;   // o tom do tempo vai na luz da cena (luz()), não num véu
         if (batch == null) {
             batch = new SpriteBatch();
             Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
@@ -80,27 +99,6 @@ public final class ClimaTela implements Disposable {
         batch.enableBlending();
         batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         batch.begin();
-        if (nublado > 0.01f) {
-            batch.setColor(NUBLADO.r, NUBLADO.g, NUBLADO.b, 0.34f * nublado);
-            batch.draw(ponto, 0, 0, w, h);
-        }
-        if (chuva > 0.01f || fina > 0.01f) { // o céu de chuva também abaixa a luz
-            batch.setColor(NUBLADO.r, NUBLADO.g, NUBLADO.b, 0.12f * Math.max(chuva, fina));
-            batch.draw(ponto, 0, 0, w, h);
-        }
-        if (fumaca > 0.01f) {
-            batch.setColor(FUMACA.r, FUMACA.g, FUMACA.b, 0.10f * fumaca);
-            batch.draw(ponto, 0, 0, w, h);
-            // gradiente: mais denso perto do chão (embaixo da tela); faixas finas com bordas inteiras e sem
-            // sobreposição (sobrepor dobra o alfa e desenha uma linha a cada faixa)
-            int alto = Math.round(h * 0.6f), faixas = Math.max(1, alto / 4);
-            for (int i = 0; i < faixas; i++) {
-                int y0 = Math.round(i * alto / (float) faixas), y1 = Math.round((i + 1) * alto / (float) faixas);
-                float t = 1f - (i + 0.5f) / faixas;
-                batch.setColor(FUMACA.r, FUMACA.g, FUMACA.b, 0.20f * t * fumaca);
-                batch.draw(ponto, 0, y0, w, y1 - y0);
-            }
-        }
         if (particulas) {
             if (chuva > 0.01f) traços(w, h, 190, 22, 1.5f, 1.6f, CHUVA, 0.85f * chuva, 1.0f);
             if (fina > 0.01f) traços(w, h, 120, 10, 1f, 1.2f, FINA, 0.5f * fina, 7.0f);
