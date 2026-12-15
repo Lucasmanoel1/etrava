@@ -126,7 +126,26 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.estranho` | spritesheet | arte/personagens/estranho.png<br>arte/personagens/estranho.json | Blender (tools/blender/personagens/estranho.yaml) + pixelizador | proprio | ok |
 | `personagem.estudioso` | spritesheet | arte/personagens/estudioso.png<br>arte/personagens/estudioso.json | Blender (tools/blender/personagens/estudioso.yaml) + pixelizador | proprio | ok |
 | `personagem.ferreiro` | spritesheet | arte/personagens/ferreiro.png<br>arte/personagens/ferreiro.json | Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_1` | spritesheet | arte/personagens/fig_fornal_1.png<br>arte/personagens/fig_fornal_1.json | Blender (tools/blender/personagens/fig_fornal_1.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_2` | spritesheet | arte/personagens/fig_fornal_2.png<br>arte/personagens/fig_fornal_2.json | Blender (tools/blender/personagens/fig_fornal_2.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_3` | spritesheet | arte/personagens/fig_fornal_3.png<br>arte/personagens/fig_fornal_3.json | Blender (tools/blender/personagens/fig_fornal_3.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_4` | spritesheet | arte/personagens/fig_fornal_4.png<br>arte/personagens/fig_fornal_4.json | Blender (tools/blender/personagens/fig_fornal_4.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_5` | spritesheet | arte/personagens/fig_fornal_5.png<br>arte/personagens/fig_fornal_5.json | Blender (tools/blender/personagens/fig_fornal_5.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_6` | spritesheet | arte/personagens/fig_fornal_6.png<br>arte/personagens/fig_fornal_6.json | Blender (tools/blender/personagens/fig_fornal_6.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_7` | spritesheet | arte/personagens/fig_fornal_7.png<br>arte/personagens/fig_fornal_7.json | Blender (tools/blender/personagens/fig_fornal_7.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_fornal_8` | spritesheet | arte/personagens/fig_fornal_8.png<br>arte/personagens/fig_fornal_8.json | Blender (tools/blender/personagens/fig_fornal_8.yaml) + pixelizador | proprio | ok |
 | `personagem.firmino` | spritesheet | arte/personagens/firmino.png<br>arte/personagens/firmino.json | Blender (tools/blender/personagens/firmino.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_adal` | spritesheet | arte/personagens/fn_adal.png<br>arte/personagens/fn_adal.json | Blender (tools/blender/personagens/fn_adal.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_ambulante` | spritesheet | arte/personagens/fn_ambulante.png<br>arte/personagens/fn_ambulante.json | Blender (tools/blender/personagens/fn_ambulante.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_colega` | spritesheet | arte/personagens/fn_colega.png<br>arte/personagens/fn_colega.json | Blender (tools/blender/personagens/fn_colega.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_emil` | spritesheet | arte/personagens/fn_emil.png<br>arte/personagens/fn_emil.json | Blender (tools/blender/personagens/fn_emil.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_gerst` | spritesheet | arte/personagens/fn_gerst.png<br>arte/personagens/fn_gerst.json | Blender (tools/blender/personagens/fn_gerst.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_jonas` | spritesheet | arte/personagens/fn_jonas.png<br>arte/personagens/fn_jonas.json | Blender (tools/blender/personagens/fn_jonas.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_lom` | spritesheet | arte/personagens/fn_lom.png<br>arte/personagens/fn_lom.json | Blender (tools/blender/personagens/fn_lom.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_ruhl` | spritesheet | arte/personagens/fn_ruhl.png<br>arte/personagens/fn_ruhl.json | Blender (tools/blender/personagens/fn_ruhl.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_supervisor` | spritesheet | arte/personagens/fn_supervisor.png<br>arte/personagens/fn_supervisor.json | Blender (tools/blender/personagens/fn_supervisor.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_trenk` | spritesheet | arte/personagens/fn_trenk.png<br>arte/personagens/fn_trenk.json | Blender (tools/blender/personagens/fn_trenk.yaml) + pixelizador | proprio | ok |
+| `personagem.fn_varn` | spritesheet | arte/personagens/fn_varn.png<br>arte/personagens/fn_varn.json | Blender (tools/blender/personagens/fn_varn.yaml) + pixelizador | proprio | ok |
 | `personagem.garran` | spritesheet | arte/personagens/garran.png<br>arte/personagens/garran.json | Blender (tools/blender/personagens/garran.yaml) + pixelizador | proprio | ok |
 | `personagem.gil` | spritesheet | arte/personagens/gil.png<br>arte/personagens/gil.json | Blender (tools/blender/personagens/gil.yaml) + pixelizador | proprio | ok |
 | `personagem.guarda_caravana_a` | spritesheet | arte/personagens/guarda_caravana_a.png<br>arte/personagens/guarda_caravana_a.json | Blender (tools/blender/personagens/guarda_caravana_a.yaml) + pixelizador | proprio | ok |
@@ -140,6 +159,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.moleiro` | spritesheet | arte/personagens/moleiro.png<br>arte/personagens/moleiro.json | Blender (tools/blender/personagens/moleiro.yaml) + pixelizador | proprio | ok |
 | `personagem.nalia` | spritesheet | arte/personagens/nalia.png<br>arte/personagens/nalia.json | Blender (tools/blender/personagens/nalia.yaml) + pixelizador | proprio | ok |
 | `personagem.nono` | spritesheet | arte/personagens/nono.png<br>arte/personagens/nono.json | Blender (tools/blender/personagens/nono.yaml) + pixelizador | proprio | ok |
+| `personagem.operario` | spritesheet | arte/personagens/operario.png<br>arte/personagens/operario.json | Blender (tools/blender/personagens/operario.yaml) + pixelizador | proprio | ok |
 | `personagem.pipo` | spritesheet | arte/personagens/pipo.png<br>arte/personagens/pipo.json | Blender (tools/blender/personagens/pipo.yaml) + pixelizador | proprio | ok |
 | `personagem.quirino` | spritesheet | arte/personagens/quirino.png<br>arte/personagens/quirino.json | Blender (tools/blender/personagens/quirino.yaml) + pixelizador | proprio | ok |
 | `personagem.rede_saran` | spritesheet | arte/personagens/rede_saran.png<br>arte/personagens/rede_saran.json | Blender (tools/blender/personagens/rede_saran.yaml) + pixelizador | proprio | ok |
@@ -240,6 +260,31 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.estaca` | sprite | arte/objetos/estaca.png<br>arte/objetos/estaca.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.feno` | sprite | arte/objetos/feno_a.png<br>arte/objetos/feno_b.png<br>arte/objetos/feno_a.json | Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador | proprio | ok |
 | `prop.fibra` | sprite | arte/interiores/estr_fibra_a.png<br>arte/interiores/estr_fibra_b.png<br>arte/interiores/estr_fibra_c.png<br>arte/interiores/estr_fibra_a.json | Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador | proprio | ok |
+| `prop.fn_alto_fundo` | sprite | arte/objetos/fn_alto_fundo.png<br>arte/objetos/fn_alto_fundo_brilho.png<br>arte/objetos/fn_alto_fundo.json | Blender (tools/blender/caldris/objetos/fn_alto_fundo.yaml) + pixelizador | proprio | ok |
+| `prop.fn_balcao_bar` | sprite | arte/objetos/fn_balcao_bar.png<br>arte/objetos/fn_balcao_bar.json | Blender (tools/blender/caldris/objetos/fn_balcao_bar.yaml) + pixelizador | proprio | ok |
+| `prop.fn_banca` | sprite | arte/objetos/fn_banca.png<br>arte/objetos/fn_banca.json | Blender (tools/blender/caldris/objetos/fn_banca.yaml) + pixelizador | proprio | ok |
+| `prop.fn_bancada_ferro` | sprite | arte/objetos/fn_bancada_ferro.png<br>arte/objetos/fn_bancada_ferro.json | Blender (tools/blender/caldris/objetos/fn_bancada_ferro.yaml) + pixelizador | proprio | ok |
+| `prop.fn_banco_comprido` | sprite | arte/objetos/fn_banco_comprido.png<br>arte/objetos/fn_banco_comprido.json | Blender (tools/blender/caldris/objetos/fn_banco_comprido.yaml) + pixelizador | proprio | ok |
+| `prop.fn_bar` | sprite | arte/construcoes/fn_bar_a.png<br>arte/construcoes/fn_bar_b.png<br>arte/construcoes/fn_bar_a_brilho.png<br>arte/construcoes/fn_bar_a.json | Blender (tools/blender/caldris/construcoes/fn_bar.yaml) + pixelizador | proprio | ok |
+| `prop.fn_bau` | sprite | arte/objetos/fn_bau.png<br>arte/objetos/fn_bau.json | Blender (tools/blender/caldris/objetos/fn_bau.yaml) + pixelizador | proprio | ok |
+| `prop.fn_caixa_aluguel` | sprite | arte/objetos/fn_caixa_aluguel.png<br>arte/objetos/fn_caixa_aluguel.json | Blender (tools/blender/caldris/objetos/fn_caixa_aluguel.yaml) + pixelizador | proprio | ok |
+| `prop.fn_caldeira_int` | sprite | arte/objetos/fn_caldeira_int.png<br>arte/objetos/fn_caldeira_int_brilho.png<br>arte/objetos/fn_caldeira_int.json | Blender (tools/blender/caldris/objetos/fn_caldeira_int.yaml) + pixelizador | proprio | ok |
+| `prop.fn_caldeiraria` | sprite | arte/construcoes/fn_caldeiraria_a.png<br>arte/construcoes/fn_caldeiraria_b.png<br>arte/construcoes/fn_caldeiraria_a_brilho.png<br>arte/construcoes/fn_caldeiraria_a.json | Blender (tools/blender/caldris/construcoes/fn_caldeiraria.yaml) + pixelizador | proprio | ok |
+| `prop.fn_cama_ferro` | sprite | arte/objetos/fn_cama_ferro.png<br>arte/objetos/fn_cama_ferro.json | Blender (tools/blender/caldris/objetos/fn_cama_ferro.yaml) + pixelizador | proprio | ok |
+| `prop.fn_cano` | sprite | arte/objetos/fn_cano.png<br>arte/objetos/fn_cano.json | Blender (tools/blender/caldris/objetos/fn_cano.yaml) + pixelizador | proprio | ok |
+| `prop.fn_cartaz` | sprite | arte/objetos/fn_cartaz.png<br>arte/objetos/fn_cartaz.json | Blender (tools/blender/caldris/objetos/fn_cartaz.yaml) + pixelizador | proprio | ok |
+| `prop.fn_casa_assembleia` | sprite | arte/construcoes/fn_casa_assembleia_a.png<br>arte/construcoes/fn_casa_assembleia_a_brilho.png<br>arte/construcoes/fn_casa_assembleia_a.json | Blender (tools/blender/caldris/construcoes/fn_casa_assembleia.yaml) + pixelizador | proprio | ok |
+| `prop.fn_casa_turno` | sprite | arte/construcoes/fn_casa_turno_a.png<br>arte/construcoes/fn_casa_turno_b.png<br>arte/construcoes/fn_casa_turno_a_brilho.png<br>arte/construcoes/fn_casa_turno_a.json | Blender (tools/blender/caldris/construcoes/fn_casa_turno.yaml) + pixelizador | proprio | ok |
+| `prop.fn_cortico` | sprite | arte/construcoes/fn_cortico_a.png<br>arte/construcoes/fn_cortico_b.png<br>arte/construcoes/fn_cortico_a_brilho.png<br>arte/construcoes/fn_cortico_a.json | Blender (tools/blender/caldris/construcoes/fn_cortico.yaml) + pixelizador | proprio | ok |
+| `prop.fn_escada_fundo` | sprite | arte/objetos/fn_escada_fundo.png<br>arte/objetos/fn_escada_fundo_brilho.png<br>arte/objetos/fn_escada_fundo.json | Blender (tools/blender/caldris/objetos/fn_escada_fundo.yaml) + pixelizador | proprio | ok |
+| `prop.fn_escada_meio` | sprite | arte/construcoes/fn_escada_meio.png<br>arte/construcoes/fn_escada_meio.json | Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador | proprio | ok |
+| `prop.fn_mercado` | sprite | arte/objetos/fn_mercado.png<br>arte/objetos/fn_mercado.json | Blender (tools/blender/caldris/objetos/fn_mercado.yaml) + pixelizador | proprio | ok |
+| `prop.fn_mesa_tabua` | sprite | arte/objetos/fn_mesa_tabua.png<br>arte/objetos/fn_mesa_tabua.json | Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador | proprio | ok |
+| `prop.fn_oficinas` | sprite | arte/construcoes/fn_oficinas_a.png<br>arte/construcoes/fn_oficinas_a_brilho.png<br>arte/construcoes/fn_oficinas_a.json | Blender (tools/blender/caldris/construcoes/fn_oficinas.yaml) + pixelizador | proprio | ok |
+| `prop.fn_parapeito` | sprite | arte/objetos/fn_parapeito.png<br>arte/objetos/fn_parapeito.json | Blender (tools/blender/caldris/objetos/fn_parapeito.yaml) + pixelizador | proprio | ok |
+| `prop.fn_poste_gas` | sprite | arte/objetos/fn_poste_gas.png<br>arte/objetos/fn_poste_gas_brilho.png<br>arte/objetos/fn_poste_gas.json | Blender (tools/blender/caldris/objetos/fn_poste_gas.yaml) + pixelizador | proprio | ok |
+| `prop.fn_prensa` | sprite | arte/objetos/fn_prensa.png<br>arte/objetos/fn_prensa.json | Blender (tools/blender/caldris/objetos/fn_prensa.yaml) + pixelizador | proprio | ok |
+| `prop.fn_tribuna` | sprite | arte/objetos/fn_tribuna.png<br>arte/objetos/fn_tribuna.json | Blender (tools/blender/caldris/objetos/fn_tribuna.yaml) + pixelizador | proprio | ok |
 | `prop.forja` | sprite | arte/objetos/forja.png<br>arte/objetos/forja_brilho.png<br>arte/objetos/forja.json | Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador | proprio | ok |
 | `prop.laje_simbolos` | sprite | arte/interiores/estr_laje.png<br>arte/interiores/estr_laje.json | Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador | proprio | ok |
 | `prop.lampiao` | sprite | arte/objetos/lampiao.png<br>arte/objetos/lampiao_brilho.png<br>arte/objetos/lampiao.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
@@ -253,8 +298,10 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.mo` | sprite | arte/moveis/mo.png<br>arte/moveis/mo.json | Blender (tools/blender/interiores/moveis.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto` | sprite | arte/interiores/oficina_canto.png<br>arte/interiores/oficina_canto.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_brasa` | sprite | arte/interiores/brasa_canto.png<br>arte/interiores/brasa_canto.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_canto_caldris` | sprite | arte/interiores/caldris_canto.png<br>arte/interiores/caldris_canto.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_curandeira` | sprite | arte/interiores/curandeira_canto.png<br>arte/interiores/curandeira_canto.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_frente_brasa` | sprite | arte/interiores/brasa_canto_frente.png<br>arte/interiores/brasa_canto_frente.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_canto_frente_caldris` | sprite | arte/interiores/caldris_canto_frente.png<br>arte/interiores/caldris_canto_frente.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_frente_curandeira` | sprite | arte/interiores/curandeira_canto_frente.png<br>arte/interiores/curandeira_canto_frente.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_frente_moinho` | sprite | arte/interiores/moinho_canto_frente.png<br>arte/interiores/moinho_canto_frente.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_frente_oficina` | sprite | arte/interiores/oficina_canto_frente.png<br>arte/interiores/oficina_canto_frente.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
@@ -263,64 +310,75 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.parede_canto_oficina` | sprite | arte/interiores/oficina_canto.png<br>arte/interiores/oficina_canto.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_canto_taverna` | sprite | arte/interiores/taverna_canto.png<br>arte/interiores/taverna_canto.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_x_brasa` | sprite | arte/interiores/brasa_frente_x_a.png<br>arte/interiores/brasa_frente_x_b.png<br>arte/interiores/brasa_frente_x_a.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_frente_x_caldris` | sprite | arte/interiores/caldris_frente_x_a.png<br>arte/interiores/caldris_frente_x_b.png<br>arte/interiores/caldris_frente_x_a.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_x_curandeira` | sprite | arte/interiores/curandeira_frente_x_a.png<br>arte/interiores/curandeira_frente_x_b.png<br>arte/interiores/curandeira_frente_x_a.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_x_moinho` | sprite | arte/interiores/moinho_frente_x_a.png<br>arte/interiores/moinho_frente_x_b.png<br>arte/interiores/moinho_frente_x_a.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_x_oficina` | sprite | arte/interiores/oficina_frente_x_a.png<br>arte/interiores/oficina_frente_x_b.png<br>arte/interiores/oficina_frente_x_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_x_taverna` | sprite | arte/interiores/taverna_frente_x_a.png<br>arte/interiores/taverna_frente_x_b.png<br>arte/interiores/taverna_frente_x_a.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_y_brasa` | sprite | arte/interiores/brasa_frente_y_a.png<br>arte/interiores/brasa_frente_y_b.png<br>arte/interiores/brasa_frente_y_a.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_frente_y_caldris` | sprite | arte/interiores/caldris_frente_y_a.png<br>arte/interiores/caldris_frente_y_b.png<br>arte/interiores/caldris_frente_y_a.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_y_curandeira` | sprite | arte/interiores/curandeira_frente_y_a.png<br>arte/interiores/curandeira_frente_y_b.png<br>arte/interiores/curandeira_frente_y_a.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_y_moinho` | sprite | arte/interiores/moinho_frente_y_a.png<br>arte/interiores/moinho_frente_y_b.png<br>arte/interiores/moinho_frente_y_a.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_y_oficina` | sprite | arte/interiores/oficina_frente_y_a.png<br>arte/interiores/oficina_frente_y_b.png<br>arte/interiores/oficina_frente_y_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_frente_y_taverna` | sprite | arte/interiores/taverna_frente_y_a.png<br>arte/interiores/taverna_frente_y_b.png<br>arte/interiores/taverna_frente_y_a.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_ponta_brasa` | sprite | arte/interiores/brasa_ponta.png<br>arte/interiores/brasa_ponta.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_ponta_caldris` | sprite | arte/interiores/caldris_ponta.png<br>arte/interiores/caldris_ponta.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_ponta_curandeira` | sprite | arte/interiores/curandeira_ponta.png<br>arte/interiores/curandeira_ponta.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_ponta_moinho` | sprite | arte/interiores/moinho_ponta.png<br>arte/interiores/moinho_ponta.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_ponta_oficina` | sprite | arte/interiores/oficina_ponta.png<br>arte/interiores/oficina_ponta.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_ponta_taverna` | sprite | arte/interiores/taverna_ponta.png<br>arte/interiores/taverna_ponta.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela` | sprite | arte/interiores/oficina_x_janela.png<br>arte/interiores/oficina_x_janela.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela_brasa` | sprite | arte/interiores/brasa_x_janela.png<br>arte/interiores/brasa_x_janela.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_x_janela_caldris` | sprite | arte/interiores/caldris_x_janela.png<br>arte/interiores/caldris_x_janela.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela_curandeira` | sprite | arte/interiores/curandeira_x_janela.png<br>arte/interiores/curandeira_x_janela.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela_moinho` | sprite | arte/interiores/moinho_x_janela.png<br>arte/interiores/moinho_x_janela.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela_oficina` | sprite | arte/interiores/oficina_x_janela.png<br>arte/interiores/oficina_x_janela.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_janela_taverna` | sprite | arte/interiores/taverna_x_janela.png<br>arte/interiores/taverna_x_janela.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa` | sprite | arte/interiores/oficina_x_lisa_a.png<br>arte/interiores/oficina_x_lisa_b.png<br>arte/interiores/oficina_x_lisa_c.png<br>arte/interiores/oficina_x_lisa_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa_brasa` | sprite | arte/interiores/brasa_x_lisa_a.png<br>arte/interiores/brasa_x_lisa_b.png<br>arte/interiores/brasa_x_lisa_c.png<br>arte/interiores/brasa_x_lisa_a.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_x_lisa_caldris` | sprite | arte/interiores/caldris_x_lisa_a.png<br>arte/interiores/caldris_x_lisa_b.png<br>arte/interiores/caldris_x_lisa_c.png<br>arte/interiores/caldris_x_lisa_a.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa_curandeira` | sprite | arte/interiores/curandeira_x_lisa_a.png<br>arte/interiores/curandeira_x_lisa_b.png<br>arte/interiores/curandeira_x_lisa_c.png<br>arte/interiores/curandeira_x_lisa_a.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa_moinho` | sprite | arte/interiores/moinho_x_lisa_a.png<br>arte/interiores/moinho_x_lisa_b.png<br>arte/interiores/moinho_x_lisa_c.png<br>arte/interiores/moinho_x_lisa_a.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa_oficina` | sprite | arte/interiores/oficina_x_lisa_a.png<br>arte/interiores/oficina_x_lisa_b.png<br>arte/interiores/oficina_x_lisa_c.png<br>arte/interiores/oficina_x_lisa_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_lisa_taverna` | sprite | arte/interiores/taverna_x_lisa_a.png<br>arte/interiores/taverna_x_lisa_b.png<br>arte/interiores/taverna_x_lisa_c.png<br>arte/interiores/taverna_x_lisa_a.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta` | sprite | arte/interiores/oficina_x_porta.png<br>arte/interiores/oficina_x_porta.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta_brasa` | sprite | arte/interiores/brasa_x_porta.png<br>arte/interiores/brasa_x_porta.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_x_porta_caldris` | sprite | arte/interiores/caldris_x_porta.png<br>arte/interiores/caldris_x_porta.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta_curandeira` | sprite | arte/interiores/curandeira_x_porta.png<br>arte/interiores/curandeira_x_porta.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta_moinho` | sprite | arte/interiores/moinho_x_porta.png<br>arte/interiores/moinho_x_porta.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta_oficina` | sprite | arte/interiores/oficina_x_porta.png<br>arte/interiores/oficina_x_porta.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_porta_taverna` | sprite | arte/interiores/taverna_x_porta.png<br>arte/interiores/taverna_x_porta.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira` | sprite | arte/interiores/oficina_x_prateleira.png<br>arte/interiores/oficina_x_prateleira.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira_brasa` | sprite | arte/interiores/brasa_x_prateleira.png<br>arte/interiores/brasa_x_prateleira.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_x_prateleira_caldris` | sprite | arte/interiores/caldris_x_prateleira.png<br>arte/interiores/caldris_x_prateleira.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira_curandeira` | sprite | arte/interiores/curandeira_x_prateleira.png<br>arte/interiores/curandeira_x_prateleira.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira_moinho` | sprite | arte/interiores/moinho_x_prateleira.png<br>arte/interiores/moinho_x_prateleira.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira_oficina` | sprite | arte/interiores/oficina_x_prateleira.png<br>arte/interiores/oficina_x_prateleira.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_x_prateleira_taverna` | sprite | arte/interiores/taverna_x_prateleira.png<br>arte/interiores/taverna_x_prateleira.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela` | sprite | arte/interiores/oficina_y_janela.png<br>arte/interiores/oficina_y_janela.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela_brasa` | sprite | arte/interiores/brasa_y_janela.png<br>arte/interiores/brasa_y_janela.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_y_janela_caldris` | sprite | arte/interiores/caldris_y_janela.png<br>arte/interiores/caldris_y_janela.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela_curandeira` | sprite | arte/interiores/curandeira_y_janela.png<br>arte/interiores/curandeira_y_janela.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela_moinho` | sprite | arte/interiores/moinho_y_janela.png<br>arte/interiores/moinho_y_janela.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela_oficina` | sprite | arte/interiores/oficina_y_janela.png<br>arte/interiores/oficina_y_janela.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_janela_taverna` | sprite | arte/interiores/taverna_y_janela.png<br>arte/interiores/taverna_y_janela.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa` | sprite | arte/interiores/oficina_y_lisa_a.png<br>arte/interiores/oficina_y_lisa_b.png<br>arte/interiores/oficina_y_lisa_c.png<br>arte/interiores/oficina_y_lisa_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa_brasa` | sprite | arte/interiores/brasa_y_lisa_a.png<br>arte/interiores/brasa_y_lisa_b.png<br>arte/interiores/brasa_y_lisa_c.png<br>arte/interiores/brasa_y_lisa_a.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_y_lisa_caldris` | sprite | arte/interiores/caldris_y_lisa_a.png<br>arte/interiores/caldris_y_lisa_b.png<br>arte/interiores/caldris_y_lisa_c.png<br>arte/interiores/caldris_y_lisa_a.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa_curandeira` | sprite | arte/interiores/curandeira_y_lisa_a.png<br>arte/interiores/curandeira_y_lisa_b.png<br>arte/interiores/curandeira_y_lisa_c.png<br>arte/interiores/curandeira_y_lisa_a.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa_moinho` | sprite | arte/interiores/moinho_y_lisa_a.png<br>arte/interiores/moinho_y_lisa_b.png<br>arte/interiores/moinho_y_lisa_c.png<br>arte/interiores/moinho_y_lisa_a.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa_oficina` | sprite | arte/interiores/oficina_y_lisa_a.png<br>arte/interiores/oficina_y_lisa_b.png<br>arte/interiores/oficina_y_lisa_c.png<br>arte/interiores/oficina_y_lisa_a.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_lisa_taverna` | sprite | arte/interiores/taverna_y_lisa_a.png<br>arte/interiores/taverna_y_lisa_b.png<br>arte/interiores/taverna_y_lisa_c.png<br>arte/interiores/taverna_y_lisa_a.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta` | sprite | arte/interiores/oficina_y_porta.png<br>arte/interiores/oficina_y_porta.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta_brasa` | sprite | arte/interiores/brasa_y_porta.png<br>arte/interiores/brasa_y_porta.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_y_porta_caldris` | sprite | arte/interiores/caldris_y_porta.png<br>arte/interiores/caldris_y_porta.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta_curandeira` | sprite | arte/interiores/curandeira_y_porta.png<br>arte/interiores/curandeira_y_porta.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta_moinho` | sprite | arte/interiores/moinho_y_porta.png<br>arte/interiores/moinho_y_porta.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta_oficina` | sprite | arte/interiores/oficina_y_porta.png<br>arte/interiores/oficina_y_porta.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_porta_taverna` | sprite | arte/interiores/taverna_y_porta.png<br>arte/interiores/taverna_y_porta.json | Blender (tools/blender/interiores/paredes_taverna.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_prateleira` | sprite | arte/interiores/oficina_y_prateleira.png<br>arte/interiores/oficina_y_prateleira.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_prateleira_brasa` | sprite | arte/interiores/brasa_y_prateleira.png<br>arte/interiores/brasa_y_prateleira.json | Blender (tools/blender/interiores/paredes_brasa.yaml) + pixelizador | proprio | ok |
+| `prop.parede_y_prateleira_caldris` | sprite | arte/interiores/caldris_y_prateleira.png<br>arte/interiores/caldris_y_prateleira.json | Blender (tools/blender/interiores/paredes_caldris.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_prateleira_curandeira` | sprite | arte/interiores/curandeira_y_prateleira.png<br>arte/interiores/curandeira_y_prateleira.json | Blender (tools/blender/interiores/paredes_curandeira.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_prateleira_moinho` | sprite | arte/interiores/moinho_y_prateleira.png<br>arte/interiores/moinho_y_prateleira.json | Blender (tools/blender/interiores/paredes_moinho.yaml) + pixelizador | proprio | ok |
 | `prop.parede_y_prateleira_oficina` | sprite | arte/interiores/oficina_y_prateleira.png<br>arte/interiores/oficina_y_prateleira.json | Blender (tools/blender/interiores/paredes_oficina.yaml) + pixelizador | proprio | ok |
@@ -336,7 +394,9 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `tile.agua_rasa` | tile | arte/chao/agua_rasa.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.escoria` | tile | arte/chao/escoria.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.grama` | tile | arte/chao/grama.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
+| `tile.laje_caldris` | tile | arte/chao/laje_caldris.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.lajota` | tile | arte/chao/lajota.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
+| `tile.paralelepipedo` | tile | arte/chao/paralelepipedo.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.pedra` | tile | arte/chao/pedra.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.pedra.estrutura` | tile | arte/interiores/estr_chao.png | Blender (tools/blender/interiores/estrutura_chao.yaml) + pixelizador | proprio | ok |
 | `tile.piso_lajota` | tile | arte/chao/piso_lajota.png | Blender (tools/blender/interiores/pisos.yaml) + pixelizador | proprio | ok |
@@ -385,6 +445,9 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `sfx.fenomeno.eco` | sound | audio/efeitos/eco.ogg | Gerado por código (tools: GenerateAudio) — áudio provisório | proprio | ok |
 | `sfx.derrota` | sound | audio/efeitos/derrota.ogg | Gerado por código (tools: GenerateAudio) — áudio provisório | proprio | ok |
 | `sfx.combate.vulto` | sound | audio/livre/efeitos/combate_vulto_1.ogg<br>audio/livre/efeitos/combate_vulto_2.ogg<br>audio/livre/efeitos/combate_vulto_3.ogg<br>audio/livre/efeitos/combate_vulto_4.ogg<br>audio/livre/efeitos/combate_vulto_5.ogg | artisticdude (opengameart.org/content/rpg-sound-pack, CC0). Recortado e nivelado | CC0 | ok |
+| `musica.fornal` | music | audio/livre/musica/industrial_revolution.ogg<br>audio/livre/musica/long_note_four.ogg<br>audio/livre/musica/dark_walk.ogg | Kevin MacLeod (incompetech.com): 'Industrial Revolution', 'Long Note Four', 'Dark Walk'. Convertido para OGG e nivelado | CC-BY-4.0 | ok |
+| `amb.fornal_rua` | music | audio/livre/ambiente/fornal_rua.ogg | Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); stephan (PDSounds) (commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg, Domínio público); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0); Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço | CC0 | ok |
+| `amb.fabrica` | music | audio/livre/ambiente/fabrica.ogg | Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); PagDev (opengameart.org/content/fireplace-sound-loop, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Montado em laço | CC0 | ok |
 | `prop.vazio` | sprite | props/vazio.png | Imagem transparente de 1×1 | proprio | ok |
 | `fonte.texto` | font | fontes/Alegreya.ttf | Alegreya — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |
 | `fonte.titulo` | font | fontes/AlegreyaSC-Bold.ttf | Alegreya SC — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |
@@ -411,6 +474,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `retrato.estudioso` | portrait | retratos/estudioso.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.ferreiro` | portrait | retratos/ferreiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.firmino` | portrait | retratos/firmino.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.fn_supervisor` | portrait | retratos/fn_supervisor.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
 | `retrato.garran` | portrait | retratos/garran.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.gil` | portrait | retratos/gil.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.guarda_caravana_a` | portrait | retratos/guarda_caravana_a.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
@@ -423,6 +487,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `retrato.moleiro` | portrait | retratos/moleiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.nalia` | portrait | retratos/nalia.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.nono` | portrait | retratos/nono.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.operario` | portrait | retratos/operario.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
 | `retrato.pipo` | portrait | retratos/pipo.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.quirino` | portrait | retratos/quirino.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.rede_saran` | portrait | retratos/rede_saran.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
@@ -436,6 +501,16 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `retrato.vessa` | portrait | retratos/vessa.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.viajante` | portrait | retratos/viajante.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.vicente` | portrait | retratos/vicente.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.fn_colega` | portrait | retratos/fn_colega.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_gerst` | portrait | retratos/fn_gerst.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_jonas` | portrait | retratos/fn_jonas.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_emil` | portrait | retratos/fn_emil.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_trenk` | portrait | retratos/fn_trenk.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_adal` | portrait | retratos/fn_adal.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_lom` | portrait | retratos/fn_lom.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_ruhl` | portrait | retratos/fn_ruhl.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_ambulante` | portrait | retratos/fn_ambulante.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
+| `retrato.fn_varn` | portrait | retratos/fn_varn.png | Vazio: aguardando a imagem do diretor (D-183) | proprio | ok |
 | `ui.painel_madeira` | ui | ui/painel_madeira.png | gerado por código (GenerateUi) | proprio | ok |
 | `ui.pergaminho` | ui | ui/pergaminho.png | gerado por código (GenerateUi) | proprio | ok |
 | `ui.pergaminho_escuro` | ui | ui/pergaminho_escuro.png | gerado por código (GenerateUi) | proprio | ok |
@@ -487,3 +562,21 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `ui.cursor_pegar` | ui | ui/cursor_pegar.png | gerado por código (GenerateUi) | proprio | ok |
 | `ui.cursor_atacar` | ui | ui/cursor_atacar.png | gerado por código (GenerateUi) | proprio | ok |
 | `ui.cursor_esperar` | ui | ui/cursor_esperar.png | gerado por código (GenerateUi) | proprio | ok |
+| `ui.placa` | ui | ui/peles/ferrugem/placa.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.medalhao` | ui | ui/peles/ferrugem/medalhao.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.frasco_vida` | ui | ui/peles/ferrugem/frasco_vida.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.frasco_folego` | ui | ui/peles/ferrugem/frasco_folego.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.frasco_vazio` | ui | ui/peles/ferrugem/frasco_vazio.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.encaixe_acao` | ui | ui/peles/ferrugem/encaixe_acao.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.encaixe_peq` | ui | ui/peles/ferrugem/encaixe_peq.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.tecla` | ui | ui/peles/ferrugem/tecla.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.tecla_larga` | ui | ui/peles/ferrugem/tecla_larga.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.losango` | ui | ui/peles/ferrugem/losango.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.suporte` | ui | ui/peles/ferrugem/suporte.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.logo` | ui | ui/peles/ferrugem/logo.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.divisoria_ornada` | ui | ui/peles/ferrugem/divisoria_ornada.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.ic_golpe` | ui | ui/peles/ferrugem/ic_golpe.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.ic_pesado` | ui | ui/peles/ferrugem/ic_pesado.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.ic_empurrao` | ui | ui/peles/ferrugem/ic_empurrao.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.ic_esquiva` | ui | ui/peles/ferrugem/ic_esquiva.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
+| `ui.ic_render` | ui | ui/peles/ferrugem/ic_render.png | kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem | proprio | ok |
