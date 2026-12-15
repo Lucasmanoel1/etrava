@@ -80,10 +80,10 @@ class OrigemTest {
         assertTrue(aprendiz.present());
     }
 
-    /** F1-04: o operário de Fornal começa na oficina provisória, em fichas, e o aprendiz fica em Pedra-Mansa. */
+    /** F1-04/F5: o operário de Fornal começa no quarto do cortiço, em fichas, e o aprendiz fica em Pedra-Mansa. */
     @Test
     void operarioDeFornalComecaEmFornalComFichas() {
-        assertFalse(real.origins().get("fornal").disponivel());
+        assertTrue(real.origins().get("fornal").disponivel());   // F8: aberta na 0.3.0
         Simulation sim = Simulation.newGame(real, 4, null, Simulation.PACE_NORMAL, "fornal");
         World w = sim.stateWorld();
         assertEquals("fornal", w.origin);

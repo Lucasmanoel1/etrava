@@ -1,4 +1,4 @@
-# Origem II — O operário de Fornal (F1-04). Sprite próprio (F2-05); só --debug começa aqui.
+# Origem II — O operário de Fornal (F1-04). Sprite próprio (F2-05); escolhível no novo jogo desde a 0.3.0 (F8).
 id: fornal
 name: O operário de Fornal
 description: "Você trabalha numa oficina que conserta as máquinas das fábricas de Fornal, uma cidade barulhenta que se empilha em níveis. Aprendeu a ouvir uma engrenagem antes de ela falhar, e há uma que anda falhando."
@@ -7,7 +7,7 @@ sprite: personagem.operario
 portrait: retrato.operario
 chapter: cap1_fornal
 comarca: fornal
-available: false
+available: true    # F8: aberta na tela de novo jogo (D-175 a fechava até ter conteúdo)
 money: 4
 items:
   - {item: pao, qty: 1}
