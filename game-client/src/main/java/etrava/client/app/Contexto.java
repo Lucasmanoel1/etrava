@@ -26,6 +26,11 @@ public final class Contexto {
     public ContentDb content;
     public Simulation sim;
     public SceneRenderer scene;
+    /** F8-02: o clima na tela e o tempo forçado pelo console (comando {@code clima}); null = o sorteio do motor. */
+    public etrava.client.render.ClimaTela clima = new etrava.client.render.ClimaTela();
+    public String climaForcado;
+    /** F8-02: a área atual é de fora (a mesma regra do ciclo dia/noite). */
+    public boolean areaDeFora = true;
     public CameraRig camera;
     public MassaVt08 massa;
     public DebugConsole console;

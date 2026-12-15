@@ -328,6 +328,13 @@ public final class ComandosDeConsole {
                         m.buys(), m.restockDays(), m.when(), m.supply(), new etrava.sim.content.MerchantDef.Exchange("cobre", "ficha", 3)));
                 return p[1] + " agora troca cobre por ficha (3 para 1)";
             }
+            case "clima": { // F8-02: força o tempo de hoje, só visual (capturas); sem argumento volta ao sorteio
+                java.util.Set<String> validos = java.util.Set.of("sol", "nublado", "chuva", "fumaca", "chuva_fina");
+                if (p.length < 2) { ctx.climaForcado = null; return "clima: o sorteio do motor"; }
+                if (!validos.contains(p[1])) return "climas: sol, nublado, chuva, fumaca, chuva_fina";
+                ctx.climaForcado = p[1];
+                return "clima forçado: " + p[1];
+            }
             case "origem": { // novo jogo nessa origem (depuração, F1-05)
                 if (p.length < 2 || !ctx.content.origins().containsKey(p[1]))
                     return "origens: " + String.join(", ", ctx.content.origins().keySet());
