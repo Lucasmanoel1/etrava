@@ -251,7 +251,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | Cartão | O quê | Estado | Agente | Nota |
 |---|---|---|---|---|
 | U-plano | Plano da fase | feito | orquestrador | `fase-u/PLANO.md`; parada para aprovação |
-| U0 | Prancha de direção, 2 variantes (portão visual) | a fazer | orquestrador + etrava-arte | menu, HUD em luta, conversa |
+| U0 | Prancha de direção (portão visual) | feito | orquestrador | D-191: pele por região; `capturas/u0/`; peças do Blender em 25 s; maquete, não o jogo |
 | U1 | Kit de peças e `Tema` | a fazer | etrava-arte + etrava-codigo | |
 | U2 | Menu, novo jogo, carregar, opções, pausa | a fazer | etrava-codigo | |
 | U3 | HUD e combate | a fazer | etrava-codigo | |

@@ -1,0 +1,10 @@
+# Fase U — U0: fundos limpos (sem HUD) para as pranchas de direção da interface.
+#   gradlew :game-client:captures -Proteiro=u0 -Psaida=build/u0/u0
+# "hud" alterna e o estado passa de uma cena para a outra: só a primeira desliga.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 150}
+
+cenas:
+  - {nome: luta_ferrugem, area: estrada, cmds: ["hud", "hora 17.5", "dar machadinha", "equipar machadinha", "saude 30", "encontro lobos_estrada", "puxar", "zoom 2"]}
+  - {nome: taverna, area: taverna, cmds: ["hora 12", "zoom 2"]}
+  - {nome: rua_caldris, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "clima nublado", "zoom 2"]}
+  - {nome: bar_fornal, area: vila, cmds: ["origem fornal", "area fornal_bar chegada", "hora 20", "zoom 2"]}
