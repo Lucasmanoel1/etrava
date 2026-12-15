@@ -74,8 +74,15 @@ def salvar(saida, nome):
 
 def painel(pele, d):
     cena(320, 200)
-    marco(320, 200, 6, mats(pele, "pn"), canto=13)
+    marco(320, 200, 9, mats(pele, "pn"), canto=18)
     salvar(d, "painel")
+
+
+def fundo(pele, d):
+    """Folha só do fundo (couro / feltro): o miolo dos painéis é um ladrilho sem emenda tirado daqui."""
+    cena(160, 160)
+    caixa(0, 0, 0, 170, 170, 1, mats(pele, "fu")[2])
+    salvar(d, "fundo")
 
 
 def placa(pele, d):
@@ -299,6 +306,7 @@ def main():
         os.makedirs(d, exist_ok=True)
         p = PELES[pele]
         painel(pele, d)
+        fundo(pele, d)
         placa(pele, d)
         pergaminho(pele, d)
         poco(pele, d)

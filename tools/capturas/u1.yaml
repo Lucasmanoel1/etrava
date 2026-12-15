@@ -1,0 +1,20 @@
+# U1 — telas com as peles (720p). gradlew :game-client:captures -Proteiro=u1 -Psaida=build/u1/u1
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 150}
+
+cenas:
+  - {nome: conversa, tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira"]}
+  - {nome: comercio, tela: comercio, area: taverna, cmds: ["hora 12", "dinheiro 60", "dar faca", "dar pao 2", "comercio taverna"]}
+  - {nome: mochila, tela: mochila, area: vila, cmds: ["hora 10", "dar pao 2", "dar faca", "dar camisa_linho", "dar papeis_avel", "equipar faca", "mochila"]}
+  - {nome: ficha, tela: ficha, area: vila, cmds: ["hora 10", "ficha"]}
+  - {nome: caderno, tela: caderno, area: vila, cmds: ["hora 10", "caderno 0"]}
+  - {nome: mapa, tela: mapa, area: vila, cmds: ["hora 10", "mapa"]}
+  - {nome: conteiner, tela: conteiner, area: taverna, cmds: ["hora 12", "conteiner barris_taverna"]}
+  - {nome: pausa, tela: pausa, area: vila, cmds: ["hora 10", "pausa"]}
+  - {nome: opcoes, tela: opcoes, area: vila, cmds: ["hora 10", "opcoes"]}
+  - {nome: menu, tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: novo, tela: novo, area: vila, cmds: ["novo"]}
+  - {nome: epilogo, tela: epilogo, area: vila, cmds: ["hora 10", "epilogo"]}
+  - {nome: documento, tela: documento, area: vila, cmds: ["hora 10", "documento papeis_avel"]}
+  - {nome: hud_caldris, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "zoom 1"]}
+  - {nome: mochila_caldris, tela: mochila, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "dar pao 2", "mochila"]}
+  - {nome: conversa_caldris, tela: conversa, area: vila, cmds: ["origem fornal", "area fornal_bar chegada", "hora 20", "conversa fn_lom"]}

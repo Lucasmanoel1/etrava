@@ -16,6 +16,7 @@ peles:
       ui.caixa: {}
       ui.caixa_marcada: {}
       ui.couro: {split: [6, 6, 6, 6], pad: [8, 8, 8, 8]}
+      ui.couro_miolo: {}
       ui.deslizante_pino: {}
       ui.deslizante_trilho: {split: [3, 3, 0, 0], pad: [0, 0, 0, 0]}
       ui.divisoria: {split: [6, 6, 0, 0], pad: [0, 0, 0, 0]}
@@ -44,9 +45,12 @@ peles:
       ui.moldura_icone: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
       ui.moldura_icone_sel: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
       ui.moldura_retrato: {split: [10, 10, 10, 10], pad: [8, 8, 8, 8]}
-      ui.painel_madeira: {split: [16, 16, 16, 16], pad: [18, 18, 18, 18]}
+      ui.painel_madeira: {split: [20, 20, 20, 20], pad: [18, 18, 18, 18]}
+      ui.painel_madeira_miolo: {}
       ui.pergaminho: {split: [6, 6, 6, 6], pad: [10, 10, 10, 10]}
       ui.pergaminho_escuro: {split: [4, 4, 4, 4], pad: [5, 5, 5, 5]}
+      ui.pergaminho_escuro_miolo: {}
+      ui.pergaminho_miolo: {}
       ui.placa: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
       ui.rolagem_pegador: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
       ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
@@ -55,8 +59,8 @@ peles:
       ui.tecla_larga: {}
     cores:
       tinta: "E8DCC4"
-      tinta_suave: "B0A28A"
-      ferrugem: "E2965C"
+      tinta_suave: "CEC0A6"
+      ferrugem: "F2B486"
       tinta_clara: "EEE6D2"
       desativado: "807462"
       tinta_papel: "241C18"
@@ -77,6 +81,7 @@ peles:
       ui.caixa: {}
       ui.caixa_marcada: {}
       ui.couro: {split: [6, 6, 6, 6], pad: [8, 8, 8, 8]}
+      ui.couro_miolo: {}
       ui.deslizante_pino: {}
       ui.deslizante_trilho: {split: [3, 3, 0, 0], pad: [0, 0, 0, 0]}
       ui.divisoria: {split: [6, 6, 0, 0], pad: [0, 0, 0, 0]}
@@ -105,9 +110,12 @@ peles:
       ui.moldura_icone: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
       ui.moldura_icone_sel: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
       ui.moldura_retrato: {split: [10, 10, 10, 10], pad: [8, 8, 8, 8]}
-      ui.painel_madeira: {split: [16, 16, 16, 16], pad: [18, 18, 18, 18]}
+      ui.painel_madeira: {split: [20, 20, 20, 20], pad: [18, 18, 18, 18]}
+      ui.painel_madeira_miolo: {}
       ui.pergaminho: {split: [6, 6, 6, 6], pad: [10, 10, 10, 10]}
       ui.pergaminho_escuro: {split: [4, 4, 4, 4], pad: [5, 5, 5, 5]}
+      ui.pergaminho_escuro_miolo: {}
+      ui.pergaminho_miolo: {}
       ui.placa: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
       ui.rolagem_pegador: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
       ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
@@ -116,7 +124,7 @@ peles:
       ui.tecla_larga: {}
     cores:
       tinta: "EADFC6"
-      tinta_suave: "B4A88E"
+      tinta_suave: "C6BAA0"
       ferrugem: "E6C478"
       tinta_clara: "EEE6D2"
       desativado: "807866"

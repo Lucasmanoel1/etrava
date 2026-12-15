@@ -28,17 +28,17 @@ BANDA = 16  # comprimento mínimo da faixa que estica, no arquivo final
 PELES = {
     "ferrugem": dict(
         brasa=(255, 120, 40), vida=((236, 112, 98), (178, 30, 34), (96, 12, 22)), folego=((255, 226, 140), (226, 150, 46), (140, 84, 24)),
-        cores=dict(tinta="E8DCC4", tinta_suave="B0A28A", ferrugem="E2965C", tinta_clara="EEE6D2", desativado="807462",
+        cores=dict(tinta="E8DCC4", tinta_suave="CEC0A6", ferrugem="F2B486", tinta_clara="EEE6D2", desativado="807462",
                    tinta_papel="241C18", tinta_papel_suave="5A4636", ferrugem_papel="6E2C22", brasa="FF7828")),
     "caldris": dict(
         brasa=(255, 178, 80), vida=((236, 112, 98), (178, 30, 34), (96, 12, 22)), folego=((255, 226, 140), (226, 150, 46), (140, 84, 24)),
-        cores=dict(tinta="EADFC6", tinta_suave="B4A88E", ferrugem="E6C478", tinta_clara="EEE6D2", desativado="807866",
+        cores=dict(tinta="EADFC6", tinta_suave="C6BAA0", ferrugem="E6C478", tinta_clara="EEE6D2", desativado="807866",
                    tinta_papel="241C18", tinta_papel_suave="5A4636", ferrugem_papel="6E2C22", brasa="FFB250")),
 }
 
 # render -> (cores da paleta, split) das peças que são 9-patch e passam pela regularização
 SPLIT = {
-    "painel": (40, (16, 16, 16, 16)), "placa": (28, (6, 6, 6, 6)), "pergaminho": (28, (6, 6, 6, 6)),
+    "painel": (40, (20, 20, 20, 20)), "placa": (28, (6, 6, 6, 6)), "pergaminho": (28, (6, 6, 6, 6)),
     "poco": (20, (4, 4, 4, 4)), "aba": (24, (5, 5, 5, 5)), "encaixe": (24, (5, 5, 5, 5)),
     "retrato": (24, (10, 10, 10, 10)), "calha": (20, (4, 4, 4, 4)), "trilho_v": (14, (0, 0, 5, 5)),
     "pegador_v": (16, (0, 0, 5, 5)), "trilho_h": (12, (3, 3, 0, 0)), "caixa": (14, (4, 4, 4, 4)),
@@ -62,7 +62,7 @@ PAD = {
     "deslizante_trilho": (0, 0, 0, 0), "placa": (8, 8, 4, 5),
 }
 SPLIT_ID = {  # split por ID quando difere do da peça de origem
-    "pergaminho_escuro": (4, 4, 4, 4), "couro": (6, 6, 6, 6), "painel_madeira": (16, 16, 16, 16),
+    "pergaminho_escuro": (4, 4, 4, 4), "couro": (6, 6, 6, 6), "painel_madeira": (20, 20, 20, 20),
     "foco": (3, 3, 3, 3), "barra_vida": (2, 2, 2, 2), "barra_folego": (2, 2, 2, 2), "caixa": None, "caixa_marcada": None,
     "divisoria_v": (0, 0, 6, 6),
 }
@@ -194,6 +194,22 @@ def nove(im, split, w, h):
 
 # ------------------------------------------------------------------ montagem de uma pele
 
+MIOLO = {"painel_madeira": 0.78, "pergaminho": 0.8, "pergaminho_escuro": 0.5, "couro": 0.76}  # ID -> brilho do couro
+
+
+def ladrilho(pele, fator, n=48):
+    """Ladrilho sem emenda do fundo: o recorte misturado com ele mesmo deslocado meio ladrilho nas bordas."""
+    f = arr(pix(pele, "fundo", 32)).astype(np.float64)
+    t = f[24:24 + n, 24:24 + n, :3]
+    s = np.roll(np.roll(t, n // 2, 0), n // 2, 1)
+    y, x = np.mgrid[0:n, 0:n]
+    w = np.minimum(np.minimum(x, n - 1 - x), np.minimum(y, n - 1 - y)) / (n / 2)
+    w = np.clip(w * 1.8, 0, 1)[..., None]
+    rgb = np.clip((t * w + s * (1 - w)) * fator, 0, 255)
+    out = np.concatenate([rgb, np.full((n, n, 1), 255.0)], axis=2)
+    return img(out)
+
+
 def montar(pele):
     cfg = PELES[pele]
     brasa = cfg["brasa"]
@@ -211,7 +227,7 @@ def montar(pele):
     def p9(nome_id, a, split):
         pecas[nome_id] = (img(a), split, PAD.get(nome_id, (0, 0, 0, 0)))
 
-    p9("painel_madeira", base["painel"], (16, 16, 16, 16))
+    p9("painel_madeira", base["painel"], (20, 20, 20, 20))
     p9("pergaminho", base["pergaminho"], (6, 6, 6, 6))
     p9("pergaminho_escuro", base["poco"], (4, 4, 4, 4))
     p9("couro", base["placa"], (6, 6, 6, 6))
@@ -289,9 +305,23 @@ def montar(pele):
             lum = sil[..., :3].astype(np.float64)
             clara = np.clip(lum * 0.35 + np.array([236, 224, 198]) * 0.65, 0, 255)
             sil[..., :3] = clara.astype(np.uint8)
-            sil[..., 3] = (sil[..., 3] * 0.42).astype(np.uint8)
+            sil[..., 3] = (sil[..., 3] * 0.72).astype(np.uint8)
             base_img.alpha_composite(img(sil))
         pecas["encaixe_" + s] = (base_img, None, None)
+    # moldura de ícone vai POR CIMA do conteúdo (TelaMochila): só o aro, miolo vazado
+    for nome_id in ("moldura_icone", "moldura_icone_sel"):
+        im, sp, pad = pecas[nome_id]
+        a = arr(im)
+        e, d, c, b = sp
+        a[c:a.shape[0] - b, e:a.shape[1] - d, 3] = 0
+        pecas[nome_id] = (img(a), sp, pad)
+    for nome_id, fator in MIOLO.items():
+        im, sp, pad = pecas[nome_id]
+        a = arr(im)
+        e, d, c, b = sp
+        a[c:a.shape[0] - b, e:a.shape[1] - d, 3] = 0  # o Tema desenha o ladrilho por baixo
+        pecas[nome_id] = (img(a), sp, pad)
+        pecas[nome_id + "_miolo"] = (ladrilho(pele, fator), None, None)
     return pecas
 
 

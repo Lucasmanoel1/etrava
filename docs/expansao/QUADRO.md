@@ -252,9 +252,9 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 |---|---|---|---|---|
 | U-plano | Plano da fase | feito | orquestrador | `fase-u/PLANO.md`; parada para aprovação |
 | U0 | Prancha de direção (portão visual) | feito | orquestrador | D-191: pele por região; `capturas/u0/`; peças do Blender em 25 s; maquete, não o jogo |
-| U1-01 | Kit de peças pelo Blender, duas peles | em curso | etrava-arte | `fase-u/U1.md` |
-| U1-02 | Tema com peles, tinta de papel, troca por região | em curso | etrava-codigo | |
-| U1-03 | Junção, capturas, contraste | a fazer | orquestrador | |
+| U1-01 | Kit de peças pelo Blender, duas peles | feito | etrava-arte | `gradlew :tools:uiKit`; isenção do VT-04 para `ui/peles` |
+| U1-02 | Tema com peles, tinta de papel, troca por região | feito | etrava-codigo | comando `pele` |
+| U1-03 | Junção, capturas, contraste | feito | orquestrador | D-192: moldura grossa, couro em ladrilho, moldura de ícone vazada, cores |
 | U2 | Menu, novo jogo, carregar, opções, pausa | a fazer | etrava-codigo | |
 | U3 | HUD e combate | a fazer | etrava-codigo | |
 | U4 | Demais telas, testes, 0.3.5 | a fazer | etrava-codigo | |

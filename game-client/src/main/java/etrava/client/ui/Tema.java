@@ -18,6 +18,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.BaseDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.badlogic.gdx.scenes.scene2d.utils.TiledDrawable;
 import com.badlogic.gdx.utils.Disposable;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -132,6 +133,35 @@ public final class Tema implements Disposable {
         @Override
         public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float width, float height) {
             atual.draw(batch, x, y, width, height);
+        }
+    }
+
+    /** Moldura 9-patch de miolo transparente com um ladrilho desenhado por baixo, só na área do miolo. */
+    private static final class ComMiolo extends BaseDrawable {
+        private final Drawable moldura;
+        private final TiledDrawable ladrilho;
+        private final int[] split;
+
+        ComMiolo(Drawable moldura, TiledDrawable ladrilho, int[] split) {
+            this.moldura = moldura;
+            this.ladrilho = ladrilho;
+            this.split = split;
+            setLeftWidth(moldura.getLeftWidth());
+            setRightWidth(moldura.getRightWidth());
+            setTopHeight(moldura.getTopHeight());
+            setBottomHeight(moldura.getBottomHeight());
+            setMinWidth(moldura.getMinWidth());
+            setMinHeight(moldura.getMinHeight());
+        }
+
+        @Override
+        public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float width, float height) {
+            float w = width - split[0] - split[1], h = height - split[2] - split[3];
+            if (w > 0 && h > 0) {
+                ladrilho.getColor().set(batch.getColor());
+                ladrilho.draw(batch, x + split[0], y + split[3], w, h);
+            }
+            moldura.draw(batch, x, y, width, height);
         }
     }
 
@@ -359,7 +389,16 @@ public final class Tema implements Disposable {
                     Texture t = new Texture(Gdx.files.absolute(arquivo.toString()));
                     t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
                     texturasPele.add(t);
-                    return montarPeca(id, new TextureRegion(t), meta.split(), meta.pad(), null);
+                    Drawable peca = montarPeca(id, new TextureRegion(t), meta.split(), meta.pad(), null);
+                    // U1: miolo de couro/feltro repetido por baixo da moldura (esticar levaria a luz junto)
+                    Path miolo = raiz.resolve("ui/peles/" + peleAtual + "/" + nome + "_miolo.png");
+                    if (meta.split() != null && Files.exists(miolo)) {
+                        Texture tm = new Texture(Gdx.files.absolute(miolo.toString()));
+                        tm.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+                        texturasPele.add(tm);
+                        return new ComMiolo(peca, new TiledDrawable(new TextureRegion(tm)), meta.split());
+                    }
+                    return peca;
                 } catch (RuntimeException ex) {
                     avisarPele(id, "falha ao carregar: " + ex.getMessage());
                 }
