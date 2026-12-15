@@ -1,0 +1,126 @@
+# GERADO por `gradlew :tools:uiKit` (tools/blender/ui/kit.py + kit_pixeliza.py) — não edite à mão.
+# Peles da interface (Fase U). split/pad em px de arte (esq, dir, cima, baixo), como em ui.yaml;
+# peça sem split é imagem simples. Peça que a pele não tem vale a de assets/ui/<nome>.png.
+peles:
+  ferrugem:
+    pecas:
+      ui.aba: {split: [5, 5, 5, 5], pad: [6, 15, 3, 3]}
+      ui.aba_ativa: {split: [5, 5, 5, 5], pad: [6, 15, 3, 3]}
+      ui.barra_folego: {split: [2, 2, 2, 2], pad: [0, 0, 0, 0]}
+      ui.barra_fundo: {split: [4, 4, 4, 4], pad: [3, 3, 3, 3]}
+      ui.barra_vida: {split: [2, 2, 2, 2], pad: [0, 0, 0, 0]}
+      ui.botao: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.botao_desativado: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.botao_press: {split: [6, 6, 6, 6], pad: [8, 8, 5, 4]}
+      ui.botao_sobre: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.caixa: {}
+      ui.caixa_marcada: {}
+      ui.couro: {split: [6, 6, 6, 6], pad: [8, 8, 8, 8]}
+      ui.deslizante_pino: {}
+      ui.deslizante_trilho: {split: [3, 3, 0, 0], pad: [0, 0, 0, 0]}
+      ui.divisoria: {split: [6, 6, 0, 0], pad: [0, 0, 0, 0]}
+      ui.divisoria_ornada: {}
+      ui.divisoria_v: {split: [0, 0, 6, 6], pad: [0, 0, 0, 0]}
+      ui.encaixe: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.encaixe_acao: {}
+      ui.encaixe_acessorio: {}
+      ui.encaixe_cabeca: {}
+      ui.encaixe_corpo: {}
+      ui.encaixe_mao: {}
+      ui.encaixe_mao2: {}
+      ui.encaixe_peq: {}
+      ui.foco: {split: [3, 3, 3, 3], pad: [0, 0, 0, 0]}
+      ui.frasco_folego: {}
+      ui.frasco_vazio: {}
+      ui.frasco_vida: {}
+      ui.ic_empurrao: {}
+      ui.ic_esquiva: {}
+      ui.ic_golpe: {}
+      ui.ic_pesado: {}
+      ui.ic_render: {}
+      ui.logo: {}
+      ui.losango: {}
+      ui.medalhao: {}
+      ui.moldura_icone: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.moldura_icone_sel: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.moldura_retrato: {split: [10, 10, 10, 10], pad: [8, 8, 8, 8]}
+      ui.painel_madeira: {split: [16, 16, 16, 16], pad: [18, 18, 18, 18]}
+      ui.pergaminho: {split: [6, 6, 6, 6], pad: [10, 10, 10, 10]}
+      ui.pergaminho_escuro: {split: [4, 4, 4, 4], pad: [5, 5, 5, 5]}
+      ui.placa: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.rolagem_pegador: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
+      ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
+      ui.suporte: {}
+      ui.tecla: {}
+      ui.tecla_larga: {}
+    cores:
+      tinta: "E8DCC4"
+      tinta_suave: "B0A28A"
+      ferrugem: "E2965C"
+      tinta_clara: "EEE6D2"
+      desativado: "807462"
+      tinta_papel: "241C18"
+      tinta_papel_suave: "5A4636"
+      ferrugem_papel: "6E2C22"
+      brasa: "FF7828"
+  caldris:
+    pecas:
+      ui.aba: {split: [5, 5, 5, 5], pad: [6, 15, 3, 3]}
+      ui.aba_ativa: {split: [5, 5, 5, 5], pad: [6, 15, 3, 3]}
+      ui.barra_folego: {split: [2, 2, 2, 2], pad: [0, 0, 0, 0]}
+      ui.barra_fundo: {split: [4, 4, 4, 4], pad: [3, 3, 3, 3]}
+      ui.barra_vida: {split: [2, 2, 2, 2], pad: [0, 0, 0, 0]}
+      ui.botao: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.botao_desativado: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.botao_press: {split: [6, 6, 6, 6], pad: [8, 8, 5, 4]}
+      ui.botao_sobre: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.caixa: {}
+      ui.caixa_marcada: {}
+      ui.couro: {split: [6, 6, 6, 6], pad: [8, 8, 8, 8]}
+      ui.deslizante_pino: {}
+      ui.deslizante_trilho: {split: [3, 3, 0, 0], pad: [0, 0, 0, 0]}
+      ui.divisoria: {split: [6, 6, 0, 0], pad: [0, 0, 0, 0]}
+      ui.divisoria_ornada: {}
+      ui.divisoria_v: {split: [0, 0, 6, 6], pad: [0, 0, 0, 0]}
+      ui.encaixe: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.encaixe_acao: {}
+      ui.encaixe_acessorio: {}
+      ui.encaixe_cabeca: {}
+      ui.encaixe_corpo: {}
+      ui.encaixe_mao: {}
+      ui.encaixe_mao2: {}
+      ui.encaixe_peq: {}
+      ui.foco: {split: [3, 3, 3, 3], pad: [0, 0, 0, 0]}
+      ui.frasco_folego: {}
+      ui.frasco_vazio: {}
+      ui.frasco_vida: {}
+      ui.ic_empurrao: {}
+      ui.ic_esquiva: {}
+      ui.ic_golpe: {}
+      ui.ic_pesado: {}
+      ui.ic_render: {}
+      ui.logo: {}
+      ui.losango: {}
+      ui.medalhao: {}
+      ui.moldura_icone: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.moldura_icone_sel: {split: [5, 5, 5, 5], pad: [4, 4, 4, 4]}
+      ui.moldura_retrato: {split: [10, 10, 10, 10], pad: [8, 8, 8, 8]}
+      ui.painel_madeira: {split: [16, 16, 16, 16], pad: [18, 18, 18, 18]}
+      ui.pergaminho: {split: [6, 6, 6, 6], pad: [10, 10, 10, 10]}
+      ui.pergaminho_escuro: {split: [4, 4, 4, 4], pad: [5, 5, 5, 5]}
+      ui.placa: {split: [6, 6, 6, 6], pad: [8, 8, 4, 5]}
+      ui.rolagem_pegador: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
+      ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
+      ui.suporte: {}
+      ui.tecla: {}
+      ui.tecla_larga: {}
+    cores:
+      tinta: "EADFC6"
+      tinta_suave: "B4A88E"
+      ferrugem: "E6C478"
+      tinta_clara: "EEE6D2"
+      desativado: "807866"
+      tinta_papel: "241C18"
+      tinta_papel_suave: "5A4636"
+      ferrugem_papel: "6E2C22"
+      brasa: "FFB250"
