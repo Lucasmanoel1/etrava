@@ -1483,3 +1483,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-15
 - **Decisão:** O `gradlew verificar` reprovou no VT-03 com o clima do F8-02: 57 de 176 medidas abaixo do mínimo, e 0 no código de antes do clima. O véu de cor por cima da tela (nublado a 34 %) achatava o contraste de tudo, o jogador junto, e a folga do VT-03 é pequena em toda hora (0,62–0,65 para o mínimo de 0,60). Agora nublado, chuva e fumaça multiplicam a **luz ambiente** da cena de fora (`SceneRenderer.climaLuz`), onde o piso de presença (D-090) já segura a luz em quem aparece; o efeito some conforme a noite (nublado de madrugada é só madrugada). Por cima da tela ficam só os traços de chuva. Resultado: 0 falha no VT-03.
 - **Alternativa descartada:** forçar sol nas capturas do VT-03 — esconderia o problema do jogador de verdade.
+
+## D-190 — 0.3.0 fechada; Fase U (interface) antes da 0.4
+- **Data:** 2026-12-15
+- **Decisão:** O diretor mandou continuar (aprova a parada do F8; etiqueta `v0.3.0` criada) e pôs na frente de tudo a estética das telas, menus e interfaces, e a interface do combate, que hoje é uma frase com as teclas. Nova **Fase U** (`docs/expansao/fase-u/PLANO.md`): direção "ferro, couro e brasa", peças renderizadas no Blender por script com os mesmos IDs do tema (reskin por ID), barra de ação de combate com frascos de vida e fôlego, ícones, teclas e recarga visível. Marcos U0–U4, saída na 0.3.5. O U0 é portão visual: duas variantes em prancha, o diretor escolhe antes da produção.
+- **Alternativa descartada:** retocar o `generateUi` (traço procedural) com cores novas — continua sendo caixa chapada; o pedido é "bonito de verdade".

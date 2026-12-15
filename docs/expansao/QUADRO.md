@@ -246,3 +246,13 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | F6-05 | C3 o traçado | feito | etrava-conteudo | `major: false` até o F8; `days:` nas 11 agendas |
 | F6-06 | Integração (F7) | feito | etrava-conteudo | tocou `Story`, `NarrativeValidator`, `Correio` |
 | junção | referência, contagem, capturas `f6` | feito | orquestrador | só `hash:` nas linhas antigas |
+
+### Fase U — Interface (D-190)
+| Cartão | O quê | Estado | Agente | Nota |
+|---|---|---|---|---|
+| U-plano | Plano da fase | feito | orquestrador | `fase-u/PLANO.md`; parada para aprovação |
+| U0 | Prancha de direção, 2 variantes (portão visual) | a fazer | orquestrador + etrava-arte | menu, HUD em luta, conversa |
+| U1 | Kit de peças e `Tema` | a fazer | etrava-arte + etrava-codigo | |
+| U2 | Menu, novo jogo, carregar, opções, pausa | a fazer | etrava-codigo | |
+| U3 | HUD e combate | a fazer | etrava-codigo | |
+| U4 | Demais telas, testes, 0.3.5 | a fazer | etrava-codigo | |
