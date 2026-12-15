@@ -1,5 +1,7 @@
 # Fase U — Interface (entre a 0.3.0 e a 0.4)
 
+> **2026-12-15: o U1 foi reprovado no olho. Leia `REVISAO-U1.md` (diagnóstico e plano novo) antes deste arquivo.**
+
 Pedido do diretor (2026-12-15): "a estética da tela/menu, interfaces no geral, tô achando muito feio. E esse sistema de batalha também, só uma frase escrita dizendo as teclas para batalhar tá feio. Faça algo bonito de verdade." Entra **antes** de tudo o que vinha depois (0.4, Fase S). Versão de saída: **0.3.5**.
 
 ## 1. O que está feio hoje (olhado nas capturas `v7/telas`, `v8`, `f8`)
