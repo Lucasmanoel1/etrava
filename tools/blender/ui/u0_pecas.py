@@ -30,7 +30,7 @@ PELES = {
         "metal": (0.32, 0.2, 0.07), "metal_rug": 0.38, "metal_var": (0.06, 0.08, 0.05),  # latão com azinhavre
         "rebite": (0.4, 0.17, 0.08),  # cobre
         "fundo": (0.02, 0.03, 0.028), "fundo_rug": 0.95,  # feltro de fuligem
-        "vida": (0.3, 0.01, 0.015), "folego": (0.5, 0.38, 0.08),
+        "vida": (0.3, 0.01, 0.015), "folego": (0.6, 0.3, 0.03),
         "brasa": (1.0, 0.55, 0.18),
     },
 }
@@ -262,6 +262,17 @@ def peca_fundo(pele, saida):
     render(os.path.join(saida, "fundo.png"))
 
 
+def peca_suporte(pele, saida):
+    """Barra de ferro curta onde os dois frascos se apoiam fora de luta."""
+    limpar(); preparar_cena(64, 14)
+    m, r, f = mats_da(pele, "su")
+    caixa(0, 0, 0, 62, 9, 4, m, bisel=1.2)
+    caixa(0, 0, 2.2, 54, 3, 0.8, f, bisel=0.3)
+    for sx in (-1, 1):
+        rebite(sx * 28, 0, 2.4, 1.4, r)
+    render(os.path.join(saida, "suporte.png"))
+
+
 def peca_placa(pele, saida):
     """Placa fina (botão, fita, barra de ação): 9-patch 40x24, borda 3."""
     limpar(); preparar_cena(320, 24)
@@ -331,7 +342,7 @@ def peca_medalhao(pele, saida):
 
 
 def peca_logo(pele, saida):
-    limpar(); preparar_cena(300, 70)
+    limpar(); preparar_cena(380, 96)
     p = PELES[pele]
     m = mat_metal("logo_metal", tuple(c * 2.2 for c in p["metal"]), 0.28, tuple(c * 1.4 for c in p["metal_var"]))
     brasa = mat_simples("brasa", p["brasa"], 0.5, emissao=9.0)
@@ -341,7 +352,7 @@ def peca_logo(pele, saida):
         cu = bpy.data.curves.new("t", "FONT")
         cu.body = "ETRAVA"
         cu.font = fonte
-        cu.size = 62
+        cu.size = 84
         cu.space_character = 1.08
         cu.align_x = "CENTER"
         cu.align_y = "CENTER"
@@ -363,7 +374,7 @@ def peca_logo(pele, saida):
 def peca_divisoria(pele, saida):
     limpar(); preparar_cena(120, 12)
     m, r, f = mats_da(pele, "dv")
-    caixa(0, 0, 0, 104, 1.8, 1.6, m, bisel=0.6)
+    caixa(0, 0, 0, 104, 2.6, 2.0, m, bisel=0.8)
     bpy.ops.mesh.primitive_cube_add(size=7, location=(0, 0, 1))
     o = bpy.context.object; o.rotation_euler = (0, 0, math.radians(45)); o.data.materials.append(m)
     b = o.modifiers.new("b", "BEVEL"); b.width = 1; b.segments = 2
@@ -412,8 +423,10 @@ def icones(saida):
         cilindro(-6.4, -6.4, 0, 1.6, 7.5, M["couro"], rot=(math.radians(90), 0, math.radians(45)))
 
     def martelo():
-        cilindro(-2, -2, 0, 1.3, 20, M["madeira"], rot=(math.radians(90), 0, math.radians(-45)))
-        caixa(5, 5, 0.5, 12, 6, 6, M["ferro"], bisel=1.0).rotation_euler = (0, 0, math.radians(-45))
+        cilindro(-3, -3, 0, 1.7, 19, mat_simples("cabo", (0.42, 0.24, 0.1), 0.6), rot=(math.radians(90), 0, math.radians(-45)))
+        cab = caixa(4.5, 4.5, 1, 15, 8, 7, mat_simples("cabeca", (0.42, 0.42, 0.44), 0.3, metal=1.0), bisel=1.4)
+        cab.rotation_euler = (0, 0, math.radians(45))
+        caixa(4.5, 4.5, 4.6, 15.4, 2, 0.6, mat_simples("aro", (0.2, 0.2, 0.21), 0.4, metal=1.0), bisel=0.3).rotation_euler = (0, 0, math.radians(45))
 
     def escudo():
         cilindro(0, 0, 0, 10, 2.5, M["madeira"], verts=40)
@@ -472,6 +485,7 @@ def main():
         peca_painel(pele, d)
         peca_placa(pele, d)
         peca_fundo(pele, d)
+        peca_suporte(pele, d)
         peca_encaixe(pele, d, 28, "encaixe")
         peca_encaixe(pele, d, 20, "encaixe_peq")
         peca_tecla(pele, d, 12, "tecla")

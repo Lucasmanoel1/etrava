@@ -161,7 +161,8 @@ def brilho_borda(base, caixa, cor, raio=6):
 
 def medalhao(pl, base, linha, dinheiro, noite=False):
     md = pl.p("medalhao")
-    faixa = pl.nove("placa", 360 if len(linha) > 26 else 260, 40, 4)
+    lw = int(ImageDraw.Draw(base).textlength(linha, font=fonte(17))) + 56
+    faixa = pl.nove("placa", lw + lw % 2, 40, 4)
     colar(base, faixa, 70, 26)
     colar(base, md, 10, 6)
     # disco do dia: sol (ou lua) pintado sobre o fundo azul do medalhão
@@ -172,7 +173,7 @@ def medalhao(pl, base, linha, dinheiro, noite=False):
     bolsa = Image.open(os.path.join(R, "assets/ui", "bolsa.png")).convert("RGBA")
     bolsa = bolsa.resize((bolsa.width * K, bolsa.height * K), Image.NEAREST)
     x = 70 + faixa.width + 10
-    f2 = pl.nove("placa", 58 + 10 * len(dinheiro), 40, 4)
+    f2 = pl.nove("placa", 72 + 10 * len(dinheiro), 40, 4)
     colar(base, f2, x, 26)
     colar(base, bolsa, x + 12, 46 - bolsa.height // 2)
     texto(base, x + 18 + bolsa.width, 46, dinheiro, fonte(17), OSSO, ancora="lm")
@@ -198,12 +199,15 @@ def barra_de_acao(pl, base, vida, folego, recargas, sem_folego=(), com_luta=True
     gap = 10
     largura_slots = len(acoes) * enc.width + (len(acoes) - 1) * gap
     fr = pl.p("frasco_vida")
-    w_barra = largura_slots + 2 * fr.width + 40 if com_luta else 2 * fr.width + 56
+    w_barra = largura_slots + 2 * fr.width + 40 if com_luta else 2 * fr.width + 24
     x0 = (W - w_barra) // 2
     yb = H - 76
     if com_luta:
         placa = pl.nove("placa", largura_slots + 64, 76, 4)
         colar(base, placa, (W - placa.width) // 2, yb - 4)
+    if not com_luta:
+        su = pl.p("suporte")
+        colar(base, su, (W - su.width) // 2, H - su.height - 20)
     frasco(pl, base, x0, H - fr.height - 6, "frasco_vida", vida)
     frasco(pl, base, x0 + w_barra - fr.width, H - fr.height - 6, "frasco_folego", folego)
     f_num = fonte(15)
@@ -242,13 +246,13 @@ def barra_de_acao(pl, base, vida, folego, recargas, sem_folego=(), com_luta=True
         x += enc.width + gap
     # render-se, menor, separado à direita
     ep = pl.p("encaixe_peq")
-    xr = x0 + w_barra + 14
-    yr = H - ep.height - 14
+    xr = x0 + w_barra + 4
+    yr = H - ep.height - 18
     colar(base, ep, xr, yr)
     ic = icone("ic_render", 1)
     ic = ic.resize((ic.width * 2 - 8, ic.height * 2 - 8), Image.NEAREST)
     colar(base, ic, xr + (ep.width - ic.width) // 2, yr + (ep.height - ic.height) // 2)
-    tecla(pl, base, xr + ep.width - 14, yr - 10, "R")
+    tecla(pl, base, xr + ep.width - 16, yr + ep.height - 16, "R")
 
 
 def barra_inimigo(pl, base, cx, y, nome, frac, perigo=False):
@@ -311,12 +315,12 @@ def painel_conversa(pl, base, retrato, nome, fala, opcoes, foco):
     # rodapé com teclas
     fx = px + pw - 380
     fy = py + ph - 44
-    f3 = fonte(15)
-    w = tecla(pl, base, fx, fy, "1-9", True); texto(base, fx + w + 6, fy + 12, "escolhe", f3, CINZA, ancora="lm")
+    f3 = fonte(16)
+    w = tecla(pl, base, fx, fy, "1-9", True); texto(base, fx + w + 6, fy + 12, "escolhe", f3, OSSO_SUAVE, ancora="lm")
     fx += 112
-    w = tecla(pl, base, fx, fy, "Espaço", True); texto(base, fx + w + 6, fy + 12, "continua", f3, CINZA, ancora="lm")
+    w = tecla(pl, base, fx, fy, "Espaço", True); texto(base, fx + w + 6, fy + 12, "continua", f3, OSSO_SUAVE, ancora="lm")
     fx += 120
-    w = tecla(pl, base, fx, fy, "Esc", True); texto(base, fx + w + 6, fy + 12, "sai", f3, CINZA, ancora="lm")
+    w = tecla(pl, base, fx, fy, "Esc", True); texto(base, fx + w + 6, fy + 12, "sai", f3, OSSO_SUAVE, ancora="lm")
 
 
 # ------------------------------------------------------------------ telas
@@ -370,7 +374,8 @@ def tela_menu(pl, nome):
 
 def tela_luta(pl, nome, cap, inimigo_xy, linha, dinheiro):
     base = Image.open(os.path.join(CAP, cap)).convert("RGBA")
-    vinheta(base, 0.45, (120, 0, 0))  # vida baixa: borda avermelhada
+    vinheta(base, 0.3)
+    vinheta(base, 0.75, (150, 8, 4))  # vida baixa: borda avermelhada (pulsa no jogo)
     medalhao(pl, base, linha, dinheiro)
     aviso(pl, base, "Tem alguém ali.", 22)
     ix, iy = inimigo_xy
