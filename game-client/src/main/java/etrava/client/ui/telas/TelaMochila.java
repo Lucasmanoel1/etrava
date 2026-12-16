@@ -139,10 +139,7 @@ public final class TelaMochila {
         corpoTela.add(esquerda).width(larguraEsq).growY().padRight(vao);
         corpoTela.add(direita).grow();
         painel.add(corpoTela).grow().row();
-        Label dica = new Label(c.texts.get("mochila.dica_nova"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        painel.add(dica).growX().padTop(4);
+        painel.add(c.ui.teclas(c.texts.get("mochila.dica_nova"))).right().padTop(4);
 
         painel.addActor(foco);
         raiz.add(painel).width(largura).height(altura);

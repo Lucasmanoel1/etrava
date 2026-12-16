@@ -120,10 +120,7 @@ public final class TelaMapa {
         Table moldura = c.ui.fundo("ui.moldura_retrato"); // um Group não tem tamanho preferido: a célula o fixa
         moldura.add(mapa).size(w, h);
         painel.add(moldura).center().row();
-        Label dica = new Label(c.texts.get(aba == REGIAO ? "mapa.dica.regiao" : "mapa.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        painel.add(dica).growX().padTop(6);
+        painel.add(c.ui.teclas(c.texts.get(aba == REGIAO ? "mapa.dica.regiao" : "mapa.dica"))).right().padTop(6);
         raiz.add(painel).width(w + pm[0] + pm[1] + pr[0] + pr[1]);
         raiz.addActor(foco);
         raiz.validate();

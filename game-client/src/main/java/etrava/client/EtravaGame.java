@@ -101,7 +101,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private SpriteBatch batch;
     private etrava.client.ui.Fonts fonts;
     /** Texto das telas de papel. */
-    private BitmapFont font, titleFont, consoleFont, panelTitleFont;
+    private BitmapFont font, titleFont, consoleFont, panelTitleFont, panelTitleShadowFont;
     /** O tema da interface, um só para as telas, o menu e o HUD (uma cópia das texturas). */
     private etrava.client.ui.Tema tema;
     private float fontScale;
@@ -210,6 +210,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (ctx.hud != null) ctx.hud.dispose();
         if (tema != null) tema.dispose();
         if (panelTitleFont != null) panelTitleFont.dispose();
+        if (panelTitleShadowFont != null) panelTitleShadowFont.dispose();
         fontScale = settings.tamanhoTexto;
         escalaK = etrava.client.ui.Escala.k(Gdx.graphics.getHeight());
         // as telas (Stage) usam fontes geradas em k vezes e reduzidas a 1/k; o HUD no Batch, em pixels, fica no tamanho físico
@@ -220,7 +221,9 @@ public final class EtravaGame extends ApplicationAdapter {
         menuOverlayFont = fonts.overlay(porAltura / escalaK, escalaK);
         titleFont = fonts.title(Math.max(1f, alturaFonte / 720f), escalaK);
         panelTitleFont = fonts.panelTitle(porAltura / escalaK, escalaK);
-        tema = new etrava.client.ui.Tema(assets.root(), assets.manifest(), font, panelTitleFont);
+        panelTitleShadowFont = fonts.panelTitleShadow(porAltura / escalaK, escalaK);
+        // texto claro sobre metal e couro com sombra de 1 px de arte; papel sem sombra (D-193)
+        tema = new etrava.client.ui.Tema(assets.root(), assets.manifest(), font, panelTitleFont, menuOverlayFont, panelTitleShadowFont);
         tema.pele("ferrugem");
         peleAplicada = null;   // tema novo: a próxima área reaplica a pele da região
         ctx.hud = new etrava.client.ui.Hud(tema, font, menuOverlayFont);
@@ -965,6 +968,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (ctx.hud != null) ctx.hud.dispose();
         if (tema != null) tema.dispose();
         if (panelTitleFont != null) panelTitleFont.dispose();
+        if (panelTitleShadowFont != null) panelTitleShadowFont.dispose();
         titleFont.dispose();
         if (menuOverlayFont != null) menuOverlayFont.dispose();
         if (consoleFont != null) consoleFont.dispose();

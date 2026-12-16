@@ -171,10 +171,7 @@ public final class TelaComercio {
             rodape.add(total).growX().padLeft(12);
         }
         painel.add(rodape).growX().padTop(6).row();
-        Label dica = new Label(c.texts.get(t.container() ? "conteiner.dica" : "comercio.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        painel.add(dica).growX().padTop(2);
+        painel.add(c.ui.teclas(c.texts.get(t.container() ? "conteiner.dica" : "comercio.dica"))).right().padTop(2);
 
         painel.addActor(foco);
         raiz.add(painel).width(largura).height(altura);

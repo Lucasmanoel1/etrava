@@ -425,10 +425,7 @@ public final class TelaViagem {
         botoes.add(ir).padRight(8);
         botoes.add(ficar);
         painel.add(botoes).left().row();
-        Label dica = new Label(texts.get("viagem.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        painel.add(dica).growX().padTop(6);
+        painel.add(ui.teclas(texts.get("viagem.dica"))).right().padTop(6);
         painel.addActor(foco);
         painelRaiz.add(painel).width(largura);
         painelRaiz.validate();

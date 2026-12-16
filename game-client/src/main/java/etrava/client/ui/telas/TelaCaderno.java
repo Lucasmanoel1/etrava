@@ -191,10 +191,7 @@ public final class TelaCaderno {
         dir.add(detalhe).grow().row();
         dAcao = c.botao("", this::acionar);
         dir.add(dAcao).right().padTop(6).row();
-        Label dica = new Label(c.texts.get("caderno.dica"), tema.tintaPapelSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        dir.add(dica).growX().padTop(4);
+        dir.add(c.ui.teclas(c.texts.get("caderno.dica"), true)).right().padTop(4);
 
         Table livro = new Table();
         livro.add(esq).size(pw, ph);

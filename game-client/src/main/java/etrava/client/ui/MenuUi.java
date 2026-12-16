@@ -83,6 +83,7 @@ public final class MenuUi implements Disposable {
     private final Label.LabelStyle title, subtitle;
     private final Table root = new Table();
     private boolean open, inGame;
+    private final Veu veu = new Veu();
     private Runnable back = () -> { };
     /** Refaz a tela aberta (a janela mudou de tamanho). */
     private Runnable rebuild;
@@ -121,6 +122,7 @@ public final class MenuUi implements Disposable {
         title = new Label.LabelStyle(titleFont, tema.cor("tinta_clara"));
         subtitle = new Label.LabelStyle(overlayFont, tema.cor("tinta_clara"));
         root.setFillParent(true);
+        stage.addActor(veu.vigiar(() -> open && inGame)); // pausa, opções e salvar no jogo: o mundo escurece atrás (U1b)
         stage.addActor(root);
     }
 
@@ -456,10 +458,9 @@ public final class MenuUi implements Disposable {
         back = actions::resume;
     }
 
+    /** U1b: a pausa é uma lista sem caixas, como o menu da maquete (losango de brasa no item aceso). */
     private void pauseButton(Table col, Foco foco, String text, Runnable action, float width) {
-        TextButton b = ui.botao(text, action);
-        foco.adicionar(b);
-        col.add(b).width(width).minHeight(font.getLineHeight() * 1.9f).padBottom(font.getLineHeight() * 0.3f).row();
+        col.add(ui.itemDeLista(text, foco, action)).width(width).minHeight(font.getLineHeight() * 1.6f).row();
     }
 
     // ---------------------------------------------------------------- peças
@@ -576,6 +577,7 @@ public final class MenuUi implements Disposable {
     @Override
     public void dispose() {
         stage.dispose();
+        veu.dispose();
         fx.dispose();
         if (donoDoTema) tema.dispose();
         white.dispose();

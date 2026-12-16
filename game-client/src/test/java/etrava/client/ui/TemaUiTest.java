@@ -142,7 +142,7 @@ class TemaUiTest {
         Tema tema = new Tema(vazio, null, font);
         Ui ui = new Ui(tema);
         UiStage stage = new UiStage(new ScreenViewport(), Headless.batch());
-        Escala.aplicar(stage.getViewport(), 2560, 1080); // 21:9: tela virtual 1280x540
+        Escala.aplicar(stage.getViewport(), 2560, 1080); // 21:9: tela virtual 853x360
         float w = ui.largura(stage, 0.9f, 30);
         assertTrue(w <= stage.getWidth() * 0.9f);
         assertTrue(w <= 30 * font.getLineHeight() + 0.01f, "o máximo vale em telas largas");

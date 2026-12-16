@@ -56,7 +56,7 @@ peles:
       ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
       ui.suporte: {}
       ui.tecla: {}
-      ui.tecla_larga: {}
+      ui.tecla_larga: {split: [4, 4, 4, 4], pad: [4, 4, 1, 2]}
     cores:
       tinta: "E8DCC4"
       tinta_suave: "CEC0A6"
@@ -121,7 +121,7 @@ peles:
       ui.rolagem_trilho: {split: [0, 0, 5, 5], pad: [0, 0, 0, 0]}
       ui.suporte: {}
       ui.tecla: {}
-      ui.tecla_larga: {}
+      ui.tecla_larga: {split: [4, 4, 4, 4], pad: [4, 4, 1, 2]}
     cores:
       tinta: "EADFC6"
       tinta_suave: "C6BAA0"

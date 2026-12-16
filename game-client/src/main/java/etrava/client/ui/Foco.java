@@ -25,6 +25,9 @@ import java.util.function.IntConsumer;
  * só aparece depois da primeira tecla de navegação (quem usa o mouse não vê anel nenhum).
  */
 public final class Foco extends Actor {
+    /** Ator que mostra o próprio foco (ex.: {@link ItemDeLista}): o {@code Foco} não desenha contorno nele. */
+    public interface Proprio {}
+
     private record Item(Actor ator, Runnable ativar, IntConsumer lateral) {}
 
     private final Drawable contorno;
@@ -212,7 +215,7 @@ public final class Foco extends Actor {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         Actor a = focado();
-        if (a == null || !visivel(a) || getParent() == null) return;
+        if (a == null || !visivel(a) || getParent() == null || a instanceof Proprio) return;
         a.localToAscendantCoordinates(getParent(), tmp.set(0, 0));
         float m = 2;
         contorno.draw(batch, tmp.x - m, tmp.y - m, a.getWidth() + 2 * m, a.getHeight() + 2 * m);

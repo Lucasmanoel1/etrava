@@ -4,15 +4,15 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 /**
- * O ponto único da escala da interface (SPEC-visual §8.2): {@code k = max(1, ⌊altura/540⌋)}.
- * A interface é desenhada numa tela virtual de 540 a 1079 de altura e ampliada pelo inteiro
+ * O ponto único da escala da interface (SPEC-visual §8.2): {@code k = max(1, ⌊altura/360⌋)}.
+ * A interface é desenhada numa tela virtual de 360 a 719 de altura (640×360 em 16:9, como as maquetes do U0; D-193) e ampliada pelo inteiro
  * {@code k}, o que mantém nítidos os 9-patches de pixel art. Os Stages usam um
  * {@link ScreenViewport} com {@code unitsPerPixel = 1/k}; a fonte é gerada em {@code k} vezes o
  * tamanho lógico e entra no Stage com escala {@code 1/k} ({@link Fonts}).
  */
 public final class Escala {
     /** Altura lógica mínima da tela virtual da interface. */
-    public static final int ALTURA_BASE = 540;
+    public static final int ALTURA_BASE = 360;
 
     /**
      * Só para depuração e capturas: {@code ETRAVA_ESCALA=N} fixa o k (uma janela de captura é menor que a

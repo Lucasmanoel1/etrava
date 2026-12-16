@@ -48,6 +48,7 @@ public final class GameUi implements Disposable {
     private final Contexto contexto;
 
     private final Table characterRoot = new Table();
+    private final Veu veu = new Veu();
     /** Uma classe por tela, em {@code ui/telas/}. */
     private final TelaConversa conversa;
     private final TelaComercio comercio;
@@ -110,6 +111,10 @@ public final class GameUi implements Disposable {
         characterRoot.setFillParent(true);
         characterRoot.center();
         Ui.esconder(characterRoot);
+        // U1b: o véu escurece o mundo atrás dos painéis modais (a conversa não: o mundo segue vivo atrás dela)
+        veu.vigiar(caderno.raiz()).vigiar(mochila.raiz()).vigiar(bancada.raiz()).vigiar(characterRoot)
+                .vigiar(comercio.raiz()).vigiar(mapa.raiz()).vigiar(pagina.raiz()).vigiar(creditosRoot);
+        stage.addActor(veu);
         stage.addActor(conversa.raiz());
         stage.addActor(caderno.raiz());
         stage.addActor(mochila.raiz());
@@ -430,7 +435,7 @@ public final class GameUi implements Disposable {
         painel.add(ui.rolagem(list)).grow().padRight(2).row();
         painel.add(new Label(contexto.fome(view.hunger()), view.hunger() >= Economy.HUNGRY ? tema.ferrugem : tema.tintaSuave))
                 .left().padTop(6).row();
-        painel.add(new Label(texts.get("ficha.dica"), tema.tintaSuave)).right().padTop(4);
+        painel.add(ui.teclas(texts.get("ficha.dica"))).right().padTop(4);
         painel.addActor(foco);
         characterRoot.add(painel).width(ui.largura(stage, 0.92f, 30)).height(ui.altura(stage, 0.92f, 24));
     }
@@ -448,6 +453,7 @@ public final class GameUi implements Disposable {
     @Override
     public void dispose() {
         stage.dispose();
+        veu.dispose();
         if (donoDoTema) tema.dispose();
     }
 }

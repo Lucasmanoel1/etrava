@@ -47,6 +47,11 @@ public final class Fonts {
         return make("fonte.titulo", Math.round(BASE_SIZE * scale * k * 1.35f), false, scale * 1.35f, k);
     }
 
+    /** O título de painel com sombra de um pixel de arte (placa de título sobre metal, U1b): versalete pouco maior que o texto, como nas maquetes. */
+    public BitmapFont panelTitleShadow(float scale, int k) {
+        return make("fonte.titulo", Math.round(BASE_SIZE * scale * k * 1.1f), true, scale * 1.1f, k);
+    }
+
     /** Texto solto sobre o cenário (relógio, avisos, balões): com uma sombra escura, para ler sobre qualquer fundo. */
     public BitmapFont overlay(float scale) {
         return overlay(scale, 1);
@@ -91,10 +96,10 @@ public final class Fonts {
                 p.kerning = true;
                 p.minFilter = Texture.TextureFilter.Linear;
                 p.magFilter = Texture.TextureFilter.Linear;
-                if (shadow) {
-                    p.shadowOffsetX = 1;
-                    p.shadowOffsetY = 1;
-                    p.shadowColor = new Color(0.05f, 0.04f, 0.05f, 0.85f);
+                if (shadow) { // um pixel de arte (k pixels de tela), como a sombra das maquetes do U0 (D-193)
+                    p.shadowOffsetX = Math.max(1, k);
+                    p.shadowOffsetY = Math.max(1, k);
+                    p.shadowColor = new Color(0.04f, 0.03f, 0.03f, 0.8f);
                 }
                 BitmapFont font = generator.generateFont(p);
                 if (k > 1) font.getData().setScale(1f / k);

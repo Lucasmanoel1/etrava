@@ -136,16 +136,24 @@ public final class Tema implements Disposable {
         }
     }
 
-    /** Moldura 9-patch de miolo transparente com um ladrilho desenhado por baixo, só na área do miolo. */
-    private static final class ComMiolo extends BaseDrawable {
+    /**
+     * Moldura 9-patch de miolo transparente com um ladrilho desenhado por baixo, só na área do miolo, e uma
+     * vinheta em degraus de pixel por dentro (U1b): as bordas do couro escurecem, o meio fica com a luz.
+     */
+    private final class ComMiolo extends BaseDrawable {
         private final Drawable moldura;
         private final TiledDrawable ladrilho;
         private final int[] split;
+        /** Largura de cada degrau da vinheta (px de arte) e a opacidade de cada um, da borda para dentro. */
+        private final int degrau;
+        private final float[] alfas;
 
-        ComMiolo(Drawable moldura, TiledDrawable ladrilho, int[] split) {
+        ComMiolo(Drawable moldura, TiledDrawable ladrilho, int[] split, int degrau, float[] alfas) {
             this.moldura = moldura;
             this.ladrilho = ladrilho;
             this.split = split;
+            this.degrau = degrau;
+            this.alfas = alfas;
             setLeftWidth(moldura.getLeftWidth());
             setRightWidth(moldura.getRightWidth());
             setTopHeight(moldura.getTopHeight());
@@ -156,13 +164,40 @@ public final class Tema implements Disposable {
 
         @Override
         public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float width, float height) {
+            float mx = x + split[0], my = y + split[3];
             float w = width - split[0] - split[1], h = height - split[2] - split[3];
             if (w > 0 && h > 0) {
                 ladrilho.getColor().set(batch.getColor());
-                ladrilho.draw(batch, x + split[0], y + split[3], w, h);
+                ladrilho.draw(batch, mx, my, w, h);
+                vinheta(batch, mx, my, w, h, degrau, alfas);
             }
             moldura.draw(batch, x, y, width, height);
         }
+    }
+
+    private Texture pixel;
+
+    /** Anéis escuros em degraus por dentro de um retângulo: o de fora com {@code alfas[0]}. */
+    void vinheta(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float w, float h, int degrau, float[] alfas) {
+        if (alfas == null || alfas.length == 0) return;
+        if (pixel == null) {
+            Pixmap px = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+            px.setColor(Color.WHITE);
+            px.fill();
+            pixel = new Texture(px);
+            px.dispose();
+        }
+        Color antes = batch.getColor().cpy();
+        for (int i = 0; i < alfas.length; i++) {
+            float in = i * degrau, rx = x + in, ry = y + in, rw = w - 2 * in, rh = h - 2 * in;
+            if (rw <= 2 * degrau || rh <= 2 * degrau) break;
+            batch.setColor(0.03f, 0.02f, 0.02f, alfas[i] * antes.a);
+            batch.draw(pixel, rx, ry, rw, degrau);                       // baixo
+            batch.draw(pixel, rx, ry + rh - degrau, rw, degrau);         // cima
+            batch.draw(pixel, rx, ry + degrau, degrau, rh - 2 * degrau);  // esquerda
+            batch.draw(pixel, rx + rw - degrau, ry + degrau, degrau, rh - 2 * degrau); // direita
+        }
+        batch.setColor(antes);
     }
 
     private final Path raiz;
@@ -200,6 +235,10 @@ public final class Tema implements Disposable {
     public final Slider.SliderStyle deslizante;
     public final TextTooltip.TextTooltipStyle dica;
     public final BitmapFont fonte;
+    /** A fonte do texto claro sobre metal e couro (com sombra, se houver); {@link #fonte} é a do papel. */
+    public final BitmapFont fonteClara;
+    /** Texto em brasa: o item em foco das listas (U1b). */
+    public final Label.LabelStyle brasa;
 
     /**
      * @param raiz      pasta {@code assets/}
@@ -214,6 +253,14 @@ public final class Tema implements Disposable {
      * @param fonteTitulo a fonte dos títulos ({@link Fonts#panelTitle}, já na escala do Stage); null usa {@code fonte}
      */
     public Tema(Path raiz, AssetManifest manifesto, BitmapFont fonte, BitmapFont fonteTitulo) {
+        this(raiz, manifesto, fonte, fonteTitulo, null, null);
+    }
+
+    /**
+     * Com as fontes de sombra (U1b, D-193): o texto claro sobre metal e couro usa {@code fonteSombra} e
+     * {@code tituloSombra} (sombra de 1 px de arte); o texto de papel usa as fontes limpas. Null usa a limpa.
+     */
+    public Tema(Path raiz, AssetManifest manifesto, BitmapFont fonte, BitmapFont fonteTitulo, BitmapFont fonteSombra, BitmapFont tituloSombra) {
         this.raiz = raiz;
         this.manifesto = manifesto;
         this.fonte = fonte;
@@ -222,18 +269,21 @@ public final class Tema implements Disposable {
         cores.putAll(coresBase);
         Color c = viva("tinta");
         BitmapFont fTitulo = fonteTitulo != null ? fonteTitulo : fonte;
-        tinta = new Label.LabelStyle(fonte, c);
-        tintaSuave = new Label.LabelStyle(fonte, viva("tinta_suave"));
-        ferrugem = new Label.LabelStyle(fonte, viva("ferrugem"));
-        tintaClara = new Label.LabelStyle(fonte, viva("tinta_clara"));
-        desativado = new Label.LabelStyle(fonte, viva("desativado"));
-        titulo = new Label.LabelStyle(fTitulo, viva("ferrugem"));
+        BitmapFont fs = fonteSombra != null ? fonteSombra : fonte, ts = tituloSombra != null ? tituloSombra : fTitulo;
+        fonteClara = fs;
+        tinta = new Label.LabelStyle(fs, c);
+        tintaSuave = new Label.LabelStyle(fs, viva("tinta_suave"));
+        ferrugem = new Label.LabelStyle(fs, viva("ferrugem"));
+        tintaClara = new Label.LabelStyle(fs, viva("tinta_clara"));
+        desativado = new Label.LabelStyle(fs, viva("desativado"));
+        brasa = new Label.LabelStyle(fs, viva("brasa"));
+        titulo = new Label.LabelStyle(ts, viva("ferrugem"));
         tintaPapel = new Label.LabelStyle(fonte, viva("tinta_papel"));
         tintaPapelSuave = new Label.LabelStyle(fonte, viva("tinta_papel_suave"));
         tituloPapel = new Label.LabelStyle(fTitulo, viva("ferrugem_papel"));
         ferrugemPapel = new Label.LabelStyle(fonte, viva("ferrugem_papel"));
 
-        botao = new TextButton.TextButtonStyle(peca("ui.botao"), peca("ui.botao_press"), null, fonte);
+        botao = new TextButton.TextButtonStyle(peca("ui.botao"), peca("ui.botao_press"), null, fs);
         botao.over = peca("ui.botao_sobre");
         botao.disabled = peca("ui.botao_desativado");
         Color clara = viva("tinta_clara"); // botão e aba são de madeira escura e fita vermelha: letra clara
@@ -241,7 +291,7 @@ public final class Tema implements Disposable {
         botao.overFontColor = clara;
         botao.downFontColor = clara;
         botao.disabledFontColor = viva("desativado");
-        aba = new TextButton.TextButtonStyle(peca("ui.aba"), peca("ui.aba_ativa"), peca("ui.aba_ativa"), fonte);
+        aba = new TextButton.TextButtonStyle(peca("ui.aba"), peca("ui.aba_ativa"), peca("ui.aba_ativa"), fs);
         aba.fontColor = clara;
         aba.checkedFontColor = Color.WHITE; // a aba marcada se destaca das outras
         aba.downFontColor = Color.WHITE;
@@ -250,7 +300,7 @@ public final class Tema implements Disposable {
         rolagem.vScroll = peca("ui.rolagem_trilho");
         rolagem.vScrollKnob = peca("ui.rolagem_pegador");
 
-        caixa = new CheckBox.CheckBoxStyle(peca("ui.caixa"), peca("ui.caixa_marcada"), fonte, c);
+        caixa = new CheckBox.CheckBoxStyle(peca("ui.caixa"), peca("ui.caixa_marcada"), fs, c);
         deslizante = new Slider.SliderStyle(peca("ui.deslizante_trilho"), peca("ui.deslizante_pino"));
 
         dica = new TextTooltip.TextTooltipStyle(new Label.LabelStyle(fonte, viva("tinta_clara")), peca("ui.dica"));
@@ -367,6 +417,12 @@ public final class Tema implements Disposable {
         return d;
     }
 
+    /** A imagem de uma peça simples na pele em vigor (para desenhos compostos, como a divisória ornada); null se for 9-patch. */
+    public TextureRegion regiao(String id) {
+        Drawable d = ((Peca) peca(id)).atual;
+        return d instanceof TextureRegionDrawable r ? r.getRegion() : null;
+    }
+
     /** Recuo do conteúdo da peça {@code {esquerda, direita, cima, baixo}}, em pixels de arte. */
     public int[] pad(String id) {
         peca(id);
@@ -396,7 +452,9 @@ public final class Tema implements Disposable {
                         Texture tm = new Texture(Gdx.files.absolute(miolo.toString()));
                         tm.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
                         texturasPele.add(tm);
-                        return new ComMiolo(peca, new TiledDrawable(new TextureRegion(tm)), meta.split());
+                        boolean grande = id.equals("ui.painel_madeira");
+                        return new ComMiolo(peca, new TiledDrawable(new TextureRegion(tm)), meta.split(), grande ? 3 : 2,
+                                grande ? new float[] {0.30f, 0.20f, 0.12f, 0.06f} : new float[] {0.22f, 0.12f, 0.05f});
                     }
                     return peca;
                 } catch (RuntimeException ex) {
@@ -555,5 +613,7 @@ public final class Tema implements Disposable {
         for (Cursor c : cursores.values()) if (c != null) c.dispose();
         cursores.clear();
         pecas.clear();
+        if (pixel != null) pixel.dispose();
+        pixel = null;
     }
 }

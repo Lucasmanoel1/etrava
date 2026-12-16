@@ -140,10 +140,7 @@ public final class TelaBancada {
 
         Table rodape = new Table();
         rodape.add(new Label(c.texts.get("bancada.oficio", nomeDaHabilidade("oficio"), oficio(view, "oficio")), tema.tinta)).left().growX();
-        Label dica = new Label(c.texts.get("bancada.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        rodape.add(dica).growX().padLeft(12);
+        rodape.add(c.ui.teclas(c.texts.get("bancada.dica"))).right().padLeft(12);
         painel.add(rodape).growX().padTop(6);
 
         painel.addActor(foco);

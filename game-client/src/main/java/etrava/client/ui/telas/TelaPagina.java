@@ -119,10 +119,7 @@ public final class TelaPagina {
             sem.setWrap(true);
             pagina.add(sem).growX().padTop(8).row();
         }
-        Label dicaLabel = new Label(dica, carta ? tema.tintaPapelSuave : tema.tintaSuave);
-        dicaLabel.setWrap(true);
-        dicaLabel.setAlignment(Align.right);
-        pagina.add(dicaLabel).growX().padTop(4);
+        pagina.add(c.ui.teclas(dica, carta)).right().padTop(4);
         pagina.addActor(foco);
 
         var cel = raiz.add(pagina).width(largura).maxHeight(alturaMax);

@@ -292,6 +292,8 @@ def montar(pele):
         pecas[r if r != "pino" else "deslizante_pino"] = (pix(pele, r, n), None, None)
     # peças que a interface chama pelo ID do kit
     pecas["encaixe_acao"] = (pecas["encaixe_acao"][0], None, None)
+    # U1b: a tecla larga estica com o nome da tecla dentro (Esc, Enter, Espaço…)
+    pecas["tecla_larga"] = (pecas["tecla_larga"][0], (4, 4, 4, 4), (4, 4, 1, 2))
     for i in ICONES:
         pecas[i] = (pix(pele, i, 14, True, "icones"), None, None)
 

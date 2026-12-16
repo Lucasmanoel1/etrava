@@ -95,20 +95,70 @@ public final class Ui {
     // ---------------------------------------------------------------- peças
 
     /**
-     * Painel principal: moldura de madeira com miolo de pergaminho, recuo do tema, título em
-     * tinta de ferrugem e uma divisória sob ele. O chamador continua acrescentando linhas à tabela.
+     * Painel principal: moldura de metal com miolo de couro e, com título, o nome numa placa sobre a
+     * borda de cima ({@link PainelTitulado}, U1b). O chamador continua acrescentando linhas à tabela.
      */
     public Table painel(String titulo) {
-        Table t = new Table();
+        Table t = titulo != null ? new PainelTitulado(tema, titulo) : new Table();
         t.setBackground(painelComTrama());
         int[] p = tema.pad("ui.painel_madeira");
-        t.pad(p[2], p[0], p[3], p[1]);
+        float cima = p[2];
+        if (t instanceof PainelTitulado pt) cima = Math.max(cima, pt.alturaDaPlaca() + 6);
+        t.pad(cima, p[0], p[3], p[1]);
         t.top().left();
-        if (titulo != null) {
-            t.add(new Label(titulo, tema.titulo)).left().growX().row();
-            t.add(divisoria()).growX().padTop(2).padBottom(6).row();
-        }
         return t;
+    }
+
+    /** Divisória de metal com o losango no meio (U1b): estica as pontas e mantém o centro. */
+    public Image divisoriaOrnada() {
+        Image i = new Image(new DivisoriaOrnada(tema));
+        return i;
+    }
+
+    /**
+     * O rodapé de teclas (U1b): lê uma dica no formato de hoje ("Setas andam · Enter escolhe · I fecha") e
+     * põe cada tecla conhecida numa plaquinha ({@code ui.tecla_larga}) com o texto ao lado; trecho sem tecla
+     * vira texto suave. Alinhado à direita por quem o põe na tabela.
+     */
+    public Table teclas(String dica) {
+        return teclas(dica, false);
+    }
+
+    /** Como {@link #teclas(String)}; {@code papel} usa a tinta escura (caderno, carta). */
+    public Table teclas(String dica, boolean papel) {
+        Table barra = new Table();
+        boolean primeiro = true;
+        for (String trecho : dica.split(" · ")) {
+            String[] tk = Teclas.separar(trecho.trim());
+            Table item = new Table();
+            if (tk[0] != null) item.add(tecla(tk[0])).padRight(3);
+            if (!tk[1].isEmpty()) item.add(new Label(tk[1], papel ? tema.tintaPapelSuave : tema.tintaSuave));
+            barra.add(item).padLeft(primeiro ? 0 : 12);
+            primeiro = false;
+        }
+        return barra;
+    }
+
+    /** Uma plaquinha de tecla ({@code ui.tecla_larga}) com o nome dentro, em letra menor que o texto. */
+    public Table tecla(String nome) {
+        Table placa = new Table();
+        placa.setBackground(tema.peca("ui.tecla_larga"));
+        int[] p = tema.pad("ui.tecla_larga");
+        Label l = new Label(nome, tema.tintaClara);
+        l.setFontScale(l.getStyle().font.getScaleX() * 0.8f); // absoluto no libGDX: a fonte já entra a 1/k
+        placa.pad(p[2], p[0], p[3], p[1]);
+        placa.add(l);
+        return placa;
+    }
+
+    /**
+     * Item de lista sem caixa (U1b): texto que acende e ganha o losango de brasa ao lado quando o mouse
+     * passa ou o teclado ({@code foco}) chega nele; o {@link Foco} não desenha contorno nele.
+     */
+    public ItemDeLista itemDeLista(String texto, Foco foco, Runnable acao) {
+        ItemDeLista item = new ItemDeLista(tema, texto, foco, acao);
+        if (foco != null) foco.adicionar(item, acao);
+        return item;
     }
 
     private Drawable painelTrama;

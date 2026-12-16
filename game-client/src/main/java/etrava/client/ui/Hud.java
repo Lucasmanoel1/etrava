@@ -18,7 +18,7 @@ import java.util.List;
  * balões de fala e rótulos. Desenhado no {@link Batch} do jogo, na mesma escala inteira k da
  * interface ({@link Escala}): as peças do {@link Tema} (filtro nearest) são ampliadas por k e a
  * fonte é a das telas (gerada em k vezes, reduzida a 1/k), então o texto fica no tamanho físico e nítido.
- * Todas as medidas aqui são em unidades da tela virtual (altura de 540 a 1079); cada passada é
+ * Todas as medidas aqui são em unidades da tela virtual (altura de 360 a 719); cada passada é
  * {@link #inicio} … {@link #fim}. Nada aqui é objetivo, marcador ou imperativo (PRD 10.1).
  * <p>
  * Não é um {@code Stage}: os limites da tela são garantidos pelo próprio desenho (tudo é preso a

@@ -4,9 +4,36 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** Próximo passo: o diretor vai pedir para **planejar** (confirmar o U1b: tela virtual 640×360, componentes, método maquete→captura lado a lado) e depois executar.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** **U1b feito, na parada** (D-193, `docs/expansao/fase-u/U1b.md`): interface numa tela virtual de 640×360 e componentes comuns. Próximo, depois do ok do diretor: **U3 HUD e combate** (maquete → jogo → captura lado a lado).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do U1b (escala da interface e base de layout)
+**Feito:**
+- **Escala:** a tela virtual da interface passou de 960×540 para **640×360** (`Escala.ALTURA_BASE = 360`; k = 2 em 720p, 3 em 1080p, 6 em 4K). Decidido medindo (D-193): o texto continua do mesmo tamanho físico, as peças dobram e ficam do tamanho das maquetes, e o `LimitesUi` não acusou nenhum problema.
+- **Placa de título:** `Ui.painel(titulo)` põe o nome numa placa de metal sobre a borda de cima (`PainelTitulado`). Vale para as 12 telas que usam painel, e a conversa também.
+- **Plaquinhas de tecla:** `Ui.teclas(dica)` lê as dicas de hoje ("Setas andam · Enter escolhe · I fecha") e põe cada tecla numa placa (`ui.tecla_larga`, agora 9-patch no kit). Entrou nos rodapés de todas as telas (`Teclas` reconhece Setas, Enter, Esc, Espaço, Tab, letras e "1 a 9").
+- **Véu:** o mundo escurece com uma vinheta em degraus atrás dos painéis modais (mochila, ficha, caderno, comércio, mapa, bancada, página, pausa, opções). A conversa não escurece.
+- **Sombra:** o texto claro sobre metal e couro tem sombra de 1 px de arte. O texto de papel fica limpo.
+- **Couro com luz:** vinheta interna em degraus no miolo dos painéis.
+- **Item de lista** (`ItemDeLista`, losango de brasa e texto aceso no foco ou hover): a pausa virou lista sem caixas. Na conversa, cada opção tem o número numa plaquinha e o losango, e o retrato entra por cima da borda do painel.
+- `DivisoriaOrnada` pronta para as telas novas.
+
+**Testes:**
+- `:game-client:test` verde. O `EscalaTest` foi recalibrado para as 8 resoluções. Um teste do `LimitesUi` montava um rótulo de 720 de altura e foi ajustado para a tela de 360, checando o mesmo.
+- Roteiro `u1b`: 32 capturas (16 telas × 720p/1080p), limites com 0 problema, olhadas, três rodadas de correção (escala da fonte da plaquinha, título menor, placa fora da cantoneira, opções que cortavam).
+- `validateContent` não rodou (nenhum dado de conteúdo mudou).
+
+**Como ver:**
+- Capturas em `docs/capturas/u1b/`.
+- Lado a lado: `comparar_conversa.png` (U1, maquete, U1b) e `comparar_mochila.png` (U1 e U1b).
+- Para regerar: `gradlew :game-client:captures -Proteiro=u1b -Psaida=build/u1b/u1b`.
+- No IntelliJ: `gradlew run` e abrir I, C, J, M, Esc e uma conversa.
+
+**Problemas conhecidos:**
+- HUD, avisos (bilhete de papel por cima dos painéis), menu principal, novo jogo e telas de página (epílogo, documento) continuam no layout antigo, cada um no seu marco.
+- O retrato da conversa ainda é menor que o da maquete.
+- Janela com menos de 720 px de altura volta a k = 1, com peças pequenas.
 
 ## Parada do F8 (polimento e 0.3.0) — fim de versão
 **Feito:**

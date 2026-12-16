@@ -1,7 +1,7 @@
 /**
  * Interface do cliente (V7). Como montar uma tela:
  * <pre>
- * // 1. Escala: k = max(1, altura/540). Um único ponto, {@link etrava.client.ui.Escala}.
+ * // 1. Escala: k = max(1, altura/360). Um único ponto, {@link etrava.client.ui.Escala}.
  * //    No resize do Stage:  ui.escala(Escala.aplicar(stage.getViewport(), w, h));
  * //    A fonte vem de {@link etrava.client.ui.Fonts}{@code .text(escala, k)} (gerada em k vezes, reduzida a 1/k);
  * //    quando k muda, o EtravaGame refaz fontes e telas. Medidas de layout são em unidades do Stage.

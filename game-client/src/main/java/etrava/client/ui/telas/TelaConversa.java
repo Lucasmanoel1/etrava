@@ -123,25 +123,20 @@ public final class TelaConversa {
         for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).row();
 
         float altura = c.stage.getHeight();
-        float maxTexto = Math.max(4 * tema.fonte.getLineHeight(), altura * 0.22f);
+        float maxTexto = Math.max(5 * tema.fonte.getLineHeight(), altura * 0.3f);
         ScrollPane rolagem = c.ui.rolagem(texto);
 
-        Table caixa = c.ui.fundo("ui.pergaminho");
-        Table cabeca = new Table();
-        cabeca.add(new Label(d.speakerName(), tema.titulo)).left();
-        cabeca.add().growX();
-        caixa.add(cabeca).growX().row();
-        caixa.add(c.ui.divisoria()).growX().padTop(1).padBottom(3).row();
+        // U1b: o painel de metal com o nome numa placa sobre a borda; o retrato sobrepõe a borda esquerda
+        Table caixa = c.ui.painel(d.speakerName());
         caixa.add(rolagem).growX().maxHeight(maxTexto).minHeight(Math.min(maxTexto, 3 * tema.fonte.getLineHeight())).row();
-        Label dica = new Label(c.texts.get("dialogo.dica"), tema.tintaSuave);
-        dica.setWrap(true);
-        dica.setAlignment(Align.right);
-        caixa.add(dica).growX().padTop(4).row();
+        caixa.add(c.ui.teclas(c.texts.get("dialogo.dica"))).right().padTop(4).row();
 
         float largura = c.ui.largura(c.stage, 0.96f, 52);
         Table corpo = new Table();
-        corpo.add(retrato(d, altura)).bottom().padRight(6);
-        corpo.add(caixa).growX().bottom();
+        Table moldura = retrato(d, altura);
+        corpo.add(moldura).bottom().padRight(-SOBREPOE);
+        corpo.add(caixa).growX().bottom().padBottom(4);
+        moldura.toFront(); // desenha por cima da borda do painel
         raiz.add(corpo).width(largura);
         corpo.addActor(foco);
     }
@@ -163,30 +158,64 @@ public final class TelaConversa {
         float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00." : "0.").width;
         for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).row();
 
-        Table caixa = c.ui.fundo("ui.pergaminho");
-        Table cabeca = new Table();
-        cabeca.add(new Label(d.speakerName(), tema.titulo)).left();
-        cabeca.add().growX();
+        Table caixa = c.ui.painel(d.speakerName());
         prazo = new Label(c.texts.get("cena.prazo", (int) Math.ceil(d.segundosRestantes())), tema.ferrugem);
-        if (d.segundosRestantes() > 0) cabeca.add(prazo).right();
+        if (d.segundosRestantes() > 0) caixa.add(prazo).right().row();
         else prazo = null;
-        caixa.add(cabeca).growX().row();
-        caixa.add(c.ui.divisoria()).growX().padTop(1).padBottom(3).row();
         caixa.add(c.ui.rolagem(texto)).growX().maxHeight(Math.max(4 * tema.fonte.getLineHeight(), c.stage.getHeight() * 0.22f)).row();
         raiz.add(caixa).width(c.ui.largura(c.stage, 0.6f, 40));
         caixa.addActor(foco);
     }
 
+    /** Quanto o retrato entra por cima da borda esquerda do painel (px de arte). */
+    private static final int SOBREPOE = 10;
+
+    /** Uma opção (U1b): número numa plaquinha de tecla, losango de brasa e texto aceso no hover ou no foco. */
+    private static final class LinhaOpcao extends Table implements Foco.Proprio {
+        private final etrava.client.ui.Tema tema;
+        private final Foco foco;
+        private final Label texto;
+        private final Image losango;
+        private boolean sobre;
+
+        LinhaOpcao(etrava.client.ui.Tema tema, Foco foco, Label texto, Image losango) {
+            this.tema = tema;
+            this.foco = foco;
+            this.texto = texto;
+            this.losango = losango;
+            addListener(new com.badlogic.gdx.scenes.scene2d.InputListener() {
+                @Override
+                public void enter(com.badlogic.gdx.scenes.scene2d.InputEvent e, float x, float y, int p, com.badlogic.gdx.scenes.scene2d.Actor de) {
+                    if (p == -1) sobre = true;
+                }
+
+                @Override
+                public void exit(com.badlogic.gdx.scenes.scene2d.InputEvent e, float x, float y, int p, com.badlogic.gdx.scenes.scene2d.Actor para) {
+                    if (p == -1 && (para == null || !para.isDescendantOf(LinhaOpcao.this))) sobre = false;
+                }
+            });
+        }
+
+        @Override
+        public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float parentAlpha) {
+            boolean aceso = sobre || foco.focado() == this;
+            texto.setStyle(aceso ? tema.brasa : tema.tinta);
+            losango.getColor().a = aceso ? 1f : 0f;
+            super.draw(batch, parentAlpha);
+        }
+    }
+
     private Table opcao(int indice, String rotulo, float larguraNumero, Foco foco) {
         var tema = c.tema;
-        Table linha = new Table();
-        linha.left();
-        linha.pad(2, 4, 2, 4);
-        Label numero = new Label((indice + 1) + ".", tema.ferrugem);
-        numero.setAlignment(Align.right);
-        linha.add(numero).top().padRight(6).minWidth(larguraNumero);
         Label texto = new Label(rotulo, tema.tinta);
         texto.setWrap(true);
+        Image losango = new Image(tema.peca("ui.losango"));
+        losango.setScaling(com.badlogic.gdx.utils.Scaling.none);
+        Table linha = new LinhaOpcao(tema, foco, texto, losango);
+        linha.left();
+        linha.pad(1, 4, 1, 4);
+        linha.add(c.ui.tecla(String.valueOf(indice + 1))).top().padTop(1).padRight(4);
+        linha.add(losango).top().padTop(3).padRight(3);
         linha.add(texto).growX().top();
         Runnable escolher = () -> aoEscolher.accept(indice);
         c.clicavel(linha, escolher);

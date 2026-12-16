@@ -29,7 +29,7 @@ class LimitesUiTest {
         estilo = new Label.LabelStyle(font, Color.WHITE);
     }
 
-    /** Stage de 1280x720 (k = 1: tela virtual de 1280x720). */
+    /** Stage de 1280x720 (k = 2: tela virtual de 640x360, D-193). */
     private static UiStage stage() {
         Headless.screen(1280, 720);
         UiStage s = new UiStage(new ScreenViewport(), Headless.batch());
@@ -132,7 +132,7 @@ class LimitesUiTest {
         assertTrue(ps.get(0).medidas().contains("altura"), ps.get(0).medidas());
 
         UiStage ok = stage();
-        Label folgado = label("Uma pergunta comprida o bastante para quebrar em várias linhas nesta caixa estreita.", 20, 20, 120, 400);
+        Label folgado = label("Uma pergunta comprida o bastante para quebrar em várias linhas nesta caixa estreita.", 20, 20, 120, 330);
         folgado.setWrap(true);
         ok.addActor(folgado);
         assertTrue(checar(ok).isEmpty(), checar(ok).toString());
