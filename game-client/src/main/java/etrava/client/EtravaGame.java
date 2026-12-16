@@ -508,6 +508,7 @@ public final class EtravaGame extends ApplicationAdapter {
     /** O que o roteiro de capturas pode fazer no jogo (V0). */
     private final class CaptureHost implements etrava.client.debug.CaptureScript.Host {
         @Override public void newGame(long seed, String area) {
+            ctx.hud.limparAvisos();   // cada cena do roteiro começa limpa: os avisos da cena anterior não ficam
             sessao.startGame(Simulation.newGame(ctx.content, seed, area));
         }
 
@@ -648,6 +649,7 @@ public final class EtravaGame extends ApplicationAdapter {
                 || ctx.apres.viagemNaEstrada(); // R1-07: na estrada a tela de viagem é o foco, sem HUD por baixo
         ctx.hud.inicio(batch, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), escalaK);
         if (!painel) {
+            ctx.hud.perigo((float) v.health(), (float) ctx.sim.combat().maxHealth(), dt);
             String estado = (v.hunger() >= etrava.sim.economy.Economy.HUNGRY ? ctx.texts.get(v.hunger()
                     >= etrava.sim.economy.Economy.STARVING ? "fome.faminto" : "fome.com_fome") : "")
                     + (ctx.sim.economy().overloaded() ? (v.hunger() >= etrava.sim.economy.Economy.HUNGRY ? " · " : "") + ctx.texts.get("hud.carga") : "")
@@ -658,12 +660,14 @@ public final class EtravaGame extends ApplicationAdapter {
             ctx.hud.topo(relogioDoHud(v), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
             ctx.hud.rotina(etrava.client.ui.Rotina.linhasDoHud(ctx.content, ctx.sim.stateWorld(), ctx.texts)); // F4-07
             if ((v.dialogue() == null || v.dialogue().cena()) && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela; a cena de grupo não
-                String habilidades = v.enemies().isEmpty() ? null // as teclas de luta só aparecem quando há com quem lutar
-                        : ctx.texts.get("hud.habilidades", cooldownText(Combat.HEAVY), cooldownText(Combat.PUSH));
-                ctx.hud.barras((float) v.health(), (float) ctx.sim.combat().maxHealth(), (float) v.stamina(), (float) ctx.sim.combat().maxStamina(),
-                        ctx.texts.get("hud.vida", Math.round(v.health()), Math.round(ctx.sim.combat().maxHealth())),
-                        ctx.texts.get("hud.folego") + " " + Math.round(v.stamina()) + "/" + Math.round(ctx.sim.combat().maxStamina()),
-                        habilidades, dt);
+                Combat c = ctx.sim.combat();
+                double st = v.stamina();
+                ctx.hud.acao(etrava.client.ui.Hud.GOLPE, 0, 0, st < Combat.ATTACK_COST, (int) Combat.ATTACK_COST);
+                acaoComRecarga(etrava.client.ui.Hud.PESADO, Combat.HEAVY, Combat.HEAVY_COOLDOWN, Combat.HEAVY_COST, st);
+                acaoComRecarga(etrava.client.ui.Hud.EMPURRAO, Combat.PUSH, Combat.PUSH_COOLDOWN, Combat.PUSH_COST, st);
+                ctx.hud.acao(etrava.client.ui.Hud.ESQUIVA, 0, 0, st < Combat.DODGE_COST, (int) Combat.DODGE_COST);
+                // os encaixes de luta só sobem quando há com quem lutar
+                ctx.hud.barraDeAcao((float) v.health(), (float) c.maxHealth(), (float) st, (float) c.maxStamina(), !v.enemies().isEmpty(), dt);
                 drawGrupo(v);
             }
         }
@@ -671,7 +675,7 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     /**
-     * R4-07: o grupo no canto de baixo, acima das barras do jogador: retrato pequeno e barra de vida de cada
+     * R4-07: o grupo no canto de baixo à esquerda: retrato pequeno e barra de vida de cada
      * aliado (cinza quando caído). Sem grupo, não desenha nada. Dentro da passada do HUD (unidades da tela virtual).
      */
     private void drawGrupo(WorldView v) {
@@ -680,11 +684,10 @@ public final class EtravaGame extends ApplicationAdapter {
         int s = Math.max(1, Math.round(font.getLineHeight() / 28f));
         float bh = 12 * s, gap = 4 * s, lh = font.getLineHeight();
         int[] pad = tema.pad("ui.couro");
-        float jogadorA = pad[2] + pad[3] + 2 * bh + gap;               // a moldura das barras do jogador
         float retrato = 2 * bh + gap;
         float bw = Math.min(220f * s, Math.max(120f, Math.round(lh * 7))) * 0.7f;
         float pw = pad[0] + pad[1] + retrato + 4 * s + bw, ph = pad[2] + pad[3] + retrato;
-        float x = 8, y = 8 + jogadorA + 4 + lh + 12 + 6;
+        float x = 8, y = 8;   // U3: o canto de baixo à esquerda ficou livre (vida e fôlego são os frascos do centro)
         for (String id : v.party()) {
             boolean caido = !"de_pe".equals(v.allyState(id));
             var npc = ctx.content.npcs().get(id);
@@ -754,11 +757,8 @@ public final class EtravaGame extends ApplicationAdapter {
             float frac = (float) Math.max(0, e.health / def.health());
             boolean windup = EnemyState.WINDUP.equals(e.state);
             boolean meek = !e.hostile();
-            ctx.hud.barraInimigo(px[0], px[1], frac, windup ? 1 : meek ? 2 : 0);
-            if (e.id.equals(entrada.hoverEnemy)) {
-                String label = def.displayName() + (EnemyState.SURRENDERED.equals(e.state) ? " " + ctx.texts.get("combate.rendido_rotulo") : "");
-                ctx.hud.rotulo(px[0], px[1] + 22 * escalaK, label, 1f);
-            }
+            String nome = def.displayName() + (EnemyState.SURRENDERED.equals(e.state) ? " " + ctx.texts.get("combate.rendido_rotulo") : "");
+            ctx.hud.barraInimigo(px[0], px[1], nome, frac, windup ? 1 : meek ? 2 : 0); // U3: a placa já leva o nome
         }
         // números de dano
         for (int i = apres.floaters.size() - 1; i >= 0; i--) {
@@ -771,14 +771,19 @@ public final class EtravaGame extends ApplicationAdapter {
             ActorDraw d = drawOf((String) f[0]);
             if (d == null) continue;
             float rise = (1.1f - (float) f[2]) * 30;
-            ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + 92, px);
-            ctx.hud.numero(px[0], px[1] + rise * escalaK, (String) f[1], (int) f[3] == 0, Math.min(1f, (float) f[2] * 2));
+            // U3: o número nasce sobre a placa do inimigo (que fica a 108 px de arte do chão), um pouco à direita
+            boolean inimigo = (int) f[3] != 0;
+            ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + (inimigo ? 108 : 92), px);
+            ctx.hud.numero(px[0] + (inimigo ? 30 * escalaK : 0), px[1] + (inimigo ? 26 * escalaK : 0) + rise * escalaK, (String) f[1], (int) f[3] == 0, (boolean) f[4], (float) f[2]);
         }
     }
 
-    private String cooldownText(String ability) {
+    /** U3: o encaixe de uma habilidade com recarga: a fração que falta, os segundos (arredondados para cima) e o fôlego. */
+    private void acaoComRecarga(int encaixe, String ability, double recargaSeg, double custo, double folego) {
         long ticks = ctx.sim.combat().cooldownLeft(ability);
-        return ticks <= 0 ? ctx.texts.get("hud.pronto") : String.valueOf((ticks + 29) / 30);
+        float frac = ticks <= 0 ? 0f : (float) (ticks / (recargaSeg * etrava.sim.time.GameClock.TICKS_PER_SECOND));
+        int seg = (int) ((ticks + etrava.sim.time.GameClock.TICKS_PER_SECOND - 1) / etrava.sim.time.GameClock.TICKS_PER_SECOND);
+        ctx.hud.acao(encaixe, frac, seg, folego < custo, (int) custo);
     }
 
     // ---------------------------------------------------------------- NPCs: apontar, falar, legendas

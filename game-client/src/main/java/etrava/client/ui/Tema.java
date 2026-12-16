@@ -177,9 +177,8 @@ public final class Tema implements Disposable {
 
     private Texture pixel;
 
-    /** Anéis escuros em degraus por dentro de um retângulo: o de fora com {@code alfas[0]}. */
-    void vinheta(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float w, float h, int degrau, float[] alfas) {
-        if (alfas == null || alfas.length == 0) return;
+    /** Um pixel branco (para tingir: recarga, vinheta, barras desenhadas); criado na primeira vez, do tema. */
+    public Texture pixel() {
         if (pixel == null) {
             Pixmap px = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
             px.setColor(Color.WHITE);
@@ -187,6 +186,13 @@ public final class Tema implements Disposable {
             pixel = new Texture(px);
             px.dispose();
         }
+        return pixel;
+    }
+
+    /** Anéis escuros em degraus por dentro de um retângulo: o de fora com {@code alfas[0]}. */
+    void vinheta(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float w, float h, int degrau, float[] alfas) {
+        if (alfas == null || alfas.length == 0) return;
+        pixel();
         Color antes = batch.getColor().cpy();
         for (int i = 0; i < alfas.length; i++) {
             float in = i * degrau, rx = x + in, ry = y + in, rw = w - 2 * in, rh = h - 2 * in;

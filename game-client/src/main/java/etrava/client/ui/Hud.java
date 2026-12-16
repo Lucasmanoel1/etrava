@@ -1,10 +1,11 @@
 package etrava.client.ui;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Matrix4;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Disposable;
@@ -31,6 +32,8 @@ public final class Hud implements Disposable {
     private static final float CAUDA_X = 11f;
     private static final int MAX_AVISOS = 4;
     private static final Color NUMERO_DANO = new Color(0.95f, 0.45f, 0.38f, 1f);
+    private static final Color PESADO_COR = new Color(1f, 0.84f, 0.63f, 1f), PERIGO = new Color(0.94f, 0.7f, 0.63f, 1f);
+    private static final Color CUSTO = new Color(0.86f, 0.47f, 0.35f, 1f);
     private static final String ID_BALAO_DIR = "ui.balao_dir";
 
     private final Tema tema;
@@ -50,8 +53,8 @@ public final class Hud implements Disposable {
     private int k = 1;
     /** 0 = dia (sol), 1 = noite (lua); anda até o alvo para o ícone trocar sem salto. */
     private float fase = -1f;
-    private float numeroT;
-    private int ultimaVida = Integer.MIN_VALUE;
+    /** Intensidade da vinheta de perigo (anda até o alvo) e um relógio para os pulsos. */
+    private float perigoA, relogioT;
     /** Onde acaba a plaquinha do topo (e a linha de depuração): as linhas da rotina (F4-07) começam abaixo. */
     private float baixoDoTopo;
 
@@ -117,50 +120,49 @@ public final class Hud implements Disposable {
         b.setColor(1, 1, 1, 1);
     }
 
-    // ---------------------------------------------------------------- canto de cima: dia, hora, dinheiro
+    // ---------------------------------------------------------------- canto de cima: medalhão, dia, hora, dinheiro
 
     /**
-     * Plaquinha de couro no canto de cima à esquerda: sol ou lua (conforme a hora), "Dia N, HH:MM" e a bolsa
-     * com o dinheiro; sob ela, o estado (fome, carga, pausa) e a linha de depuração quando houver.
+     * U3 (maquete do U0): o medalhão com o sol ou a lua no canto de cima à esquerda, a placa com "Dia N · HH:MM"
+     * saindo de trás dele e a placa da bolsa com o dinheiro; sob elas, o estado (fome, carga, pausa) e a linha
+     * de depuração quando houver.
      */
     public void topo(String relogio, int minutoDoDia, String dinheiro, String status, String depuracao, float dt) {
         float alvo = minutoDoDia >= 6 * 60 && minutoDoDia < 19 * 60 ? 0f : 1f;
         if (fase < 0) fase = alvo;
         else fase += Math.signum(alvo - fase) * Math.min(Math.abs(alvo - fase), dt / 0.9f);
 
-        int[] p = tema.pad("ui.couro");
-        float lh = tinta.getLineHeight(), cap = tinta.getCapHeight();
-        int ICONE = ICONE_BASE * escalaTexto();
-        float linha = Math.max(ICONE, Math.round(lh));
-        lay.setText(tinta, relogio);
-        float wRel = lay.width;
-        lay.setText(tinta, dinheiro);
-        float wDin = lay.width;
-        float w1 = ICONE + 6 + wRel + 14 + ICONE + 4 + wDin;
-        boolean tem = status != null && !status.isEmpty();
-        float w2 = 0;
-        if (tem) {
-            lay.setText(tinta, status);
-            w2 = lay.width;
-        }
-        float pw = (float) Math.ceil(Math.max(w1, w2) + p[0] + p[1]);
-        float ph = (float) Math.ceil(p[2] + p[3] + linha + (tem ? lh : 0));
-        float x = M, topo = altura - M, y = topo - ph;
-        peca("ui.couro", x, y, pw, ph, 1f);
+        float mdW = largura("ui.medalhao", 46), mdH = altura("ui.medalhao", 46);
+        float mx = 5, my = altura - 3 - mdH;
+        float lh = claro.getLineHeight(), cap = claro.getCapHeight();
+        float fh = Math.max(20, (float) Math.ceil(lh) + 6);
+        float fx = mx + mdW - 16, fy = Math.round(altura - 13 - fh), centro = fy + fh / 2f;
+        lay.setText(claro, relogio);
+        float fw = (float) Math.ceil(16 + lay.width + 12);
+        peca("ui.placa", fx, fy, fw, fh, 1f);
+        lay.setText(claro, dinheiro);
+        float dx = fx + fw + 5, dw = (float) Math.ceil(6 + ICONE_BASE + 4 + lay.width + 10);
+        peca("ui.placa", dx, fy, dw, fh, 1f);
+        float iy = Math.round(centro - ICONE_BASE / 2f);
+        peca("ui.bolsa", dx + 6, iy, ICONE_BASE, ICONE_BASE, 1f);
+        texto(claro, dinheiro, cClara, 1f, dx + 6 + ICONE_BASE + 4, centro + cap / 2f);
+        texto(claro, relogio, cClara, 1f, fx + 16, centro + cap / 2f);
 
-        float cx = x + p[0], base = topo - p[2] - linha, centro = base + linha / 2f;
-        float iy = Math.round(centro - ICONE / 2f);
-        peca("ui.sol", cx, iy - Math.round(fase * 6), ICONE, ICONE, 1f - fase);
-        peca("ui.lua", cx, iy - Math.round((1f - fase) * 6), ICONE, ICONE, fase);
-        float tx = cx + ICONE + 6;
-        texto(tinta, relogio, cClara, 1f, tx, centro + cap / 2f);
-        float bx = tx + wRel + 14;
-        peca("ui.bolsa", Math.round(bx), iy, ICONE, ICONE, 1f);
-        texto(tinta, dinheiro, cClara, 1f, bx + ICONE + 4, centro + cap / 2f);
-        if (tem) texto(tinta, status, cClara, 0.85f, cx, base - (lh - cap) / 2f);
-        boolean temDep = depuracao != null && !depuracao.isEmpty();
-        if (temDep) texto(claro, depuracao, cClara, 1f, x, y - 4);
-        baixoDoTopo = y - (temDep ? lh + 4 : 0);
+        peca("ui.medalhao", mx, my, mdW, mdH, 1f);
+        float sx = Math.round(mx + mdW / 2f - ICONE_BASE / 2f - 4), sy = Math.round(my + mdH / 2f - ICONE_BASE / 2f + 4);
+        peca("ui.sol", sx, sy - Math.round(fase * 6), ICONE_BASE, ICONE_BASE, 1f - fase);
+        peca("ui.lua", sx, sy - Math.round((1f - fase) * 6), ICONE_BASE, ICONE_BASE, fase);
+
+        float baixo = Math.min(my, fy);
+        if (status != null && !status.isEmpty()) {
+            texto(claro, status, cClara, 0.9f, fx + 16, fy - 3);
+            baixo = Math.min(my, fy - 3 - lh);
+        }
+        if (depuracao != null && !depuracao.isEmpty()) {
+            texto(claro, depuracao, cClara, 1f, mx, baixo - 3);
+            baixo -= 3 + lh;
+        }
+        baixoDoTopo = baixo;
     }
 
     /** F4-07: linhas discretas sob a plaquinha do topo (turno do dia, aluguel, despejo): texto claro com sombra, sem peça. */
@@ -172,63 +174,195 @@ public final class Hud implements Disposable {
         }
     }
 
-    // ---------------------------------------------------------------- canto de baixo: vida e fôlego
+    // ---------------------------------------------------------------- perigo: vida baixa
+
+    /** Vida abaixo de 25 %: as bordas da tela ficam vermelhas e pulsam (mais forte quanto menos vida). Antes do resto do HUD. */
+    public void perigo(float vida, float vidaMax, float dt) {
+        float frac = vidaMax <= 0 ? 1f : vida / vidaMax;
+        float alvo = frac > 0f && frac < 0.25f ? 0.55f + 0.45f * (0.25f - frac) / 0.25f : 0f;
+        perigoA += Math.signum(alvo - perigoA) * Math.min(Math.abs(alvo - perigoA), dt * 1.5f);
+        relogioT += dt;
+        if (perigoA <= 0.01f) return;
+        float pulso = perigoA * (0.7f + 0.3f * MathUtils.sin(relogioT * MathUtils.PI2 / 1.2f));
+        float[] alfas = {0.55f, 0.43f, 0.33f, 0.24f, 0.17f, 0.11f, 0.06f, 0.03f};
+        for (int i = 0; i < alfas.length; i++) {
+            b.setColor(0.6f, 0.03f, 0.02f, alfas[i] * pulso);
+            moldura(i * 7, i * 7, largura - 14 * i, altura - 14 * i, 7);
+        }
+        b.setColor(1, 1, 1, 1);
+    }
+
+    // ---------------------------------------------------------------- pé da tela: barra de ação
+
+    /** Os encaixes da barra de ação, da esquerda para a direita. */
+    public static final int GOLPE = 0, PESADO = 1, EMPURRAO = 2, ESQUIVA = 3;
+    private static final int ACOES = 4, GAP = 5;
+    private static final String[] ICONES = {"ui.ic_golpe", "ui.ic_pesado", "ui.ic_empurrao", "ui.ic_esquiva"};
+    /** A tecla de cada encaixe; null é o clique do mouse (desenhado). */
+    private static final String[] TECLAS = {null, "Q", "E", "Shift"};
+    private final float[] recarga = new float[ACOES], brilho = new float[ACOES], treme = new float[ACOES];
+    private final int[] segundos = new int[ACOES], custo = new int[ACOES];
+    private final boolean[] semFolego = new boolean[ACOES];
+    private final TextureRegion corte = new TextureRegion();
+    /** 0 fora de luta, 1 em luta: anda em 0,2 s para os encaixes subirem e descerem. */
+    private float luta;
 
     /**
-     * Vida e fôlego em barras numa moldura pequena de couro, no canto de baixo. Sem número permanente: o
-     * número aparece com o mouse em cima e por um instante quando a vida muda. {@code habilidades}
-     * (ou null) é a dica das teclas de luta, só com inimigo perto.
+     * O estado de um encaixe neste quadro: {@code recargaFrac} é a fração que falta (0 = pronto), {@code seg} os
+     * segundos que faltam, {@code semFolego} se o fôlego não paga o {@code custo}. Voltar a ficar pronto acende o encaixe uma vez.
      */
-    public void barras(float vida, float vidaMax, float folego, float folegoMax,
-                       String textoVida, String textoFolego, String habilidades, float dt) {
-        int[] p = tema.pad("ui.couro");
-        float lh = tinta.getLineHeight();
-        int s = escalaTexto();
-        float bw = Math.min(220f * s, Math.max(120f, Math.round(lh * 7))), bh = 12 * s, gap = 4 * s;
-        float ico = bh + 3 * s;   // o ícone (12×12 de arte) à esquerda da barra, na mesma altura
-        float pw = ico + bw + p[0] + p[1], ph = p[2] + p[3] + 2 * bh + gap;
-        float x = M, y = M;
-        peca("ui.couro", x, y, pw, ph, 1f);
-        float bx = x + p[0] + ico, cima = y + p[3] + bh + gap;
-        peca("ui.vida", x + p[0], cima, bh, bh, 1f);
-        peca("ui.folego", x + p[0], y + p[3], bh, bh, 1f);
-        barra(bx, cima, bw, bh, vidaMax <= 0 ? 0 : vida / vidaMax, "ui.barra_vida");
-        barra(bx, y + p[3], bw, bh, folegoMax <= 0 ? 0 : folego / folegoMax, "ui.barra_folego");
+    public void acao(int i, float recargaFrac, int seg, boolean semFolego, int custo) {
+        if (recarga[i] > 0f && recargaFrac <= 0f) brilho[i] = 0.6f;
+        recarga[i] = Math.max(0f, Math.min(1f, recargaFrac));
+        segundos[i] = seg;
+        this.semFolego[i] = semFolego;
+        this.custo[i] = custo;
+    }
 
-        int v = Math.round(vida);
-        if (ultimaVida != Integer.MIN_VALUE && v != ultimaVida) numeroT = 2.5f;
-        ultimaVida = v;
-        if (numeroT > 0) numeroT -= dt;
-        float mx = Gdx.input.getX() / (float) k, my = (Gdx.graphics.getHeight() - Gdx.input.getY()) / (float) k;
-        boolean sobre = mx >= x && mx <= x + pw && my >= y && my <= y + ph;
-        if (sobre || numeroT > 0) {
-            placa(textoVida + "   " + textoFolego, x + pw + 4, y + (ph - (lh + 12)) / 2f, largura * 0.5f, 1f);
+    /** A tecla foi apertada e a ação não vai sair: o encaixe treme. */
+    public void recusa(int i) {
+        if (i >= 0 && i < ACOES) treme[i] = 0.3f;
+    }
+
+    /**
+     * O pé da tela (maquete U0): frasco de vida à esquerda e de fôlego à direita, com o número em cima; em luta,
+     * entre eles, a placa com os encaixes (ícone, tecla, recarga, custo) e, à direita, o encaixe pequeno de
+     * render-se. Fora de luta só os frascos, sobre um suporte, meio transparentes.
+     */
+    public void barraDeAcao(float vida, float vidaMax, float folego, float folegoMax, boolean emLuta, float dt) {
+        luta = Math.max(0f, Math.min(1f, luta + (emLuta ? dt : -dt) / 0.2f));
+        float e = luta * luta * (3 - 2 * luta);
+        float fw = largura("ui.frasco_vida", 44), fh = altura("ui.frasco_vida", 48);
+        float ew = largura("ui.encaixe_acao", 28);
+        float slots = ACOES * ew + (ACOES - 1) * GAP, wLuta = slots + 2 * fw + 20, wFora = 2 * fw + 24;
+        float wBarra = Math.round(wFora + (wLuta - wFora) * e);   // os frascos se afastam quando os encaixes sobem
+        float x0 = Math.round((largura - wBarra) / 2f);
+        float alfa = 0.85f + 0.15f * e;
+
+        if (e < 1f) {
+            float sw = largura("ui.suporte", 64), sh = altura("ui.suporte", 14);
+            peca("ui.suporte", Math.round((largura - sw) / 2f), 10, sw, sh, (1f - e) * alfa);
         }
-        if (habilidades != null) placa(habilidades, x, y + ph + 4, largura - 2 * M, 0.95f);
+        if (e > 0f) {
+            float desce = Math.round((1f - e) * 44);
+            float pw = slots + 32, ph = 38;
+            peca("ui.placa", Math.round((largura - pw) / 2f), 2 - desce, pw, ph, e);
+            float sx = Math.round((largura - slots) / 2f);
+            for (int i = 0; i < ACOES; i++) encaixe(i, sx + i * (ew + GAP), 8 - desce, ew, e, dt);
+            render(Math.round((largura + wLuta) / 2f) + 2, 9 - desce, e);
+        }
+        frasco("ui.frasco_vida", x0, 3, fw, fh, vidaMax <= 0 ? 0 : vida / vidaMax, alfa);
+        frasco("ui.frasco_folego", x0 + wBarra - fw, 3, fw, fh, folegoMax <= 0 ? 0 : folego / folegoMax, alfa);
+        float s0 = pequena(claro, 0.8f), cap = claro.getCapHeight();
+        Color suave = tema.corViva("tinta_suave");
+        centrado(claro, Math.round(vida) + "/" + Math.round(vidaMax), suave, alfa, x0 + fw / 2f, 3 + fh + 4 + cap);
+        centrado(claro, Math.round(folego) + "/" + Math.round(folegoMax), suave, alfa, x0 + wBarra - fw / 2f, 3 + fh + 4 + cap);
+        claro.getData().setScale(s0);
     }
 
-    /** Texto grande pede peças maiores: ícones e barras ampliados por um inteiro (pixel de arte nítido). */
-    private int escalaTexto() {
-        return Math.max(1, Math.round(tinta.getLineHeight() / 28f));
-    }
-
-    private void barra(float x, float y, float w, float h, float frac, String preenchimento) {
-        peca("ui.barra_fundo", x, y, w, h, 1f);
+    /** Frasco: o vazio inteiro e, por cima, o cheio cortado na altura do líquido (linhas 9 a 43 de 48 da arte). */
+    private void frasco(String id, float x, float y, float w, float h, float frac, float alfa) {
+        peca("ui.frasco_vazio", x, y, w, h, alfa);
+        TextureRegion cheio = tema.regiao(id);
         frac = Math.max(0f, Math.min(1f, frac));
-        float e = 3 * escalaTexto(), fw = (w - 2 * e) * frac;
-        if (frac > 0f) peca(preenchimento, x + e, y + e, Math.max(4f, fw), h - 2 * e, 1f);
+        if (cheio == null || frac <= 0f) return;
+        int topo = 9, fundo = 43, alto = cheio.getRegionHeight();
+        int n = Math.round(fundo - (fundo - topo) * frac);
+        corte.setRegion(cheio, 0, n, cheio.getRegionWidth(), alto - n);
+        b.setColor(1, 1, 1, alfa);
+        b.draw(corte, x, y, w, (alto - n) * h / alto);
+        b.setColor(1, 1, 1, 1);
     }
 
-    /** Plaquinha escura (dica) com texto claro, canto inferior esquerdo em (x, y), presa dentro da tela. */
-    private void placa(String s, float x, float y, float larguraMax, float alfa) {
-        int[] p = tema.pad("ui.dica");
-        tmp.set(cClara.r, cClara.g, cClara.b, alfa);
-        lay.setText(tinta, s, tmp, Math.max(40f, larguraMax - p[0] - p[1]), Align.left, true);
-        float w = (float) Math.ceil(lay.width) + p[0] + p[1], h = (float) Math.ceil(lay.height) + p[2] + p[3] + 3;
-        x = Math.round(Math.max(M, Math.min(x, largura - M - w)));
-        y = Math.round(Math.max(M, Math.min(y, altura - M - h)));
-        peca("ui.dica", x, y, w, h, alfa);
-        tinta.draw(b, lay, x + p[0], y + h - p[2]);
+    private void encaixe(int i, float x, float y, float ew, float alfa, float dt) {
+        if (brilho[i] > 0) brilho[i] -= dt;
+        if (treme[i] > 0) treme[i] -= dt;
+        float dx = treme[i] > 0 ? Math.round(MathUtils.sin(treme[i] * 70f) * 2f) : 0;
+        x += dx;
+        peca("ui.encaixe_acao", x, y, ew, ew, alfa);
+        float ic = largura(ICONES[i], 24), in = (ew - ic) / 2f;
+        peca(ICONES[i], x + in, y + in, ic, ic, alfa * (semFolego[i] ? 0.4f : 1f));
+        Color brasa = tema.corViva("brasa");
+        if (recarga[i] > 0f) {
+            setor(x + in, y + in, ic, recarga[i], 0.68f * alfa);
+            noCentro(claro, String.valueOf(segundos[i]), cClara, alfa, x + ew / 2f, y + ew / 2f);
+        } else if ((i == PESADO || i == EMPURRAO) && !semFolego[i]) {
+            b.setColor(brasa.r, brasa.g, brasa.b, alfa * (0.3f + 0.15f * MathUtils.sin(relogioT * 3f)));
+            moldura(x + 1, y + 1, ew - 2, ew - 2, 1);
+        }
+        if (brilho[i] > 0f) {
+            float u = brilho[i] / 0.6f;
+            b.setColor(brasa.r, brasa.g, brasa.b, alfa * u);
+            moldura(x - 1, y - 1, ew + 2, ew + 2, 2);
+        }
+        b.setColor(1, 1, 1, 1);
+        if (semFolego[i]) {
+            float s0 = pequena(claro, 0.75f);
+            lay.setText(claro, String.valueOf(custo[i]));
+            texto(claro, String.valueOf(custo[i]), CUSTO, alfa, x + ew - 3 - lay.width, y + ew - 3);
+            claro.getData().setScale(s0);
+        }
+        tecla(TECLAS[i], x - 3, y - 3, alfa);
+    }
+
+    /** O encaixe pequeno de render-se (R), à direita do frasco de fôlego. */
+    private void render(float x, float y, float alfa) {
+        float w = largura("ui.encaixe_peq", 20);
+        peca("ui.encaixe_peq", x, y, w, w, alfa);
+        peca("ui.ic_render", x + 2, y + 2, w - 4, w - 4, alfa);
+        tecla("R", x + w - 8, y - 4, alfa);
+    }
+
+    /** Plaquinha de tecla com a letra; {@code nome} null desenha o mouse com o botão esquerdo em brasa. */
+    private void tecla(String nome, float x, float y, float alfa) {
+        float s0 = pequena(tinta, 0.72f);
+        float th = altura("ui.tecla", 12);
+        if (nome == null) {
+            peca("ui.tecla", x, y, th, th, alfa);
+            // o mouse em pixels de arte: corpo 6x8 de cantos cortados, botão esquerdo em brasa, fio sob os botões
+            Color brasa = tema.corViva("brasa");
+            float mx = x + 3, my = y + 2;
+            b.setColor(cClara.r, cClara.g, cClara.b, alfa);
+            b.draw(tema.pixel(), mx + 1, my, 4, 8);
+            b.draw(tema.pixel(), mx, my + 1, 6, 6);
+            b.setColor(0.12f, 0.09f, 0.08f, alfa);
+            b.draw(tema.pixel(), mx + 1, my + 1, 4, 3);
+            b.draw(tema.pixel(), mx + 3, my + 5, 2, 2);
+            b.setColor(brasa.r, brasa.g, brasa.b, alfa);
+            b.draw(tema.pixel(), mx + 1, my + 5, 2, 2);
+            b.setColor(1, 1, 1, 1);
+        } else {
+            lay.setText(tinta, nome);
+            boolean larga = nome.length() > 1;
+            float tw = larga ? Math.max(largura("ui.tecla_larga", 24), (float) Math.ceil(lay.width) + 8) : th;
+            peca(larga ? "ui.tecla_larga" : "ui.tecla", x, y, tw, th, alfa);
+            noCentro(tinta, nome, cClara, alfa, x + tw / 2f, y + th / 2f + 0.5f);
+        }
+        tinta.getData().setScale(s0);
+    }
+
+    /** A sombra da recarga: um setor que começa no alto e gira no sentido do relógio, em pixels de arte. */
+    private void setor(float x, float y, float lado, float frac, float alfa) {
+        b.setColor(0f, 0f, 0f, alfa);
+        int n = Math.round(lado);
+        float c = n / 2f, limite = frac * 360f;
+        for (int j = 0; j < n; j++) {
+            int ini = -1;
+            for (int i = 0; i <= n; i++) {
+                boolean dentro = false;
+                if (i < n) {
+                    float ang = MathUtils.atan2(i + 0.5f - c, j + 0.5f - c) * MathUtils.radDeg;   // 0 no alto, horário
+                    if (ang < 0) ang += 360f;
+                    dentro = ang < limite;
+                }
+                if (dentro && ini < 0) ini = i;
+                else if (!dentro && ini >= 0) {
+                    b.draw(tema.pixel(), x + ini, y + j, i - ini, 1);
+                    ini = -1;
+                }
+            }
+        }
+        b.setColor(1, 1, 1, 1);
     }
 
     // ---------------------------------------------------------------- avisos
@@ -252,7 +386,7 @@ public final class Hud implements Disposable {
     /** Tira todos os avisos da tela (novo jogo pelo console: o bilhete do jogo anterior não fica). */
     public void limparAvisos() { avisos.clear(); }
 
-    /** Bilhetes no canto de cima à direita: o mais novo no alto, os outros descem; ninguém se sobrepõe. */
+    /** Fitas no canto de cima à direita (losango e texto claro): o mais novo no alto, os outros descem; ninguém se sobrepõe. */
     public void avisos(float dt) {
         for (int i = avisos.size() - 1; i >= 0; i--) {
             Aviso a = avisos.get(i);
@@ -260,28 +394,30 @@ public final class Hud implements Disposable {
             if (a.t >= a.dur) avisos.remove(i);
         }
         if (avisos.isEmpty()) return;
-        int[] p = tema.pad("ui.bilhete");
-        float maxW = Math.min(largura * 0.4f, 24 * tinta.getLineHeight());
-        float y = altura - M;
+        float maxW = Math.min(largura * 0.4f, 24 * claro.getLineHeight());
+        float los = largura("ui.losango", 10);
+        float y = altura - 11;
         for (int i = avisos.size() - 1; i >= 0; i--) {
             Aviso a = avisos.get(i);
-            lay.setText(tinta, a.texto, cTinta, maxW - p[0] - p[1], Align.left, true);
-            float w = (float) Math.ceil(lay.width) + p[0] + p[1];
-            float h = Math.max((float) Math.ceil(lay.height) + p[2] + p[3] + 2, 28f);
+            lay.setText(claro, a.texto, cClara, maxW - 23, Align.left, true);
+            float w = (float) Math.ceil(lay.width) + 23;
+            float h = Math.max((float) Math.ceil(lay.height) + 10, 18f);
             float alvo = y - h;
             a.y = Float.isNaN(a.y) ? alvo : a.y + (alvo - a.y) * Math.min(1f, dt * 14f);
-            float desliza = 0f;
+            float desliza = 0f, alfa = 1f;
             if (a.t < ENTRA) {
                 float u = 1f - a.t / ENTRA;
                 desliza = u * u * u;
             } else if (a.t > a.dur - SAI) {
-                float u = (a.t - (a.dur - SAI)) / SAI;
-                desliza = u * u;
+                alfa = 1f - (a.t - (a.dur - SAI)) / SAI;
             }
-            float x = Math.round(largura - M - w + desliza * (w + M));
+            float x = Math.round(largura - 7 - w + desliza * (w + 7));
             float ay = Math.round(a.y);
-            peca("ui.bilhete", x, ay, w, h, 1f);
-            tinta.draw(b, lay, x + p[0], ay + h - p[2]);
+            peca("ui.placa", x, ay, w, h, alfa);
+            float topo = Math.round(ay + (h + lay.height) / 2f);
+            peca("ui.losango", x + 5, Math.round(topo - claro.getCapHeight() / 2f - los / 2f), los, los, alfa);
+            if (alfa < 1f) lay.setText(claro, a.texto, tmp.set(cClara.r, cClara.g, cClara.b, alfa), maxW - 23, Align.left, true);
+            claro.draw(b, lay, x + 15, topo);
             y = alvo - 4;
         }
     }
@@ -332,35 +468,116 @@ public final class Hud implements Disposable {
         tinta.draw(b, lay, x + p[0], y + h - p[2]);
     }
 
-    // ---------------------------------------------------------------- combate: barra de vida e número de dano
+    // ---------------------------------------------------------------- combate: placa do inimigo e número de dano
 
     /**
-     * Barra de vida de um inimigo, centrada em ({@code sx}, {@code sy}) (pixels de tela, y para cima), com as
-     * peças do tema na escala k. {@code estado}: 0 comum, 1 golpe a caminho (moldura avermelhada), 2 inimigo manso
-     * (barra verde). Entra nos ocupados: um balão desenhado depois sobe em vez de cobri-la.
+     * Placa do inimigo (maquete U0): o nome em cima e a barra de vida embaixo, centrada em ({@code sx}, {@code sy})
+     * (pixels de tela, y para cima). {@code estado}: 0 comum, 1 golpe a caminho (nome avermelhado e brilho vermelho
+     * pulsando em volta), 2 inimigo manso (barra verde). Entra nos ocupados: um balão desenhado depois sobe.
      */
-    public void barraInimigo(float sx, float sy, float frac, int estado) {
-        float w = 40, h = 8;
+    public void barraInimigo(float sx, float sy, String nome, float frac, int estado) {
+        float s0 = pequena(claro, 0.8f);
+        int[] p = tema.pad("ui.placa");
+        lay.setText(claro, nome);
+        float w = Math.max(66, (float) Math.ceil(lay.width) + 14);
+        float h = (float) Math.ceil(p[2] + claro.getCapHeight() + 4 + 4 + p[3]);
         float x = Math.round(sx / k - w / 2f), y = Math.round(sy / k);
         x = Math.max(M, Math.min(x, largura - M - w));
         y = Math.max(M, Math.min(y, altura - M - h));
-        if (estado == 1) b.setColor(1f, 0.55f, 0.45f, 1f);
-        tema.peca("ui.barra_fundo").draw(b, x, y, w, h);
-        b.setColor(1, 1, 1, 1);
+        if (estado == 1) {
+            float pulso = 0.6f + 0.4f * MathUtils.sin(relogioT * 12f);
+            for (int i = 3; i >= 1; i--) {
+                b.setColor(0.9f, 0.16f, 0.1f, pulso * (0.55f - i * 0.14f));
+                moldura(x - i, y - i, w + 2 * i, h + 2 * i, 1);
+            }
+            b.setColor(1, 1, 1, 1);
+        }
+        peca("ui.placa", x, y, w, h, 1f);
+        noCentro(claro, nome, estado == 1 ? PERIGO : cClara, 1f, x + w / 2f, y + h - p[2] - claro.getCapHeight() / 2f);
+        claro.getData().setScale(s0);
+        float bx = x + 5, bw = w - 10, by = y + p[3] - 1, bh = 4;
+        b.setColor(0.055f, 0.03f, 0.027f, 1f);
+        b.draw(tema.pixel(), bx, by, bw, bh);
         frac = Math.max(0f, Math.min(1f, frac));
-        if (frac > 0f) peca(estado == 2 ? "ui.barra_folego" : "ui.barra_vida", x + 2, y + 2, Math.max(2f, (w - 4) * frac), h - 4, 1f);
+        float fw = Math.round(bw * frac);
+        if (fw > 0) {
+            if (estado == 2) b.setColor(0.27f, 0.45f, 0.22f, 1f);
+            else b.setColor(0.59f, 0.1f, 0.086f, 1f);
+            b.draw(tema.pixel(), bx, by, fw, bh);
+            if (estado == 2) b.setColor(0.45f, 0.65f, 0.35f, 1f);
+            else b.setColor(0.82f, 0.27f, 0.2f, 1f);
+            b.draw(tema.pixel(), bx, by + bh - 1, fw, 1);
+        }
+        b.setColor(1, 1, 1, 1);
         ocupados.add(new float[] {x, y, w, h});
     }
 
-    /** Número flutuante de dano em ({@code sx}, {@code sy}) (pixels de tela): rosado para dano em quem apanha, claro nos demais. */
-    public void numero(float sx, float sy, String texto, boolean dano, float alfa) {
-        Color c = dano ? NUMERO_DANO : cClara;
+    /**
+     * Número de dano em ({@code sx}, {@code sy}) (pixels de tela) com contorno escuro de um pixel de arte: rosado
+     * no dano em quem apanha, claro nos demais, maior e dourado no golpe pesado. {@code t} é o tempo que falta
+     * (de 1,1 a 0): no começo o número dá um pulinho de tamanho.
+     */
+    public void numero(float sx, float sy, String texto, boolean dano, boolean pesado, float t) {
+        float alfa = Math.min(1f, t * 2f);
+        float pulo = t > 0.9f ? 1f + (t - 0.9f) / 0.2f * 0.35f : 1f;
+        float s0 = pequena(tinta, (pesado ? 1.5f : 1.2f) * pulo);
+        Color c = dano ? NUMERO_DANO : pesado ? PESADO_COR : cClara;
+        lay.setText(tinta, texto);
+        float x = Math.round(sx / k - lay.width / 2f), y = Math.round(sy / k);
+        tmp.set(0.08f, 0.024f, 0.016f, alfa);
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dy = -1; dy <= 1; dy++)
+                if (dx != 0 || dy != 0) {
+                    lay.setText(tinta, texto, tmp, 0, Align.left, false);
+                    tinta.draw(b, lay, x + dx, y + dy);
+                }
         tmp.set(c.r, c.g, c.b, alfa);
-        lay.setText(claro, texto, tmp, 0, Align.left, false);
-        claro.draw(b, lay, Math.round(sx / k - lay.width / 2f), Math.round(sy / k));
+        lay.setText(tinta, texto, tmp, 0, Align.left, false);
+        tinta.draw(b, lay, x, y);
+        tinta.getData().setScale(s0);
     }
 
     // ---------------------------------------------------------------- baixo nível
+
+    /** Largura natural da peça (pixels de arte), ou {@code padrao} se for 9-patch ou faltar. */
+    private float largura(String id, float padrao) {
+        TextureRegion r = tema.regiao(id);
+        return r == null ? padrao : r.getRegionWidth();
+    }
+
+    private float altura(String id, float padrao) {
+        TextureRegion r = tema.regiao(id);
+        return r == null ? padrao : r.getRegionHeight();
+    }
+
+    /** Muda a escala da fonte para {@code fator} vezes a dela (1/k) e devolve a de antes, para restaurar. */
+    private static float pequena(BitmapFont f, float fator) {
+        float s0 = f.getScaleX();
+        f.getData().setScale(s0 * fator);
+        return s0;
+    }
+
+    /** Uma moldura de {@code e} unidades por dentro do retângulo, na cor do batch. */
+    private void moldura(float x, float y, float w, float h, float e) {
+        if (w <= 0 || h <= 0) return;
+        b.draw(tema.pixel(), x, y, w, e);
+        b.draw(tema.pixel(), x, y + h - e, w, e);
+        b.draw(tema.pixel(), x, y + e, e, h - 2 * e);
+        b.draw(tema.pixel(), x + w - e, y + e, e, h - 2 * e);
+    }
+
+    /** Texto de uma linha centrado em ({@code cx}, {@code cy}) (pela altura das maiúsculas). */
+    private void noCentro(BitmapFont f, String s, Color cor, float alfa, float cx, float cy) {
+        tmp.set(cor.r, cor.g, cor.b, cor.a * alfa);
+        lay.setText(f, s, tmp, 0, Align.left, false);
+        f.draw(b, lay, Math.round(cx - lay.width / 2f), Math.round(cy + f.getCapHeight() / 2f));
+    }
+
+    private void centrado(BitmapFont f, String s, Color cor, float alfa, float cx, float topo) {
+        tmp.set(cor.r, cor.g, cor.b, cor.a * alfa);
+        lay.setText(f, s, tmp, 0, Align.left, false);
+        f.draw(b, lay, Math.round(cx - lay.width / 2f), Math.round(topo));
+    }
 
     private void peca(String id, float x, float y, float w, float h, float alfa) {
         if (alfa <= 0f) return;

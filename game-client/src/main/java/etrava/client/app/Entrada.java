@@ -232,9 +232,18 @@ public final class Entrada extends InputAdapter {
         }
         if (ctx.paused) return false;
         switch (keycode) { // combate (RF-221, RF-222)
-            case Input.Keys.Q -> ctx.sim.submit(new Command.Ability(Combat.HEAVY));
-            case Input.Keys.E -> ctx.sim.submit(new Command.Ability(Combat.PUSH));
-            case Input.Keys.SHIFT_LEFT, Input.Keys.SHIFT_RIGHT -> ctx.sim.submit(new Command.Dodge(lastDirX, lastDirY));
+            case Input.Keys.Q -> {
+                recusa(etrava.client.ui.Hud.PESADO, Combat.HEAVY, Combat.HEAVY_COST);
+                ctx.sim.submit(new Command.Ability(Combat.HEAVY));
+            }
+            case Input.Keys.E -> {
+                recusa(etrava.client.ui.Hud.EMPURRAO, Combat.PUSH, Combat.PUSH_COST);
+                ctx.sim.submit(new Command.Ability(Combat.PUSH));
+            }
+            case Input.Keys.SHIFT_LEFT, Input.Keys.SHIFT_RIGHT -> {
+                recusa(etrava.client.ui.Hud.ESQUIVA, null, Combat.DODGE_COST);
+                ctx.sim.submit(new Command.Dodge(lastDirX, lastDirY));
+            }
             case Input.Keys.R -> ctx.sim.submit(new Command.Surrender());
             default -> {
                 return false;
@@ -373,4 +382,11 @@ public final class Entrada extends InputAdapter {
     }
 
     private float wheel;
+
+    /** U3: a tecla de luta que não vai sair (em recarga ou sem fôlego) faz o encaixe tremer na barra de ação. */
+    private void recusa(int encaixe, String habilidade, double custo) {
+        if (ctx.sim.view().enemies().isEmpty()) return;
+        boolean recarga = habilidade != null && ctx.sim.combat().cooldownLeft(habilidade) > 0;
+        if (recarga || ctx.sim.view().stamina() < custo) ctx.hud.recusa(encaixe);
+    }
 }

@@ -39,7 +39,7 @@ public final class ComandosDeConsole {
                         + "arcos | arco ID ESTAGIO | prop CHAVE ESTADO | status NPC SITUACAO | ato ID | epilogo\n"
                         + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro [MOEDA] N | cambista COMERCIO | origem ID\n"
                         + "fome N | vida | precos\n"
-                        + "encontro ID | saude N | inimigos | equipar ITEM\n"
+                        + "encontro ID | puxar [M] | saude N | folego N | usar golpe_pesado|empurrao | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "aviso TEXTO | balao ID TEXTO | pele [ferrugem|caldris|nenhuma] (U1) | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
@@ -353,25 +353,33 @@ public final class ComandosDeConsole {
             case "saude":
                 ctx.sim.stateWorld().health = Math.max(1, Math.min(ctx.sim.combat().maxHealth(), num(p, 1)));
                 return "vida " + Math.round(v.health());
+            case "folego": // U3 (capturas): fôlego do jogador
+                ctx.sim.stateWorld().stamina = Math.max(0, Math.min(ctx.sim.combat().maxStamina(), num(p, 1)));
+                return "fôlego " + Math.round(ctx.sim.view().stamina());
+            case "usar": // U3 (capturas): usa golpe_pesado ou empurrao, como Q e E
+                if (p.length < 2) return "uso: usar golpe_pesado|empurrao";
+                ctx.sim.submit(new Command.Ability(p[1]));
+                return "usou " + p[1];
             case "inimigos": {
                 StringBuilder sb = new StringBuilder();
                 for (var e : v.enemies())
                     sb.append(String.format(Locale.ROOT, "%s %s vida %.0f (%.1f, %.1f)%n", e.id, e.state, e.health, e.x, e.y));
                 return sb.length() == 0 ? "ninguém" : sb.toString().trim();
             }
-            case "puxar": { // depuração (V3, capturas): traz os inimigos da área para 4 m do jogador
+            case "puxar": { // depuração (V3, capturas): traz os inimigos da área para 4 m do jogador (ou M: "puxar 1.2")
                 var w = ctx.sim.stateWorld();
+                double dist = p.length > 1 ? num(p, 1) : 4;
                 int i = 0;
                 for (var e : w.enemies) {
                     double a = 2 * Math.PI * i++ / Math.max(1, w.enemies.size()) + 0.6;
-                    e.x = w.player.x + 4 * Math.cos(a);
-                    e.y = w.player.y + 4 * Math.sin(a);
+                    e.x = w.player.x + dist * Math.cos(a);
+                    e.y = w.player.y + dist * Math.sin(a);
                     e.homeX = e.x;
                     e.homeY = e.y;
                     e.path.clear();
                 }
                 ctx.previous.clear();
-                return w.enemies.size() + " inimigo(s) a 4 m";
+                return w.enemies.size() + " inimigo(s) a " + dist + " m";
             }
             case "fome":
                 ctx.sim.stateWorld().hunger = Math.max(0, Math.min(100, num(p, 1)));

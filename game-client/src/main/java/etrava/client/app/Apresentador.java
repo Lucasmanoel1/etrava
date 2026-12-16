@@ -150,7 +150,7 @@ public final class Apresentador {
                 case SimEvent.Hit h -> {
                     String who = h.target();
                     floaters.add(new Object[] {who, h.damage() <= 0 ? ctx.texts.get("combate.errou")
-                            : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1});
+                            : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1, h.heavy() && h.damage() > 0});
                     if (h.damage() > 0) flashes.put(who, 0.25f);
                     strikes.put(h.attacker(), STRIKE_TIME);
                     pesados.put(h.attacker(), h.heavy());

@@ -4,9 +4,49 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** **U1b feito, na parada** (D-193, `docs/expansao/fase-u/U1b.md`): interface numa tela virtual de 640×360 e componentes comuns. Próximo, depois do ok do diretor: **U3 HUD e combate** (maquete → jogo → captura lado a lado).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). **U3 feito, na parada** (D-194, `docs/expansao/fase-u/U3.md`): HUD e combate pela maquete do U0. Próximo, depois do ok do diretor: **U2 menu, novo jogo e pausa**, ou um marco de pele (menos ferro), se ele preferir.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do U3 (HUD e combate)
+**Feito:**
+- **Relógio:** medalhão com sol ou lua; placa de dia, clima e hora; placa da bolsa.
+- **Barra de ação no pé da tela:**
+  - frascos de vida e fôlego, com número em cima;
+  - em luta sobem os encaixes de golpe (mouse), pesado (Q), empurrão (E) e esquiva (Shift), mais render-se (R) à parte;
+  - recarga em setor que gira, com os segundos;
+  - sem fôlego, o ícone apaga e mostra o custo;
+  - brasa quando está pronto e quando volta a ficar;
+  - tremida na tecla recusada;
+  - fora de luta, só os frascos sobre o suporte.
+- **Inimigo:** placa com nome e barra; no golpe a caminho, brilho vermelho.
+- **Números de dano:** com contorno e pulinho; o golpe pesado sai maior e dourado.
+- **Perigo:** vinheta vermelha pulsando com a vida abaixo de 25 %.
+- **Avisos:** em fita com losango.
+- **Grupo:** no canto de baixo à esquerda.
+- **Console:** `puxar [M]`, `usar golpe_pesado|empurrao`, `folego N`.
+- O `core-sim` não mudou.
+
+**Testes:**
+- `:game-client:test` verde.
+- Roteiro `u3`: 8 capturas (rua de dia e de noite, avisos, luta em 720p e 1080p, sem fôlego, texto 1,5 em 5:4), limites com 0 problema, olhadas, cinco rodadas de correção:
+  - vinheta fraca;
+  - mouse ilegível;
+  - número em cima da placa;
+  - frascos longe demais fora de luta;
+  - avisos de uma cena vazando para a seguinte.
+- `validateContent` e `:core-sim:test` não rodaram (nada de núcleo ou conteúdo mudou).
+
+**Como ver:**
+- `docs/capturas/u3/comparar_luta.png` (antes, maquete, jogo) e `comparar_rua.png`.
+- As demais capturas estão em `docs/capturas/u3/`.
+- Para regerar: `gradlew :game-client:captures -Proteiro=u3 -Psaida=build/u3/u3`.
+- No IntelliJ: `gradlew run`, sair pela estrada até os lobos (ou F1: `encontro lobos_estrada`, `puxar`) e lutar com clique, Q, E, Shift e R.
+
+**Problemas conhecidos:**
+- A estética de ferro antigo não agrada ao diretor; a troca de pele fica para um marco próprio.
+- Fora do U3: lacre nos avisos de crônica, frasco rachado sem fôlego, líquido balançando.
+- Um balão de fala no alto à direita pode passar por cima de um aviso (já era assim).
 
 ## Parada do U1b (escala da interface e base de layout)
 **Feito:**
