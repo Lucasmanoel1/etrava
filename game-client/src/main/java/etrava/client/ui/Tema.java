@@ -482,6 +482,11 @@ public final class Tema implements Disposable {
      */
     private Drawable folhaNoLugar(String id) {
         if (peleAtual == null) return null;
+        Drawable o = ornadoNoLugar(id);
+        if (o != null) {
+            pads.put(id, new int[] {(int) o.getLeftWidth(), (int) o.getRightWidth(), (int) o.getTopHeight(), (int) o.getBottomHeight()});
+            return o;
+        }
         Folha f = switch (id) {
             case "ui.painel_madeira" -> Folha.painel(this);
             case "ui.pergaminho_escuro" -> Folha.poco(this);
@@ -517,7 +522,9 @@ public final class Tema implements Disposable {
         Texture t = ladrilho(id.substring(3));
         Folha poco = Folha.encaixe(this);
         int borda = 5;
-        TextureRegion miolo = t == null || t.getWidth() <= 2 * borda ? null
+        Texture silhueta = ornado(id.substring(3)); // U5: a silhueta de um item de verdade, sem borda
+        TextureRegion miolo = silhueta != null ? new TextureRegion(silhueta)
+                : t == null || t.getWidth() <= 2 * borda ? null
                 : new TextureRegion(t, borda, borda, t.getWidth() - 2 * borda, t.getHeight() - 2 * borda);
         int lado = t == null ? 26 : t.getWidth();
         BaseDrawable d = new BaseDrawable() {
@@ -670,6 +677,57 @@ public final class Tema implements Disposable {
         }
         cursores.put(chave, c);
         return c;
+    }
+
+    /**
+     * U5 (D-197): a linguagem ornada da referência do diretor por cima da folha de couro: moldura de bronze nos
+     * painéis, placa com pontas de losango, moldura de retrato, tecla e as peças novas da conversa. Peça sem PNG
+     * em {@code assets/ui/ornado/} devolve null e vale a folha do U4.
+     */
+    private Drawable ornadoNoLugar(String id) {
+        return switch (id) {
+            case "ui.painel_madeira" -> Ornado.painel(this);
+            case "ui.placa" -> Ornado.placa(this, 9, 9, 4, 4);
+            case "ui.moldura_retrato" -> Ornado.retrato(this);
+            case "ui.tecla_larga" -> Ornado.simples(this, "tecla", 4, 4, 4, 2, 3);
+            case "ui.caixa_numero" -> Ornado.simples(this, "caixa_numero", 4, 3, 3, 1, 2);
+            case "ui.opcao_sel" -> Ornado.simples(this, "opcao_sel", 5, 6, 6, 2, 2);
+            case "ui.opcao_sobre" -> Ornado.simples(this, "opcao_sobre", 5, 6, 6, 2, 2);
+            case "ui.divisoria" -> nove("divisoria", 6, 6, 0, 0);
+            case "ui.tecla" -> nove("tecla", 4, 4, 4, 4);
+            case "ui.divisoria_v" -> nove("divisoria_v", 0, 0, 6, 6);
+            case "ui.deslizante_trilho" -> nove("deslizante_trilho", 3, 3, 0, 0);
+            case "ui.losango" -> {
+                Texture t = ornado("losango_ponta");
+                yield t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable(new TextureRegion(t));
+            }
+            case "ui.seta", "ui.setas", "ui.aviso", "ui.losango_ponta", "ui.divisoria_ornada", "ui.deslizante_pino", "ui.medalhao",
+                    "ui.encaixe_acao", "ui.encaixe_peq", "ui.ic_golpe", "ui.ic_pesado", "ui.ic_empurrao", "ui.ic_esquiva", "ui.ic_render" -> {
+                Texture t = ornado(id.substring(3));
+                yield t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable(new TextureRegion(t));
+            }
+            default -> null;
+        };
+    }
+
+    private Drawable nove(String nome, int esq, int dir, int cima, int baixo) {
+        Texture t = ornado(nome);
+        return t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable(
+                new com.badlogic.gdx.graphics.g2d.NinePatch(t, esq, dir, cima, baixo));
+    }
+
+    /** Uma peça de {@code assets/ui/ornado/} (U5), a mesma em toda pele; null sem o arquivo. */
+    Texture ornado(String nome) {
+        String chave = "ornado/" + nome;
+        if (ladrilhos.containsKey(chave)) return ladrilhos.get(chave);
+        Path p = raiz.resolve("ui/ornado/" + nome + ".png");
+        Texture t = null;
+        if (Files.exists(p) && Gdx.files != null) {
+            t = new Texture(Gdx.files.absolute(p.toString()));
+            t.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        }
+        ladrilhos.put(chave, t);
+        return t;
     }
 
     private final Map<String, Texture> ladrilhos = new HashMap<>();

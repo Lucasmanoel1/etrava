@@ -22,7 +22,7 @@ public final class Fonts {
     private static final Logger LOG = LoggerFactory.getLogger(Fonts.class);
     /** Altura do texto corrido no tamanho normal, em pixels de tela. */
     public static final int BASE_SIZE = 19;
-    private static final String CHARS = FreeTypeFontGenerator.DEFAULT_CHARS + "—–…−→‘’“”•";
+    private static final String CHARS = FreeTypeFontGenerator.DEFAULT_CHARS + "—–…−→↑↓‘’“”•";
 
     private final Path assetsDir;
     private final AssetManifest manifest;
@@ -107,7 +107,12 @@ public final class Fonts {
                     p.shadowColor = new Color(0.04f, 0.03f, 0.03f, 0.8f);
                 }
                 BitmapFont font = generator.generateFont(p);
-                if (k > 1) font.getData().setScale(1f / k);
+                if (k > 1) {
+                    font.getData().setScale(1f / k);
+                    // U5 (D-197): com a fonte a 1/k, arredondar cada letra a um pixel de arte (k px de tela) comia
+                    // espaços e soltava letras ("DATAVERNA", "a notado"); sem arredondar, cada letra cai no pixel de tela
+                    font.setUseIntegerPositions(false);
+                }
                 return font;
             } catch (RuntimeException | UnsatisfiedLinkError ex) {
                 LOG.warn("Fonte '{}' não carregou ({}); usando a fonte embutida", id, ex.getMessage());

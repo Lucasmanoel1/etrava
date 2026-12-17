@@ -4,9 +4,36 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito, na parada de fim da Fase U** (D-196, `docs/expansao/fase-u/U4.md`): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Próximo, depois do ok do diretor: etiqueta `v0.3.5` e a **0.4 — Sobrenatural (Fase S)**, que começa pelo plano (`docs/expansao/v0.4/PLANO.md`).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Próximo, depois do ok do diretor: etiqueta `v0.3.5` e a **0.4 — Sobrenatural (Fase S)**, que começa pelo plano (`docs/expansao/v0.4/PLANO.md`).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do U5 (pedido do diretor antes de fechar a Fase U)
+**Feito (D-197):**
+- **Referência:** a imagem `docs/fiz-com-IA.png` virou o padrão: bronze envelhecido em linha dupla, losangos nos cantos e no meio das bordas, placas com pontas de losango.
+- **Conversa refeita:**
+  - o retrato numa moldura própria, da altura do painel;
+  - o nome numa placa ornada;
+  - a primeira opção já acesa numa barra dourada com seta, e o mouse leva o destaque;
+  - o número numa caixinha;
+  - no rodapé, "↑↓ escolhem" (as teclas 1 a 9 continuam).
+- **Letras:** acabou o espaçamento torto ("DATAVERNA", "a notado") em todas as telas.
+- **Outras telas pelo tema:** mochila, comércio, ficha, opções, menu e HUD. Entram a moldura ornada, as placas, as divisórias e o deslizante de bronze, o medalhão com tachas, os encaixes de ação, o sinal de aviso e as teclas.
+- **Ícones:** os 65 itens e os 5 de luta com contorno, luz e contraste, na paleta v3. Os encaixes de equipamento mostram a silhueta de itens de verdade.
+- O `core-sim` não mudou.
+
+**Testes:**
+- `:game-client:test` verde.
+- `validateContent` sem avisos.
+- Roteiro `u4`: 42 capturas, 0 problema de limites, olhadas (conversa, mochila, comércio, ficha, opções, menu, luta).
+
+**Como ver:**
+- `gradlew :game-client:captures -Proteiro=u4 -Psaida=build/u5/u5`.
+- Para regerar a arte: `python tools/art/ui_ornado.py` e `python tools/art/icones_acabamento.py`. Depois de um `renderArt` dos itens, use `--de-novo`.
+
+**Problemas conhecidos:**
+- Os frascos de vida e de fôlego ainda têm a tampa de ferro.
+- Presos à paleta v3, alguns ícones perderam parte do brilho.
 
 ## Parada do U4 (fim da Fase U, 0.3.5)
 **Feito:**

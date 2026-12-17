@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.BaseDrawable;
  * o cartão está aceso ou escolhido. Tudo em pixels de arte; lê a pele a cada desenho.
  */
 final class Folha extends BaseDrawable {
+    private static final Color BRONZE = new Color(0.70f, 0.52f, 0.28f, 1f), OURO = new Color(0.91f, 0.77f, 0.48f, 1f);
     private static final float[] VINHETA = {0.30f, 0.20f, 0.12f, 0.06f};
     private static final float[] VINHETA_PEQ = {0.22f, 0.10f};
     private final Tema tema;
@@ -112,9 +113,10 @@ final class Folha extends BaseDrawable {
         }
         // fio: brasa apagada; aceso, brasa viva
         boolean liga = aceso != null && aceso.getAsBoolean();
-        Color b = tema.cor("brasa");
-        float f = liga ? 1f : fio, fa = liga ? 0.95f : 0.4f + fio * 0.35f;
-        batch.setColor(b.r * f, b.g * f, b.b * f, fa * a);
+        // U5 (D-197): o fio é bronze, como na referência do diretor; aceso, ouro velho
+        Color b = liga ? OURO : BRONZE;
+        float f = liga ? 1f : 0.55f + fio, fa = liga ? 0.95f : 0.5f + fio * 0.4f;
+        batch.setColor(Math.min(1f, b.r * f), Math.min(1f, b.g * f), Math.min(1f, b.b * f), fa * a);
         batch.draw(px, ix, iy, iw, 1);
         batch.draw(px, ix, iy + ih - 1, iw, 1);
         batch.draw(px, ix, iy + 1, 1, ih - 2);

@@ -395,12 +395,12 @@ public final class Hud implements Disposable {
         }
         if (avisos.isEmpty()) return;
         float maxW = Math.min(largura * 0.4f, 24 * claro.getLineHeight());
-        float los = largura("ui.losango", 10);
+        float los = largura(tema.pele() != null ? "ui.aviso" : "ui.losango", 10); // U5: o sinal de aviso ornado
         float y = altura - 11;
         for (int i = avisos.size() - 1; i >= 0; i--) {
             Aviso a = avisos.get(i);
-            lay.setText(claro, a.texto, cClara, maxW - 23, Align.left, true);
-            float w = (float) Math.ceil(lay.width) + 23;
+            lay.setText(claro, a.texto, cClara, maxW - 27, Align.left, true);
+            float w = (float) Math.ceil(lay.width) + 27;
             float h = Math.max((float) Math.ceil(lay.height) + 10, 18f);
             float alvo = y - h;
             a.y = Float.isNaN(a.y) ? alvo : a.y + (alvo - a.y) * Math.min(1f, dt * 14f);
@@ -411,13 +411,13 @@ public final class Hud implements Disposable {
             } else if (a.t > a.dur - SAI) {
                 alfa = 1f - (a.t - (a.dur - SAI)) / SAI;
             }
-            float x = Math.round(largura - 7 - w + desliza * (w + 7));
+            float x = Math.round(largura - 9 - w + desliza * (w + 9));
             float ay = Math.round(a.y);
             peca("ui.placa", x, ay, w, h, alfa);
             float topo = Math.round(ay + (h + lay.height) / 2f);
-            peca("ui.losango", x + 5, Math.round(topo - claro.getCapHeight() / 2f - los / 2f), los, los, alfa);
-            if (alfa < 1f) lay.setText(claro, a.texto, tmp.set(cClara.r, cClara.g, cClara.b, alfa), maxW - 23, Align.left, true);
-            claro.draw(b, lay, x + 15, topo);
+            peca(tema.pele() != null ? "ui.aviso" : "ui.losango", x + 6, Math.round(topo - claro.getCapHeight() / 2f - los / 2f), los, los, alfa);
+            if (alfa < 1f) lay.setText(claro, a.texto, tmp.set(cClara.r, cClara.g, cClara.b, alfa), maxW - 27, Align.left, true);
+            claro.draw(b, lay, x + 20, topo);
             y = alvo - 4;
         }
     }

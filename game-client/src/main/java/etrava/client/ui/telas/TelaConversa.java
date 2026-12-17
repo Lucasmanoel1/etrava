@@ -119,8 +119,9 @@ public final class TelaConversa {
                 rotulos.add(c.texts.get("dialogo.perguntar", fato.text(versao)));
             }
         }
-        float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00." : "0.").width;
-        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).row();
+        float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00" : "0").width;
+        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).padBottom(1).row();
+        foco.restaurar(0); // U5: a primeira já vem escolhida, como na referência
 
         float altura = c.stage.getHeight();
         float maxTexto = Math.max(5 * tema.fonte.getLineHeight(), altura * 0.3f);
@@ -135,7 +136,7 @@ public final class TelaConversa {
         Table corpo = new Table();
         Table moldura = retrato(d, altura);
         corpo.add(moldura).bottom().padRight(-SOBREPOE);
-        corpo.add(caixa).growX().bottom().padBottom(4);
+        corpo.add(caixa).growX().fillY().padTop(6); // U5: o painel tem a altura do retrato
         moldura.toFront(); // desenha por cima da borda do painel
         raiz.add(corpo).width(largura);
         corpo.addActor(foco);
@@ -155,8 +156,8 @@ public final class TelaConversa {
         texto.add(fala).padBottom(6).row();
         List<String> rotulos = new ArrayList<>();
         for (DialogueView.Choice o : d.choices()) rotulos.add((o.tag() != null ? "[" + o.tag() + "] " : "") + o.text());
-        float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00." : "0.").width;
-        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).row();
+        float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00" : "0").width;
+        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).padBottom(1).row();
 
         Table caixa = c.ui.painel(d.speakerName());
         prazo = new Label(c.texts.get("cena.prazo", (int) Math.ceil(d.segundosRestantes())), tema.ferrugem);
@@ -168,39 +169,43 @@ public final class TelaConversa {
     }
 
     /** Quanto o retrato entra por cima da borda esquerda do painel (px de arte). */
-    private static final int SOBREPOE = 10;
+    private static final int SOBREPOE = 4;
 
-    /** Uma opção (U1b): número numa plaquinha de tecla, losango de brasa e texto aceso no hover ou no foco. */
+    /**
+     * Uma opção (U5, D-197, pela referência do diretor): o número numa caixinha de bronze e o texto; a escolhida
+     * (pelo teclado ou pelo mouse, que leva o foco junto) fica numa barra de contorno dourado com a seta ao lado.
+     */
     private static final class LinhaOpcao extends Table implements Foco.Proprio {
         private final etrava.client.ui.Tema tema;
         private final Foco foco;
         private final Label texto;
-        private final Image losango;
-        private boolean sobre;
+        private final Image seta;
+        private final Table barra;
 
-        LinhaOpcao(etrava.client.ui.Tema tema, Foco foco, Label texto, Image losango) {
+        LinhaOpcao(etrava.client.ui.Tema tema, Foco foco, int indice, Label texto, Image seta, Table barra) {
             this.tema = tema;
             this.foco = foco;
             this.texto = texto;
-            this.losango = losango;
+            this.seta = seta;
+            this.barra = barra;
             addListener(new com.badlogic.gdx.scenes.scene2d.InputListener() {
                 @Override
                 public void enter(com.badlogic.gdx.scenes.scene2d.InputEvent e, float x, float y, int p, com.badlogic.gdx.scenes.scene2d.Actor de) {
-                    if (p == -1) sobre = true;
-                }
-
-                @Override
-                public void exit(com.badlogic.gdx.scenes.scene2d.InputEvent e, float x, float y, int p, com.badlogic.gdx.scenes.scene2d.Actor para) {
-                    if (p == -1 && (para == null || !para.isDescendantOf(LinhaOpcao.this))) sobre = false;
+                    if (p == -1) foco.restaurar(indice);
                 }
             });
         }
 
         @Override
         public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float parentAlpha) {
-            boolean aceso = sobre || foco.focado() == this;
-            texto.setStyle(aceso ? tema.brasa : tema.tinta);
-            losango.getColor().a = aceso ? 1f : 0f;
+            boolean aceso = foco.focado() == this;
+            texto.setStyle(aceso ? tema.tintaClara : tema.tinta);
+            seta.getColor().a = aceso ? 1f : 0f;
+            if (aceso) {
+                validate();
+                batch.setColor(1f, 1f, 1f, parentAlpha * getColor().a);
+                tema.peca("ui.opcao_sel").draw(batch, getX() + barra.getX(), getY() + barra.getY(), barra.getWidth(), barra.getHeight());
+            }
             super.draw(batch, parentAlpha);
         }
     }
@@ -209,14 +214,24 @@ public final class TelaConversa {
         var tema = c.tema;
         Label texto = new Label(rotulo, tema.tinta);
         texto.setWrap(true);
-        Image losango = new Image(tema.peca("ui.losango"));
-        losango.setScaling(com.badlogic.gdx.utils.Scaling.none);
-        Table linha = new LinhaOpcao(tema, foco, texto, losango);
+        Image seta = new Image(tema.peca("ui.seta"));
+        seta.setScaling(com.badlogic.gdx.utils.Scaling.none);
+        Table numero = new Table();
+        numero.setBackground(tema.peca("ui.caixa_numero"));
+        Label n = new Label(String.valueOf(indice + 1), tema.tintaClara);
+        n.setFontScale(n.getStyle().font.getScaleX() * 0.85f);
+        n.setAlignment(Align.center);
+        numero.add(n).center().width(Math.max(larguraNumero, n.getPrefHeight() - 3)); // caixinha quase quadrada
+        Table barra = new Table();
+        barra.left();
+        barra.pad(2, 4, 2, 6);
+        barra.add(numero).top().padRight(7);
+        barra.add(texto).growX().top().padTop(1);
+        int qual = foco.quantos();
+        Table linha = new LinhaOpcao(tema, foco, qual, texto, seta, barra);
         linha.left();
-        linha.pad(1, 4, 1, 4);
-        linha.add(c.ui.tecla(String.valueOf(indice + 1))).top().padTop(1).padRight(4);
-        linha.add(losango).top().padTop(3).padRight(3);
-        linha.add(texto).growX().top();
+        linha.add(seta).width(14).top().padTop(4).padRight(2);
+        linha.add(barra).growX();
         Runnable escolher = () -> aoEscolher.accept(indice);
         c.clicavel(linha, escolher);
         foco.adicionar(linha, escolher);
@@ -226,7 +241,7 @@ public final class TelaConversa {
     /** O retrato na moldura do tema, ampliado por inteiro (a arte é pixel art) enquanto couber no pé da tela. */
     private Table retrato(DialogueView d, float alturaTela) {
         Texture tex = c.assets.portrait(d.portrait());
-        float maxAltura = alturaTela * 0.28f;
+        float maxAltura = alturaTela * 0.36f;
         int escala = Math.max(1, (int) Math.floor(maxAltura / tex.getHeight()));
         Image imagem = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
         float w = tex.getWidth() * escala, h = tex.getHeight() * escala;

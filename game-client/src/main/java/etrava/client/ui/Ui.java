@@ -144,6 +144,12 @@ public final class Ui {
         Table placa = new Table();
         placa.setBackground(tema.peca("ui.tecla_larga"));
         int[] p = tema.pad("ui.tecla_larga");
+        if (nome.equals("Setas") && tema.pele() != null) { // U5: as setas desenhadas, no lugar da palavra
+            int[] ps = tema.pad("ui.tecla_larga");
+            placa.pad(ps[2] + 1, ps[0], ps[3] + 1, ps[1]);
+            placa.add(new Image(tema.peca("ui.setas")));
+            return placa;
+        }
         Label l = new Label(nome, tema.tintaClara);
         l.setFontScale(l.getStyle().font.getScaleX() * 0.8f); // absoluto no libGDX: a fonte já entra a 1/k
         placa.pad(p[2], p[0], p[3], p[1]);
@@ -174,7 +180,7 @@ public final class Ui {
      */
     public Table folha(String titulo) {
         Table t = new Table();
-        t.setBackground(Folha.painel(tema));
+        t.setBackground(tema.pele() != null ? tema.peca("ui.painel_madeira") : Folha.painel(tema)); // U5: a moldura ornada
         t.pad(10, 14, 10, 14);
         t.top().left();
         if (titulo != null) {
