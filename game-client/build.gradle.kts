@@ -338,3 +338,13 @@ tasks.register<JavaExec>("resistencia") {
         }
     }
 }
+
+// U4: o número da versão vai para dentro do jogo (canto do menu), num recurso gerado do version do Gradle
+val versaoDoJogo = project.version.toString()
+val gerarVersao by tasks.registering {
+    val saida = layout.buildDirectory.dir("gerado/versao")
+    inputs.property("versao", versaoDoJogo)
+    outputs.dir(saida)
+    doLast { saida.get().file("etrava/versao.txt").asFile.apply { parentFile.mkdirs(); writeText(versaoDoJogo) } }
+}
+sourceSets["main"].resources.srcDir(gerarVersao)

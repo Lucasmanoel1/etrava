@@ -217,7 +217,7 @@ public final class TelaMapa {
         }
         for (Marca m : marcas) {
             float x = (float) (m.x() * w), y = (float) ((1 - m.y()) * h);
-            Table etiqueta = c.ui.fundo(m.aqui() ? "ui.pergaminho" : "ui.pergaminho_escuro");
+            Table etiqueta = c.ui.fundo(m.aqui() ? "ui.botao_sobre" : "ui.pergaminho_escuro"); // U4: o "aqui" com o fio aceso
             etiqueta.pad(1, 4, 2, 4);
             etiqueta.setTouchable(Touchable.disabled);
             String nome = m.aqui() ? c.texts.get("mapa.voce", m.nome()) : m.nome();

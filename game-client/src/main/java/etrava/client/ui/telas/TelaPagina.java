@@ -68,7 +68,8 @@ public final class TelaPagina {
         Stage stage = c.stage;
         Foco foco = c.ui.foco();
 
-        String peca = carta ? "ui.documento" : "ui.pergaminho";
+        // U4 (D-196): numa pele, a folha de couro; a carta continua papel
+        String peca = carta ? "ui.documento" : tema.pele() != null ? "ui.painel_madeira" : "ui.pergaminho";
         int[] p = tema.pad(peca);
         int respiro = 8;
         Table pagina = c.ui.fundo(peca);

@@ -4,9 +4,34 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194, `docs/expansao/fase-u/U3.md`), aprovado com o "continua". **U2 feito, na parada** (D-195, `docs/expansao/fase-u/U2.md`): menu pela maquete, cartões de origem, e as telas do menu numa folha de couro sem ferro. Próximo, depois do ok do diretor: **U4** (demais telas, 0.3.5). Se ele aprovar a folha, ela substitui a moldura de ferro nas telas de jogo.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito, na parada de fim da Fase U** (D-196, `docs/expansao/fase-u/U4.md`): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Próximo, depois do ok do diretor: etiqueta `v0.3.5` e a **0.4 — Sobrenatural (Fase S)**, que começa pelo plano (`docs/expansao/v0.4/PLANO.md`).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do U4 (fim da Fase U, 0.3.5)
+**Feito:**
+- **Material:** o ferro saiu de todas as telas. Numa pele, o tema entrega como folha de couro com fio de brasa (D-196): a moldura, os poços, os botões, as abas, as molduras de retrato e de ícone, os encaixes (os de equipamento ficam com a silhueta), as placas do HUD e dos avisos, as plaquinhas de tecla, a barra de carga e a rolagem.
+- **Títulos:** os de painel viraram etiqueta de couro. As folhas de fim, derrota, rendição e epílogo usam a folha.
+- **Papel:** caderno, documento e carta continuam papel. Medalhão e frascos ficam como estavam.
+- **Menu:** mostra a versão (0.3.5) no canto.
+- **Contraste:** a cor `desativado` subiu para passar o 4,5:1.
+- O `core-sim` não mudou.
+
+**Testes:**
+- `:game-client:test` verde e `validateContent` sem avisos.
+- **UT-01:** 42 capturas em 720p e 1080p e 4 em 4K, com 0 problema de limites, todas olhadas.
+- **UT-02:** contraste de 6,6 a 12,8 no texto e 5,1 no apagado.
+- **UT-06:** o bench na vila deu 488 e 502 FPS contra 351 e 444 FPS do U2, na mesma máquina e no mesmo dia.
+- UT-03 e UT-04 ficaram fechados no U3.
+
+**Como ver:**
+- `docs/capturas/u4/comparar_*.png` (antes e depois): mochila, conversa, comércio, mapa, ficha, epílogo e luta.
+- Para regerar: `gradlew :game-client:captures -Proteiro=u4 -Psaida=build/u4/u4`.
+- No IntelliJ: `gradlew run`; abrir mochila (I), caderno (J), ficha (C), mapa (M), conversar e lutar.
+
+**Problemas conhecidos (pequenos, sem marco):**
+- O lacre nos avisos de crônica, o frasco de fôlego rachado e o líquido balançando não entraram.
+- Com dois inimigos perto, o número de dano pode cair sobre o nome do segundo.
 
 ## Parada do U2 (menu, novo jogo, carregar/salvar, opções, pausa)
 **Feito:**

@@ -3,7 +3,7 @@ plugins { base }
 
 allprojects {
     group = "etrava"
-    version = "0.3.0"
+    version = "0.3.5"
 }
 
 subprojects {

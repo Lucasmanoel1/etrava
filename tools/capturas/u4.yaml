@@ -1,0 +1,28 @@
+# U4 — todas as telas na folha de couro (D-196). gradlew :game-client:captures -Proteiro=u4 -Psaida=build/u4/u4
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 150}
+
+cenas:
+  - {nome: conversa, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira"]}
+  - {nome: comercio, tamanhos: [[1280, 720], [1920, 1080]], tela: comercio, area: taverna, cmds: ["hora 12", "dinheiro 60", "dar faca", "dar pao 2", "comercio taverna"]}
+  - {nome: mochila, tamanhos: [[1280, 720], [1920, 1080]], tela: mochila, area: vila, cmds: ["hora 10", "dar pao 2", "dar faca", "dar camisa_linho", "dar papeis_avel", "equipar faca", "mochila"]}
+  - {nome: ficha, tamanhos: [[1280, 720], [1920, 1080]], tela: ficha, area: vila, cmds: ["hora 10", "ficha"]}
+  - {nome: caderno, tamanhos: [[1280, 720], [1920, 1080]], tela: caderno, area: vila, cmds: ["hora 10", "caderno 0"]}
+  - {nome: mapa, tamanhos: [[1280, 720], [1920, 1080]], tela: mapa, area: vila, cmds: ["hora 10", "mapa"]}
+  - {nome: conteiner, tamanhos: [[1280, 720], [1920, 1080]], tela: conteiner, area: taverna, cmds: ["hora 12", "conteiner barris_taverna"]}
+  - {nome: pausa, tamanhos: [[1280, 720], [1920, 1080]], tela: pausa, area: vila, cmds: ["hora 10", "pausa"]}
+  - {nome: opcoes, tamanhos: [[1280, 720], [1920, 1080]], tela: opcoes, area: vila, cmds: ["hora 10", "opcoes"]}
+  - {nome: menu, tamanhos: [[1280, 720], [1920, 1080]], tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: novo, tamanhos: [[1280, 720], [1920, 1080]], tela: novo, area: vila, cmds: ["novo"]}
+  - {nome: epilogo, tamanhos: [[1280, 720], [1920, 1080]], tela: epilogo, area: vila, cmds: ["hora 10", "epilogo"]}
+  - {nome: documento, tamanhos: [[1280, 720], [1920, 1080]], tela: documento, area: vila, cmds: ["hora 10", "documento papeis_avel"]}
+  - {nome: hud_caldris, tamanhos: [[1280, 720], [1920, 1080]], area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "zoom 1"]}
+  - {nome: mochila_caldris, tamanhos: [[1280, 720], [1920, 1080]], tela: mochila, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "dar pao 2", "mochila"]}
+  - {nome: conversa_caldris, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: vila, cmds: ["origem fornal", "area fornal_bar chegada", "hora 20", "conversa fn_lom"]}
+  - {nome: bancada, tamanhos: [[1280, 720], [1920, 1080]], tela: bancada, area: oficina, cmds: ["hora 10", "tp 7.5 3.6", "habilidade oficio 12", "dar faca", "dar sucata 2", "dar ferro 1", "gastar faca 80", "bancada consertar"]}
+  - {nome: morte, tamanho: [1280, 720], tela: morte, area: vila, cmds: ["hora 10", "morte"]}
+  - {nome: derrota, tamanho: [1280, 720], tela: derrota, area: vila, cmds: ["hora 10", "derrota"]}
+  - {nome: rendido, tamanho: [1280, 720], tela: rendido, area: estrada, cmds: ["hora 10", "rendido"]}
+  - {nome: creditos, tamanho: [1280, 720], tela: creditos, area: vila, cmds: ["creditos"]}
+  - {nome: hud_rua, tamanho: [1280, 720], area: vila, cmds: ["tp 31 37", "hora 10", "dinheiro 48", "zoom 1", "aviso Chegou uma carta de Fornal."]}
+  - {nome: hud_luta, tamanhos: [[1280, 720], [1920, 1080]], area: estrada, quadros: 45, cmds: ["hora 17.5", "dar machadinha", "equipar machadinha", "saude 22", "encontro lobos_estrada", "puxar 1.2", "usar golpe_pesado", "zoom 2"]}
+  - {nome: viagem, tamanho: [1280, 720], tela: viagem, area: estrada, cmds: ["hora 17", "viagem oferta vau_do_cobre"]}

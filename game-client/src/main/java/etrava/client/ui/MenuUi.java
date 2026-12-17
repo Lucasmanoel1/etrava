@@ -137,7 +137,7 @@ public final class MenuUi implements Disposable {
         BitmapFont mf = menuItemFont != null ? menuItemFont : overlayFont;
         itemNormal = new Label.LabelStyle(mf, tema.cor("tinta_suave"));
         itemAceso = new Label.LabelStyle(mf, new Color(1f, 0.894f, 0.745f, 1f)); // brasa clara da maquete (255, 228, 190)
-        itemSuave = new Label.LabelStyle(mf, tema.cor("desativado"));
+        itemSuave = new Label.LabelStyle(mf, tema.cor("desativado")); // 968A78 na pele: 5,1:1 sobre o couro (UT-02)
         root.setFillParent(true);
         stage.addActor(new FaixaDoMenu());
         // pausa, opções e salvar no jogo, e as telas do menu sobre a ilustração: o fundo escurece atrás (U1b, U2)
@@ -231,9 +231,26 @@ public final class MenuUi implements Disposable {
             col.add(item).padBottom(5).row();
         }
         col.addActor(foco);
-        foco.restaurar(0); // o primeiro item já aceso, como na maquete: Enter continua ou começa
+        foco.restaurar(0);
+        String versao = versao();
+        if (versao != null) { // a versão no canto de baixo, como na maquete
+            Label v = new Label(versao, itemSuave);
+            v.setStyle(new Label.LabelStyle(font, tema.cor("desativado")));
+            v.pack();
+            v.setPosition(Math.round(w - v.getWidth() - 8), 5);
+            root.addActor(v);
+        } // o primeiro item já aceso, como na maquete: Enter continua ou começa
         root.add(col);
         back = () -> { };
+    }
+
+    /** O número da versão, do recurso que o Gradle gera ({@code etrava/versao.txt}); null fora de um build. */
+    private static String versao() {
+        try (var in = MenuUi.class.getResourceAsStream("/etrava/versao.txt")) {
+            return in == null ? null : new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).trim();
+        } catch (java.io.IOException e) {
+            return null;
+        }
     }
 
     /** A faixa escura em degradê à esquerda e a vinheta, por cima da ilustração, só no menu principal (maquete do U0). */

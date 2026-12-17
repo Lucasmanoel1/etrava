@@ -16,8 +16,10 @@ public final class PainelTitulado extends Table {
 
     PainelTitulado(Tema tema, String titulo) {
         placa = new Table();
-        placa.setBackground(tema.peca("ui.placa"));
-        int[] p = tema.pad("ui.placa");
+        // U4 (D-196): numa pele, a placa é uma etiqueta de couro com fio de brasa, não metal
+        boolean couro = tema.pele() != null;
+        placa.setBackground(couro ? Folha.botao(tema, 0, 6, 6, 3, 3) : tema.peca("ui.placa"));
+        int[] p = couro ? new int[] {6, 6, 3, 3} : tema.pad("ui.placa");
         placa.pad(p[2], p[0] + 4, p[3], p[1] + 4);
         Label rotulo = new Label(titulo, tema.titulo);
         placa.add(rotulo);

@@ -1,0 +1,8 @@
+# U4 — UT-01 em 4K: menu, mochila, conversa e luta. gradlew :game-client:captures -Proteiro=u4_4k -Psaida=build/u4/k4
+padrao: {semente: 7, tamanho: [3840, 2160], quadros: 120}
+
+cenas:
+  - {nome: menu, tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: mochila, tela: mochila, area: vila, cmds: ["hora 10", "dar pao 2", "dar faca", "equipar faca", "mochila"]}
+  - {nome: conversa, tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira"]}
+  - {nome: luta, area: estrada, quadros: 45, cmds: ["hora 17.5", "saude 22", "encontro lobos_estrada", "puxar 1.2", "zoom 2"]}

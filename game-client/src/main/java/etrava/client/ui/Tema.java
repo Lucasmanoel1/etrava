@@ -441,6 +441,8 @@ public final class Tema implements Disposable {
 
     /** A peça na pele em vigor; o que a pele não tem vale a peça de hoje. */
     private Drawable carregar(String id) {
+        Drawable folha = folhaNoLugar(id);
+        if (folha != null) return folha;
         Pele pele = peleAtual == null ? null : peles.get(peleAtual);
         Meta meta = pele == null ? null : pele.pecas().get(id);
         if (meta != null) {
@@ -471,6 +473,66 @@ public final class Tema implements Disposable {
             }
         }
         return montar(id);
+    }
+
+    /**
+     * U4 (D-196): numa pele, a moldura grande, os poços, os botões, as abas e a moldura de retrato deixam de ser
+     * ferro e viram a folha de couro desenhada em código ({@link Folha}), a mesma das telas do menu (D-195).
+     * Sem pele (o tema de hoje), nada muda. O recuo de cada peça passa a ser o da folha.
+     */
+    private Drawable folhaNoLugar(String id) {
+        if (peleAtual == null) return null;
+        Folha f = switch (id) {
+            case "ui.painel_madeira" -> Folha.painel(this);
+            case "ui.pergaminho_escuro" -> Folha.poco(this);
+            case "ui.botao" -> Folha.botao(this, 0, 8, 8, 3, 4);
+            case "ui.botao_sobre" -> Folha.botao(this, 1, 8, 8, 3, 4);
+            case "ui.botao_press" -> Folha.botao(this, 2, 8, 8, 4, 3);
+            case "ui.botao_desativado" -> Folha.botao(this, 3, 8, 8, 3, 4);
+            case "ui.aba" -> Folha.botao(this, 0, 7, 7, 2, 3);
+            case "ui.aba_ativa" -> Folha.botao(this, 1, 7, 7, 2, 3);
+            case "ui.moldura_retrato" -> Folha.quadro(this);
+            case "ui.encaixe" -> Folha.encaixe(this);
+            case "ui.placa" -> Folha.botao(this, 0, 8, 8, 4, 5);
+            case "ui.tecla_larga" -> Folha.de(this, 0.36f, 0.35f, false, 4, 4, 1, 2, 12, 12);
+            case "ui.barra_fundo" -> Folha.de(this, 0.16f, 0.28f, false, 3, 3, 3, 3, 10, 10);
+            case "ui.rolagem_trilho" -> Folha.de(this, 0.12f, 0.15f, false, 0, 0, 0, 0, 6, 10);
+            case "ui.rolagem_pegador" -> Folha.de(this, 0.34f, 0.6f, false, 0, 0, 0, 0, 6, 12);
+            case "ui.moldura_icone" -> Folha.molduraIcone(this, false);
+            case "ui.moldura_icone_sel" -> Folha.molduraIcone(this, true);
+            default -> null;
+        };
+        if (f == null && id.startsWith("ui.encaixe_") && !id.equals("ui.encaixe_acao") && !id.equals("ui.encaixe_peq"))
+            return encaixeComSilhueta(id);
+        if (f != null)
+            pads.put(id, new int[] {(int) f.getLeftWidth(), (int) f.getRightWidth(), (int) f.getTopHeight(), (int) f.getBottomHeight()});
+        return f;
+    }
+
+    /**
+     * Encaixe de equipamento (cabeça, corpo, mãos, acessório) no couro: o poço da folha e, por cima, a silhueta
+     * da peça da pele sem a borda de ferro (o miolo da imagem, 5 px para dentro). Sem a imagem, só o poço.
+     */
+    private Drawable encaixeComSilhueta(String id) {
+        Texture t = ladrilho(id.substring(3));
+        Folha poco = Folha.encaixe(this);
+        int borda = 5;
+        TextureRegion miolo = t == null || t.getWidth() <= 2 * borda ? null
+                : new TextureRegion(t, borda, borda, t.getWidth() - 2 * borda, t.getHeight() - 2 * borda);
+        int lado = t == null ? 26 : t.getWidth();
+        BaseDrawable d = new BaseDrawable() {
+            @Override
+            public void draw(com.badlogic.gdx.graphics.g2d.Batch batch, float x, float y, float w, float h) {
+                poco.draw(batch, x, y, w, h);
+                if (miolo == null) return;
+                float mw = miolo.getRegionWidth(), mh = miolo.getRegionHeight();
+                batch.draw(miolo, Math.round(x + (w - mw) / 2), Math.round(y + (h - mh) / 2), mw, mh);
+            }
+        };
+        d.setMinWidth(lado);
+        d.setMinHeight(lado);
+        pads.put(id, new int[] {4, 4, 4, 4});
+        return d;
     }
 
     private void avisarPele(String id, String motivo) {

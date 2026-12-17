@@ -82,7 +82,7 @@ class TemaPeleTest {
         assertSame(papel, tema.tintaPapel.fontColor);
         assertEquals(Color.valueOf("807462"), tema.botao.disabledFontColor);
         assertNotEquals(larguraAntes, botao.getMinWidth(), "o desenho de dentro trocou (9-patch de 4+4 em vez do placeholder)");
-        assertEquals(6f, botao.getLeftWidth(), "o recuo veio da pele");
+        assertEquals(8f, botao.getLeftWidth(), "U4 (D-196): numa pele, o botão é a folha de couro, com o recuo dela");
         assertNotNull(tema.peca("ui.medalhao"), "peça nova da pele");
         assertSame(sumida, tema.peca("ui.sumida"));
 
