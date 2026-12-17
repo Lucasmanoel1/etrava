@@ -255,7 +255,7 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | U1-01 | Kit de peças pelo Blender, duas peles | feito | etrava-arte | `gradlew :tools:uiKit`; isenção do VT-04 para `ui/peles` |
 | U1-02 | Tema com peles, tinta de papel, troca por região | feito | etrava-codigo | comando `pele` |
 | U1-03 | Junção, capturas, contraste | feito | orquestrador | D-192; **reprovado no olho pelo diretor** → `fase-u/REVISAO-U1.md` |
-| U1b | Escala 640×360, componentes, telas por maquete | a planejar | orquestrador | plano proposto em `REVISAO-U1.md` |
-| U2 | Menu, novo jogo, carregar, opções, pausa | a fazer | etrava-codigo | |
-| U3 | HUD e combate | a fazer | etrava-codigo | |
+| U1b | Escala 640×360, componentes, telas por maquete | feito | orquestrador | D-193; aprovado "por hora" (ferro antigo não agrada) |
+| U2 | Menu, novo jogo, carregar, opções, pausa | feito, na parada | orquestrador | D-195; folha sem ferro; `fase-u/U2.md` |
+| U3 | HUD e combate | feito | orquestrador | D-194; `fase-u/U3.md` |
 | U4 | Demais telas, testes, 0.3.5 | a fazer | etrava-codigo | |

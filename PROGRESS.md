@@ -1,12 +1,46 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-12-15
+Última atualização: 2026-12-17
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). **U3 feito, na parada** (D-194, `docs/expansao/fase-u/U3.md`): HUD e combate pela maquete do U0. Próximo, depois do ok do diretor: **U2 menu, novo jogo e pausa**, ou um marco de pele (menos ferro), se ele preferir.
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194, `docs/expansao/fase-u/U3.md`), aprovado com o "continua". **U2 feito, na parada** (D-195, `docs/expansao/fase-u/U2.md`): menu pela maquete, cartões de origem, e as telas do menu numa folha de couro sem ferro. Próximo, depois do ok do diretor: **U4** (demais telas, 0.3.5). Se ele aprovar a folha, ela substitui a moldura de ferro nas telas de jogo.
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do U2 (menu, novo jogo, carregar/salvar, opções, pausa)
+**Feito:**
+- **Menu principal pela maquete do U0:**
+  - logotipo forjado com halo de brasa que respira;
+  - subtítulo em versalete e divisória ornada;
+  - lista sem caixas em versalete maior, com o primeiro item aceso;
+  - faixa escura e vinheta sobre a ilustração.
+- **Folha nova** (D-195): couro escuro com fio de brasa apagada, **sem moldura de ferro**, usada em novo jogo, salvar, carregar, opções e pausa.
+- **Novo jogo:**
+  - cartões de origem com ilustração tirada do próprio jogo (Pedra-Mansa e Fornal), nome, região e descrição;
+  - o cartão escolhido acende em brasa;
+  - ao lado do ritmo, o que cada ritmo quer dizer.
+- **Opções:**
+  - em seções (Som e Leitura | Vídeo);
+  - escolhas `< sim >` alinhadas, sem caixinhas.
+- **Salvar e carregar:** cartões com miniatura.
+- **Pausa:** lista em versalete numa folha estreita.
+- O `core-sim` não mudou.
+
+**Testes:**
+- `:game-client:test` verde.
+- `validateContent` sem avisos.
+- Roteiro `u2`: 15 capturas em 720p, 1080p e 5:4 com texto 1,5. O `LimitesUi` deu 0 problemas. Olhei todas as capturas e corrigi em cinco rodadas.
+
+**Como ver:**
+- `docs/capturas/u2/comparar_menu.png` (antes, maquete e jogo), `comparar_novo.png`, `comparar_opcoes.png` e `comparar_pausa.png`.
+- Para regerar: `gradlew :game-client:captures -Proteiro=u2 -Psaida=build/u2/u2`.
+- No IntelliJ: `gradlew run`. O menu abre direto. Teste também Esc no jogo (pausa) e Opções.
+
+**Problemas conhecidos:**
+- As telas de jogo (mochila, caderno, comércio…) ainda têm a moldura de ferro do U1b. O material fica misturado até o U4.
+- Os créditos continuam no painel antigo.
+- O número da versão da maquete não aparece no menu.
 
 ## Parada do U3 (HUD e combate)
 **Feito:**

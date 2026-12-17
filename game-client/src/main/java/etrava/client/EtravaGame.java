@@ -109,7 +109,7 @@ public final class EtravaGame extends ApplicationAdapter {
     /** Escala inteira da interface ({@link etrava.client.ui.Escala}); muda quando a janela cruza um múltiplo de 540 de altura. */
     private int escalaK = 1;
     /** Texto claro sobre a ilustração do menu (Stage, na escala da interface). */
-    private BitmapFont menuOverlayFont;
+    private BitmapFont menuOverlayFont, menuItemFont;
     /** As opções pediram outro tamanho de texto: as telas são refeitas no começo do próximo quadro. */
     private boolean uiDirty;
     private etrava.client.app.Automatico automatico;
@@ -205,6 +205,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (ctx.menu != null) ctx.menu.dispose();
         if (font != null) font.dispose();
         if (menuOverlayFont != null) menuOverlayFont.dispose();
+        if (menuItemFont != null) menuItemFont.dispose();
         if (titleFont != null) titleFont.dispose();
         if (consoleFont != null) consoleFont.dispose();
         if (ctx.hud != null) ctx.hud.dispose();
@@ -219,6 +220,7 @@ public final class EtravaGame extends ApplicationAdapter {
         float porAltura = fontScale * Math.max(1f, alturaFonte / 720f);
         font = fonts.text(porAltura / escalaK, escalaK);
         menuOverlayFont = fonts.overlay(porAltura / escalaK, escalaK);
+        menuItemFont = fonts.menuItem(porAltura / escalaK, escalaK);
         titleFont = fonts.title(Math.max(1f, alturaFonte / 720f), escalaK);
         panelTitleFont = fonts.panelTitle(porAltura / escalaK, escalaK);
         panelTitleShadowFont = fonts.panelTitleShadow(porAltura / escalaK, escalaK);
@@ -244,7 +246,7 @@ public final class EtravaGame extends ApplicationAdapter {
             showNotice(result);
             if (!ctx.sim.view().dead()) ctx.ui.closeDeath();
         });
-        ctx.menu = new MenuUi(tema, font, menuOverlayFont, titleFont, assets, ctx.texts, settings, new MenuActions());
+        ctx.menu = new MenuUi(tema, font, menuOverlayFont, titleFont, menuItemFont, assets, ctx.texts, settings, new MenuActions());
         if (capture != null) ctx.menu.fixedStep(1f / 30f); // camadas do menu em passo fixo nas capturas
 
         ctx.menuInput.clear();
@@ -976,6 +978,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (panelTitleShadowFont != null) panelTitleShadowFont.dispose();
         titleFont.dispose();
         if (menuOverlayFont != null) menuOverlayFont.dispose();
+        if (menuItemFont != null) menuItemFont.dispose();
         if (consoleFont != null) consoleFont.dispose();
         if (audio != null) audio.dispose();
         if (ctx.menu != null) ctx.menu.dispose();

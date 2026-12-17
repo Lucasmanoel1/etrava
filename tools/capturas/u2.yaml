@@ -1,0 +1,15 @@
+# U2 — menu, novo jogo (cartões de origem), carregar/salvar, opções e pausa. gradlew :game-client:captures -Proteiro=u2 -Psaida=build/u2/u2
+# As cenas fonte_* são a matéria das ilustrações de origem (tools/ilustracoes/origens.py recorta e reduz).
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 150}
+
+cenas:
+  - {nome: fonte_pedra_mansa, area: vila, cmds: ["tp 31 37", "hora 17.6", "zoom 2", "hud"]}
+  - {nome: fonte_fornal, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 18.2", "zoom 2", "hud"]}
+  - {nome: menu, tamanhos: [[1280, 720], [1920, 1080]], tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: novo, tamanhos: [[1280, 720], [1920, 1080]], tela: novo, area: vila, cmds: ["novo"]}
+  - {nome: novo_5x4, tamanho: [1280, 1024], textos: [1.5], tela: novo, area: vila, cmds: ["novo"]}
+  - {nome: opcoes, tamanhos: [[1280, 720], [1920, 1080]], tela: opcoes, area: vila, cmds: ["hora 10", "opcoes"]}
+  - {nome: opcoes_5x4, tamanho: [1280, 1024], textos: [1.5], tela: opcoes, area: vila, cmds: ["hora 10", "opcoes"]}
+  - {nome: pausa, tamanhos: [[1280, 720], [1920, 1080]], tela: pausa, area: vila, cmds: ["hora 10", "pausa"]}
+  - {nome: salvar, tamanhos: [[1280, 720], [1920, 1080]], tela: salvar, area: vila, cmds: ["hora 10", "salvar jogo_1", "hora 15", "salvar jogo_2", "salvar"]}
+  - {nome: carregar, tamanho: [1280, 720], tela: carregar, area: vila, cmds: ["hora 10", "salvar jogo_1", "carregar"]}

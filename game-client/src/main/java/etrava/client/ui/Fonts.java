@@ -52,6 +52,11 @@ public final class Fonts {
         return make("fonte.titulo", Math.round(BASE_SIZE * scale * k * 1.1f), true, scale * 1.1f, k);
     }
 
+    /** Os itens do menu principal e da pausa (U2): versalete com sombra, 1,3 vez o texto, como na maquete do U0. */
+    public BitmapFont menuItem(float scale, int k) {
+        return make("fonte.titulo", Math.round(BASE_SIZE * scale * k * 1.3f), true, scale * 1.3f, k);
+    }
+
     /** Texto solto sobre o cenário (relógio, avisos, balões): com uma sombra escura, para ler sobre qualquer fundo. */
     public BitmapFont overlay(float scale) {
         return overlay(scale, 1);

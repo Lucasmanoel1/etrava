@@ -19,11 +19,19 @@ public final class ItemDeLista extends Table implements Foco.Proprio {
     private final Label rotulo;
     private final Image esq, dir;
     private final ClickListener clique;
+    private final Label.LabelStyle normal, acesa;
 
     ItemDeLista(Tema tema, String texto, Foco foco, Runnable acao) {
+        this(tema, texto, foco, acao, tema.tinta, tema.brasa);
+    }
+
+    /** Com estilos próprios (U2: o menu em versalete maior). */
+    ItemDeLista(Tema tema, String texto, Foco foco, Runnable acao, Label.LabelStyle normal, Label.LabelStyle acesa) {
         this.tema = tema;
         this.foco = foco;
-        rotulo = new Label(texto, tema.tinta);
+        this.normal = normal;
+        this.acesa = acesa;
+        rotulo = new Label(texto, normal);
         esq = new Image(tema.peca("ui.losango"));
         dir = new Image(tema.peca("ui.losango"));
         esq.setScaling(Scaling.none);
@@ -50,7 +58,7 @@ public final class ItemDeLista extends Table implements Foco.Proprio {
     @Override
     public void draw(Batch batch, float parentAlpha) {
         boolean a = aceso();
-        rotulo.setStyle(a ? tema.brasa : tema.tinta);
+        rotulo.setStyle(a ? acesa : normal);
         esq.getColor().a = a ? 1f : 0f;
         dir.getColor().a = a ? 1f : 0f;
         super.draw(batch, parentAlpha);

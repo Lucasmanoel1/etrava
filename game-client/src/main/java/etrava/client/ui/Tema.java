@@ -610,8 +610,30 @@ public final class Tema implements Disposable {
         return c;
     }
 
+    private final Map<String, Texture> ladrilhos = new HashMap<>();
+
+    /**
+     * Um ladrilho da pele em vigor ({@code ui/peles/<pele>/<nome>.png}), com repetição ligada; null sem pele
+     * ou sem o arquivo. Fica guardado por pele e é descartado com o tema (U2: o couro da folha).
+     */
+    public Texture ladrilho(String nome) {
+        if (peleAtual == null) return null;
+        String chave = peleAtual + "/" + nome;
+        if (ladrilhos.containsKey(chave)) return ladrilhos.get(chave);
+        Path p = raiz.resolve("ui/peles/" + chave + ".png");
+        Texture t = null;
+        if (Files.exists(p) && Gdx.files != null) {
+            t = new Texture(Gdx.files.absolute(p.toString()));
+            t.setWrap(Texture.TextureWrap.Repeat, Texture.TextureWrap.Repeat);
+        }
+        ladrilhos.put(chave, t);
+        return t;
+    }
+
     @Override
     public void dispose() {
+        for (Texture t : ladrilhos.values()) if (t != null) t.dispose();
+        ladrilhos.clear();
         for (Texture t : texturasBase.values()) t.dispose();
         texturasBase.clear();
         for (Texture t : texturasPele) t.dispose();

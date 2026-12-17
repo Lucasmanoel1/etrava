@@ -161,6 +161,39 @@ public final class Ui {
         return item;
     }
 
+    /** Como {@link #itemDeLista(String, Foco, Runnable)}, com os estilos apagado e aceso (U2: menu em versalete). */
+    public ItemDeLista itemDeLista(String texto, Foco foco, Runnable acao, Label.LabelStyle normal, Label.LabelStyle aceso) {
+        ItemDeLista item = new ItemDeLista(tema, texto, foco, acao, normal, aceso);
+        if (foco != null) foco.adicionar(item, acao);
+        return item;
+    }
+
+    /**
+     * A folha do U2 (D-195): couro escuro com fio de brasa apagada, sem moldura de ferro. Com título, o nome
+     * em versalete centrado sobre a divisória ornada; o chamador continua acrescentando linhas.
+     */
+    public Table folha(String titulo) {
+        Table t = new Table();
+        t.setBackground(Folha.painel(tema));
+        t.pad(10, 14, 10, 14);
+        t.top().left();
+        if (titulo != null) {
+            t.add(new Label(titulo, tema.titulo)).center().padBottom(1).row();
+            t.add(divisoriaOrnada()).growX().padBottom(6).row();
+        }
+        return t;
+    }
+
+    /** Um cartão clicável (U2) que entra no {@code foco}; o fio acende no mouse, no foco e quando marcado. */
+    public Cartao cartao(Foco foco, Runnable acao) {
+        return new Cartao(tema, foco, acao);
+    }
+
+    /** Um campo de cartão sem ação (fundo do campo de texto, por exemplo); o fio acende quando {@code aceso}. */
+    public Drawable fundoDeCampo(java.util.function.BooleanSupplier aceso) {
+        return Folha.cartao(tema, aceso);
+    }
+
     private Drawable painelTrama;
 
     /**
