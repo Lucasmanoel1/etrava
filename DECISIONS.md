@@ -1528,3 +1528,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
   - **Letras:** a fonte entra a 1/k, e o libGDX arredondava cada letra a um pixel de arte, o que comia espaços ("DATAVERNA") e soltava letras. Agora cada letra cai no pixel de tela (`setUseIntegerPositions(false)`).
   - **Ícones:** `tools/art/icones_acabamento.py` dá aos 65 ícones de item e aos 5 de luta contraste, luz do alto à esquerda e contorno sel-out, sempre a partir da base guardada em `tools/art/acabamento/icones/base/` e devolvendo cada pixel à paleta v3 (VT-04). Os encaixes de equipamento mostram a silhueta de um item de verdade.
 - **Alternativa descartada:** um kit novo no Blender e no pixelizador. A linguagem da referência é de fios de 1 px, losangos e cantos, que o render e o pixelizador borram; desenhar por script dá o pixel exato e continua reprodutível. Também ficou de fora renderizar de novo os 65 itens: o desenho deles é bom, faltava acabamento.
+
+## D-198 — 0.3.5 etiquetada; 0.4 aberta com plano enxuto e DD-40 a DD-43 pelos padrões
+- **Data:** 2026-12-20.
+- **Decisão:** etiqueta `v0.3.5` criada (U5 aprovado por "continua"). Aberta a 0.4 — Sobrenatural (`docs/expansao/v0.4/PLANO.md`, marcos S0–S6, testes ST-01 a ST-11). DD-40 a DD-43 respondidas pelos padrões de `DECISOES-DO-DIRETOR.md` §4: cinco práticas sem combate, custo redirecionável, custos sono/calor/lembrança/vigor/anos, V2 só indício.
+- **Motivo:** decisões delegadas ao orquestrador; padrões já eram a recomendação.
+- **Alternativa descartada:** perguntar ao diretor cada DD; abrir o S0 sem plano escrito.
