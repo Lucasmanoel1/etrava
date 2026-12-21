@@ -96,3 +96,15 @@
     - {speaker: comerciante_posto, text: "Um dia de estrada para nada."}
     - {speaker: vessa, text: "Para nada, não. O pedágio eles pagaram."}
   facts: [brasa_velha_funde_cobre, estrada_um_dia, vau_ponte_caida]
+
+# D1 (demo, etapa 3): Ibbo e o vendedor de miudezas no fogo do Posto.
+- id: concorrencia_no_fogo
+  participants: [comerciante_posto, vendedor_no]
+  when: {time: {hourFrom: 20, hourTo: 21}}
+  cooldownHours: 48
+  lines:
+    - {speaker: comerciante_posto, text: "Vendeu bem hoje?"}
+    - {speaker: vendedor_no, text: "Vendi o que tinha para vender. Você?"}
+    - {speaker: comerciante_posto, text: "Eu vendo o que a pessoa precisa. É diferente."}
+    - {speaker: vendedor_no, text: "É. O seu volta menos."}
+  facts: [vendedor_na_estrada]

@@ -1,0 +1,27 @@
+# Andarilho de Orra (camada C, demo etapa 3). Ensina a achar o que se perdeu e já pagou caro por isso.
+# Manto de lã crua, bengala, cabelo comprido grisalho e cachecol; anda como quem procura o chão.
+tipo: personagem
+id: andarilho
+manifesto: {id: personagem.andarilho, papel: comum}
+ficha:
+  idade: 61
+  oficio: nenhum; veio de Orra a pé
+  traco: capa longa de lã crua, quase branca, e bengala (ninguém mais na estrada anda de claro)
+  postura: curvada, para de repente e retoma
+  trabalho: nenhum
+pixelorama: true
+quadro: [96, 92]
+ancora: [48, 82]
+direcoes: 8
+jeito: {passada: 0.85, fps: 7, balanco: 0.5, curvatura: 0.7}
+corpo: {altura: 1.72, corpo: magro, cabeca: 1.2}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza}
+  - {peca: capa, rampa: la_crua, comprimento: longa}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.18}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: longo}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: longa}
+  - {peca: faixa_braco, rampa: quase_preto}
+ferramenta: {mao_d: bengala}

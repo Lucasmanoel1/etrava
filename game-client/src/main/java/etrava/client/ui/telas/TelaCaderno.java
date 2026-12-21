@@ -353,7 +353,7 @@ public final class TelaCaderno {
      */
     private Item pratica(etrava.sim.content.PracticeDef p, WorldView view) {
         var custo = p.cost();
-        String peso = custo == null ? "" : c.texts.get("custo." + custo.kind(), Contexto.numero(custo.amount()));
+        String peso = custo == null ? "" : c.texts.get("custo." + custo.kind() + (custo.amount() == 1 ? ".um" : ""), Contexto.numero(custo.amount()));
         boolean sempreDesvia = custo != null && "redirected".equals(custo.bearer());
         boolean temNo = p.redirect() != null && view.inventory().getOrDefault(p.redirect().with().item(), 0) > 0;
         StringBuilder corpo = new StringBuilder(p.about() == null ? "" : p.about() + "\n\n");

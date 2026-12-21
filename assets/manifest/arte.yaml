@@ -502,6 +502,17 @@
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.chave_sem_porta"
+  type: "sprite"
+  file: "arte/itens/chave_sem_porta.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/chave_sem_porta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.convite_despedida"
   type: "sprite"
   file: "arte/itens/convite_despedida.png"
@@ -634,6 +645,17 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.gaita_damiao"
+  type: "sprite"
+  file: "arte/itens/gaita_damiao.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/gaita_damiao.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.gibao_couro"
   type: "sprite"
   file: "arte/itens/gibao_couro.png"
@@ -843,6 +865,17 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.no_de_cobre"
+  type: "sprite"
+  file: "arte/itens/no_de_cobre.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/no_de_cobre.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.oleo"
   type: "sprite"
   file: "arte/itens/oleo.png"
@@ -975,6 +1008,17 @@
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.semente"
+  type: "sprite"
+  file: "arte/itens/semente.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/semente.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.sopa"
   type: "sprite"
   file: "arte/itens/sopa.png"
@@ -1219,6 +1263,44 @@
   source: "Blender (tools/blender/personagens/aldea.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "personagem.andarilho"
+  type: "spritesheet"
+  file: "arte/personagens/andarilho.png"
+  meta: "arte/personagens/andarilho.json"
+  frame:
+  - 96
+  - 72
+  anchor:
+  - 48.0
+  - 62.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 7.0
+      stride: 0.86
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/andarilho.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.anselmo"
   type: "spritesheet"
   file: "arte/personagens/anselmo.png"
@@ -4752,6 +4834,44 @@
   source: "Blender (tools/blender/personagens/tobias.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "personagem.vendedor_no"
+  type: "spritesheet"
+  file: "arte/personagens/vendedor_no.png"
+  meta: "arte/personagens/vendedor_no.json"
+  frame:
+  - 44
+  - 64
+  anchor:
+  - 22.0
+  - 60.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.05
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/vendedor_no.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.vessa"
   type: "spritesheet"
   file: "arte/personagens/vessa.png"

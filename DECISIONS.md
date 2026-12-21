@@ -1566,3 +1566,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-21.
 - **Decisão:** o sol e a lua soltos sobre um disco vazio dão lugar a um céu em camadas (`ceu_*` em `tools/art/ui_ornado.py`): dia, crepúsculo e noite conforme a hora, astro que nasce e se põe atrás do horizonte, nuvem ou chuva do clima de hoje, serra na Ferrugem e chaminés em Caldris. O aro passa a ter a luz do alto à esquerda. Pedido do diretor; segue `docs/fiz-com-IA.png`.
 - **Alternativa descartada:** só redesenhar o ícone do sol no mesmo disco (continuaria escuro ao meio-dia).
+
+## D-205 — Etapa 3 da demo: o nó de cobre e as quatro práticas
+- **Data:** 2026-12-21.
+- **Decisão:** a compradora do nó é Celi, viúva nova que não dorme desde a morte de Damião; quem paga são Anselmo (divide o banco da praça com ela) e Lina (colhe no pomar dela). Vendedor (Evaristo) e andarilho de Orra entram como camada C, de passagem, por arcos de mundo. `achar_perdido` cobra uma lembrança: o motor tira do caderno um fato contado por quem o jogador mais quer bem (no empate, o mais antigo), sem dizer qual; ouvir de novo devolve. `needs.when` nas práticas (lugar e o que ainda há para achar) responde "Aqui não há nada para isso". `fazer_brotar` leva 6 horas e dá as ervas no mesmo dia (a espinha pedia 1 hora e colheita no dia seguinte: sem um objeto de horta no mapa, esperar um dia não teria onde aparecer). A aflição `fraqueza` não entrou: nenhuma prática do conteúdo custa força. O gancho 18 ficou de fora; o 29 é Rui cochilando, e a viúva de `achar_perdido` é a própria Celi (a gaita do marido).
+- **Arte:** retratos pela Dreamina (Seedream 5.5, 2 imagens; ela voltou a responder), sprites e ícones pelo Blender (2 processos).
+- **Alternativa descartada:** a compradora ser outra moradora ou alguém de Brasa-Velha (os vizinhos nomeados ficariam longe do jogador no Ato I); apagar o fato do caderno de vez (perderia a chance de reaprender).

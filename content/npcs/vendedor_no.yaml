@@ -1,0 +1,13 @@
+# Evaristo, vendedor de miudezas (D1, demo etapa 3). Começa fora do mundo; o arco `d1_no` o traz e o leva.
+id: vendedor_no
+name: Evaristo, das miudezas
+layer: C
+sprite: personagem.vendedor_no
+portrait: retrato.vendedor_no
+dialogue: vendedor_no
+status: away
+about: "Vende miudezas no Posto. Nunca mente; só para de falar antes do fim."
+schedule:
+  - {from: "21:00", to: "07:00", do: dormir, at: estrada/posto_carga, hidden: true}
+  - {from: "07:00", to: "17:00", do: vender, at: estrada/encruzilhada}
+  - {from: "17:00", to: "21:00", do: conversar, at: estrada/posto_fogo}

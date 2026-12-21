@@ -1,0 +1,53 @@
+# Evaristo. Voz: simpático, rápido, nunca mente e para sempre uma frase antes. Se perguntam do custo, responde certo
+# e muda de assunto. É uma das fontes de que Celi comprou o nó (a outra é Lina).
+id: vendedor_no
+start:
+  - {goto: oi}
+nodes:
+  oi:
+    text: "Agulha, pavio, semente e uma coisa que você ainda não sabe que quer. Começa por qual?"
+    choices:
+      - text: "Deixa ver o saco."
+        effects: [{startTrade: miudezas}]
+      - text: "Qual é a coisa que eu não sei?"
+        when: {not: {knowsPractice: nao_queimar}}
+        goto: o_no
+      - text: "Mostra de novo aquilo do fogo."
+        when: {knowsPractice: nao_queimar}
+        goto: de_novo
+      - text: "Quem mais comprou um nó desses?"
+        when: {all: [{knowsPractice: nao_queimar}, {arc: {id: d1_no, stage: [em_uso, sintomas]}}]}
+        goto: quem
+      - text: "Tem gente sem dormir em Pedra-Mansa."
+        when: {arc: {id: d1_no, stage: sintomas}}
+        goto: gente
+      - {text: "Hoje não."}
+  o_no:
+    text: "Cobre, uma volta e meia, sem ponta. Põe na palma, fecha a mão e olha a minha no lampião. Viu? Nem o pelo."
+    effects:
+      - {learnPractice: nao_queimar}
+      - {learn: {who: player, fact: vendedor_na_estrada, certainty: witnessed}}
+    choices:
+      - {text: "E o fogo vai para onde?", goto: onde}
+      - {text: "Quanto custa?", goto: quanto}
+      - {text: "Guarda isso."}
+  onde:
+    text: "Para longe da minha mão. Ouviu? Alguém largou uma panela lá no Posto. Gente desastrada."
+    choices:
+      - {text: "Você nem olhou para trás.", goto: nem_olhou}
+      - {text: "Quanto custa?", goto: quanto}
+  nem_olhou:
+    text: "Se eu olhasse para trás, não vendia nada."
+  quanto:
+    text: "Em moeda, eu digo. No resto, você nem vai sentir. Isso eu garanto."
+    choices:
+      - text: "Então diz em moeda."
+        effects: [{startTrade: miudezas}]
+      - {text: "Vou pensar."}
+  de_novo:
+    text: "Só faço uma vez por freguês. O pessoal do Posto já começou a reclamar do calor."
+  quem:
+    text: "Uma viúva, por causa do sono. A dona das maçãs. Dormiu na primeira noite. Vai lá ver a cara de contente."
+    effects: [{learn: {who: player, fact: celi_tem_no, certainty: claim}}]
+  gente:
+    text: "Então vão querer comprar também. Brincadeira. Mais ou menos."

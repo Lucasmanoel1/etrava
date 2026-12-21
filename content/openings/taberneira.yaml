@@ -59,3 +59,6 @@ any:
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de pão de anteontem. Dormiu?"}
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Dá para sentir o seu calor daqui. Fica longe do pão."}
   - {when: {flag: esteve_fora}, text: "Estrada dá fome. Isso não é carinho, é comércio."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "A Lina serviu a mesma sopa duas vezes. Cobrei as duas. Alguém aqui tem que estar acordado."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "O Anselmo dormiu no banco da praça às três da tarde. Antes ele dormia às três da manhã. Algum dia acerta."}
+  - {when: {arc: {id: d1_no, stage: expulsa}}, text: "A casa da Celi está fechada. Ninguém comprou as maçãs, e agora ninguém tem maçã. Esperteza."}

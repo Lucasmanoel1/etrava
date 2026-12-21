@@ -14,6 +14,26 @@ nodes:
       - text: "Olha isto. Veio do buraco do campo."
         when: {all: [{has: {item: lasca_fibra}}, {not: {flag: curandeira_viu_lasca}}]}
         goto: lasca
+      - text: "O Anselmo e a Lina não dormem."
+        when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}
+        goto: dois
+      - text: "Me ensina a fechar corte. Trouxe três maços de erva."
+        when: {all: [{has: {item: ervas, qty: 3}}, {not: {knowsPractice: fechar_corte}}]}
+        effects: [{take: {item: ervas, qty: 3}}, {learnPractice: fechar_corte}]
+        goto: ensina
+      - text: "Fechar corte com a mão se ensina?"
+        when: {all: [{not: {has: {item: ervas, qty: 3}}}, {not: {knowsPractice: fechar_corte}}]}
+        goto: cobra
+      - text: "Fica com este nó. Longe de todo mundo."
+        when: {has: {item: no_de_cobre}}
+        relevant: true
+        channels: [npc, ambiente, dialogue]
+        effects:
+          - {take: {item: no_de_cobre}}
+          - {opinion: {npc: npc, add: 8}}
+          - {learn: {who: npc, fact: no_enterrado, certainty: witnessed}}
+          - {learn: {who: player, fact: no_enterrado, certainty: claim}}
+        goto: enterra
       - {text: "Nada, não."}
   cedo:
     text: "Criança que não dorme, eu vejo toda semana. Árvore que acorda, nunca vi."
@@ -55,3 +75,27 @@ nodes:
       - {setFlag: mostrou_achado}
       - {learn: {who: player, fact: lasca_tira_calor, certainty: claim}}
       - {learn: {who: npc, fact: aprendiz_desceu, certainty: witnessed}}
+  dois:
+    text: "Dois na mesma semana, e nenhum tem nada. Quando ninguém tem nada, alguém tem alguma coisa."
+    choices:
+      - text: "A Celi comprou um nó de cobre."
+        when: {knows: {who: player, fact: celi_tem_no}}
+        goto: o_no
+      - {text: "Alguém quem?", goto: quem}
+  quem:
+    text: "Alguém que esteja dormindo. Procura quem melhorou, não quem piorou."
+    effects: [{learn: {who: player, fact: celi_dorme, certainty: claim}}]
+  o_no:
+    text: "Cobre sem ponta. Já vi um. Não tira peso de ninguém: passa para quem estiver perto. E ela mora perto de gente boa."
+    effects: [{learn: {who: player, fact: no_passa_adiante, certainty: claim}}]
+    choices:
+      - {text: "O que se faz com um desses?", goto: faz}
+      - {text: "Ela não sabe."}
+  faz:
+    text: "Quebra, e volta tudo de uma vez. Leva embora, e volta devagar. Deixa onde está, e volta para outro. Quem escolhe é a dona."
+  cobra:
+    text: "Se ensina e se paga. Três maços de erva, dos secos. E três noites suas, mas essas você paga depois."
+  ensina:
+    text: "Sal na ferida, a mão por cima, e não tira antes. A ferida fecha e a noite abre. Você vai ver."
+  enterra:
+    text: "Pesa menos do que devia. Vou andar com isso até não ver mais telhado, e aí eu cavo."

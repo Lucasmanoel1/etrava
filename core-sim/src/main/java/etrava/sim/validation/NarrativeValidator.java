@@ -148,6 +148,7 @@ final class NarrativeValidator {
             if (p.needs() != null) {
                 if (p.needs().item() != null) item(file, where, p.needs().item());
                 if (p.needs().skill() != null) skill(file, where, p.needs().skill().name());
+                if (p.needs().when() != null) condition(file, where, p.needs().condition());
             }
             var c = p.cost();
             if (c != null) {

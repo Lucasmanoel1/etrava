@@ -1,0 +1,114 @@
+# Demo, etapa 3 — o nó de cobre e as práticas. Nenhum passa de V1; o V1 aqui nunca chega ao jogador como `verified`.
+- id: vendedor_na_estrada
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre]
+  versions:
+    - {id: base, text: "Parou no Posto um vendedor de colete vermelho. Diz que tudo no saco dele funciona."}
+
+- id: celi_tem_no
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi comprou do vendedor da estrada um nó de cobre. Dorme com ele debaixo do travesseiro."}
+
+- id: celi_dorme
+  layer: V0
+  truth: true
+  spread: local
+  tags: [celi]
+  versions:
+    - {id: base, text: "Celi voltou a dormir. Anda cantando no poço, de manhã."}
+
+- id: no_passa_adiante
+  layer: V1
+  truth: partial
+  spread: none
+  tags: [no_de_cobre, custo]
+  versions:
+    - {id: base, text: "O nó de cobre não tira peso de ninguém. Passa para quem estiver perto."}
+    - {id: mao, text: "A sua mão saiu do fogo sem marca. Perto dali, alguém reclamou de calor."}
+
+- id: no_devolvido
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi andou até o Posto e largou o nó de cobre na banca de Ibbo. Não quis o dinheiro de volta."}
+
+- id: celi_expulsa
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi foi embora de Pedra-Mansa. Ninguém mandou. Só pararam de comprar as maçãs."}
+    - {id: castigo, text: "Botaram Celi para fora, e no dia seguinte todo mundo dormiu até tarde."}
+
+- id: celi_de_cama
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi está de cama e não fecha os olhos. Quem vivia perto dela melhorou na mesma semana."}
+
+- id: no_quebrado
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi abriu o nó de cobre a martelo, na pedra do poço. Passou três noites em claro, de uma vez."}
+
+- id: no_saiu_de_casa
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre, celi]
+  versions:
+    - {id: base, text: "Celi entregou o nó de cobre a quem veio da oficina, e voltou a dormir pouco, como antes."}
+
+- id: no_enterrado
+  layer: V0
+  truth: true
+  spread: local
+  tags: [no_de_cobre]
+  versions:
+    - {id: base, text: "Tem um nó de cobre enterrado longe de casa. Quem enterrou andou a noite inteira."}
+
+- id: horta_rachou
+  layer: V0
+  truth: true
+  spread: local
+  tags: [pratica, horta]
+  versions:
+    - {id: base, text: "Um pedaço da horta amanheceu rachado feito agosto, e o resto da terra está úmida."}
+
+- id: gaita_de_damiao
+  layer: V0
+  truth: true
+  spread: local
+  tags: [celi, achado]
+  versions:
+    - {id: base, text: "A gaita de Damião, o marido de Celi, estava debaixo do assoalho da casa vazia."}
+
+- id: chave_achada
+  layer: V0
+  truth: true
+  spread: none
+  tags: [achado]
+  versions:
+    - {id: base, text: "Uma chave pequena, no pé do muro do cemitério. É sua. Você não sabe de que porta."}
+
+- id: rui_cochila
+  layer: V0
+  truth: true
+  spread: local
+  tags: [belmiro, rui]
+  versions:
+    - {id: base, text: "Belmiro fechou a mão de Rui numa tarde. Desde então Rui cochila no balcão e conta uma carroça sim, outra não."}

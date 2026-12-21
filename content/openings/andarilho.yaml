@@ -1,0 +1,27 @@
+# O andarilho de Orra. Voz: frases que param e recomeçam; pergunta o nome e esquece; sem queixa. Só passa (dias ~18–40).
+npc: andarilho
+passing: true
+act1:
+  - "Já nos vimos? Diz que sim. Eu gosto de achar que já."
+  - "Acordei com a mão fechada. Abri e não tinha nada. Fiquei contente assim mesmo."
+  - "O fogo do Posto é bom. Ninguém pergunta para onde eu vou."
+  - "Andei até a curva e voltei. Achei uma ferradura. Não era o que eu procurava."
+  - "Como é mesmo o seu nome? Não, não fala. Eu quero tentar lembrar."
+  - "Em Orra escrevem os nomes dos mortos numa parede. Eu escrevo os dos vivos na manga. Sai mais barato."
+  - "Comi. Acho que comi. A barriga diz que sim."
+  - "Hoje o pé quis parar três vezes. Eu não deixei. Não era hora de pagar."
+  - "Tem gente que guarda as coisas. Eu guardo o lugar onde estavam."
+  - "Chovia quando eu saí de casa. Disso eu lembro. Da casa, não."
+act2:
+  - "Achei um botão de casaco na beira da estrada. Alguém vai voltar para buscar. Eu deixei onde estava."
+  - "Me deram sopa no Posto. Escrevi o nome de quem deu. A tinta borrou, mas eu sei."
+  - "Os dias estão ficando curtos. Ou eu estou andando mais devagar."
+  - "Uma moça me perguntou o caminho. Eu disse. Depois me lembrei que eu não sabia."
+  - "Ajudei uma criança a achar uma cabra. Não paguei nada por isso. Foi sorte, só."
+  - "Estou de saída. Faz um mês que estou de saída."
+  - "Você tem cara de quem perdeu alguma coisa e não sabe. Todo mundo tem."
+  - "Dormi debaixo da carroça do Ibbo. Ela também não sabe para onde vai."
+any:
+  - {when: {weather: chuva}, text: "Na chuva o chão conta onde as coisas caíram. Mas conta baixo."}
+  - {when: {knowsPractice: achar_perdido}, text: "Já procurou? Não me conta o que achou. Me conta o que sumiu, se lembrar."}
+  - {when: {afflicted: {who: player, id: esquecimento}}, text: "Ah. Você também. Dá para ver: a gente fala olhando para o lado."}

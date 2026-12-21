@@ -1,0 +1,12 @@
+# Demo, etapa 3 — o nó de cobre e as práticas. gradlew :game-client:captures -Proteiro=demo3 -Psaida=build/demo3/a
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: vendedor, tela: conversa, area: estrada, cmds: ["arco d1_no rumor", "hora 10", "conversa vendedor_no", "conversa vendedor_no", "conversa vendedor_no"]}
+  - {nome: andarilho, tela: conversa, area: estrada, cmds: ["arco andarilho_passa na_estrada", "hora 13", "conversa andarilho", "conversa andarilho", "conversa andarilho"]}
+  - {nome: estrada, area: estrada, cmds: ["arco d1_no rumor", "arco andarilho_passa na_estrada", "hora 18"]}
+  - {nome: celi_dorme, tela: conversa, area: vila, cmds: ["arco d1_no em_uso", "hora 16", "conversa aldea", "conversa aldea", "conversa aldea"]}
+  - {nome: lina_sem_sono, tela: conversa, area: vila, cmds: ["arco d1_no sintomas", "hora 11", "conversa lina", "conversa lina", "conversa lina"]}
+  - {nome: celi_de_cama, tela: conversa, area: vila, cmds: ["arco d1_no celi_carrega", "hora 14", "conversa aldea", "conversa aldea", "conversa aldea"]}
+  - {nome: aba_praticas, tela: caderno, area: vila, cmds: ["hora 10", "ensinar fechar_corte", "ensinar fazer_brotar", "ensinar achar_perdido", "ensinar nao_queimar", "caderno 6"]}
+  - {nome: vt08_comercio, tela: vt08_comercio, area: taverna, tamanhos: [[1280, 720], [1920, 1080]], cmds: ["hora 12", "vt08 comercio"]}

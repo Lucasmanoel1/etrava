@@ -1,0 +1,51 @@
+# O andarilho de Orra. Voz: frases que param no meio e recomeçam; pergunta o nome e esquece. Ensina `achar_perdido`
+# e diz o preço com todas as letras. É também fonte de `no_passa_adiante`.
+id: andarilho
+start:
+  - {goto: oi}
+nodes:
+  oi:
+    text: "Você já me disse o seu nome? Não diz. Se eu esquecer, foi porque você não disse."
+    choices:
+      - {text: "O que você procura?", goto: procura}
+      - text: "Me ensina a achar."
+        when: {all: [{flag: andarilho_contou}, {not: {knowsPractice: achar_perdido}}]}
+        goto: preco
+      - text: "Conhece um nó assim, de cobre?"
+        when: {any: [{has: {item: no_de_cobre}}, {knows: {who: player, fact: celi_tem_no}}]}
+        goto: o_no
+      - {text: "De quem são os nomes na manga?", goto: manga}
+      - {text: "Boa estrada."}
+  procura:
+    text: "Acho o que os outros perdem. Anel, bezerro, irmão. O meu já não sei o que era. Continuo andando por hábito."
+    effects: [{setFlag: andarilho_contou}]
+    choices:
+      - text: "Como se acha?"
+        when: {not: {knowsPractice: achar_perdido}}
+        goto: como
+      - {text: "Espero que ache."}
+  como:
+    text: "Anda de noite e não escolhe. O pé para. Cava ali. De manhã falta uma coisa na sua cabeça, e não é você que escolhe qual."
+    choices:
+      - {text: "Me ensina.", goto: preco}
+      - {text: "É caro.", goto: caro}
+  caro:
+    text: "É. Eu tinha uma filha ou um cachorro. Era alguém que corria na minha frente."
+  preco:
+    text: "Ensino por um pão. Por dinheiro eu ficava rico, e rico não lembra de comer."
+    choices:
+      - text: "Toma o pão."
+        when: {has: {item: pao}}
+        effects:
+          - {take: {item: pao}}
+          - {learnPractice: achar_perdido}
+          - {opinion: {npc: npc, add: 8}}
+        goto: ensinado
+      - {text: "Volto com um pão."}
+  ensinado:
+    text: "Procura em Pedra-Mansa, que lá se perde muito e se fala pouco. E escreve num papel o que não quer perder. Eu escrevi tarde."
+  o_no:
+    text: "Disso eu corro. O que eu faço, eu pago. Quem usa isso aí manda a conta para o vizinho, e o vizinho nem sabe que comeu."
+    effects: [{learn: {who: player, fact: no_passa_adiante, certainty: claim}}]
+  manga:
+    text: "De gente que me deu de comer. Este aqui é Ibbo. Este eu não leio mais, mas deve ter sido bom."

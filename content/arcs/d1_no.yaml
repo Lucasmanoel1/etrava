@@ -1,0 +1,197 @@
+# D1 — O nó de cobre (demo, etapa 3; docs/expansao/v0.4/ESPINHAS.md).
+#
+# Celi, viúva nova, não dorme. Compra de um vendedor de estrada um nó de cobre e passa a dormir. Quem divide o
+# banco e o pomar com ela, Anselmo e Lina, deixa de dormir. Ninguém liga uma coisa à outra sem ajuda.
+#
+# Linha do tempo sem o jogador: vendedor no Posto entre os dias 11 e 15; Celi compra 4 a 6 dias depois; os vizinhos
+# sentem em mais 2 a 3; a vila começa a falar em mais 6 a 8; tudo se resolve até o dia ~42.
+#
+# Desfechos:
+#   devolvido      leve     Celi leva o nó de volta (peso 2), ou recebeu a gaita de Damião
+#   levado         leve     Celi entrega o nó ao jogador                               (só com o jogador)
+#   quebrado       ambiguo  Celi quebra o nó e o que ele segurava volta de uma vez      (só com o jogador)
+#   expulsa        ambiguo  param de comprar as maçãs dela, e ela vai embora (peso 1)
+#   celi_carrega   tragico  o nó vira para o lado dela, e ela não levanta mais (peso 1)
+# Nenhum depende de luta.
+- id: d1_no
+  name: O nó de cobre
+  start: antes
+  stages:
+    antes:
+      timeout: {after: {days: 11, jitterHours: 96}, to: rumor}
+
+    rumor:
+      chronicle: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
+      onEnter:
+        - {npcStatus: {id: vendedor_no, status: present}}
+        - {learn: {who: viajante, fact: vendedor_na_estrada, certainty: witnessed}}
+        - {learn: {who: comerciante_posto, fact: vendedor_na_estrada, certainty: witnessed}}
+      timeout: {after: {days: 4, jitterHours: 48}, to: em_uso}
+
+    em_uso:
+      chronicle: Celi comprou um nó de cobre e dormiu a noite inteira
+      onEnter:
+        - {learn: {who: aldea, fact: celi_tem_no, certainty: witnessed}}
+        - {learn: {who: vendedor_no, fact: celi_tem_no, certainty: witnessed}}
+        - {learn: {who: lina, fact: celi_tem_no, certainty: witnessed}}
+        - {learn: {who: anselmo, fact: celi_dorme, certainty: witnessed}}
+        - {learn: {who: curandeira, fact: celi_dorme, certainty: witnessed}}
+      transitions:
+        - {when: {flag: celi_quebrou_no}, to: quebrado}
+        - {when: {flag: jogador_levou_no}, to: levado}
+        - {when: {flag: celi_tem_gaita}, to: devolvido}
+      timeout: {after: {days: 2, jitterHours: 24}, to: sintomas}
+
+    sintomas:
+      chronicle: Anselmo e Lina deixaram de dormir
+      onEnter:
+        - {sustain: {npc: anselmo, id: insonia, qty: 3}}
+        - {sustain: {npc: lina, id: insonia, qty: 3}}
+      onDay:
+        - do:
+            - {sustain: {npc: anselmo, id: insonia, qty: 3}}
+            - {sustain: {npc: lina, id: insonia, qty: 3}}
+      transitions:
+        - {when: {flag: celi_quebrou_no}, to: quebrado}
+        - {when: {flag: jogador_levou_no}, to: levado}
+        - {when: {flag: celi_tem_gaita}, to: devolvido}
+      timeout: {after: {days: 6, jitterHours: 36}, to: suspeita}
+
+    suspeita:
+      chronicle: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+      onEnter:
+        - {npcStatus: {id: vendedor_no, status: away}}
+        - {sustain: {npc: anselmo, id: insonia, qty: 6}}
+        - {sustain: {npc: lina, id: insonia, qty: 6}}
+        - {learn: {who: anselmo, fact: celi_tem_no, certainty: rumor}}
+        - {learn: {who: taberneira, fact: celi_tem_no, certainty: rumor}}
+      onDay:
+        - do:
+            - {sustain: {npc: anselmo, id: insonia, qty: 6}}
+            - {sustain: {npc: lina, id: insonia, qty: 6}}
+      transitions:
+        - {when: {flag: celi_quebrou_no}, to: quebrado}
+        - {when: {flag: jogador_levou_no}, to: levado}
+        - {when: {flag: celi_tem_gaita}, to: devolvido}
+      timeout:
+        after: {days: 8, jitterHours: 36}
+        choose:
+          - {weight: 2, to: devolvido}
+          - {weight: 1, to: expulsa}
+          - {weight: 1, to: celi_carrega}
+
+    devolvido:
+      terminal: true
+      outcome: leve
+      chronicle: Celi largou o nó de cobre no Posto; os vizinhos voltaram a dormir, e ela, a dormir pouco
+      onEnter:
+        - {npcStatus: {id: vendedor_no, status: away}}
+        - {sustain: {npc: aldea, id: insonia, qty: 3}}
+        - {learn: {who: aldea, fact: no_devolvido, certainty: witnessed}}
+        - {learn: {who: comerciante_posto, fact: no_devolvido, certainty: witnessed}}
+        - {learn: {who: curandeira, fact: no_devolvido, certainty: claim}}
+
+    levado:
+      terminal: true
+      outcome: leve
+      chronicle: Celi entregou o nó de cobre ao aprendiz
+      onEnter:
+        - {sustain: {npc: aldea, id: insonia, qty: 3}}
+        - {learn: {who: aldea, fact: no_saiu_de_casa, certainty: witnessed}}
+        - {learn: {who: curandeira, fact: no_saiu_de_casa, certainty: claim}}
+        # o vendedor segue viagem (consequência tardia, RF-162)
+        - {schedule: {hours: 72, effects: [{npcStatus: {id: vendedor_no, status: away}}]}}
+
+    quebrado:
+      terminal: true
+      outcome: ambiguo
+      chronicle: Celi abriu o nó de cobre a martelo e passou três noites em claro
+      onEnter:
+        - {sustain: {npc: aldea, id: insonia, qty: 7}}
+        - {learn: {who: aldea, fact: no_quebrado, certainty: witnessed}}
+        - {learn: {who: lina, fact: no_quebrado, certainty: witnessed}}
+        - {schedule: {hours: 72, effects: [{npcStatus: {id: vendedor_no, status: away}}]}}
+
+    expulsa:
+      terminal: true
+      outcome: ambiguo
+      chronicle: Celi foi embora de Pedra-Mansa; ninguém mandou, só pararam de comprar as maçãs
+      onEnter:
+        - {npcStatus: {id: aldea, status: departed}}
+        - {learn: {who: anselmo, fact: celi_expulsa, certainty: witnessed}}
+        - {learn: {who: taberneira, fact: celi_expulsa, certainty: witnessed}}
+        - {learn: {who: bento, fact: celi_expulsa, version: castigo, certainty: witnessed}}
+
+    celi_carrega:
+      terminal: true
+      outcome: tragico
+      chronicle: o nó de cobre virou para o lado de Celi, e ela não levanta mais
+      onEnter:
+        - {sustain: {npc: aldea, id: insonia, qty: 10}}
+        - {learn: {who: curandeira, fact: celi_de_cama, certainty: witnessed}}
+        - {learn: {who: lina, fact: celi_de_cama, certainty: witnessed}}
+      onDay: [{do: [{sustain: {npc: aldea, id: insonia, qty: 10}}]}]
+
+# O andarilho de Orra: passa pela estrada por umas três semanas, ensina a achar e segue.
+- id: andarilho_passa
+  kind: mundo
+  name: O homem que procura
+  start: antes
+  stages:
+    antes:
+      timeout: {after: {days: 18, jitterHours: 72}, to: na_estrada}
+    na_estrada:
+      chronicle: um andarilho de Orra dorme no fogo do Posto e pergunta o nome de cada um duas vezes
+      onEnter: [{npcStatus: {id: andarilho, status: present}}]
+      timeout: {after: {days: 20, jitterHours: 48}, to: seguiu}
+    seguiu:
+      terminal: true
+      outcome: neutro
+      chronicle: o andarilho seguiu para o sul sem dizer o que procurava
+      onEnter: [{npcStatus: {id: andarilho, status: departed}}]
+
+# O que `achar_perdido` acha, em ordem: o que outro perdeu, depois o que você perdeu.
+- id: achados
+  name: O que se perdeu
+  start: espera
+  stages:
+    espera:
+      transitions: [{when: {var: {name: procuras, min: 1}}, to: achou_gaita}]
+      timeout: {after: {days: 120}, to: nunca}
+    achou_gaita:
+      chronicle: o aprendiz andou a noite toda e achou a gaita de um morto na casa vazia
+      onEnter:
+        - {give: {item: gaita_damiao}}
+        - {learn: {who: player, fact: gaita_de_damiao, certainty: witnessed}}
+      transitions: [{when: {var: {name: procuras, min: 2}}, to: achou_chave}]
+      timeout: {after: {days: 120}, to: nunca}
+    achou_chave:
+      terminal: true
+      outcome: neutro
+      chronicle: o aprendiz achou uma chave e não lembrou de que porta era
+      onEnter:
+        - {give: {item: chave_sem_porta}}
+        - {learn: {who: player, fact: chave_achada, certainty: witnessed}}
+    nunca:
+      terminal: true
+      outcome: neutro
+
+# Gancho 29: o paciente de Belmiro sara e dorme de dia.
+- id: m29_cochilo
+  kind: mundo
+  name: Uma carroça sim, outra não
+  start: antes
+  stages:
+    antes:
+      timeout: {after: {days: 33, jitterHours: 72}, to: cochila}
+    cochila:
+      chronicle: Belmiro fechou a mão de Rui; Rui cochila no balcão da Rota
+      onEnter:
+        - {sustain: {npc: rui, id: insonia, qty: 4}}
+        - {learn: {who: belmiro, fact: rui_cochila, certainty: witnessed}}
+        - {learn: {who: vicente, fact: rui_cochila, certainty: witnessed}}
+      timeout: {after: {days: 4}, to: acordou}
+    acordou:
+      terminal: true
+      outcome: leve
+      chronicle: Rui voltou a contar todas as carroças, e ninguém agradeceu

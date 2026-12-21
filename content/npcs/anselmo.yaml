@@ -14,3 +14,7 @@ schedule:
   - {from: "11:00", to: "15:00", do: visitar, at: vila/cemiterio_dentro}
   - {from: "15:00", to: "18:00", do: sentar, at: vila/praca_banco}
   - {from: "18:00", to: "21:00", do: beber, at: taverna/mesa_janela}
+schedules:
+  acamado:      # aflição pesada (demo, etapa 3): não sai de casa; volta à rotina quando sarar
+    - {from: "00:00", to: "12:00", do: de_cama, at: vila/casa_anselmo}
+    - {from: "12:00", to: "00:00", do: de_cama, at: vila/casa_anselmo}

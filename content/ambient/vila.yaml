@@ -254,3 +254,27 @@
     - {speaker: aldea, text: "O senhor é velho. Eles, não."}
     - {speaker: anselmo, text: "Então é cobrança. Só falta saber de quê."}
   facts: ["gente_adoecendo_em_pedra_mansa:castigo"]
+
+# ---------------------------------------------------------------- D1, o nó de cobre (demo, etapa 3)
+- id: celi_cantando
+  participants: [aldea, anselmo]
+  when: {all: [{time: {hourFrom: 15, hourTo: 18}}, {arc: {id: d1_no, stage: em_uso}}]}
+  cooldownHours: 0
+  lines:
+    - {speaker: anselmo, text: "Cantando, Celi?"}
+    - {speaker: aldea, text: "Dormi a noite inteira, seu Anselmo. Inteira."}
+    - {speaker: anselmo, text: "Então guarda um pouco para mim."}
+    - {speaker: aldea, text: "Comprei na estrada. Um nó de cobre. É só pôr debaixo do travesseiro."}
+  facts: [celi_tem_no]
+
+- id: banco_sem_sono
+  participants: [anselmo, curandeira]
+  when: {all: [{time: {hourFrom: 17, hourTo: 18}}, {arc: {id: d1_no, stage: [sintomas, suspeita]}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: curandeira, text: "Olho fundo, seu Anselmo."}
+    - {speaker: anselmo, text: "Fundo e aberto. A noite toda."}
+    - {speaker: curandeira, text: "A Lina também. E a Celi, que não dormia, agora dorme."}
+    - {speaker: anselmo, text: "Uma coisa não tem nada a ver com a outra."}
+    - {speaker: curandeira, text: "Quase nunca tem. Quase."}
+  facts: [celi_dorme]

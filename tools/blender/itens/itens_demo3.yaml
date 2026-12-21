@@ -1,0 +1,18 @@
+# Ícones dos itens da demo, etapa 3 (D-205): o nó de cobre, as sementes de fazer_brotar e o que achar_perdido acha.
+# Um modelo por item (itens/modelos.py, função = id do item); 32×32 px de arte, asset icone.<id>.
+tipo: itens
+id: itens_demo3
+lado: 32
+ancora: [16, 31]
+recortar: false
+manifesto:
+  - {id: icone.no_de_cobre, folhas: [no_de_cobre]}
+  - {id: icone.semente, folhas: [semente]}
+  - {id: icone.gaita_damiao, folhas: [gaita_damiao]}
+  - {id: icone.chave_sem_porta, folhas: [chave_sem_porta]}
+elementos:
+  - {nome: no_de_cobre, elev: 50, pose: [0, 0, 15]}
+  - {nome: semente, elev: 60, pose: [0, 0, 0]}
+  - {nome: gaita_damiao, elev: 50, pose: [0, 0, 20]}
+  - {nome: chave_sem_porta, elev: 60, pose: [0, 0, 25]}
+pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

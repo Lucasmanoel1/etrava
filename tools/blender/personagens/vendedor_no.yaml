@@ -1,0 +1,28 @@
+# Evaristo, vendedor de miudezas (camada C, demo etapa 3). Vende o nó de cobre. Bem-arrumado demais para
+# quem dorme na estrada: chapéu de aba, colete vermelho; o saco às costas é a loja.
+tipo: personagem
+id: vendedor_no
+manifesto: {id: personagem.vendedor_no, papel: comum}
+ficha:
+  idade: 44
+  oficio: vendedor de miudezas de estrada
+  traco: chapéu de aba + colete vermelho vivo + saco grande às costas
+  postura: aberta, peito para a frente, passo leve apesar da carga
+  trabalho: nenhum
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.05, fps: 8, balanco: 0.9}
+corpo: {altura: 1.70, corpo: medio, cabeca: 1.2}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: colete, rampa: tecido_vermelho}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: barba, rampa: cabelo_preto, estilo: bigode}
+  - {peca: chapeu_aba, rampa: couro}
+  - {peca: lenco_pescoco, rampa: palha}
+  - {peca: saco_costas, rampa: linho}

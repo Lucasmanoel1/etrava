@@ -77,6 +77,10 @@ pessoas:
   - {nome: Torek Vann, tipo: nome inteiro de Torek, só em Brasa-Velha (presença de B1), fonte: lore}
   - {nome: Teo das Contas, tipo: apelido de Teodoro, fonte: NARRATIVA (provisório)}
   - {nome: Ramil, tipo: só o primeiro nome, dito por quem não gosta dele (B3), fonte: lore}
+  # Demo, etapa 3 (D-205) — provisórios
+  - {nome: Evaristo, tipo: vendedor de miudezas; vende o nó de cobre (D1), fonte: D-205 (provisório)}
+  - {nome: Damião, tipo: "marido morto de Celi, só citado (D1)", fonte: D-205 (provisório)}
+  - {nome: Andarilho de Orra, tipo: sem nome de propósito; ensina a achar o que se perdeu, fonte: NARRATIVA (provisório)}
 
 moedas:
   - {nome: moeda, tipo: o cobre, moeda de Pedra-Mansa e das Terras de Ferrugem (id cobre), fonte: F1-03 (provisório)}

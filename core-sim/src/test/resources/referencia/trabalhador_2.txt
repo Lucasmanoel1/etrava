@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 2, 30 dias
-hash: 41295107e4dd49fb0e4d29754cad4b61055d4af695387e02d14bb8acf7e333f7
+hash: a302d893f095c7540b81f5be38addc096d35ac1faf9e1325aa13fa7ab1189be1
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -18,6 +18,10 @@ arco m25_ponte: dormente d1 06:00 → fechada d14 00:00 → segue_fechada d22 21
 arco m_rifa: dormente d1 06:00 → aberta d5 16:00 → ganhou_nena d14 22:00 → desfecho leve
 arco m_gato: dormente d1 06:00 → no_telhado d4 01:00 → gato_do_bar d11 20:00 → desfecho leve
 arco m_banda: dormente d1 06:00 → ensaios d8 01:00 → toca_na_quarta d17 17:00 → desfecho leve
+arco d1_no: antes d1 06:00 → rumor d15 18:00 → em_uso d21 13:00 → sintomas d24 04:00 → suspeita d30 15:00 (em andamento)
+arco andarilho_passa: antes d1 06:00 → na_estrada d21 17:00 (em andamento)
+arco achados: espera d1 06:00 (em andamento)
+arco m29_cochilo: antes d1 06:00 (em andamento)
 arco f7_agrimensora: abre d1 06:00 → em_fornal d1 07:00 → segue d7 03:00 → desfecho neutro
 arco f7_nalia_chega: dormente d1 06:00 → contada d31 00:00 → desfecho neutro
 arco f0_lugares: abre d1 06:00 → sabido d1 07:00 → desfecho neutro
@@ -777,6 +781,8 @@ cronica: d15 17:00 [jogador.area] Foi para estrada
 cronica: d15 17:00 [jogador.area] Foi para taverna
 cronica: d15 17:00 [jogador.area] Foi para vila
 cronica: d15 17:00 [jogador.area] Foi para estrada
+cronica: d15 18:00 [arco] O nó de cobre: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
+cronica: d15 18:00 [npc] Evaristo, das miudezas: present
 cronica: d15 18:00 [jogador.area] Foi para vila
 cronica: d15 18:00 [jogador.area] Foi para estrada
 cronica: d15 19:00 [jogador.area] Foi para oficina
@@ -1054,6 +1060,7 @@ cronica: d21 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d21 06:00 [jogador.area] Foi para oficina
 cronica: d21 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d21 10:00 [jogador.area] Foi para vila
+cronica: d21 13:00 [arco] O nó de cobre: Celi comprou um nó de cobre e dormiu a noite inteira
 cronica: d21 13:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
 cronica: d21 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d21 14:00 [jogador.area] Foi para estrada
@@ -1068,6 +1075,8 @@ cronica: d21 16:00 [npc] Guarda da caravana: away
 cronica: d21 16:00 [npc] Guarda da caravana: away
 cronica: d21 16:00 [jogador.area] Foi para vila
 cronica: d21 16:00 [jogador.area] Foi para estrada
+cronica: d21 17:00 [arco] O homem que procura: um andarilho de Orra dorme no fogo do Posto e pergunta o nome de cada um duas vezes
+cronica: d21 17:00 [npc] Andarilho de Orra: present
 cronica: d21 17:00 [jogador.area] Foi para vila
 cronica: d21 17:00 [jogador.area] Foi para estrada
 cronica: d21 17:00 [jogador.area] Foi para taverna
@@ -1176,6 +1185,8 @@ cronica: d23 22:00 [jogador.area] Foi para vila
 cronica: d23 22:00 [jogador.area] Foi para estrada
 cronica: d24 00:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d24 00:00 [prop] arvore_nalia agora está: cortada
+cronica: d24 04:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
+cronica: d24 05:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
 cronica: d24 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
@@ -1426,6 +1437,8 @@ cronica: d30 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas
 cronica: d30 10:00 [jogador.area] Foi para vila
 cronica: d30 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d30 14:00 [jogador.area] Foi para estrada
+cronica: d30 15:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d30 15:00 [npc] Evaristo, das miudezas: away
 cronica: d30 15:00 [jogador.area] Foi para vila
 cronica: d30 15:00 [jogador.area] Foi para estrada
 cronica: d30 15:00 [jogador.area] Foi para taverna

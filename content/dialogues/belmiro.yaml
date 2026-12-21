@@ -27,6 +27,16 @@ nodes:
         goto: de_cama
       - text: "Me vê esta mão."
         goto: cobra
+      - text: "Me ensina a fechar corte. Eu pago vinte."
+        when: {all: [{has: {money: 20}}, {not: {knowsPractice: fechar_corte}}]}
+        effects: [{take: {money: 20}}, {learnPractice: fechar_corte}]
+        goto: ensina
+      - text: "Já viu um nó de cobre sem ponta?"
+        when: {any: [{has: {item: no_de_cobre}}, {knows: {who: player, fact: celi_tem_no}}]}
+        goto: o_no
+      - text: "O Rui está cochilando no balcão."
+        when: {arc: {id: m29_cochilo, stage: cochila}}
+        goto: rui
       - {text: "Passei só para dizer oi."}
   cobra:
     text: "Vejo. Pago em moeda ou em coisa que preste, que gratidão não fecha ferida."
@@ -40,3 +50,27 @@ nodes:
     text: "Aquele sal rendeu, e eu não gosto de dever. Se algum dia você sangrar, eu cobro só metade."
   braco:
     text: "Não me pergunta. Tem coisa que eu faço e me deixa com sono, e isso é problema meu."
+  ensina:
+    text: "Sal, mão, uma hora sem mexer. A ferida fecha e você não dorme. Se dormir, fez errado."
+  o_no:
+    text: "Vi um, num homem que nunca adoecia. Morava sozinho no fim da rua. No começo não morava sozinho."
+    effects: [{learn: {who: player, fact: no_passa_adiante, certainty: claim}}]
+    choices:
+      - text: "Fica com este."
+        when: {has: {item: no_de_cobre}}
+        relevant: true
+        channels: [npc, ambiente, dialogue]
+        effects:
+          - {take: {item: no_de_cobre}}
+          - {opinion: {npc: npc, add: 8}}
+          - {learn: {who: npc, fact: no_enterrado, certainty: witnessed}}
+          - {learn: {who: player, fact: no_enterrado, certainty: claim}}
+        goto: fica
+      - {text: "E o que fizeram com ele?", goto: fizeram}
+  fica:
+    text: "Hoje à noite eu ando. Se amanhã me vir mal-humorado, é da caminhada. Se me vir contente, me tira isso da mão."
+  fizeram:
+    text: "Venderam. Coisa ruim que funciona nunca fica parada."
+  rui:
+    text: "Fechei a mão dele, e quem ficou sem noite foi ele. Uma vez na vida eu cobro do freguês, e você reclama."
+    effects: [{learn: {who: player, fact: rui_cochila, certainty: claim}}]

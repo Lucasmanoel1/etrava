@@ -88,7 +88,26 @@ nodes:
     text: "Não levanta a voz. Ela está dormindo."
   dormiu:
     text: "Dormi a noite inteira. Agora quem boceja é o vilarejo."
+    choices:
+      - text: "Me ensina como você fez."
+        when: {not: {knowsPractice: fazer_brotar}}
+        goto: ensina
+      - {text: "Fico contente."}
   sem_arvore:
     text: "Farinha, só amanhã."
   estavel:
     text: "O homem dos livros disse que agora ela tira devagar. Não disse de onde."
+    choices:
+      - text: "Me ensina como você fez."
+        when: {not: {knowsPractice: fazer_brotar}}
+        goto: ensina
+      - {text: "Fico contente."}
+
+  ensina:
+    text: "Semente pequena. Árvore, não. Põe na terra, põe a mão e não pede nada. Se começar a esquentar, é você."
+    effects: [{learnPractice: fazer_brotar}, {give: {item: semente, qty: 2}}]
+    choices:
+      - {text: "E a terra?", goto: terra}
+      - {text: "Obrigado, Nalia."}
+  terra:
+    text: "Racha do lado. Eu queria que não rachasse. Por isso eu digo antes."

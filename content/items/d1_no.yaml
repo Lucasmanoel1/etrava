@@ -1,0 +1,24 @@
+# Demo, etapa 3: o que as práticas pedem e o que elas acham.
+- id: semente
+  name: Punhado de sementes
+  description: "Erva de chá, das que pegam em qualquer terra, se a terra deixar."
+  category: material
+  tags: [horta]
+  weight: 0.1
+  value: 2
+
+- id: gaita_damiao
+  name: Gaita de boca
+  description: "Latão amassado num canto. Quem sopra devagar ouve a última nota, que ninguém tocou."
+  category: documento
+  tags: [achado]
+  weight: 0.1
+  value: 0
+
+- id: chave_sem_porta
+  name: Chave pequena
+  description: "Você a procurou, então é sua. De que porta, já não sabe."
+  category: documento
+  tags: [achado]
+  weight: 0.1
+  value: 0

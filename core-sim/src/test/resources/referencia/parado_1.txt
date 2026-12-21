@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 1, 30 dias
-hash: 645daefe3c5f6aab19cd431857a407794d40b5fd104a37f37f842a0c9edda086
+hash: f0694f9cb3a8e41b84f426cc30c598293a19ba05dd3c418982fc7ad6a45d86f0
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -18,6 +18,10 @@ arco m25_ponte: dormente d1 06:00 → fechada d12 15:00 → segue_fechada d21 19
 arco m_rifa: dormente d1 06:00 → aberta d6 14:00 → ganhou_nena d14 18:00 → desfecho leve
 arco m_gato: dormente d1 06:00 → no_telhado d3 18:00 → gato_do_bar d12 01:00 → desfecho leve
 arco m_banda: dormente d1 06:00 → ensaios d8 04:00 → toca_na_quarta d17 03:00 → desfecho leve
+arco d1_no: antes d1 06:00 → rumor d12 14:00 → em_uso d16 15:00 → sintomas d18 22:00 → suspeita d26 04:00 (em andamento)
+arco andarilho_passa: antes d1 06:00 → na_estrada d21 03:00 (em andamento)
+arco achados: espera d1 06:00 (em andamento)
+arco m29_cochilo: antes d1 06:00 (em andamento)
 arco f7_agrimensora: abre d1 06:00 → em_fornal d1 07:00 → segue d7 03:00 → desfecho neutro
 arco f7_nalia_chega: dormente d1 06:00 → contada d30 13:00 → desfecho neutro
 arco f0_lugares: abre d1 06:00 → sabido d1 07:00 → desfecho neutro
@@ -159,6 +163,8 @@ cronica: d12 06:00 [npc] A caravaneira: present
 cronica: d12 06:00 [npc] O carroceiro: present
 cronica: d12 06:00 [npc] Guarda da caravana: present
 cronica: d12 06:00 [npc] Guarda da caravana: present
+cronica: d12 14:00 [arco] O nó de cobre: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
+cronica: d12 14:00 [npc] Evaristo, das miudezas: present
 cronica: d12 15:00 [arco] A ponte fechada: a ponte do canal amanheceu fechada com um cordão, por segurança, e o Fundo achou que era pela ferrovia
 cronica: d13 04:00 [npc] A caravaneira: away
 cronica: d13 04:00 [npc] O carroceiro: away
@@ -196,6 +202,7 @@ cronica: d16 12:00 [npc] A caravaneira: present
 cronica: d16 12:00 [npc] O carroceiro: present
 cronica: d16 12:00 [npc] Guarda da caravana: present
 cronica: d16 12:00 [npc] Guarda da caravana: present
+cronica: d16 15:00 [arco] O nó de cobre: Celi comprou um nó de cobre e dormiu a noite inteira
 cronica: d16 18:00 [arco] Os apostadores da taverna: Ciro virou a mesa da taverna e chamou Lauro de ladrão; Marta pôs os dois para fora
 cronica: d17 03:00 [arco] A banda da fábrica: a banda da fábrica tocou numa quarta, no bar, e a guarda ficou à porta batendo o pé [desfecho leve]
 cronica: d17 10:00 [npc] A caravaneira: away
@@ -217,6 +224,8 @@ cronica: d18 20:00 [npc] Guarda da caravana: away
 cronica: d18 21:00 [arco] A estrutura enterrada: o registrador de Caldris anotou o achado e mandou tapar o buraco; o relatório seguiu para o norte [desfecho ambiguo]
 cronica: d18 21:00 [prop] buraco_campo agora está: tapado
 cronica: d18 21:00 [arco] Os apostadores da taverna: Lauro e Ciro voltaram a jogar dois dias depois, como se nada fosse [desfecho leve]
+cronica: d18 22:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
+cronica: d18 23:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
 cronica: d19 08:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d19 08:00 [npc] A caravaneira: present
 cronica: d19 08:00 [npc] O carroceiro: present
@@ -234,6 +243,8 @@ cronica: d20 18:00 [npc] O carroceiro: present
 cronica: d20 18:00 [npc] Guarda da caravana: present
 cronica: d20 18:00 [npc] Guarda da caravana: present
 cronica: d20 20:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
+cronica: d21 03:00 [arco] O homem que procura: um andarilho de Orra dorme no fogo do Posto e pergunta o nome de cada um duas vezes
+cronica: d21 03:00 [npc] Andarilho de Orra: present
 cronica: d21 05:00 [arco] A comitiva e o segredo de Avel: o homem de fora achou Avel; conversaram a noite inteira na oficina, e de manhã ele foi embora [desfecho ambiguo]
 cronica: d21 06:00 [arco] O trabalho no Posto: Vessa achou rastros de gente acampada na curva da estrada
 cronica: d21 15:00 [npc] Oren, o homem de fora: departed
@@ -282,6 +293,8 @@ cronica: d25 22:00 [npc] O carroceiro: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d26 01:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
+cronica: d26 04:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d26 04:00 [npc] Evaristo, das miudezas: away
 cronica: d26 06:00 [arco] O irmão transferido: Emil Kell voltou ao mercado e parou de perguntar pelo irmão [desfecho ambiguo]
 cronica: d26 08:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
 cronica: d26 10:00 [caravana] A caravana do sal chegou sem problemas.

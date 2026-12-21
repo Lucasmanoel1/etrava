@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 5, 30 dias
-hash: a79161ddf727f22487e649820c6fdbfc2132e98a90be4d86c034d6dd18b5f793
+hash: 2cecbd7b6d16415b90d61056bb1cc8588ecd3d13966c897a91a420c8398b42aa
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d11 08:00 → estabilizada d22 16:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 12:00 → comitiva d9 08:00 → carta d19 23:00 → partiu d21 10:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 08:00 → registrado d18 12:00 → desfecho ambiguo
@@ -18,6 +18,10 @@ arco m25_ponte: dormente d1 06:00 → fechada d12 16:00 → reaberta_a_pe d22 10
 arco m_rifa: dormente d1 06:00 → aberta d6 05:00 → ganhou_nena d15 19:00 → desfecho leve
 arco m_gato: dormente d1 06:00 → no_telhado d3 18:00 → gato_do_bar d12 14:00 → desfecho leve
 arco m_banda: dormente d1 06:00 → ensaios d8 07:00 → interrompida d17 11:00 → desfecho ambiguo
+arco d1_no: antes d1 06:00 → rumor d15 09:00 → em_uso d20 23:00 → sintomas d23 02:00 → suspeita d29 07:00 (em andamento)
+arco andarilho_passa: antes d1 06:00 → na_estrada d20 00:00 (em andamento)
+arco achados: espera d1 06:00 (em andamento)
+arco m29_cochilo: antes d1 06:00 (em andamento)
 arco f7_agrimensora: abre d1 06:00 → em_fornal d1 07:00 → segue d7 03:00 → desfecho neutro
 arco f7_nalia_chega: dormente d1 06:00 (em andamento)
 arco f0_lugares: abre d1 06:00 → sabido d1 07:00 → desfecho neutro
@@ -765,6 +769,8 @@ cronica: d15 02:00 [npc] Guarda da caravana: present
 cronica: d15 02:00 [npc] Guarda da caravana: present
 cronica: d15 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d15 06:00 [jogador.area] Foi para oficina
+cronica: d15 09:00 [arco] O nó de cobre: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
+cronica: d15 09:00 [npc] Evaristo, das miudezas: present
 cronica: d15 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d15 10:00 [jogador.area] Foi para vila
 cronica: d15 14:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
@@ -1014,6 +1020,8 @@ cronica: d19 22:01 [jogador.area] Foi para oficina
 cronica: d19 22:01 [jogador.area] Foi para vila
 cronica: d19 22:01 [jogador.area] Foi para estrada
 cronica: d19 23:00 [arco] A comitiva e o segredo de Avel: Avel recebeu uma carta pela estrada e queimou o envelope na lareira
+cronica: d20 00:00 [arco] O homem que procura: um andarilho de Orra dorme no fogo do Posto e pergunta o nome de cada um duas vezes
+cronica: d20 00:00 [npc] Andarilho de Orra: present
 cronica: d20 01:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d20 01:00 [jogador.dormiu] Sono interrompido
 cronica: d20 01:00 [jogador.area] Foi para oficina
@@ -1070,6 +1078,7 @@ cronica: d20 21:01 [encontro] Encontro: lobos_estrada (2)
 cronica: d20 22:01 [jogador.area] Foi para oficina
 cronica: d20 22:01 [jogador.area] Foi para vila
 cronica: d20 22:01 [jogador.area] Foi para estrada
+cronica: d20 23:00 [arco] O nó de cobre: Celi comprou um nó de cobre e dormiu a noite inteira
 cronica: d21 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d21 06:00 [jogador.area] Foi para oficina
 cronica: d21 10:00 [arco] A comitiva e o segredo de Avel: Avel foi embora de noite, sem avisar ninguém; deixou um bilhete no bolso do avental do aprendiz [desfecho ambiguo]
@@ -1176,10 +1185,12 @@ cronica: d22 22:00 [jogador.area] Foi para estrada
 cronica: d22 23:00 [npc] Aurel Dask, registrador: departed
 cronica: d22 23:00 [npc] Sena, agrimensora: departed
 cronica: d22 23:00 [prop] tenda_comitiva agora está: ausente
+cronica: d23 02:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d23 02:00 [npc] A caravaneira: away
 cronica: d23 02:00 [npc] O carroceiro: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
+cronica: d23 05:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
 cronica: d23 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d23 06:00 [jogador.area] Foi para oficina
 cronica: d23 06:00 [jogador.area] Foi para vila
@@ -1509,6 +1520,8 @@ cronica: d29 06:00 [npc] Guarda da caravana: present
 cronica: d29 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d29 06:00 [jogador.area] Foi para oficina
 cronica: d29 06:00 [jogador.area] Foi para vila
+cronica: d29 07:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d29 07:00 [npc] Evaristo, das miudezas: away
 cronica: d29 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d29 10:00 [jogador.area] Foi para oficina
 cronica: d29 10:00 [jogador.area] Foi para vila

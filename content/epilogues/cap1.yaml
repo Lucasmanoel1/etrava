@@ -26,6 +26,7 @@ slots:
   - sal
   - sacerdote
   - berta
+  - {id: d1_no, arc: d1_no}
   - estrada
   - vizinhos
   - vida
@@ -290,6 +291,36 @@ fragments:
     when: {flag: estrada_cobrada}
     text: "Na estrada, um homem passou a cobrar pela segurança de quem viaja. Uns chamam isso de roubo; outros, de governo."
     letter: "Na estrada tem homem cobrando de quem viaja, e chamam isso de segurança. Uns dizem roubo, outros governo."
+
+  # ---- D1: o nó de cobre (demo, etapa 3)
+  - slot: d1_no
+    text: "Um vendedor de colete vermelho passou pelo Posto e seguiu viagem. O que ele vendeu ficou."
+    letter: "Passou um vendedor pelo Posto, desses que vendem tudo. Foi embora; as coisas que vendeu, não."
+  - slot: d1_no
+    priority: 1
+    when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}
+    text: "No banco da praça, Anselmo dorme às três da tarde. Celi canta no poço. Ninguém junta as duas coisas em voz alta."
+    letter: "Por aqui tem gente que não dorme e gente que voltou a dormir. Ninguém junta uma coisa com a outra, pelo menos em voz alta."
+  - slot: d1_no
+    priority: 2
+    when: {arc: {id: d1_no, stage: [devolvido, levado]}}
+    text: "Celi dorme pouco outra vez. Anselmo voltou a cochilar só de noite, como gente."
+    letter: "A dona do pomar voltou a dormir pouco, e os vizinhos dela voltaram a dormir. Parece conta, e é."
+  - slot: d1_no
+    priority: 2
+    when: {arc: {id: d1_no, stage: quebrado}}
+    text: "Tem um nó de cobre partido a martelo na pedra do poço. Ninguém tira de lá."
+    letter: "Alguém partiu um nó de cobre na pedra do poço. Os pedaços continuam lá, e ninguém mexe."
+  - slot: d1_no
+    priority: 2
+    when: {arc: {id: d1_no, stage: expulsa}}
+    text: "A casa de Celi está fechada, e o pomar caiu no chão. Todo mundo dorme bem e ninguém conversa sobre isso."
+    letter: "A dona do pomar foi embora. Ninguém mandou, e todo mundo dorme bem. Ninguém fala disso."
+  - slot: d1_no
+    priority: 2
+    when: {arc: {id: d1_no, stage: celi_carrega}}
+    text: "Celi não sai mais da cama, e de noite a janela dela fica acesa. Os vizinhos dormem."
+    letter: "A dona do pomar está de cama, com a janela acesa a noite inteira. Os vizinhos dormem."
 
   # ---- como o vilarejo olha para o protagonista
   - slot: vizinhos

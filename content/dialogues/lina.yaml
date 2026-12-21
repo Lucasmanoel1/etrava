@@ -17,6 +17,9 @@ nodes:
       - text: "Lauro ganha sempre, não?"
         when: {knows: {who: player, fact: lauro_ganha_sempre}}
         goto: lauro
+      - text: "Você está dormindo em pé."
+        when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}
+        goto: em_pe
       - {text: "Nada, obrigado."}
   cansada:
     text: "Do mesmo caminho. Da mesma mesa três. Um dia passa uma caravana que presta, eu subo e só desço onde ninguém me conhece."
@@ -38,3 +41,11 @@ nodes:
       - {text: "Hm."}
   nada:
     text: "Hoje só falam do tempo. O tempo está bom, então nem disso."
+  em_pe:
+    text: "Em pé, sentada, colhendo maçã. Deitada é que não. Ontem servi sopa para uma cadeira."
+    choices:
+      - {text: "Você colhe no pomar da Celi, não é?", goto: pomar}
+      - {text: "Senta um pouco."}
+  pomar:
+    text: "Toda manhã. Ela comprou um nó de cobre na estrada e acorda cantando. Dá vontade de pedir emprestado."
+    effects: [{learn: {who: player, fact: celi_tem_no, certainty: claim}}]

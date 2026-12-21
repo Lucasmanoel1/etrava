@@ -2,6 +2,7 @@
 # do problema das maçãs que somem (H1).
 id: aldea
 start:
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, goto: de_cama}
   - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, goto: toco}
   - {goto: oi}
 nodes:
@@ -27,6 +28,22 @@ nodes:
       - text: "Precisa de ajuda no pomar?"
         when: {job: colheita}
         goto: colheita
+      - text: "Você anda dormindo bem."
+        when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}
+        goto: dorme
+      - text: "Achei isto na casa vazia. É do Damião?"
+        when: {all: [{has: {item: gaita_damiao}}, {not: {flag: celi_tem_gaita}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects:
+          - {take: {item: gaita_damiao}}
+          - {setFlag: celi_tem_gaita}
+          - {opinion: {npc: npc, add: 15}}
+          - {learn: {who: npc, fact: gaita_de_damiao, certainty: witnessed}}
+        goto: gaita
+      - text: "Como estão as noites?"
+        when: {arc: {id: d1_no, stage: [devolvido, levado, quebrado]}}
+        goto: noites
       - {text: "Bom dia para você também."}
   colheita:
     text: "Três horas de escada e cesto. Seis moedas e duas maçãs, que é o que sobra depois do ladrão."
@@ -58,3 +75,76 @@ nodes:
   toco:
     text: "O nome dele é Toco. Come mais do que eu e dorme na minha porta. Pelo menos agora sei para onde vão as maçãs."
     effects: [{learn: {who: player, fact: cachorro_da_celi, certainty: claim}}]
+    choices:
+      - text: "Você anda dormindo bem."
+        when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}
+        goto: dorme
+      - text: "Achei isto na casa vazia. É do Damião?"
+        when: {all: [{has: {item: gaita_damiao}}, {not: {flag: celi_tem_gaita}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects:
+          - {take: {item: gaita_damiao}}
+          - {setFlag: celi_tem_gaita}
+          - {opinion: {npc: npc, add: 15}}
+          - {learn: {who: npc, fact: gaita_de_damiao, certainty: witnessed}}
+        goto: gaita
+      - text: "Como estão as noites?"
+        when: {arc: {id: d1_no, stage: [devolvido, levado, quebrado]}}
+        goto: noites
+      - {text: "Bom cachorro."}
+
+  # D1, o nó de cobre
+  dorme:
+    text: "Oito horas. Desde que o Damião se foi eu não sabia mais o que era isso. Acordo e a cama está no mesmo lugar."
+    effects: [{learn: {who: player, fact: celi_dorme, certainty: claim}}]
+    choices:
+      - text: "É o nó que você comprou na estrada?"
+        when: {knows: {who: player, fact: celi_tem_no}}
+        goto: o_no
+      - {text: "Que bom, Celi."}
+  o_no:
+    text: "Durmo com ele debaixo do travesseiro. É só cobre. Não faz mal a ninguém."
+    choices:
+      - text: "Faz. Passa para quem está perto. O Anselmo e a Lina não dormem."
+        when: {all: [{knows: {who: player, fact: no_passa_adiante}}, {arc: {id: d1_no, stage: [sintomas, suspeita]}}]}
+        goto: faz_mal
+      - text: "Isso passa para quem está perto. Mais cedo ou mais tarde."
+        when: {all: [{knows: {who: player, fact: no_passa_adiante}}, {arc: {id: d1_no, stage: em_uso}}]}
+        goto: ainda_nao
+      - {text: "Se é só cobre, então está bem."}
+  ainda_nao:
+    text: "Por enquanto só passou o sono. E passou para mim. Deixa eu ter isso uma semana."
+  faz_mal:
+    text: "Velho não dorme. Moça que serve mesa não dorme. Você quer que eu volte a contar as tábuas do teto?"
+    choices:
+      - text: "Quebra ele. Aqui, na pedra."
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects: [{setFlag: celi_quebrou_no}, {opinion: {npc: npc, add: -5}}]
+        goto: quebra
+      - text: "Me dá. Eu levo para longe."
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects: [{setFlag: jogador_levou_no}, {give: {item: no_de_cobre}}]
+        goto: entrega
+      - text: "Não. Dorme, Celi. Eu não disse nada."
+        effects: [{opinion: {npc: npc, add: 6}}]
+        goto: cala
+  quebra:
+    text: "Traz o martelo da oficina. E não fica olhando para a minha cara."
+  entrega:
+    text: "Leva logo, antes que anoiteça. De noite eu não entrego."
+  cala:
+    text: "Não disse mesmo. E eu não ouvi."
+  gaita:
+    text: "Ele tocava mal. Uma música só, e errava sempre no mesmo lugar. Faz um ano que eu espero o erro."
+  noites:
+    text: "Curtas. Mas são minhas."
+  de_cama:
+    text: "Fala baixo. Se eu ficar bem quieta, talvez ele ache que eu já dormi."
+    choices:
+      - {text: "Ele quem?", goto: ele_quem}
+      - {text: "Descansa."}
+  ele_quem:
+    text: "O sono."

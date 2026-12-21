@@ -24,6 +24,7 @@ slots:
   - de_fora_f3
   - de_fora_f4
   - de_fora_f5
+  - d1_no
 
 fragments:
   - slot: abertura
@@ -218,3 +219,21 @@ fragments:
     when: {arc: {id: f5_diplomata, stage: noticia}}
     text: "Um diplomata de Caldris vai negociar o sal e passa pela estrada. A caravaneira o viu de longe, e disse que ele viaja leve."
     letter: "Dizem que um diplomata de Caldris vai negociar o sal e passa pela estrada. Só sei o que a caravana contou."
+
+  # ---- D1: o nó de cobre (demo, etapa 3); só quando já acabou
+  - slot: d1_no
+    when: {arc: {id: d1_no, stage: [devolvido, levado]}}
+    text: "Em Pedra-Mansa, Celi largou o nó de cobre e voltou a dormir pouco. Os vizinhos dela agradecem sem saber o quê."
+    letter: "A dona do pomar se livrou de um nó de cobre que a fazia dormir. Os vizinhos melhoraram. Ninguém agradeceu a ela."
+  - slot: d1_no
+    when: {arc: {id: d1_no, stage: quebrado}}
+    text: "Os pedaços do nó de cobre continuam na pedra do poço. Lina diz que, quando chove, eles esquentam."
+    letter: "Os pedaços de um nó de cobre seguem na pedra do poço de Pedra-Mansa. Dizem que esquentam com a chuva."
+  - slot: d1_no
+    when: {arc: {id: d1_no, stage: expulsa}}
+    text: "Ninguém sabe para onde Celi foi. As maçãs do pomar dela apodreceram no pé."
+    letter: "A dona do pomar sumiu de Pedra-Mansa, e as maçãs apodreceram no pé."
+  - slot: d1_no
+    when: {arc: {id: d1_no, stage: celi_carrega}}
+    text: "Celi segue de cama. Odila passa lá toda tarde e sai sem dizer nada."
+    letter: "A dona do pomar continua de cama. A curandeira vai toda tarde e sai calada."

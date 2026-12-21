@@ -1652,6 +1652,54 @@ def carta_selada(el):
                                         seg=14, c=(0.0, -0.02, 0.011)), cera, suave=True)
 
 
+def no_de_cobre(el):
+    """Demo, etapa 3: fio grosso torcido numa volta e meia, sem ponta (D1)."""
+    cobre = mat("no_cobre", "ferrugem", k=0.35, tons=[2, 5], ruido=40)
+    M = Matrix(((1, 0, 0, 0), (0, 0.8, 0.35, 0), (0, -0.35, 0.8, 0), (0, 0, 0, 1)))
+
+    def no(bm):
+        toro(bm, (0.0, 0.0, 0.05), 0.07, 0.016, seg=36, segr=6, listras=1)
+        toro(bm, (0.012, 0.0, 0.055), 0.055, 0.014, seg=30, segr=6, M=M, listras=1)
+    ob("no_cobre", no, cobre, suave=True)
+
+
+def semente(el):
+    """Demo, etapa 3: punhado de sementes num pano aberto."""
+    pano = mat("semente_pano", "tecido_marrom", k=0.05, tons=[1, 4])
+    grao = mat("semente_grao", "palha", k=0.25, tons=[1, 5])
+    rng = random.Random(5)
+    ob("semente_pano", lambda bm: grade(bm, -0.13, 0.13, -0.11, 0.11, 0.02,
+                                       z=lambda x, y: 0.004 * math.sin(x * 40) + 0.003 * math.cos(y * 35)), pano)
+
+    def graos(bm):
+        for _ in range(70):
+            a, r = rng.uniform(0, 2 * math.pi), 0.085 * math.sqrt(rng.random())
+            bola(bm, (r * math.cos(a), r * math.sin(a), 0.01 + 0.45 * (0.085 - r)), 0.01, (1.0, 0.7, 0.6), sub=1,
+                 rot=Matrix.Rotation(rng.uniform(0, 3.14), 3, "Z"))
+    ob("semente_grao", graos, grao, suave=True)
+
+
+def gaita_damiao(el):
+    """Demo, etapa 3: gaita de boca de latão, amassada num canto (o que se achou para Celi)."""
+    latao = mat("gaita_latao", "latao", k=0.25, tons=[1, 5], ruido=60)
+    madeira = mat("gaita_madeira", "madeira_escura", k=0.1)
+    furo = tinta("quase_preto", "gaita_furo")
+    ob("gaita_madeira", lambda bm: caixa(bm, (0.0, 0.0, 0.03), (0.21, 0.05, 0.034)), madeira)
+    ob("gaita_latao", lambda bm: [caixa(bm, (0.0, 0.0, 0.051), (0.22, 0.055, 0.008), giro=1.5),
+                                  caixa(bm, (0.0, 0.0, 0.009), (0.22, 0.055, 0.008))], latao)
+    ob("gaita_furo", lambda bm: [caixa(bm, (-0.09 + i * 0.02, -0.0285, 0.03), (0.011, 0.004, 0.012)) for i in range(10)],
+       furo)
+
+
+def chave_sem_porta(el):
+    """Demo, etapa 3: chave pequena de ferro (o que se achou para si)."""
+    ferro = mat("chave_ferro", "ferro", k=0.3, tons=[1, 5], ruido=50)
+    ob("chave_ferro", lambda bm: [toro(bm, (-0.09, 0.0, 0.012), 0.035, 0.01, seg=20, segr=5),
+                                  tubo(bm, (-0.055, 0.0, 0.012), (0.1, 0.0, 0.012), 0.009, seg=8, cima=(0, 1, 0)),
+                                  caixa(bm, (0.085, 0.018, 0.012), (0.012, 0.03, 0.016)),
+                                  caixa(bm, (0.06, 0.015, 0.012), (0.01, 0.022, 0.016))], ferro, suave=True)
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}

@@ -1,0 +1,19 @@
+# Evaristo, das miudezas. Voz: simpático, rápido, nunca mente; para uma frase antes do fim. Só passa (D1).
+npc: vendedor_no
+passing: true
+act1:
+  - "Voltou. Freguês que volta é freguês que pensou, e pensar cansa. Senta."
+  - "Agulha de osso, de ferro e de cobre. A de cobre não serve para costurar. Serve para outra coisa."
+  - "Tenho semente que pega em pedra. Em pedra, não. Mas pega."
+  - "Dormi no fogo do Posto. Acordei inteiro. Não é todo mundo que pode dizer isso."
+  - "Pavio que não fumega. Fumega, mas pouco. Menos que o do Ibbo, isso eu juro."
+  - "Ninguém aqui pechincha. Que lugar bom. Vou ficar mais uns dias."
+  - "Tudo no saco funciona. Funciona do jeito dele, mas funciona."
+  - "Já vendi para padre, para soldado e para quem enterra os dois. Todos voltaram. Quase todos."
+  - "O Ibbo me olha torto. Concorrência faz isso com a vista."
+  - "Pergunta o que quiser. Eu respondo tudo o que me perguntam. O que não perguntam, aí já é outro preço."
+any:
+  - {when: {weather: chuva}, text: "Chuva é bom para vender lona. Eu não vendo lona. Que pena."}
+  - {when: {time: {hourFrom: 17, hourTo: 21}}, text: "Fim de tarde, fogo aceso, e ninguém comprando. É a minha hora favorita para contar o que vendi."}
+  - {when: {arc: {id: d1_no, stage: [em_uso, sintomas]}}, text: "A viúva das maçãs passou aqui de novo, contente. Contente demais para comprar."}
+  - {when: {has: {item: no_de_cobre}}, text: "Esse aí na sua bolsa está bem guardado? Cobre gosta de ficar perto de gente."}

@@ -14,6 +14,11 @@
   file: retratos/aldea.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.andarilho
+  type: portrait
+  file: retratos/andarilho.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5; tools/dreamina/retratos_demo3.sh) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.anselmo
   type: portrait
   file: retratos/anselmo.png
@@ -89,9 +94,59 @@
   file: retratos/firmino.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.fn_adal
+  type: portrait
+  file: retratos/fn_adal.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_ambulante
+  type: portrait
+  file: retratos/fn_ambulante.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_colega
+  type: portrait
+  file: retratos/fn_colega.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_emil
+  type: portrait
+  file: retratos/fn_emil.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_gerst
+  type: portrait
+  file: retratos/fn_gerst.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_jonas
+  type: portrait
+  file: retratos/fn_jonas.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_lom
+  type: portrait
+  file: retratos/fn_lom.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_ruhl
+  type: portrait
+  file: retratos/fn_ruhl.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
 - id: retrato.fn_supervisor
   type: portrait
   file: retratos/fn_supervisor.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_trenk
+  type: portrait
+  file: retratos/fn_trenk.png
+  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  license: "proprio"
+- id: retrato.fn_varn
+  type: portrait
+  file: retratos/fn_varn.png
   source: "Vazio: aguardando a imagem do diretor (D-183)"
   license: "proprio"
 - id: retrato.garran
@@ -209,6 +264,11 @@
   file: retratos/tobias.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.vendedor_no
+  type: portrait
+  file: retratos/vendedor_no.png
+  source: "Gerado por IA (Dreamina, Seedream 5.5; tools/dreamina/retratos_demo3.sh) e convertido para a paleta do jogo"
+  license: "Dreamina — conferir termos de uso comercial antes do release"
 - id: retrato.vessa
   type: portrait
   file: retratos/vessa.png
@@ -224,53 +284,3 @@
   file: retratos/vicente.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
-- id: retrato.fn_colega
-  type: portrait
-  file: retratos/fn_colega.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_gerst
-  type: portrait
-  file: retratos/fn_gerst.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_jonas
-  type: portrait
-  file: retratos/fn_jonas.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_emil
-  type: portrait
-  file: retratos/fn_emil.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_trenk
-  type: portrait
-  file: retratos/fn_trenk.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_adal
-  type: portrait
-  file: retratos/fn_adal.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_lom
-  type: portrait
-  file: retratos/fn_lom.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_ruhl
-  type: portrait
-  file: retratos/fn_ruhl.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_ambulante
-  type: portrait
-  file: retratos/fn_ambulante.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
-- id: retrato.fn_varn
-  type: portrait
-  file: retratos/fn_varn.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"

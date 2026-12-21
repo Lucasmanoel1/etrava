@@ -16,6 +16,9 @@ nodes:
       - text: "O senhor disse na festa que o trem vai passar por cima dos mortos."
         when: {all: [{knows: {who: player, fact: anselmo_trem_cemiterio}}, {not: {knows: {who: player, fact: estacas_no_cemiterio}}}]}
         goto: disse
+      - text: "O senhor está com cara de quem não dormiu."
+        when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}
+        goto: insone
       - {text: "Fico em pé mesmo."}
   cemiterio:
     text: "Visito. Lá eu conheço mais gente do que aqui."
@@ -25,3 +28,11 @@ nodes:
     text: "Disse? Então deve ser verdade. Eu bebo pouco."
   eu_disse:
     text: "Eu disse. Ninguém escuta velho até o velho estar certo, e aí é tarde."
+  insone:
+    text: "Setenta e nove anos dormindo feito pedra. Agora eu deito e fico sabendo de tudo o que o telhado pensa."
+    choices:
+      - {text: "Desde quando?", goto: desde}
+      - {text: "Vai passar."}
+  desde:
+    text: "Desde que a Celi voltou a cantar. Eu até fiquei contente por ela. De dia ainda fico."
+    effects: [{learn: {who: player, fact: celi_dorme, certainty: claim}}]

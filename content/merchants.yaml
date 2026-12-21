@@ -48,4 +48,18 @@
     - {item: ferro, min: 2, max: 5}
     - {item: pregos, min: 3, max: 8}
     - {item: couro, min: 1, max: 3}
+    - {item: semente, min: 1, max: 4}
   buys: [material, ferramenta, arma, armadura, horta]
+
+# Evaristo (D1): um nó de cada vez, e ele compra de volta sem perguntar.
+- id: miudezas
+  npc: vendedor_no
+  cash: 40
+  restockDays: 4
+  stock:
+    - {item: no_de_cobre, min: 1, max: 1}
+    - {item: semente, min: 2, max: 5}
+    - {item: oleo, min: 1, max: 3}
+    - {item: biscoito, min: 1, max: 4}
+    - {item: corda, min: 0, max: 1}
+  buys: [cobre, horta]

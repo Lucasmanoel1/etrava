@@ -162,3 +162,14 @@
     - {speaker: taberneira, text: "O envelope. E a carta?"}
     - {speaker: viajante, text: "A carta ele guardou no bolso de dentro."}
   facts: [avel_recebeu_carta]
+
+# D1 (demo, etapa 3): quem serve as mesas não dorme.
+- id: lina_errou_a_mesa
+  participants: [lina, taberneira]
+  when: {all: [{time: {hourFrom: 18, hourTo: 22}}, {arc: {id: d1_no, stage: [sintomas, suspeita]}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: taberneira, text: "A sopa da mesa três foi para a mesa do canto."}
+    - {speaker: lina, text: "A mesa do canto agradeceu."}
+    - {speaker: taberneira, text: "Vai deitar, filha."}
+    - {speaker: lina, text: "Deitar eu deito. O resto é que não vem."}

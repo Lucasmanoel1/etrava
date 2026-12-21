@@ -12,6 +12,15 @@ nodes:
       - text: "Precisa de mão na forja?"
         when: {job: forja}
         goto: servico
+      - text: "Deixa que eu tiro essa peça do fogo com a mão."
+        when: {all: [{knowsPractice: nao_queimar}, {has: {item: no_de_cobre}}, {here: vila}, {not: {flag: tirou_peca}}]}
+        relevant: true
+        channels: [npc, ambiente]
+        effects:
+          - {setFlag: tirou_peca}
+          - {give: {money: 14}}
+          - {practice: {id: nao_queimar, target: player}}
+        goto: com_a_mao
       - {text: "Você conhece o Avel há quanto tempo?", goto: avel}
       - text: "O Avel anda estranho."
         when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}
@@ -68,3 +77,5 @@ nodes:
       - {text: "Então não."}
   terco:
     text: "Um terço. Nem um dedo a mais."
+  com_a_mao:
+    text: "Catorze moedas se a peça sair inteira. A mão é problema seu. E por que é que eu já estou suando?"

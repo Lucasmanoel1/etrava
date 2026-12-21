@@ -11,6 +11,9 @@ nodes:
     text: "Estou contando. Quando acabo de contar, começo de novo."
     choices:
       - {text: "Contando o quê?", goto: conta}
+      - text: "Passou uma carroça e você não contou."
+        when: {arc: {id: m29_cochilo, stage: cochila}}
+        goto: cochilo
       - {text: "Até mais."}
   conta:
     text: "O que passa. É só isso. Eu não cobro. Eu conto. Ele que cobra."
@@ -18,6 +21,9 @@ nodes:
     text: "Eu não cobro. Eu conto. Ele que cobra."
     choices:
       - {text: "Quem é 'ele'?", goto: ele}
+      - text: "Passou uma carroça e você não contou."
+        when: {arc: {id: m29_cochilo, stage: cochila}}
+        goto: cochilo
       - {text: "Por cabeça?", goto: cabeca}
       - {text: "E em casa?", goto: casa}
       - text: "A ponte?"
@@ -47,3 +53,6 @@ nodes:
     text: "A quem perguntar. Mas ninguém pergunta o que eu vi, só o que eu conto."
   saiu:
     text: "Arrumei a trouxa. Se não tem Rota, não tem o que contar."
+  cochilo:
+    text: "Contei. Contei dormindo, e dormindo passaram menos. Mas a mão está ótima, olha. Uma beleza de mão."
+    effects: [{learn: {who: player, fact: rui_cochila, certainty: claim}}]

@@ -22,6 +22,9 @@ public final class Practices {
     /** Fluxo de sorteio do redirecionamento para um lugar. */
     public static final String FLUXO = "praticas";
     private static final String LUGAR = "location:";
+    private static final String MEMORIA = "memoria";
+    /** Começo da fonte de um fato contado por alguém ({@code npc:<id>}). */
+    private static final String DE_NPC = "npc:";
 
     private final ContentDb content;
     private final World world;
@@ -50,7 +53,8 @@ public final class Practices {
         if (n == null) return null;
         if (n.skill() != null && n.skill().min() != null && economy.skill(n.skill().name()) < n.skill().min())
             return "pratica.sem_habilidade";
-        return n.item() != null && economy.count(n.item()) < n.itemQty() ? "pratica.sem_item" : null;
+        if (n.item() != null && economy.count(n.item()) < n.itemQty()) return "pratica.sem_item";
+        return n.when() != null && !story.test(n.condition(), npc) ? "pratica.nao_aqui" : null;
     }
 
     /** Depois do tempo gasto: consome o material, faz o efeito e cobra o custo. */
@@ -119,12 +123,31 @@ public final class Practices {
         return a != null && a.present() && world.areaId.equals(a.areaId);
     }
 
+    /**
+     * O jogador perde uma lembrança (demo, etapa 3): some do caderno uma coisa que lhe contaram, de quem ele mais
+     * quer bem; no empate, a mais antiga. Ninguém escolhe e ninguém avisa qual foi. Ouvindo de novo, volta a saber.
+     */
+    private void esquecer() {
+        etrava.sim.world.KnowledgeEntry some = null;
+        for (etrava.sim.world.KnowledgeEntry k : world.playerKnowledge) {
+            String quem = k.source() != null && k.source().startsWith(DE_NPC) ? k.source().substring(DE_NPC.length()) : null;
+            if (quem == null || !content.npcs().containsKey(quem)) continue;
+            if (some == null || world.opinion(quem) > world.opinion(some.source().substring(DE_NPC.length()))) some = k;
+        }
+        if (some == null) return;
+        String fato = some.fact();
+        world.playerKnowledge.removeIf(k -> k.fact().equals(fato)); // quem esquece, esquece por todas as bocas
+        story.marcarMudou();
+    }
+
     private void cair(String owner, PracticeDef p, double qty, List<SimEvent> events) {
         if (qty <= 0) return;
         for (AfflictionDef a : content.afflictions().values()) {
             if (!p.cost().kind().equals(a.from())) continue;
             events.add(new SimEvent.CostLanded(owner, a.id(), qty, p.id()));
             afflictions.add(owner, a.id(), qty, events);
+            if (MEMORIA.equals(p.cost().kind()) && Afflictions.PLAYER.equals(owner))
+                for (int i = 0; i < Math.round(qty); i++) esquecer();
             return;
         }
         org.slf4j.LoggerFactory.getLogger(Practices.class).warn("prática '{}': nenhuma aflição vem de '{}'", p.id(), p.cost().kind());

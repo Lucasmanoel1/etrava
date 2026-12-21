@@ -21,8 +21,10 @@ public record PracticeDef(String id, String name, String culture, String layer, 
     /** Onde o custo cai. */
     public static final java.util.List<String> BEARERS = java.util.List.of("caster", "target", "bystanders", "redirected");
 
-    public record Needs(String item, Integer qty, SkillNeed skill) {
+    /** @param when condição do mundo para poder fazer (lugar, o que ainda falta achar); ausente = sempre. */
+    public record Needs(String item, Integer qty, SkillNeed skill, JsonNode when) {
         public int itemQty() { return qty == null ? 1 : qty; }
+        public etrava.sim.rules.Condition condition() { return etrava.sim.rules.Rules.condition(when); }
     }
 
     public record SkillNeed(String name, Double min) {}
