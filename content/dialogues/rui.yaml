@@ -10,7 +10,7 @@ nodes:
   antes:
     text: "Estou contando. Quando acabo de contar, começo de novo."
     choices:
-      - {text: "Contando o quê?", goto: conta}
+      - {text: "O que você tanto conta?", goto: conta}
       - text: "Passou uma carroça e você não contou."
         when: {arc: {id: m29_cochilo, stage: cochila}}
         goto: cochilo
@@ -20,13 +20,13 @@ nodes:
   vau:
     text: "Eu não cobro. Eu conto. Ele que cobra."
     choices:
-      - {text: "Quem é 'ele'?", goto: ele}
+      - {text: "Se não é você, quem cobra?", goto: ele}
       - text: "Passou uma carroça e você não contou."
         when: {arc: {id: m29_cochilo, stage: cochila}}
         goto: cochilo
-      - {text: "Por cabeça?", goto: cabeca}
-      - {text: "E em casa?", goto: casa}
-      - text: "A ponte?"
+      - {text: "Cobram por cabeça?", goto: cabeca}
+      - {text: "E em casa, como vão?", goto: casa}
+      - text: "E a ponte do vau?"
         when: {flag: j3_obra_no_vau}
         goto: ponte
       - {text: "Até mais."}
@@ -44,8 +44,8 @@ nodes:
     text: "Eu não bati em ninguém. Eu estava contando. Quando olhei, já tinha acabado."
     effects: [{learn: {who: player, fact: cobrador_espancou_carroceiro, certainty: claim}}]
     choices:
-      - {text: "Você viu quem foi?", goto: viu}
-      - {text: "Vai dizer isso a quem?", goto: quem_diz}
+      - {text: "Você viu quem bateu no carroceiro?", goto: viu}
+      - {text: "Vai contar o que viu no vau a quem?", goto: quem_diz}
       - {text: "Deixa."}
   viu:
     text: "Vi o fim. Quem começa, eu não vi. Isso muda alguma coisa para você?"

@@ -29,7 +29,7 @@ nodes:
         relevant: true
         channels: [npc, caderno, dialogue]
         goto: comparar
-      - {text: "Deixo você com o fogo."}
+      - {text: "Deixo você em paz."}
   oficio:
     text: "Carvão a mais esfria, a menos queima. O braço aprende; a cabeça só atrapalha."
     effects: [{setFlag: mina_falou_oficio}, {opinion: {npc: npc, add: 4}}]
@@ -51,6 +51,7 @@ nodes:
 
   turno_errado:
     text: "Dalva já contou, foi? Errei duas vezes. Acontece com quem dorme pouco."
+    keep: true   # as escolhas ("Dormiu mal?", "Acontece com todo mundo.") dependem do "errei duas vezes"
     choices:
       - {text: "Dormiu mal?", goto: corta}
       - {text: "Acontece com todo mundo."}

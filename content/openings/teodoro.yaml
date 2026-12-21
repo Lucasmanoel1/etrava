@@ -1,0 +1,59 @@
+# Teodoro, o Teo das Contas. Voz: vendedor solene na hora errada; trata o dia como velório e o freguês como
+# viúvo em potência; chama o jogador de "o senhor", como no diálogo. Não fala das dívidas dele.
+# O nó `despedida` (noite da despedida, J1) ficou com keep: "A dívida era sua." depende da fala.
+npc: teodoro
+act1:
+  - "Bom dia. Ou, como eu digo, mais um dia para planejar a sua despedida com calma."
+  - "Vendi uma coroa de flores para um homem que vai casar. Ele disse que dá no mesmo."
+  - "Meus sentimentos. Não morreu ninguém, eu digo por costume."
+  - "O senhor está com ótima cara. Seria uma pena gastar essa cara num funeral comum."
+  - "Hoje o pátio está animado. Eu fico sério por todos."
+  - "Comi um bolinho de milho. Ficou parado no peito, com dignidade."
+  - "Ensaiei um discurso de despedida no espelho. Eu chorei. O espelho, não."
+  - "Tenho flor seca, vela, pano preto e paciência. A paciência é a mais cara."
+  - "Um homem recusou a despedida porque disse que não vai morrer. Anotei o nome, para quando mudar de ideia."
+  - "Minha banca é a primeira do pátio. É bom ser o primeiro em alguma coisa antes do fim."
+  - "Uma mosca pousou na vela. Fiz um minuto de silêncio por ela, e ela foi embora no meio."
+  - "Dormi mal. Pensei em todas as despedidas que ninguém fez, depois pensei em sopa."
+  - "Lustrei a banca. Banca de funeral tem de brilhar mais que a dos vivos."
+  - "O calor da Ferrugem é ótimo para flor seca. Para gente, menos."
+  - "Me perguntaram se eu tenho medo de morrer. Tenho medo de morrer na baixa estação."
+  - "Cumprimento todo mundo com a mão no peito. Metade acha que eu estou passando mal."
+  - "Escrevi o meu próprio epitáfio. Três linhas e uma vírgula a mais."
+  - "O cão do forno passou pela banca e não parou. Nem ele quer falar de despedida."
+  - "Sapato novo. Serve para enterro e para casamento, que eu não perco nenhum dos dois."
+  - "Um minuto, por favor. Estou contando as velas, que é o que eu faço quando estou feliz."
+  - "Que dia lindo para lembrar que tudo acaba. O senhor quer um pano preto? Está barato."
+act2:
+  - "Muita gente nova na estrada. Muita gente que ninguém vai lembrar. Tenho preço para isso."
+  - "Com o sal caro, até o caldo do Cadinho está de luto."
+  - "Fiz desconto para família de três. Família de três chega todo dia agora."
+  - "Funeral em vida não leva sal, sabia? É o que eu digo aos clientes da estrada."
+  - "Baixei o preço da vela e subi o do discurso. Alguém tem de ganhar alguma coisa neste mês."
+  - "Vendi uma despedida a um carroceiro. Ele foi embora no dia seguinte, então foi despedida mesmo."
+  - "Me pagaram com uma galinha. Fiz o recibo em nome dela."
+  - "Fiz um discurso para um homem que só estava dormindo no pátio. Ele acordou na melhor parte."
+  - "Quando o pão encolhe, as pessoas pensam na vida. Quando pensam na vida, passam na minha banca."
+  - "Gastei a última vela boa. As de agora choram cera antes da hora."
+  - "Ninguém quer pensar em despedida de barriga vazia. Eu entendo. Eu penso por eles."
+  - "Fiquei de pé a manhã toda, por respeito. O respeito não senta."
+  - "Um menino me perguntou se eu faço despedida de cachorro. Disse que estou estudando o caso."
+  - "O pano preto subiu de preço. Agora até o luto é luxo."
+  - "Estou economizando palavras. Esta conversa vai ter só o essencial. Pronto."
+  - "Gente vindo, gente indo. Eu fico, que alguém tem de se despedir de todos."
+  - "Comi no Cadinho do lado de um homem que roncava. Achei falta de respeito, mas o ronco era bonito."
+  - "Lembrei de um amigo que já se foi. Ele me devia um prego, e eu fiz as pazes com o prego."
+  - "A coroa de flor seca durou a estação inteira. Já se despediu e continua aqui."
+  - "O portão vive lotado. Tanta gente se despedindo de graça; lamentável."
+  - "Minha bota range no minuto de silêncio. Estou pensando em fazer o silêncio descalço."
+any:
+  - {when: {weather: chuva}, text: "Chuva é o tempo certo para uma despedida. Molha o chapéu e ninguém repara no olho."}
+  - {when: {weather: sol}, text: "Sol forte. Tão bonito que dá vontade de encomendar alguma coisa."}
+  - {when: {weather: nublado}, text: "Céu de velório, finalmente. Hoje eu vendo."}
+  - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Primeiro freguês do dia. Não compra nada, mas é o primeiro, e o primeiro dá sorte."}
+  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "No Cadinho eu não trabalho. Só observo, com carinho, quem anda precisando."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para o senhor eu faria a despedida quase de graça. Com carinho, cobro pouco."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah, o senhor. Ainda vivo, pelo visto."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "O senhor está corado e suando. Não quero vender nada, mas tenho o catálogo aqui."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olheira funda assim eu só vejo em velório. Durma, por favor, que eu não tenho pressa."}
+  - {when: {flag: esteve_fora}, text: "Voltou inteiro da estrada. Uma pena para o comércio, uma alegria para mim."}

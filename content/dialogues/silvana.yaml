@@ -8,7 +8,7 @@ nodes:
   forno:
     text: "Esse tijolo é do turno do Ezequiel. Ezequiel não terminou o turno."
     choices:
-      - {text: "Quem foi Ezequiel?", goto: ezequiel}
+      - {text: "Quem era o Ezequiel, do tijolo?", goto: ezequiel}
       - {text: "O que há no sete?", goto: sete}
       - {text: "Quem anota os turnos?", goto: livro}
       - {text: "Até mais."}

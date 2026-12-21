@@ -1,0 +1,61 @@
+# Mina. Voz: curta, de lado, olha a mão de quem fala; fala do fogo, do carvão e do corpo, nunca de onde veio.
+# O nó `turno_errado` (B2 pressao) ficou com keep: as escolhas dependem do "errei duas vezes".
+npc: mina
+act1:
+  - "Sua mão está limpa demais para essa hora."
+  - "Carvão molhado hoje. O fogo reclama e eu ouço."
+  - "Queimei o dedo de manhã. Foi o dedo que pediu."
+  - "Fala. Eu ouço com a mão ocupada."
+  - "Comi pão com cinza. Aqui a cinza é tempero."
+  - "O fole chiou a manhã toda. Ou era o meu peito."
+  - "Hoje o turno durou dois dias. Pelo menos nas costas."
+  - "Perdi uma luva. Fico com a outra, para lembrar."
+  - "O ferro de hoje está bom. Não é sempre."
+  - "Tem uma brasa no canto que não apaga. Deixo, ela é teimosa igual a mim."
+  - "Dormi cedo e acordei cansada. O corpo cobra adiantado."
+  - "Você segura a alça do saco do jeito errado. Vai doer amanhã."
+  - "A água do balde ferveu sozinha perto do forno. Bebi assim mesmo."
+  - "Hoje ninguém me pediu nada. Dia bom."
+  - "O Nonô me perguntou quantos anos tem o fogo. Eu disse que mais que ele."
+  - "Mora uma barata atrás do fole. Tem mais turno que eu."
+  - "Lavei o rosto e a água ficou preta. Agora sim, estou limpa."
+  - "Minha bota tem um furo onde a brasa caiu. Ela deixou recado."
+  - "O ombro dói do lado que eu puxo. O outro tem inveja."
+  - "A Dalva chegou atrasada de novo. Eu não conto, mas eu vejo."
+  - "Mão firme e boca fechada. É assim que se aprende aqui."
+  - "A sopa do Cadinho hoje tinha mais sal que caldo. Bebi água a tarde inteira."
+act2:
+  - "Tem gente nova no pátio todo dia. Nenhuma sabe segurar uma pinça."
+  - "Pagaram o turno em carvão de novo. Carvão eu já tenho, até no nariz."
+  - "Pouco sal na sopa. A gente sua do mesmo jeito."
+  - "Um rapaz da estrada pediu serviço. Mostrei o fogo, ele mostrou as costas."
+  - "O fole ganhou remendo novo. Assobia agora."
+  - "Tem barulho de carroça a noite inteira. Aprendi a dormir no meio."
+  - "Sua mão mudou. Mais calo, menos conversa."
+  - "O ferro chega pior e custa mais. O fogo não liga para preço."
+  - "Troquei um prego bom por uma faca de carroceiro. Ele saiu perdendo e sabia."
+  - "Meu braço esquerdo está ficando mais forte que o direito. Vou ter que trocar de lado."
+  - "Fiz um gancho para a panela da Ilda. Ela pagou com pão, que paga melhor que o turno."
+  - "Ventou fuligem a noite toda. Acordei de bigode."
+  - "Quanto mais gente na cidade, menos lugar perto do fogo. Eu tenho o meu."
+  - "O Caolho dormiu no meu pé hoje. Não reclamei, ele é quente."
+  - "Contei as moedas do mês e deu para pouco. Deu para a bota."
+  - "Tem cheiro de cebola na rua desde cedo. Alguém ganhou uma."
+  - "Tirei uma farpa de ferro do dedo com o dente. Saiu inteira."
+  - "A rua está cheia de criança que eu não conheço. Todas olham o fogo igual."
+  - "Pão mais duro esta semana. O dente está aguentando."
+  - "Manhã inteira de turno, tarde inteira de sono. Troco a tarde por qualquer coisa."
+  - "Quem vem da estrada chega com a mão mole. Em uma semana endurece ou vai embora."
+any:
+  - {when: {weather: chuva}, text: "Chuva no telhado do forno vira vapor. A gente trabalha dentro de uma nuvem."}
+  - {when: {weather: sol}, text: "Sol lá fora e fogo aqui. Fico com o fogo, que nele eu mando."}
+  - {when: {weather: nublado}, text: "Céu fechado. O forno fica mais claro que o dia."}
+  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim, quem não é do turno está perdido ou com fome."}
+  - {when: {time: {hourFrom: 13, hourTo: 21}}, text: "Agora eu não trabalho. Fala de outra coisa que não seja ferro."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo chegar mais perto do fogo."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala da porta. Daí está bom."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Os olhos ardem. Não é a brasa."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está mais quente que o ferro da tarde. Vai deitar."}
+  - {when: {flag: esteve_fora}, text: "Voltou. Mão mais seca. Estrada faz isso."}
+  - {when: {flag: operario_de_fornal}, text: "Calo de Fornal. Esse eu reconheço."}
+  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "O cão do Nonô anda feliz demais. Cão feliz me deixa desconfiada."}

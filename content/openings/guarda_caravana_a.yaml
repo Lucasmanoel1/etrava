@@ -1,0 +1,32 @@
+# Guarda da caravana (o do dia). Voz: seco, de ofício; frase de duas ou três palavras, olho na carga.
+# passing: quase não fala; anda com a caravana o jogo todo, 10 por ato. O outro guarda é o do pé doente.
+npc: guarda_caravana_a
+passing: true
+act1:
+  - "Estou olhando. Fala do lado, não na frente."
+  - "Comi. Agora vigio."
+  - "Carga inteira. Dia bom."
+  - "Não sento. Sentado, a estrada some."
+  - "Ouvi você chegando. Pisa alto."
+  - "Faca afiada, bota apertada. Pronto."
+  - "A mula viu antes de mim. Ela ganha menos."
+  - "Não conto história. Conto saco."
+  - "Três dias sem chuva. Poeira em tudo."
+  - "Fala. Eu olho para lá enquanto isso."
+act2:
+  - "Mais gente na estrada. Mais gente para olhar."
+  - "Recebi menos este mês. Vigio igual."
+  - "Bota furou. Ando igual."
+  - "Gente estranha atrás da carroça. Eu ando atrás deles."
+  - "Na estrada não durmo. Durmo aqui, quando der."
+  - "Cansado. Não importa."
+  - "A carga diminuiu. O cuidado não."
+  - "Tem mais olho em cima do sal agora. O meu também."
+  - "Pergunta curta, resposta curta."
+  - "Pão seco de novo. Mastigo e vigio."
+any:
+  - {when: {weather: chuva}, text: "Chuva tapa barulho. Olho dobrado."}
+  - {when: {weather: nublado}, text: "Céu fechado. Melhor; sol cega."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. Tudo bem."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Longe da carga."}
+  - {when: {flag: esteve_fora}, text: "Andou estrada. Chegou inteiro. Bom."}

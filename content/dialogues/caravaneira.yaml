@@ -7,7 +7,7 @@ nodes:
     text: "Doze horas de ida e doze de volta, e a mula não sabe contar nenhuma. Fala, que o sal não espera."
     choices:
       - {text: "Quanto é a passagem?", goto: passagem}
-      - text: "E se eu não tiver as seis moedas?"
+      - text: "E se eu pagar a passagem com trabalho?"
         when: {job: guarda_caravana}
         goto: guarda
       - {text: "O sal custa mais aqui do que lá?", goto: preco}

@@ -7,7 +7,7 @@ nodes:
     text: "Por minha mãe. Por minha outra mãe também. Só um desses leva a algum lugar."
     choices:
       - {text: "Mostra os mapas.", effects: [{startTrade: patio_quirino}]}
-      - {text: "Qual é o bom?", goto: qual}
+      - {text: "Qual dos mapas é o bom?", goto: qual}
       - {text: "Passando só."}
   qual:
     text: "Se eu soubesse, não vendia. Já comeu? O Cadinho está com sopa."

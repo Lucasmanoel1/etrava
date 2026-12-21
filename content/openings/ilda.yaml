@@ -1,0 +1,65 @@
+# Ilda, do Cadinho. Voz: manda sentar antes de perguntar o nome; ordem curta, comida na frente, cama e estrada.
+# Na noite da despedida (o mesmo `when` do `start`) só as falas `only`: a festa é dela.
+npc: ilda
+act1:
+  - "Senta primeiro. Pergunta depois, que em pé ninguém escuta."
+  - "Tira o pó da roupa lá fora. Aqui dentro o pó é meu."
+  - "A cama do fundo está livre, mas a janela não fecha. Escolhe o frio ou o barulho."
+  - "Come, que está escrito na sua cara que não comeu."
+  - "O caldo de hoje tem osso de ontem. Osso não estraga, só cansa."
+  - "Banco perto do fogo é de quem chegou molhado. Você está seco, chega para lá."
+  - "Lavei os lençóis e o sol sumiu. Agora secam na fumaça, e quem dormir sonha com forno."
+  - "Fecha a porta com o pé. A mão fica para a tigela."
+  - "Um carroceiro dormiu de botas na minha cama. Cobrei a lavagem e a bota."
+  - "Hoje fiz pão com farinha grossa. Mastiga com vontade, que é exercício."
+  - "Não bebe da jarra azul. A jarra azul é minha."
+  - "Quem fala alto aqui janta por último."
+  - "Senta direito. O banco é velho, mas tem honra."
+  - "O telhado pinga no quarto dois. Quem dorme lá ganha desconto e um balde."
+  - "Ontem servi oito sopas e um remédio. O remédio também era sopa."
+  - "Varri o salão três vezes. Os fornos varrem tudo de volta."
+  - "Tem gente que paga e some. Tem gente que some e não paga. Prefiro a primeira."
+  - "Larga a trouxa no canto. Ninguém rouba aqui, só pega emprestado para sempre."
+  - "Minha mãe tocava esta casa com uma colher só. Eu já gastei três este mês."
+  - "Os pés doem desde o meio-dia. Fala sentado, que eu sento junto."
+  - "Esquenta as mãos na tigela antes de comer. Sopa serve para as duas coisas."
+  - "Lugar à mesa tem. Lugar para queixa, só depois da segunda colherada."
+act2:
+  - "A casa encheu de gente de estrada. Ninguém tira a bota e todo mundo reclama do cheiro."
+  - "A sopa rendeu porque eu pus mais água. Mais água, mais conversa."
+  - "Senta onde achar. Hoje o banco é de quem chegou antes e não levantou."
+  - "Três carroceiros dividiram uma cama e brigaram pela coberta. Dei a coberta para o gato."
+  - "O sal está caro, então a sopa está honesta. Gosto sem enfeite."
+  - "Pendurei mais um gancho na parede. Agora cabe mais um casaco molhado e mais uma queixa."
+  - "Quem vem de longe fala de tudo, menos do que deixou. Come, que depois sai."
+  - "Fiz as contas da semana com a farinha na mão. Deu farinha."
+  - "Pus mais um banco no salão. Tirei de onde eu sentava."
+  - "Agora cobro a cama por meia noite. Quem chega tarde paga o que dorme."
+  - "Tem um caixeiro que dorme aqui toda vez e nunca diz de onde vem. Paga em dia, então vem de onde quiser."
+  - "A panela grande furou. Agora é tudo panela pequena, e eu cozinho duas vezes."
+  - "O Cadinho nunca teve tanta gente e tão pouca moeda junto."
+  - "Põe o casaco perto do fogo e não esquece dele. Já tenho quatro casacos de gente que foi embora."
+  - "Me pediram fiado em três sotaques hoje. Neguei nos três."
+  - "Meu cabelo cheira a fumaça e cebola. Mulher de hospedaria não precisa de perfume."
+  - "Hoje o pão de cima queimou e o de baixo ficou cru. Na média, está bom."
+  - "Gente que chega cansada não conversa, só come. É a gente de que eu mais gosto."
+  - "Levaram a corda do poço. Agora a água vem no balde e na paciência."
+  - "Diminuí a tigela, não a sopa. Repara que a sopa está até mais funda."
+  - "Senta. Hoje eu não pergunto nada, nem o nome; estou cansada demais."
+  - "Uma moça deixou um lenço bordado em vez de pagar. Uso no cabelo, e ela continua devendo."
+any:
+  - {when: {weather: chuva}, text: "Chuva lá fora e goteira no quarto dois. Aqui dentro é só um pouco melhor."}
+  - {when: {weather: chuva}, text: "Molhado não senta no banco forrado. Senta no de madeira, que seca."}
+  - {when: {weather: sol}, text: "Sol bom para estender lençol. Se vir pano no quintal, desvia."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, só tem pão de ontem e chá de anteontem. Senta igual."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Cozinha fechada. Sobrou pão e conversa, e a conversa está fraca."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "O seu banco está guardado. Tirei um carroceiro de cima dele."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Senta lá no canto. O canto é para quem eu ainda estou pensando."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Vermelho assim, você vai para a cama antes da sopa. Depois eu levo."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Essa cara pede cama, não conversa. O quarto do fundo é o mais quieto."}
+  - {when: {flag: esteve_fora}, text: "Sumiu uns dias e voltou com fome. Eu conheço esse caminho."}
+  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa? Lá a sopa é mais grossa, dizem. Aqui é mais quente."}
+  - {when: {flag: operario_de_fornal}, text: "Gente de Fornal come como se o apito fosse tocar. Aqui não tem apito, come devagar."}
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, only: true, text: "Hoje eu não sirvo de pé. Sirvo sentada, que a festa é minha."}
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, only: true, text: "Vestido novo e avental por cima. Luxo tem limite."}
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, only: true, text: "Come e bebe, que hoje é por minha conta. Só hoje."}

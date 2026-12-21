@@ -3,7 +3,7 @@
 id: belmiro
 start:
   - {when: {flag: braco_perdido}, goto: braco}
-  - {when: {flag: jogador_trouxe_sal}, goto: agradece}
+  - {when: {all: [{flag: jogador_trouxe_sal}, {not: {flag: belmiro_agradeceu}}]}, goto: agradece}   # uma vez só: depois volta à mesa
   - {goto: mesa}
 nodes:
   mesa:
@@ -48,6 +48,7 @@ nodes:
     text: "Hm. Pesa mais do que eu esperava e não vem com conversa de família. Fica com o meu agradecimento, que vale menos que moeda e sai mais caro."
   agradece:
     text: "Aquele sal rendeu, e eu não gosto de dever. Se algum dia você sangrar, eu cobro só metade."
+    effects: [{setFlag: belmiro_agradeceu}]
   braco:
     text: "Não me pergunta. Tem coisa que eu faço e me deixa com sono, e isso é problema meu."
   ensina:

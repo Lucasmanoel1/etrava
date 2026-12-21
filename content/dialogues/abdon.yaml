@@ -18,6 +18,7 @@ nodes:
     text: "O sal vem mais barato com a Rota. Dois cobres por saco, e eu conto duas vezes."
     effects: [{learn: {who: player, fact: sal_mais_barato_com_a_rota, certainty: claim}}]
   conta:
+    keep: true   # "Quem anota?" depende desta fala (a conta que não fecha)
     text: "A conta não fecha. Entra um número e no livro está outro, menor. Eu sei contar."
     choices:
       - text: "Quem anota?"

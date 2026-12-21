@@ -1,0 +1,60 @@
+# Vicente. Voz: gosta do serviço, fala de regra como de elogio; quer subir e ter balcão próprio.
+# Não diz se Torek é bom nem onde ele está. Depois do portão invadido e do portão com dono, falas `only`.
+npc: vicente
+act1:
+  - "Vara no lugar, livro seco, portão varrido. Hoje é um dia bonito."
+  - "O Garran disse que eu conto bem. Não disse para mim, mas eu ouvi."
+  - "Engraxei a fivela. Ninguém repara, mas o portão repara."
+  - "Gosto de regra. Regra não muda de humor no meio da tarde."
+  - "Passou uma carroça torta e eu mandei endireitar a carga. Agradeceram, depois de xingar."
+  - "Um dia eu tenho balcão próprio. Já sei até onde ponho o tinteiro."
+  - "Fico de pé o dia todo. Sentado, a gente perde o portão de vista."
+  - "O Rui conta sentado. Cada um serve do jeito que pode."
+  - "Quem entra limpando o pé, eu cumprimento duas vezes."
+  - "Aprendi a ler número antes de ler nome. Nome muda, número não."
+  - "Hoje foi sem confusão. Dia sem confusão é dia bem trabalhado."
+  - "Ganhei um elogio e uma bolha no pé. Fiquei com os dois."
+  - "Tenho a melhor vista de Brasa-Velha. É o portão, mas é a melhor."
+  - "Corrigi a fila duas vezes antes do almoço. Fila boa é fila reta."
+  - "O Garran tem a letra mais bonita que eu já vi. Treino a minha à noite."
+  - "Alguém deixou uma cesta no portão. Guardei e anotei; o dono que venha buscar, com nome e tudo."
+  - "Na mesa do Cadinho eu sento de frente para a porta. Costume de portão."
+  - "Não sou de bater papo no serviço. Mas portão vazio é quase folga."
+  - "Um carroceiro me ofereceu fumo. No serviço, não; quando acabou o serviço, ele já tinha ido."
+  - "Lustrei a vara. Ela não precisa, mas eu gosto de ver brilhar."
+  - "Quem passa torto não precisa ter medo de mim. É só endireitar."
+act2:
+  - "Mais gente na estrada, mais gente na fila. Bom sinal, para quem gosta de fila."
+  - "O Garran me deixou anotar uma tarde inteira. Ainda estou com a mão tremendo, de orgulho."
+  - "Briguei com a fome hoje. Ganhou a fome, mas só depois do turno."
+  - "Treinei a cara séria no espelho do Cadinho. Ficou séria demais, assustei a Ilda."
+  - "Tem quem passe resmungando. Resmungo não está proibido, então eu deixo."
+  - "Dormi pouco e bem. Gente com serviço dorme bem."
+  - "Meu cinto ganhou um furo novo. Para dentro."
+  - "Hoje um menino me imitou, de vara e tudo. Fiz que não vi, mas fiquei contente."
+  - "Comprei botina nova com o mês inteiro. O pé agradece, e a bolsa não fala mais comigo."
+  - "O portão tem mais movimento do que olho para olhar. Olho dobrado."
+  - "O Rui anda cansado. Digo para ele comer mais, e ele me olha como se eu falasse outra língua."
+  - "Fiz a ronda duas vezes porque a primeira foi boa demais. Desconfiei."
+  - "Gente nova chega sem saber onde pisa. Eu ensino de graça, que é o melhor preço."
+  - "A vara rachou na ponta. Amarrei com couro; agora ela tem história."
+  - "O sal da sopa sumiu. Disciplina é comer igual."
+  - "Do portão a gente vê a cidade mudar de cara. Hoje ela está de cara amarrada."
+  - "Fiz a conta de quantos anos até ter balcão próprio. Deu poucos, se ninguém atrapalhar."
+  - "Bebo uma caneca só, de noite. Duas atrapalham a manhã."
+  - "Hoje empurraram a fila e eu segurei. Segurar fila é arte."
+  - "Um forasteiro perguntou se eu mando no portão. Ainda não, respondi, e gostei do ainda."
+  - "Guardo os papéis dobrados em quatro, sempre do mesmo lado. Papel bem dobrado não perde a vez."
+any:
+  - {when: {time: {hourFrom: 19, hourTo: 23}}, text: "Fora do serviço eu ainda sento direito. Não sei sentar torto."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cheguei antes de o portão abrir. Gosto de ver ele acordar."}
+  - {when: {weather: chuva}, text: "Chuva no portão. Lama até a canela, e a fila reta mesmo assim."}
+  - {when: {weather: sol}, text: "Sol bom. Dá para ver quem vem lá do alto da estrada."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você sempre limpa o pé no portão. Reparei."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fica na fila. Fila é para todo mundo, até para você."}
+  - {when: {flag: esteve_fora}, text: "Faz dias que não passa no meu portão. Saiu pelo outro lado?"}
+  - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá sabem o que é turno. Aqui tem gente que ainda está aprendendo."}
+  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Não durmo direito desde aquilo. Mas fico de pé."}
+  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Lavei as tábuas do portão três vezes. Ainda vejo onde pisaram."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Agora as ordens chegam escritas. Leio duas vezes, para não ter dúvida."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Portão quieto, fila curta. Não pergunto mais nada a ninguém."}

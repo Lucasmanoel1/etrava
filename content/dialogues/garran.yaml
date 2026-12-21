@@ -12,7 +12,7 @@ nodes:
   antes:
     text: "Um, dois, três de carroça. Quatro a pé. O senhor faz cinco. Bem-vindo, cinco."
     choices:
-      - {text: "Cinco de quê?", goto: de_que}
+      - {text: "Que conta é essa?", goto: de_que}
       - {text: "Só passando."}
   de_que:
     text: "De gente que passou hoje. Eu anoto. Quem anota não precisa lembrar, e quem não lembra dorme."
@@ -48,6 +48,7 @@ nodes:
   coluna:
     text: "Duas colunas, iguais. Se a de lá for diferente, o erro é da de lá."
   portao:
+    keep: true   # a cobrança com o preço é a deixa de "Pago." e "Por que dois?"
     text: "Um a pé. Entra na conta: dois. Recibo na mão."
     choices:
       - text: "Pago."

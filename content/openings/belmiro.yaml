@@ -1,0 +1,68 @@
+# Belmiro. Voz: reclama de quem não paga; a ternura vem escondida em ofensa. Nada sobrenatural: o sono dele é
+# "problema dele". De cama (aflição pesada) ou depois de `braco_perdido`, só as falas `only`.
+npc: belmiro
+act1:
+  - "Arranquei dois dentes antes do café. Um era do dono, o outro eu ainda não sei."
+  - "Senta aí e não toca em nada. Principalmente no vidro azul."
+  - "Tem gente que paga com ovo. Ovo eu aceito; promessa de ovo, não."
+  - "Você está com cara de saudável. Que desperdício."
+  - "Lavei as mãos três vezes hoje e ainda cheiro a cebola de cataplasma."
+  - "Queimadura de forno é sempre igual: a pessoa jura que nem encostou."
+  - "Dormi com a perna em cima do banco. A perna acordou primeiro e reclamou."
+  - "Se for dor de cabeça, é do calor. Se não for do calor, é da cabeça."
+  - "Me trouxeram um menino que engoliu um botão. Devolveu de manhã. O botão, digo."
+  - "Tenho mais faca do que freguês pagador. As facas, pelo menos, me obedecem."
+  - "Minha cadeira range quando eu sento. Ela também acha que eu trabalho demais."
+  - "Não me mostra o pé. Ninguém entra aqui querendo me mostrar coisa bonita."
+  - "Fiz unguento novo. Cheira mal, que é como se sabe que funciona."
+  - "Tem um gato que vem dormir na minha janela. Não paga, mas também não reclama."
+  - "Se apertar, eu aperto de volta. É assim que se vê se o osso está no lugar."
+  - "Me chamaram de madrugada por uma unha encravada. Unha. Encravada."
+  - "Bebe água, come direito e fica longe do fole. Pronto, economizou uma consulta."
+  - "Meu avô também era prático. Morreu reclamando, e de velho, que é o que eu quero."
+  - "Hoje fiz um parto, dois curativos e apartei uma briga. A briga foi a que mais sangrou."
+  - "Vai tossir? Tosse para lá, que eu já tenho a minha tosse."
+  - "Se doer quando eu apertar, avisa. Se não doer, avisa também, que é estranho."
+act2:
+  - "Gente de estrada chega com bolha no pé e quer que eu cure a viagem."
+  - "Atendi três de fora hoje. Dois pagaram; o terceiro me deu bom-dia, que eu já tinha."
+  - "Está tudo mais caro, menos a minha paciência. Essa eu dou de graça, e ela acaba."
+  - "Ninguém paga, todo mundo sangra. Bela cidade."
+  - "Remendei um carroceiro e a carroça dele no mesmo dia. A carroça agradeceu mais."
+  - "O frio vem aí, e com ele as frieiras. Já estou com raiva delas."
+  - "Comprei linha de costura a preço de seda. Vou costurar devagar, para render."
+  - "Minha vista está cansada. Se eu errar o dedo, a culpa é sua por ter dez."
+  - "Quem chega de longe acha que eu sou caro. Fico com o acha e com a moeda."
+  - "Dormi duas horas e atendi dez. Faz a conta e vê quem está doente aqui."
+  - "Uma senhora me trouxe pão em vez de moeda. Estava bom, mas não conta, senão vira costume."
+  - "Tem um menino que vem só para ver o vidro azul. Cobro dele em água do poço."
+  - "Frio de manhã e calor no forno. Metade da cidade espirra, a outra metade queima."
+  - "Lavei o pano de curativo e ele saiu mais furado. Agora coa."
+  - "Se você morrer, vai ser de teimosia. Eu conheço a cara."
+  - "Escrevi na porta que não faço fiado. Metade da rua não lê, mas o gesto conforta."
+  - "Atendi um cavalo. Não me olha assim, ele pagou melhor que o dono."
+  - "Tenho mais remédio para tosse do que tosse. Esta estação vai ser o contrário, aposto."
+  - "A fila na minha porta é de gente que veio de longe para reclamar de perto."
+  - "Se quiser conversa, paga um chá. Se quiser conselho, paga dois."
+  - "Quiseram que eu arrancasse um dente bom por engano. Arranquei o certo, e ele ainda reclamou."
+any:
+  - {when: {weather: chuva}, text: "Chuva, e eu com joelho de velho. A cidade molha, eu estalo."}
+  - {when: {weather: sol}, text: "Sol desses é queimadura na certa. Vou deixar o unguento à vista."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Ainda não tomei nada quente. Se for sangrar, sangra devagar."}
+  - {when: {time: {hourFrom: 20, hourTo: 22}}, text: "Quase fechando. Se for morrer, morre rápido, que eu quero jantar."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu atendo até de graça. Não, mentira, mas penso no assunto."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah, o freguês que some quando chega a conta."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa quente, olho brilhando. Senta, que febre de pé vira febre deitada."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Essa olheira é de quem dormiu pouco por teimosia. Remédio eu tenho, juízo não."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite em claro. Faz parte do serviço, e não pergunta que parte."}
+  - {when: {flag: esteve_fora}, text: "Voltou inteiro? Deixa eu ver antes de acreditar."}
+  - {when: {flag: aprendiz_de_avel}, text: "Mão de ferreiro de vila. Calo bom, corte mal fechado."}
+  - {when: {flag: operario_de_fornal}, text: "Gente de Fornal tem pulmão de chaminé. Tosse aí, que eu quero ouvir."}
+  - {when: {arc: {id: b3_sal, stage: [queimado, queimado_outro]}}, text: "Fala baixo, que a minha cama está ocupada e não é por mim."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 9}}, only: true, text: "Hoje quem está de cama sou eu. Que vergonha de ofício."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 9}}, only: true, text: "Fala baixo. A cabeça não para, e o corpo não levanta."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Prático com febre é piada pronta. Ri, que eu não consigo."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Me passa o pano molhado. E não me receita nada, que eu sei o que tenho."}
+  - {when: {flag: braco_perdido}, only: true, text: "Senta, se for ficar. Eu não estou para conversa."}
+  - {when: {flag: braco_perdido}, only: true, text: "Hoje eu só atendo. Não me pergunta como estou."}
+  - {when: {flag: braco_perdido}, only: true, text: "Tem dia em que o ofício pesa mais que a mão. Hoje é um."}

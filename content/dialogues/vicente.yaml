@@ -18,9 +18,9 @@ nodes:
   cobra:
     text: "Pagou, passa. Não pagou, conversa comigo."
     choices:
-      - text: "Quanto é?"
+      - text: "Quanto se paga para passar?"
         goto: quanto
-      - text: "Isto é o recibo?"
+      - text: "Este papel é o recibo?"
         when: {knows: {who: player, fact: recibo_da_rota}}
         goto: recibo
       - {text: "E o Rui?", goto: rui}

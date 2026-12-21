@@ -1,0 +1,58 @@
+# O carroceiro. Voz: a roda e a mula; humor de quem fala mais com bicho do que com gente.
+# Vai e volta com a caravana o jogo todo: elenco fixo, 20+ por ato. Depois do vau, o olho só aparece de lado.
+npc: carroceiro
+act1:
+  - "A mula está de mau humor desde o Posto. Eu também, mas ela começou."
+  - "Troquei um raio da roda por um pau de cerca. Aguenta até alguém procurar a cerca."
+  - "Engraxei o eixo e a mão. A mão ficou melhor."
+  - "Essa carroça tem mais remendo que tábua. Gosto dela assim."
+  - "A mula só come se eu virar de costas. Vergonha dela."
+  - "Dormi debaixo da carroça. Pingou graxa no meu sonho."
+  - "A roda canta em três tons. Hoje está no do meio, que é o bom."
+  - "Carreguei saco a manhã toda. O braço direito está um palmo mais comprido."
+  - "Tenho calo na mão da rédea. A outra mão é de luxo."
+  - "Sal é carga que não reclama e não ajuda. Parece a mula num dia bom."
+  - "Na descida eu seguro a carroça; na subida, a carroça me segura."
+  - "A mula perdeu uma ferradura. Andou o resto do caminho de nariz empinado."
+  - "Prego eu tenho; martelo eu emprestei. Quem pegou devolve quando a estrada quiser."
+  - "A caravaneira conta as horas e eu conto os buracos. Os buracos dão mais."
+  - "Comi em pé, do lado da mula. Ela me olhou como quem pede a metade."
+  - "O eixo estala quando a carga passa do ponto. Hoje estalou desde o Posto."
+  - "Pus um sino na mula. Ela não gostou e eu também não, mas agora sei onde ela está."
+  - "Lavei a carroça. Ficou com cara de nova por quase uma hora."
+  - "Minhas costas estalam junto com a roda. A gente se entende."
+  - "Conheço a carroça pelo barulho. De olho fechado, sei qual tábua está solta."
+  - "A rédea gastou no mesmo ponto da minha mão. Estamos combinando."
+act2:
+  - "Carga mais leve e mula mais magra. Uma coisa compensa a outra, mais ou menos."
+  - "Muita gente pede carona. A carroça aguenta, a mula faz cara feia."
+  - "Troquei a roda de trás por uma usada. Ainda não aprendeu a música da outra."
+  - "A graxa subiu de preço. Agora a roda canta mais e eu reclamo menos."
+  - "Um menino quis montar na mula. Ela deixou, e depois mordeu o meu chapéu, que não tinha nada com isso."
+  - "Tem buraco novo na estrada. A roda achou antes de mim."
+  - "Durmo encostado na roda. Se ela girar, eu acordo."
+  - "A mula está velha. Eu também, mas ninguém me troca."
+  - "O sal agora vem em saco menor. Carrego mais vezes e menos peso, e o braço não entendeu."
+  - "Arrumei o eixo com arame. Sai barulho, mas sai a carroça."
+  - "Gente nova anda pela estrada de olho no chão. Faz bem, que o chão daqui morde."
+  - "Comprei cenoura para a mula. Comi uma no caminho, e ela sabe."
+  - "Fiquei um dia parado com a roda solta. A mula achou ótimo."
+  - "Meu chapéu já foi mais da mula do que meu."
+  - "Hoje a roda nem cantou. Fiquei olhando para ela o caminho todo, desconfiado."
+  - "Comer de pé virou costume. Sentar dá sono, e sono na estrada sai caro."
+  - "Tem mais carroça na estrada. Agora a gente se cumprimenta pelo barulho da roda."
+  - "A ferradura nova machucou a mula. Fui a pé do lado dela, por solidariedade."
+  - "Remendei a lona com o meu casaco velho. O frio ficou comigo, mas o sal ficou seco."
+  - "Ensinei a mula a parar com assobio. Agora ela para quando qualquer um assobia."
+  - "Faz tempo que não levo carga que não seja sal. Já sonho com saco."
+any:
+  - {when: {weather: chuva}, text: "Chuva entra no eixo e a roda muda de voz. Hoje ela canta rouca."}
+  - {when: {weather: sol}, text: "Sol forte seca a madeira. A roda reclama de sede."}
+  - {when: {here: estrada}, text: "No Posto a mula descansa e eu remendo. Um dia eu descanso e ela remenda."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, a mula ainda não decidiu se vai trabalhar."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. A mula já nem abaixa a orelha para você."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Tenho roda para cuidar. Fala rápido."}
+  - {when: {flag: esteve_fora}, text: "Andou por aí? Na estrada se perde um pouco de sola e um pouco de juízo."}
+  - {when: {flag: incidente_a}, text: "O olho já abre. Abre pouco, mas abre."}
+  - {when: {flag: incidente_a}, text: "Durmo de lado, por causa do olho. Do outro lado, dói a costela."}
+  - {when: {flag: operario_de_fornal}, text: "Mão de Fornal é mão de segurar ferro quente. Rédea é mais fácil."}

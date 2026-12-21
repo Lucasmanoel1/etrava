@@ -1,0 +1,61 @@
+# Nonô. Voz: menino curioso; pergunta tudo, emenda uma pergunta na outra, tem lógica própria e não espera resposta.
+# Diferente do Pipo: não se defende de nada, quer saber. O nó `festa` fica para sempre depois de caolho_festa:
+# as escolhas dele foram reescritas para se sustentar sem a fala original.
+npc: nono
+act1:
+  - "Por que o fogo é laranja e a brasa é vermelha? Você sabe? Ninguém sabe."
+  - "Você tem bicho? Eu tenho o Caolho, mas ele acha que é dono da rua."
+  - "Quantos passos tem daqui até a sua casa? Eu contei até o Cadinho e deu muitos."
+  - "Se eu comer carvão eu fico forte? A Mina disse que não, mas disse sem olhar."
+  - "Você já atravessou um rio? Molha até onde?"
+  - "O Caolho tem um olho só. Ele vê metade das coisas ou vê tudo pela metade?"
+  - "Por que adulto toma sopa fervendo? Eu assopro até esfriar e aí todo mundo já comeu."
+  - "Levei doze baldes hoje. Doze é muito? Parece muito."
+  - "Você dorme de lado ou de costas? Eu durmo de lado, e o Caolho dorme em cima."
+  - "Quem inventou o martelo? Ele devia ter ganhado muita moeda."
+  - "Por que o seu sapato é assim? Longe tem sapato diferente?"
+  - "A Dalva grita com o fole. O fole ouve?"
+  - "Se eu segurar a porta muito tempo, eu fico com braço de porta?"
+  - "Achei um prego torto. Dá para fazer anzol? Pescar o quê, aqui?"
+  - "Por que o céu fica marrom de tarde? É a fumaça ou o céu daqui é assim?"
+  - "Você tem cicatriz? Mostra? A minha é no joelho, foi uma pedra que não me viu."
+  - "Hoje a sopa tinha uma coisa verde. O que é coisa verde? Eu comi."
+  - "Quantos anos você tem? Eu tenho oito e meio. O meio conta."
+  - "Por que você fala diferente? Fala de novo aquela palavra."
+  - "O Caolho comeu uma bota. Era de quem? Não era minha, então tudo bem?"
+  - "Se o forno apagar, ele morre? Ou só dorme, igual gente?"
+act2:
+  - "Por que tem tanta gente nova? Elas vão ficar? Onde elas dormem?"
+  - "Contei as carroças hoje e deu um monte. Depois de vinte eu chamo de monte, pode?"
+  - "Por que a sopa da Ilda está sem gosto? Acabou o sal ou ela esqueceu?"
+  - "Um menino da estrada disse que corre mais que eu. Corremos, e ele corre. Por quê?"
+  - "Eu cresci? Acho que cresci. A porta do forno ficou mais baixa."
+  - "Por que as pessoas contam moeda baixinho? Moeda ouve?"
+  - "O Caolho latiu para uma galinha. Ela quase latiu de volta. Galinha aprende?"
+  - "Por que todo mundo anda com pressa agora? Pressa de quê?"
+  - "Dei meu pão para o Caolho e ele largou metade. Isso é dividir?"
+  - "Se eu juntar todo o carvão que cai no chão, eu fico rico? Quanto vale um carvão?"
+  - "Por que a moeda é redonda? Se fosse quadrada ia rolar menos."
+  - "Segurei o cavalo de um homem da estrada e ganhei uma moeda. Se eu segurar dois, ganho duas?"
+  - "Por que adulto suspira tanto? Dói?"
+  - "Por que as estrelas não caem? Elas estão pregadas?"
+  - "Hoje eu segurei a pinça com a Dalva olhando. Ela não gritou. Isso é bom?"
+  - "Por que o pão ficou menor? O forno encolheu?"
+  - "Você vai embora também? Todo mundo que chega vai embora. Por quê?"
+  - "Ontem caiu fuligem na minha cabeça. Fuligem é a chuva do forno?"
+  - "Eu sei fazer nó de carroceiro. Quer ver? Espera, desfez."
+  - "Por que você está sempre com cara de quem pensa? Pensa em quê? Eu penso em pão."
+  - "Se eu dormir encostado no forno eu viro pão? A Mina disse que eu viro carvão."
+any:
+  - {when: {weather: chuva}, text: "Por que a chuva chia quando cai no telhado do forno? Ela está brava?"}
+  - {when: {weather: sol}, text: "Sol lá fora e forno aqui dentro. Hoje tem dois sóis?"}
+  - {when: {weather: nublado}, text: "O céu está da cor da cinza. Ele queimou?"}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Já trouxe a água. Você chegou cedo ou eu que acordei tarde?"}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Daqui a pouco eu vou dormir. Por que a noite chega antes do sono?"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é meu amigo? O Caolho ainda não decidiu, mas eu já."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Você está bravo? Parece bravo. Vou ficar ali."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está quente. Está virando forno?"}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você não dormiu? Quer que eu conte até você dormir? Eu conto até cem."}
+  - {when: {flag: esteve_fora}, text: "Onde você foi? Tinha cão lá? Era maior que o Caolho?"}
+  - {when: {flag: operario_de_fornal}, text: "Fornal é grande? Tem mais forno que aqui? Quantos?"}
+  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "Por que o Caolho abana o rabo para você? Ele não abana para ninguém."}

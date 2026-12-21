@@ -1,0 +1,61 @@
+# Rui. Voz: cansado, curto, sem briga; manda dinheiro para casa (a mãe, os irmãos). Não fala do vau
+# nem da mão fechada; no cochilo só parece sonolento.
+npc: rui
+act1:
+  - "Mandei carta para casa. A carta foi; a moeda vai quando der."
+  - "Dormi três horas. Contei as três."
+  - "Minha mãe manda dizer que eu como pouco. Ela tem razão, mas manda de longe."
+  - "Passaram duas carroças de manhã. Ou uma, duas vezes. Não sei mais."
+  - "As costas doem de ficar no banco. Em pé doem os pés. Escolho todo dia."
+  - "Comprei sabão. Agora estou limpo e sem troco."
+  - "Contei o dinheiro do mês. Deu para mandar, não deu para ficar."
+  - "Este banco é mais velho que eu e reclama menos."
+  - "Tenho irmão pequeno em casa. Ele acha que eu sou importante aqui."
+  - "Não sou de conversa. Mas também não mando ninguém embora."
+  - "Remendei a calça com linha de saco. Segura, mas pinica."
+  - "Hoje eu almocei. Não foi muito, mas foi almoço."
+  - "A sopa do Cadinho é boa. Tomo metade e guardo a outra para a noite."
+  - "Minha mão erra o número quando está fria. Esfrego e conto de novo."
+  - "A gente conta o dia inteiro, e no fim ninguém pergunta o número."
+  - "Escrevi para casa que está tudo bem. Está quase."
+  - "Tem um gato que dorme no meu pé. Não me mexo, para ele não ir embora."
+  - "Trouxe uma maçã de casa quando cheguei. Faz tempo que não trago nada de casa."
+  - "O Vicente gosta daqui. Eu gosto do dia do pagamento."
+  - "Sonhei com o quintal da minha mãe. Acordei com cheiro de forno."
+  - "Conto melhor depois do almoço. Antes, eu conto a fome."
+  - "Não tenho moeda para cerveja. Tenho para a carta, e chega."
+act2:
+  - "Agora passa mais gente do que número na minha cabeça."
+  - "O pão subiu. Mando menos para casa, e escrevo a carta mais comprida para compensar."
+  - "Minha mãe pediu para eu voltar. Respondi perguntando do quintal."
+  - "Durmo de botina. Se tiver que levantar, já estou meio de pé."
+  - "Fiz a conta de quanto falta para eu voltar. Parei no meio, porque não fechava."
+  - "Gente de longe passa olhando torto. Eu olho para o chão, que não me cobra nada."
+  - "Tem dia que eu conto e esqueço o que contei. Escrevo na mão."
+  - "Mandei metade do que mandava. Minha mãe agradeceu igual, e isso doeu mais."
+  - "Meu sapato abriu a boca. Amarrei com barbante, e agora ele fala menos."
+  - "Comi pão com sal hoje. O sal foi a parte cara."
+  - "Um carroceiro me deu bom dia. Fiquei a manhã inteira pensando nisso."
+  - "Ninguém gosta de quem conta. Eu também não gostaria."
+  - "Juntei moeda para a carta e faltou para o papel. Escrevi atrás de um papel velho do balcão."
+  - "Minha irmã casou. Soube pela carta, três semanas depois, e mandei parabéns atrasado."
+  - "Esse frio de madrugada entra pela manga. Conto com a mão no sovaco."
+  - "O balcão tem um furo onde eu apoio o dedo. Foi alguém antes de mim, e vai ser alguém depois."
+  - "A estrada está mais cheia e eu estou mais cansado. Não sei qual veio primeiro."
+  - "Hoje não mandei nada. Escrevi que mando semana que vem."
+  - "Passou um menino sozinho, com um saco maior que ele. Contei como dois."
+  - "O Vicente diz que vai subir. Eu digo que vou descer, para casa."
+  - "Minha mãe mandou um pano bordado. Não sei onde se põe pano bordado num balcão."
+any:
+  - {when: {weather: chuva}, text: "Chuva no telhado. É o único barulho que não precisa de conta."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, eu ainda estou contando o sono que faltou."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você volta sempre. Já guardo um pedaço do banco."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala o que precisa. Estou contando."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também não dorme. Dá para ver no olho; o meu é igual."}
+  - {when: {flag: esteve_fora}, text: "Sumiu uns dias. Pensei que tinha voltado para casa, e fiquei com inveja."}
+  - {when: {flag: rota_cobra}, text: "No vau o vento vem do rio. Molha a página, e o número escorre."}
+  - {when: {flag: rota_cobra}, text: "A água do vau é fria de doer o osso. Lavo o rosto ali e acordo de vez."}
+  - {when: {arc: {id: m29_cochilo, stage: cochila}}, text: "Hm? Estou acordado. Pergunta de novo, mais devagar."}
+  - {when: {arc: {id: m29_cochilo, stage: cochila}}, text: "O balcão está morno hoje. Morno demais."}
+  - {when: {flag: operario_de_fornal}, text: "Você é de Fornal? Lá pelo menos o turno acaba."}
+  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa tem pomar, não tem? Minha mãe tinha uma macieira."}

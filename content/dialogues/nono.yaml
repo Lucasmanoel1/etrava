@@ -18,8 +18,8 @@ nodes:
   festa:
     text: "Ele te conhece? Ele não conhece ninguém. Ele conhece o Tavo."
     choices:
-      - {text: "Quem é o Tavo?", goto: tavo}
-      - {text: "Então por que fez festa?", goto: porque}
+      - {text: "De quem era o Caolho antes?", goto: tavo}
+      - {text: "Por que o Caolho fez festa para mim?", goto: porque}
       - {text: "Deixa."}
   tavo:
     text: "Fundia aqui. O Caolho era dele, e agora é meu. Ou eu sou dele, não sei."

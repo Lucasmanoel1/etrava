@@ -36,3 +36,4 @@ nodes:
     effects: [{learn: {who: player, fact: dalva_queimou_braco, certainty: witnessed}}]
   assembleia:
     text: "Dizem que os mestres chamaram o pátio. Eu fico no forno, que é onde me pagam."
+    keep: true   # notícia da assembleia (B1), sem escolhas: trocada, a conversa ficaria vazia

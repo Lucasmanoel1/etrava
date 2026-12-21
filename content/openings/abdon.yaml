@@ -1,0 +1,41 @@
+# Mestre Abdon. Voz: só fala de dinheiro; conta, preço e coluna, nunca gente. Camada B e voz de uma nota só:
+# `passing`, 12 por ato. O nó `conta` é `keep` (é ali que ele aponta o erro do livro).
+npc: abdon
+passing: true
+act1:
+  - "Três cobres por um balde de carvão. Ontem eram dois e meio, e meio cobre não existe."
+  - "Contei a lenha do pátio. Falta um feixe, ou sobra um erro meu, e eu não erro."
+  - "Se veio vender, fala o preço primeiro. Se veio comprar, também."
+  - "O livro de hoje fechou com dois cobres a mais. Isso me incomoda mais que faltar."
+  - "Comprei tinta nova para o livro. A velha estava rendendo demais, desconfiei."
+  - "Um carroceiro quis pagar com galinha. Galinha não cabe na coluna."
+  - "Minha pena raspa no papel. Cada traço é um cobre que eu escuto."
+  - "O fole novo custou o que dois velhos custaram juntos. Sopra igual."
+  - "Hoje é dia de pesar escória. Ninguém compra, mas eu peso."
+  - "Não pago nada antes de ver. Paguei uma vez antes de ver e ainda estou vendo."
+  - "Senta do outro lado da mesa. Desse lado está a soma."
+  - "Um balde furado custa mais que um balde novo. Só que aos poucos, e ninguém anota."
+act2:
+  - "O carvão subiu um cobre por saco. Escrevi em vermelho, que é a cor da semana."
+  - "Mais gente na estrada é mais boca no Cadinho. A Ilda ganha, o pão some."
+  - "Agora conto as moedas duas vezes e mordo uma. Por desconfiança, não por fome."
+  - "Paguei o turno de ontem em carvão e metade. A outra metade fica para quando houver."
+  - "O sal está caro. Quase não uso sal, mas anoto o preço todo dia, por esporte."
+  - "Tenho um livro só para o que me devem. Está mais grosso que o outro."
+  - "Uma moça me pediu adiantamento. Adiantei um conselho, que é de graça."
+  - "Ferro velho vende melhor que ferro novo esta estação. Não entendo, mas anoto."
+  - "Os números da semana estão magros. Igual a todo mundo nessa fila."
+  - "Comprei uma vela mais grossa para fechar o livro à noite. Durou menos que a fina."
+  - "Dizem que tempo é dinheiro. Então eu estou devendo muito."
+  - "Cobrei um homem pelo banco que ele usou. Ele cobrou por ter esquentado o banco. Empatamos."
+any:
+  - {when: {weather: chuva}, text: "Lenha molhada pesa mais e queima menos. Pago pelo peso, perco no fogo."}
+  - {when: {weather: sol}, text: "Sol forte seca a tinta depressa. Um dia sem borrão no livro."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo. A conta de ontem ainda está esfriando."}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Já fechei a coluna do dia. Se for gastar, deixa para amanhã."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga o que deve sem pechinchar. Anotei isso também."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Seu nome está do lado errado do livro. É só uma coluna, mas é a errada."}
+  - {when: {flag: aprendiz_de_avel}, text: "Gente de Pedra-Mansa pechincha com educação. Sai mais caro."}
+  - {when: {flag: operario_de_fornal}, text: "Quem vem de Fornal faz conta de cabeça. Gosto disso, mas confiro."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Trouxe o livro e duas penas. Assembleia gasta tinta."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Muita gente falando e ninguém dizendo número."}

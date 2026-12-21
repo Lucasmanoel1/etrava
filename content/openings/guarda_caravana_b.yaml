@@ -1,0 +1,32 @@
+# Guarda da caravana (o da ronda). Voz: cansado, de pé doente; frase curta que sempre volta ao corpo.
+# passing: quase não fala; anda com a caravana o jogo todo, 10 por ato. O outro guarda é o seco, de olho na carga.
+npc: guarda_caravana_b
+passing: true
+act1:
+  - "Pé inchado. Bota apertada. Um dos dois cede."
+  - "A ronda acabou. Começa outra daqui a pouco."
+  - "Dormi encostado. Melhor que nada."
+  - "Andei a estrada inteira. Os pés andaram mais."
+  - "Sopa quente. Primeira coisa boa do dia."
+  - "Não tenho pressa. O pé não deixa."
+  - "Ele vigia parado. Eu ando. Cada um com a sua dor."
+  - "Frio de madrugada entra no osso. Só sai ao meio-dia."
+  - "Tirei a bota. Não dá para pôr de novo. Ponho."
+  - "Ronda de noite: grilo, mula e eu."
+act2:
+  - "Mais estrada. Mesmo pé."
+  - "O calo já virou outro pé."
+  - "A noite ficou mais comprida. Ou eu ando mais devagar."
+  - "Paga menor, ronda igual."
+  - "Muito fogo de acampamento na beira da estrada. Gente de passagem."
+  - "Ganhei meia de lã. Durou duas rondas."
+  - "Sentei um pouco. Não conta para ela."
+  - "Pão com água. Igual a ontem."
+  - "Tem uma pedrinha no meu sapato faz três dias. Já é companhia."
+  - "Dorme cedo quem pode. Eu não posso."
+any:
+  - {when: {weather: chuva}, text: "Chuva na ronda. Pé molhado a noite toda."}
+  - {when: {time: {hourFrom: 20, hourTo: 23}}, text: "Ronda daqui a pouco. Aproveito a perna parada."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você. Senta, se quiser. Eu já sentei."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Hoje não. O pé não deixa."}
+  - {when: {flag: esteve_fora}, text: "Estrada longa? Mostra o pé."}

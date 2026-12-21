@@ -1,0 +1,41 @@
+# Mestra Silvana. Voz: devagar, por tijolo e por nome; lembra quem morreu no forno, sem dizer nomes aqui.
+# Camada B e voz de uma nota só: `passing`, 12 por ato. De manhã no forno, à tarde escrevendo na cabeceira.
+npc: silvana
+passing: true
+act1:
+  - "Esse canto do muro foi levantado num inverno ruim. Os tijolos ainda estão com frio."
+  - "Escrevo devagar. Cada letra que eu faço, alguém já não faz."
+  - "Hoje acendi uma vela a mais. Não foi por ninguém, foi por costume."
+  - "O forno estala de manhã, quando esquenta. Eu conto os estalos, como quem conta passos no corredor."
+  - "Meus dedos estão manchados de tinta. Melhor tinta que cinza."
+  - "Varri a frente do forno. Tem tijolo aqui que eu conheci quando era barro."
+  - "Senta, se quiser. Eu falo devagar e não volto atrás."
+  - "Tomo chá de casca de manhã. É amargo e acorda a memória."
+  - "Esqueci o almoço de novo. Lembro de tudo, menos de comer."
+  - "Os meninos do forno correm demais. Eu digo para andarem; eles riem, e eu também ria."
+  - "Tem um banco ali em que ninguém senta. Era de quem chegava primeiro."
+  - "O vento trouxe fuligem para dentro da casa dos fornos. Limpei a página com a manga."
+act2:
+  - "Muita gente nova no pátio. Vou ter que aprender nome outra vez."
+  - "O carvão está curto e o forno fica mais tempo frio. Gosto dele frio; parece que descansa."
+  - "Gastei mais tinta este mês. Não foi com morte, foi com conta, e isso também cansa."
+  - "Minha vista anda curta. Escrevo maior, e o livro acaba mais cedo."
+  - "Gente de estrada tem pressa até para sentar. Aqui se senta devagar."
+  - "Remendei a capa do livro com couro de avental. Combina."
+  - "Os tijolos da frente estão rachando com a geada. É só a parede contando a idade."
+  - "Comi pão com cinza hoje. Lembrou o pão da minha mãe, que também era ruim."
+  - "Fico na janela vendo as carroças. Nenhuma para, e eu também não chamo."
+  - "Aprendi a dormir com o barulho do portão. Levei a vida inteira para dormir com o do forno."
+  - "Sal caro, vela cara, papel caro. Só a lembrança continua de graça, e pesa igual."
+  - "Hoje ninguém se machucou. Escrevi isso também; é a linha de que eu mais gosto."
+any:
+  - {when: {weather: chuva}, text: "Chuva no pátio lava a escória. Por um dia o chão fica da cor de antes."}
+  - {when: {weather: nublado}, text: "Dia cinza. Escrevo perto da janela, que a vela eu guardo para a noite."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, o forno ainda está morno. É a hora de olhar sem queimar o rosto."}
+  - {when: {time: {hourFrom: 13, hourTo: 16}}, text: "Agora é hora de escrever. Fala baixo, que eu perco a linha."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você volta sempre. Eu reparo em quem volta."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Eu lembro de você. Nem sempre isso é bom."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Dormi pouco. A cabeça ficou repassando o livro, página por página."}
+  - {when: {flag: esteve_fora}, text: "Andou longe. Eu reparei na falta; é o meu ofício."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Quando o pátio enche assim, eu conto também quem não pôde vir."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico na banca de trás. De lá se vê quem fala e quem só balança a cabeça."}

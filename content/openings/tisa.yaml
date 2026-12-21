@@ -1,0 +1,62 @@
+# Tisa. Voz: seca, de quem carrega peso; frase curta, sem nome de ninguém (nem o dela), sem perguntar de quem é o saco.
+# Depois da denúncia (`denunciou_tisa`, o nó `fechada` para sempre) só valem as `only`, frias.
+npc: tisa
+act1:
+  - "Carga de cal hoje. Fica no cabelo até a chuva lavar."
+  - "Saco furado pesa menos no fim. No começo, não."
+  - "Me pagaram dez sacos. Carreguei onze. O onze foi de graça e de raiva."
+  - "Ombro direito hoje. Amanhã o esquerdo. Eles se revezam."
+  - "Não sei de quem é a carroça. Sei que o eixo dela chora."
+  - "Fiz o caminho do pátio ao entreposto sete vezes. Os buracos já me cumprimentam."
+  - "Tem um gato no pátio que dorme nos sacos de grão. Dele ninguém cobra."
+  - "Hoje ninguém me chamou de nada. Melhor assim."
+  - "A corda do fardo arrebentou na subida. Cheguei com o fardo no colo."
+  - "Um homem me ofereceu ajuda e depois cobrou. Ajuda boa é a que não fala."
+  - "Água, pão e um banco na sombra. Hoje tive dois dos três."
+  - "Calo novo no pé. Igual ao velho, um palmo do lado."
+  - "Carvão suja, cal arde. Grão é o melhor saco: só tem rato."
+  - "Quem pergunta muito carrega pouco."
+  - "O carroceiro gritou comigo. Gritei de volta com o saco nas costas, que é mais alto."
+  - "Tem dia que a carga é leve e a cabeça é pesada. Hoje é esse."
+  - "Achei um botão de osso no chão do pátio. Não procuro o dono."
+  - "Bebi água da tina dos cavalos. Eles não reclamaram."
+  - "Prefiro saco a gente. Saco não puxa conversa."
+  - "Dormi de costas no chão frio. Acordei com elas no lugar."
+  - "Me chamam de 'a do pátio'. Está bom. É verdade."
+act2:
+  - "Mais carroça, mais saco, o mesmo par de costas."
+  - "Pagam menos por saco agora. O saco não ficou mais leve."
+  - "Gente da estrada dormindo no pátio. Passo por cima com cuidado."
+  - "Tem gente carregando por comida. O preço de todo mundo cai junto."
+  - "Saco de grão chega pela metade. O preço chega cheio."
+  - "Uma mulher com três crianças pediu para eu levar a trouxa dela. Levei. Não cobrei, não conta para ninguém."
+  - "O entreposto conta os sacos duas vezes agora. Eu conto três, para não ficar atrás."
+  - "Meus joelhos fazem barulho na escada. Os sacos ficam quietos."
+  - "Hoje o fardo era de pano. Leve e grande. O vento quis levar junto."
+  - "Me perguntaram o nome de novo. Disse o do saco: grão."
+  - "Comi o pão inteiro de uma vez. Assim ninguém pede."
+  - "O pátio está cheio de quem quer ser carregador. Nenhum dura uma semana."
+  - "Corda nova é cara. Dou nó na velha até ela ser só nó."
+  - "Ninguém tem moeda. Todo mundo tem pressa."
+  - "Calor de forno até no portão. A roupa seca no corpo."
+  - "Vi um homem chorar em cima de uma carroça. Não perguntei. Ajudei a descarregar."
+  - "A sombra do pátio ficou pequena. Tem gente demais debaixo dela."
+  - "Carvão de manhã, cal de tarde. Agora sou cinza das duas cores."
+  - "Conversa de pátio eu ouço. Escutar, não escuto."
+  - "Tem um cachorro magro seguindo carroça. Dou casca de pão, e ele já sabe a hora."
+any:
+  # ---- depois da denúncia: o nó `fechada` para sempre; só estas
+  - {when: {flag: denunciou_tisa}, only: true, text: "Carrega o seu, que eu carrego o meu."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Não tenho nada para vender. Nem conversa."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Passa. O caminho é largo."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Já disse o que tinha para dizer. Foi pouco, e foi demais."}
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Saco molhado pesa o dobro. A chuva não paga a diferença."}
+  - {when: {weather: sol}, text: "Sol no pátio. A cal brilha e a vista arde."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "A primeira carga é a que mais pesa. Vem com o sono junto."}
+  - {when: {time: {hourFrom: 15, hourTo: 17}}, text: "Mais uma carga e acabou. Ou mais duas. Sempre tem mais duas."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta no saco, se quiser. Esse é de grão, não reclama."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Tô carregando. Não dá para parar."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está suando parado. Isso não é calor de pátio."}
+  - {when: {flag: esteve_fora}, text: "Pé de estrada. Conheço pelo pó."}
+  - {when: {flag: entreposto_sem_sal}, text: "Hoje me perguntaram três vezes o que tem no saco. Era cal, as três."}

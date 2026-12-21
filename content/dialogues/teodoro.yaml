@@ -7,14 +7,15 @@ nodes:
   banca:
     text: "Funeral depois de morto é desperdício. O senhor nem vê."
     choices:
-      - {text: "Quanto custa a despedida?", effects: [{startTrade: patio_teodoro}]}
-      - {text: "Já vendeu muitas?", goto: vendas}
+      - {text: "Quanto custa uma despedida em vida?", effects: [{startTrade: patio_teodoro}]}
+      - {text: "Já vendeu muitas despedidas?", goto: vendas}
       - {text: "Passando só."}
   vendas:
     text: "Uma. Duas, contando a que eu devo. O resto eu conto quando a viúva for embora."
     effects: [{learn: {who: player, fact: teo_vende_despedida, certainty: claim}}]
   despedida:
     text: "Hoje não vendo. Hoje eu pago a rodada, que é o que um homem de bem faz com a dívida."
+    keep: true   # "A dívida era sua." depende desta fala (noite da despedida, J1)
     choices:
       - {text: "A dívida era sua.", goto: divida}
       - {text: "Com licença."}

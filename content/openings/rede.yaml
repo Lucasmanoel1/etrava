@@ -1,0 +1,59 @@
+# Rede Saran. Voz: negocia até o bom-dia; a família (pai, mãe, avó, os Saran) entra em toda frase.
+# Não conta da estrada, da falta de sal nem do nome que ela cospe: isso é dos nós próprios do diálogo.
+npc: rede
+act1:
+  - "Bom dia pela metade do preço, porque você chegou cedo."
+  - "Meu pai pesava o sal de olho fechado. Eu peso de olho aberto e erro menos do que ele dizia."
+  - "A balança da casa Saran tem três gerações. As três reclamam do mesmo prato."
+  - "Minha avó dizia que o sal guarda tudo, menos segredo. Ela guardava os dois."
+  - "Varri o entreposto duas vezes. Os Saran não vendem em chão sujo, nem que o chão seja dos outros."
+  - "Quer saber o preço ou quer conversar? Os dois têm preço, mas um sai mais barato."
+  - "Escrevi para casa que o mês foi bom. Minha mãe vai ler e desconfiar."
+  - "Aqui ninguém pechincha direito. Nos Cantões até cachorro barganha osso."
+  - "Sal escuro, sal claro, sal de remédio. Cada um tem um primo que jura que o dele é melhor."
+  - "Meu tio perdeu um dedo numa balança. Desde então a família respeita balança."
+  - "Comi sentada no balcão hoje. Minha mãe teria vergonha; eu tive fome."
+  - "Quem pede desconto com educação ganha conversa. Desconto mesmo, só parente, e nem todos."
+  - "O entreposto cheira a sal e madeira velha. É o cheiro de quando eu era menina, então não reclamo."
+  - "Chegou carta da família: três páginas de conselho e nenhuma moeda. Família é assim."
+  - "Pesei um saco quatro vezes porque o freguês pediu. Deu igual, e ele pagou como quem perdeu."
+  - "Gosto de Brasa-Velha. Aqui ninguém sabe quem foi o meu avô, então eu conto do meu jeito."
+  - "Meu irmão mais novo quer ser caravaneiro. Mandei dizer que a estrada não perdoa irmão mais novo."
+  - "Hoje um freguês me chamou de senhora Saran. Gostei tanto que dei o troco certo."
+  - "Na minha família ninguém esquece uma carga perdida. Nem a do bisavô."
+  - "A tinta da etiqueta borrou. Escrevi de novo, mais bonito, e o sal nem percebeu."
+  - "Barganhei o pão com a padeira até ela rir. Paguei cheio, mas o riso valeu."
+act2:
+  - "Bom dia a preço de ontem. Aproveita, que amanhã sobe."
+  - "O sal está curto e a paciência da família também. Recebi duas cartas na mesma semana."
+  - "Meu pai escreveu perguntando por que o lucro caiu. Respondi estrada, e ele não aceita estrada como resposta."
+  - "Gente nova pede preço como quem pede esmola. Eu dou o preço; esmola é com a minha mãe."
+  - "Já barganhei hoje com um homem que não tinha moeda nenhuma. Foi treino."
+  - "A balança anda leve de tanto não pesar. Limpo o prato para ela não esquecer o serviço."
+  - "Os Saran nunca fecharam a porta antes da hora. Eu fecho a gaveta, e a porta fica."
+  - "Minha avó contaria isso como história de fome. Eu conto como mês ruim."
+  - "Fiz o preço de hoje três vezes. Na terceira, deixei como estava."
+  - "Uma mulher me pagou com um novelo de lã. Minha mãe vai rir quando eu contar, e depois vai pedir o novelo."
+  - "Durmo atrás do balcão com o livro debaixo da cabeça. Parente meu já fez pior."
+  - "Aqui só desconto para quem sabe pedir desconto. Ainda não apareceu ninguém."
+  - "Os carregadores pedem mais. Eu pediria também, mas na família quem pede é o pai."
+  - "Moeda de longe, moeda raspada, moeda de lugar que eu nem conheço. A gaveta virou estrada."
+  - "Pesei menos hoje do que o meu bisavô pesava num dia ruim. E ele reclamava."
+  - "Uma criança pediu uma pitada de sal para provar. Dei, e o pai dela pagou a pitada com um sorriso amarelo."
+  - "Fiquei rouca de tanto negociar. Agora negocio com o dedo."
+  - "A família quer saber da praça, da estrada, do preço e do tempo. Escrevo tudo, menos a saudade."
+  - "Quem barganha comigo sai sabendo que perdeu. Pelo menos aprendeu alguma coisa da casa Saran."
+  - "O carregador novo pesa o saco no ombro e erra por pouco. Meu pai faria igual e diria que acertou."
+  - "Comprei um banco para o freguês sentar. Ninguém senta; todo mundo pergunta quanto custou o banco."
+any:
+  - {when: {weather: chuva}, text: "Chuva, e todo mundo entra para olhar o sal seco. Olhar eu cobro com sorriso."}
+  - {when: {weather: sol}, text: "Sol bom para secar sal. Meu avô chamava isso de ganhar dinheiro parado."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Abrindo. A primeira barganha do dia é a mais gostosa; vem."}
+  - {when: {time: {hourFrom: 18, hourTo: 20}}, text: "Hora de fechar o livro. Se for pechinchar, que seja rápido e bem feito."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você, bom dia de graça. Mas só o bom dia."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode olhar. Os Saran nunca negaram vista a ninguém."}
+  - {when: {flag: esteve_fora}, text: "Sumiu e voltou. Na minha família quem volta traz notícia; trouxe?"}
+  - {when: {flag: entreposto_sem_sal}, text: "Balcão vazio e balança limpa. Ainda bem que a família não vê."}
+  - {when: {flag: sal_de_fora}, text: "Hoje eu não barganho. Nem com parente."}
+  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa compra pouco sal e paga direito. Minha mãe gostava de gente de lá."}
+  - {when: {flag: operario_de_fornal}, text: "Fornal paga com moeda dura e reclama em voz alta. Já negociei com gente pior."}

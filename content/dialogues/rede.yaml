@@ -43,5 +43,5 @@ nodes:
   ramil:
     text: "O sal que tapou o buraco veio de um tal Ramil. Escuta o nome: parece nome de quem deve. O crédito dele aqui já está cortado, e família não esquece."
     choices:
-      - {text: "Ele é quem, afinal?"}
+      - {text: "E esse Ramil, quem é?"}
       - {text: "Entendi."}

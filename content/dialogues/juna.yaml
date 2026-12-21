@@ -15,7 +15,7 @@ nodes:
       - {text: "Quem manda aqui?", goto: mesa}
       - {text: "O que se paga no turno?", goto: carvao}
       - {text: "O que há no sete?", goto: sete}
-      - text: "O cão da Mina fez festa para mim."
+      - text: "O cão do Nonô fez festa para mim."
         when: {flag: caolho_festa}
         goto: cao
       - {text: "Garran?", goto: garran}
@@ -37,6 +37,7 @@ nodes:
       - {learn: {who: player, fact: caolho_era_de_tavo, certainty: claim}}
       - {learn: {who: player, fact: cheiro_de_oleo, certainty: claim}}
   recado:
+    keep: true   # o recado de Avel é a informação do nó
     text: "Se o rapaz vier, diga que a bancada é dele. Foi o que o Avel deixou, e eu guardo o que me deixam."
     effects:
       - {learn: {who: player, fact: recado_de_avel, certainty: claim}}
@@ -47,6 +48,7 @@ nodes:
   sem_mesa:
     text: "A mesa agora é de outro. Eu fico com o forno, que é o que sempre foi meu."
   assembleia:
+    keep: true   # a pergunta dela abre as escolhas da assembleia
     text: "Vai falar ou ficar de braço cruzado, como metade do pátio? Eu ouço quem tem o que dizer antes de bater o ferro."
     choices:
       - text: "A cidade pode guardar o próprio trecho da estrada."
