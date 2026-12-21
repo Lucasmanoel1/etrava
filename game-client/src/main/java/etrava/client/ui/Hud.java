@@ -51,8 +51,6 @@ public final class Hud implements Disposable {
     private Batch b;
     private float largura, altura;
     private int k = 1;
-    /** 0 = dia (sol), 1 = noite (lua); anda até o alvo para o ícone trocar sem salto. */
-    private float fase = -1f;
     /** Intensidade da vinheta de perigo (anda até o alvo) e um relógio para os pulsos. */
     private float perigoA, relogioT;
     /** Onde acaba a plaquinha do topo (e a linha de depuração): as linhas da rotina (F4-07) começam abaixo. */
@@ -123,15 +121,11 @@ public final class Hud implements Disposable {
     // ---------------------------------------------------------------- canto de cima: medalhão, dia, hora, dinheiro
 
     /**
-     * U3 (maquete do U0): o medalhão com o sol ou a lua no canto de cima à esquerda, a placa com "Dia N · HH:MM"
+     * U3 (maquete do U0): o medalhão com o céu da hora ({@link #medalhao}) no canto de cima à esquerda, a placa com "Dia N · HH:MM"
      * saindo de trás dele e a placa da bolsa com o dinheiro; sob elas, o estado (fome, carga, pausa) e a linha
      * de depuração quando houver.
      */
-    public void topo(String relogio, int minutoDoDia, String dinheiro, String status, String depuracao, float dt) {
-        float alvo = minutoDoDia >= 6 * 60 && minutoDoDia < 19 * 60 ? 0f : 1f;
-        if (fase < 0) fase = alvo;
-        else fase += Math.signum(alvo - fase) * Math.min(Math.abs(alvo - fase), dt / 0.9f);
-
+    public void topo(String relogio, int minutoDoDia, String tempo, String dinheiro, String status, String depuracao) {
         float mdW = largura("ui.medalhao", 46), mdH = altura("ui.medalhao", 46);
         float mx = 5, my = altura - 3 - mdH;
         float lh = claro.getLineHeight(), cap = claro.getCapHeight();
@@ -148,10 +142,7 @@ public final class Hud implements Disposable {
         texto(claro, dinheiro, cClara, 1f, dx + 6 + ICONE_BASE + 4, centro + cap / 2f);
         texto(claro, relogio, cClara, 1f, fx + 16, centro + cap / 2f);
 
-        peca("ui.medalhao", mx, my, mdW, mdH, 1f);
-        float sx = Math.round(mx + mdW / 2f - ICONE_BASE / 2f - 4), sy = Math.round(my + mdH / 2f - ICONE_BASE / 2f + 4);
-        peca("ui.sol", sx, sy - Math.round(fase * 6), ICONE_BASE, ICONE_BASE, 1f - fase);
-        peca("ui.lua", sx, sy - Math.round((1f - fase) * 6), ICONE_BASE, ICONE_BASE, fase);
+        medalhao(mx, my, mdW, mdH, minutoDoDia / 60f, tempo);
 
         float baixo = Math.min(my, fy);
         if (status != null && !status.isEmpty()) {
@@ -163,6 +154,47 @@ public final class Hud implements Disposable {
             baixo -= 3 + lh;
         }
         baixoDoTopo = baixo;
+    }
+
+    /**
+     * O céu dentro do aro (D-204): noite por baixo, crepúsculo e dia por cima conforme a hora, o astro no caminho
+     * dele, a nuvem do tempo de hoje e o horizonte da região, atrás do qual o astro nasce e se põe.
+     */
+    private void medalhao(float x, float y, float w, float h, float hora, String tempo) {
+        boolean chove = "chuva".equals(tempo) || "chuva_fina".equals(tempo);
+        boolean nuvem = "nublado".equals(tempo) || "fumaca".equals(tempo);
+        float dia = rampa(hora, 6.2f, 8f) * (1 - rampa(hora, 17f, 18.6f));
+        float claro = rampa(hora, 5f, 6f) * (1 - rampa(hora, 19f, 20.5f));
+        camada("ceu_noite", x, y, 1f, 1f);
+        camada("ceu_crepusculo", x, y, claro, 1f);
+        camada("ceu_dia", x, y, dia, 1f);
+        if (!chove) {
+            astro("ceu_sol", x + w / 2f, y + h / 2f, (hora - 5.5f) / 14f);
+            astro("ceu_lua", x + w / 2f, y + h / 2f, ((hora + 5f) % 24f) / 11f);
+        }
+        if (chove || nuvem) camada(chove ? "ceu_chuva" : "ceu_nuvem", x, y, 1f, 0.45f + 0.35f * claro + 0.2f * dia);
+        camada("caldris".equals(tema.pele()) ? "ceu_chamines" : "ceu_serra", x, y, 1f, 0.7f + 0.3f * claro);
+        peca("ui.medalhao", x, y, w, h, 1f);
+    }
+
+    /** 0 antes de {@code de}, 1 depois de {@code ate}, reto entre os dois. */
+    static float rampa(float v, float de, float ate) { return MathUtils.clamp((v - de) / (ate - de), 0f, 1f); }
+
+    /** O astro no arco do céu: {@code p} de 0 (nasce à esquerda) a 1 (põe-se à direita); fora disso não aparece. */
+    private void astro(String nome, float cx, float cy, float p) {
+        com.badlogic.gdx.graphics.Texture t = tema.ornado(nome);
+        if (t == null || p <= 0f || p >= 1f) return;
+        float ax = cx - 9 * MathUtils.cos(MathUtils.PI * p), ay = cy - 9 + 15 * MathUtils.sin(MathUtils.PI * p);
+        camada(nome, Math.round(ax - t.getWidth() / 2f), Math.round(ay - t.getHeight() / 2f), Math.min(1f, Math.min(p, 1 - p) / 0.05f), 1f);
+    }
+
+    /** Uma camada de {@code assets/ui/ornado/} no tamanho natural; sem o arquivo, nada. {@code luz} escurece a cor. */
+    private void camada(String nome, float x, float y, float alfa, float luz) {
+        com.badlogic.gdx.graphics.Texture t = alfa <= 0f ? null : tema.ornado(nome);
+        if (t == null) return;
+        b.setColor(luz, luz, luz, alfa);
+        b.draw(t, x, y);
+        b.setColor(1, 1, 1, 1);
     }
 
     /** S3: o que o corpo do jogador carrega, com o ícone, sob a placa do topo. */

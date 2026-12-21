@@ -659,7 +659,8 @@ public final class EtravaGame extends ApplicationAdapter {
             String depuracao = !debug.panelVisible() ? null : String.format(Locale.ROOT,
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
-            ctx.hud.topo(relogioDoHud(v), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
+            ctx.hud.topo(relogioDoHud(v), v.clock().minuteOfDay(), etrava.client.render.ClimaTela.tempoDe(ctx.content,
+                    v.areaId(), v.seed(), v.clock().day(), ctx.climaForcado), ctx.ui.dinheiro(v), estado, depuracao);
             var sinal = etrava.client.ui.Sinal.de(ctx.content, v, "player");
             if (sinal != null) ctx.hud.sinal(sinal.icone(), ctx.texts.get("aflicao." + sinal.tag())); // S3
             ctx.hud.rotina(etrava.client.ui.Rotina.linhasDoHud(ctx.content, ctx.sim.stateWorld(), ctx.texts)); // F4-07

@@ -9,6 +9,7 @@ escolhida numa barra com contorno dourado e seta, número numa caixinha, tecla c
 Tudo em pixels de arte (a interface roda numa tela virtual de 640x360). Nada aqui é editado à mão: mude o script
 e rode de novo. Os ícones de item têm o próprio acabamento em `icones_acabamento.py`.
 """
+import math
 import os
 from PIL import Image
 
@@ -374,36 +375,190 @@ def deslizante_pino():
     return im
 
 
+# ------------------------------------------------------------------ medalhão do relógio (D-204)
+# Camadas de 46x46, de trás para a frente: céu (dia, crepúsculo, noite), astro (sprite solto que anda), nuvem,
+# horizonte (serra na Ferrugem, chaminés em Caldris) e o aro. O jogo mistura os céus pela hora (Hud.medalhao).
+MED = 46
+MED_C = (MED - 1) / 2
+MED_R = 18.4  # o céu vai até embaixo do aro
+
+
+def no_disco(x, y):
+    return math.hypot(x - MED_C, y - MED_C) <= MED_R
+
+
 def medalhao():
-    """46x46: medalhão do relógio, aro de bronze com oito tachas e disco de céu noturno."""
-    import math
-    s = 46
-    im = nova(s, s)
-    c = (s - 1) / 2
-    for y in range(s):
-        for x in range(s):
+    """O aro de bronze com oito tachas; o miolo é vazado, com a sombra do aro sobre o céu."""
+    im = nova(MED, MED)
+    c = MED_C
+    for y in range(MED):
+        for x in range(MED):
             d = math.hypot(x - c, y - c)
-            ang = math.atan2(y - c, x - c)
-            luz = -math.cos(ang + math.pi / 4)  # 1 no alto à esquerda
-            if d <= 22.6:
-                if d > 21.6 or 17.4 < d <= 18.4:
-                    cor = O
-                elif d > 18.4:
-                    cor = B3 if luz > 0.35 else (B2 if luz > -0.35 else B1)
-                    if d > 20.6 and luz > 0.6:
-                        cor = B4
-                else:
-                    t = d / 17.4
-                    v = (int(48 - 22 * t), int(58 - 26 * t), int(78 - 32 * t))
-                    if luz < -0.2 and d > 15:
-                        v = tuple(int(q * 0.8) for q in v)
-                    cor = v + (255,)
+            luz = -((x - c) + (y - c)) / max(d, 0.01) / math.sqrt(2)  # 1 no alto à esquerda
+            if d > 22.6:
+                continue
+            if d > 21.6 or 17.4 < d <= 18.4:
+                px(im, x, y, O)
+            elif d > 18.4:
+                cor = B3 if luz > 0.3 else (B2 if luz > -0.45 else B1)
+                if d > 20.4 and luz > 0.65:
+                    cor = B4
+                elif d <= 19.4:  # o bisel de dentro pega a luz do lado contrário
+                    cor = B1 if luz > 0 else B2
                 px(im, x, y, cor)
-    for k in range(8):  # tachas no aro
+            elif d > 16.2 and luz > -0.2:
+                px(im, x, y, (10, 8, 14, 110))
+    for k in range(8):
         a = k * math.pi / 4
         x, y = round(c + 20 * math.cos(a)), round(c + 20 * math.sin(a))
         losango(im, x, y, 1, 1, gema=False)
-        px(im, x, y, B4 if math.sin(a) < 0 else B3)
+        px(im, x, y, B4)
+    return im
+
+
+def ceu(faixas, estrelas=()):
+    """Disco de céu em faixas de cor, de cima para baixo: (altura até onde vai, cor); a troca é pontilhada."""
+    im = nova(MED, MED)
+    for y in range(MED):
+        for x in range(MED):
+            if not no_disco(x, y):
+                continue
+            yy = y + (0 if (x + y) % 2 else 1)
+            cor = next((f[1] for f in faixas if yy <= f[0]), faixas[-1][1])
+            px(im, x, y, na_paleta(cor))
+    for x, y, cor in estrelas:
+        px(im, x, y, na_paleta(cor))
+    return im
+
+
+def ceu_dia():
+    return ceu([(13, (90, 104, 150)), (22, (128, 146, 184)), (46, (164, 172, 176))])
+
+
+def ceu_crepusculo():
+    return ceu([(10, (52, 46, 72)), (16, (96, 60, 78)), (22, (160, 82, 62)), (27, (214, 128, 62)), (46, (236, 178, 98))])
+
+
+def ceu_noite():
+    e1, e2 = (226, 222, 206), (128, 140, 160)
+    return ceu([(14, (18, 20, 34)), (22, (26, 32, 50)), (46, (40, 50, 72))],
+               [(13, 12, e1), (21, 8, e2), (31, 11, e1), (35, 18, e2), (10, 20, e2), (17, 19, e2), (26, 16, e1),
+                (29, 22, e2), (13, 25, e1), (22, 24, e2)])
+
+
+def sol():
+    """21x21: disco com volume, halo suave e oito raios em ponta (os retos maiores que os diagonais)."""
+    s, c = 21, 10
+    im = nova(s, s)
+    claro, ouro, ambar, brasa = [na_paleta(q) for q in ((255, 238, 180), (244, 202, 100), (222, 150, 58), (170, 92, 40))]
+    for y in range(s):
+        for x in range(s):
+            d = math.hypot(x - c, y - c)
+            if d <= 8.5:
+                px(im, x, y, (250, 200, 110, 40 if d > 7 else 70))
+    for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
+        for k in range(6, 10):
+            px(im, c + dx * k, c + dy * k, ouro if k < 9 else ambar)
+        for lado in (-1, 1):
+            px(im, c + dx * 6 + dy * lado, c + dy * 6 + dx * lado, ambar)
+    for dx in (-1, 1):
+        for dy in (-1, 1):
+            px(im, c + dx * 5, c + dy * 5, ouro)
+            px(im, c + dx * 6, c + dy * 6, ambar)
+    for y in range(s):
+        for x in range(s):
+            d = math.hypot(x - c, y - c)
+            if d <= 4.6:
+                luz = math.hypot(x - (c - 1.4), y - (c - 1.4))
+                px(im, x, y, claro if luz <= 2.3 else (ouro if luz <= 4.6 else ambar))
+    return im
+
+
+def lua():
+    """17x17: crescente (a parte escura fica vazada), crateras e um halo frio."""
+    s, c = 17, 8
+    im = nova(s, s)
+    claro, meio, sombra = [na_paleta(q) for q in ((236, 230, 208), (190, 188, 178), (132, 134, 142))]
+    for y in range(s):
+        for x in range(s):
+            d = math.hypot(x - c, y - c)
+            if d <= 5.7:
+                fora = math.hypot(x - (c + 3.2), y - (c - 1.6))
+                if fora > 5.0:
+                    px(im, x, y, claro if d < 4.6 or x + y < 2 * c - 3 else meio)
+                    if fora < 5.9:
+                        px(im, x, y, sombra)
+            elif d <= 7.6:
+                px(im, x, y, (170, 186, 214, 34))
+    px(im, 4, 9, meio)
+    px(im, 6, 12, meio)
+    return im
+
+
+def horizonte(perfis):
+    """Silhuetas do fundo para a frente: (função x -> altura do topo, cor, cor da beirada iluminada)."""
+    im = nova(MED, MED)
+    for topo, cor, luz in perfis:
+        for x in range(MED):
+            t = topo(x)
+            for y in range(t, MED):
+                if no_disco(x, y):
+                    px(im, x, y, na_paleta(luz if y == t else cor))
+    return im
+
+
+def serra():
+    def longe(x):
+        return round(min(27 + abs(x - 15) * 0.62, 25 + abs(x - 32) * 0.72, 33))
+
+    def perto(x):
+        return round(35 - 2.2 * math.sin((x - 4) / 7.0) - (1 if x % 5 == 0 else 0))
+    return horizonte([(longe, (58, 64, 76), (98, 104, 110)), (perto, (30, 34, 30), (58, 62, 42))])
+
+
+def chamines():
+    torres = {(9, 11): 26, (15, 16): 29, (21, 24): 23, (29, 30): 27, (34, 37): 30}
+
+    def longe(x):
+        return next((h for (a, b), h in torres.items() if a <= x <= b), 33)
+
+    def perto(x):  # telhados em dente de serra
+        return 37 - (x % 8) // 2
+    im = horizonte([(longe, (54, 50, 60), (104, 88, 84)), (perto, (28, 24, 30), (62, 50, 52))])
+    for x, y, c in ((22, 21, 90), (23, 20, 90), (24, 19, 70), (25, 19, 60), (26, 18, 45), (10, 24, 80), (11, 23, 70), (12, 22, 50)):
+        px(im, x, y, (190, 184, 180, c * 2))
+    for x, y in ((12, 38), (20, 39), (28, 38), (35, 38)):  # janelas acesas
+        px(im, x, y, na_paleta((226, 160, 72)))
+    return im
+
+
+def nuvem(chuva=False):
+    """Véu cinza no céu e duas nuvens de base reta diante do astro; na chuva, mais escuras e com riscos de água."""
+    im = nova(MED, MED)
+    luz, meio, base = [na_paleta(q) for q in (((132, 138, 146), (96, 102, 112), (66, 72, 84)) if chuva
+                                              else ((206, 204, 194), (164, 166, 164), (124, 128, 134)))]
+    for y in range(MED):
+        for x in range(MED):
+            if no_disco(x, y):
+                px(im, x, y, (58, 64, 78, 150) if chuva else (120, 126, 136, 90))
+    nuvens = (([(31, 15, 2.6), (35, 14, 3.6), (39, 16, 2.4)], 17),
+              ([(9, 22, 3.2), (14, 20, 4.4), (20, 20, 4.8), (26, 22, 3.2)], 24))
+    for bolas, chao in nuvens if not chuva else (([(28, 13, 3.4), (33, 12, 4.2), (38, 14, 3)], 15),
+                        ([(10, 20, 3.6), (15, 18, 5), (22, 16.5, 6.2), (29, 19, 4.6), (34, 21, 2.6)], 22)):
+        cheio = {(x, y) for x in range(MED) for y in range(MED) if y <= chao and no_disco(x, y)
+                 and any(math.hypot(x - bx, y - by) <= br for bx, by, br in bolas)}
+        for x, y in cheio:
+            alto = next(k for k in range(1, 20) if (x, y - k) not in cheio)  # distância até a borda de cima
+            cor = luz if alto <= 2 else (base if y >= chao - 1 else meio)
+            if cor == meio and (x, y - 3) not in cheio and x % 2:
+                cor = luz
+            px(im, x, y, cor)
+    if chuva:
+        gota = na_paleta((160, 184, 204))
+        for x, y in ((11, 25), (17, 24), (23, 25), (29, 24), (34, 26), (14, 29), (20, 30), (26, 29), (32, 30)):
+            px(im, x, y, gota)
+            px(im, x, y + 1, gota)
+            px(im, x - 1, y + 2, gota)
     return im
 
 
@@ -454,6 +609,15 @@ def main():
         "deslizante_trilho": deslizante_trilho(),
         "deslizante_pino": deslizante_pino(),
         "medalhao": medalhao(),
+        "ceu_dia": ceu_dia(),
+        "ceu_crepusculo": ceu_crepusculo(),
+        "ceu_noite": ceu_noite(),
+        "ceu_sol": sol(),
+        "ceu_lua": lua(),
+        "ceu_nuvem": nuvem(),
+        "ceu_chuva": nuvem(True),
+        "ceu_serra": serra(),
+        "ceu_chamines": chamines(),
         "encaixe_acao": encaixe(28),
         "encaixe_peq": encaixe(20),
         **{"custo_" + k: desenho(v) for k, v in CUSTOS.items()},

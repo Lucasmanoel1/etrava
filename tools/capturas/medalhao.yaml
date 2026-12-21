@@ -1,0 +1,12 @@
+# D-204 — o céu do medalhão do relógio. gradlew :game-client:captures -Proteiro=medalhao -Psaida=build/medalhao/m
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 60}
+
+cenas:
+  - {nome: a_amanhecer, area: vila, cmds: ["tp 31 37", "clima sol", "hora 6.5", "zoom 2"]}
+  - {nome: b_meio_dia, tamanhos: [[1280, 720], [1920, 1080]], area: vila, cmds: ["tp 31 37", "clima sol", "hora 12", "zoom 2"]}
+  - {nome: c_por_do_sol, area: vila, cmds: ["tp 31 37", "clima sol", "hora 18.5", "zoom 2"]}
+  - {nome: d_noite, area: vila, cmds: ["tp 31 37", "clima sol", "hora 23", "zoom 2"]}
+  - {nome: e_nublado, area: vila, cmds: ["tp 31 37", "clima nublado", "hora 12", "zoom 2"]}
+  - {nome: f_chuva, area: vila, cmds: ["tp 31 37", "clima chuva", "hora 14", "zoom 2"]}
+  - {nome: g_caldris_dia, area: fornal_fundo, cmds: ["tp 25 28", "clima sol", "hora 12", "zoom 2"]}
+  - {nome: h_caldris_noite, area: fornal_fundo, cmds: ["tp 25 28", "clima fumaca", "hora 23", "zoom 2"]}

@@ -1561,3 +1561,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-21.
 - **Decisão:** (1) As aberturas ficam em `content/openings/<npc>.yaml`, por ato, e só trocam o texto do nó de início já ouvido: escolhas e efeitos não mudam. (2) As 20 por ato são sem condição; as do momento (hora, clima, doença, opinião, arco) vêm além delas e têm metade da chance de passar na frente. (3) O save guarda o que cada um já disse, sem mudar de versão: campo ausente é nada dito. O sorteio é efêmero e não mexe nos outros. (4) `only` para quem está de cama; `keep` para o nó que dá informação necessária (o despejo de Hedda). (5) Abertura não ensina fato. (6) Condição nova `weather`.
 - **Alternativa descartada:** escrever as aberturas como nós de diálogo (repetiria as escolhas 20 vezes por personagem).
+
+## D-204 — O medalhão do relógio mostra o céu
+- **Data:** 2026-12-21.
+- **Decisão:** o sol e a lua soltos sobre um disco vazio dão lugar a um céu em camadas (`ceu_*` em `tools/art/ui_ornado.py`): dia, crepúsculo e noite conforme a hora, astro que nasce e se põe atrás do horizonte, nuvem ou chuva do clima de hoje, serra na Ferrugem e chaminés em Caldris. O aro passa a ter a luz do alto à esquerda. Pedido do diretor; segue `docs/fiz-com-IA.png`.
+- **Alternativa descartada:** só redesenhar o ícone do sol no mesmo disco (continuaria escuro ao meio-dia).
