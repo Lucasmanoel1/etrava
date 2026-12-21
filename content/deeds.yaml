@@ -36,3 +36,10 @@
   fact: jogador_delatou
   witness: -40
   hearsay: -25
+
+# Ser visto usando uma prática (0.4). O motor dispara ao fim da prática. Ninguém sabe o que foi, só que não se faz assim.
+- id: pratica_vista
+  name: Prática à vista
+  fact: jogador_praticou
+  witness: -6
+  hearsay: -3

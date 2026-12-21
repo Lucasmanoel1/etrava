@@ -78,8 +78,14 @@ public final class Avanco {
             apoio.updateAgendas(snap);
             if (grupo.dezMinutos(buffered, snap, combat.inCombat())) apoio.stopPlayer(); // R4-06: saída pendente e comentários
         }
+        if (target % world.clock.ticksPerDay() == 0) {
+            // antes da avaliação da hora: assim a virada do dia não cria uma conferência de prazos a mais
+            story.afflictions().dia(buffered); // S1-05: aflições recuperam um pouco
+            arcs.dia(buffered); // S2: o que continua pesando enquanto o arco está neste estágio
+        }
         if (target % world.clock.ticksPerHour() == 0) {
             grupo.conferirSaidas(); // R4-06: as saídas do grupo, uma vez por hora
+            story.afflictions().hora(); // S2: gente adoecendo junto vira assunto
             rumores.spreadRumors();
             arcs.evaluate(buffered); // prazos e transições, uma vez por hora (SPEC 3.2)
             caravanas.hora(buffered); // R3-01: fases das caravanas, uma vez por hora; sorteio no fluxo caravana:<id>
@@ -88,7 +94,6 @@ public final class Avanco {
         react(buffered, snap);
         if (target % world.clock.ticksPerDay() == 0) {
             apoio.chronicle("dia", "", "Dia " + world.clock.day());
-            story.afflictions().dia(buffered); // S1-05: aflições recuperam um pouco
             grupo.dia(); // R4-06: salário de quem anda com o jogador
             new etrava.sim.economy.Desgaste(content, world).dia(buffered); // F4-04: a roupa do corpo gasta
             new etrava.sim.economy.Turno(content, world, story).dia(buffered); // F4-02: falta ao turno, sem o jogador

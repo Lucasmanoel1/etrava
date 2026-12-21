@@ -300,3 +300,15 @@
     - {speaker: vicente, text: "Em grão. Gostei: grão não discute o troco."}
     - {speaker: garran, text: "Grão estraga."}
     - {speaker: vicente, text: "Então a Rota come cedo."}
+
+# ---------------------------------------------------------------- gente adoecendo junto (0.4, S2)
+- id: bv_turno_doente
+  participants: [mina, nono]
+  when: {all: [{time: {hourFrom: 8, hourTo: 12}}, {any: [{knows: {who: mina, fact: gente_adoecendo_em_brasa_velha}}, {knows: {who: nono, fact: gente_adoecendo_em_brasa_velha}}]}]}
+  cooldownHours: 96
+  lines:
+    - {speaker: nono, text: "Mais um que não levantou."}
+    - {speaker: mina, text: "Do mesmo turno?"}
+    - {speaker: nono, text: "Não. Aí é que está."}
+    - {speaker: mina, text: "Então não me conta. Tenho fole para tocar."}
+  facts: [gente_adoecendo_em_brasa_velha]

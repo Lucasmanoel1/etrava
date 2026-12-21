@@ -42,6 +42,8 @@ public final class Story {
     public static final double SKILL_CHOICE_GAIN = 1.0, OBSERVATION_GAIN = 0.5;
     /** NPCs a esta distância uns dos outros estão "juntos": conversam e trocam rumores. */
     public static final double GROUP_RANGE = 6.0;
+    /** Marca de fato que quem sabe conta antes de qualquer outra novidade (S2). */
+    public static final String ASSUNTO = "assunto";
     /** Até onde alguém vê o que o jogador faz (RF-089). */
     public static final double WITNESS_RANGE = 10.0;
     /** Quantas lembranças um NPC guarda; as mais antigas somem (RF-084). */
@@ -308,6 +310,10 @@ public final class Story {
             }
             case Effect.Scene x -> abrirCena(x.id(), x.at(), events != null ? events : new ArrayList<>());
             case Effect.Afflict a -> afflictions.add(resolve(a.owner(), npc), a.id(), a.qty(), events);
+            case Effect.Sustain a -> {
+                String dono = resolve(a.owner(), npc);
+                afflictions.add(dono, a.id(), Math.max(0, a.qty() - afflictions.qty(dono, a.id())), events);
+            }
             case Effect.Heal h -> {
                 String alvo = h.target();
                 boolean jogador = Afflictions.PLAYER.equals(alvo) || (npc == null && ("chosen".equals(alvo) || THIS_NPC.equals(alvo)));
@@ -740,7 +746,10 @@ public final class Story {
         for (KnowledgeEntry k : world.npcKnowledge(npcId).values()) {
             FactDef fact = content.facts().get(k.fact());
             if (fact != null && fact.spreads() && fact.layerIndex() <= 1 && !world.knows(k.fact())
-                    && content.deedByFact(k.fact()) == null) newest = k;
+                    && content.deedByFact(k.fact()) == null) {
+                if (fact.tags() != null && fact.tags().contains(ASSUNTO)) return k; // o assunto do momento vem antes (S2)
+                newest = k;
+            }
         }
         return newest;
     }

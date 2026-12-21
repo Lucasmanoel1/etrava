@@ -4,6 +4,9 @@
 # caminhos abertos por alguém (o jogador ou o próprio mundo). Prazos em dias de jogo,
 # com folga (`jitterHours`) sorteada pela semente.
 #
+# O que a árvore tira é aflição (S2): `sustain` não deixa a insônia baixar disso enquanto a árvore cobra.
+#   3 = cansado · 6 = exausto · 10 = delirante (de cama, npcs/nalia.yaml). Cada dia recupera 1 (afflictions.yaml).
+#
 # Desfechos:
 #   custo_dividido    leve     três voluntários repartem o que a árvore tira     (só com o jogador)
 #   arvore_morre      ambiguo  Nalia solta a ligação; a árvore morre de novo     (só com o jogador)
@@ -35,6 +38,8 @@ stages:
     onEnter:
       - {learn: {who: nalia, fact: nalia_nao_dorme, certainty: witnessed}}
       - {learn: {who: moleiro, fact: nalia_nao_dorme, certainty: witnessed}}
+      - {sustain: {npc: nalia, id: insonia, qty: 3}}
+    onDay: [{do: [{sustain: {npc: nalia, id: insonia, qty: 3}}]}]
     timeout: {after: {days: 3, jitterHours: 24}, to: vozes}
 
   vozes:
@@ -42,6 +47,8 @@ stages:
     onEnter:
       - {learn: {who: nalia, fact: nalia_ouve_vozes, certainty: witnessed}}
       - {learn: {who: moleiro, fact: nalia_ouve_vozes, certainty: witnessed}}
+      - {sustain: {npc: nalia, id: insonia, qty: 6}}
+    onDay: [{do: [{sustain: {npc: nalia, id: insonia, qty: 6}}]}]
     timeout: {after: {days: 3, jitterHours: 18}, to: impasse}
 
   impasse:
@@ -52,6 +59,7 @@ stages:
       - {learn: {who: moleiro, fact: curandeira_olhou_arvore, certainty: witnessed}}
       - {learn: {who: ferreiro, fact: ferreiro_quer_cortar, certainty: witnessed}}
       - {learn: {who: moleiro, fact: ferreiro_quer_cortar, certainty: claim}}
+    onDay: [{do: [{sustain: {npc: nalia, id: insonia, qty: 6}}]}]
     transitions:
       - {when: {var: {name: voluntarios, min: 3}}, to: custo_dividido}
       - {when: {flag: ligacao_cortada}, to: arvore_morre}
@@ -74,6 +82,14 @@ stages:
       - {learn: {who: curandeira, fact: vizinhos_dormem_mal, certainty: witnessed}}
       - {learn: {who: moleiro, fact: vizinhos_dormem_mal, certainty: witnessed}}
       - {learn: {who: nalia, fact: vizinhos_dormem_mal, certainty: witnessed}}
+      - {afflict: {npc: nalia, id: insonia, qty: -10}}
+    # quem entrou passa a dormir mal a partir da primeira noite, e a árvore não para
+    onDay:
+      - {when: {flag: vol_curandeira}, do: [{sustain: {npc: curandeira, id: insonia, qty: 3}}]}
+      - {when: {flag: vol_moleiro}, do: [{sustain: {npc: moleiro, id: insonia, qty: 3}}]}
+      - {when: {flag: vol_ferreiro}, do: [{sustain: {npc: ferreiro, id: insonia, qty: 3}}]}
+      - {when: {flag: vol_taberneira}, do: [{sustain: {npc: taberneira, id: insonia, qty: 3}}]}
+      - {when: {flag: vol_jogador}, do: [{sustain: {who: player, id: insonia, qty: 3}}]}
 
   arvore_morre:
     terminal: true
@@ -94,6 +110,7 @@ stages:
       - {learn: {who: nalia, fact: estudioso_no_moinho, certainty: witnessed}}
       # consequência tardia (RF-162): ele vai embora três dias depois
       - {schedule: {hours: 72, effects: [{npcStatus: {id: estudioso, status: departed}}]}}
+    onDay: [{do: [{sustain: {npc: nalia, id: insonia, qty: 3}}]}] # a árvore ainda tira, devagar
 
   pai_corta_arvore:
     terminal: true
@@ -112,3 +129,5 @@ stages:
     onEnter:
       - {learn: {who: moleiro, fact: nalia_de_cama, certainty: witnessed}}
       - {learn: {who: curandeira, fact: nalia_de_cama, certainty: witnessed}}
+      - {sustain: {npc: nalia, id: insonia, qty: 10}}
+    onDay: [{do: [{sustain: {npc: nalia, id: insonia, qty: 10}}]}]

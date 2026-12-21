@@ -10,9 +10,6 @@ relations: [{npc: moleiro, kind: familia}, {npc: pipo, kind: amizade}]
 faction: pedra_mansa
 about: "A filha do moleiro. Cuida da árvore velha do quintal."
 schedule:
-  # se ninguém fez nada: não sai mais da cama
-  - {from: "00:00", to: "12:00", do: de_cama, at: moinho/cama_nalia, when: {arc: {id: a1_nalia, stage: nalia_piora}}}
-  - {from: "12:00", to: "00:00", do: de_cama, at: moinho/cama_nalia, when: {arc: {id: a1_nalia, stage: nalia_piora}}}
   # sem dormir: passa a noite debaixo da árvore
   - {from: "21:00", to: "05:00", do: vigiar, at: vila/quintal_moinho, when: {arc: {id: a1_nalia, stage: [insonia, vozes, impasse]}}}
   - {from: "18:00", to: "22:00", do: festejar, at: vila/praca, when: {all: [{flag: festa}, {not: {arc: {id: a1_nalia, stage: [vozes, impasse]}}}]}}
@@ -24,3 +21,7 @@ schedule:
   - {from: "12:00", to: "13:00", do: comer, at: moinho/mesa}
   - {from: "13:00", to: "18:00", do: trabalhar, at: vila/quintal_cerca}
   - {from: "18:00", to: "21:00", do: em_casa, at: moinho/mesa}
+schedules:
+  acamado:   # insônia no último estágio (se ninguém fez nada, em `nalia_piora`): não sai mais da cama
+    - {from: "00:00", to: "12:00", do: de_cama, at: moinho/cama_nalia}
+    - {from: "12:00", to: "00:00", do: de_cama, at: moinho/cama_nalia}

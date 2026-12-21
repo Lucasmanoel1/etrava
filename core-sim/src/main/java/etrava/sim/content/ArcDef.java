@@ -35,9 +35,14 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
      * @param transitions caminhos abertos pelo estado do mundo; vale o primeiro cuja condição passa
      * @param timeout     o que acontece se ninguém fizer nada; obrigatório em estágio não terminal
      * @param outcome     em estágio terminal: leve | ambiguo | tragico | neutro
+     * @param onDay       efeitos de cada virada de dia enquanto o arco está aqui, inclusive em desfecho (S2)
      */
     public record Stage(String id, String chronicle, List<Effect> onEnter, List<Effect> onExit,
-            List<Transition> transitions, Timeout timeout, boolean terminal, String outcome) {}
+            List<Transition> transitions, Timeout timeout, boolean terminal, String outcome,
+            List<Daily> onDay) {}
+
+    /** @param when condição para valer naquele dia (ausente = sempre) */
+    public record Daily(Condition when, List<Effect> effects) {}
 
     public record Transition(Condition when, String to) {}
 
@@ -68,9 +73,11 @@ public record ArcDef(String id, String name, boolean major, String start, Map<St
             for (JsonNode t : n.path("transitions")) {
                 transitions.add(new Transition(Rules.condition(t.get("when")), required(t, "to", "transição em " + where)));
             }
+            List<Daily> onDay = new ArrayList<>();
+            for (JsonNode d : n.path("onDay")) onDay.add(new Daily(Rules.condition(d.get("when")), Rules.effects(d.get("do"))));
             stages.put(e.getKey(), new Stage(e.getKey(), text(n, "chronicle"), Rules.effects(n.get("onEnter")),
                     Rules.effects(n.get("onExit")), transitions, timeout(n.get("timeout"), where),
-                    n.path("terminal").asBoolean(false), text(n, "outcome")));
+                    n.path("terminal").asBoolean(false), text(n, "outcome"), onDay));
         }
         if (stages.isEmpty()) throw new IllegalArgumentException("arco '" + id + "' sem estágios");
         String kind = text(root, "kind");

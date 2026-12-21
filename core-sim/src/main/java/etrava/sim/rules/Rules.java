@@ -159,6 +159,8 @@ public final class Rules {
             case "scene" -> new Effect.Scene(text(v, "id"), text(v, "at"));
             case "afflict" -> new Effect.Afflict(v.path("npc").asText(v.path("who").asText("npc")), text(v, "id"),
                     v.path("qty").asDouble(1));
+            case "sustain" -> new Effect.Sustain(v.path("npc").asText(v.path("who").asText("npc")), text(v, "id"),
+                    v.path("qty").asDouble(1));
             case "heal" -> new Effect.Heal(v.path("target").asText("chosen"), v.path("amount").asDouble());
             case "practice" -> new Effect.Practice(text(v, "id"), v.path("target").asText("npc"));
             case "learnPractice" -> new Effect.LearnPractice(v.isTextual() ? v.asText() : text(v, "id"));
@@ -208,6 +210,7 @@ public final class Rules {
             case Effect.Esperar x -> root.putObject("esperar").put("segundos", x.segundos());
             case Effect.Scene x -> root.putObject("scene").put("id", x.id()).put("at", x.at());
             case Effect.Afflict a -> root.putObject("afflict").put("npc", a.owner()).put("id", a.id()).put("qty", a.qty());
+            case Effect.Sustain a -> root.putObject("sustain").put("npc", a.owner()).put("id", a.id()).put("qty", a.qty());
             case Effect.Heal h -> root.putObject("heal").put("target", h.target()).put("amount", h.amount());
             case Effect.Practice p -> root.putObject("practice").put("id", p.id()).put("target", p.target());
             case Effect.LearnPractice l -> root.putObject("learnPractice").put("id", l.id());

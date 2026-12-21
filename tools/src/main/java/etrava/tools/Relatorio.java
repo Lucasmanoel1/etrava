@@ -198,6 +198,10 @@ public final class Relatorio {
                 String onde = "arco " + a.id() + ", estágio " + s.id();
                 efeitos(s.onEnter(), onde, kind, fontes, kinds);
                 efeitos(s.onExit(), onde, kind, fontes, kinds);
+                for (ArcDef.Daily d : s.onDay()) {
+                    exigencias(d.when(), "arco " + a.id(), exigidoEm);
+                    efeitos(d.effects(), onde, kind, fontes, kinds);
+                }
                 for (ArcDef.Transition t : s.transitions()) exigencias(t.when(), "arco " + a.id(), exigidoEm);
                 if (s.timeout() != null) for (ArcDef.Option o : s.timeout().options()) {
                     exigencias(o.when(), "arco " + a.id(), exigidoEm);

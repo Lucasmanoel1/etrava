@@ -80,6 +80,17 @@ public final class Arcs {
         }
     }
 
+    /** Virada do dia (S2): os efeitos {@code onDay} do estágio em que cada arco está. */
+    public void dia(List<SimEvent> events) {
+        for (ArcDef def : content.arcs().values()) {
+            ArcState state = world.arcs.get(def.id());
+            ArcDef.Stage stage = state == null ? null : def.stage(state.stage());
+            if (stage == null) continue;
+            for (ArcDef.Daily d : stage.onDay())
+                if (story.test(d.when(), null)) story.applyAll(d.effects(), null, Story.WORLD, events);
+        }
+    }
+
     /** Leva um arco direto para um estágio (efeito {@code arc}). Arco já encerrado não volta. */
     public void force(String arcId, String to, List<SimEvent> events) {
         ArcDef def = content.arcs().get(arcId);
@@ -145,6 +156,10 @@ public final class Arcs {
             for (ArcDef.Stage st : def.stages().values()) {
                 for (Effect e : st.onEnter()) fatos(e, out);
                 for (Effect e : st.onExit()) fatos(e, out);
+                for (ArcDef.Daily d : st.onDay()) {
+                    fatos(d.when(), out);
+                    d.effects().forEach(e -> fatos(e, out));
+                }
                 for (ArcDef.Transition t : st.transitions()) fatos(t.when(), out);
                 if (st.timeout() != null) for (ArcDef.Option o : st.timeout().options()) fatos(o.when(), out);
             }

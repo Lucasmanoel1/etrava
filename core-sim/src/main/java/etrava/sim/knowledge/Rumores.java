@@ -16,7 +16,7 @@ public final class Rumores {
     public static final double RUMOR_CHANCE = 0.5, DISTORT_CHANCE = 0.15;
     /** Parentes e amigos contam mais um ao outro; rivais, menos (RF-086). */
     public static final double CLOSE_FACTOR = 1.5, RIVAL_FACTOR = 0.4;
-    private static final String SLEEPING = "dormir";
+    public static final String SLEEPING = "dormir";
 
     private final ContentDb content;
     private final World world;
@@ -45,7 +45,8 @@ public final class Rumores {
         }
     }
 
-    private static boolean together(ActorState a, ActorState b) {
+    /** Perto o bastante para conversar (e para reparar um no outro). */
+    public static boolean together(ActorState a, ActorState b) {
         return a.areaId != null && a.areaId.equals(b.areaId) && Math.hypot(a.x - b.x, a.y - b.y) <= Story.GROUP_RANGE;
     }
 

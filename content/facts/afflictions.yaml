@@ -1,0 +1,62 @@
+# Fatos das aflições (0.4, S2; ARQUITETURA §9.3).
+#   gente_adoecendo_em_<lugar>: nasce sozinho quando 2 ou mais NPCs do lugar carregam uma aflição (story/Afflictions).
+#   Quem está perto de um deles aprende na versão da sua facção (`interpretations`); o rumor leva daí.
+#   A marca `assunto` faz quem sabe contar isto antes das outras novidades.
+#   Ninguém diz de onde vem o custo: castigo, doença e feitiço são o que cada um consegue ver.
+
+- id: jogador_praticou
+  layer: V0
+  truth: true
+  spread: local
+  tags: [jogador, pratica]
+  versions:
+    - {id: base, text: "Viram quem veio da oficina fazer uma coisa com as mãos que não é ofício nenhum."}
+    - {id: exagero, text: "Quem veio da oficina mexe com o que não devia, e nem se esconde."}
+
+- id: gente_adoecendo_em_pedra_mansa
+  layer: V0
+  truth: true
+  spread: local
+  tags: [aflicao, assunto, pedra_mansa]
+  interpretations: {pedra_mansa: castigo, brasa_velha: doenca, posto: doenca, fornal: doenca, comitiva: doenca, cantoes: feitico, rota: feitico}
+  versions:
+    - {id: base, text: "Tem mais de um em Pedra-Mansa sem dormir direito, e começou quase junto."}
+    - {id: castigo, text: "Quando adoece um, é azar. Quando adoecem vários em Pedra-Mansa, alguém fez por merecer."}
+    - {id: doenca, text: "É doença que anda por Pedra-Mansa. Pega de quem bebe da mesma água."}
+    - {id: feitico, text: "Alguém botou peso em Pedra-Mansa. Doença não escolhe casa desse jeito."}
+
+- id: gente_adoecendo_em_brasa_velha
+  layer: V0
+  truth: true
+  spread: local
+  tags: [aflicao, assunto, brasa_velha]
+  interpretations: {pedra_mansa: castigo, brasa_velha: doenca, posto: doenca, fornal: doenca, comitiva: doenca, cantoes: feitico, rota: feitico}
+  versions:
+    - {id: base, text: "Tem gente do turno caindo doente em Brasa-Velha, um atrás do outro."}
+    - {id: castigo, text: "Brasa-Velha está pagando por alguma coisa. Só não disseram o quê."}
+    - {id: doenca, text: "É a fumaça e o turno dobrado. Em Brasa-Velha se adoece junto porque se trabalha junto."}
+    - {id: feitico, text: "O que anda por Brasa-Velha não é febre de forno. Isso alguém mandou."}
+
+- id: gente_adoecendo_em_fornal
+  layer: V0
+  truth: true
+  spread: local
+  tags: [aflicao, assunto, fornal]
+  interpretations: {pedra_mansa: castigo, brasa_velha: doenca, posto: doenca, fornal: doenca, comitiva: doenca, cantoes: feitico, rota: feitico}
+  versions:
+    - {id: base, text: "No Fundo já são vários de cama ao mesmo tempo."}
+    - {id: castigo, text: "Fornal sempre cobra. Este mês está cobrando de muita gente."}
+    - {id: doenca, text: "Tem coisa no ar de Fornal que o posto médico não escreve no papel."}
+    - {id: feitico, text: "Dizem no Fundo que adoecer assim, de fileira, é coisa feita."}
+
+- id: gente_adoecendo_em_posto_encruzilhada
+  layer: V0
+  truth: true
+  spread: local
+  tags: [aflicao, assunto, posto_encruzilhada]
+  interpretations: {pedra_mansa: castigo, brasa_velha: doenca, posto: doenca, fornal: doenca, comitiva: doenca, cantoes: feitico, rota: feitico}
+  versions:
+    - {id: base, text: "No Posto tem mais de um andando feito quem não dorme."}
+    - {id: castigo, text: "O Posto recebe todo mundo e agora recebeu a conta."}
+    - {id: doenca, text: "Alguma caravana deixou doença no Posto."}
+    - {id: feitico, text: "Quem passa pelo Posto larga lá o que não quer carregar."}

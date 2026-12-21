@@ -101,6 +101,9 @@ public sealed interface Effect {
     /** Soma {@code qty} à aflição de alguém ("player", um NPC ou "npc"); a quantidade nunca fica abaixo de 0 (S1-03). */
     record Afflict(String owner, String id, double qty) implements Effect {}
 
+    /** Mantém a aflição de alguém em pelo menos {@code qty}: a causa continua lá e o descanso não basta (S2). */
+    record Sustain(String owner, String id, double qty) implements Effect {}
+
     /** Cura vida (S1-03). {@code target}: "player", "npc"/"chosen" (o NPC da conversa ou o alvo da prática). */
     record Heal(String target, double amount) implements Effect {}
 

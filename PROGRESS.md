@@ -4,9 +4,28 @@
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Etiqueta `v0.3.5` criada (D-198). **0.4 — Sobrenatural (Fase S) aberta:** plano em `docs/expansao/v0.4/PLANO.md` (S0–S6, ST-01 a ST-11). **S0 feito:** conferência em `v0.4/S0.md`, espinhas das práticas e de D1 em `v0.4/ESPINHAS.md`, saves `esquema9_*` em `core-sim/src/test/resources/saves/`, cartões do S1 em `v0.4/S1.md`. **S1 feito, na parada** (D-199). Próximo, depois do ok: S2 (rumor e consequência; A1 sobre aflições).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Etiqueta `v0.3.5` criada (D-198). **0.4 — Sobrenatural (Fase S) aberta:** plano em `docs/expansao/v0.4/PLANO.md` (S0–S6, ST-01 a ST-11). **S0 feito:** conferência em `v0.4/S0.md`, espinhas das práticas e de D1 em `v0.4/ESPINHAS.md`, saves `esquema9_*` em `core-sim/src/test/resources/saves/`, cartões do S1 em `v0.4/S1.md`. **S1 aprovado** (D-199). **S2 feito, na parada** (D-200). Próximo, depois do ok: S3 (cliente: aba de práticas, aviso de custo, sinais de aflição; tem portão visual).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada do S2 (rumor e consequência, 0.4)
+**Feito (D-200):**
+- **Gente adoecendo junto:** com 2 ou mais NPCs afligidos no mesmo lugar, quem está perto percebe e o rumor corre, com versões por facção (castigo, doença, feitiço). Uma conversa ambiente em Pedra-Mansa e uma em Brasa-Velha.
+- **Ser visto praticando:** ato `pratica_vista`; quem viu ou ouviu falar gosta menos do jogador.
+- **A1 sobre aflições:** a árvore cobra insônia de Nalia todo dia; no desfecho leve cobra dos voluntários (inclusive do jogador) e a vila repara.
+- **Vocabulário:** `onDay` em estágio de arco e efeito `sustain`, conferidos pelo validador e lidos no roteiro.
+
+**Testes:**
+- `:core-sim:test` (376), `:tools:test`, `:game-client:test` verdes; `validateContent` com 0 avisos; `desfechos` (60 dias, 20 sementes): todo A1 fecha, 3 de 20 trágicos.
+- Fumaça (sementes 1 a 3), VT-01 e AT-16 passam. VT-03 não foi rodado: nada visual mudou.
+- ST-05: as 10 crônicas de referência têm os mesmos arcos, datas e desfechos; 4 foram regravadas só na linha `hash`.
+
+**Como testar:** `gradlew run`, console: `aflicao aldea insonia 9`, `aflicao ferreiro insonia 9`; espere até o dia seguinte e, na taverna, pergunte a Marta "O que andam dizendo?".
+
+**Problemas conhecidos:**
+- VT-03 instável desde a 0.3.5 (ver parada do S1).
+- Save antigo com Nalia já de cama: ela só volta para a cama na virada do dia seguinte.
+- Aflição ainda só aparece no console e nas falas: sinais visíveis são do S3. Ela ainda não mexe em preço.
 
 ## Parada do S1 (motor das práticas, 0.4)
 **Feito (D-199):**

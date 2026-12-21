@@ -114,6 +114,20 @@ final class NarrativeValidator {
 
     /** Práticas e aflições (S1): tipos de custo, quem paga, itens, estágios e efeitos. */
     private void praticas() {
+        if (!db.practices().isEmpty() && !db.deeds().containsKey(etrava.sim.story.Practices.ATO))
+            errors.add("deeds.yaml: falta o ato '" + etrava.sim.story.Practices.ATO + "', de quem é visto praticando");
+        String prefixo = etrava.sim.story.Afflictions.FATO_DO_LUGAR;
+        Set<String> faccoes = new HashSet<>();
+        for (NpcDef n : db.npcs().values()) faccoes.add(n.faction());
+        for (FactDef f : db.facts().values()) {
+            if (!f.id().startsWith(prefixo)) continue;
+            if (!db.locations().containsKey(f.id().substring(prefixo.length())))
+                errors.add("fato '" + f.id() + "': lugar inexistente '" + f.id().substring(prefixo.length()) + "'");
+            if (f.interpretations() != null) f.interpretations().forEach((faccao, versao) -> {
+                if (!faccoes.contains(faccao) || !f.hasVersion(versao))
+                    errors.add("fato '" + f.id() + "': interpretação inválida '" + faccao + ": " + versao + "'");
+            });
+        }
         for (etrava.sim.content.AfflictionDef a : db.afflictions().values()) {
             String where = "aflição '" + a.id() + "'";
             if (!etrava.sim.content.PracticeDef.KINDS.contains(a.from()))
@@ -177,6 +191,11 @@ final class NarrativeValidator {
             String where = arc + ", estágio '" + s.id() + "'";
             effects(file, where, s.onEnter(), "arco:" + a.id());
             effects(file, where, s.onExit(), "arco:" + a.id());
+            for (ArcDef.Daily d : s.onDay()) {
+                condition(file, where, d.when());
+                if (d.effects().isEmpty()) errors.add(file + ": " + where + ": 'onDay' sem efeitos ('do')");
+                effects(file, where, d.effects(), "arco:" + a.id());
+            }
             if (s.terminal()) {
                 hasTerminal = true;
                 hasKindEnding |= !"tragico".equals(s.outcome());
@@ -568,6 +587,10 @@ final class NarrativeValidator {
                         errors.add(file + ": " + where + ": scene: área inexistente '" + sc.at() + "'");
                 }
                 case Effect.Afflict a -> {
+                    if (!a.owner().equals("npc") && !a.owner().equals("player")) npc(file, where, a.owner());
+                    aflicao(file, where, a.id());
+                }
+                case Effect.Sustain a -> {
                     if (!a.owner().equals("npc") && !a.owner().equals("player")) npc(file, where, a.owner());
                     aflicao(file, where, a.id());
                 }

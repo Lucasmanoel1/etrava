@@ -14,9 +14,11 @@ import java.util.List;
 /**
  * Práticas (S1-04): o que uma prática exige, o que faz e em quem cai o custo. Quem pratica é sempre o jogador; o
  * tempo quem gasta é {@code AcoesDoJogador}. O custo nunca some: sem ninguém para recebê-lo, fica com quem fez.
- * Nenhum fato é gerado aqui: quem recebe não sabe de onde veio.
+ * Quem recebe não sabe de onde veio; quem está olhando só sabe que viu o jogador fazer (ato {@link #ATO}).
  */
 public final class Practices {
+    /** Ato (deeds.yaml) de quem é visto praticando (S2). */
+    public static final String ATO = "pratica_vista";
     /** Fluxo de sorteio do redirecionamento para um lugar. */
     public static final String FLUXO = "praticas";
     private static final String LUGAR = "location:";
@@ -63,6 +65,7 @@ public final class Practices {
                 && (p.redirect() == null || !n.item().equals(p.redirect().with().item()))) economy.take(n.item(), n.itemQty());
         story.applyAll(p.effects(), npc, "pratica:" + id, events);
         if (p.cost() != null) cobrar(p, npc, desvia, events);
+        story.deed(ATO);
     }
 
     private void cobrar(PracticeDef p, String npc, boolean desvia, List<SimEvent> events) {

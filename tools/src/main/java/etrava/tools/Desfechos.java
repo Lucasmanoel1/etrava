@@ -173,7 +173,7 @@ public final class Desfechos {
     static String lugarDoArco(ContentDb db, ArcDef def) {
         StringBuilder texto = new StringBuilder();
         for (ArcDef.Stage st : def.stages().values())
-            texto.append(st.onEnter()).append(st.onExit()).append(st.transitions()).append(st.timeout());
+            texto.append(st.onEnter()).append(st.onExit()).append(st.transitions()).append(st.timeout()).append(st.onDay());
         String t = texto.toString();
         Map<String, Integer> votos = new LinkedHashMap<>();
         for (var npc : db.npcs().values()) {

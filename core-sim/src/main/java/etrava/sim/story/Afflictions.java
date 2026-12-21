@@ -3,7 +3,12 @@ package etrava.sim.story;
 import etrava.sim.api.SimEvent;
 import etrava.sim.content.AfflictionDef;
 import etrava.sim.content.ContentDb;
+import etrava.sim.content.FactDef;
 import etrava.sim.content.NpcDef;
+import etrava.sim.knowledge.Rumores;
+import etrava.sim.world.ActorState;
+import etrava.sim.world.ChronicleEntry;
+import etrava.sim.world.Lugares;
 import etrava.sim.world.World;
 import java.util.ArrayList;
 import java.util.List;
@@ -113,6 +118,43 @@ public final class Afflictions {
                 AfflictionDef def = content.afflictions().get(id);
                 if (def != null && def.recovery() > 0) add(owner, id, -def.recovery(), events);
             }
+        }
+    }
+
+    /** Prefixo do fato que nasce quando a gente de um lugar adoece junto: {@code gente_adoecendo_em_<lugar>}. */
+    public static final String FATO_DO_LUGAR = "gente_adoecendo_em_";
+    /** Quantos afligidos num lugar já viram assunto. */
+    private static final int VIRA_ASSUNTO = 2;
+
+    /**
+     * Uma vez por hora (S2, ARQUITETURA §9.3): com {@value #VIRA_ASSUNTO} ou mais NPCs afligidos no mesmo lugar, quem
+     * está acordado ao lado de um deles percebe, na versão da facção dele. Dali em diante quem leva é o rumor.
+     */
+    public void hora() {
+        if (world.afflictions.size() < VIRA_ASSUNTO) return;
+        Lugares lugares = new Lugares(content, world);
+        Map<String, List<ActorState>> doentes = new TreeMap<>();
+        for (String owner : world.afflictions.keySet()) {
+            ActorState a = world.npcs.get(owner);
+            String lugar = a == null || !a.present() || estagios(owner).isEmpty() ? null : lugares.daArea(a.areaId);
+            if (lugar != null) doentes.computeIfAbsent(lugar, k -> new ArrayList<>()).add(a);
+        }
+        for (Map.Entry<String, List<ActorState>> e : doentes.entrySet()) {
+            FactDef fato = content.facts().get(FATO_DO_LUGAR + e.getKey());
+            if (fato == null || e.getValue().size() < VIRA_ASSUNTO) continue;
+            boolean novo = world.npcKnowledge.values().stream().noneMatch(k -> k.containsKey(fato.id()));
+            boolean alguem = false;
+            for (ActorState n : world.npcs.values()) {
+                if (!n.present() || Rumores.SLEEPING.equals(n.activity) || story.knows(n.id, fato.id())) continue;
+                if (e.getValue().stream().noneMatch(d -> d != n && Rumores.together(d, n))) continue;
+                NpcDef def = content.npcs().get(n.id);
+                String versao = def == null || def.faction() == null || fato.interpretations() == null
+                        ? null : fato.interpretations().get(def.faction());
+                alguem |= story.learn(n.id, fato.id(), versao, "witnessed", "viu", null);
+            }
+            if (novo && alguem)
+                world.chronicle.add(new ChronicleEntry(world.clock.tick(), "aflicao", e.getKey(),
+                        "Gente adoecendo junto em " + content.locations().get(e.getKey()).name()));
         }
     }
 

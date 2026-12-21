@@ -105,6 +105,7 @@ public final class LeituraDeRegras {
             case Effect.Scene x -> "começa a cena \"" + x.id() + "\" em " + x.at();
             case Effect.Afflict x -> quem(x.owner(), db) + (x.qty() < 0 ? " melhora de \"" : " passa a carregar \"") + x.id()
                     + "\" (" + num(Math.abs(x.qty())) + ")";
+            case Effect.Sustain x -> quem(x.owner(), db) + " continua carregando ao menos " + num(x.qty()) + " de \"" + x.id() + "\"";
             case Effect.Heal x -> (x.target().equals("chosen") ? "o alvo" : quem(x.target(), db)) + " recupera " + num(x.amount()) + " de vida";
             case Effect.Practice x -> {
                 var p = db.practices().get(x.id());

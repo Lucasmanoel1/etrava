@@ -242,3 +242,15 @@
     - {speaker: firmino, text: "Crianças, sempre tem. É a parte do livro que eu leio menos. Era seu?"}
     - {speaker: estranho, text: "Disseram que morreu na estrada. Ninguém me mostrou onde."}
   facts: [estranho_procura_tecnico, oren_procura_filho]
+
+# ---------------------------------------------------------------- gente adoecendo junto (0.4, S2)
+- id: gente_sem_dormir
+  participants: [aldea, anselmo]
+  when: {all: [{time: {hourFrom: 15, hourTo: 18}}, {any: [{knows: {who: aldea, fact: gente_adoecendo_em_pedra_mansa}}, {knows: {who: anselmo, fact: gente_adoecendo_em_pedra_mansa}}]}]}
+  cooldownHours: 96
+  lines:
+    - {speaker: aldea, text: "Hoje, no poço, era só olho fundo."}
+    - {speaker: anselmo, text: "Eu durmo mal faz trinta anos. Ninguém me contou."}
+    - {speaker: aldea, text: "O senhor é velho. Eles, não."}
+    - {speaker: anselmo, text: "Então é cobrança. Só falta saber de quê."}
+  facts: ["gente_adoecendo_em_pedra_mansa:castigo"]
