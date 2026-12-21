@@ -193,4 +193,10 @@ public sealed interface SimEvent {
 
     /** Um aliado morreu (só em contexto letal). */
     record AllyDied(String npc) implements SimEvent {}
+
+    /** Uma aflição mudou de estágio (S1-05); {@code tag} nulo = acabou. Sem fato sobre a origem. */
+    record AfflictionChanged(String owner, String id, String tag, double qty) implements SimEvent {}
+
+    /** Um custo de prática caiu em alguém (S1-04); {@code from} é a prática. A vítima não sabe de quem veio. */
+    record CostLanded(String owner, String id, double qty, String from) implements SimEvent {}
 }

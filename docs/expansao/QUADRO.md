@@ -1,6 +1,6 @@
 # QUADRO — estado do plano e do trabalho
 
-Atualizado em 2026-12-20. **0.3.5 etiquetada** (D-198); **0.4 aberta** (`v0.4/PLANO.md`); **S0 na parada** (`v0.4/S0.md`, `ESPINHAS.md`, `S1.md`). **F6+F7 aprovados** (D-188). **F8 aberto** (2026-12-15, `v0.3/F8.md`); **F8 na parada de fim de versão** (0.3.0 pronta, falta o ok do diretor para a etiqueta). **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177), **aprovado** (D-178). **F3 aberto** (2026-11-28, `v0.3/F3.md`); **F3 na parada** (2026-11-28, D-179). Fase P concluída; R0 fechado (D-150, D-151).
+Atualizado em 2026-12-21. **0.3.5 etiquetada** (D-198); **0.4 aberta** (`v0.4/PLANO.md`); S0 feito; **S1 na parada** (D-199). **F6+F7 aprovados** (D-188). **F8 aberto** (2026-12-15, `v0.3/F8.md`); **F8 na parada de fim de versão** (0.3.0 pronta, falta o ok do diretor para a etiqueta). **R1 fechado** (D-153). **R2 fechado** (ET-09 aprovado, D-155). **R3 fechado** (D-156, aprovado D-157). **R4 fechado** (D-158, aprovado D-159). **R5 aberto** (2026-11-23, cartões em `v0.2/R5.md`); **R5 na parada** (2026-11-24), **aprovado** (D-163). **R6 aberto** (2026-11-24); **aprovado** (D-168). **R7 aberto** (2026-11-25, cartões em `v0.2/R7.md`); **R7 na parada** (2026-11-25), **aprovado** (D-170). **R8 aberto** (2026-11-25, cartões em `v0.2/R8.md`); **R8 na parada** (2026-11-26), **aprovado** (D-172): **0.2.0 fechada**. **0.3 aberta** (2026-11-26, `v0.3/PLANO.md`, a aprovar; D-173). **F1 na parada** (2026-11-27, D-175), **aprovado** (D-176). **F2 aberto** (2026-11-28, cartões em `v0.3/F2.md`); **F2 na parada** (2026-11-28, D-177), **aprovado** (D-178). **F3 aberto** (2026-11-28, `v0.3/F3.md`); **F3 na parada** (2026-11-28, D-179). Fase P concluída; R0 fechado (D-150, D-151).
 
 ## O que está escrito
 
@@ -259,3 +259,12 @@ Estados: `livre` · `em andamento` · `em conferência` · `feito` · `voltou`.
 | U2 | Menu, novo jogo, carregar, opções, pausa | feito | orquestrador | D-195; folha sem ferro aprovada; `fase-u/U2.md` |
 | U3 | HUD e combate | feito | orquestrador | D-194; `fase-u/U3.md` |
 | U4 | Demais telas, testes, 0.3.5 | feito, na parada | orquestrador | D-196; folha em todas as telas pelo tema; `fase-u/U4.md` |
+
+### Fase S — Sobrenatural (0.4, D-198)
+| Cartão | O quê | Estado | Agente | Nota |
+|---|---|---|---|---|
+| S0 | Conferência, espinhas, saves 9, cartões do S1 | feito | orquestrador | `v0.4/S0.md` |
+| S1-01 | Modelos e leitura | feito | orquestrador | habilidade `cura` não existia; corrigida no fecho |
+| S1-02 | Estado e save 10 | feito | orquestrador | |
+| S1-03 a S1-05 | Vocabulário, práticas, aflições | feito | orquestrador | D-199; `PraticasTest` |
+| S1-06 | Fecho | feito, na parada | orquestrador | VT-03 instável, já falhava na `v0.3.5` |

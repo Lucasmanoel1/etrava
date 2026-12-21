@@ -81,6 +81,7 @@ final class NarrativeValidator {
         for (DialogueDef d : db.dialogues().values()) v.dialogue(d);
         for (AmbientDef a : db.ambients().values()) v.ambient(a);
         v.deeds();
+        v.praticas();
         v.saidas();
         v.economy();
         v.combat();
@@ -101,6 +102,60 @@ final class NarrativeValidator {
                 if (x.effects() != null)
                     effects("areas/areas.yaml", "área '" + a.id() + "', saída '" + x.spot() + "'", x.effectList(),
                             "area:" + a.id());
+    }
+
+    private void aflicao(String file, String where, String id) {
+        if (!db.afflictions().containsKey(id)) errors.add(file + ": " + where + ": aflição inexistente '" + id + "'");
+    }
+
+    private void pratica(String file, String where, String id) {
+        if (!db.practices().containsKey(id)) errors.add(file + ": " + where + ": prática inexistente '" + id + "'");
+    }
+
+    /** Práticas e aflições (S1): tipos de custo, quem paga, itens, estágios e efeitos. */
+    private void praticas() {
+        for (etrava.sim.content.AfflictionDef a : db.afflictions().values()) {
+            String where = "aflição '" + a.id() + "'";
+            if (!etrava.sim.content.PracticeDef.KINDS.contains(a.from()))
+                errors.add("afflictions.yaml: " + where + ": tipo de custo inválido '" + a.from() + "'");
+            if (a.stageList().isEmpty()) errors.add("afflictions.yaml: " + where + " não tem estágios");
+            double antes = 0;
+            for (var s : a.stageList()) {
+                if (s.tag() == null || s.min() <= antes)
+                    errors.add("afflictions.yaml: " + where + ": estágio sem 'tag' ou com 'min' fora de ordem");
+                antes = s.min();
+            }
+        }
+        for (etrava.sim.content.PracticeDef p : db.practices().values()) {
+            String file = "practices.yaml", where = "prática '" + p.id() + "'";
+            if (!FactDef.LAYERS.contains(p.layer())) errors.add(file + ": " + where + ": camada inválida '" + p.layer() + "'");
+            if (p.hours() <= 0) errors.add(file + ": " + where + ": 'time' precisa ser maior que 0");
+            if (p.needs() != null) {
+                if (p.needs().item() != null) item(file, where, p.needs().item());
+                if (p.needs().skill() != null) skill(file, where, p.needs().skill().name());
+            }
+            var c = p.cost();
+            if (c != null) {
+                if (!etrava.sim.content.PracticeDef.BEARERS.contains(c.bearer()))
+                    errors.add(file + ": " + where + ": 'bearer' inválido '" + c.bearer() + "'");
+                if (c.amount() == null || c.amount() <= 0) errors.add(file + ": " + where + ": custo sem 'amount' maior que 0");
+                if (db.afflictions().values().stream().noneMatch(a -> a.from() != null && a.from().equals(c.kind())))
+                    errors.add(file + ": " + where + ": nenhuma aflição vem do custo '" + c.kind() + "'");
+                if ("redirected".equals(c.bearer()) && p.redirect() == null)
+                    errors.add(file + ": " + where + ": 'redirected' sem 'redirect'");
+            }
+            var r = p.redirect();
+            if (r != null) {
+                if (r.with() == null || r.with().item() == null) errors.add(file + ": " + where + ": 'redirect' sem objeto");
+                else item(file, where, r.with().item());
+                String to = r.to() == null ? "" : r.to();
+                boolean lugar = to.startsWith("location:") && db.locations().containsKey(to.substring(9));
+                if (!lugar && !to.equals("nearest") && !to.equals("chosen"))
+                    errors.add(file + ": " + where + ": destino de custo inválido '" + to + "'");
+                if (r.leakOrZero() < 0 || r.leakOrZero() > 1) errors.add(file + ": " + where + ": 'leak' vai de 0 a 1");
+            }
+            effects(file, where, p.effects(), "pratica:" + p.id());
+        }
     }
 
     private void deeds() {
@@ -420,6 +475,13 @@ final class NarrativeValidator {
                         errors.add(file + ": " + where + ": dia da semana inválido '" + d + "' (use "
                                 + String.join(", ", etrava.sim.content.ShiftDef.SEMANA) + ")");
             }
+            case Condition.Afflicted a -> {
+                if (!a.owner().equals("npc") && !a.owner().equals("player")) npc(file, where, a.owner());
+                if (a.id() != null) aflicao(file, where, a.id());
+                else if (db.afflictions().values().stream().flatMap(d -> d.stageList().stream()).noneMatch(s -> a.tag().equals(s.tag())))
+                    errors.add(file + ": " + where + ": nenhuma aflição tem o estágio '" + a.tag() + "'");
+            }
+            case Condition.KnowsPractice k -> pratica(file, where, k.id());
             case Condition.Here h -> {
                 if (db.area(h.area()) == null) errors.add(file + ": " + where + ": área inexistente '" + h.area() + "'");
             }
@@ -504,6 +566,19 @@ final class NarrativeValidator {
                         errors.add(file + ": " + where + ": scene: diálogo inexistente '" + sc.id() + "'");
                     if (db.area(sc.at()) == null)
                         errors.add(file + ": " + where + ": scene: área inexistente '" + sc.at() + "'");
+                }
+                case Effect.Afflict a -> {
+                    if (!a.owner().equals("npc") && !a.owner().equals("player")) npc(file, where, a.owner());
+                    aflicao(file, where, a.id());
+                }
+                case Effect.Practice p -> {
+                    pratica(file, where, p.id());
+                    if (!List.of("npc", "chosen", "player").contains(p.target())) npc(file, where, p.target());
+                }
+                case Effect.LearnPractice l -> pratica(file, where, l.id());
+                case Effect.Heal h -> {
+                    if (!List.of("npc", "chosen", "player").contains(h.target()))
+                        errors.add(file + ": " + where + ": heal: alvo inválido '" + h.target() + "' (use player, npc ou chosen)");
                 }
                 case Effect.IrPara ip -> {
                     if (!ip.npc().equals("npc")) npc(file, where, ip.npc());

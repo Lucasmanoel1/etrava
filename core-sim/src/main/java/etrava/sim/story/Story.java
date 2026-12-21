@@ -78,7 +78,15 @@ public final class Story {
         this.world = world;
         this.scheduler = scheduler;
         this.grupo = new etrava.sim.party.Grupo(content, world, this);
+        this.afflictions = new Afflictions(content, world, this);
+        this.practices = new Practices(content, world, this, afflictions);
     }
+
+    private final Afflictions afflictions;
+    private final Practices practices;
+
+    public Afflictions afflictions() { return afflictions; }
+    public Practices practices() { return practices; }
 
     /** Salário, saídas e comentários de quem anda com o jogador (R4-06); sem estado próprio. */
     private final etrava.sim.party.Grupo grupo;
@@ -105,6 +113,10 @@ public final class Story {
 
     void arcChanged() { agendaDirty = true; }
 
+    /** Gancho de {@link Afflictions}: o mundo mudou / a agenda precisa ser revista. */
+    void marcarMudou() { dirty = true; }
+    void agendaMudou() { agendaDirty = true; }
+
     // ---------------------------------------------------------------- condições
 
     /** @param npc o NPC da conversa atual (para "npc" em who/npc), ou null */
@@ -119,7 +131,9 @@ public final class Story {
             case Condition.VarDay v -> world.var(v.name()) >= world.clock.day() + v.offset();
             case Condition.Knows k -> knows(resolve(k.who(), npc), k.fact());
             case Condition.Opinion o -> {
-                int value = world.opinion(resolve(o.npc(), npc));
+                String quem = resolve(o.npc(), npc);
+                // S1-05: quem está mal atende pior; só pesa na conversa com ele, não nos arcos nem na opinião guardada
+                int value = world.opinion(quem) + (quem.equals(npc) ? afflictions.mood(npc) : 0);
                 yield (o.min() == null || value >= o.min()) && (o.max() == null || value <= o.max());
             }
             case Condition.Time t -> {
@@ -191,6 +205,8 @@ public final class Story {
             }
             case Condition.KnowsPlace k -> new etrava.sim.world.Lugares(content, world).conhecido(k.id());
             case Condition.Companion comp -> world.noGrupo(resolve(comp.npc(), npc));
+            case Condition.Afflicted a -> afflictions.afflicted(resolve(a.owner(), npc), a.tag(), a.id(), a.min());
+            case Condition.KnowsPractice k -> world.practices.contains(k.id());
         };
     }
 
@@ -267,7 +283,9 @@ public final class Story {
                             "npcSchedule: '{}' não tem o conjunto de agenda '{}'; efeito ignorado", alvo, ns.set());
                 } else {
                     String atual = world.npcScheduleSet.getOrDefault(alvo, def.initialScheduleSet());
-                    if (!atual.equals(ns.set())) {
+                    if (world.afflictionPrevSet.containsKey(alvo)) {
+                        world.afflictionPrevSet.put(alvo, ns.set()); // de cama: a agenda nova vale quando sarar (S1-05)
+                    } else if (!atual.equals(ns.set())) {
                         world.npcScheduleSet.put(alvo, ns.set());
                         agendaDirty = true;
                     }
@@ -289,6 +307,18 @@ public final class Story {
                     world.dialogue.extraTicks += Math.round(Math.max(0, x.segundos()) * GameClock.TICKS_PER_SECOND);
             }
             case Effect.Scene x -> abrirCena(x.id(), x.at(), events != null ? events : new ArrayList<>());
+            case Effect.Afflict a -> afflictions.add(resolve(a.owner(), npc), a.id(), a.qty(), events);
+            case Effect.Heal h -> {
+                String alvo = h.target();
+                boolean jogador = Afflictions.PLAYER.equals(alvo) || (npc == null && ("chosen".equals(alvo) || THIS_NPC.equals(alvo)));
+                if (jogador && combat != null) combat.heal(h.amount()); // NPC não tem vida na simulação: cura de NPC não tem o que mudar
+            }
+            case Effect.Practice p -> { // como o trabalho: começa quando a conversa fechar (gasta tempo)
+                String alvo = "chosen".equals(p.target()) ? THIS_NPC : p.target();
+                world.pendingPractice = p.id();
+                world.pendingPracticeTarget = THIS_NPC.equals(alvo) ? npc : alvo;
+            }
+            case Effect.LearnPractice l -> world.practices.add(l.id());
         }
     }
 

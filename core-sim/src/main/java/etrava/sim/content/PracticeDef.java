@@ -36,6 +36,9 @@ public record PracticeDef(String id, String name, String culture, String layer, 
 
     public record With(String item) {}
 
+    /** Os efeitos de {@code does}, lidos. */
+    public java.util.List<etrava.sim.rules.Effect> effects() { return etrava.sim.rules.Rules.effects(does); }
+
     public double hours() { return time == null ? 1.0 : time; }
     public String displayName() { return name != null ? name : id; }
 }

@@ -6,7 +6,7 @@ Camada: tudo V1 verificado ou V2 só indício (DD-43). Ninguém no jogo diz "tra
 
 | ID | Nome | Com quem | Precisa | Faz | Custo (bearer) | Camada |
 |---|---|---|---|---|---|---|
-| `fechar_corte` | Fechar um corte | Belmiro (paga) ou Odila (troca por ovos/ajuda) | `sal_medicinal` ×1, cura ≥ 10 | cura 40 em quem pede | sono 3 noites — `caster`; com nó: cai em quem estiver perto | V1 |
+| `fechar_corte` | Fechar um corte | Belmiro (paga) ou Odila (troca por ovos/ajuda) | `sal_medicinal` ×1, Ofício ≥ 10 (não há habilidade "cura", D-199) | cura 40 em quem pede | sono 3 noites — `caster`; com nó: cai em quem estiver perto | V1 |
 | `fazer_brotar` | Fazer brotar | Nalia, só se A1 terminou bem | semente + água, 1 h | planta cresce em 1 dia | calor 2 — `target` (a terra), volta como seca na horta ao lado | V1 |
 | `achar_perdido` | Achar o que se perdeu | andarilho de Orra (aparece dias 20–40 na estrada) | 1 noite parado | revela onde está um objeto ou pessoa perdida do mundo (fato `witnessed`) | lembrança 1 — `caster`, **o jogo escolhe qual** (some uma fala de um NPC querido do diário) | V1 |
 | `nao_queimar` | Não se queimar | só com o objeto do vendedor (nó de cobre) | `no_de_cobre` | imune a fogo/calor 1 h | calor 3 — sempre `redirected`: quem está perto | V1 (gancho 09) |

@@ -95,4 +95,13 @@ public sealed interface Condition {
 
     /** O NPC está no grupo do jogador (R4-02): {@code {companion: vessa}}. */
     record Companion(String npc) implements Condition {}
+
+    /**
+     * Alguém ("player" ou um NPC) carrega uma aflição (S1-03): ou a de id {@code id} com ao menos {@code min}
+     * (padrão: qualquer quantidade acima de 0), ou qualquer aflição que esteja no estágio {@code tag}.
+     */
+    record Afflicted(String owner, String tag, String id, Double min) implements Condition {}
+
+    /** O jogador conhece a prática (S1-03). */
+    record KnowsPractice(String id) implements Condition {}
 }

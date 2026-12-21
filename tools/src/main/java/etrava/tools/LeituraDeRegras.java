@@ -103,6 +103,17 @@ public final class LeituraDeRegras {
             case Effect.Olhar x -> quem(x.npc(), db) + " olha para \"" + x.alvo() + "\"";
             case Effect.Esperar x -> "a cena espera " + num(x.segundos()) + " s";
             case Effect.Scene x -> "começa a cena \"" + x.id() + "\" em " + x.at();
+            case Effect.Afflict x -> quem(x.owner(), db) + (x.qty() < 0 ? " melhora de \"" : " passa a carregar \"") + x.id()
+                    + "\" (" + num(Math.abs(x.qty())) + ")";
+            case Effect.Heal x -> (x.target().equals("chosen") ? "o alvo" : quem(x.target(), db)) + " recupera " + num(x.amount()) + " de vida";
+            case Effect.Practice x -> {
+                var p = db.practices().get(x.id());
+                yield "o jogador pratica \"" + (p != null ? p.displayName() : x.id()) + "\" ao fim da conversa";
+            }
+            case Effect.LearnPractice x -> {
+                var p = db.practices().get(x.id());
+                yield "o jogador aprende a prática \"" + (p != null ? p.displayName() : x.id()) + "\"";
+            }
             case Effect.Travel x -> {
                 var r = db.routes().get(x.route());
                 yield "o jogador viaja pela rota \"" + (r != null && r.name() != null ? r.name() : x.route()) + "\""
@@ -171,6 +182,12 @@ public final class LeituraDeRegras {
                     : "o jogador está na comarca \"" + x.comarca() + "\"";
             case Condition.KnowsPlace x -> "o jogador conhece " + lugar(x.id(), db);
             case Condition.Companion x -> quem(x.npc(), db) + " está no grupo do jogador";
+            case Condition.Afflicted x -> quem(x.owner(), db) + (x.tag() != null ? " está \"" + x.tag() + "\""
+                    : " carrega \"" + x.id() + "\"" + (x.min() != null ? " (" + num(x.min()) + " ou mais)" : ""));
+            case Condition.KnowsPractice x -> {
+                var p = db.practices().get(x.id());
+                yield "o jogador conhece a prática \"" + (p != null ? p.displayName() : x.id()) + "\"";
+            }
             case Condition.Caravan x -> "a caravana \"" + x.id() + "\""
                     + (x.phase() != null ? " está " + x.phase() : "")
                     + (x.at() != null ? " em " + lugar(x.at(), db) : "");

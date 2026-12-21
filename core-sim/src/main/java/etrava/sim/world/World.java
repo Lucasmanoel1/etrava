@@ -112,6 +112,8 @@ public final class World implements WorldView {
     public final Map<String, Double> desgaste = new TreeMap<>();
     /** Aflições (S1-02): dono ({@code player} ou id de NPC) → aflição → quantidade. Ordem estável; sem entradas zeradas. */
     public final Map<String, Map<String, Double>> afflictions = new TreeMap<>();
+    /** NPC → conjunto de agenda que ele tinha antes de uma aflição o pôr de cama (S1-05); some ao recuperar. */
+    public final Map<String, String> afflictionPrevSet = new TreeMap<>();
     /** Práticas que o jogador conhece (S1-02). Ordem estável. */
     public final Set<String> practices = new TreeSet<>();
     /** Trabalho → último dia em que foi feito (um por dia). */
@@ -129,6 +131,8 @@ public final class World implements WorldView {
     public String pendingContainer;
     /** Trabalho ou comércio pedido por um diálogo; começa quando a conversa acaba. Não vai para o save. */
     public String pendingJob, pendingTrade;
+    /** Prática pedida por uma conversa (S1-04): começa quando ela fechar. Alvo nulo = o próprio jogador. */
+    public String pendingPractice, pendingPracticeTarget;
     /** Comércio ou contêiner aberto; não vai para o save. */
     public TradeSession trade;
 

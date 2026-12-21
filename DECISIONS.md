@@ -1534,3 +1534,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** etiqueta `v0.3.5` criada (U5 aprovado por "continua"). Aberta a 0.4 — Sobrenatural (`docs/expansao/v0.4/PLANO.md`, marcos S0–S6, testes ST-01 a ST-11). DD-40 a DD-43 respondidas pelos padrões de `DECISOES-DO-DIRETOR.md` §4: cinco práticas sem combate, custo redirecionável, custos sono/calor/lembrança/vigor/anos, V2 só indício.
 - **Motivo:** decisões delegadas ao orquestrador; padrões já eram a recomendação.
 - **Alternativa descartada:** perguntar ao diretor cada DD; abrir o S0 sem plano escrito.
+
+## D-199 — S1: motor das práticas revisado e fechado
+- **Data:** 2026-12-21.
+- **Decisão:** (1) `fechar_corte` exige `oficio`, não `cura`: a habilidade `cura` não existe em `skills.yaml`. (2) `practice:` numa conversa começa quando ela fecha, como o trabalho, porque gasta horas. (3) Com o nó na mochila, o comando `Practice` pergunta se desvia (`redirect`); a prática `redirected` desvia sempre; pela conversa, desvia se houver nó. (4) O nó não se gasta; o material sim. Prática interrompida não faz, não cobra e não gasta material. (5) Sem ninguém para receber, o custo fica com quem fez; em `bystanders` ele é repartido. (6) Trocar a agenda de quem está de cama vale quando a pessoa sarar. (7) O humor da aflição pesa só na conversa com o afligido, nunca nos arcos nem na opinião guardada. (8) O `work` vale no pagamento do jogador; NPC não tem ganho simulado, só o fator consultável. (9) `no_de_cobre` e o conjunto `acamado` de Belmiro entram já, sem ninguém vender nem usar.
+- **Motivo:** o custo nunca some (ARQUITETURA §9.1) e a escolha de jogá-lo em alguém é do jogador (DD-41).
+- **Alternativa descartada:** habilidade nova `cura` (tela, origens e treino por uma prática só); executar a prática com a conversa aberta.

@@ -10,7 +10,7 @@
   name: Fechar um corte
   culture: terras_ferrugem
   layer: V1
-  needs: {item: sal_medicinal, qty: 1, skill: {name: cura, min: 10}}
+  needs: {item: sal_medicinal, qty: 1, skill: {name: oficio, min: 10}}
   time: 1
   does: [{heal: {target: chosen, amount: 40}}]
   cost: {kind: sono, amount: 3, bearer: caster}

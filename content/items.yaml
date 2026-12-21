@@ -103,6 +103,14 @@
   weight: 0.3
   value: 10
 
+- id: no_de_cobre
+  name: Nó de cobre
+  description: "Fio grosso torcido até não ter ponta. Pesa menos na mão do que devia."
+  category: mercadoria
+  tags: [cobre]
+  weight: 0.4
+  value: 25
+
 - id: farinha
   name: Saco de farinha
   description: "Do moinho. Pesa mais do que parece."

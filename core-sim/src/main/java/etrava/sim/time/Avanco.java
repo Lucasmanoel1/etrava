@@ -88,6 +88,7 @@ public final class Avanco {
         react(buffered, snap);
         if (target % world.clock.ticksPerDay() == 0) {
             apoio.chronicle("dia", "", "Dia " + world.clock.day());
+            story.afflictions().dia(buffered); // S1-05: aflições recuperam um pouco
             grupo.dia(); // R4-06: salário de quem anda com o jogador
             new etrava.sim.economy.Desgaste(content, world).dia(buffered); // F4-04: a roupa do corpo gasta
             new etrava.sim.economy.Turno(content, world, story).dia(buffered); // F4-02: falta ao turno, sem o jogador

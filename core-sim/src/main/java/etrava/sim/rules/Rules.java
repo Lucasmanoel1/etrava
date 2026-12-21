@@ -65,6 +65,8 @@ public final class Rules {
             case "knowsPlace" -> new Condition.KnowsPlace(v.isTextual() ? v.asText() : text(v, "id"));
             case "caravan" -> new Condition.Caravan(text(v, "id"), optional(v, "phase"), optional(v, "at"));
             case "companion" -> new Condition.Companion(v.isTextual() ? v.asText() : text(v, "npc"));
+            case "afflicted" -> afflicted(v);
+            case "knowsPractice" -> new Condition.KnowsPractice(v.isTextual() ? v.asText() : text(v, "id"));
             default -> throw new IllegalArgumentException("condição desconhecida: '" + key + "'");
         };
     }
@@ -76,6 +78,15 @@ public final class Rules {
         if ((id == null) == (comarca == null))
             throw new IllegalArgumentException("location precisa de 'id' ou de 'comarca' (só um): " + v);
         return new Condition.Location(id, comarca);
+    }
+
+    /** {@code {afflicted: {npc: belmiro, tag: exausto}}} ou {@code {afflicted: {who: player, id: insonia, min: 2}}}. */
+    private static Condition afflicted(JsonNode v) {
+        String quem = v.has("npc") ? text(v, "npc") : v.path("who").asText("npc");
+        String tag = optional(v, "tag"), id = optional(v, "id");
+        if ((tag == null) == (id == null))
+            throw new IllegalArgumentException("afflicted precisa de 'tag' ou de 'id' (só um): " + v);
+        return new Condition.Afflicted(quem, tag, id, number(v, "min"));
     }
 
     /** {@code {party: {add: vessa}}} ou {@code {party: {remove: vessa}}}: exatamente um dos dois. */
@@ -146,6 +157,11 @@ public final class Rules {
             case "olhar" -> new Effect.Olhar(text(v, "npc"), text(v, "alvo"));
             case "esperar" -> new Effect.Esperar(v.isNumber() ? v.asDouble() : v.path("segundos").asDouble());
             case "scene" -> new Effect.Scene(text(v, "id"), text(v, "at"));
+            case "afflict" -> new Effect.Afflict(v.path("npc").asText(v.path("who").asText("npc")), text(v, "id"),
+                    v.path("qty").asDouble(1));
+            case "heal" -> new Effect.Heal(v.path("target").asText("chosen"), v.path("amount").asDouble());
+            case "practice" -> new Effect.Practice(text(v, "id"), v.path("target").asText("npc"));
+            case "learnPractice" -> new Effect.LearnPractice(v.isTextual() ? v.asText() : text(v, "id"));
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
     }
@@ -191,6 +207,10 @@ public final class Rules {
             case Effect.Olhar x -> root.putObject("olhar").put("npc", x.npc()).put("alvo", x.alvo());
             case Effect.Esperar x -> root.putObject("esperar").put("segundos", x.segundos());
             case Effect.Scene x -> root.putObject("scene").put("id", x.id()).put("at", x.at());
+            case Effect.Afflict a -> root.putObject("afflict").put("npc", a.owner()).put("id", a.id()).put("qty", a.qty());
+            case Effect.Heal h -> root.putObject("heal").put("target", h.target()).put("amount", h.amount());
+            case Effect.Practice p -> root.putObject("practice").put("id", p.id()).put("target", p.target());
+            case Effect.LearnPractice l -> root.putObject("learnPractice").put("id", l.id());
             case Effect.Travel tr -> {
                 ObjectNode n = root.putObject("travel").put("route", tr.route());
                 if (tr.to() != null) n.put("to", tr.to());

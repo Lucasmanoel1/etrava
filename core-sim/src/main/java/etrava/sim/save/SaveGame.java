@@ -447,6 +447,10 @@ public final class SaveGame {
                 mapa.forEach(o::put);
             });
         }
+        if (!w.afflictionPrevSet.isEmpty()) {
+            ObjectNode ps = life.putObject("afflictionPrevSet");
+            w.afflictionPrevSet.forEach(ps::put);
+        }
         if (!w.practices.isEmpty()) {
             ArrayNode pr = life.putArray("practices");
             w.practices.forEach(pr::add);
@@ -661,6 +665,7 @@ public final class SaveGame {
             e.getValue().properties().forEach(a -> m.put(a.getKey(), a.getValue().asDouble()));
             w.afflictions.put(e.getKey(), m);
         });
+        life.path("afflictionPrevSet").properties().forEach(e -> w.afflictionPrevSet.put(e.getKey(), e.getValue().asText()));
         life.path("practices").forEach(n -> w.practices.add(n.asText()));
         JsonNode combat = root.path("combat");
         // -1 (save migrado da versão 4) = cheio; a Simulation ajusta ao máximo verdadeiro ao carregar

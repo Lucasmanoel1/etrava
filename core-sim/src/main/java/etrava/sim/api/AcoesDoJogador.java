@@ -56,7 +56,7 @@ final class AcoesDoJogador {
             if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
         }
         boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
-                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.Craft || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.Craft || c instanceof Command.Practice || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
         if (cenaAberta && (needsPeace || c instanceof Command.Travel)) return false; // durante a cena, nada de espera, trabalho ou comércio
         if (needsPeace && combat.inCombat()) {
             events.add(new SimEvent.Refused("combate.agora_nao"));
@@ -178,6 +178,7 @@ final class AcoesDoJogador {
             case Command.Work w -> world.pendingJob = w.jobId();
             case Command.Repair r -> { return repair(r.itemId(), events); }
             case Command.Craft k -> { return craft(k.recipeId(), events); }
+            case Command.Practice p -> { return practice(p.practiceId(), p.target(), p.redirect(), events); }
             case Command.OpenTrade o -> economy.openTrade(o.merchantId(), events);
             case Command.Buy b -> economy.buy(b.itemId());
             case Command.Sell s -> economy.sell(s.itemId());
@@ -238,6 +239,12 @@ final class AcoesDoJogador {
             world.pendingTrade = null;
             if (world.trade == null) economy.openTrade(id, events);
         }
+        if (world.pendingPractice != null) {
+            String id = world.pendingPractice, alvo = world.pendingPracticeTarget;
+            world.pendingPractice = world.pendingPracticeTarget = null;
+            // vinda de uma conversa, usa o nó se o jogador o tiver
+            if (world.trade == null && practice(id, alvo, true, events)) return true;
+        }
         if (world.pendingJob == null) return false;
         String id = world.pendingJob;
         world.pendingJob = null;
@@ -269,6 +276,29 @@ final class AcoesDoJogador {
         events.add(economy.finishJob(job, worked, hungry, interrupted, events));
         economy.desgaste().trabalho(worked, events); // F4-04: a ferramenta na mão gasta por hora
         motor.react(events, false);
+        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+        return true;
+    }
+
+    /**
+     * Prática (S1-04): exige, gasta as horas, faz e cobra o custo de alguém. Interrompida no meio, nada
+     * acontece: nem efeito, nem custo, nem material gasto. Devolve true se o tempo saltou.
+     */
+    private boolean practice(String id, String target, boolean redirect, List<SimEvent> events) {
+        String recusa = combat.inCombat() ? "combate.agora_nao" : story.practices().recusa(id, target, economy);
+        if (recusa != null) {
+            events.add(new SimEvent.Refused(recusa));
+            return false;
+        }
+        motor.stopPlayer();
+        etrava.sim.content.PracticeDef p = content.practices().get(id);
+        long from = world.clock.tick();
+        boolean interrupted = motor.skipTime(Math.round(p.hours() * world.clock.ticksPerHour()), true);
+        if (!interrupted) {
+            story.practices().concluir(id, target, redirect, economy, events);
+            motor.chronicle("pratica", id, "Praticou: " + p.displayName());
+            motor.react(events, false);
+        }
         events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
         return true;
     }

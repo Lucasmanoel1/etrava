@@ -42,6 +42,7 @@ public final class ComandosDeConsole {
                         + "encontro ID | puxar [M] | saude N | folego N | usar golpe_pesado|empurrao | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
+                        + "praticar ID [NPC|player] [no] | aflicao NPC|player ID N (0.4)\n"
                         + "aviso TEXTO | balao ID TEXTO | pele [ferrugem|caldris|nenhuma] (U1) | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
                         + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
@@ -285,6 +286,23 @@ public final class ComandosDeConsole {
                 }
                 ctx.sim.applyNow(List.of(new Effect.Scene(p[1], v.areaId())));
                 return "cena " + p[1] + (ctx.sim.view().dialogue() != null ? " aberta" : " rodou sem a tela");
+            }
+            case "praticar": { // S1-06: ensina (se preciso) e pratica; "no" joga o custo em outro
+                if (p.length < 2 || !ctx.content.practices().containsKey(p[1]))
+                    return "use: praticar ID [NPC|player] [no] (" + String.join(", ", ctx.content.practices().keySet()) + ")";
+                fecharTudo();
+                ctx.sim.stateWorld().practices.add(p[1]);
+                ctx.sim.submit(new Command.Practice(p[1], p.length > 2 ? p[2] : null, p.length > 3 && p[3].equals("no")));
+                return "praticando " + p[1];
+            }
+            case "aflicao": { // S1-06: soma N (pode ser negativo) à aflição de alguém
+                if (p.length < 4 || !ctx.content.afflictions().containsKey(p[2])
+                        || !(p[1].equals("player") || ctx.sim.stateWorld().npcs.containsKey(p[1])))
+                    return "use: aflicao NPC|player ID N (" + String.join(", ", ctx.content.afflictions().keySet()) + ")";
+                ctx.sim.applyNow(List.of(new Effect.Afflict(p[1], p[2], num(p, 3))));
+                double q = ctx.sim.stateWorld().afflictions.getOrDefault(p[1], java.util.Map.of()).getOrDefault(p[2], 0.0);
+                var estagio = ctx.content.afflictions().get(p[2]).stageFor(q);
+                return p[1] + ": " + p[2] + " " + q + (estagio != null ? " (" + estagio.tag() + ")" : "");
             }
             case "gastar": { // F4-08: põe o desgaste do item em N (0 a 100)
                 var def = p.length < 3 ? null : ctx.content.items().get(p[1]);

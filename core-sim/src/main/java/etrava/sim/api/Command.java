@@ -119,6 +119,14 @@ public sealed interface Command {
     /** Fazer uma peça de content/recipes.yaml na bancada (F4-05). */
     record Craft(String recipeId) implements Command {}
 
+    /**
+     * Fazer uma prática conhecida (S1-04).
+     *
+     * @param target     NPC em quem se pratica; nulo ou {@code player} = o próprio jogador
+     * @param redirect   com o objeto de transferência na mochila, joga o custo em outra pessoa
+     */
+    record Practice(String practiceId, String target, boolean redirect) implements Command {}
+
     /** Depuração: teletransporta o jogador. */
     record Teleport(double x, double y) implements Command {}
 

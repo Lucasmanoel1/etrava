@@ -97,4 +97,16 @@ public sealed interface Effect {
      * sem ele (só efeitos e crônica, sem tela).
      */
     record Scene(String id, String at) implements Effect {}
+
+    /** Soma {@code qty} à aflição de alguém ("player", um NPC ou "npc"); a quantidade nunca fica abaixo de 0 (S1-03). */
+    record Afflict(String owner, String id, double qty) implements Effect {}
+
+    /** Cura vida (S1-03). {@code target}: "player", "npc"/"chosen" (o NPC da conversa ou o alvo da prática). */
+    record Heal(String target, double amount) implements Effect {}
+
+    /** O jogador pratica uma prática inteira, com custo (S1-03); {@code target} = alvo ("npc", um NPC ou "player"). */
+    record Practice(String id, String target) implements Effect {}
+
+    /** O jogador passa a conhecer uma prática (S1-03). */
+    record LearnPractice(String id) implements Effect {}
 }
