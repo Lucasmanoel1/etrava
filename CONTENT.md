@@ -109,6 +109,31 @@ Com `text`, o nó só é mostrado se nenhum desvio valer.
     text: "Nada que valha a viagem."
 ```
 
+## Aberturas de conversa — `content/openings/<npc>.yaml`
+
+A primeira fala de cada contato. A fala do nó de início aparece inteira na primeira vez; quando o jogador volta e
+cairia no mesmo nó, sai uma abertura no lugar dela, com as mesmas escolhas e os mesmos efeitos. Nenhuma abertura
+volta antes de saírem todas as que valem (o save guarda o que já foi dito).
+
+```yaml
+npc: taberneira
+# passing: true                  # quem só passa pela história: 8 por ato em vez de 20, e pode ter um ato só
+act1:                            # Capítulo I: pelo menos 20 sem condição
+  - "Cebola. Não é choro, é cebola."
+act2:                            # Capítulo II em diante: pelo menos 20 sem condição
+  - "Inventei um ensopado novo. É o velho com nome."
+any:                             # dos dois atos; as do momento têm metade da chance de sair primeiro
+  - {when: {weather: chuva}, text: "Chove, e de repente todo mundo gosta da minha sopa."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Abre a janela. Só um dedo."}
+```
+
+- `only: true`: enquanto a condição passa, só valem as falas marcadas assim (gente de cama).
+- `weather`: `sol`, `nublado`, `chuva` na Ferrugem; `fumaca`, `nublado`, `chuva_fina` em Caldris.
+- `keep: true` num nó de início do diálogo: ele repete sempre o próprio texto (informação de que o jogador precisa).
+- A abertura não ensina fato nem conta novidade de arco: é conversa de todo dia. As escolhas que já existem têm de
+  continuar fazendo sentido depois dela.
+- O validador recusa frase igual a outra (mesmo de outro personagem), mais de 3 frases e quantidade abaixo do mínimo.
+
 ## Conversas ambientes — `content/ambient/*.yaml`
 
 NPCs falando entre si, sem pausar o jogo. Só tocam com os participantes juntos e o jogador a até 9 m.

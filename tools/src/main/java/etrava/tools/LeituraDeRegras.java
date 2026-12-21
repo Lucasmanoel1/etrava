@@ -148,6 +148,7 @@ public final class LeituraDeRegras {
             case Condition.Opinion x -> "a opinião " + de(x.npc(), db) + " sobre o jogador "
                     + faixa(x.min() == null ? null : (double) x.min(), x.max() == null ? null : (double) x.max());
             case Condition.Time x -> tempo(x);
+            case Condition.Weather x -> "o tempo é " + String.join(" ou ", x.kinds());
             case Condition.Weekday x -> "é " + String.join(" ou ", x.days());
             case Condition.NpcIn x -> quem(x.npc(), db) + " está em " + area(x.area(), db);
             case Condition.NpcStatus x -> quem(x.npc(), db) + " " + situacao(x.status(), false);

@@ -37,6 +37,9 @@ public sealed interface Condition {
     /** Dia e hora do jogo; a faixa de horas pode atravessar a meia-noite. */
     record Time(Integer dayMin, Integer dayMax, Double hourFrom, Double hourTo) implements Condition {}
 
+    /** O tempo de hoje na região do jogador é um destes (chaves de {@code weather} em world/regions.yaml). */
+    record Weather(List<String> kinds) implements Condition {}
+
     /** Hoje é um destes dias da semana ({@code seg ter qua qui sex sab dom}; o dia 1 é segunda), F6-01. */
     record Weekday(List<String> days) implements Condition {}
 

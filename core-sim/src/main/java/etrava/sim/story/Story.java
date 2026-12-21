@@ -82,10 +82,12 @@ public final class Story {
         this.grupo = new etrava.sim.party.Grupo(content, world, this);
         this.afflictions = new Afflictions(content, world, this);
         this.practices = new Practices(content, world, this, afflictions);
+        this.aberturas = new Aberturas(content, world, this);
     }
 
     private final Afflictions afflictions;
     private final Practices practices;
+    private final Aberturas aberturas;
 
     public Afflictions afflictions() { return afflictions; }
     public Practices practices() { return practices; }
@@ -148,6 +150,11 @@ public final class Story {
                             : hour >= t.hourFrom() || hour < t.hourTo();
                 }
                 yield dayOk && hourOk;
+            }
+            case Condition.Weather w -> {
+                String hoje = etrava.sim.world.Clima.tempo(
+                        etrava.sim.world.Clima.regiaoDaArea(content, world.areaId), world.seed, world.clock.day());
+                yield hoje != null && w.kinds().contains(hoje);
             }
             case Condition.Weekday w -> w.days().contains(etrava.sim.content.ShiftDef.nomeDoDia(world.clock.day()));
             case Condition.NpcIn n -> {
@@ -542,6 +549,7 @@ public final class Story {
         world.dialogue = session;
         world.flags.put(MET + npcId, true); // aba Pessoas do caderno
         events.add(new SimEvent.DialogueOpened(npcId));
+        session.abrindo = true;
         for (DialogueDef.Start s : dialogue.start()) {
             if (test(s.when(), npcId)) {
                 enter(session, dialogue, s.target(), events);
@@ -598,6 +606,15 @@ public final class Story {
             }
             text = (text.isBlank() ? "" : text + " ") + content.facts().get(news.fact()).text(news.version());
             learn(PLAYER, news.fact(), news.version(), "claim", "npc:" + session.npcId, events);
+        }
+        if (session.abrindo && node.gossip() == null && node.speaker() == null && !node.keep()
+                && dialogue.start().stream().anyMatch(s -> s.target().equals(nodeId))
+                && aberturas.jaOuviu(session.npcId, nodeId)) { // já ouviu esta: mesma conversa, outra primeira fala
+            String abertura = aberturas.proxima(session.npcId);
+            if (abertura != null) {
+                text = abertura;
+                session.abrindo = false;
+            }
         }
         session.nodeId = nodeId;
         String speaker = node.speaker() != null ? node.speaker() : session.npcId;
@@ -764,6 +781,7 @@ public final class Story {
         DialogueDef.Node node = s == null ? null : currentNode();
         if (node == null || index < 0 || index >= s.choiceIndex.size()) return;
         DialogueDef.Choice choice = node.choices().get(s.choiceIndex.get(index));
+        s.abrindo = false;
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), choice.text()));
         applyAll(choice.effects(), s.npcId, "npc:" + s.npcId, events);
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)

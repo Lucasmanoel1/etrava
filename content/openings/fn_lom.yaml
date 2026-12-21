@@ -1,0 +1,56 @@
+# Hedda Lom. Voz: seca, de quem faz conta; o prédio é o assunto e o inimigo. Sempre sentada à porta do cortiço.
+npc: fn_lom
+act1:
+  - "Dezoito quartos, dezessete lampiões. Adivinhe quem vai ler no escuro."
+  - "Se o degrau do meio ranger, pise no canto. Se quebrar, eu sei o preço."
+  - "Esta cadeira é minha, esta porta é minha. A fuligem no seu casaco é da Companhia."
+  - "Perdi uma chave. Tenho quarenta e duas e sinto falta justo dela."
+  - "O do segundo andar canta enquanto lava a roupa. A roupa sai limpa, a música não."
+  - "Subiram com um armário às cinco da manhã. Desceram com ele às seis. Não coube, como eu disse."
+  - "Carvão eu conto por pedaço. Gente também, depois das dez."
+  - "O telhado pediu mais duas telhas. Pede sempre em dia de pagamento."
+  - "Alguém anda deixando bota na escada. Vou começar a cobrar o quarto das botas."
+  - "Este xale tem mais anos que o prédio. E menos goteira."
+  - "Me ofereceram um relógio parado para pagar a semana. Acerta duas vezes por dia, mais que o dono."
+  - "Rato eu tolero um por andar. No terceiro são dois."
+  - "Quem limpa a escada sou eu. Quem suja, estou descobrindo."
+  - "Fiz sopa de repolho. O corredor inteiro já sabe."
+  - "Ou o apito adiantou hoje, ou fui eu que atrasei. Aposto no apito."
+  - "Tem inquilino que me dá bom-dia seis dias. No sétimo, sai pelos fundos."
+  - "Pus um capacho novo na entrada. Dou três dias."
+  - "Minha mãe dizia que porta aberta chama visita. Chama é poeira."
+  - "A parede do quatro e a do cinco são a mesma. Os dois reclamam do mesmo ronco."
+  - "Não se encoste no corrimão. Ele está de pé por hábito."
+act2:
+  - "Achei a chave que faltava. Estava na fechadura, do lado de dentro."
+  - "Levaram o capacho. Durou quatro dias. Eu tinha dado três."
+  - "Chegou família nova no seis. Disseram que eram quatro, contei sete pares de sapato."
+  - "O sabão subiu e a roupa continua suja. Alguém está ganhando com isso."
+  - "Troquei a corda do varal. A velha segurava por educação."
+  - "Meus dedos incham quando o ar pesa. Aí as chaves pesam junto."
+  - "Um rapaz me chamou de tia. Não tenho sobrinho que me deva."
+  - "Consertei a janela da escada com papelão. De longe é vidro."
+  - "Hoje a caixa fechou certa. Contei de novo, por desconfiança."
+  - "O do segundo andar parou de cantar. Agora assobia. Eu preferia antes."
+  - "Tem gente fritando peixe com a porta fechada. Como se cheiro usasse porta."
+  - "Guarda-chuva esquecido eu guardo por um mês. Depois é meu. Tenho onze."
+  - "Veio um homem me vender tranca. Vendi duas para ele."
+  - "Pus um aviso na entrada: limpe os pés. Limparam os pés no aviso."
+  - "O terceiro andar brigou por causa de uma panela. A panela fica comigo até se acertarem."
+  - "Eu fecho os olhos, mas não durmo. É assim que se descobre quem volta tarde."
+  - "Um tijolo desceu do beiral sozinho. Pedi satisfação ao prédio, ele não deu."
+  - "Faz dez anos que eu digo que vendo isto aqui. Faz dez anos que ninguém pergunta o preço."
+  - "Comprei tinta para o corredor. Cinza, que é a cor que ele ia ficar."
+  - "Quem arrasta cadeira depois das onze acorda o prédio. Quem acorda o prédio fala comigo."
+any:
+  - {when: {weather: chuva_fina}, text: "Essa chuva não molha, suja. Passe pela beirada."}
+  - {when: {weather: chuva_fina}, text: "Três baldes no último andar, e já me perguntaram se balde paga aluguel."}
+  - {when: {weather: fumaca}, text: "A fumaça desceu hoje. Quem lavou lençol, lavou à toa."}
+  - {when: {weather: fumaca}, text: "Não dá para ver o outro lado do canal. Não se perde muito."}
+  - {when: {time: {hourFrom: 8, hourTo: 9.5}}, text: "Cedo para conversa e tarde para desculpa. O que foi?"}
+  - {when: {time: {hourFrom: 18.5, hourTo: 20}}, text: "Já vou recolher a cadeira. Diga de pé."}
+  - {when: {opinion: {npc: npc, min: 20}}, text: "Você paga e não bate porta. Se eu fosse de elogio, era esse."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou contando. Quando eu terminar, conto de novo."}
+  - {when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}, text: "Com a ponte fechada, sobra gente na minha calçada. Calçada eu ainda não alugo."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Ouvi você andar a noite inteira. Assoalho também gasta."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, fique no quarto. Se for o calor da caldeira, fique também."}

@@ -1,0 +1,78 @@
+# Nalia. Voz: pouca palavra, repara em bicho e em coisa pequena, lógica própria. As falas comuns não citam a
+# árvore: ela pode estar viva, morta ou cortada. O que depende do arco A1 fica em `any`, com condição.
+npc: nalia
+act1:
+  - "Tem farinha no meu cabelo? O Pipo diz que eu já nasci velha."
+  - "Contei as galinhas e deu uma a mais. Não vou reclamar."
+  - "O moinho faz outro barulho quando o vento vem de lá. Escuta."
+  - "Achei uma pedra com um furo no meio. Dá para ver a vila inteira, pequena."
+  - "O pai conversa com a mó. Ela responde menos que eu."
+  - "Estou com a mão fria. É da água do poço."
+  - "Uma joaninha subiu por um braço e desceu pelo outro. Nem pediu licença."
+  - "Hoje não deixei o pão queimar. Só um lado."
+  - "Tem um cachorro na praça que só late para quem usa chapéu."
+  - "Se eu fico parada, os pardais chegam perto. Você chegou e eles foram."
+  - "Rasguei a barra da saia na cerca. Ninguém viu ainda. Agora você viu."
+  - "O Pipo quer me vender um besouro. Já baixou o preço duas vezes."
+  - "Vi uma formiga com um grão maior que ela. Fiquei até ela chegar."
+  - "Minha mãe punha nome nas galinhas. Eu parei, depois da terceira sopa."
+  - "Escrevi meu nome na farinha. O pai passou a vassoura."
+  - "Sabe assobiar com folha de capim? Eu quase sei."
+  - "O saco diz vinte. Eu peso e dá dezenove. Não conto para o pai, ele já sabe."
+  - "A teia da janela está inteira. Faz três dias que eu abro a outra."
+  - "Perdi um botão. Se achar, é azul."
+  - "Gosto de quando ninguém fala. Mas pode falar."
+act2:
+  - "O Pipo perdeu um dente e quis plantar. Está regando."
+  - "Aprendi a dar nó de saco. O pai desfaz, faz de novo e diz que estava bom."
+  - "Passou uma carroça com a roda cantando. Fiquei com a música na cabeça."
+  - "Achei o meu botão azul. Estava no bolso."
+  - "A galinha ruiva anda dormindo fora do poleiro. Não sei com quem ela brigou."
+  - "Acho que eu cresci. A manga ficou curta sozinha."
+  - "Hoje eu moí sem ajuda. Saiu grosso, mas saiu."
+  - "Conto os passos do moinho até o poço. Nunca dá o mesmo número."
+  - "Um moço me chamou de senhora. Olhei para trás, para ver quem era."
+  - "O pai cantou ontem. Mal. Não falei nada, para ele não parar."
+  - "Guardei umas sementes num pano e esqueci do quê. Vou saber quando nascer."
+  - "O sapo da bica voltou. Ou é outro, com a mesma cara."
+  - "Uma mulher da estrada me deu uma fita. Não sei amarrar, então ela mora no bolso."
+  - "Você já foi longe? Eu já fui até a curva."
+  - "Fiz uma boneca de palha para o Pipo. Ele disse que é um soldado."
+  - "Limpei a farinha da janela e ela voltou. Farinha gosta de janela."
+  - "Estou com cheiro de pão ou de fumaça? Eu não sinto mais."
+  - "A Celi escolhe maçã pelo som. Bate com o dedo e escuta."
+  - "Vi a lua de dia. Ninguém mais quis olhar."
+  - "Achei um fio branco no meu cabelo. Era linha mesmo."
+any:
+  # ---- o arco A1
+  - {when: {arc: {id: a1_nalia, stage: restauracao}}, text: "Nasceram mais duas folhas. Uma é torta, gosto mais dela."}
+  - {when: {arc: {id: a1_nalia, stage: restauracao}}, text: "Vem devagar. Tem um passarinho escolhendo galho."}
+  - {when: {arc: {id: a1_nalia, stage: [insonia, vozes]}}, text: "Que horas são? Perdi a conta em algum lugar."}
+  - {when: {arc: {id: a1_nalia, stage: [insonia, vozes]}}, text: "Pus sal no lugar do açúcar. O pai comeu tudo e não falou nada."}
+  - {when: {arc: {id: a1_nalia, stage: [vozes, impasse]}}, text: "Espera. Pronto, parou."}
+  - {when: {arc: {id: a1_nalia, stage: [vozes, impasse]}}, text: "Fala mais baixo. Não é por mim."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, text: "Todo mundo para de falar quando eu chego. Então era de mim."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, text: "Vieram olhar para ela de longe. Ninguém chega perto, mas todo mundo tem opinião."}
+  - {when: {arc: {id: a1_nalia, stage: custo_dividido}}, text: "Perguntei na praça quem dormiu mal. Três fingiram que não ouviram."}
+  - {when: {arc: {id: a1_nalia, stage: custo_dividido}}, text: "Acordei com o galo. Fazia tempo que ele chegava depois de mim."}
+  - {when: {arc: {id: a1_nalia, stage: estabilizada}}, text: "Ela perdeu uma folha só, esta semana. Eu anoto."}
+  - {when: {arc: {id: a1_nalia, stage: [arvore_morre, pai_corta_arvore]}}, text: "O quintal ficou claro demais."}
+  - {when: {arc: {id: a1_nalia, stage: [arvore_morre, pai_corta_arvore]}}, text: "Fui sentar na sombra, por costume. Depois lembrei."}
+  # ---- de cama: enquanto durar, só estas
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Abre a janela. Só um dedo."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Ouvi você chegar. Pisa mais leve que os outros."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "O teto tem catorze tábuas. Uma é mais nova."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "O pai trouxe sopa. Ele diz que eu tomei."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Estou acordada. Acho."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Pergunta para o Pipo se o besouro dele ainda está vivo."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Que dia é? Não, não fala. Deixa eu adivinhar."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Puxa a cadeira, se quiser. Ela só range de um lado."}
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Gosto do telhado quando chove. Parece que tem gente trabalhando para nós."}
+  - {when: {weather: chuva}, text: "Entrou água por um buraco do tamanho de um dedo. O pai pôs o dedo."}
+  - {when: {all: [{weather: sol}, {time: {hourFrom: 19, hourTo: 5}}]}, text: "Olha quanta estrela. O pai diz que é desperdício."}
+  - {when: {opinion: {npc: npc, min: 20}}, text: "Guardei uma coisa para te mostrar. Era uma lagarta. Já foi embora."}
+  - {when: {opinion: {npc: npc, min: 20}}, text: "Eu disse para o pai que você vinha hoje. Só errei a hora."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "O pai está ali. Se quiser, fala com ele."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também não dormiu. Dá para ver aqui, debaixo do olho."}
+  - {when: {flag: esteve_fora}, text: "Você trouxe poeira de outro lugar. É mais vermelha."}

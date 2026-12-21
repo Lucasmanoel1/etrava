@@ -1,0 +1,61 @@
+# Marta. Voz: provocação, conta de quem deve a quem, humor seco. Ela também varre a porta e vai ao poço:
+# nada aqui obriga a cena a ser no balcão.
+npc: taberneira
+act1:
+  - "Se veio pelo calor, o fogo é de graça. A cadeira perto dele, não."
+  - "Quebraram outra caneca ontem. Ninguém viu, todo mundo ouviu."
+  - "Limpa o pé. Barro da estrada eu já tenho bastante."
+  - "Dormi mal, acordei cedo e o pão solou. Fala baixo."
+  - "O Bento deve três sopas e um pedido de desculpa. A sopa eu perdoo primeiro."
+  - "Sumiu uma colher de pau. Se estiver no seu bolso, eu não pergunto, só estendo a mão."
+  - "Tem um gato novo no telhado. Come mais que freguês e paga igual."
+  - "Você tem cara de quem vai pedir pouco e ficar muito."
+  - "Cebola. Não é choro, é cebola."
+  - "Minhas costas dizem que vai mudar o tempo. Elas erram, mas avisam."
+  - "Contei as moedas da semana duas vezes. Deu pouco nas duas."
+  - "O banco do meio está manco. Se for sentar, senta no da ponta."
+  - "Quem foi que ensinou o Pipo a assobiar? Quero o nome."
+  - "Lavei o avental hoje. Dura até o primeiro prato."
+  - "Um velho disse que a minha sopa lembrava a da mãe dele. Não sei se foi elogio, ele deixou metade."
+  - "Hoje já me pediram fiado, conselho e silêncio. Só tenho o último, e está acabando."
+  - "Entrou um marimbondo na cozinha. Quem matar ganha caneca cheia, quem gritar paga."
+  - "Aprendi a fazer conta com devedor. Nunca mais errei."
+  - "Trouxeram lenha molhada. A fumaça é o tempero do dia."
+  - "Procuro uma tampa que sirva na panela grande. Faz onze anos."
+act2:
+  - "Quem vem da estrada chega com sede e com queixa. A sede eu resolvo."
+  - "Mudei o balcão um palmo para a esquerda. Três pessoas já bateram o quadril."
+  - "Estou fazendo render. Não pergunte o quê."
+  - "Achei a colher de pau que tinha sumido. Estava dentro da panela."
+  - "O gato do telhado teve cria. Era gata."
+  - "Já tem freguês que senta, pergunta o preço e levanta. Perguntar eu ainda não cobro."
+  - "Meu joelho estala quando eu subo da adega. Os ratos já sabem que sou eu."
+  - "Inventei um ensopado novo. É o velho com nome."
+  - "Uma mulher pediu chá. Fui procurar o bule e achei três contas velhas. Cobrei as três."
+  - "Se o assunto for comprido, ajuda a secar caneca."
+  - "Anda todo mundo contando moeda em voz baixa. Eu ouço igual."
+  - "Remendei a cortina com pano de saco. Agora a janela diz farinha."
+  - "Sonhei que o balcão andava. Acordei cansada de correr atrás."
+  - "Tem um freguês que só fala do cavalo. O cavalo deve ter mais assunto."
+  - "Hoje eu acordei de bom humor. Já passou."
+  - "Apostei em quem ia pedir desculpa primeiro. Perdi, fui eu, por engano."
+  - "O vinagre deste mês saiu melhor que o vinho. Não conta para quem bebe vinho."
+  - "Passei a manhã raspando vela de castiçal. É isso que chamam de descanso."
+  - "Consertaram a mesa do fundo com prego torto. Combina com a mesa."
+  - "Quer um conselho? Nunca case com quem promete lavar a panela depois."
+any:
+  - {when: {weather: chuva}, text: "Chove, e de repente todo mundo gosta da minha sopa."}
+  - {when: {weather: chuva}, text: "A goteira mudou de lugar. Eu mudei o balde."}
+  - {when: {weather: chuva}, text: "Com essa chuva, até quem me deve aparece."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "O que está no chão é de ontem, e ontem ainda não me pagou."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Já varri aí. Se cair migalha, é com você."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Última caneca. Eu digo isso toda noite, mas hoje é com sono."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Daqui a pouco apago o lampião, e quem ficar bebe no escuro."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a ponta do pão para você. Não espalha, que eu tenho fama."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu atendo sem suspirar. Repara, que é raro."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah. É você."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala logo, que eu tenho caneca para lavar."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Se eu cochilar em pé, me chama. Com respeito."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de pão de anteontem. Dormiu?"}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Dá para sentir o seu calor daqui. Fica longe do pão."}
+  - {when: {flag: esteve_fora}, text: "Estrada dá fome. Isso não é carinho, é comércio."}

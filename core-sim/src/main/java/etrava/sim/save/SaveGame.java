@@ -456,6 +456,11 @@ public final class SaveGame {
             w.practices.forEach(pr::add);
         }
 
+        if (!w.falasDitas.isEmpty()) { // aberturas: só depois da primeira conversa
+            ObjectNode falas = life.putObject("falasDitas");
+            w.falasDitas.forEach((npc, ditas) -> ditas.forEach(falas.putArray(npc)::add));
+        }
+
         ObjectNode combat = root.putObject("combat");
         combat.put("health", w.health).put("stamina", w.stamina).put("nextEnemySeq", w.nextEnemySeq)
                 .put("attackTarget", w.attackTarget).put("attackRepeat", w.attackRepeat)
@@ -667,6 +672,11 @@ public final class SaveGame {
         });
         life.path("afflictionPrevSet").properties().forEach(e -> w.afflictionPrevSet.put(e.getKey(), e.getValue().asText()));
         life.path("practices").forEach(n -> w.practices.add(n.asText()));
+        life.path("falasDitas").properties().forEach(e -> { // padrão = nada dito
+            java.util.Set<String> ditas = new java.util.LinkedHashSet<>();
+            e.getValue().forEach(n -> ditas.add(n.asText()));
+            w.falasDitas.put(e.getKey(), ditas);
+        });
         JsonNode combat = root.path("combat");
         // -1 (save migrado da versão 4) = cheio; a Simulation ajusta ao máximo verdadeiro ao carregar
         w.health = combat.path("health").asDouble(-1);

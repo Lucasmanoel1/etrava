@@ -79,6 +79,7 @@ final class NarrativeValidator {
         v.facts();
         v.npcs();
         for (DialogueDef d : db.dialogues().values()) v.dialogue(d);
+        v.aberturas();
         for (AmbientDef a : db.ambients().values()) v.ambient(a);
         v.deeds();
         v.praticas();
@@ -412,6 +413,42 @@ final class NarrativeValidator {
         }
     }
 
+    /** Aberturas de conversa: quantidade por ato, tamanho, condições e nenhuma frase igual, nem entre personagens. */
+    private void aberturas() {
+        Map<String, String> vistas = new java.util.HashMap<>();
+        for (DialogueDef d : db.dialogues().values())
+            for (DialogueDef.Node n : d.nodes().values())
+                if (!n.text().isBlank()) vistas.putIfAbsent(igualavel(n.text()), "dialogues/" + d.id() + ".yaml");
+        for (etrava.sim.content.OpeningsDef o : db.openings().values()) {
+            String file = "openings/" + o.npc() + ".yaml";
+            npc(file, "aberturas", o.npc());
+            NpcDef dono = db.npcs().get(o.npc());
+            if (dono != null && dono.dialogue() == null) errors.add(file + ": '" + o.npc() + "' não tem diálogo");
+            boolean vazio = o.act1().isEmpty() && o.act2().isEmpty();
+            for (int ato = 1; ato <= 3; ato++) {
+                List<etrava.sim.content.OpeningsDef.Line> falas = ato == 1 ? o.act1() : ato == 2 ? o.act2() : o.any();
+                String where = ato == 3 ? "qualquer ato" : "ato " + ato;
+                long livres = falas.stream().filter(etrava.sim.content.OpeningsDef.Line::free).count();
+                if (ato < 3 && livres < o.minimo() && (vazio || !o.passing() || !falas.isEmpty()))
+                    errors.add(file + ": " + where + ": " + livres + " aberturas sem condição; precisa de " + o.minimo());
+                for (var l : falas) {
+                    condition(file, where, l.when());
+                    if (l.only() && l.free()) errors.add(file + ": " + where + ": 'only' sem 'when': \"" + l.text() + "\"");
+                    if (l.text().split("[.!?…]+(\\s+|$)").length > 3)
+                        errors.add(file + ": " + where + ": abertura com mais de 3 frases: \"" + l.text() + "\"");
+                    String antes = vistas.putIfAbsent(igualavel(l.text()), file + " (" + where + ")");
+                    if (antes != null)
+                        errors.add(file + ": " + where + ": \"" + l.text() + "\" já existe em " + antes);
+                }
+            }
+        }
+    }
+
+    /** O texto sem caixa, espaço nem pontuação, para achar frases iguais. */
+    private static String igualavel(String texto) {
+        return texto.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").strip();
+    }
+
     private void target(String file, String where, DialogueDef d, String target, Deque<String> queue) {
         if (!d.nodes().containsKey(target)) errors.add(file + ": " + where + " aponta para nó inexistente '" + target + "'");
         else queue.add(target);
@@ -486,6 +523,11 @@ final class NarrativeValidator {
             }
             case Condition.Job j -> {
                 if (!db.jobs().containsKey(j.id())) errors.add(file + ": " + where + ": trabalho inexistente '" + j.id() + "'");
+            }
+            case Condition.Weather w -> {
+                for (String t : w.kinds())
+                    if (db.regions().values().stream().noneMatch(r -> r.weather() != null && r.weather().containsKey(t)))
+                        errors.add(file + ": " + where + ": nenhuma região tem o tempo '" + t + "'");
             }
             case Condition.Weekday w -> {
                 if (w.days().isEmpty()) errors.add(file + ": " + where + ": weekday sem dias");

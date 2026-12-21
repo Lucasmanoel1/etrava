@@ -13,8 +13,8 @@
 - Um teste conversa 20 vezes com cada um e falha se algo repetir. O validador cobra a quantidade e acusa frases iguais entre personagens.
 
 ## As 10 etapas (paro no fim de cada uma)
-1. **Práticas na tela (S3):** aba de práticas, aviso de custo, sinais de cansaço e febre. *Você aprova o visual.*
-2. **Motor das aberturas** e amostra completa de Marta, Nalia e Hedda Lom. *Você aprova o tom antes do volume.*
+1. **Práticas na tela (S3):** aba de práticas, aviso de custo, sinais de cansaço e febre. *Você aprova o visual.* **Aprovada.**
+2. **Motor das aberturas** e amostra completa de Marta, Nalia e Hedda Lom. *Você aprova o tom antes do volume.* **Feita, esperando o ok.**
 3. **História do nó de cobre (S4):** quatro práticas para aprender, quem ensina, o vendedor e o andarilho (2 personagens novos).
 4. **Falas de Pedra-Mansa, do Posto e dos forasteiros:** 23 personagens.
 5. **Falas de Brasa-Velha, da Rota e das caravanas:** 19 personagens, mais os 2 novos.

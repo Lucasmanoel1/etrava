@@ -42,6 +42,8 @@ public final class World implements WorldView {
     public final Set<String> marked = new TreeSet<>();
     /** O que cada NPC sabe: NPC → fato → entrada (um NPC acredita numa versão só). */
     public final Map<String, Map<String, KnowledgeEntry>> npcKnowledge = new LinkedHashMap<>();
+    /** NPC → falas de abertura já ditas e, com "#", nós de início já ouvidos; na ordem em que saíram. */
+    public final Map<String, Set<String>> falasDitas = new TreeMap<>();
     /** Opinião de cada NPC sobre o jogador, de -100 a 100. */
     public final Map<String, Integer> opinions = new TreeMap<>();
 

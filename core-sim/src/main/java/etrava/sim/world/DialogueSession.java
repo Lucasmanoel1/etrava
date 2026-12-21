@@ -23,6 +23,9 @@ public final class DialogueSession implements DialogueView {
     public boolean canContinue;
     public final List<Line> history = new ArrayList<>();
 
+    /** O NPC ainda não disse a fala que recebe o jogador: o nó de início já ouvido troca o texto por uma abertura. */
+    public boolean abrindo;
+
     // ---- cena de grupo (F4-06); nada disto vai para o save
     /** Aberta por um efeito {@code scene}: o mundo corre, o avanço é por tempo e a vez de falar é de quem a fala manda. */
     public boolean cena;

@@ -68,6 +68,7 @@ public final class ContentDb {
     private final Map<String, NpcDef> npcs = new LinkedHashMap<>();
     private final Map<String, FactDef> facts = new LinkedHashMap<>();
     private final Map<String, DialogueDef> dialogues = new LinkedHashMap<>();
+    private final Map<String, OpeningsDef> openings = new LinkedHashMap<>();
     private final Map<String, AmbientDef> ambients = new LinkedHashMap<>();
     private final Map<String, String> ambientFiles = new LinkedHashMap<>();
     private final Map<String, String> texts = new LinkedHashMap<>();
@@ -186,6 +187,15 @@ public final class ContentDb {
             try {
                 DialogueDef def = DialogueDef.parse(YAML.readTree(file.toFile()));
                 if (dialogues.put(def.id(), def) != null) problem(name, "diálogo duplicado: " + def.id());
+            } catch (Exception e) {
+                problem(name, "não foi possível ler: " + e.getMessage());
+            }
+        }
+        for (Path file : yamlFiles(contentDir.resolve("openings"), "openings")) {
+            String name = "openings/" + file.getFileName();
+            try {
+                OpeningsDef def = OpeningsDef.parse(YAML.readTree(file.toFile()));
+                if (openings.put(def.npc(), def) != null) problem(name, "aberturas duplicadas: " + def.npc());
             } catch (Exception e) {
                 problem(name, "não foi possível ler: " + e.getMessage());
             }
@@ -380,6 +390,8 @@ public final class ContentDb {
     public Map<String, FactDef> facts() { return facts; }
     /** Texto avulso de content/textos.yaml (falas genéricas, rótulos); usa o padrão se faltar. */
     public String text(String key, String fallback) { return texts.getOrDefault(key, fallback); }
+    /** Aberturas de conversa, por NPC. */
+    public Map<String, OpeningsDef> openings() { return openings; }
     public Map<String, DialogueDef> dialogues() { return dialogues; }
     public Map<String, AmbientDef> ambients() { return ambients; }
     /** Arquivo em que uma conversa ambiente foi definida, para mensagens do validador. */

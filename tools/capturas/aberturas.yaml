@@ -1,0 +1,11 @@
+# Demo, etapa 2 — aberturas de conversa. gradlew :game-client:captures -Proteiro=aberturas -Psaida=build/aberturas/a
+# A primeira conversa mostra a fala de história; quando o jogador volta, uma abertura com as mesmas escolhas.
+# As duas primeiras "conversa" seguidas caem no mesmo quadro e contam como uma: por isso são três.
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: marta_1, tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira"]}
+  - {nome: marta_2, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: taverna, cmds: ["hora 12", "conversa taberneira", "conversa taberneira", "conversa taberneira"]}
+  - {nome: nalia_2, tela: conversa, area: vila, cmds: ["hora 7", "conversa nalia", "conversa nalia", "conversa nalia"]}
+  - {nome: nalia_de_cama, tela: conversa, area: moinho, cmds: ["arco a1_nalia nalia_piora", "hora 12", "conversa nalia", "conversa nalia", "conversa nalia"]}
+  - {nome: hedda_2, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: fornal_fundo, cmds: ["hora 10", "conversa fn_lom", "conversa fn_lom", "conversa fn_lom"]}

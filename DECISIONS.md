@@ -1556,3 +1556,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-21.
 - **Decisão:** (1) A aba Práticas só aparece para quem sabe alguma. Ela mostra o que pede, o tempo, o custo e com quem ele fica; o primeiro aperto do botão mostra o preço e o segundo faz. (2) Se o custo passa adiante, a tela diz que passa, nunca para quem. (3) Aflição se vê por cor no corpo e no retrato (sem sono: apagado e frio; febre: corado), por uma frase sem gênero ao lado do nome e na conversa, e por ícone no HUD do jogador. Vale a aflição mais adiantada. (4) Um ícone por tipo de custo, desenhado por script em `ui_ornado.py`; não há ícone por prática.
 - **Alternativa descartada:** ícone sobre a cabeça de quem está doente (viraria marcador); sprites próprios de doente (uma folha por personagem).
+
+## D-203 — Aberturas de conversa
+- **Data:** 2026-12-21.
+- **Decisão:** (1) As aberturas ficam em `content/openings/<npc>.yaml`, por ato, e só trocam o texto do nó de início já ouvido: escolhas e efeitos não mudam. (2) As 20 por ato são sem condição; as do momento (hora, clima, doença, opinião, arco) vêm além delas e têm metade da chance de passar na frente. (3) O save guarda o que cada um já disse, sem mudar de versão: campo ausente é nada dito. O sorteio é efêmero e não mexe nos outros. (4) `only` para quem está de cama; `keep` para o nó que dá informação necessária (o despejo de Hedda). (5) Abertura não ensina fato. (6) Condição nova `weather`.
+- **Alternativa descartada:** escrever as aberturas como nós de diálogo (repetiria as escolhas 20 vezes por personagem).

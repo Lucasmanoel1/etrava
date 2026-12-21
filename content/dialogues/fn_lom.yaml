@@ -9,7 +9,7 @@ nodes:
   porta:
     text: "Seis fichas por semana, na caixa do quarto. Na minha mão eu não pego, e na minha porta eu não discuto."
     choices:
-      - {text: "E se eu atrasar?", goto: atraso}
+      - {text: "E se eu atrasar o aluguel?", goto: atraso}
       - text: "Soube de algo pela rua?"
         goto: rua
       - {text: "Até mais."}
@@ -52,6 +52,7 @@ nodes:
     text: "Eu durmo com tijolo na orelha, não ouço. Mas pagam a cerveja em dia, então não reclamo."
     effects: [{learn: {who: player, fact: fm_banda_ensaia, certainty: rumor}}]
   despejo:
+    keep: true   # diz como reaver o quarto: não dá lugar às aberturas
     text: "Chaves trocadas. O baú está na calçada, com tudo dentro. Se precisar, pague a semana inteira, sem desconto."
   ponte_reaberta:
     text: "A ponte abriu para quem anda a pé, uma pessoa por vez. Pelo menos agora quem atrasa o aluguel não tem desculpa de canal."

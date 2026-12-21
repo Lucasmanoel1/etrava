@@ -38,7 +38,7 @@ class RoteiroTest {
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
             new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
             new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"),
-            new Condition.Group("turno", 10, null), new Condition.Weekday(List.of("qua", "dom")),
+            new Condition.Group("turno", 10, null), new Condition.Weekday(List.of("qua", "dom")), new Condition.Weather(List.of("chuva")),
             new Condition.Afflicted("belmiro", "exausto", null, null), new Condition.KnowsPractice("fechar_corte"));
 
     private static final List<Effect> EFEITOS = List.of(
@@ -121,9 +121,9 @@ class RoteiroTest {
                 List.of(new etrava.sim.content.DialogueDef.Start(Condition.ALWAYS, "a")),
                 new java.util.LinkedHashMap<>(java.util.Map.of(
                         "a", new etrava.sim.content.DialogueDef.Node("a", null, "oi", List.of(), List.of(), null,
-                                List.of(), null, List.of(), null, null, List.of(), null),
+                                List.of(), null, List.of(), null, null, List.of(), null, false),
                         "b", new etrava.sim.content.DialogueDef.Node("b", null, "perdido", List.of(), List.of(), null,
-                                List.of(), null, List.of(), null, null, List.of(), null))));
+                                List.of(), null, List.of(), null, null, List.of(), null, false))));
         String md = Roteiro.gerar(db.npcs().get("avel"), d, db);
         assertTrue(md.indexOf("## b") > md.indexOf("Nunca é alcançado"), md);
         assertTrue(md.contains("nunca é alcançado"), md);

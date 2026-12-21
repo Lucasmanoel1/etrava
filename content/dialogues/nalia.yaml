@@ -4,6 +4,7 @@ start:
   - {when: {arc: {id: a1_nalia, stage: custo_dividido}}, goto: dormiu}
   - {when: {arc: {id: a1_nalia, stage: [arvore_morre, pai_corta_arvore]}}, goto: sem_arvore}
   - {when: {arc: {id: a1_nalia, stage: estabilizada}}, goto: estavel}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, goto: de_cama}
   - {when: {arc: {id: a1_nalia, stage: impasse}}, goto: impasse}
   - {when: {arc: {id: a1_nalia, stage: [insonia, vozes]}}, goto: cansada}
   - {when: {arc: {id: a1_nalia, stage: restauracao}}, goto: feliz}
@@ -83,6 +84,8 @@ nodes:
   solta:
     text: "Fica aí enquanto eu solto. Não quero fazer isso sozinha."
 
+  de_cama:
+    text: "Não levanta a voz. Ela está dormindo."
   dormiu:
     text: "Dormi a noite inteira. Agora quem boceja é o vilarejo."
   sem_arvore:

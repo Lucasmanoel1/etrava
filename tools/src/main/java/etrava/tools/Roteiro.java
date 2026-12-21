@@ -80,6 +80,15 @@ public final class Roteiro {
         }
         sb.append('\n');
 
+        var aberturas = db.openings().get(npc.id());
+        if (aberturas != null) {
+            sb.append("## Aberturas\n\nQuando o jogador volta, uma destas entra no lugar da fala de início já ouvida; "
+                    + "as escolhas são as mesmas.\n\n");
+            aberturas(sb, "Ato I", aberturas.act1(), npc, db);
+            aberturas(sb, "Ato II", aberturas.act2(), npc, db);
+            aberturas(sb, "Nos dois atos", aberturas.any(), npc, db);
+        }
+
         Set<String> alcancados = alcancaveis(d);
         for (DialogueDef.Node n : d.nodes().values()) {
             if (alcancados.contains(n.id())) no(sb, n, npc, db);
@@ -95,6 +104,18 @@ public final class Roteiro {
             }
         }
         return sb.toString();
+    }
+
+    private static void aberturas(StringBuilder sb, String ato, List<etrava.sim.content.OpeningsDef.Line> falas,
+            NpcDef npc, ContentDb db) {
+        if (falas.isEmpty()) return;
+        sb.append("### ").append(ato).append("\n\n");
+        for (var l : falas) {
+            sb.append("- ").append(l.text());
+            if (!l.free()) sb.append(" _(").append(quando(l.when(), db, npc.id())).append(")_");
+            sb.append('\n');
+        }
+        sb.append('\n');
     }
 
     private static void no(StringBuilder sb, DialogueDef.Node n, NpcDef npc, ContentDb db) {

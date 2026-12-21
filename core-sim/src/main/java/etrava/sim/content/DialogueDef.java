@@ -30,11 +30,12 @@ public record DialogueDef(String id, List<Start> start, Map<String, Node> nodes)
      * @param pause   cena (F4-06): fala vazia "…" que dura estes segundos e segue sozinha; null = não é pausa
      * @param espera  cena (campo {@code wait}): a fala aparece e o nó segue sozinho depois destes segundos; null = espera o jogador
      * @param stage   cena: encenação do nó (irPara, olhar, esperar), aplicada ao entrar
+     * @param keep     nó de início que repete sempre o próprio texto, sem dar lugar às aberturas ({@link OpeningsDef})
      * @param deadline cena: prazo, em segundos, da escolha; vencido, a cena segue pelo {@code next} (o ramo padrão)
      */
     public record Node(String id, String speaker, String text, List<Effect> effects, List<Choice> choices,
             String next, List<Effect> onLeave, String gossip, List<Start> branch,
-            Double pause, Double espera, List<Effect> stage, Double deadline) {
+            Double pause, Double espera, List<Effect> stage, Double deadline, boolean keep) {
 
         /** Segundos até o nó seguir sozinho; 0 = não segue por tempo (só vale em cena). */
         public double segundosAuto() { return pause != null ? pause : espera != null ? espera : 0; }
@@ -82,7 +83,8 @@ public record DialogueDef(String id, List<Start> start, Map<String, Node> nodes)
                     : required(n, "text", where);
             nodes.put(e.getKey(), new Node(e.getKey(), text(n, "speaker"), texto,
                     Rules.effects(n.get("effects")), choices, text(n, "goto"), Rules.effects(n.get("onLeave")),
-                    gossip, branch, pause, espera, stage, deadline));
+                    gossip, branch, pause, espera, stage, deadline,
+                    n.path("keep").asBoolean(false)));
         }
         if (start.isEmpty()) throw new IllegalArgumentException("diálogo '" + id + "' sem 'start'");
         return new DialogueDef(id, start, nodes);
