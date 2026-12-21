@@ -67,6 +67,19 @@ public final class ContentValidator {
             checkPoints(problems, file, "ponto", area.spots(), nav);
         }
         for (NpcDef npc : db.npcs().values()) checkNpc(problems, db, npc);
+        java.util.Set<String> frasesDePassante = new java.util.HashSet<>();
+        for (etrava.sim.content.PassanteDef pd : db.passantes().values()) {
+            String file = "passantes.yaml (" + pd.id() + ")";
+            if (pd.areaList().isEmpty()) problems.add(file + ": sem áreas");
+            for (String a : pd.areaList()) if (db.area(a) == null) problems.add(file + ": área inexistente '" + a + "'");
+            if ((pd.de() == null) != (pd.ate() == null)) problems.add(file + ": 'de' e 'ate' andam juntos");
+            if (pd.falaList().isEmpty()) problems.add(file + ": sem falas");
+            for (String f : pd.falaList()) {
+                if (f.split("[.!?…]+(\\s+|$)").length > 2) problems.add(file + ": fala de passante com mais de 2 frases: \"" + f + "\"");
+                if (!frasesDePassante.add(f.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").strip()))
+                    problems.add(file + ": fala repetida: \"" + f + "\"");
+            }
+        }
         for (etrava.sim.content.CrowdDef c : db.crowds().values()) {
             String file = "crowds.yaml (" + c.area() + " " + c.de() + "-" + c.ate() + ")";
             AreaDef area = db.area(c.area());

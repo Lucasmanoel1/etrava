@@ -16,6 +16,7 @@ nodes:
     text: "Um irmão. Largo, barulhento, carrega o mercado nas costas e acha que eu esqueço de comer."
     effects: [{setFlag: jonas_falou_irmao}, {opinion: {npc: npc, add: 2}}]
   assinou:
+    keep: true   # o papel assinado é a deixa de "Para onde vão te mandar?" e "E as suas coisas?"
     text: "Assinei um papel. Instalação distante, paga melhor. O Emil ainda não sabe, e eu não achei jeito de dizer."
     choices:
       - text: "Para onde vão te mandar?"

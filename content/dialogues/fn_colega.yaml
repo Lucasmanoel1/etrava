@@ -13,6 +13,7 @@ nodes:
     choices:
       - {text: "Passo depois."}
   sabotagem:
+    keep: true   # ensina prensa_sabotada e é a deixa de "E o Gerst diz que ela cansa."
     text: "Máquina não para toda semana por vontade. Alguém põe o dedo nela de noite. Eu sei quem sai por último."
     effects: [{learn: {who: player, fact: prensa_sabotada, certainty: claim}}]
     choices:
@@ -55,16 +56,16 @@ nodes:
   depois_conserto:
     text: "A prensa anda e ninguém sabe por quê. Eu sei que não foi sorte."
     choices:
-      - {text: "Foi ferro bom."}
+      - {text: "Ferro bom não para."}
   depois_denuncia:
     text: "Falamos na quarta. A Companhia mandou conferir e eles conferem devagar. Pelo menos agora está no papel."
     choices:
-      - {text: "No papel é mais do que ontem."}
+      - {text: "Pelo menos a queixa ficou no papel."}
   depois_linha:
     text: "A semana inteira sem cota. Disse que era sabotagem e agora é prejuízo. Tanto faz o nome."
     choices:
-      - {text: "Tanto faz."}
+      - {text: "Semana perdida é semana perdida."}
   depois_mao:
     text: "Eu avisei que era a prensa. O rapaz tinha vinte anos e a mão direita. Sai da minha frente."
     choices:
-      - {text: "Desculpa."}
+      - {text: "Sinto muito pelo rapaz."}

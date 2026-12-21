@@ -1,0 +1,28 @@
+# Jonas Kell. Voz: de lado, fina, brincadeira seca que desvia do assunto; fala pouco de si e muito do irmão.
+# Só passa: sai de Fornal no meio do Cap. I (c2_irmao, sumiu). Depois que assina, o nó "assinou" (keep) fala
+# por ele; estas falas são do tempo antes disso.
+npc: fn_jonas
+passing: true
+act1:
+  - "Acordei às dez, que para mim é madrugada. Não conta para o meu irmão."
+  - "O Emil acha que eu não como. Eu como, só que não na frente dele, que ele conta."
+  - "Durmo de dia e ouço o mercado inteiro pela parede. Sei o preço do sal sem sair da cama."
+  - "Segundo turno tem uma vantagem: o Hask já gastou a voz quando eu chego."
+  - "Perdi um botão da camisa. Vou dizer que é moda."
+  - "Tem uma cadeira no corredor que é minha. Ninguém sabe disso, nem a dona."
+  - "Joguei dado ontem e ganhei uma moeda. Gastei duas comemorando."
+  - "Não sou de reclamar. Reclamo baixo, que é outra coisa."
+  - "Perguntaram se eu e o Emil somos irmãos mesmo. Ele ficou com a carne, eu fiquei com o juízo."
+  - "Fuligem no cabelo, fuligem na orelha. Minha mãe diria que eu saí do forno."
+  - "Tenho uma meia de cada cor. De longe ninguém repara, e de perto eu já fui embora."
+  - "O bar fecha à meia-noite e eu saio às onze e cinquenta e nove. Pontual para alguma coisa."
+  - "Faço cara de sono o dia inteiro. Economiza conversa."
+  - "Comprei um pente. Usei uma vez e ele achou que era trabalho demais."
+any:
+  - {when: {time: {hourFrom: 10, hourTo: 14}}, text: "Ainda é a minha manhã. Fala devagar."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Saí da caldeira agora. A cerveja já está me esperando, educada."}
+  - {when: {weather: fumaca}, text: "Fumaça? Para quem passa a tarde dentro da caldeiraria, isso aqui é ar de serra."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não pergunta demais. Gente assim é rara, e eu coleciono."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. Estou indo para algum lugar. Qualquer um."}
+  - {when: {flag: operario_de_fornal}, text: "Você é do primeiro turno, não é? Obrigado por deixar a caldeira quente."}
+  - {when: {flag: aprendiz_de_avel}, text: "Você não é daqui, dá para ver pela bota. Ainda tem cor."}

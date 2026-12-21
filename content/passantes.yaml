@@ -1,0 +1,110 @@
+# Etapa 6 da demo (D-207): o que o passante responde quando o jogador clica nele. Gente sem nome, com pressa e
+# com a vida dela: uma ou duas frases, sem fato, sem enredo, sem nome próprio de ninguém. O cliente sorteia entre
+# todos os blocos que valem na área e na hora, e nada repete até acabarem (não entra no save).
+#
+#   id:     nome do bloco
+#   areas:  áreas em que valem
+#   de/ate: faixa de hora (opcional; ate <= de atravessa a meia-noite)
+#   falas:  no máximo 2 frases cada; o validador recusa frase repetida
+
+# ---------------------------------------------------------------- o Fundo
+- id: fundo_dia_todo
+  areas: [fornal_fundo]
+  falas:
+    - "Licença, que a escada é estreita e eu sou largo."
+    - "Não tenho moeda. Nem pra mim."
+    - "Cuidado com a poça. Não é água."
+    - "Se for o fiscal, eu não estou."
+    - "Hoje não, moço."
+    - "Fala com a minha mulher. Ela é que decide as coisas."
+    - "Tô atrasado desde que nasci."
+    - "Viu um menino de boné passar? Então não viu."
+    - "Fuligem no olho. Não é choro."
+    - "O rato do terceiro andar está maior que o gato do segundo."
+    - "Sai da frente da janela, que a vizinha joga a água sem olhar."
+    - "Não conheço, não sei, não vi. Bom dia."
+    - "Minhas costas estalam mais que a prensa."
+    - "Se procura quarto, a fila é ali e a resposta é não."
+
+- id: fundo_manha
+  areas: [fornal_fundo]
+  de: 5
+  ate: 7
+  falas:
+    - "O apito já tocou? Diz que não."
+    - "Café frio e pão duro. Bom dia pra você também."
+    - "Não para, que quem para chega tarde."
+    - "Esqueci a marmita. Volto ou passo fome?"
+    - "Turno da caldeiraria. Pergunta outra hora."
+    - "Ainda tô dormindo. Isso aqui é só o corpo."
+
+- id: fundo_tarde
+  areas: [fornal_fundo]
+  de: 17
+  ate: 19
+  falas:
+    - "Doze horas de prensa. Não me pede pra pensar."
+    - "Minha mão ainda está batendo o ritmo da máquina."
+    - "Se tiver sopa no bar, eu vivo mais um dia."
+    - "Sai da frente, que eu vou cair de sono aqui mesmo."
+    - "O capataz contou a gente duas vezes. Deu um a menos nas duas."
+    - "Hoje ninguém se machucou. Fala baixo pra não estragar."
+
+- id: fundo_noite
+  areas: [fornal_fundo]
+  de: 19
+  ate: 5
+  falas:
+    - "A essa hora, quem anda no Fundo ou bebeu ou vai beber."
+    - "Não acende isso na minha cara."
+    - "Tô indo pra casa. É o que dizem, pelo menos."
+    - "O guarda passou faz pouco. Ele volta, sempre volta."
+    - "Perdi no carteado o que não tinha. Agora devo."
+    - "Escuta a caldeira. Até de noite ela respira."
+
+# ---------------------------------------------------------------- o Meio
+- id: meio_dia_todo
+  areas: [fornal_meio]
+  falas:
+    - "Licença, que a cesta é pesada e o dono é chato."
+    - "Não compro, não vendo, só passo."
+    - "Preço de batata subiu de novo. Subiu a batata, eu fiquei."
+    - "Se for o sindicato, eu tenho pressa. Se for a Companhia, mais ainda."
+    - "Cuidado com a carroça, que ela não freia e o cocheiro nem tenta."
+    - "Tem edital novo na parede. Eu não leio, mas tem."
+    - "Moço, a feira é pra lá. Pra cá é só gente cansada."
+    - "Meu patrão diz que o tempo é dele. Eu só ando dentro."
+    - "Sapato novo. Dói igual o velho, só que mais caro."
+    - "Não me olha assim, que eu já paguei."
+    - "Quer saber a hora? Olha a fumaça, que hoje está atrasada."
+    - "O pão daqui é melhor que o do Fundo. Também custa um dente."
+
+- id: meio_manha
+  areas: [fornal_meio]
+  de: 5
+  ate: 7
+  falas:
+    - "Abrindo a banca. Volta quando tiver troco."
+    - "A carga chegou molhada. Agora é a minha vez de reclamar."
+    - "Cedo assim, só eu, o padeiro e você. Um de nós está perdido."
+    - "Me ajuda com a tábua? Não, né, então segue."
+
+- id: meio_tarde
+  areas: [fornal_meio]
+  de: 17
+  ate: 19
+  falas:
+    - "Fim de feira: o que sobrou é barato e é o pior."
+    - "Carreguei saco o dia todo. Hoje eu sou um saco."
+    - "Fechando. Fecha a boca também, que entra fuligem."
+    - "O fiscal passou com a pasta. Todo mundo ficou honesto por meia hora."
+
+- id: meio_noite
+  areas: [fornal_meio]
+  de: 19
+  ate: 5
+  falas:
+    - "A rua aqui de noite é educada. É o que me preocupa."
+    - "Vou pela luz. Você devia também."
+    - "Se for pra assembleia, chegou tarde. Se for pra briga, cedo."
+    - "Não, eu não moro aqui. Ninguém mora aqui, a gente só dorme."

@@ -13,7 +13,7 @@ nodes:
   cota:
     text: "Seis horas, a cota está na lousa. O que faltar sai da sua paga, não da minha."
     choices:
-      - text: "Pego agora."
+      - text: "Pego o turno agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
@@ -21,6 +21,7 @@ nodes:
         goto: prensa
       - {text: "Já volto."}
   cota_baixa:
+    keep: true   # cobrança da cota: a fala é o aviso
     text: "Ontem o vizinho de fornalha bateu a sua parte e a dele. Ele não reclamou. Ainda."
     choices:
       - text: "Pego agora."
@@ -31,6 +32,7 @@ nodes:
         goto: prensa
       - {text: "Já volto."}
   falta:
+    keep: true   # cobrança da falta: a fala é o aviso
     text: "Seu lugar ficou vazio e a Companhia anotou antes de mim. Eu só assino embaixo."
     choices:
       - text: "Pego agora."
@@ -80,28 +82,28 @@ nodes:
   depois_conserto:
     text: "A prensa anda. Não vou perguntar quem abriu antes de eu chegar. A lousa está contente."
     choices:
-      - text: "Pego agora."
+      - text: "Pego o turno agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Bom."}
   depois_denuncia:
     text: "Foi falado na quarta, e a Companhia mandou conferir o lote. Parou a linha, e a cota correu do mesmo jeito."
     choices:
-      - text: "Pego agora."
+      - text: "Pego o turno agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Já volto."}
   depois_linha:
     text: "A Companhia mandou parar a linha. A semana saiu da paga de todo mundo, a minha também, se serve."
     choices:
-      - text: "Pego agora."
+      - text: "Pego o turno agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
-      - {text: "Não serve."}
+      - {text: "Já volto."}
   depois_mao:
     text: "O rapaz da tarde perdeu a mão. Escrevi no livro. A cota da semana foi batida."
     choices:
-      - text: "Pego agora."
+      - text: "Pego o turno agora."
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Já volto."}

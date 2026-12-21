@@ -20,10 +20,10 @@ nodes:
   edital:
     text: "Arrancaram o edital da parede na primeira noite. Eu fiquei com a cópia, porque alguém precisa ler o que assinam por nós."
     choices:
-      - text: "Posso ler?"
+      - text: "Posso ler a sua cópia do edital?"
         when: {all: [{not: {has: {item: edital_tracado}}}, {not: {flag: trenk_deu_edital}}]}
         goto: copia
-      - text: "Por que o Fundo?"
+      - text: "Por que o traçado passa pelo Fundo?"
         when: {not: {flag: trenk_falou_norte}}
         goto: norte
       - text: "Posso ouvir a assembleia?"
@@ -56,7 +56,7 @@ nodes:
     effects:
       - {learn: {who: player, fact: tracado_votado, version: trenk, certainty: claim}}
     choices:
-      - text: "As casas, quem paga?"
+      - text: "E a conta das casas, quem paga?"
         goto: casas
       - text: "Posso ouvir a assembleia?"
         when:

@@ -26,14 +26,15 @@ nodes:
   prato:
     text: "O Jonas tem um jeito de olhar o prato quando esconde coisa. Ontem olhou o prato o jantar inteiro."
     choices:
-      - text: "Ele não disse nada?"
+      - text: "E o Jonas, falou alguma coisa?"
         goto: prato_dois
-      - {text: "Deixa ele."}
+      - {text: "Deixa o Jonas no tempo dele."}
   prato_dois:
     text: "Disse que o trabalho vai melhorar. Eu não perguntei como, e agora acho que devia."
     effects: [{opinion: {npc: npc, add: 1}}]
 
   procura:
+    keep: true   # ensina jonas_transferido e é a deixa de "Quando foi a última vez que você o viu?"
     text: "Levaram o Jonas. Na portaria dizem que ele pediu demissão e que o acerto está pago. Meu irmão não pede nada a ninguém, e acerto eu não recebi."
     effects:
       - {learn: {who: player, fact: jonas_transferido, version: emil, certainty: claim}}
@@ -59,6 +60,7 @@ nodes:
       - {opinion: {npc: npc, add: 10}}
 
   sabe:
+    keep: true   # diz que a assembleia é na quarta: a deixa de levar o papel
     text: "Quarta tem assembleia. Se alguém me mandar calar, pelo menos vai ter ouvido o papel."
     choices:
       - text: "Leva o papel. Eu falo junto."
@@ -91,7 +93,7 @@ nodes:
   desiste:
     text: "Voltei para o mercado. Peso é peso e não pergunta nada. O que o Jonas quis, quis."
     choices:
-      - text: "Você parou de procurar?"
+      - text: "Parou de procurar o Jonas?"
         goto: parou
       - {text: "Boa carga."}
   parou:

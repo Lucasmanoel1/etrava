@@ -1,0 +1,61 @@
+# Wern Adal. Voz: educada e fria, em voz passiva; papel, tinta, carimbo e regulamento. Fala de si como de um expediente.
+# Mesa no Meio das nove às cinco, sobe ao Alto à noite. Nunca fala do traçado nem do que está na pasta.
+npc: fn_adal
+act1:
+  - "Engraxei os sapatos às sete. Às sete e dez o Meio já tinha opinião sobre eles."
+  - "A tinta desta semana é mais rala. Foi comprada pelo menor preço, conforme o regulamento."
+  - "Subo ao Alto todo fim de tarde. Cento e quarenta degraus, e nenhum deles é da minha conta."
+  - "O carimbo emperrou hoje de manhã. Foi resolvido com um pouco de óleo e nenhuma pressa."
+  - "Pede-se que não se apoie na mesa. Ela é da Companhia, e range como se soubesse."
+  - "Almoço às doze em ponto. Se o Meio tivesse um relógio que funcionasse, seria eu."
+  - "A fuligem pousa no papel antes da tinta. Já escrevo contando com ela."
+  - "Perguntaram-me se eu durmo de gravata. Não se responde a esse tipo de pergunta, mas não."
+  - "A mesa fica na sombra até as onze. Depois disso, é a mesa mais quente do Meio."
+  - "Meu lenço saiu branco de casa. Chegou ao Meio com a cor do Meio."
+  - "Um menino se ofereceu para carregar a pasta por uma ficha. Foi recusado com educação, e riu da educação."
+  - "As folhas são contadas de manhã e antes de fechar. Nunca falta uma; às vezes sobra, o que é pior."
+  - "Tenho uma caneta para assinar e outra para corrigir. A segunda trabalha mais."
+  - "O apito das seis me acorda lá em cima também. No Alto ele chega mais baixo, mas chega."
+  - "Não se fuma perto da mesa. Não é regra minha, é do papel."
+  - "Pediram-me um recibo de um recibo. Foi feito, em duas vias."
+  - "Tenho três gravatas iguais. Assim ninguém sabe se troquei, e ninguém pergunta."
+  - "O relógio da mesa adianta quatro minutos. Prefiro assim: chego atrasado só para mim."
+  - "Lavei as mãos três vezes até o almoço. A Companhia fornece o sabão, não o resultado."
+  - "Há quem cumprimente a pasta antes de mim. Não me ofendo, ela é mais importante."
+  - "O banco do Meio foi pintado ontem. Soube-se disso hoje, pela calça."
+  - "Um pombo se instalou no beiral da minha mesa. Ainda não lhe foi pedido documento."
+act2:
+  - "A tinta voltou a ser a boa. Ninguém explicou por quê, e não se pergunta."
+  - "Gastei a sola do sapato esquerdo antes da do direito. Deve ser o jeito de subir ao Alto."
+  - "O pombo do beiral teve filhotes. Agora são três sem documento."
+  - "Mandaram cortar o papel pela metade, por economia. As letras foram mantidas do mesmo tamanho."
+  - "O pão do almoço ficou menor e o preço, não. Não é da minha seção."
+  - "Recebi uma cadeira nova. É igual à velha, mas veio com um papel dizendo que é nova."
+  - "Há mais papel e menos gente para ler. A pasta não aguentou e trocou de alça."
+  - "A gravata do meio desbotou. Agora tenho duas iguais e uma suspeita."
+  - "As contas do mês chegam ao Meio com um dia de atraso. Eu chego na hora, para esperar por elas."
+  - "Faz frio cedo na subida. A tinta engrossa, e a minha letra fica mais séria."
+  - "Ofereceram-me um café no mercado. Foi aceito e pago; na minha posição não se aceita nada de graça."
+  - "Já me conhecem pelos passos. Não sei se é cortesia ou aviso."
+  - "Meus óculos foram consertados com linha. Enxergo bem, e com um nó no canto."
+  - "Deixaram uma flor na mesa. Foi registrada como achado e posta na água."
+  - "Perdi uma folha e passei a tarde procurando. Estava na pasta, onde se guardam as folhas."
+  - "A caneta de corrigir acabou primeiro. Não é bom sinal, mas não sou eu quem lê sinais."
+  - "Pediram que eu falasse mais alto. O regulamento nada diz sobre volume, e eu continuo no mesmo."
+  - "Mudaram a mesa dois palmos para a esquerda. Agora o sol chega às dez e meia."
+  - "Há quem atravesse a rua para não me cumprimentar. Economiza-se um bom-dia de cada lado."
+  - "Comprei um guarda-chuva preto. Aqui ele fica cinza na primeira semana, como tudo."
+  - "Escrevo mais devagar este mês. Ninguém pediu pressa, e eu não ofereço."
+any:
+  - {when: {weather: fumaca}, text: "Com a fumaça baixa, assina-se de memória. A mesa some antes da minha mão."}
+  - {when: {weather: chuva_fina}, text: "A chuva fina entra na pasta pelo fecho. O papel não se queixa, só enruga."}
+  - {when: {time: {hourFrom: 9, hourTo: 9.75}}, text: "Abre-se às nove. São nove e alguns minutos, e eu ainda estou arrumando a tinta."}
+  - {when: {all: [{weekday: [qua]}, {here: fornal_assembleia}]}, text: "Venho às quartas e sento atrás. Escuto melhor do que me escutam."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não me pede favor nenhum. Isso facilita o meu dia mais do que imagina."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Diga o que for, por favor, de forma breve. Tudo o que é dito nesta mesa tende a virar papel."}
+  - {when: {flag: operario_de_fornal}, text: "Seu nome está em alguma folha minha, como o de todo mundo do Fundo. Não é pessoal."}
+  - {when: {flag: aprendiz_de_avel}, text: "Não se vê muita gente de Pedra-Mansa no Meio. Não há regulamento contra, eu já procurei."}
+  - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, text: "Há quem me olhe como se a pasta fosse minha. Ela não é, mas sou eu que carrego."}
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Assinei mais nomes este mês do que no ano inteiro. Alguns eu já sei de cor."}
+  - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, text: "Voltou ao Meio o barulho de sempre. Alguém deve gostar dele."}
+  - {when: {arc: {id: c3_tracado, stage: sem_greve}}, text: "Tudo saiu na ordem. É raro, e não se sabe bem o que fazer com a tarde."}

@@ -21,7 +21,7 @@ nodes:
     choices:
       - text: "As casas do traçado, como ficam?"
         goto: casas
-      - text: "A assinatura no pé, de quem é?"
+      - text: "A assinatura no pé do edital, de quem é?"
         when: {has: {item: edital_tracado}}
         goto: assinatura
       - {text: "Não o detenho."}
@@ -43,7 +43,7 @@ nodes:
     text: "O aviso está na parede, em letra legível. O turno que parar responde pela multa. O resto é com a guarda, não comigo."
     effects: [{learn: {who: player, fact: multa_para_quem_para, version: adal, certainty: claim}}]
     choices:
-      - {text: "E se alguém parar mesmo assim?"}
+      - {text: "E se um turno parar mesmo com a multa?"}
       - {text: "Entendi."}
 
   depois_perdida:

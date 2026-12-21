@@ -28,11 +28,7 @@ class AberturasTest {
     private static final ContentDb DB = ContentDb.load(Path.of(System.getProperty("etrava.content", "../content")));
 
     /** Quem ainda espera as falas das etapas 3 a 6 do plano da demo; a lista só encolhe. */
-    private static final Set<String> PENDENTES = Set.of(
-            "abdon", "belmiro", "caravaneira", "carroceiro", "dalva", "fn_adal", "fn_ambulante",
-            "fn_colega", "fn_emil", "fn_gerst", "fn_jonas", "fn_ruhl", "fn_supervisor", "fn_trenk",
-            "fn_varn", "garran", "guarda_caravana_a", "guarda_caravana_b", "ilda", "juna", "mina",
-            "nono", "quirino", "rede", "rui", "silvana", "teodoro", "tisa", "vicente");
+    private static final Set<String> PENDENTES = Set.of();
 
     /** Põe o NPC ao lado do jogador, conversa e vai embora; devolve a primeira fala. */
     private static String conversar(Simulation sim, String npc) {

@@ -11,8 +11,9 @@ nodes:
   antes:
     text: "Ainda anda, a danada. Anda do jeito que velho anda."
     choices:
-      - {text: "Boa tarde, seu Gerst."}
+      - {text: "Como vai, seu Gerst?"}
   cansa:
+    keep: true   # ensina maquina_cansa e é a deixa de "Cansa por quê, se foi trocada?"
     text: "Ela cansa. Eu ouço no volante, uma semana antes. Máquina é como gente: pedem demais, e ela diz que não do jeito dela."
     effects: [{learn: {who: player, fact: maquina_cansa, certainty: claim}}]
     choices:
@@ -72,16 +73,16 @@ nodes:
   depois_conserto:
     text: "Ela ronrona. Não conta a ninguém, que ela cansa de teimosia."
     choices:
-      - {text: "Não conto."}
+      - {text: "Fica entre nós, seu Gerst."}
   depois_denuncia:
     text: "Falaram na quarta, e a Companhia mandou conferir o lote. Máquina não melhora com conferência."
     choices:
-      - {text: "Mas ficou dito."}
+      - {text: "O que se disse na quarta fica dito."}
   depois_linha:
     text: "Parou a semana toda. A máquina descansou; a gente, não."
     choices:
-      - {text: "Voltam logo."}
+      - {text: "A linha volta logo."}
   depois_mao:
     text: "O rapaz da tarde. Eu falei do ferro, e falei para a parede, que era quem escutava."
     choices:
-      - {text: "Sinto muito."}
+      - {text: "Sinto muito pelo rapaz da tarde."}

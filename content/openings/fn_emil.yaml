@@ -1,0 +1,63 @@
+# Emil Kell. Voz: alta, larga, direta; frase curta, repete a palavra que importa, conta tudo em caixa e em pão.
+# Diferente do irmão: Emil diz tudo de frente, Jonas desvia. As falas sem condição não falam do Jonas (ele some
+# no meio do Cap. I); o irmão só aparece nas falas presas aos estágios do c2_irmao.
+npc: fn_emil
+act1:
+  - "Saco de sal, saco de sal, caixa de prego. Hoje é dia de sal."
+  - "Carreguei quarenta caixas antes do almoço. Quarenta! Contei alto para não perder."
+  - "Comi três pães. Três. O estômago pediu quatro, mas eu sou educado."
+  - "Ombro bom é ombro usado. O meu está muito bom."
+  - "Quebrei uma caixa de ovos hoje. Uma. Ainda estou andando de cabeça baixa."
+  - "Eu falo alto porque o mercado fala alto. Fora daqui eu tento, mas não dá."
+  - "O dono da banca me paga por viagem. Eu ando depressa, e ele paga devagar."
+  - "Bati a cabeça na viga da escada. De novo! A viga continua lá, e eu continuo aqui."
+  - "Gosto de carga pesada. Carga leve cai e quebra, carga pesada fica quieta."
+  - "Me chamaram de boi hoje. Boi não ganha por viagem, eu ganho."
+  - "Banho de balde no pátio. Água fria, água fria, e eu ainda cantei."
+  - "Tem um menino que corre do meu lado quando eu carrego. Diz que vai ser grande. Vai, se comer."
+  - "Sobrou peixe na banca e me deram. Peixe! Comi até as espinhas."
+  - "Minha mão não fecha direito de manhã. Depois da décima caixa, fecha."
+  - "Tropecei na mesma pedra três dias seguidos. Amanhã eu levo ela embora."
+  - "Uma velha me pediu para levar a compra até o Alto, e eu levei. Me pagou com bala, como se eu fosse criança."
+  - "Durmo de barriga para cima. De lado eu não caibo."
+  - "Hoje ninguém gritou comigo. Eu é que gritei com todo mundo, de alegria."
+  - "Cadeira de bar quebra quando eu sento. Já paguei duas. Agora sento no caixote."
+  - "Carvão de manhã, e fico preto até a noite. Eu lavo, lavo, e a toalha fica preta no meu lugar."
+  - "Me pediram para empurrar uma carroça atolada. Empurrei. Atolou de novo, um pouco mais adiante."
+  - "Não gosto de dia de pouca carga. Parado eu penso, e pensar cansa mais."
+act2:
+  - "A carga diminuiu e o preço da viagem também. O peso não diminuiu nada."
+  - "Agora carrego duas caixas de uma vez. Ganho igual e chego antes, que é a única vantagem."
+  - "Pão está caro. Caro! Como dois em vez de três, e o terceiro fica me olhando da banca."
+  - "O dono da banca me deve três dias. Três. Eu lembro, ele finge que não."
+  - "As costas reclamam de manhã. Eu digo anda, e elas andam."
+  - "Cozinho para um agora. Sobra sempre, e eu como a sobra no outro dia, fria."
+  - "Tem carregador novo no mercado, magrinho. Leva metade e cobra metade. Justo."
+  - "Comprei bota usada. Aperta no dedão. O dedão vai aprender."
+  - "Ninguém me dá mais peixe de sobra. Agora vendem a sobra."
+  - "Carreguei ferro o dia inteiro. Ferro, ferro, ferro, e nenhum era meu."
+  - "Durmo cedo para não gastar vela. Acordo cedo porque durmo cedo."
+  - "O mercado está mais quieto. Eu falo pelos dois lados da rua."
+  - "Pedi aumento. O dono riu, e eu ri junto, que é melhor que nada."
+  - "Hoje carreguei um caixão até o Alto. Pesava menos que carvão e cansou mais."
+  - "Meu ombro esquerdo estalou. Estalou alto! Agora estala todo dia, para avisar que está vivo."
+  - "A cadeira do bar continua quebrada, e eu continuo no caixote. Combina comigo."
+  - "Carreguei batata a manhã toda. Agora tudo que eu olho parece batata, até você."
+  - "Gastei a sola da bota na escada do Meio. Subo, desço, subo, e a escada não gasta."
+  - "Faz uma semana que não vou ao bar. O Ruhl perguntou se eu morri. Disse que não, só fiquei pobre."
+  - "A caixa de prego rasgou no caminho. Catei um por um, todos. Todos!"
+  - "Eu não trabalho por apito. Mas acordo com ele igual, todo dia."
+  - "Fiz a barba com faca de cozinha. Saiu sangue e saiu barba. Empatou."
+any:
+  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "Guardei pão para o Jonas. Ele come de noite, frio, e diz que prefere assim. Mentira."}
+  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "O Jonas dorme até as dez. Dez! A essa hora eu já carreguei meio mercado."}
+  - {when: {arc: {id: c2_irmao, stage: assinou}}, text: "O Jonas anda calado no jantar. Calado ele é pior que falando."}
+  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Ainda não aconteceu nada. Eu espero carregando, que parado eu estouro."}
+  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Cada vez que passa alguém de pasta no mercado, eu paro a caixa no ar."}
+  - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, text: "Caixa, saco, caixa. Não pergunto mais nada a ninguém, só o peso."}
+  - {when: {flag: carta_de_jonas_chegou}, text: "Estou comendo direito. Três vezes por dia. Quem mandou pode vir conferir."}
+  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo é quando o mercado é meu. Depois chegam os outros e eu divido."}
+  - {when: {weather: chuva_fina}, text: "Com chuva a carga escorrega e eu escorrego atrás. Nunca soltei uma caixa. Nunca!"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é gente boa. Eu digo alto, para o mercado ouvir."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou carregando. Se for coisa sua, fala de longe."}
+  - {when: {flag: operario_de_fornal}, text: "Você é do cortiço, já te vi no corredor. Eu sou o que bate a cabeça na viga."}

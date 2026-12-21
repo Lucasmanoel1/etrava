@@ -104,6 +104,7 @@ public final class ContentDb {
     private final Map<String, CaravanDef> caravans = new LinkedHashMap<>();
     private final Map<String, NewsDef> news = new LinkedHashMap<>();
     private final Map<String, CrowdDef> crowds = new LinkedHashMap<>();
+    private final Map<String, PassanteDef> passantes = new LinkedHashMap<>();
     private EconomyDef economy = EconomyDef.PADRAO;
     private TravelDef travel = TravelDef.PADRAO;
     private final List<String> problems = new ArrayList<>();
@@ -271,6 +272,8 @@ public final class ContentDb {
                 "caravana");
         list(contentDir, "crowds", new TypeReference<List<CrowdDef>>() {}, c -> c.area() + "@" + c.de(), crowds,
                 "faixa de multidão");
+        list(contentDir, "passantes", new TypeReference<List<PassanteDef>>() {}, PassanteDef::id, passantes,
+                "frases de passante");
         list(contentDir, "world/news", new TypeReference<List<NewsDef>>() {}, NewsDef::id, news, "correio");
         Path travelFile = contentDir.resolve(TRAVEL_FILE);
         if (Files.exists(travelFile)) {
@@ -488,6 +491,9 @@ public final class ContentDb {
 
     /** Faixas de multidão por área e hora (content/crowds.yaml), chave {@code area@de}. */
     public Map<String, CrowdDef> crowds() { return crowds; }
+
+    /** Frases soltas dos figurantes por área e hora (content/passantes.yaml). */
+    public Map<String, PassanteDef> passantes() { return passantes; }
 
     /** Caravanas (content/world/caravans). */
     public Map<String, CaravanDef> caravans() { return caravans; }

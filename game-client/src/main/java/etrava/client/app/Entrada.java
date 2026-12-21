@@ -341,11 +341,31 @@ public final class Entrada extends InputAdapter {
         }
     }
 
-    /** F3-04: o passante responde uma das falas genéricas por ~2 s, sem abrir conversa. */
+    /** Frases de passante já ditas nesta sessão (etapa 6 da demo); não entra no save. */
+    private final java.util.Set<String> falasDePassanteDitas = new java.util.HashSet<>();
+    private final java.util.Random sorteioDePassante = new java.util.Random();
+
+    /**
+     * F3-04: o passante responde por ~2 s, sem abrir conversa. Etapa 6 da demo: a frase sai de
+     * content/passantes.yaml pela área e hora, sem repetir até acabarem; sem frases ali, as três genéricas.
+     */
     private void falarFigurante(String id) {
-        String texto = ctx.texts.get("figurante.fala." + (1 + falaDeFigurante++ % 3));
+        var v = ctx.sim.view();
+        int hora = v.clock().hour();
+        java.util.List<String> valem = new java.util.ArrayList<>();
+        for (var pd : ctx.content.passantes().values())
+            if (pd.vale(v.areaId(), hora)) valem.addAll(pd.falaList());
+        java.util.List<String> novas = new java.util.ArrayList<>(valem);
+        novas.removeAll(falasDePassanteDitas);
+        if (novas.isEmpty() && !valem.isEmpty()) { // acabou o baralho: recomeça
+            falasDePassanteDitas.removeAll(valem);
+            novas = valem;
+        }
+        String texto = novas.isEmpty() ? ctx.texts.get("figurante.fala." + (1 + falaDeFigurante++ % 3))
+                : novas.get(sorteioDePassante.nextInt(novas.size()));
+        falasDePassanteDitas.add(texto);
         ctx.balloons.removeIf(b -> b[0].equals(id));
-        ctx.balloons.add(new Object[] {id, texto, 2f});
+        ctx.balloons.add(new Object[] {id, texto, Math.max(2f, texto.length() / 16f)}); // frase longa fica mais
     }
 
     @Override

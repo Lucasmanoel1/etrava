@@ -134,6 +134,23 @@ any:                             # dos dois atos; as do momento têm metade da c
   continuar fazendo sentido depois dela.
 - O validador recusa frase igual a outra (mesmo de outro personagem), mais de 3 frases e quantidade abaixo do mínimo.
 
+## Frases de passante — `content/passantes.yaml`
+
+O que um figurante de rua responde quando o jogador clica nele (balão de ~2 s, sem conversa). Blocos por área e,
+se quiser, por faixa de hora; o cliente junta todos os que valem e sorteia sem repetir até acabarem. Sem bloco para
+a área, saem as três genéricas de `figurante.fala.*`.
+
+```yaml
+- id: fundo_manha
+  areas: [fornal_fundo]
+  de: 5            # opcional, com ate; ate <= de atravessa a meia-noite
+  ate: 7
+  falas:
+    - "O apito já tocou? Diz que não."
+```
+
+- No máximo 2 frases por fala; o validador recusa fala repetida e área inexistente.
+
 ## Conversas ambientes — `content/ambient/*.yaml`
 
 NPCs falando entre si, sem pausar o jogo. Só tocam com os participantes juntos e o jogador a até 9 m.
