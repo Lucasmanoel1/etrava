@@ -1,0 +1,27 @@
+# Práticas do sobrenatural (0.4, S1-01). Poucas, caras, lentas e sociais; nenhuma pesa em luta.
+#   needs:    {item, qty, skill: {name, min}}   o que exige
+#   time:     horas de relógio
+#   does:     efeitos de regra (mesmo formato dos diálogos)
+#   cost:     {kind: sono|calor|memoria|vigor|anos, amount, bearer: caster|target|bystanders|redirected}
+#   redirect: {with: {item}, to: nearest|chosen|location:<id>, leak}  só com objeto de transferência
+# As duas abaixo são as de teste do motor; o conteúdo do jogo entra no S4.
+
+- id: fechar_corte
+  name: Fechar um corte
+  culture: terras_ferrugem
+  layer: V1
+  needs: {item: sal_medicinal, qty: 1, skill: {name: cura, min: 10}}
+  time: 1
+  does: [{heal: {target: chosen, amount: 40}}]
+  cost: {kind: sono, amount: 3, bearer: caster}
+  redirect: {with: {item: no_de_cobre}, to: nearest, leak: 0.2}
+
+- id: nao_queimar
+  name: Não se queimar
+  culture: terras_ferrugem
+  layer: V1
+  needs: {item: no_de_cobre, qty: 1}
+  time: 1
+  does: []
+  cost: {kind: calor, amount: 3, bearer: redirected}
+  redirect: {with: {item: no_de_cobre}, to: nearest, leak: 0}

@@ -82,6 +82,8 @@ public final class ContentDb {
     private final Map<String, MerchantDef> merchants = new LinkedHashMap<>();
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
     private final Map<String, RecipeDef> recipes = new LinkedHashMap<>();
+    private final Map<String, PracticeDef> practices = new LinkedHashMap<>();
+    private final Map<String, AfflictionDef> afflictions = new LinkedHashMap<>();
     private final Map<String, ContainerDef> containers = new LinkedHashMap<>();
     private final Map<String, EnemyDef> enemies = new LinkedHashMap<>();
     private final Map<String, AllyDef> allies = new LinkedHashMap<>();
@@ -279,6 +281,9 @@ public final class ContentDb {
         list(contentDir, "jobs", new TypeReference<List<JobDef>>() {}, JobDef::id, jobs, "trabalho");
         list(contentDir, "shifts", new TypeReference<List<ShiftDef>>() {}, ShiftDef::id, shifts, "turno");
         list(contentDir, "recipes", new TypeReference<List<RecipeDef>>() {}, RecipeDef::id, recipes, "receita");
+        list(contentDir, "practices", new TypeReference<List<PracticeDef>>() {}, PracticeDef::id, practices, "prática");
+        list(contentDir, "afflictions", new TypeReference<List<AfflictionDef>>() {}, AfflictionDef::id, afflictions,
+                "aflição");
         list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
                 "contêiner");
         Path economyFile = contentDir.resolve(ECONOMY_FILE);
@@ -422,6 +427,12 @@ public final class ContentDb {
 
     /** Receitas de oficina (content/recipes.yaml, F4-05). */
     public Map<String, RecipeDef> recipes() { return recipes; }
+
+    /** Práticas do sobrenatural (content/practices.yaml, S1-01). */
+    public Map<String, PracticeDef> practices() { return practices; }
+
+    /** Aflições (content/afflictions.yaml, S1-01). */
+    public Map<String, AfflictionDef> afflictions() { return afflictions; }
     public Map<String, ContainerDef> containers() { return containers; }
     public SkillsDef skills() { return skills; }
     /** Comunidades que têm ao menos um NPC (para relatórios de reputação). */

@@ -1,0 +1,21 @@
+# Aflições (0.4, S1-01): o que o custo faz em quem o carrega.
+#   from:   tipo de custo que a origina
+#   stages: {min, tag, schedule?, work?, mood?, lines?}  vale o estágio de maior min <= quantidade
+#   schedule: nome de um conjunto de agenda do NPC (ausente no NPC = nada muda)
+#   recoversPerDay: quanto some por dia
+# As duas abaixo são as de teste do motor; o conteúdo do jogo entra no S2.
+
+- id: insonia
+  from: sono
+  stages:
+    - {min: 2, tag: cansado, mood: -5}
+    - {min: 5, tag: exausto, work: 0.5, mood: -10}
+    - {min: 9, tag: delirante, schedule: acamado}
+  recoversPerDay: 1
+
+- id: febre
+  from: calor
+  stages:
+    - {min: 2, tag: quente, mood: -5}
+    - {min: 5, tag: febril, schedule: acamado}
+  recoversPerDay: 1
