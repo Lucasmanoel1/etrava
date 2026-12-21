@@ -54,6 +54,8 @@ public final class SceneRenderer implements Disposable {
         public boolean moving;
         /** Acabou de levar um golpe (0 a 1): o sprite pisca avermelhado. */
         public float flash;
+        /** Cor (r, g, b) que multiplica o corpo de quem carrega uma aflição (S3); null = nenhuma. */
+        public float[] tom;
         /** Golpe em andamento, de 0 (começa a erguer o braço) a 1 (terminou); negativo = não está golpeando. */
         public float attack = -1f;
         /** Metros andados desde que apareceu (o quadro do andar sai daqui: o pé não desliza). */
@@ -745,6 +747,7 @@ public final class SceneRenderer implements Disposable {
                     if (glow) batch.setColor(0f, 0f, 0f, 1f);
                     else if (mask) batch.setColor(lit, lit, lit, 1f);
                     else if (a.flash > 0) batch.setColor(1f, 1f - a.flash * 0.55f, 1f - a.flash * 0.6f, 1f);
+                    else if (a.tom != null) batch.setColor(a.tom[0], a.tom[1], a.tom[2], 1f); // S3: aflição à vista
                     drawActor(a, animTime, mask);
                     if (!glow) batch.setColor(1f, 1f, 1f, 1f);
                     if (a == player) playerDrawn = true;

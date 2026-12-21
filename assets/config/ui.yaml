@@ -40,6 +40,11 @@ pecas:
   ui.sol: {}
   ui.lua: {}
   ui.bolsa: {}
+  ui.custo_sono: {}
+  ui.custo_calor: {}
+  ui.custo_memoria: {}
+  ui.custo_vigor: {}
+  ui.custo_anos: {}
   ui.vida: {}
   ui.folego: {}
   ui.encaixe_cabeca: {}

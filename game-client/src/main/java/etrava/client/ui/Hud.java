@@ -165,6 +165,14 @@ public final class Hud implements Disposable {
         baixoDoTopo = baixo;
     }
 
+    /** S3: o que o corpo do jogador carrega, com o ícone, sob a placa do topo. */
+    public void sinal(String icone, String frase) {
+        float lh = claro.getLineHeight(), y = baixoDoTopo - 4;
+        peca(icone, M + 4, Math.round(y - lh / 2f - 8), 16, 16, 1f);
+        texto(claro, frase, cClara, 0.95f, M + 4 + 16 + 4, y);
+        baixoDoTopo = y - Math.max(lh, 16);
+    }
+
     /** F4-07: linhas discretas sob a plaquinha do topo (turno do dia, aluguel, despejo): texto claro com sombra, sem peça. */
     public void rotina(List<String> linhas) {
         float lh = claro.getLineHeight(), y = baixoDoTopo - 6;

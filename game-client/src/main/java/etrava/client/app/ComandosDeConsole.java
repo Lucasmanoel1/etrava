@@ -32,7 +32,7 @@ public final class ComandosDeConsole {
             case "ajuda":
                 return "pos | tp X Y | ir X Y | area ID | hora [H] | avancar HORAS | esperar HORAS | dormir\n"
                         + "salvar [NOME] | carregar [NOME] | saves | npcs | cronica | agendar HORAS TEXTO\n"
-                        + "falar NPC | escolher N | caderno [ABA 0-5] | sabe NPC\n"
+                        + "falar NPC | escolher N | caderno [ABA 0-6] | sabe NPC\n"
                         + "telas (depuração): mochila | ficha | caderno [ABA] | mapa [comarca|regiao] | comercio ID | conteiner ID | conversa NPC | pausa\n"
                         + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
                         + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
@@ -287,6 +287,15 @@ public final class ComandosDeConsole {
                 ctx.sim.applyNow(List.of(new Effect.Scene(p[1], v.areaId())));
                 return "cena " + p[1] + (ctx.sim.view().dialogue() != null ? " aberta" : " rodou sem a tela");
             }
+            case "ensinar": {
+                if (p.length < 2 || !ctx.content.practices().containsKey(p[1]))
+                    return "use: ensinar ID (" + String.join(", ", ctx.content.practices().keySet()) + ")";
+                ctx.sim.stateWorld().practices.add(p[1]);
+                return "agora sabe " + p[1];
+            }
+            case "caderno_acao": // capturas: aperta o botão 1 ou 2 do detalhe
+                ctx.ui.notebookAction((int) num(p, 1));
+                return "";
             case "praticar": { // S1-06: ensina (se preciso) e pratica; "no" joga o custo em outro
                 if (p.length < 2 || !ctx.content.practices().containsKey(p[1]))
                     return "use: praticar ID [NPC|player] [no] (" + String.join(", ", ctx.content.practices().keySet()) + ")";

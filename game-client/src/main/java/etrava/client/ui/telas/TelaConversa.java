@@ -129,12 +129,21 @@ public final class TelaConversa {
 
         // U1b: o painel de metal com o nome numa placa sobre a borda; o retrato sobrepõe a borda esquerda
         Table caixa = c.ui.painel(d.speakerName());
+        var sinal = etrava.client.ui.Sinal.de(c.content, view, d.npcId());
+        if (sinal != null) { // S3: o que se vê de quem está mal
+            Table estado = new Table();
+            Image icone = new Image(tema.peca(sinal.icone()));
+            icone.setScaling(com.badlogic.gdx.utils.Scaling.none);
+            estado.add(icone).size(16).padRight(5);
+            estado.add(new Label(c.texts.get("aflicao." + sinal.tag()), tema.ferrugem));
+            caixa.add(estado).left().padBottom(3).row();
+        }
         caixa.add(rolagem).growX().maxHeight(maxTexto).minHeight(Math.min(maxTexto, 3 * tema.fonte.getLineHeight())).row();
         caixa.add(c.ui.teclas(c.texts.get("dialogo.dica"))).right().padTop(4).row();
 
         float largura = c.ui.largura(c.stage, 0.96f, 52);
         Table corpo = new Table();
-        Table moldura = retrato(d, altura);
+        Table moldura = retrato(d, altura, sinal);
         corpo.add(moldura).bottom().padRight(-SOBREPOE);
         corpo.add(caixa).growX().fillY().padTop(6); // U5: o painel tem a altura do retrato
         moldura.toFront(); // desenha por cima da borda do painel
@@ -239,11 +248,12 @@ public final class TelaConversa {
     }
 
     /** O retrato na moldura do tema, ampliado por inteiro (a arte é pixel art) enquanto couber no pé da tela. */
-    private Table retrato(DialogueView d, float alturaTela) {
+    private Table retrato(DialogueView d, float alturaTela, etrava.client.ui.Sinal sinal) {
         Texture tex = c.assets.portrait(d.portrait());
         float maxAltura = alturaTela * 0.36f;
         int escala = Math.max(1, (int) Math.floor(maxAltura / tex.getHeight()));
         Image imagem = new Image(new TextureRegionDrawable(new TextureRegion(tex)));
+        if (sinal != null) imagem.setColor(sinal.tom()[0], sinal.tom()[1], sinal.tom()[2], 1f);
         float w = tex.getWidth() * escala, h = tex.getHeight() * escala;
         if (h > maxAltura && escala == 1) { // retrato maior que o espaço: encolhe sem deformar
             w *= maxAltura / h;

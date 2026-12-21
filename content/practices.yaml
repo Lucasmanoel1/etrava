@@ -3,11 +3,13 @@
 #   time:     horas de relógio
 #   does:     efeitos de regra (mesmo formato dos diálogos)
 #   cost:     {kind: sono|calor|memoria|vigor|anos, amount, bearer: caster|target|bystanders|redirected}
+#   about:    o que o caderno mostra (o que se vê fazer, sem explicar o mundo)
 #   redirect: {with: {item}, to: nearest|chosen|location:<id>, leak}  só com objeto de transferência
 # As duas abaixo são as de teste do motor; o conteúdo do jogo entra no S4.
 
 - id: fechar_corte
   name: Fechar um corte
+  about: "Sal na ferida, a mão por cima e não tirar antes da hora. A carne fecha como se tivesse uma semana."
   culture: terras_ferrugem
   layer: V1
   needs: {item: sal_medicinal, qty: 1, skill: {name: oficio, min: 10}}
@@ -18,6 +20,7 @@
 
 - id: nao_queimar
   name: Não se queimar
+  about: "Com o cobre na palma, o fogo encosta e não pega. Dura coisa de uma hora."
   culture: terras_ferrugem
   layer: V1
   needs: {item: no_de_cobre, qty: 1}

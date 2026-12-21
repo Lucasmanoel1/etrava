@@ -445,6 +445,11 @@ public final class GameUi implements Disposable {
         caderno.irParaAba(tab);
     }
 
+    /** Aperta o botão 1 ou 2 do detalhe do caderno; para as capturas. */
+    public void notebookAction(int botao) {
+        caderno.apertar(botao);
+    }
+
     /** Muda de aba com as setas (para quem joga pelo teclado). */
     public void notebookTab(int delta) {
         caderno.mudarAba(delta);

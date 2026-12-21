@@ -73,6 +73,7 @@ public final class Atores {
             d.activity = "";
             d.speed = d.moving ? d.speed : 0;
             d.flash = 0;
+            d.tom = null;
             d.dano = 0;
             d.unica = null;
             d.golpe = null;
@@ -222,6 +223,8 @@ public final class Atores {
         double[] m = motion.get(a.id());
         if (d.moving && m[3] > 2.4 && ctx.scene != null && Math.floor(m[2] / 0.9) != Math.floor((m[2] - lastStep) / 0.9))
             ctx.scene.particulas.passo(d.x, d.y, d.facing);
+        var sinal = a instanceof EnemyState ? null : etrava.client.ui.Sinal.de(ctx.content, ctx.sim.view(), a == ctx.sim.view().player() ? "player" : a.id());
+        d.tom = sinal == null ? null : sinal.tom();
         d.flash = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) * 4f);
         d.dano = Math.min(1f, apres.flashes.getOrDefault(a.id(), 0f) / 0.25f);   // o recuo dura o lampejo
         d.unica = null;

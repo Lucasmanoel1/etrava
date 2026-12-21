@@ -66,6 +66,11 @@ public final class Contexto {
         return ui.moldura(icone(itemId), escolhido ? Ui.Moldura.ICONE_SEL : Ui.Moldura.ICONE);
     }
 
+    /** "3" ou "1,5". */
+    public static String numero(double v) {
+        return v == Math.rint(v) ? String.valueOf((long) v) : kg(v);
+    }
+
     public static String kg(double v) {
         return String.format(Locale.ROOT, "%.1f", v).replace('.', ',');
     }

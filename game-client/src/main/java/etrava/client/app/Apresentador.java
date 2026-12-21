@@ -188,6 +188,13 @@ public final class Apresentador {
                     ctx.audio.sfx("sfx.moedas");
                 }
                 case SimEvent.Refused r -> showNotice(ctx.texts.get(r.reason()));
+                case SimEvent.CostLanded c -> { // S3: diz que o peso foi embora, nunca para quem
+                    if (!etrava.sim.story.Afflictions.PLAYER.equals(c.owner())) showNotice(ctx.texts.get("pratica.passou"));
+                }
+                case SimEvent.AfflictionChanged a -> {
+                    if (etrava.sim.story.Afflictions.PLAYER.equals(a.owner()))
+                        showNotice(ctx.texts.get(a.tag() == null ? "aflicao.voce.passou" : "aflicao.voce." + a.tag()));
+                }
                 case SimEvent.PlayerSurrendered s -> showNotice(ctx.texts.get("combate.rendicao", ctx.ui.coins(s.moneyLost())));
                 case SimEvent.PlayerDefeated d -> {
                     acoes.pararAtaque();

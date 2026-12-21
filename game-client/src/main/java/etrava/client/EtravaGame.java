@@ -660,6 +660,8 @@ public final class EtravaGame extends ApplicationAdapter {
                     "FPS %d   pos (%.1f, %.1f)   semente %d   vel x%.1f   zoom %d   F1 console   F3 esconde",
                     Gdx.graphics.getFramesPerSecond(), v.playerX(), v.playerY(), v.seed(), ctx.timeScale, ctx.camera.pixelScale());
             ctx.hud.topo(relogioDoHud(v), v.clock().minuteOfDay(), ctx.ui.dinheiro(v), estado, depuracao, dt);
+            var sinal = etrava.client.ui.Sinal.de(ctx.content, v, "player");
+            if (sinal != null) ctx.hud.sinal(sinal.icone(), ctx.texts.get("aflicao." + sinal.tag())); // S3
             ctx.hud.rotina(etrava.client.ui.Rotina.linhasDoHud(ctx.content, ctx.sim.stateWorld(), ctx.texts)); // F4-07
             if ((v.dialogue() == null || v.dialogue().cena()) && v.trade() == null) { // a conversa e o comércio ocupam o pé da tela; a cena de grupo não
                 Combat c = ctx.sim.combat();
@@ -818,7 +820,11 @@ public final class EtravaGame extends ApplicationAdapter {
         }
         if (entrada.hoverNpc != null && drawOf(entrada.hoverNpc) != null && ctx.balloons.stream().noneMatch(b -> b[0].equals(entrada.hoverNpc))) {
             var def = ctx.content.npcs().get(entrada.hoverNpc);
-            if (headAnchor(drawOf(entrada.hoverNpc))) ctx.hud.rotulo(px[0], px[1], def != null ? def.displayName() : entrada.hoverNpc, 1f);
+            if (headAnchor(drawOf(entrada.hoverNpc))) {
+                String nome = def != null ? def.displayName() : entrada.hoverNpc;
+                var sinal = etrava.client.ui.Sinal.de(ctx.content, v, entrada.hoverNpc);
+                ctx.hud.rotulo(px[0], px[1], sinal == null ? nome : nome + " · " + ctx.texts.get("aflicao." + sinal.tag()), 1f);
+            }
         }
         if (entrada.hoverExit != null) {
             var p = ctx.sim.area().spots().get(entrada.hoverExit.spot());

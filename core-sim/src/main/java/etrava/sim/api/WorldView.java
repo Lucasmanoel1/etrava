@@ -80,6 +80,10 @@ public interface WorldView {
     String attackTarget();
     /** O personagem morreu (RF-341). */
     boolean dead();
+    /** Práticas que o jogador sabe (S1). */
+    java.util.Set<String> practices();
+    /** Aflições de alguém ("player" ou NPC): aflição → quantidade; vazio se não tem (S1). */
+    java.util.Map<String, Double> afflictions(String owner);
     /** Lugares que o jogador conhece (start, fato de {@code known} sabido ou visitado), na ordem do conteúdo. */
     java.util.Set<String> knownLocations();
     /** Reputação guardada por grupo (F4-01): id → −100..100, na ordem do conteúdo. */

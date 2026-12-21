@@ -317,6 +317,8 @@ public final class World implements WorldView {
     @Override public String attackTarget() { return attackTarget; }
     @Override public boolean dead() { return dead; }
     @Override public Set<String> knownLocations() { return lugares == null ? Set.of() : lugares.conhecidos(); }
+    @Override public Set<String> practices() { return practices; }
+    @Override public Map<String, Double> afflictions(String owner) { return afflictions.getOrDefault(owner, Map.of()); }
     @Override public List<String> party() { return party; }
     @Override public double allyHealth(String npcId) {
         AllyState a = allies.get(npcId);

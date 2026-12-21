@@ -36,16 +36,21 @@ import java.util.function.Consumer;
  * o fato escolhido (ou abre o documento), Esc fecha.
  */
 public final class TelaCaderno {
-    public static final int ABAS = 6;
-    /** As abas, na ordem: 0 ouvi dizer, 1 vi e li, 2 pessoas, 3 lugares, 4 documentos, 5 grupos (F4-07; some sem grupos). */
-    private static final String[] NOMES = {"ouvi", "vi", "pessoas", "lugares", "documentos", "grupos"};
+    public static final int ABAS = 7;
+    /** As abas, na ordem: 0 ouvi dizer, 1 vi e li, 2 pessoas, 3 lugares, 4 documentos, 5 grupos (F4-07; some sem grupos), 6 práticas (S3; some sem saber nenhuma). */
+    private static final String[] NOMES = {"ouvi", "vi", "pessoas", "lugares", "documentos", "grupos", "praticas"};
 
     /** Onde o foco do teclado fica depois de refazer a tela. */
     private enum ModoFoco { MANTER, ABA, PRIMEIRO, NENHUM }
 
     /** Um item da lista e o que o detalhe mostra dele; {@code fazer} é a ação do botão do detalhe (ou null). */
     private record Item(String chave, String linha1, boolean destaque, String linha2, String titulo, String sub,
-            String corpo, boolean marcado, String acao, Runnable fazer) {}
+            String corpo, boolean marcado, String acao, Runnable fazer, String acao2, Runnable fazer2) {
+        Item(String chave, String linha1, boolean destaque, String linha2, String titulo, String sub, String corpo,
+                boolean marcado, String acao, Runnable fazer) {
+            this(chave, linha1, destaque, linha2, titulo, sub, corpo, marcado, acao, fazer, null, null);
+        }
+    }
 
     private final Contexto c;
     private final Table raiz = new Table();
@@ -53,8 +58,11 @@ public final class TelaCaderno {
     private Runnable aoFechar = () -> { };
 
     private int aba;
-    /** Quantas abas aparecem: a de grupos só existe para quem tem grupos (F4-07). */
-    private int visiveis = ABAS - 1;
+    /** As abas que aparecem, na ordem: grupos só para quem tem grupos (F4-07), práticas só para quem sabe alguma (S3). */
+    private List<Integer> visiveis = List.of(0, 1, 2, 3, 4);
+    /** Prática que espera a confirmação do custo: 1 = fica comigo, 2 = passa adiante, 0 = nenhuma. */
+    private int armada;
+    private int apertarDepois;
     private final String[] escolhaPorAba = new String[ABAS];
     private boolean pendente = true;
     private String assinatura = "";
@@ -67,7 +75,7 @@ public final class TelaCaderno {
     private List<Item> itens = List.of();
     private final List<Table> linhas = new ArrayList<>();
     private Label dTitulo, dSub, dNota, dCorpo;
-    private TextButton dAcao;
+    private TextButton dAcao, dAcao2;
     private com.badlogic.gdx.scenes.scene2d.ui.Cell<Label> cSub;
 
     public TelaCaderno(Contexto c) {
@@ -104,7 +112,7 @@ public final class TelaCaderno {
     }
 
     public void mudarAba(int delta) {
-        irParaAba(Math.floorMod(aba + delta, visiveis));
+        irParaAba(visiveis.get(Math.floorMod(visiveis.indexOf(aba) + delta, visiveis.size())));
     }
 
     /** Monta (se algo mudou) ou esconde. */
@@ -113,13 +121,19 @@ public final class TelaCaderno {
             Ui.esconder(raiz);
             return;
         }
-        visiveis = gruposVisiveis(view).isEmpty() ? ABAS - 1 : ABAS;
-        if (aba >= visiveis) aba = 0;
-        String sig = view.knowledge().size() + "|" + view.markedFacts().size() + "|" + visiveis + "|" + view.grupos();
+        List<Integer> mostra = new ArrayList<>(List.of(0, 1, 2, 3, 4));
+        if (!gruposVisiveis(view).isEmpty()) mostra.add(5);
+        if (!view.practices().isEmpty()) mostra.add(6);
+        visiveis = mostra;
+        if (!visiveis.contains(aba)) aba = 0;
+        String sig = view.knowledge().size() + "|" + view.markedFacts().size() + "|" + visiveis + "|" + view.grupos()
+                + (aba == 6 ? "|" + view.practices() + view.inventory() : "");
         if (pendente || !sig.equals(assinatura)) {
             assinatura = sig;
             pendente = false;
             montar(view);
+            if (apertarDepois != 0) apertar(apertarDepois);
+            apertarDepois = 0;
         }
         raiz.setVisible(true);
     }
@@ -190,8 +204,12 @@ public final class TelaCaderno {
         detalhe = c.ui.rolagem(texto);
         dir.add(detalhe).grow().row();
         dAcao = c.botao("", this::acionar);
-        dir.add(dAcao).right().padTop(6).row();
-        dir.add(c.ui.teclas(c.texts.get("caderno.dica"), true)).right().padTop(4);
+        dAcao2 = c.botao("", () -> escolhido().fazer2().run());
+        Table acoes = new Table();
+        acoes.add(dAcao2).padRight(6);
+        acoes.add(dAcao);
+        dir.add(acoes).right().padTop(6).row();
+        dir.add(c.ui.teclas(c.texts.get(aba == 6 ? "caderno.dica_pratica" : "caderno.dica"), true)).right().padTop(4);
 
         Table livro = new Table();
         livro.add(esq).size(pw, ph);
@@ -203,6 +221,7 @@ public final class TelaCaderno {
             foco.adicionar(linhas.get(i), () -> ativar(it.chave()), d -> mudar(d, ModoFoco.PRIMEIRO));
         }
         foco.adicionar(dAcao);
+        foco.adicionar(dAcao2);
         foco.aoFocar(i -> {
             if (i < itens.size()) selecionar(itens.get(i).chave());
         });
@@ -210,7 +229,7 @@ public final class TelaCaderno {
         // as abas-fita saem da borda direita do livro, por cima dele
         Table abas = new Table();
         abas.top().left();
-        for (int i = 0; i < visiveis; i++) {
+        for (int i : visiveis) {
             int destino = i;
             final TextButton[] ref = new TextButton[1];
             TextButton b = new TextButton(c.texts.get("caderno.aba." + NOMES[i]), c.tema.aba);
@@ -236,11 +255,11 @@ public final class TelaCaderno {
         raiz.addActor(foco);
 
         selecionar(escolhaPorAba[aba]);
-        int n = itens.size(), total2 = n + 1 + visiveis;
+        int n = itens.size(), total2 = n + 2 + visiveis.size(), naAba = n + 2 + visiveis.indexOf(aba);
         switch (modo) {
             case MANTER -> foco.restaurar(focado < total2 ? focado : -1);
-            case ABA -> foco.restaurar(n + 1 + aba);
-            case PRIMEIRO -> foco.restaurar(n > 0 ? 0 : n + 1 + aba);
+            case ABA -> foco.restaurar(naAba);
+            case PRIMEIRO -> foco.restaurar(n > 0 ? 0 : naAba);
             default -> foco.restaurar(-1);
         }
         modo = ModoFoco.MANTER;
@@ -309,6 +328,12 @@ public final class TelaCaderno {
                     r.add(new Item(g.id(), g.name(), true, palavra, g.name(), "", c.texts.get("grupo.detalhe", palavra), false, null, null));
                 }
             }
+            case 6 -> {
+                for (String id : view.practices()) {
+                    var p = c.content.practices().get(id);
+                    if (p != null) r.add(pratica(p, view));
+                }
+            }
             default -> {
                 for (String id : view.inventory().keySet()) {
                     var item = c.content.items().get(id);
@@ -320,6 +345,61 @@ public final class TelaCaderno {
             }
         }
         return r;
+    }
+
+    /**
+     * Uma prática (S3): o que pede, quanto tempo leva, o que custa e com quem fica o custo — antes de fazer. Se o
+     * custo passa adiante, o caderno diz que passa, nunca para quem.
+     */
+    private Item pratica(etrava.sim.content.PracticeDef p, WorldView view) {
+        var custo = p.cost();
+        String peso = custo == null ? "" : c.texts.get("custo." + custo.kind(), Contexto.numero(custo.amount()));
+        boolean sempreDesvia = custo != null && "redirected".equals(custo.bearer());
+        boolean temNo = p.redirect() != null && view.inventory().getOrDefault(p.redirect().with().item(), 0) > 0;
+        StringBuilder corpo = new StringBuilder(p.about() == null ? "" : p.about() + "\n\n");
+        var pede = p.needs();
+        if (pede != null && pede.item() != null) {
+            var item = c.content.items().get(pede.item());
+            corpo.append(c.texts.get("pratica.pede", item == null ? pede.item() : item.displayName(), pede.itemQty(),
+                    view.inventory().getOrDefault(pede.item(), 0))).append("\n");
+        }
+        if (pede != null && pede.skill() != null) {
+            var h = c.content.skills().skill(pede.skill().name());
+            corpo.append(c.texts.get("pratica.mao", h == null ? pede.skill().name() : h.displayName(), Contexto.numero(pede.skill().min()),
+                    (int) Math.floor(view.skills().getOrDefault(pede.skill().name(), 0.0)))).append("\n");
+        }
+        corpo.append(c.texts.get(p.hours() == 1 ? "pratica.leva_uma" : "pratica.leva", Contexto.numero(p.hours())));
+        if (custo != null) corpo.append("\n\n").append(c.texts.get("pratica.custa", peso)).append("\n")
+                .append(c.texts.get(sempreDesvia ? "pratica.fica.outro" : "pratica.fica." + custo.bearer()));
+        if (custo != null && temNo && !sempreDesvia)
+            corpo.append("\n").append(c.texts.get(p.redirect().leakOrZero() > 0 ? "pratica.no_volta" : "pratica.no"));
+        boolean dois = custo != null && temNo && !sempreDesvia;
+        return new Item(p.id(), p.displayName(), true, peso, p.displayName(), "", corpo.toString(), false,
+                c.texts.get("pratica.fazer"), () -> confirmar(p.id(), 1, sempreDesvia ? "pratica.confirma.outro" : "pratica.confirma.eu", peso),
+                dois ? c.texts.get("pratica.passar") : null, dois ? () -> confirmar(p.id(), 2, "pratica.confirma.outro", peso) : null);
+    }
+
+    /** O primeiro aperto mostra o preço; o segundo, no mesmo botão, faz. */
+    private void confirmar(String id, int qual, String aviso, String peso) {
+        if (armada == qual) {
+            armada = 0;
+            aoFechar.run();
+            c.comando.accept(new Command.Practice(id, null, qual == 2));
+            return;
+        }
+        armada = qual;
+        dNota.setText(c.texts.get(aviso, peso));
+        dNota.setVisible(true);
+        Item it = escolhido();
+        dAcao.setText(qual == 1 ? c.texts.get("pratica.confirmar") : it.acao());
+        if (it.acao2() != null) dAcao2.setText(qual == 2 ? c.texts.get("pratica.confirmar") : it.acao2());
+        raiz.validate();
+        detalhe.setScrollY(detalhe.getMaxY());
+    }
+
+    private Item escolhido() {
+        for (Item it : itens) if (it.chave().equals(escolhaPorAba[aba])) return it;
+        return null;
     }
 
     /** Os grupos do caderno: os da região da origem e os que já mudaram (sem número, só a palavra). */
@@ -409,13 +489,18 @@ public final class TelaCaderno {
             dCorpo.setText(itens.isEmpty() ? "" : c.texts.get("caderno.sem_selecao"));
             dNota.setVisible(false);
             dAcao.setVisible(false);
+            dAcao2.setVisible(false);
             return;
         }
         dTitulo.setText(sel.titulo());
         dSub.setText(sel.sub());
         cSub.height(sel.sub().isEmpty() ? com.badlogic.gdx.scenes.scene2d.ui.Value.zero : com.badlogic.gdx.scenes.scene2d.ui.Value.prefHeight);
         dCorpo.setText(sel.corpo());
+        armada = 0;
+        dNota.setText(c.texts.get("caderno.marcado"));
         dNota.setVisible(sel.marcado());
+        dAcao2.setVisible(sel.acao2() != null);
+        if (sel.acao2() != null) dAcao2.setText(sel.acao2());
         dAcao.setVisible(sel.acao() != null);
         if (sel.acao() != null) dAcao.setText(sel.acao());
         dCorpo.invalidateHierarchy();
@@ -428,7 +513,18 @@ public final class TelaCaderno {
             selecionar(chave);
             return;
         }
-        acionar();
+        if (aba != 6) acionar(); // prática custa caro: só pelo botão
+    }
+
+    /** Aperta o botão 1 ou 2 do detalhe (capturas e testes). */
+    public void apertar(int botao) {
+        if (pendente) { // ainda não montou: aperta assim que montar
+            apertarDepois = botao;
+            return;
+        }
+        Item it = escolhido();
+        Runnable r = it == null ? null : botao == 2 ? it.fazer2() : it.fazer();
+        if (r != null) r.run();
     }
 
     private void acionar() {

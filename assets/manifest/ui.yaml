@@ -416,3 +416,33 @@
   scale: 2
   source: "kit da interface (Blender, tools/blender/ui/kit.py); pele padrão ferrugem"
   license: "proprio"
+- id: "ui.custo_sono"
+  type: "ui"
+  file: "ui/ornado/custo_sono.png"
+  scale: 2
+  source: "desenhado por script (tools/art/ui_ornado.py)"
+  license: "proprio"
+- id: "ui.custo_calor"
+  type: "ui"
+  file: "ui/ornado/custo_calor.png"
+  scale: 2
+  source: "desenhado por script (tools/art/ui_ornado.py)"
+  license: "proprio"
+- id: "ui.custo_memoria"
+  type: "ui"
+  file: "ui/ornado/custo_memoria.png"
+  scale: 2
+  source: "desenhado por script (tools/art/ui_ornado.py)"
+  license: "proprio"
+- id: "ui.custo_vigor"
+  type: "ui"
+  file: "ui/ornado/custo_vigor.png"
+  scale: 2
+  source: "desenhado por script (tools/art/ui_ornado.py)"
+  license: "proprio"
+- id: "ui.custo_anos"
+  type: "ui"
+  file: "ui/ornado/custo_anos.png"
+  scale: 2
+  source: "desenhado por script (tools/art/ui_ornado.py)"
+  license: "proprio"

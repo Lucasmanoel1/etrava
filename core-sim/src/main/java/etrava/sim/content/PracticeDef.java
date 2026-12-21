@@ -10,10 +10,11 @@ import com.fasterxml.jackson.databind.JsonNode;
  * @param time     horas de relógio que ela gasta (padrão 1)
  * @param does     lista de efeitos de regra (mesmo formato dos diálogos), lida por {@code Rules.effects}
  * @param cost     o custo
+ * @param about    o que o caderno diz dela (o que se viu fazer, nunca como o mundo funciona)
  * @param redirect como o custo muda de dono com um objeto de transferência; ausente = não redireciona
  */
 public record PracticeDef(String id, String name, String culture, String layer, Needs needs, Double time,
-        JsonNode does, Cost cost, Redirect redirect) {
+        JsonNode does, Cost cost, Redirect redirect, String about) {
 
     /** Tipos de custo aceitos. */
     public static final java.util.List<String> KINDS = java.util.List.of("sono", "calor", "memoria", "vigor", "anos");

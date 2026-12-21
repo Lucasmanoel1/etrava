@@ -12,6 +12,8 @@ e rode de novo. Os ícones de item têm o próprio acabamento em `icones_acabame
 import os
 from PIL import Image
 
+from icones_acabamento import na_paleta
+
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SAIDA = os.path.join(RAIZ, "assets", "ui", "ornado")
 
@@ -405,6 +407,32 @@ def medalhao():
     return im
 
 
+# S3: um ícone 16x16 por tipo de custo. o = contorno, 1 a 4 = bronze da sombra ao brilho, f/g = frio, r/b = brasa
+CORES = {"o": O, "1": B1, "2": B2, "3": B3, "4": B4, "f": (74, 88, 104, 255), "g": (152, 170, 184, 255),
+         "r": GEMA, "b": GEMA_LUZ}
+CUSTOS = {
+    "sono": ["", "", "", "    oooooooo", "  oo33333333oo", " o334444444433o", "o34oogggggoo43o", "o4oggfoofggggo4o",
+             " oggffoo4ofggo", "  oggfoooofgo", "   ooggggggo", " 1  oooooooo  1", "  11        11", "    11111111", "", ""],
+    "calor": ["       o", "      oro", "      orro", "     orrbo", "    orrbbo o", "   orrbbbooro", "   orbb4bbrro",
+              "  orrb44bbbro", "  orbb444bbro", "  orbb4444bro", "  orrb4444bro", "   orbb44bro", "    orrbbro", "     ooooo", "", ""],
+    "memoria": ["", "   oooooooooo", "  o4444444443o", "  o4444444443o", "  o4111111443o", "  o4444444443o", "  o411111444oo",
+                "  o44444444o", "  o4111144o  o", "  o444444o", "  o411144o o", "  o444444oo", "  o3333333o  o", "   ooooooo", "", ""],
+    "vigor": ["", "", "    oo oo oo", "   o44o44o43o", "   o34o34o33oo", "  oo33o33o33o3o", " o3o33333333o3o", " o33333333333o",
+              "  o3333333332o", "   o222222222o", "   o22222222o", "    o111111o", "    o222222o", "    oooooooo", "", ""],
+    "anos": ["", "   oooooooooo", "   o44444433o", "    oggggggo", "    o4444g4o", "     o4444o", "      o44o", "       oo",
+             "      oggo", "     og4ggo", "    ogg4gggo", "    o444444o", "   o33333322o", "   oooooooooo", "", ""],
+}
+
+
+def desenho(linhas):
+    im = nova(16, 16)
+    for y, linha in enumerate(linhas):
+        for x, c in enumerate(linha):
+            if c in CORES:
+                px(im, x, y, na_paleta(CORES[c]))
+    return im
+
+
 def main():
     os.makedirs(SAIDA, exist_ok=True)
     pecas = {
@@ -428,6 +456,7 @@ def main():
         "medalhao": medalhao(),
         "encaixe_acao": encaixe(28),
         "encaixe_peq": encaixe(20),
+        **{"custo_" + k: desenho(v) for k, v in CUSTOS.items()},
     }
     for nome, im in pecas.items():
         im.save(os.path.join(SAIDA, nome + ".png"))

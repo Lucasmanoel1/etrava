@@ -1,0 +1,12 @@
+# S3 (0.4) — práticas no caderno e sinais de aflição. gradlew :game-client:captures -Proteiro=s3 -Psaida=build/s3/s3
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: praticas, tamanhos: [[1280, 720], [1920, 1080]], tela: caderno, area: vila, cmds: ["hora 10", "habilidade oficio 20", "dar sal_medicinal 2", "dar no_de_cobre", "ensinar fechar_corte", "ensinar nao_queimar", "caderno 6"]}
+  - {nome: praticas_confirma, tamanho: [1280, 720], tela: caderno, area: vila, cmds: ["hora 10", "habilidade oficio 20", "dar sal_medicinal 2", "dar no_de_cobre", "ensinar fechar_corte", "caderno 6", "caderno_acao 2"]}
+  - {nome: praticas_caldris, tamanho: [1280, 720], tela: caderno, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "hora 10", "ensinar fechar_corte", "caderno 6"]}
+  - {nome: conversa_insonia, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: taverna, cmds: ["hora 12", "aflicao taberneira insonia 6", "conversa taberneira"]}
+  - {nome: conversa_febre, tamanho: [1280, 720], tela: conversa, area: taverna, cmds: ["hora 12", "aflicao taberneira febre 6", "conversa taberneira"]}
+  - {nome: hud_sao, tamanho: [1280, 720], area: vila, cmds: ["tp 31 37", "hora 10", "zoom 2"]}
+  - {nome: hud_insonia, tamanho: [1280, 720], area: vila, cmds: ["tp 31 37", "hora 10", "aflicao player insonia 6", "zoom 2"]}
+  - {nome: hud_febre, tamanho: [1280, 720], area: vila, cmds: ["tp 31 37", "hora 10", "aflicao player febre 6", "zoom 2"]}
