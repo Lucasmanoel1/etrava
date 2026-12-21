@@ -131,7 +131,7 @@ class MigracaoTest {
         sim.fastForward(2 * Math.round(sim.view().clock().ticksPerDay()));
         Path novo = dir.resolve(nome + ".etrava");
         sim.save(novo, "2026-01-01");
-        assertEquals(9, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        assertEquals(SaveGame.SCHEMA_VERSION, entrada(novo, "meta.json").path("schemaVersion").asInt());
         assertEquals("pedra_mansa", entrada(novo, "state.json").path("origin").asText());
         Simulation volta = Simulation.load(content, novo);
         assertEquals(sim.stateHash(), volta.stateHash());
@@ -212,5 +212,33 @@ class MigracaoTest {
             assertTrue(sim.step().stream().noneMatch(e -> e instanceof SimEvent.PlaceDiscovered), area);
         }
         assertTrue(sim.view().knownLocations().containsAll(List.of("pedra_mansa", "posto_encruzilhada")));
+    }
+
+    /** S1-02: os saves de exemplo do esquema 9 migram para o 10, avançam 2 dias, salvam e voltam iguais; aflição entra no hash. */
+    @ParameterizedTest
+    @ValueSource(strings = {"esquema9_dia3", "esquema9_dia15", "esquema9_fornal_dia15"})
+    void savesDoEsquema9CarregamNoEsquema10(String nome, @TempDir Path dir) throws Exception {
+        Path antigo = Path.of("src/test/resources/saves/" + nome + ".json");
+        assertEquals(9, entrada(antigo, "meta.json").path("schemaVersion").asInt());
+        Simulation sim = Simulation.load(content, antigo);
+        assertTrue(sim.stateWorld().afflictions.isEmpty());
+        assertTrue(sim.stateWorld().practices.isEmpty());
+        sim.fastForward(2 * Math.round(sim.view().clock().ticksPerDay()));
+        Path novo = dir.resolve(nome + ".etrava");
+        sim.save(novo, "2026-01-01");
+        assertEquals(10, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        Simulation volta = Simulation.load(content, novo);
+        assertEquals(sim.stateHash(), volta.stateHash());
+
+        String antes = sim.stateHash();
+        sim.stateWorld().afflictions.computeIfAbsent("belmiro", k -> new java.util.TreeMap<>()).put("insonia", 4.0);
+        sim.stateWorld().practices.add("fechar_corte");
+        assertNotEquals(antes, sim.stateHash());
+        Path com = dir.resolve(nome + "_com.etrava");
+        sim.save(com, "2026-01-01");
+        Simulation volta2 = Simulation.load(content, com);
+        assertEquals(sim.stateHash(), volta2.stateHash());
+        assertEquals(4.0, volta2.stateWorld().afflictions.get("belmiro").get("insonia"));
+        assertTrue(volta2.stateWorld().practices.contains("fechar_corte"));
     }
 }

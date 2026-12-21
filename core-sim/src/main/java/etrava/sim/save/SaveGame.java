@@ -43,7 +43,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 9;
+    public static final int SCHEMA_VERSION = 10;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -134,6 +134,10 @@ public final class SaveGame {
         @Override public void apply(ObjectNode state) {
             state.put("origin", World.ORIGEM_PADRAO);
         }
+    }, new Migration() {
+        /** 9 → 10 (S1-02): entram aflições e práticas conhecidas; o padrão é vazio, então nada a escrever. */
+        @Override public int from() { return 9; }
+        @Override public void apply(ObjectNode state) {}
     });
 
     /** Troca, em qualquer texto do estado, os ids e os "area/ponto" das áreas que mudaram de nome no M7. */
@@ -436,6 +440,17 @@ public final class SaveGame {
             ObjectNode desgaste = life.putObject("desgaste");
             w.desgaste.forEach(desgaste::put);
         }
+        if (!w.afflictions.isEmpty()) { // S1-02: só quando há aflição, para quem não tem ficar como era
+            ObjectNode af = life.putObject("afflictions");
+            w.afflictions.forEach((dono, mapa) -> {
+                ObjectNode o = af.putObject(dono);
+                mapa.forEach(o::put);
+            });
+        }
+        if (!w.practices.isEmpty()) {
+            ArrayNode pr = life.putArray("practices");
+            w.practices.forEach(pr::add);
+        }
 
         ObjectNode combat = root.putObject("combat");
         combat.put("health", w.health).put("stamina", w.stamina).put("nextEnemySeq", w.nextEnemySeq)
@@ -641,6 +656,12 @@ public final class SaveGame {
         life.path("skills").properties().forEach(e -> w.skills.put(e.getKey(), e.getValue().asDouble()));
         life.path("jobDay").properties().forEach(e -> w.jobDay.put(e.getKey(), e.getValue().asInt()));
         life.path("desgaste").properties().forEach(e -> w.desgaste.put(e.getKey(), e.getValue().asDouble())); // F4-04: padrão = sem desgaste
+        life.path("afflictions").properties().forEach(e -> { // S1-02: padrão = sem aflições
+            Map<String, Double> m = new java.util.TreeMap<>();
+            e.getValue().properties().forEach(a -> m.put(a.getKey(), a.getValue().asDouble()));
+            w.afflictions.put(e.getKey(), m);
+        });
+        life.path("practices").forEach(n -> w.practices.add(n.asText()));
         JsonNode combat = root.path("combat");
         // -1 (save migrado da versão 4) = cheio; a Simulation ajusta ao máximo verdadeiro ao carregar
         w.health = combat.path("health").asDouble(-1);

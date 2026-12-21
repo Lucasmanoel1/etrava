@@ -110,6 +110,10 @@ public final class World implements WorldView {
     public double hunger;
     /** Tipo de item → desgaste de 0 a 100 (F4-04, D-180); ausente = 0. */
     public final Map<String, Double> desgaste = new TreeMap<>();
+    /** Aflições (S1-02): dono ({@code player} ou id de NPC) → aflição → quantidade. Ordem estável; sem entradas zeradas. */
+    public final Map<String, Map<String, Double>> afflictions = new TreeMap<>();
+    /** Práticas que o jogador conhece (S1-02). Ordem estável. */
+    public final Set<String> practices = new TreeSet<>();
     /** Trabalho → último dia em que foi feito (um por dia). */
     public final Map<String, Integer> jobDay = new TreeMap<>();
 
