@@ -1,0 +1,38 @@
+# Oren. Voz: paciente, exato, cansado; conta portas, passos e horas. Só passa: no Cap. I do d2 ao fim do A2,
+# no Cap. II alguns dias em Brasa-Velha. A rotina dele é perguntar; as falas falam do dia, nunca do que procura.
+npc: estranho
+passing: true
+act1:
+  - "Hoje bati em nove portas. Sete abriram, duas só olharam pela fresta."
+  - "Dormi quatro horas na mesa do canto. A Marta cobra a mesa como se fosse cama."
+  - "Meus sapatos têm onze anos e duas solas. A terceira vai ser da estrada de vocês."
+  - "Li todas as pedras do cemitério. As mais velhas já não dizem nada, mas eu li igual."
+  - "Tomei a sopa devagar, para durar até a noite. Não durou."
+  - "Aqui o povo responde com outra pergunta. Eu tenho paciência; tenho pouco mais que isso."
+  - "Contei os passos da praça até a taverna: cento e doze. Amanhã conto de novo, para ter o que fazer."
+  - "Lavei a única camisa no poço. Estou esperando ela secar e o dia passar, o que vier primeiro."
+  - "Perguntei a um menino o caminho do moinho. Ele me levou até lá e cobrou na volta."
+  - "Não precisa ter pressa comigo. Eu espero melhor do que falo."
+  - "A cama do canto tem uma tábua solta. Já sei de que lado ela range."
+  - "Comprei pão de ontem pelo preço de hoje. Na estrada a gente aprende a não discutir com padeiro."
+  - "Desculpe a barba. Em cada vila nova eu prometo fazer, e em cada vila nova eu esqueço."
+act2:
+  - "O forno daqui esquenta a rua inteira. Durmo melhor do que mereço."
+  - "Subi a escada do Cadinho trinta e uma vezes desde que cheguei. Ela não ficou mais curta."
+  - "Aqui o pão vem com cinza. Já me disseram que a cinza é de graça."
+  - "Fiz a mesma pergunta a três pessoas e ganhei quatro respostas. Cidade é isso."
+  - "Meus joelhos sabem quando chego a um lugar novo. Reclamam dois dias e depois se calam."
+  - "O cão do forno me cheirou e foi embora. Pelo menos alguém aqui decide depressa."
+  - "Fiz a barba, enfim. Ninguém notou, o que diz muito da barba."
+  - "Sentei na mesa de sempre. Em dois dias, qualquer mesa vira a de sempre."
+  - "Comi carne hoje. Não sei de quê, e antes do almoço eu não pergunto mais nada."
+any:
+  - {when: {weather: chuva}, text: "Choveu na minha única camisa. Está chovendo dentro dela agora."}
+  - {when: {weather: sol}, text: "Sol bom para andar. Pena que eu já cheguei."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acordei antes do galo. Ele ainda não me perdoou."}
+  - {when: {time: {hourFrom: 17, hourTo: 22}}, text: "A essa hora eu sento e espero. Não é nada; é só costume."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você me cumprimenta como quem lembra de mim. Faz tempo que ninguém lembra."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode passar. Eu não peço o que não me dão."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também anda contando as tábuas do teto? Eu conto as minhas faz anos."}
+  - {when: {flag: esteve_fora}, text: "Andou pela estrada? Então já sabe que ela não termina, só muda de nome."}
+  - {when: {flag: operario_de_fornal}, text: "Você tem a tosse de quem respirou fumaça. Passa com o tempo; o tempo é que não passa."}

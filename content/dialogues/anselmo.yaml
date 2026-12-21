@@ -19,7 +19,7 @@ nodes:
       - text: "O senhor está com cara de quem não dormiu."
         when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}
         goto: insone
-      - {text: "Fico em pé mesmo."}
+      - {text: "Hoje não, obrigado."}
   cemiterio:
     text: "Visito. Lá eu conheço mais gente do que aqui."
   arvore:

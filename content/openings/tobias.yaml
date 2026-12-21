@@ -1,0 +1,57 @@
+# Tobias. Voz: carregador grande e manso; frase simples, pede desculpa por ocupar lugar, fala do corpo e do saco.
+# Gosta de bicho e de criança, conta mal e sabe disso. Nada de estrada perigosa: isso é da Vessa.
+npc: tobias
+act1:
+  - "Opa, desculpa. Foi o saco, não fui eu."
+  - "Levantei doze fardos antes do sol. O décimo terceiro me levantou."
+  - "Comi três pães no almoço. O Ibbo diz que sou o carregador mais caro da estrada."
+  - "Desculpa o cheiro. É sal com suor, não sai."
+  - "Tem uma andorinha fazendo ninho em cima da porta. Eu abaixo a cabeça para não incomodar."
+  - "Meu ombro está roxo. Não dói, só está roxo."
+  - "A Vessa me ensinou a contar até cem. Eu conto saco, ela conta gente."
+  - "Pisei no pé de um carroceiro sem querer e pedi desculpa três vezes. Na terceira ele ficou mais bravo."
+  - "Se ficar parado aí, eu desvio. Mas desvio devagar."
+  - "Hoje o sal está pesado. O Ibbo diz que sal pesa sempre igual, mas hoje não."
+  - "Minha mãe dizia que eu já nasci grande. Acho que ela exagerava."
+  - "Quebrei a alça do cesto. Não foi força, foi costume."
+  - "Gosto de carregar de manhã. O sal ainda está frio."
+  - "Achei uma ferradura na estrada e guardei para dar sorte. Já tropecei nela duas vezes."
+  - "O banco do fogo quebrou quando eu sentei. Já consertei. Quase direito."
+  - "Desculpa, eu estava cantando. Canto mal quando carrego, e carrego sempre."
+  - "Uma criança de caravana subiu no meu ombro e não quis descer. Fiquei parado até a mãe chamar."
+  - "Tenho calo em cima de calo. O de baixo já nem reclama."
+  - "O Ibbo me deu folga e eu vim carregar. Não sei o que fazer com a mão parada."
+  - "Cuidado com a tábua solta. Eu já caí nela duas vezes, para ter certeza."
+  - "Esbarrei no poste da cerca e pedi desculpa para ele. Ninguém viu, né?"
+act2:
+  - "Tem tanta carroça agora que eu carrego até dormindo. Sonhei com saco."
+  - "O Ibbo está pagando metade em pão. Eu não ligo, eu gosto de pão."
+  - "Desculpa. A estrada encheu e eu continuo do mesmo tamanho."
+  - "Ajudei uma família a tirar a carroça da lama. Não tinham moeda, me deram uma maçã."
+  - "A andorinha da porta foi embora. Deixou o ninho, e eu não mexo."
+  - "Um velho pediu para eu carregar ele até o fogo. Pesava menos que um fardo."
+  - "Ando com fome mais cedo. Deve ser a idade, ou o pão que diminuiu."
+  - "Aprendi a fazer conta de cabeça. Erro menos que antes e mais que a Vessa."
+  - "Meu joelho estala quando eu agacho. Agacho devagar, para ele não acordar."
+  - "Tem gente dormindo encostada nos fardos. Eu tiro o fardo bem devagar."
+  - "Rasguei a camisa nas costas. Agora todo mundo vê o meu ombro roxo."
+  - "Desculpa ficar olhando. É que eu não conheço mais quase ninguém que passa."
+  - "O cachorro da estrada agora me segue. Eu divido o pão, ele divide o caminho."
+  - "Carreguei um baú que tilintava. Não perguntei o que era, mas fiquei curioso o dia inteiro."
+  - "Choveu no sal de uma carroça e o dono chorou. Eu ajudei a chorar um pouco."
+  - "Uma moça de caravana disse que eu tenho voz bonita. Agora canto mais, desculpa."
+  - "O Ibbo anda contando tudo duas vezes. Eu carrego tudo uma, que é o meu jeito."
+  - "Achei uma bota sozinha na estrada. Esperei o dono até o almoço."
+  - "Teve carroça chegando a noite toda e eu dormi pouco. Desculpa se eu bocejar em você."
+  - "Não cabe mais saco no barracão. Estou empilhando do lado de fora e pedindo para não chover."
+  - "Tem menino de estrada que quer medir força comigo. Eu sempre perco, é mais rápido."
+any:
+  - {when: {weather: chuva}, text: "Sal e chuva não se gostam. Eu fico no meio, apartando."}
+  - {when: {weather: sol}, text: "Com esse sol, o saco esquenta no ombro. Parece que carrego pão."}
+  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Bom dia. Já carreguei metade do dia, e o dia nem acordou."}
+  - {when: {time: {hourFrom: 19, hourTo: 21}}, text: "Agora é a hora do fogo. Pode sentar, que eu chego para lá."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei o lugar perto do fogo para você. Sentei em cima, para ninguém pegar."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Desculpa. Quer dizer, não sei se é desculpa. Estou carregando."}
+  - {when: {afflicted: {who: npc, id: febre, min: 2}}, text: "Estou quente, mas carrego igual. Só que mais devagar."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de quem carregou a noite inteira. Senta um pouco."}
+  - {when: {flag: esteve_fora}, text: "Você sumiu uns dias. Eu contei, mas perdi a conta."}

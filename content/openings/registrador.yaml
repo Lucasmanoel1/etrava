@@ -1,0 +1,32 @@
+# Aurel Dask. Voz: lê o próprio dia como quem lê decreto; consta, fica registrado, por escrito. Só passa: na vila
+# da chegada da comitiva até ela partir; no Cap. II só no acampamento do vau, se o A2 terminou em `averiguacao`.
+npc: registrador
+passing: true
+act1:
+  - "Consta que choveu sobre a tenda esta noite. Consta também que a tenda não concordou."
+  - "Fica registrado que a sopa da taverna é salgada. Não é queixa, é constatação."
+  - "O papel desta região absorve umidade com zelo exemplar. Escrevo cada linha duas vezes."
+  - "A tinta engrossou com o frio. Despacho hoje em letra miúda, por economia."
+  - "Dormi mal, o que não consta de livro nenhum. Ainda."
+  - "Um ganso entrou na tenda e saiu com um lacre. O fato foi comunicado ao ganso."
+  - "Informo que a pena quebrou. Informo também que eu tinha outra."
+  - "As botas foram engraxadas antes da lama. A ordem dos acontecimentos não foi favorável."
+  - "Recebo reclamações das oito às doze. Estamos fora do horário, mas dentro da paciência."
+  - "Caldris tem sete tipos de carimbo. Trouxe cinco, o que já foi motivo de comentário."
+act2:
+  - "O rio passa sem pedir licença. Anotei, por dever e não por gosto."
+  - "Os mosquitos do vau não constam de planta alguma. Constam do meu pescoço."
+  - "O acampamento cheira a lona molhada. Fica consignado o cheiro, já que nada mais fica."
+  - "A mesa de campanha pende para a esquerda. Escrevo inclinado para a direita, por compensação."
+  - "Esta manhã o café estava frio e a água de lavar, quente. Assinei assim mesmo."
+  - "Trouxeram pedras para firmar a tenda. As pedras se mostraram mais firmes que a tenda."
+  - "O livro pesa mais aqui do que na cidade. É o ar úmido, ou é a responsabilidade."
+  - "Faltam velas para o expediente da noite. Requisitei por escrito, a mim mesmo."
+any:
+  - {when: {weather: chuva}, text: "A chuva atrasa o expediente e adianta as goteiras. Ambos constam."}
+  - {when: {weather: sol}, text: "Dia de sol, papel seco. Raro privilégio administrativo."}
+  - {when: {time: {hourFrom: 19, hourTo: 22}}, text: "Expediente encerrado. Fale como quem conversa, não como quem requer."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Sua conduta tem sido regular. Em Caldris, isso é um elogio."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Pois não. Seja breve; o livro está aberto."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Apresente-se a meia distância, por gentileza. Febre não é matéria de registro."}
+  - {when: {flag: operario_de_fornal}, text: "Vem de Fornal? Lá se carimba depressa. Aqui as estacas demoram."}

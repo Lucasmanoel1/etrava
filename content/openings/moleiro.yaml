@@ -1,0 +1,68 @@
+# Tomé, o moleiro. Voz: pouca palavra, cansaço de viúvo, ri de si mesmo antes que alguém ria. As falas comuns não
+# citam a árvore nem o sono da menina: o que depende do arco A1 fica em `any`, com condição.
+npc: moleiro
+act1:
+  - "Farinha no nariz o dia todo. Já espirro branco."
+  - "Dormi sentado. A cadeira dormiu melhor."
+  - "A Nalia acordou antes de mim e já fez o pão. Fiquei sem serviço."
+  - "Hoje eu não queimei nada. Também não fiz nada."
+  - "Tem rato no moinho. Gordo. Pelo menos um aqui come bem."
+  - "Minhas costas dobram sozinhas. Para endireitar, preciso de ajuda."
+  - "O vento hoje está com preguiça. Eu entendo ele."
+  - "A peneira furou. Remendei, furou do outro lado. Peneira tem opinião."
+  - "De tarde eu ajudo o Bento. Ele fala, eu cavo. Funciona."
+  - "Faz anos que ninguém me chama pelo nome. É moleiro para cá, moleiro para lá. Atendo pelos dois."
+  - "Comi pão com pão hoje. Por variar."
+  - "O Pipo veio pedir farinha fiado para uma coisa que não quis dizer. Dei. Quero ver no que dá."
+  - "Minha mulher sabia o nome de cada saco. Eu só sei o peso."
+  - "Assobio para a mó quando ninguém está ouvindo. Agora você ouviu."
+  - "Trocar a pedra custa mais do que eu. Então eu fico, e ela fica."
+  - "Gosto de vento forte. As pás trabalham e eu fico olhando."
+  - "Sujei a camisa limpa antes de sair de casa. Pelo menos foi rápido."
+  - "Uma galinha entrou no moinho e saiu branca. A Nalia diz que agora ela é outra galinha."
+  - "Esqueci o que vinha fazer aqui. Fico um pouco, para ver se lembro."
+  - "Não repara na bagunça. Com farinha por cima, parece arrumado."
+  - "Mão de moleiro não sente frio. Sente todo o resto."
+act2:
+  - "O trigo chega pouco e a farinha sai menos. Tem mês que a mó gira de favor."
+  - "Gente de fora pergunta o preço e vai embora. Eu fico com o preço."
+  - "A Nalia moeu sozinha um dia desses. Fiquei olhando de longe, para ela não ver que eu olhava."
+  - "Consertei a porta do moinho. Agora quem range é a parede."
+  - "Comprei sal mais caro e comi menos. Saiu igual."
+  - "Estou ficando bom de remendo. Não foi escolha."
+  - "Vieram pedir farinha fiado três vezes nesta semana. Tenho mais fiado que farinha."
+  - "Um carroceiro me deu bom dia de longe. Respondi tarde, ele já estava na curva."
+  - "Meu cabelo branqueou de vez. Ou é farinha. Já não lavo para saber."
+  - "O Bento me paga em feijão. Eu como feijão e moo trigo. Ninguém reclama."
+  - "Dormi a noite inteira ontem. Acordei estranhando."
+  - "O vento mudou de lado com a estação. As pás demoraram a entender. Eu também."
+  - "Fiz uma cadeira. Três pernas boas e uma que pensa."
+  - "Lavei o avental e ele ficou cinza em vez de branco. Melhorou."
+  - "Tem uma andorinha fazendo ninho na pá de cima. Giro devagar quando ela está."
+  - "Quem passa na estrada agora anda com fome. Dá para ver no jeito que olha o moinho."
+  - "Cortei o dedo no aro da peneira. Doeu menos que a conta do mês."
+  - "Fico mais na taverna do que devia. A cadeira de lá é melhor que a minha."
+  - "Não sei cantar. Canto assim mesmo, a mó não liga."
+  - "Nem lembro da última vez que comprei roupa. A roupa lembra."
+  - "A farinha de agora sai mais grossa. Igual a mim."
+any:
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Chuva molha o trigo e o meu humor. O trigo seca."}
+  - {when: {weather: nublado}, text: "Céu parado, pá parada. Pelo menos não sou só eu."}
+  - {when: {time: {hourFrom: 18, hourTo: 21}}, text: "Uma caneca só. Depois a gente vê a segunda."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta. Não precisa falar, eu também não falo."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou ocupado. Com nada, mas ocupado."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Fiz café duas vezes esta noite. Não é a mesma coisa que dormir."}
+  - {when: {flag: esteve_fora}, text: "Você sumiu, e a farinha não. Quer um pouco?"}
+  # ---- o arco A1
+  - {when: {arc: {id: a1_nalia, stage: [insonia, vozes]}}, text: "A casa anda acordada até tarde. O galo ficou sem trabalho."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Fala baixo. Lá dentro tem quem descanse."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Se for coisa pequena, hoje não. Se for grande, também não, mas fala."}
+  - {when: {arc: {id: a1_nalia, stage: [custo_dividido, estabilizada]}}, text: "A casa voltou a dormir. Eu é que estranho o silêncio."}
+  - {when: {arc: {id: a1_nalia, stage: [arvore_morre, pai_corta_arvore]}}, text: "O quintal pede outra coisa plantada. Ainda não sei o quê."}
+  # ---- de cama: enquanto durar, só estas
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Ela cochilou agora. Não faz barulho."}
+  - {when: {arc: {id: a1_nalia, stage: nalia_piora}}, only: true, text: "Entra, se for rápido. Eu não saio daqui."}
+  # ---- depois que ele fechou a porta: só estas
+  - {when: {flag: moleiro_fechou}, only: true, text: "Tem trigo esperando. Fala depois."}
+  - {when: {flag: moleiro_fechou}, only: true, text: "Hum. Bom dia."}

@@ -1,0 +1,21 @@
+# Halden. Voz: homem de livros, distraído e exato; anota tudo, até o que não serve. Só passa (três dias no
+# moinho, Cap. I, se o A1 terminar em `estabilizada`). Nada sobre o que a árvore faz: só o dia dele.
+npc: estudioso
+passing: true
+act1:
+  - "Esqueci de comer de novo. O moleiro trouxe pão, e eu anotei que ele trouxe."
+  - "Meu caderno pegou orvalho. As notas de ontem ficaram mais tristes."
+  - "Dormi perto da lareira do moinho. Acordei cheio de farinha, como pão mal assado."
+  - "Contei as folhas novas três vezes e cheguei a três números. Vou ficar com o do meio."
+  - "Tem uma lagarta subindo pela cerca desde ontem. Estou torcendo por ela, mas com método."
+  - "Desculpe, eu estava desenhando a sua sombra. Saiu melhor que a da cerca."
+  - "Trouxe seis livros e leio um só. Os outros vieram para pesar."
+  - "O pó do moinho entra na pena. Escrevo tudo meio branco."
+  - "Fiquei de cócoras a manhã inteira. Os joelhos apresentaram queixa formal."
+  - "A menina do moinho me corrigiu o nome de um passarinho. Ela tinha razão, e eu tinha o livro."
+any:
+  - {when: {weather: chuva}, text: "Com chuva eu não enxergo nada lá fora. Releio o que escrevi, que é pior."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo, o orvalho faz a cerca brilhar. Não serve para nada, mas eu anotei."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você pergunta pouco e olha bastante. Já pensou em estudar?"}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale baixo, por favor. Estou contando."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Eu culpo a lareira, que estala a noite toda."}

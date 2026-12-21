@@ -48,6 +48,7 @@ nodes:
   disse:
     text: "Disse que o torno puxa para a esquerda. Vinte anos e é isso que ele me deixa."
   machado:
+    keep: true   # ensina ferreiro_quer_cortar e é a deixa de "Eu ajudo."
     text: "Árvore que come gente, a gente corta. Não precisa de curandeira para isso."
     effects: [{learn: {who: player, fact: ferreiro_quer_cortar, certainty: claim}}]
     choices:

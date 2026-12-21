@@ -1,0 +1,62 @@
+# Doran, o ferreiro. Voz: seca, de poucas sílabas, tudo vira fogo, ferro e mão queimada; não pergunta o que não quer
+# ouvir. As falas comuns não citam Avel: ele pode já ter ido embora.
+npc: ferreiro
+act1:
+  - "Queimei o dedo de manhã. O mesmo de ontem, que já não sente."
+  - "Ferro frio não discute. Ferro quente discute, e eu prefiro o quente."
+  - "Não encosta na bigorna. Ela está mais quente do que parece."
+  - "O fole furou. Por enquanto, quem sopra sou eu."
+  - "Ferrei um cavalo que mordeu o meu chapéu. Ficamos quites."
+  - "Hoje é prego. Amanhã é prego. Depois tem uma dobradiça, para variar."
+  - "Barba chamuscada cresce. Sobrancelha demora."
+  - "O carvão está molhado. A forja está de mau humor, e eu acompanho."
+  - "Comi na praça. O pão tinha gosto de cinza, mas a cinza era da minha mão."
+  - "Se veio conversar, pega o martelo. Conversa sai melhor com barulho."
+  - "Fiz uma faca boa demais. Agora ninguém quer comprar as outras."
+  - "Meu ombro estala no compasso do martelo. Já trabalhamos juntos há muito tempo."
+  - "Tenho um balde de água aqui que é só para a minha cabeça."
+  - "O Bento quer enxada nova e quer pagar o preço da velha. Estamos conversando."
+  - "Sonhei com brasa a noite inteira. Acordei com calor, não com sono."
+  - "Não pergunto onde quebrou. Pergunto quanto tem para consertar."
+  - "Ferradura dá sorte para quem não precisa fazer."
+  - "Martelo novo pesa diferente. Leva duas semanas para aprender a minha mão."
+  - "Tem fagulha no meu cabelo? Sempre tem. Só avisa se estiver acesa."
+  - "Trabalho de ferro é escutar. O ferro avisa quando está pronto, e avisa uma vez."
+  - "A Odila manda eu beber mais água. Eu bebo, depois da cerveja."
+act2:
+  - "Tanta carroça na estrada, e todas com roda frouxa. Não reclamo."
+  - "O ferro ficou caro. Agora eu aproveito até a rebarba."
+  - "Faço prego torto e endireito de novo. Sai mais barato que fazer outro."
+  - "Um homem da estrada quis pagar com uma história. Ouvi a história e cobrei assim mesmo."
+  - "Meu avental tem mais furo que couro. Ainda segura o que importa."
+  - "A bigorna afundou um dedo no chão este ano. Eu também."
+  - "Consertei a panela da Marta pela terceira vez. Ela diz que é a panela; eu digo que é a Marta."
+  - "Fiz uma tranca para quem nunca trancou nada. Os tempos mudam."
+  - "Carvão bom está acabando. Queimo lenha e reclamo, que reclamar também esquenta."
+  - "Perdi um alicate e fiz outro. Achei o primeiro. Agora tenho dois e nenhum lugar para pôr."
+  - "Já não ferro cavalo de graça para ninguém. Nem para o cavalo."
+  - "Minhas mãos não fecham direito de manhã. Lá pelo meio-dia elas lembram."
+  - "Tem gente chegando de longe com ferramenta quebrada e pressa. A pressa eu não conserto."
+  - "Tantos anos de forja, e o dedo ainda aparece na frente do martelo."
+  - "Cobrei de um vizinho em lenha. Pelo menos esse pagamento eu queimo."
+  - "Fiz uma colher, não sei por quê. Ficou bonita, e isso me irrita."
+  - "Choveu dentro da forja pela telha quebrada. O vapor me deu um banho que eu não pedi."
+  - "Ensinei um menino a segurar a tenaz. Ele soltou no pé. Aprendeu."
+  - "Tem mais trabalho e menos moeda. Como sempre, só que mais."
+  - "Ferreiro sua o sal que come. Com o sal desse preço, não sobra nada."
+  - "Afiei foice o mês inteiro. A colheita passou, e as foices voltaram cegas."
+any:
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Chuva faz o carvão chorar. Fecha essa porta."}
+  - {when: {weather: sol}, text: "Sol lá fora e fogo aqui dentro. Não sei de qual dos dois eu fujo."}
+  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Fim de dia. As mãos já não querem martelo, só caneca."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Pode encostar na bancada. Em você eu confio que não derruba nada."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou com ferro no fogo. Fala rápido."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho vermelho de quem não dormiu. Fica longe do fogo, que fogo gosta de gente distraída."}
+  - {when: {flag: esteve_fora}, text: "Voltou. Trouxe alguma coisa quebrada? Todo mundo traz."}
+  - {when: {flag: operario_de_fornal}, text: "Esse calo é de alavanca, não de martelo. Mão de Fornal eu reconheço."}
+  - when: {all: [{flag: aprendiz_de_avel}, {not: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}}]}
+    text: "Teu tio me deve um torno desde a outra estação. Lembra ele, que eu não cobro de frente."
+  # ---- sem Avel o nó de início é o da oficina vazia: só estas
+  - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, only: true, text: "Passo pela oficina de manhã e ela está fria. Não gosto de oficina fria."}
+  - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, only: true, text: "Ninguém varreu a porta de lá. Eu varri um pouco. Não conta."}

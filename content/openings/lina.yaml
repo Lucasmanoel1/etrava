@@ -1,0 +1,65 @@
+# Lina. Voz: rápida, fala trabalhando, ironia com a mãe, olho sempre na estrada; quer ir embora e diz isso de lado.
+# As falas comuns não falam de sono: o que depende do arco D1 fica em `any`, com condição.
+npc: lina
+act1:
+  - "A mesa do canto pediu vinho e pagou em ovo. A mãe aceitou. Eu que não vou fritar."
+  - "Fala andando, que eu tenho prato na mão."
+  - "Passou uma carroça com a roda pintada de azul. Fiquei olhando até virar a curva."
+  - "Quebrei uma caneca e a mãe disse que foi o gato. Ela me deve uma."
+  - "Tenho calo de alça de balde. Ainda não sei se é de orgulho ou de raiva."
+  - "Alguém deixou uma moeda de outro lugar na mesa. Guardei. Vai que um dia eu passo por lá."
+  - "O pomar está cheio de vespa hoje. Elas gostam de maçã caída e de mim."
+  - "A mãe diz que eu ando com a cabeça na estrada. Melhor que no balde."
+  - "Já decorei o pedido de todo mundo da vila. Quero gente nova, nem que seja para errar."
+  - "Lavei roupa a manhã toda. Minhas mãos estão mais limpas que a roupa."
+  - "Sorri para um bêbado e ele achou que era desconto. Não era."
+  - "Se eu ganhasse uma moeda por cada 'só mais uma', já estava longe daqui."
+  - "Tem uma bota largada no caminho do poço faz três dias. Estou torcendo pelo dono."
+  - "Do telhado da taverna dá para ver a estrada. Não conta para a mãe que eu subo."
+  - "Cortei o dedo numa casca de pão. Não, sério. O pão daqui é assim."
+  - "Um homem me perguntou se eu era a dona. Respondi que ainda não, graças."
+  - "Aprendi três palavras com um viajante. Uma acho que era palavrão."
+  - "Prendi o cabelo com um garfo. Ninguém reparou, e isso diz muito sobre esta vila."
+  - "A colheita da manhã paga pouco e cansa muito. Igual à tarde, só que com sol."
+  - "Contei os passos até a encruzilhada. Não fui, só contei."
+  - "A Nalia me deu uma pedra com furo. Disse que dá para ver longe. Dá para ver a Nalia."
+act2:
+  - "Agora passa tanta gente que eu nem pergunto de onde vêm. Pergunto se pagam."
+  - "A mãe anda economizando sal. A sopa ficou mais honesta e mais triste."
+  - "Juntei moeda numa meia. A meia furou. Recomecei numa bota."
+  - "Um tropeiro disse que me levava se eu cozinhasse na viagem. Comeu primeiro e foi embora sozinho."
+  - "Estou aprendendo a levar quatro canecas numa mão. Na estrada isso deve valer alguma coisa."
+  - "As mesas agora pedem menos e ficam mais. Gente sem dinheiro senta comprido."
+  - "Meu sapato abriu a boca. Parece que quer contar alguma coisa."
+  - "Tem freguês que eu nunca vi e já me chama pelo nome. A mãe grita alto demais."
+  - "Vi um mapa na mão de um viajante. Era uma risca e uns pontos. Fiquei com inveja da risca."
+  - "Remendei a saia com pano da cortina. A mãe ainda não achou o buraco na cortina."
+  - "Sorri menos para os fregueses esta semana. A gorjeta foi a mesma."
+  - "Já me pediram em casamento duas vezes, os dois na mesma caneca. Falei que ia pensar e servi outra."
+  - "A mãe está mais calada. Quando a mãe fica calada, é que o dinheiro gritou."
+  - "Aprendi a ver pela poeira se a carroça vem cheia. Ninguém pediu, mas aprendi."
+  - "Achei um cabelo branco na mãe. Não contei. Guardo para usar de troco."
+  - "O Ciro jurou de novo que parou de jogar. Eu risco as juras dele atrás da porta, e já não cabe."
+  - "Pus os pés na água do poço. A água reclamou menos que os pés."
+  - "Sonhei que estava longe. Acordei com cheiro de cebola e soube onde estava."
+  - "Tem uma moça da estrada que trança cabelo por moeda. Trancei o meu sozinha, e ficou torto de graça."
+  - "Já guardei pão para a viagem três vezes. Comi os três."
+  - "Aqui ninguém muda de lugar. Nem as cadeiras. Eu arrasto uma de vez em quando, só para ver."
+any:
+  # ---- o arco D1 (o nó de cobre): perde o sono e não sabe por quê
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Passei a noite ouvindo a mãe roncar. Antes eu só ouvia o fim."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Fechei o olho para piscar e quase não abri."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 5}}, text: "Está tudo um pouco longe hoje. Você também. Chega mais."}
+  # ---- febre forte: não sai da cama
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A mãe me prendeu na cama. A estrada vai ter de esperar mais um pouco."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Daqui eu ouço a taverna inteira. Alguém pediu vinho e ninguém atendeu. Gosto disso."}
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Chuva enche a taverna e esvazia a minha paciência."}
+  - {when: {weather: chuva}, text: "Com chuva a estrada vira lama e ninguém sai. Nem eu, que nunca saio mesmo."}
+  - {when: {time: {hourFrom: 17, hourTo: 23.5}}, text: "Hora cheia. Se for conversa, cabe entre dois pratos."}
+  - {when: {time: {hourFrom: 7, hourTo: 10}}, text: "Balde de manhã pesa o dobro. Não sei quem enche."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a mesa da janela para você. Mentira, ela estava vazia. Mas pensei em você."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "A mãe está no balcão. Ela é mais paciente. Pouco, mas é."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho. Senta longe do fogo e perto da porta."}
+  - {when: {flag: esteve_fora}, text: "Foi para onde? Não, agora não. Conta devagar, quando a mesa esvaziar."}
+  - {when: {flag: operario_de_fornal}, text: "Como é Fornal de perto? Me diz uma coisa só, uma de que eu não vá gostar."}

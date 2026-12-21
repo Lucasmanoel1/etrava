@@ -1,0 +1,59 @@
+# Gil. Voz: supersticioso e manhoso, cita o pai morto para tudo, conversa mais do que lavra. Bento afirma; Gil
+# desconfia e faz graça. As falas comuns não explicam a divisa: o nó de início pergunta por ela logo depois.
+npc: gil
+act1:
+  - "Pisei no sulco com o pé esquerdo hoje. Voltei e pisei de novo com o direito."
+  - "Meu pai dizia que trigo plantado na minguante sai envergonhado. O meu saiu tímido."
+  - "Achei um trevo de três folhas. Guardei, que de quatro ninguém acha mesmo."
+  - "Tenho uma galinha que só bota quando ninguém olha. Então eu não olho, e fico sem saber."
+  - "Escrevi num papel tudo o que plantei. Agora tenho dois papéis e nenhum inteiro."
+  - "Gato preto passou na frente da minha casa. Voltou e passou de novo. Deve ter esquecido alguma coisa."
+  - "Não varro a casa de noite. Meu pai varria, e olha onde ele está."
+  - "Hoje eu cheguei no campo antes de todo mundo. Todo mundo é um só, mas cheguei."
+  - "Tem uma pedra no meu campo que eu tiro todo ano. Todo ano ela volta, mais folgada."
+  - "Minha mão direita coça. Ou é dinheiro chegando, ou é urtiga."
+  - "Feijão com toucinho hoje. Sem o toucinho, mas a ideia estava lá."
+  - "Dizem que três espirros é visita. Espirrei quatro e chegou você."
+  - "Plantei a cebola do lado do alho. Os dois não se falam, igual gente."
+  - "O vento de hoje vem do lado certo. Não vou dizer qual, que dá azar."
+  - "Remendei o chapéu com palha de milho. Agora os passarinhos me seguem."
+  - "Meu pai não sabia ler e lia o céu inteiro. Eu sei ler e erro a chuva."
+  - "Joguei dado com o Lauro ontem. Perdi o que tinha e um pouco do que ia ter."
+  - "Uma coruja cantou no meu telhado. Mudei a cama de lado, por garantia."
+  - "A enxada é a mesma do meu pai. O cabo é o quarto e a lâmina é a segunda, mas é a mesma."
+  - "Não empresto sal. Sal emprestado volta como briga."
+  - "Mordi a língua no almoço. Alguém está falando de mim, e eu sei de que lado."
+act2:
+  - "Tanta gente passando na estrada, e nenhuma traz notícia boa. Já nem pergunto, para não atrair."
+  - "Vendi meio saco de feijão para comprar meio saco de sal. Ficou tudo pela metade, eu inclusive."
+  - "Meu pai dizia que ano de muita carroça é ano de pouco pão. Dizia muita coisa, mas essa acertou."
+  - "Pendurei uma ferradura em cima da porta. Caiu na minha cabeça. Sorte não é para todo mundo."
+  - "O milho deste ano tem mais palha que espiga. Igual conversa de taverna."
+  - "Um forasteiro me pediu o caminho de Caldris. Mostrei o mais comprido, por costume."
+  - "Engordei uma galinha para vender e me afeiçoei. Agora ela come e eu olho."
+  - "Choveu de lado a semana inteira. Deve ser chuva de outro lugar, perdida."
+  - "Contei as telhas do telhado. Tenho uma de sobra e uma goteira. A conta não fecha."
+  - "Troquei uma abóbora por um par de meias. As meias já furaram; a abóbora, lá com ele, ainda está boa."
+  - "Dormi de botina para não perder tempo de manhã. Perdi foi o sono."
+  - "Achei no campo uma moeda tão gasta que não se sabe de onde é. Para comprar não serve; para sorte, serve."
+  - "Prometi a mim mesmo uma caneca só. Cumpri, e depois prometi outra."
+  - "O sapo que mora no meu poço está gordo. Pelo menos alguém aqui está."
+  - "Pedi em voz alta para a chuva parar, e ela parou. Agora tenho medo de pedir mais nada."
+  - "Pintei a porta de azul, que espanta mau-olhado. Sobrou tinta para meia janela."
+  - "O preço do sal está um assalto. E eu nem salgo tanto, é por princípio."
+  - "Ganhei um gato de um mascate. Na manhã seguinte, o gato foi embora com ele."
+  - "Este ano troquei a palha do telhado antes do inverno. Meu pai trocava depois. Vamos ver quem tinha razão."
+  - "Fiz um banco para a porta de casa. Cabe um só, que é para ninguém ficar."
+  - "Bom dia, ou boa tarde. Já não sei, que hoje começou cedo demais."
+any:
+  - {when: {weather: chuva}, text: "Chuva lava o azar. Por isso eu fico um pouco debaixo dela."}
+  - {when: {weather: nublado}, text: "Céu fechado assim eu não semeio. Meu pai dizia que a semente fica triste."}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Fim de tarde é a hora de falar dos outros. Começo por quem?"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você dá sorte. Toda vez que passa, o dia melhora um pouco. Não abusa."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa rápido, que eu não quero azar no feijão."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho fundo desse jeito é de quem dorme com o pé virado para a porta. Muda a cama."}
+  - {when: {arc: {id: h2_divisa, stage: demarcada}}, text: "Toda manhã eu bato com o dedo nas estacas, para ver se continuam de pé."}
+  - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Tem gente que arranca o que não plantou. Não digo o nome, digo a direção."}
+  - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Agora passa gente pela faixa e me dá bom dia. Eu respondo, para não dar azar."}
+  - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Dizem que o campo do Bento abriu a boca. Eu é que não vou lá olhar dentro."}
+  - {when: {flag: operario_de_fornal}, text: "Fornal, é? Meu pai dizia que lá o ar tem gosto de moeda queimada. Ele nunca foi."}

@@ -132,6 +132,7 @@ nodes:
         effects: [{startJob: oficina}]
       - {text: "Até mais."}
   depois_encontro:
+    keep: true   # "O que ele queria?" depende desta fala
     text: "Ele foi embora. Era o que tinha de ser."
     choices:
       - {text: "O que ele queria?", goto: queria}

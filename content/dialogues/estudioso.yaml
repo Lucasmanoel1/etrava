@@ -6,7 +6,7 @@ nodes:
   oi:
     text: "Não toque na casca. Ela está aprendendo a tirar devagar."
     choices:
-      - {text: "Tirar o quê?", goto: oque}
+      - {text: "O que tem a árvore?", goto: oque}
       - {text: "Não toco."}
   oque:
     text: "Se eu soubesse, não estaria olhando para ela há três dias."

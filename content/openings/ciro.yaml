@@ -1,0 +1,59 @@
+# Ciro. Voz: queixoso e otimista ao mesmo tempo, jura e desjura, conserta coisa com raiva; perde e conta a perda como causo.
+# As comuns servem dentro e fora da taverna (nós `oi` e `mesa`). Na briga (H3) o nó é `emburrado`: só as de lá.
+npc: ciro
+act1:
+  - "Hoje é a última. Pode me cobrar depois."
+  - "O Gil me pôs para arrancar pedra do campo. A pedra ganhou, mas por pouco."
+  - "Consertei o banco da porta. Agora ele balança para o outro lado."
+  - "Ontem perdi três moedas e uma bota. A bota eu achei."
+  - "Tenho um pressentimento bom sobre hoje. Tive ontem também, mas ontem ele errou."
+  - "Minha mãe dizia que eu tinha mão boa. Para pão. Ela não falou nada de dado."
+  - "Meu telhado pinga num lugar só. Pus a caneca embaixo e economizo poço."
+  - "Se alguém perguntar, eu estava no campo o dia todo. E estava, quase."
+  - "Juro que já ganhei uma vez. Foi tão bom que eu continuo procurando."
+  - "Devo duas moedas para a Marta. Ou três. Ela sabe, que é o que importa."
+  - "Achei uma ferradura. Vou pendurar ou vender. Depende de hoje à noite."
+  - "Dor nas costas de arado. Dizem que vale a pena. Quem diz não ara."
+  - "A porta de casa range quando eu saio e quando eu volto. Pelo menos alguém me cumprimenta."
+  - "Eu não sou jogador. Jogador é quem ganha."
+  - "Hoje não reclamo. Amanhã eu compenso."
+  - "Pus a moeda da sorte no bolso esquerdo. No direito ela já perdeu tudo."
+  - "Sol na cabeça a manhã inteira. Se eu falar bobagem, a culpa é dele."
+  - "Fiz as contas da semana. Desfiz, que estava deprimente."
+  - "Tem uma galinha me seguindo desde o campo. Ou ela gosta de mim, ou eu tenho milho no bolso."
+  - "Consertei a cadeira manca da Marta. Ela não pagou, mas parou de me cobrar uma semana."
+act2:
+  - "Com o pão mais caro, eu perco menos. Não sobra para perder."
+  - "Tem gente nova na mesa de jogo. Gente nova perde também, ainda bem."
+  - "Parei de jurar que é a última. Agora eu juro que é a penúltima."
+  - "O Gil cortou meio dia de trabalho. Meio dia eu ganho, meio dia eu penso besteira."
+  - "Fiz uma prateleira e ela ficou reta. Fiquei tão surpreso que não pus nada em cima."
+  - "Vendi o meu casaco bom. Estava esquentando demais, foi o que eu disse."
+  - "Um viajante me ensinou um jogo de cartas. Perdi nele também, mas aprendi mais rápido."
+  - "Sonhei que tirava três seis seguidos. Acordei devendo do mesmo jeito."
+  - "As mãos estão mais duras este mês. É do campo, ou de segurar moeda que eu não tenho."
+  - "Comi pão com cebola três dias. No quarto, cebola com pão, para variar."
+  - "Consertei a carroça de um homem da estrada. Ele pagou bem e eu fiquei desconfiado."
+  - "Apareceu uma goteira nova. A velha ficou com ciúme e pinga mais."
+  - "Não estou mais azarado. Estou com o azar em dia."
+  - "Pensei em plantar alguma coisa nos fundos. Alguma coisa que não dependa de sorte. Não achei."
+  - "Ouvi dizer que em Caldris pagam bem quem conserta. Ouvi também que lá tudo é caro. Fiquei aqui, empatado."
+  - "Remendei a bota com couro de cinto. Agora a calça cai, mas o pé está seco."
+  - "Perdi a moeda da sorte. Deve ter ido dar sorte para outro. Traidora."
+  - "Está todo mundo contando moeda. Eu conto também, só que acaba mais cedo."
+  - "Fui deitar cedo para não ir à taverna. Acordei à meia-noite e fui."
+  - "Bati o martelo no dedo e não falei palavrão. Estou mudando. Devagar."
+any:
+  # ---- a briga (H3): o nó é `emburrado`, consertando a porta; enquanto durar, só estas
+  - {when: {arc: {id: h3_apostas, stage: briga}}, only: true, text: "Estou ocupado. A porta precisa de mais uns pregos."}
+  - {when: {arc: {id: h3_apostas, stage: briga}}, only: true, text: "Não quero conversa de dado. Nem de mesa. Nem daquele lá."}
+  - {when: {arc: {id: h3_apostas, stage: briga}}, only: true, text: "Esta porta nunca esteve tão consertada."}
+  - {when: {arc: {id: h3_apostas, stage: lauro_barrado}}, text: "Agora eu jogo sozinho em casa. Perco igual, mas ninguém ri."}
+  # ---- o momento
+  - {when: {here: taverna}, text: "O dado está frio hoje. Esquento na mão até ele ficar do meu lado."}
+  - {when: {here: taverna}, text: "Não olha para a minha pilha de moeda. Ela é tímida, e pequena."}
+  - {when: {weather: chuva}, text: "Chuva, sem campo. Sem campo, sem moeda. Sem moeda, sou honesto até de noite."}
+  - {when: {time: {hourFrom: 7, hourTo: 12}}, text: "Campo de manhã cedo tem cheiro de coisa que vai dar certo. Até as dez."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você dá sorte, eu acho. Fica por perto hoje."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Se veio rir, ri de longe, que eu ouço melhor."}
+  - {when: {flag: esteve_fora}, text: "Viajou? Eu viajei uma vez até o Posto. Perdi o caminho de volta e uma moeda."}

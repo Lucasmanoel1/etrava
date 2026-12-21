@@ -1,0 +1,57 @@
+# Firmino, o coveiro. Voz: calma de quem não tem pressa, humor de cova sem crueldade, chama os mortos de vizinhos e
+# reconhece os vivos pelo passo. As falas comuns não anunciam morte de ninguém.
+npc: firmino
+act1:
+  - "Te reconheci pelo passo. Você pisa um pouco mais forte com o pé esquerdo."
+  - "Terra boa de cavar hoje. Pena não ter freguês."
+  - "Os de lá dentro estão quietos. Sempre estão, mas hoje parece de propósito."
+  - "Aparei a grama de cima de todo mundo. Ninguém agradeceu, como sempre."
+  - "Pá nova. A velha eu enterrei, que ela merecia."
+  - "Sento aqui de tarde porque é sombra e ninguém me pede nada."
+  - "Choveu e a terra baixou em três covas. Eles se ajeitam."
+  - "O Anselmo diz que vai durar mais que eu. Já separei o lugar dele, por via das dúvidas."
+  - "Tenho uma cabra que pasta no cemitério. É a única que me ajuda."
+  - "Gente viva me cumprimenta olhando para o chão. Os vizinhos lá de dentro só olham para cima."
+  - "Hoje vi enterro de passarinho. Os outros passarinhos não me deixaram ajudar."
+  - "Comi pão com ovo cozido. Ovo cozido dura mais que muita gente."
+  - "As flores da cova da ponta murcharam. Ninguém vem mais. Eu rego, por educação."
+  - "Minhas costas doem igual terra seca: de cima para baixo."
+  - "Tenho mais conhecido lá dentro do que aqui fora. Os de lá dentro escutam melhor."
+  - "Não tenho pressa. Ninguém que eu atendo reclama da demora."
+  - "Um corvo me segue de cova em cova. Acho que ele quer aprender o serviço."
+  - "Caiei a cerca de branco. Não durou, a cal não tem paciência."
+  - "Tem gente que anda como quem deve. Você anda como quem ainda está decidindo."
+  - "Sabe quanta gente cabe num cemitério pequeno? Toda, com o tempo."
+  - "Tirei do caminho uma pedra que estava ali desde antes de mim. Já sinto falta dela."
+act2:
+  - "Muita gente nova na estrada, toda com pressa. Um dia todo mundo chega aqui, e sem pressa nenhuma."
+  - "A terra está dura este ano. Até os de lá dentro devem estar estranhando."
+  - "Comprei um lampião novo. Lá dentro ninguém tem medo do escuro; eu tenho do tropeço."
+  - "O Anselmo passou aqui e disse uma coisa sem sentido. Anotei. Às vezes o sentido chega depois."
+  - "Pouca moeda e muita terra para cuidar. A terra não cobra, mas também não paga."
+  - "Um viajante me deu um chapéu, achou que eu precisava de sombra. Eu precisava era de conversa."
+  - "Meus joelhos agora fazem barulho de cascalho. Combina com o serviço."
+  - "A cabra do cemitério teve cria. Agora são duas que não me ajudam."
+  - "Reescrevi os nomes nas tábuas que o sol apagou. Minha letra piora, os nomes não."
+  - "Gente nova pergunta quem eu sou. Respondo pelo que faço, que nome eles esquecem."
+  - "O inverno vem com fome. Já afiei a pá, sem querer agourar."
+  - "Plantei margarida na beira das covas. Vingou melhor que muito jardim de vivo."
+  - "Pão está mais caro. Como devagar, para render."
+  - "Quando falta dinheiro, ninguém visita os mortos. Visitam quando sobra, ou quando falta tudo."
+  - "Cochilei encostado na cerca e acordei com formiga no bolso. Elas trabalham, eu não."
+  - "Remendei o portão. Agora ele range numa nota só, que é mais educado."
+  - "Contei os passos do portão até a última cova. Este ano deu dois a mais. Ando mais devagar."
+  - "Me pediram para guardar um lugar perto do portão. Avisei que ali venta. Disseram que não vão sentir."
+  - "Não é o morto que pesa, é a terra por cima. Aprendi com o tempo e com as costas."
+  - "Um gato dormiu em cima da cova da ponta. Deixei, que companhia ali faz falta."
+  - "Você anda diferente de quando te vi a primeira vez. Mais firme ou mais cansado; de longe é igual."
+any:
+  - {when: {weather: chuva}, text: "Chuva assim desce pelas covas sem pedir licença. Vou ter que ajeitar a terra de todo mundo."}
+  - {when: {weather: nublado}, text: "Dia cinzento. Os de lá dentro gostam; ninguém reclama do sol."}
+  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim a terra está mole. Cavo antes que ela endureça e mude de ideia."}
+  - {when: {time: {hourFrom: 17, hourTo: 20}}, text: "Fim de tarde eu sento e conto quem passa na estrada. Hoje foi pouca gente, e toda viva."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu reconheço até de costas. Isso não é elogio, é ofício."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa. Eu não tenho pressa, mas tenho cova para ajeitar."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa vermelha. Vai deitar, que esta semana eu não estou pegando freguês."}
+  - {when: {arc: {id: h2_divisa, stage: firmino_resolve}}, text: "Levei o livro para passear. Voltou com terra no canto e dois teimosos a menos."}
+  - {when: {flag: esteve_fora}, text: "Faz dias que eu não ouvia esse passo. Achei que você tinha mudado o jeito de andar."}

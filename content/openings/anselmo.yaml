@@ -1,0 +1,65 @@
+# Anselmo. Voz: velho sem pressa, frase torta que às vezes tem os dois pés; humor de cemitério sem peso, memória longa.
+# As falas comuns não falam de sono nem do trem: o que depende do arco D1 fica em `any`, com condição.
+npc: anselmo
+act1:
+  - "Quando eu era menino, as galinhas eram maiores. Ou eu era menor. Alguma coisa encolheu."
+  - "Meu joelho direito sabe a previsão do tempo. O esquerdo só sabe reclamar."
+  - "O Firmino me mediu ontem com os olhos. Disse que ainda não. Fiquei ofendido."
+  - "Sopa de ontem é melhor que sopa de hoje. Sopa de amanhã ninguém provou."
+  - "Já esqueci mais coisa do que você vai aprender. E não sinto falta de nenhuma."
+  - "Contaram que eu disse uma coisa sábia na quinta. Não lembro. Deve ter sido sem querer."
+  - "Pão duro é pão que teve paciência."
+  - "Tem um besouro morando no meu chapéu. Pago o aluguel não usando o chapéu."
+  - "O vento hoje vem de onde vinha quando eu casei. Não quer dizer nada. Só lembrei."
+  - "Fiz setenta e tantos anos sem pressa. Não vou começar agora."
+  - "Toda vila tem um velho que fala demais. Aqui o cargo é meu, mas aceito ajuda."
+  - "O galo cantou ao meio-dia. Ou ele está velho, ou eu estou certo."
+  - "Moço bom é o que pergunta e espera a resposta. Os outros só perguntam."
+  - "Achei um dente no bolso. Não é meu. Pelo menos acho que não."
+  - "A pedra do poço é mais velha que eu. Ela também não fala com ninguém de manhã."
+  - "Minha falecida dizia que eu só falava bobagem. Ela ria de todas."
+  - "Fui ao cemitério e voltei. Por enquanto é assim que eu prefiro."
+  - "Barba branca pode dizer o que quiser. Pena que ninguém escuta barba."
+  - "Hoje andei até a cerca e voltei. Viagem boa, sem assalto."
+  - "Desconfia de quem nunca derruba nada. Eu derrubo às vezes, para ninguém desconfiar."
+  - "A mosca entrou e saiu três vezes pela mesma janela. Gente faz igual."
+act2:
+  - "Tem mais carroça na estrada do que no meu tempo. No meu tempo, a estrada era eu e uma vaca."
+  - "O fumo subiu de novo. Paro de fumar quando ficar mais caro que viver."
+  - "Este frio entra pelo osso e fica para o almoço."
+  - "O Firmino começou a me contar uma piada nova. Faz dois dias e ainda não chegou no fim."
+  - "Perdi um botão e achei outro de outra cor. A camisa ficou mais alegre que eu."
+  - "Antes eu contava os anos. Agora conto os degraus."
+  - "Me ofereceram uma bengala nova. A velha ficou ofendida, então eu recusei."
+  - "Sonhei com o meu pai. Ele estava mais novo que eu. Foi esquisito dar conselho a ele."
+  - "A moeda de hoje é mais fina que a de antes. Até o dinheiro emagreceu."
+  - "Um rapaz da estrada me perguntou o caminho. Mandei pelo certo. Às vezes erro, para variar."
+  - "Comi uma maçã inteira hoje. Os dentes que sobraram fizeram festa."
+  - "As andorinhas foram embora mais cedo. Ou sabem de alguma coisa, ou estão com frio."
+  - "Quem guarda tudo tem a casa cheia e a cabeça vazia. Eu tenho as duas meio a meio."
+  - "Sentei no banco errado e ninguém reclamou. Ficou sendo o certo."
+  - "Ganhei uma meia de presente. Uma só. Ainda estou decidindo o pé."
+  - "O tempo passa igual para todo mundo. Para mim, passa de bengala."
+  - "Disseram que a cerveja vai subir. Vou beber a de hoje com mais respeito."
+  - "Passarinho novo no telhado. Canta como quem pede desculpa."
+  - "Já fui moço que nem você. Durou pouco e não recomendo."
+  - "A gente se acostuma com tudo. Até com se acostumar."
+  - "Na minha idade, dia sem dor é dia que eu esqueci de prestar atenção."
+any:
+  # ---- o arco D1 (o nó de cobre): perde o sono e não sabe por quê
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Ouvi o galo começar a cantar. Fui eu que acordei ele. Que vergonha para o galo."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "A noite é comprida quando a gente fica olhando para ela."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 5}}, text: "Cochilei com a colher na mão. Acordei com a sopa fria e a colher quente."}
+  # ---- febre forte: não sai de casa
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A febre veio visitar e trouxe uma mosca. A mosca é mais educada."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Se eu não levantar amanhã, avisa o Firmino que foi de teimosia."}
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Chuva fina é chuva que não decidiu. Igual a mim no almoço."}
+  - {when: {weather: chuva}, text: "Chove em cima dos vivos e dos outros, sem preferência. Gosto dessa justiça."}
+  - {when: {weather: sol}, text: "Sol na nuca é o melhor remédio. Não cura nada, mas distrai."}
+  - {when: {time: {hourFrom: 7, hourTo: 11}}, text: "De manhã eu sento e o dia vem. Não precisa ir buscar."}
+  - {when: {time: {hourFrom: 18, hourTo: 21}}, text: "A caneca da noite é a mais honesta. Nem ela finge que vai ser a última."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é dos poucos que deixa eu terminar a frase. Mesmo quando ela não tem fim."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. O banco é largo, mas hoje está cheio."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de travesseiro. Amassada e cheia de opinião."}
+  - {when: {flag: esteve_fora}, text: "Voltou inteiro? Conta os dedos, que na estrada sempre fica alguma coisa."}

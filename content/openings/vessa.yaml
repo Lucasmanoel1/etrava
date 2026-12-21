@@ -1,0 +1,63 @@
+# Vessa. Voz: frase de quem vigia, curta e contada; anota tudo, ri pouco e de lado. Não fala da milícia nem
+# do porquê de nada. As livres do Capítulo II servem no Posto, em Brasa-Velha e na estrada, ao lado do jogador.
+npc: vessa
+act1:
+  - "Três carroças hoje. Duas voltaram. A terceira eu ainda espero."
+  - "Você pisa forte. Dá para ouvir do outro lado da cerca."
+  - "Dormi quatro horas. Sobrou uma, eu guardo."
+  - "O vento vira no meio do dia. Os cheiros da estrada viram junto."
+  - "Um cachorro cruzou a estrada duas vezes. Contei as duas. Não pagou nenhuma."
+  - "Ibbo pesa sal, eu peso gente. A balança dele erra mais."
+  - "Bota furada. Pé molhado. Vigia igual."
+  - "Tobias pediu desculpa à porta de novo. Ela aceitou."
+  - "Comi em pé. Sentada eu durmo."
+  - "Poeira na estrada do leste. Carroça ou vento. Espero e conto."
+  - "Ninguém passou na última hora. Contei ninguém também."
+  - "Afiei a lança de manhã. Ela não precisava. Eu precisava."
+  - "Não fico de costas para a estrada. Nem para conversar."
+  - "Os mosquitos daqui não respeitam turno."
+  - "Remendei o casaco com linha de saco. Segura. Coça."
+  - "O Evaristo me ofereceu um amuleto. Eu ofereci o caminho de volta."
+  - "Céu limpo de manhã, chuva de tarde. Aqui o céu mente."
+  - "Sete corvos no muro. Seis foram embora. O que ficou me olha."
+  - "O joelho range. É o frio da porta, não a idade. Diz que é a porta."
+  - "Fala. Eu ouço olhando para lá."
+  - "Um carroceiro me deu bom dia três vezes. Anotei três."
+act2:
+  - "Mais gente na estrada, menos carga em cada um. Conta ruim."
+  - "Mudei o jeito de amarrar a bota. Não melhorou. Mudei de volta."
+  - "Pagaram o mês com dois dias de atraso. Anotei os dois."
+  - "Três famílias andando com uma carroça só. A carroça cede antes delas."
+  - "Fumaça no horizonte de manhã. Era fogo de cozinha. Anotei mesmo assim."
+  - "Durmo melhor de dia. A noite me deve umas horas."
+  - "Gastei primeiro a sola da bota esquerda. Eu puxo para um lado e não sabia."
+  - "Gente nova não olha nos olhos. Gente velha olha demais. Prefiro a nova."
+  - "Pão menor pelo mesmo preço. Contei as mordidas. Sete."
+  - "Uma menina perguntou se a lança era pesada. Disse que não. Mentira pequena, de serviço."
+  - "Achei uma moeda no chão. Fiquei com ela. Essa eu não anotei."
+  - "Contando os dias até a próxima paga. Sem pressa. Eu conto bem."
+  - "Ninguém anda mais sozinho. Ou anda, e chega menos."
+  - "Cortei o cabelo com faca. Ficou torto. Não atrapalha a vista."
+  - "Um bêbado quis saber o meu nome. Dei um número."
+  - "Tem gato que faz ronda melhor que muito vigia. Aquele do muro, por exemplo."
+  - "Lavei a camisa e ela secou no corpo. Economia."
+  - "Hoje ninguém tentou nada. Desconfio igual."
+  - "Andei mais do que fiquei parada hoje. Não gosto."
+  - "Fiz as contas da semana. Fecharam. Estranhei."
+  - "Me ofereceram vinho para deixar passar sem contar. Bebi água e contei."
+any:
+  - {when: {weather: chuva}, text: "Chuva apaga rastro. Por isso eu olho antes dela."}
+  - {when: {weather: nublado}, text: "Céu fechado. Vista curta. Fico mais perto."}
+  - {when: {time: {hourFrom: 18, hourTo: 20}}, text: "Troca de turno. O meu, comigo mesma."}
+  - {when: {time: {hourFrom: 0, hourTo: 4}}, text: "Madrugada é quando o mundo conta menos. Eu conto mais."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu nem anoto mais. Já sei de cor."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Chegou. Anotado. Pode ir."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também está de vigia, pela cara. Ninguém te paga por isso."}
+  - {when: {flag: esteve_fora}, text: "Saiu por um lado, voltou pelo outro. Anotei os dois."}
+  - {when: {companion: vessa}, text: "Ando atrás. É de onde se vê tudo."}
+  - {when: {companion: vessa}, text: "Você anda no meio da estrada. Bom. Continua."}
+  - {when: {arc: {id: v1_vessa, stage: em_brasa}}, text: "Aqui o pão vem com cinza. Já me acostumei com o gosto."}
+  # ---- reconhecida: o nó de início pergunta "Vocês se conhecem.", então só estas enquanto durar
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Ele passa pelo portão e me chama pelo nome. Eu chamo pelo dele. Ficamos quites."}
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "O portão é largo. Mesmo assim, a gente se esbarra."}
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Cidade nova, cara velha. Não era a conta que eu esperava."}

@@ -11,7 +11,7 @@ nodes:
   oi:
     text: "Você é daqui? Procuro gente que veio de Mir. Faz tempo. Vinte e tantos anos."
     choices:
-      - {text: "Que gente?", goto: quem}
+      - {text: "Procura quem?", goto: quem}
       - text: "Avel, da oficina, chegou aqui com uma criança. Uns vinte e quatro anos atrás."
         when: {all: [{knows: {who: player, fact: avel_chegou_com_crianca}}, {not: {flag: estranho_conversou_avel}}]}
         relevant: true
@@ -65,6 +65,7 @@ nodes:
 
   # ---------------------------------------------------------------- Brasa-Velha (R6-13)
   bv_chegada:
+    keep: true   # a pergunta da criança é a deixa das escolhas: não dá lugar às aberturas
     text: "Uma criança, trazida de noite, há vinte e poucos anos. Pequena. Não chorava."
     choices:
       - {text: "Aqui não passa muita criança de noite.", goto: bv_nao_passa}

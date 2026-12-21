@@ -1,0 +1,58 @@
+# O viajante. Voz: seca, sem pressa, de quem vive entre o Posto e a vila; fala da estrada como quem sacode poeira.
+# Fica no mundo os dois atos. As notícias são do nó `novidades`: aqui é só o caminho dele.
+npc: viajante
+act1:
+  - "Tem poeira até no meu pão. Pelo menos sei de onde veio."
+  - "Do Posto até aqui, três carroças, um cachorro e ninguém com pressa."
+  - "Rasguei a bota na pedra da curva. Agora ela fala quando eu ando."
+  - "O fogo do Posto estava baixo hoje cedo. Quem cuida dele dormiu mais que eu."
+  - "Andei a manhã toda atrás de uma carroça de esterco. Cheguei perfumado."
+  - "Vi um gavião levar um rato na beira da estrada. Foi a coisa mais rápida do dia."
+  - "Minhas pernas conhecem o caminho. Às vezes eu só vou junto."
+  - "Na estrada, todo mundo diz que o tempo vai mudar. Ninguém diz para quê."
+  - "Bebi água de um balde no Posto. Tinha gosto de balde."
+  - "Paguei duas moedas por uma maçã. A maçã sabia que valia uma."
+  - "Um carroceiro me deu carona até a ponte e cobrou em conversa. Saiu caro."
+  - "Sacudi a capa na porta. A poeira entrou antes de mim."
+  - "Contei os marcos da estrada para não dormir andando. Errei a conta no sexto."
+  - "Tem uma pedra no caminho que todo mundo chuta. Hoje eu chutei também; é costume."
+  - "O sol do meio-dia pegou a nuca. Estou vermelho de um lado só."
+  - "Dormir na taverna é bom. Ninguém acorda a gente para perguntar aonde vai."
+  - "Cruzei com um rebanho de cabras. Elas tinham mais rumo que eu."
+  - "Um homem no Posto me vendeu um mapa. Desenhou na hora, na minha frente."
+  - "Já dei a volta no mundo três vezes. É que o meu mundo vai daqui ao Posto."
+  - "A sola da bota está tão fina que eu sei se a pedra é redonda."
+act2:
+  - "A estrada ficou mais cheia. Gente indo, gente voltando, ninguém parado."
+  - "Troquei de bota. A velha ainda anda sem mim, aposto."
+  - "No Posto a sopa engrossou e o preço também. Pelo menos combinam."
+  - "Os dias encurtaram e a estrada não. Alguém fez a conta errado."
+  - "Hoje andei com um homem que só falava de chuva. Não choveu, e ele se ofendeu."
+  - "Tem um buraco novo na curva. Toda carroça cai nele e ninguém tapa."
+  - "Achei uma moeda na poeira. Gastei antes que alguém viesse procurar."
+  - "Meu chapéu já foi preto. Agora é da cor do caminho."
+  - "Dormi numa carroça parada. Acordei com ela andando, e não para o meu lado."
+  - "Cada vez que eu chego, o caminho parece mais comprido. Deve ser a idade da estrada."
+  - "Um cachorro me seguiu do Posto até a metade. Na metade ele pensou melhor."
+  - "Vendem pão na beira da estrada agora. Duro como marco, mas vendem."
+  - "Os carroceiros andam de mau humor. Quando estão de bom também, só que cantam."
+  - "Comi poeira o dia inteiro. Se tiver sopa, eu misturo."
+  - "Remendei a capa com o que tinha: barbante e paciência. O barbante acabou primeiro."
+  - "O vento hoje empurrava de frente. Cheguei cansado de discutir com ele."
+  - "Tem gente que anda a estrada para chegar. Eu ando porque ela está ali."
+  - "Esqueci o odre no Posto. Voltei, e ele estava lá me esperando, vazio."
+  - "Passei por um carro de feno tombado. Três homens olhando, um empurrando."
+  - "Lavei o rosto no rio. A água saiu mais suja que eu, o que é um alívio."
+any:
+  - {when: {weather: chuva}, text: "Chuva na estrada vira barro, e barro vira bota. Estou duas botas mais pesado."}
+  - {when: {weather: chuva}, text: "Molhou até o que estava no bolso. Era só farelo, mas era meu."}
+  - {when: {weather: sol}, text: "Sol de estrada seca a boca antes da camisa."}
+  - {when: {weather: nublado}, text: "Céu fechado é bom para andar. Ruim é para quem tem roupa no varal."}
+  - {when: {time: {hourFrom: 7, hourTo: 8}}, text: "Cedo assim, a estrada ainda é só minha. Depois chegam os outros."}
+  - {when: {time: {hourFrom: 17, hourTo: 20}}, text: "Cheguei. Os pés chegaram um pouco antes."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei um figo seco para você. Está meio amassado, que nem eu."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. A estrada é larga, cabe nós dois."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está mais quente que pedra de meio-dia. Senta na sombra."}
+  - {when: {flag: esteve_fora}, text: "Você andou também. Dá para ver no sapato."}
+  - {when: {flag: operario_de_fornal}, text: "Ainda tem fuligem atrás da sua orelha. A estrada tira o resto, se você deixar."}
+  - {when: {flag: aprendiz_de_avel}, text: "Sua mão tem óleo de oficina. A minha tem poeira; cada um carrega o que tem."}

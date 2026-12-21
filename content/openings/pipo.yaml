@@ -1,0 +1,62 @@
+# Pipo. Voz: criança; fala aos pulos, nega antes de ser acusado, bolso cheio de coisa, se corrige no meio da frase.
+# O nó de início (`oi`) é "Eu não fiz nada.", com as escolhas "Ninguém disse que fez." e "Fez o quê?": por isso
+# quase toda fala comum tem um pé de defesa. As comuns não citam o cachorro: o que depende de H1 fica em `any`.
+npc: pipo
+act1:
+  - "Não fui eu que soltei a cabra. Ela soltou sozinha."
+  - "Tenho um besouro no bolso. Não é roubado, ele que entrou."
+  - "O pai disse que se eu sujar a roupa de novo eu lavo. Então não sujei. Isso aí é sombra."
+  - "Eu sei assobiar com dois dedos! Agora não sai, meu dedo está cansado."
+  - "Não tem nada no meu bolso. É pedra, um pão e uma coisa que eu não sei o que é."
+  - "Você viu um sapo grande passar? Não é meu. Só estou procurando."
+  - "A Nalia disse que eu não sei contar até cem. Sei sim, só pulo uns."
+  - "Eu não estava correndo. Estava andando rápido."
+  - "Achei uma moeda! Não, achei um botão. Mas parece moeda."
+  - "Se a dona Marta perguntar do assobio, você não me conhece."
+  - "Eu sou o mais rápido da vila. Ninguém correu comigo ainda, então eu ganhei."
+  - "Comi terra uma vez. Não é ruim, só é seco."
+  - "Ajudei o pai no campo. Arranquei três pés de mato e um de feijão. Sem querer."
+  - "Tem formiga no meu pé! Não, era só coceira."
+  - "O galo do pai me odeia. Eu não fiz nada com ele. Quase nada."
+  - "Você é grande. Alcança a fruta lá do alto? Não é para mim, é para uma pessoa."
+  - "Minha meia furou e eu vi o dedo. Ele está bem."
+  - "Não estou com a mão para trás. É que eu ando assim."
+  - "Vi um rato do tamanho de um gato. Ou um gato pequeno. Correu."
+  - "Já sei fazer barco de folha. Afundou, mas era barco."
+  - "Quando eu crescer vou ser carroceiro. Ou sapo. Ainda não decidi."
+act2:
+  - "Eu cresci! O pai riscou na porta. Riscou mais alto que eu, mas eu chego lá."
+  - "Perdi um dente. Não foi briga. Foi pão duro."
+  - "Agora passa um monte de carroça. Eu conto. Ontem deu muitas."
+  - "O pai está comendo menos para eu comer mais. Ele acha que eu não vi. Eu vi."
+  - "Não fui eu que comi o mel. Foi uma abelha muito grande."
+  - "Um homem da estrada me deu uma castanha. Guardei para ver se vira árvore."
+  - "A Nalia fez um boneco de palha pra mim. Ela diz que é boneca. É soldado."
+  - "Eu sei o nome de todas as galinhas do pai. Ele não deixa dar nome. Então é segredo."
+  - "Hoje eu não fiz nada. Ainda."
+  - "Achei uma pena azul. É de passarinho rico."
+  - "Meu sapato ficou pequeno. O pai diz que foi o pé que cresceu, mas foi o sapato."
+  - "O Lauro me ensinou a jogar pedrinha. Eu ganhei. Ele ficou com uma cara!"
+  - "Não fala alto. Tem um ninho ali e eles estão dormindo."
+  - "Eu já sei ir até o Posto sozinho. Não fui. Mas sei."
+  - "Peguei uma rã e ela fez xixi na minha mão. Agora somos amigos."
+  - "Eu não chorei quando o pai brigou. Entrou poeira. Nos dois olhos."
+  - "Quanto você pagou nesse sapato? Não é para comprar, é para saber."
+  - "Dormi no feno e acordei cheio de palha. O pai disse que eu parecia espantalho. Espantei uma galinha."
+  - "A dona Marta me deu um pedaço de bolo. Disse que era o último. Ela sempre diz."
+  - "Eu tenho um segredo. Não é sobre você, nem sobre ninguém. Esquece."
+any:
+  # ---- H1: atrás do feno, no fim da tarde, com o cachorro (nó `pego`); enquanto durar, só estas
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Shh! Fala baixinho, ele está comendo."}
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Agacha! Ele foge se você ficar em pé."}
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Não chega perto ainda. Deixa ele cheirar sua mão primeiro."}
+  - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, text: "Dei banho nele. Quer dizer, ele caiu no balde e eu ajudei."}
+  - {when: {arc: {id: h1_frutas, stage: segredo_guardado}}, text: "Ele aprendeu a sentar! Só senta quando quer, mas aprendeu."}
+  # ---- o momento
+  - {when: {weather: chuva}, text: "Choveu e tem poça. Pulei em todas. Só em uma eu caí."}
+  - {when: {time: {hourFrom: 6.5, hourTo: 9}}, text: "O balde é mais pesado que eu. Eu carrego metade e a água carrega a outra."}
+  - {when: {time: {hourFrom: 13, hourTo: 17.5}}, text: "Estou brincando de ninguém me achar. Você me achou, então eu perdi."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Se quiser, eu te mostro onde tem amora. Mas é segredo, e a amora é minha."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Não falo com você. Você é chato. Não é xingamento, é verdade."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho igual maçã. Não é para comer, é só igual."}
+  - {when: {flag: esteve_fora}, text: "Você foi longe? Trouxe alguma coisa? Uma pedra serve."}
