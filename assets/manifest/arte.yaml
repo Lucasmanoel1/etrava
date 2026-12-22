@@ -2989,11 +2989,11 @@
   file: "arte/personagens/fig_fornal_1.png"
   meta: "arte/personagens/fig_fornal_1.json"
   frame:
-  - 40
-  - 64
+  - 52
+  - 66
   anchor:
-  - 20.0
-  - 61.0
+  - 26.0
+  - 63.0
   directions: 8
   animations:
     parado:
@@ -3005,20 +3005,36 @@
       frames: 8
       fps: 8.0
       stride: 1.0118
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_bancada:
+      start: 23
+      frames: 8
+      fps: 7.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_1.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_2"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_2.png"
   meta: "arte/personagens/fig_fornal_2.json"
   frame:
-  - 38
-  - 60
+  - 48
+  - 63
   anchor:
-  - 19.0
+  - 24.0
   - 57.0
   directions: 8
   animations:
@@ -3031,21 +3047,37 @@
       frames: 8
       fps: 8.0
       stride: 0.9529
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_bancada:
+      start: 23
+      frames: 8
+      fps: 7.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_2.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_3"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_3.png"
   meta: "arte/personagens/fig_fornal_3.json"
   frame:
-  - 40
-  - 63
+  - 60
+  - 65
   anchor:
-  - 20.0
-  - 60.0
+  - 30.0
+  - 62.0
   directions: 8
   animations:
     parado:
@@ -3057,21 +3089,37 @@
       frames: 8
       fps: 8.0
       stride: 1.0235
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_3.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_4"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_4.png"
   meta: "arte/personagens/fig_fornal_4.json"
   frame:
-  - 38
-  - 59
+  - 54
+  - 64
   anchor:
-  - 19.0
-  - 56.0
+  - 27.0
+  - 58.0
   directions: 8
   animations:
     parado:
@@ -3083,21 +3131,37 @@
       frames: 8
       fps: 8.0
       stride: 0.9294
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_4.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_5"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_5.png"
   meta: "arte/personagens/fig_fornal_5.json"
   frame:
-  - 54
-  - 63
+  - 64
+  - 72
   anchor:
-  - 27.0
-  - 59.0
+  - 32.0
+  - 67.0
   directions: 8
   animations:
     parado:
@@ -3109,21 +3173,33 @@
       frames: 8
       fps: 8.0
       stride: 0.9647
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_5.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_6"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_6.png"
   meta: "arte/personagens/fig_fornal_6.json"
   frame:
-  - 36
-  - 57
+  - 50
+  - 58
   anchor:
-  - 18.0
-  - 55.0
+  - 25.0
+  - 56.0
   directions: 8
   animations:
     parado:
@@ -3135,20 +3211,36 @@
       frames: 8
       fps: 8.0
       stride: 0.8941
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_martelo:
+      start: 23
+      frames: 8
+      fps: 8.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_6.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_7"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_7.png"
   meta: "arte/personagens/fig_fornal_7.json"
   frame:
-  - 38
-  - 59
+  - 42
+  - 62
   anchor:
-  - 19.0
+  - 21.0
   - 56.0
   directions: 8
   animations:
@@ -3161,20 +3253,32 @@
       frames: 8
       fps: 8.0
       stride: 0.9412
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_7.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_fornal_8"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_8.png"
   meta: "arte/personagens/fig_fornal_8.json"
   frame:
-  - 42
+  - 46
   - 67
   anchor:
-  - 21.0
+  - 23.0
   - 63.0
   directions: 8
   animations:
@@ -3187,11 +3291,23 @@
       frames: 8
       fps: 8.0
       stride: 1.0471
-  role: "camada"
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    conversar:
+      start: 23
+      frames: 6
+      fps: 5.0
+  role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/fig_fornal_8.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.firmino"
   type: "spritesheet"
   file: "arte/personagens/firmino.png"
@@ -6100,6 +6216,17 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_alto_fundo.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_armario"
+  type: "sprite"
+  file: "arte/objetos/fn_armario.png"
+  anchor:
+  - 20.0
+  - 68.0
+  meta: "arte/objetos/fn_armario.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_armario.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_balcao_bar"
   type: "sprite"
   file: "arte/objetos/fn_balcao_bar.png"
@@ -6169,6 +6296,17 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_bau.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_beliche"
+  type: "sprite"
+  file: "arte/objetos/fn_beliche.png"
+  anchor:
+  - 47.0
+  - 76.0
+  meta: "arte/objetos/fn_beliche.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_beliche.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_caixa_aluguel"
   type: "sprite"
@@ -6241,6 +6379,17 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_cartaz.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_carvao"
+  type: "sprite"
+  file: "arte/objetos/fn_carvao.png"
+  anchor:
+  - 70.0
+  - 59.0
+  meta: "arte/objetos/fn_carvao.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_carvao.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_casa_assembleia"
   type: "sprite"
   file: "arte/construcoes/fn_casa_assembleia_a.png"
@@ -6268,6 +6417,17 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_casa_turno.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_cordao"
+  type: "sprite"
+  file: "arte/objetos/fn_cordao.png"
+  anchor:
+  - 54.0
+  - 55.0
+  meta: "arte/objetos/fn_cordao.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_cordao.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_cortico"
   type: "sprite"
   file: "arte/construcoes/fn_cortico_a.png"
@@ -6306,6 +6466,52 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_estante"
+  type: "sprite"
+  file: "arte/objetos/fn_estante.png"
+  anchor:
+  - 38.0
+  - 74.0
+  meta: "arte/objetos/fn_estante.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_estante.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_fogao"
+  type: "sprite"
+  file: "arte/objetos/fn_fogao.png"
+  anchor:
+  - 28.0
+  - 73.0
+  emissive: "arte/objetos/fn_fogao_brilho.png"
+  meta: "arte/objetos/fn_fogao.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_fogao.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_guarda_ponte"
+  type: "sprite"
+  file: "arte/objetos/fn_guarda_ponte.png"
+  anchor:
+  - 39.0
+  - 52.0
+  emissive: "arte/objetos/fn_guarda_ponte_brilho.png"
+  meta: "arte/objetos/fn_guarda_ponte.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_guarda_ponte.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_lousa"
+  type: "sprite"
+  file: "arte/objetos/fn_lousa.png"
+  anchor:
+  - 36.0
+  - 68.0
+  meta: "arte/objetos/fn_lousa.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_lousa.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_mercado"
   type: "sprite"
   file: "arte/objetos/fn_mercado.png"
@@ -6327,6 +6533,18 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_mesinha"
+  type: "sprite"
+  file: "arte/objetos/fn_mesinha.png"
+  anchor:
+  - 26.0
+  - 36.0
+  emissive: "arte/objetos/fn_mesinha_brilho.png"
+  meta: "arte/objetos/fn_mesinha.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_mesinha.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_oficinas"
   type: "sprite"
@@ -6374,6 +6592,50 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_prensa.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_relogio_ponto"
+  type: "sprite"
+  file: "arte/objetos/fn_relogio_ponto.png"
+  anchor:
+  - 17.0
+  - 70.0
+  meta: "arte/objetos/fn_relogio_ponto.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_relogio_ponto.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_sacaria"
+  type: "sprite"
+  file: "arte/objetos/fn_sacaria.png"
+  anchor:
+  - 42.0
+  - 34.0
+  meta: "arte/objetos/fn_sacaria.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_sacaria.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_tanque"
+  type: "sprite"
+  file: "arte/objetos/fn_tanque.png"
+  anchor:
+  - 45.0
+  - 49.0
+  meta: "arte/objetos/fn_tanque.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_tanque.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_torno"
+  type: "sprite"
+  file: "arte/objetos/fn_torno.png"
+  anchor:
+  - 47.0
+  - 64.0
+  meta: "arte/objetos/fn_torno.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_torno.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_tribuna"
   type: "sprite"
   file: "arte/objetos/fn_tribuna.png"
@@ -6384,6 +6646,17 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_tribuna.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_varal"
+  type: "sprite"
+  file: "arte/objetos/fn_varal.png"
+  anchor:
+  - 56.0
+  - 82.0
+  meta: "arte/objetos/fn_varal.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/fn_varal.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.forja"
   type: "sprite"

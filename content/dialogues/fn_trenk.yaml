@@ -15,6 +15,10 @@ nodes:
   antes:
     text: "Oficina de sete às três, assembleia de seis às nove. A conta fecha porque eu não durmo muito."
     choices:
+      - text: "Sobrou peça para tornear?"
+        alts: ["Tem torno parado aí?", "Precisa de mais uma mão no torno?"]
+        when: {job: torno_trenk}
+        effects: [{startJob: torno_trenk}]
       - {text: "Boa tarde."}
 
   edital:
@@ -35,6 +39,10 @@ nodes:
             - {here: fornal_assembleia}
             - {not: {flag: assembleia_voto_ouvida}}
         goto: ouvir_voto
+      - text: "Sobrou peça para tornear?"
+        alts: ["Tem torno parado aí?", "Precisa de mais uma mão no torno?"]
+        when: {job: torno_trenk}
+        effects: [{startJob: torno_trenk}]
       - {text: "Depois."}
   copia:
     text: "Leia e não perca. Tem a assinatura no pé, e é só o que a gente sabe de quem mandou."

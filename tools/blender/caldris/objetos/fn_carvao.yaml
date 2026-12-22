@@ -1,0 +1,11 @@
+# D-211: Monte de carvão. Pegada 3 x 2 m, altura 1.1 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_carvao
+quadro: [290, 188]
+ancora: [145, 108]
+manifesto:
+  - {id: prop.fn_carvao, folhas: [fn_carvao]}
+elementos:
+  - {nome: fn_carvao, forma: carvao}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

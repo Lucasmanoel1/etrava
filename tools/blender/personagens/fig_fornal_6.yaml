@@ -1,13 +1,13 @@
-# fig_fornal_6 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+# fig_fornal_6 (F3-05): figurante de Fornal, com a vida comum (D-211). Roupa escura de turno.
 tipo: personagem
 id: fig_fornal_6
-manifesto: {id: personagem.fig_fornal_6, papel: camada}
+manifesto: {id: personagem.fig_fornal_6, papel: comum}
 ficha:
   idade: 15
   oficio: rapaz de recados
   traco: bolsa de ofício + boné azul + calça cinza + baixo e magro
   postura: passo ligeiro
-  trabalho: nenhum
+  trabalho: trabalhar_martelo
 pixelorama: true
 quadro: [64, 80]
 ancora: [32, 72]

@@ -134,8 +134,8 @@ fragments:
   - slot: ponte
     priority: 5
     when: {arc: {id: m25_ponte, stage: segue_fechada}}
-    text: "A ponte do canal continua fechada por segurança. Quem mora do outro lado dá a volta pela escada, meia hora a mais, e culpa a ferrovia."
-    letter: "A ponte do canal ainda está fechada, e o povo do outro lado dá a volta pela escada."
+    text: "A ponte do canal continua fechada por segurança. Quem mora do outro lado dá a volta pela ponte de tábuas, meia hora a mais, e culpa a ferrovia."
+    letter: "A ponte do canal ainda está fechada, e o povo do outro lado dá a volta pela ponte de tábuas."
 
   - slot: rifa
     priority: 10

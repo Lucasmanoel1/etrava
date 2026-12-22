@@ -48,7 +48,7 @@ nodes:
     text: "Depende de quem a gente pergunta. Um ficou sem ponto no Meio, o outro ficou com dinheiro e sem amigo. Sempre é assim."
     effects: [{learn: {who: player, fact: fm_carvao_tracado, certainty: claim}}]
   ponte:
-    text: "Dei a volta pela escada com o cesto, meia hora a mais. Dizem que foi a ferrovia, e o cabo diz que é madeira podre. Os dois dizem com a mesma cara."
+    text: "Dei a volta pela ponte de tábuas com o cesto, meia hora a mais. Dizem que foi a ferrovia, e o cabo diz que é madeira podre. Os dois dizem com a mesma cara."
     effects:
       - {learn: {who: player, fact: fm_ponte_fechada, certainty: witnessed}}
       - {learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}

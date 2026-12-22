@@ -21,7 +21,7 @@ skills:
   labia: 6
   observacao: 15
   comercio: 5
-knows: []
+knows: [prensa_engasga, aluguel_do_quarto, quarta_na_assembleia]   # D-211: as pontas soltas da vida dele, no caderno
 opinions: {}
 flags: [operario_de_fornal, visitou.local.fornal]
 # F8: quem escreve a carta do fim do Cap. I se o operário estiver longe (a colega de turno; senão a senhoria)
@@ -30,4 +30,6 @@ letterFrom: [fn_colega, fn_lom]
 opening:
   - "O apito das seis já tocou. No quarto alugado do Fundo ainda se ouve a caldeira do vizinho de baixo."
   - "A caldeiraria fica na própria rua do Fundo. Quem passa da porta depois das seis e meia paga duas fichas, e o supervisor não esquece."
-  - "Ilka espera no turno. Hedda Lom cobra o aluguel na porta. O que você ouvir fica no caderno."
+  - "Ilka e o velho Gerst já estão lá. A prensa engasga faz dias, e cada um dá um culpado."
+  - "Depois do turno sobra a tarde: o Meio fica escada acima, e a outra margem, do lado de lá do canal. Quem carrega caixa, roupa ou ferro ganha uma ficha a mais, e o quarto custa seis."
+  - "O que você já sabe está no caderno. O que ouvir vai para lá também."

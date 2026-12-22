@@ -1,0 +1,11 @@
+# D-211: Relógio de ponto e quadro das fichas. Pegada 1 x 0.5 m, altura 2.2 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_relogio_ponto
+quadro: [178, 176]
+ancora: [89, 124]
+manifesto:
+  - {id: prop.fn_relogio_ponto, folhas: [fn_relogio_ponto]}
+elementos:
+  - {nome: fn_relogio_ponto, forma: relogio_ponto}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

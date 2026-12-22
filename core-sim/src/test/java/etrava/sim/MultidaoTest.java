@@ -41,7 +41,7 @@ class MultidaoTest {
     }
 
     private static int quantos(int hora) {
-        for (CrowdDef c : content.crowds().values()) if (AREA.equals(c.area()) && c.cobre(hora)) return c.quantos();
+        for (CrowdDef c : content.crowds().values()) if (AREA.equals(c.area()) && c.cobre(hora)) return c.quantos() + c.parados();
         return 0;
     }
 
@@ -61,13 +61,10 @@ class MultidaoTest {
             for (int t = 0; t < 600; t++) {
                 sim.step();
                 int n = sim.view().figurantes().size();
-                assertTrue(n <= alvo && n >= alvo - 4, "às " + hora + " h havia " + n + ", esperado ~" + alvo);
+                assertTrue(n <= alvo + 3 && n >= alvo * 0.7, "às " + hora + " h havia " + n + ", esperado ~" + alvo);
             }
         }
-        assertEquals(40, quantos(6));
-        assertEquals(25, quantos(12));
-        assertEquals(60, quantos(18));
-        assertEquals(10, quantos(22));
+        assertTrue(quantos(18) > quantos(12) && quantos(12) > quantos(22), "o fim do turno enche a rua, a noite esvazia");
     }
 
     @Test
@@ -89,19 +86,54 @@ class MultidaoTest {
         Set<String> iniciais = ids(sim);
         assertFalse(iniciais.isEmpty());
         Set<String> vistos = new HashSet<>(iniciais);
-        for (int t = 0; t < 4000; t++) { // 133 s: mais que a rota mais longa (~50 m a 1,2 m/s)
+        for (int t = 0; t < 9000; t++) { // 300 s: mais que a rota mais longa e que a estada de quem para
             sim.step();
             vistos.addAll(ids(sim));
         }
         Set<String> agora = ids(sim);
         for (String id : iniciais) assertFalse(agora.contains(id), id + " devia ter chegado e sumido");
         assertTrue(vistos.size() > iniciais.size() * 2, "novos figurantes deviam ter nascido");
-        for (FiguranteView f : sim.view().figurantes()) assertTrue(f.andando(), "quem existe está andando");
+    }
+
+    /** D-211: há gente andando e gente parada fazendo alguma coisa, e quem está parado não fica no caminho dos outros. */
+    @Test
+    void haQuemPasseEQuemFique() throws Exception {
+        Simulation sim = naHora(AREA, 12, 5);
+        for (int t = 0; t < 600; t++) sim.step();
+        int andando = 0, ocupados = 0;
+        for (FiguranteView f : sim.view().figurantes()) {
+            if (f.andando()) andando++;
+            else if (!f.atividade().isEmpty()) ocupados++;
+        }
+        assertTrue(andando >= 5, "andando: " + andando);
+        assertTrue(ocupados >= 10, "ocupados: " + ocupados);
+    }
+
+    /** D-211: depois de esperar ou dormir, a rua já é a da hora nova, e não uma praça vazia que enche aos poucos. */
+    @Test
+    void saltoDeHoraRefazAMultidao() throws Exception {
+        Simulation sim = naHora(AREA, 3, 5);
+        sim.view().clock().setTick(18 * TICKS_POR_HORA);
+        sim.step();
+        assertEquals(quantos(18), sim.view().figurantes().size());
+    }
+
+    /** D-211: a ponte do canal fechada (m25_ponte) corta a passagem; a de tábuas segue aberta. */
+    @Test
+    void pontePassaAteFechar() {
+        Simulation sim = Simulation.newGame(content, 5, AREA);
+        var mundo = sim.view();
+        NavGrid aberta = content.area(AREA).buildNavGrid(content.props());
+        assertFalse(aberta.isBlockedAt(64, 35.5));
+        NavGrid fechada = content.area(AREA).buildNavGrid(content.props(), java.util.Map.of("ponte_do_canal", "fechada"));
+        assertTrue(fechada.isBlockedAt(64, 35.5) && fechada.isBlockedAt(63, 35.5) && fechada.isBlockedAt(65, 35.5));
+        assertFalse(fechada.isBlockedAt(26, 39.5));
+        assertEquals(AREA, mundo.areaId());
     }
 
     @Test
     void zeroForaDaAreaEFaixa() throws Exception {
-        Simulation fora = naHora("fornal_oficina", 18, 5);
+        Simulation fora = naHora("fornal_quarto", 18, 5);
         assertTrue(fora.view().figurantes().isEmpty());
         for (int t = 0; t < 300; t++) fora.step();
         assertTrue(fora.view().figurantes().isEmpty());

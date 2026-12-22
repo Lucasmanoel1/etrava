@@ -1,0 +1,11 @@
+# D-211: Torno com volante. Pegada 2 x 1 m, altura 1.7 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_torno
+quadro: [226, 180]
+ancora: [113, 116]
+manifesto:
+  - {id: prop.fn_torno, folhas: [fn_torno]}
+elementos:
+  - {nome: fn_torno, forma: torno}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -38,6 +38,8 @@ public final class TrocaDeArea {
     private final Apoio apoio;
     private AreaDef area;
     private NavGrid nav;
+    /** Estado dos props com que a grade atual foi feita. */
+    private java.util.Map<String, String> propsDaGrade = java.util.Map.of();
 
     public TrocaDeArea(ContentDb content, World world, Story story, Combat combat,
                        List<SimEvent> buffered, Apoio apoio) {
@@ -57,13 +59,26 @@ public final class TrocaDeArea {
     }
 
     public AreaDef area() { return area; }
-    public NavGrid nav() { return nav; }
+
+    /** A grade da área; refeita se algum objeto do mapa mudou de estado (a ponte que fecha). */
+    public NavGrid nav() {
+        if (area != null && !world.props.equals(propsDaGrade)) {
+            NavGrid nova = area.buildNavGrid(content.props(), world.props);
+            // com o jogador em cima do que fechou, a grade espera ele sair
+            if (!nova.isBlockedAt(world.player.x, world.player.y) || nav.isBlockedAt(world.player.x, world.player.y)) {
+                nav = nova;
+                propsDaGrade = java.util.Map.copyOf(world.props);
+            }
+        }
+        return nav;
+    }
 
     public void loadArea(String areaId) {
         AreaDef def = content.area(areaId);
         if (def == null) throw new IllegalArgumentException("área inexistente: " + areaId);
         this.area = def;
-        this.nav = def.buildNavGrid(content.props());
+        this.nav = def.buildNavGrid(content.props(), world.props);
+        this.propsDaGrade = java.util.Map.copyOf(world.props);
         world.areaId = areaId;
         world.player.areaId = areaId;
         // primeira vez num lugar: vai para o caderno e para o mapa (RF-007), uma vez por lugar

@@ -1,0 +1,11 @@
+# D-211: Estante com latas e caixas. Pegada 2 x 0.6 m, altura 1.95 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_estante
+quadro: [214, 184]
+ancora: [107, 123]
+manifesto:
+  - {id: prop.fn_estante, folhas: [fn_estante]}
+elementos:
+  - {nome: fn_estante, forma: estante}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

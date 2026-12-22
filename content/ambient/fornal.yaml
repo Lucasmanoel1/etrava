@@ -49,7 +49,7 @@
     - {speaker: fn_lom, text: "A ponte, cabo. O pessoal do outro lado já dorme aqui na calçada."}
     - {speaker: fn_varn, text: "É por segurança. Eu repito, não explico."}
     - {speaker: fn_lom, text: "Segurança de quem?"}
-    - {speaker: fn_varn, text: "A mesma de sempre. Passa pela escada."}
+    - {speaker: fn_varn, text: "A mesma de sempre. Passa pela de tábuas."}
   facts: [fm_ponte_fechada]
 
 - id: fn_balcao_sozinho

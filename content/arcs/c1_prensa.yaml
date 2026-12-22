@@ -1,7 +1,7 @@
 # C1 — A máquina que quebra (F6-02, Capítulo I de Fornal). A prensa da caldeiraria para toda semana.
 #
-# Linha do tempo sem o jogador (dias aproximados): a prensa para pela primeira vez (d~2), de novo (d~9) e de novo
-# (d~16). Hask quer a cota; Ilka jura sabotagem; Gerst diz que a máquina "cansa". Por volta do d~21 a coisa se
+# Linha do tempo sem o jogador (dias aproximados): a prensa para pela primeira vez no primeiro turno (d1, D-211), de novo (d~8) e de novo
+# (d~15). Hask quer a cota; Ilka jura sabotagem; Gerst diz que a máquina "cansa". Por volta do d~20 a coisa se
 # resolve sem ninguém: ou se remenda com a mesma peça ruim e um rapaz do turno da tarde perde a mão, ou a Companhia
 # manda parar a linha e o turno perde a semana e a cota.
 #
@@ -29,7 +29,7 @@
       chronicle: a prensa da caldeiraria ainda anda, do jeito que velho anda
       transitions:
         - {when: {flag: consertou_prensa}, to: conserto_direito}
-      timeout: {after: {days: 2, jitterHours: 24}, to: para_um}
+      timeout: {after: {hours: 3, jitterHours: 2}, to: para_um}   # D-211: já no primeiro turno
 
     para_um:
       chronicle: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando

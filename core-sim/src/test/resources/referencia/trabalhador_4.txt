@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 3a7d7fe4e30fbd1cc14bd06a86773417a6e574846e8fa52185e4528077d03cf3
+hash: 1caeab6386960e9d2de46a3db0187c3f9bef766966bfd71a890fae6e6b433830
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -9,7 +9,7 @@ arco b1_rota: dormente d1 06:00 (em andamento)
 arco b2_carroca: antes d1 06:00 (em andamento)
 arco j5_caolho: dormente d1 06:00 (em andamento)
 arco b3_sal: dormente d1 06:00 (em andamento)
-arco c1_prensa: antes d1 06:00 → para_um d4 03:00 → para_dois d11 11:00 → para_tres d18 22:00 → peca_ruim d24 21:00 → desfecho tragico
+arco c1_prensa: antes d1 06:00 → para_um d1 10:00 → para_dois d8 18:00 → para_tres d16 05:00 → peca_ruim d22 04:00 → desfecho tragico
 arco c2_irmao: antes d1 06:00 → assinou d14 08:00 → sumiu d18 17:00 → emil_desiste d26 03:00 → desfecho ambiguo
 arco c3_tracado: antes d1 06:00 → edital d3 23:00 → votada d11 14:00 → greve_em_pauta d16 08:00 → sem_greve d25 11:00 → desfecho ambiguo
 arco m10_escoria: dormente d1 06:00 → comprando d5 09:00 → segue_comprando d20 17:00 → desfecho neutro
@@ -62,6 +62,7 @@ cronica: d1 06:00 [arco] A festa da colheita: o trigo está quase todo no celeir
 cronica: d1 07:00 [arco] A agrimensora em Fornal: a agrimensora de Caldris mede o Meio de Fornal com a corda de nós
 cronica: d1 07:00 [npc] Sena, agrimensora: present
 cronica: d1 07:00 [arco] Os lugares da estrada: sabido [desfecho neutro]
+cronica: d1 10:00 [arco] A máquina que quebra: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
 cronica: d1 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
 cronica: d1 10:00 [jogador.area] Foi para vila
 cronica: d1 14:00 [trabalho] Bater prego na forja: 4.0 h, 10 moedas
@@ -189,7 +190,6 @@ cronica: d3 22:00 [jogador.area] Foi para oficina
 cronica: d3 22:00 [jogador.area] Foi para vila
 cronica: d3 22:00 [jogador.area] Foi para estrada
 cronica: d3 23:00 [arco] O traçado: Wern Adal pregou no Meio o edital do traçado da ferrovia, assinado por Mara Voss
-cronica: d4 03:00 [arco] A máquina que quebra: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
 cronica: d4 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d4 06:00 [jogador.area] Foi para oficina
 cronica: d4 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
@@ -414,6 +414,7 @@ cronica: d8 16:00 [jogador.area] Foi para estrada
 cronica: d8 17:00 [jogador.area] Foi para oficina
 cronica: d8 17:00 [jogador.area] Foi para vila
 cronica: d8 17:00 [jogador.area] Foi para estrada
+cronica: d8 18:00 [arco] A máquina que quebra: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
 cronica: d8 18:00 [arco] O ladrão de frutas: Celi pegou Pipo no flagra dando maçã a um cachorro manco; o cachorro agora dorme na porta dela [desfecho leve]
 cronica: d8 18:00 [jogador.area] Foi para oficina
 cronica: d8 18:00 [jogador.area] Foi para vila
@@ -543,7 +544,6 @@ cronica: d11 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d11 06:00 [jogador.area] Foi para oficina
 cronica: d11 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas
 cronica: d11 10:00 [jogador.area] Foi para vila
-cronica: d11 11:00 [arco] A máquina que quebra: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
 cronica: d11 13:00 [arco] Nalia e a árvore: a família procurou a curandeira; o ferreiro quer cortar a árvore; Nalia se recusa
 cronica: d11 13:00 [arco] A negociação fracassada: a briga do carvão acabou no traçado da ferrovia, com um mercador vendendo o galpão e o outro sem ponto [desfecho ambiguo]
 cronica: d11 14:00 [arco] O traçado: a assembleia do Meio votou o primeiro traçado da ferrovia, e ele passou por cima do lado leste do Fundo
@@ -652,6 +652,7 @@ cronica: d13 15:00 [jogador.area] Foi para oficina
 cronica: d13 15:00 [jogador.area] Foi para vila
 cronica: d13 15:00 [jogador.area] Foi para estrada
 cronica: d13 16:00 [arco] A ponte fechada: a ponte do canal amanheceu fechada com um cordão, por segurança, e o Fundo achou que era pela ferrovia
+cronica: d13 16:00 [prop] ponte_do_canal agora está: fechada
 cronica: d13 16:00 [caravana] A caravana do sal foi assaltada na estrada.
 cronica: d13 16:00 [npc] A caravaneira: present
 cronica: d13 16:00 [npc] O carroceiro: present
@@ -782,6 +783,7 @@ cronica: d16 00:00 [npc] A caravaneira: away
 cronica: d16 00:00 [npc] O carroceiro: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
+cronica: d16 05:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d16 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d16 06:00 [jogador.area] Foi para oficina
 cronica: d16 08:00 [arco] O traçado: Rosa Trenk chamou greve do turno contra o traçado, e a Companhia avisou da multa
@@ -924,7 +926,6 @@ cronica: d18 20:01 [encontro] Encontro: lobos_estrada (2)
 cronica: d18 21:01 [jogador.area] Foi para oficina
 cronica: d18 21:01 [jogador.area] Foi para vila
 cronica: d18 21:01 [jogador.area] Foi para estrada
-cronica: d18 22:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d18 22:01 [jogador.area] Foi para oficina
 cronica: d18 22:01 [jogador.area] Foi para vila
 cronica: d18 22:01 [jogador.area] Foi para estrada
@@ -1087,6 +1088,7 @@ cronica: d21 22:00 [jogador.area] Foi para oficina
 cronica: d21 22:00 [jogador.area] Foi para vila
 cronica: d21 22:00 [jogador.area] Foi para estrada
 cronica: d22 00:00 [arco] A moeda de Caldris: Ilda aceita a moeda de Caldris, e o entreposto não
+cronica: d22 04:00 [arco] A máquina que quebra: a prensa foi remendada com a mesma peça, e um rapaz do turno da tarde perdeu a mão nela [desfecho tragico]
 cronica: d22 04:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d22 04:00 [npc] A caravaneira: present
 cronica: d22 04:00 [npc] O carroceiro: present
@@ -1149,7 +1151,7 @@ cronica: d23 02:00 [npc] A caravaneira: away
 cronica: d23 02:00 [npc] O carroceiro: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
-cronica: d23 04:00 [arco] A ponte fechada: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada [desfecho ambiguo]
+cronica: d23 04:00 [arco] A ponte fechada: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela ponte de tábuas [desfecho ambiguo]
 cronica: d23 06:00 [arco] Nalia e a árvore: ninguém fez nada; Nalia não sai mais de casa [desfecho tragico]
 cronica: d23 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d23 06:00 [jogador.area] Foi para oficina
@@ -1246,7 +1248,6 @@ cronica: d24 19:01 [jogador.area] Foi para estrada
 cronica: d24 20:01 [jogador.area] Foi para oficina
 cronica: d24 20:01 [jogador.area] Foi para vila
 cronica: d24 20:01 [jogador.area] Foi para estrada
-cronica: d24 21:00 [arco] A máquina que quebra: a prensa foi remendada com a mesma peça, e um rapaz do turno da tarde perdeu a mão nela [desfecho tragico]
 cronica: d24 21:01 [jogador.area] Foi para oficina
 cronica: d24 21:01 [jogador.area] Foi para vila
 cronica: d24 21:01 [jogador.area] Foi para estrada

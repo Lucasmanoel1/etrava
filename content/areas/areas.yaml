@@ -258,6 +258,9 @@
     - {spot: cortico_porta, to: fornal_quarto, spawn: porta}
     - {spot: caldeiraria_porta, to: fornal_caldeiraria, spawn: porta}
     - {spot: bar_porta, to: fornal_bar, spawn: porta}
+    - {spot: dormitorio_porta, to: fornal_dormitorio, spawn: porta}   # D-211
+    - {spot: armazem_porta, to: fornal_armazem, spawn: porta}
+    - {spot: lavanderia_porta, to: fornal_lavanderia, spawn: porta}
 
 # F5-05: o Meio de Fornal (56 x 40 m).
 - id: fornal_meio
@@ -271,6 +274,7 @@
   exits:
     - {spot: escada_fundo, to: fornal_fundo, spawn: escada}
     - {spot: assembleia_porta, to: fornal_assembleia, spawn: porta}
+    - {spot: tornearia_porta, to: fornal_tornearia, spawn: porta}     # D-211
 
 # F5-06: os quatro interiores de Fornal.
 - id: fornal_quarto
@@ -320,3 +324,53 @@
   ambience: amb.taverna
   exits:
     - {spot: porta, to: fornal_fundo, spawn: bar_porta}
+
+# D-211: portas novas do Fundo e do Meio.
+- id: fornal_dormitorio
+  name: O dormitório do turno
+  place: Fornal
+  location: fornal
+  map: fornal_dormitorio.tmj
+  mapPos: [0.56, 0.52]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: dormitorio_porta}
+
+- id: fornal_lavanderia
+  name: A lavanderia
+  place: Fornal
+  location: fornal
+  map: fornal_lavanderia.tmj
+  mapPos: [0.5, 0.56]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: lavanderia_porta}
+
+- id: fornal_armazem
+  name: O armazém da Companhia
+  place: Fornal
+  location: fornal
+  map: fornal_armazem.tmj
+  mapPos: [0.58, 0.5]
+  interior: true
+  music: musica.fornal
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: armazem_porta}
+
+- id: fornal_tornearia
+  name: A tornearia de Trenk
+  place: Fornal
+  location: fornal
+  map: fornal_tornearia.tmj
+  mapPos: [0.53, 0.42]
+  interior: true
+  music: musica.fornal
+  ambience: amb.fabrica
+  exits:
+    - {spot: porta, to: fornal_meio, spawn: tornearia_porta}
+

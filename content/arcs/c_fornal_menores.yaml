@@ -119,6 +119,7 @@
       chronicle: a ponte do canal amanheceu fechada com um cordão, por segurança, e o Fundo achou que era pela ferrovia
       onEnter:
         - {setFlag: m25_ponte_fechada}
+        - {setProp: {key: ponte_do_canal, state: fechada}}
         - {learn: {who: fn_varn, fact: fm_ponte_fechada, certainty: witnessed}}
         - {learn: {who: fn_varn, fact: fm_ponte_ferrovia, version: guarda, certainty: claim}}
         - {learn: {who: fn_ambulante, fact: fm_ponte_fechada, certainty: witnessed}}
@@ -140,6 +141,7 @@
       chronicle: a ponte do canal reabriu para quem passa a pé, uma pessoa por vez
       onEnter:
         - {setFlag: m25_reaberta}
+        - {setProp: {key: ponte_do_canal, state: aberta}}
         - {learn: {who: fn_varn, fact: fm_ponte_reaberta, certainty: witnessed}}
         - {learn: {who: fn_lom, fact: fm_ponte_reaberta, certainty: claim}}
         - {learn: {who: fn_ambulante, fact: fm_ponte_reaberta, certainty: witnessed}}
@@ -147,7 +149,7 @@
     segue_fechada:
       terminal: true
       outcome: ambiguo
-      chronicle: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada
+      chronicle: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela ponte de tábuas
       onEnter:
         - {learn: {who: fn_ambulante, fact: fm_ponte_segue_fechada, certainty: witnessed}}
         - {learn: {who: fn_lom, fact: fm_ponte_segue_fechada, certainty: claim}}

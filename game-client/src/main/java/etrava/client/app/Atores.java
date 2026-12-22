@@ -70,7 +70,7 @@ public final class Atores {
             movimento(d, f.id(), f.x(), f.y(), alpha);
             d.facing = f.direcao();
             d.moving = f.andando();
-            d.activity = "";
+            d.activity = d.moving ? "" : f.atividade();
             d.speed = d.moving ? d.speed : 0;
             d.flash = 0;
             d.tom = null;

@@ -8,3 +8,43 @@
   hours: 6
   pay: 6
   train: {oficio: 0.5, vigor: 0.5}
+
+# D-211: o que há para fazer em Fornal além do turno. Paga menos que a caldeiraria e cabe na tarde.
+- id: carga_mercado
+  name: Carregar caixas no mercado
+  giver: fn_emil
+  at: fornal_meio/banca_1
+  from: "07:00"
+  to: "13:45"   # quem sai do turno ao meio-dia ainda pega
+  hours: 2
+  pay: 3
+  train: {vigor: 1.0}
+  onFinish:
+    - {opinion: {npc: fn_emil, add: 1}}
+  gossip: 0.3
+- id: roupa_cortico
+  name: Levar a roupa do cortiço à lavanderia
+  giver: fn_lom
+  at: fornal_fundo/lom_porta
+  from: "09:00"
+  to: "17:00"
+  hours: 2
+  pay: 2
+  train: {vigor: 0.6}
+  onFinish:
+    - {opinion: {npc: fn_lom, add: 1}}
+  gossip: 0.3
+- id: torno_trenk
+  name: Tornear peça na oficina de Trenk
+  giver: fn_trenk
+  at: fornal_meio/oficina_trenk
+  from: "08:00"
+  to: "14:45"
+  hours: 2
+  pay: 4
+  train: {oficio: 1.0}
+  when: {skill: {name: oficio, min: 20}}
+  onFinish:
+    - {opinion: {npc: fn_trenk, add: 1}}
+    - {group: {id: sindicato, add: 1}}
+  gossip: 0.3

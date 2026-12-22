@@ -13,6 +13,10 @@ nodes:
       - text: "Soube de algo pela rua?"
         alts: ["O que contam na escada?", "Alguma coisa nova no Fundo?"]
         goto: rua
+      - text: "Tem serviço que valha uma ficha?"
+        alts: ["Precisa de alguém para um serviço?", "Tem roupa para levar à lavanderia?"]
+        when: {job: roupa_cortico}
+        effects: [{startJob: roupa_cortico}]
       - {text: "Até mais."}
   atraso:
     text: "Três dias de graça, depois eu troco a fechadura. Não é maldade, é a conta que tenho com o telhado."

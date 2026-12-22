@@ -1,0 +1,11 @@
+# D-211: Mesa pequena com lampião. Pegada 1 x 1 m, altura 1.2 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_mesinha
+quadro: [194, 144]
+ancora: [97, 88]
+manifesto:
+  - {id: prop.fn_mesinha, folhas: [fn_mesinha]}
+elementos:
+  - {nome: fn_mesinha, forma: mesinha}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

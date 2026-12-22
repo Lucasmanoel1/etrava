@@ -1,13 +1,13 @@
-# fig_fornal_4 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+# fig_fornal_4 (F3-05): figurante de Fornal, com a vida comum (D-211). Roupa escura de turno.
 tipo: personagem
 id: fig_fornal_4
-manifesto: {id: personagem.fig_fornal_4, papel: camada}
+manifesto: {id: personagem.fig_fornal_4, papel: comum}
 ficha:
   idade: 35
   oficio: lavadeira
   traco: trouxa de roupa nas costas + lenço azul na cabeça + saia longa cinza
   postura: tronco inclinado para a frente
-  trabalho: nenhum
+  trabalho: trabalhar_chao
 pixelorama: true
 quadro: [64, 80]
 ancora: [32, 72]

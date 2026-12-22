@@ -10,15 +10,16 @@ alternar: 7
 # ar ou dorme no chão. Perto, ele se vira para o objeto; no banco e na cama, é desenhado nele.
 # Animação sem entrada aqui (parado, conversar) vale em qualquer lugar.
 lugares:
-  trabalhar_martelo: {props: [bigorna, forja], alcance: 2.0}
-  trabalhar_bancada: {props: [bancada, balcao, banca, mesa, mesa_longa], alcance: 1.6}
+  trabalhar_martelo: {props: [bigorna, forja, fn_prensa, fn_bancada_ferro, fn_cano, fn_caldeira_int], alcance: 2.0}
+  trabalhar_bancada: {props: [bancada, balcao, banca, mesa, mesa_longa, fn_banca, fn_bancada_ferro, fn_balcao_bar, fn_mesa_tabua, fn_mesinha,
+    fn_prensa, fn_caldeira_int, fn_torno, fn_tanque, fn_fogao, fn_estante, fn_lousa, fn_mercado, fn_tribuna], alcance: 1.6}
   trabalhar_chao:
     props: [feno, sacos, caixote, fibra, ervas, mo, buraco_campo, espantalho, arvore_fruto, arvore_fruto_b,
-            arvore_velha, arvore_morta, marco, estaca, poco, carroca]
+            arvore_velha, arvore_morta, marco, estaca, poco, carroca, barril, fn_carvao, fn_sacaria, fn_varal, fn_tanque]
     terrenos: [plantio]
     alcance: 1.6
-  sentado: {props: [banco], alcance: 1.6}
-  dormir: {props: [cama], alcance: 1.6}
+  sentado: {props: [banco, fn_banco_comprido], alcance: 1.6}
+  dormir: {props: [cama, fn_cama_ferro, fn_beliche], alcance: 1.6}
 
 # Golpe do jogador pela arma na mão principal (V3): o item escolhe a animação; sem arma, o punho
 # (corte). O golpe forte (habilidade pesada) é sempre o pesado. Inimigos usam o golpe da folha

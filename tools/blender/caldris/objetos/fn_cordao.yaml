@@ -1,0 +1,11 @@
+# D-211: O cavalete da guarda que fecha a ponte do canal. Pegada 3 x 0.5 m, altura 1.1 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_cordao
+quadro: [210, 152]
+ancora: [105, 92]
+manifesto:
+  - {id: prop.fn_cordao, folhas: [fn_cordao]}
+elementos:
+  - {nome: fn_cordao, forma: cordao}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

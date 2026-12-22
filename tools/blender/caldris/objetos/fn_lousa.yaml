@@ -1,0 +1,11 @@
+# D-211: Lousa de escala. Pegada 2 x 0.5 m, altura 1.9 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_lousa
+quadro: [210, 180]
+ancora: [105, 120]
+manifesto:
+  - {id: prop.fn_lousa, folhas: [fn_lousa]}
+elementos:
+  - {nome: fn_lousa, forma: lousa}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

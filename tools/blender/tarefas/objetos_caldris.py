@@ -2,7 +2,7 @@
 e com a imagem de brilho (a lanterna do poste é vidro aceso) e os pontos do mundo em `mundo`."""
 import bpy
 
-from caldris import interior, objetos
+from caldris import interior, moveis, objetos
 from nucleo import camera, materiais, render
 
 
@@ -24,7 +24,7 @@ def executar(t):
     folhas, mundo = [], {}
     for el in t["elementos"]:
         _limpar()
-        pts = {**objetos.FORMAS, **interior.FORMAS}[el["forma"]](el, 0.0)
+        pts = {**objetos.FORMAS, **interior.FORMAS, **moveis.FORMAS}[el["forma"]](el, 0.0)
         if pts:
             mundo[el["nome"]] = pts
         arq = "%s_0" % el["nome"]

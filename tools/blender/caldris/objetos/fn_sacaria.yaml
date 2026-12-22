@@ -1,0 +1,11 @@
+# D-211: Sacos empilhados. Pegada 2 x 1 m, altura 1.0 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_sacaria
+quadro: [226, 152]
+ancora: [113, 88]
+manifesto:
+  - {id: prop.fn_sacaria, folhas: [fn_sacaria]}
+elementos:
+  - {nome: fn_sacaria, forma: sacaria}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

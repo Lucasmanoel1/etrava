@@ -108,3 +108,23 @@
     - "Vou pela luz. Você devia também."
     - "Se for pra assembleia, chegou tarde. Se for pra briga, cedo."
     - "Não, eu não moro aqui. Ninguém mora aqui, a gente só dorme."
+
+# ---------------------------------------------------------------- D-211: quem passa também diz onde as coisas estão
+- id: fundo_caminhos
+  areas: [fornal_fundo]
+  falas:
+    - "O Gerst senta na escada do cortiço depois do turno. Só fala de máquina."
+    - "Na lavanderia da outra margem tem água quente. Melhor que a minha casa."
+    - "A Lom paga ficha a quem leva a trouxa. Paga pouco, mas paga."
+    - "O armazém da Companhia recebeu caixote novo. Selo que ninguém conhece."
+    - "Sopa do cais: rala, quente e barata. Duas em três já serve."
+    - "Escada acima é o Meio. Lá o ar custa mais caro."
+    - "A ponte de ferro range, a de tábuas geme. Escolhe."
+- id: meio_caminhos
+  areas: [fornal_meio]
+  falas:
+    - "O Emil Kell carrega sozinho o que é de três. De manhã ele aceita ajuda."
+    - "A Trenk precisa de mão no torno. Mão que preste, ela diz."
+    - "Quarta tem assembleia. Vai quem tem queixa, ou seja, todos."
+    - "Aquelas casas do leste têm marca de giz na porta. Ninguém diz de quem é o giz."
+    - "O homem da mesa responde pela Companhia. Responde, não explica."

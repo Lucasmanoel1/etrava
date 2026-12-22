@@ -1,7 +1,7 @@
-# fig_fornal_8 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+# fig_fornal_8 (F3-05): figurante de Fornal, com a vida comum (D-211). Roupa escura de turno.
 tipo: personagem
 id: fig_fornal_8
-manifesto: {id: personagem.fig_fornal_8, papel: camada}
+manifesto: {id: personagem.fig_fornal_8, papel: comum}
 ficha:
   idade: 44
   oficio: guarda de capote

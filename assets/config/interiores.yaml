@@ -22,3 +22,7 @@ fornal_quarto:      {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_caldeiraria: {paredes: caldris, piso: {lajota: piso_tijolo}}
 fornal_assembleia:  {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_bar:         {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_dormitorio:  {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_lavanderia:  {paredes: caldris, piso: {lajota: piso_tijolo}}
+fornal_armazem:     {paredes: caldris, piso: {lajota: piso_tijolo}}
+fornal_tornearia:   {paredes: caldris, piso: {lajota: piso_tijolo}}

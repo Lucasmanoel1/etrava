@@ -92,14 +92,29 @@ public final class ContentValidator {
             if (c.quantos() > 0 && c.rotaList().isEmpty()) problems.add(file + ": sem rotas");
             if (c.quantos() > 0 && c.aparenciaList().isEmpty()) problems.add(file + ": sem aparências");
             for (List<String> rota : c.rotaList()) {
-                if (rota == null || rota.size() != 2) {
-                    problems.add(file + ": rota precisa de dois pontos: " + rota);
+                if (rota == null || rota.size() < 2) {
+                    problems.add(file + ": rota precisa de pelo menos dois pontos: " + rota);
                     continue;
                 }
                 for (String ponto : rota)
                     if (!area.spots().containsKey(ponto))
                         problems.add(file + ": ponto inexistente '" + ponto + "' em " + c.area());
             }
+            if (c.parados() > 0 && c.saidaList().isEmpty()) problems.add(file + ": paradas sem 'saidas' nem rotas");
+            if (c.parados() > 0 && c.aparenciaList().isEmpty()) problems.add(file + ": sem aparências");
+            List<String> citados = new java.util.ArrayList<>(c.saidaList());
+            for (etrava.sim.content.CrowdDef.Parada p : c.paradaList()) {
+                citados.add(p.ponto());
+                if (p.olhar() != null) citados.add(p.olhar());
+                if (!etrava.sim.content.CrowdDef.Parada.JEITOS.contains(p.modo()))
+                    problems.add(file + ": jeito desconhecido '" + p.jeito() + "' em " + p.ponto());
+                if (!"roda".equals(p.modo()) && p.olhar() == null)
+                    problems.add(file + ": " + p.modo() + " em " + p.ponto() + " precisa de 'olhar'");
+                if (p.quantos() < 1) problems.add(file + ": parada vazia em " + p.ponto());
+            }
+            for (String ponto : citados)
+                if (!area.spots().containsKey(ponto))
+                    problems.add(file + ": ponto inexistente '" + ponto + "' em " + c.area());
         }
         NarrativeValidator.validate(db, problems, warnings);
         return problems;

@@ -43,14 +43,17 @@ public record AreaDef(
     }
 
     /** Monta a grade de navegação: colisão do mapa + base dos props que bloqueiam. */
-    public NavGrid buildNavGrid(Map<String, PropDef> propDefs) {
+    public NavGrid buildNavGrid(Map<String, PropDef> propDefs) { return buildNavGrid(propDefs, Map.of()); }
+
+    /** @param estados estado atual dos props com chave; quem não está aqui vale no estado inicial */
+    public NavGrid buildNavGrid(Map<String, PropDef> propDefs, Map<String, String> estados) {
         NavGrid grid = new NavGrid(width * NavGrid.CELLS_PER_TILE, height * NavGrid.CELLS_PER_TILE);
         for (int ty = 0; ty < height; ty++)
             for (int tx = 0; tx < width; tx++)
                 if (collision[ty * width + tx]) grid.blockRect(tx, ty, tx + 1, ty + 1);
         for (PropPlacement p : props) {
             PropDef def = propDefs.get(p.propId());
-            if (def == null || !def.blocks()) continue;
+            if (def == null || !def.bloqueiaEm(p.key() == null ? null : estados.get(p.key()))) continue;
             double hw = def.width() / 2, hd = def.depth() / 2;
             grid.blockRect(p.x() - hw, p.y() - hd, p.x() + hw, p.y() + hd);
         }

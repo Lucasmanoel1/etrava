@@ -104,7 +104,7 @@
   chapter: cap1_fornal
   tags: [fornal, ponte, canal]
   versions:
-    - {id: base, text: "A ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada."}
+    - {id: base, text: "A ponte do canal segue fechada, e quem mora do outro lado dá a volta pela ponte de tábuas."}
 
 - id: fm_ponte_carregador
   layer: V0

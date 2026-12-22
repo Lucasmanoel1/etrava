@@ -80,4 +80,31 @@ class TurnoTest {
         assertTrue(sim.stateWorld().dividas.isEmpty());
         assertEquals(0, sim.stateWorld().turnoConferido);
     }
+
+    /** D-211: depois do turno (que acaba ao meio-dia) ainda dá para pegar cada serviço de meio dia, pela conversa. */
+    @Test
+    void haServicoDepoisDoTurno() {
+        String[][] servicos = {{"fn_emil", "carga_mercado"}, {"fn_trenk", "torno_trenk"}, {"fn_lom", "roupa_cortico"}};
+        for (String[] s : servicos) {
+            var job = db.jobs().get(s[1]);
+            Simulation sim = fornal();
+            World w = sim.stateWorld();
+            sim.fastForward(w.clock.ticksPerDay() * 13 / 24 - w.clock.tick()); // 13 h do primeiro dia
+            String[] onde = job.at().split("/");
+            sim.submit(new etrava.sim.api.Command.EnterArea(onde[0], null));
+            sim.step();
+            var ponto = db.area(onde[0]).spots().get(onde[1]);
+            w.player.x = ponto.x();
+            w.player.y = ponto.y();
+            assertTrue(sim.economy().canWork(job), s[1] + " às 13 h, perto de " + s[0]);
+            int dinheiro = w.dinheiro();
+            sim.submit(new etrava.sim.api.Command.Work(s[1]));
+            for (int i = 0; i < 5; i++) sim.step();
+            assertEquals(dinheiro + job.pay(), w.dinheiro(), s[1]);
+            boolean oferece = db.dialogues().get(s[0]).nodes().values().stream().flatMap(n -> n.choices().stream())
+                    .flatMap(c -> c.effects().stream())
+                    .anyMatch(e -> e instanceof etrava.sim.rules.Effect.StartJob j && j.id().equals(s[1]));
+            assertTrue(oferece, s[0] + " oferece " + s[1]);
+        }
+    }
 }

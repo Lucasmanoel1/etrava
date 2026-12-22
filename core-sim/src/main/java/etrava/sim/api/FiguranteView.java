@@ -10,4 +10,6 @@ public interface FiguranteView {
     boolean andando();
     /** Direção para onde está virado, em radianos no plano do mundo. */
     double direcao();
+    /** O que faz parado (atividade da animação), ou "" se só está parado ou andando. */
+    String atividade();
 }

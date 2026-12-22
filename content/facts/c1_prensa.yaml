@@ -112,3 +112,29 @@
   versions:
     - {id: base, text: "A Companhia parou a linha da prensa; o turno perdeu a semana e a cota."}
     - {id: tres_dias, text: "A linha da prensa ficou parada três dias para conferirem o lote."}
+
+# D-211: com que o operário começa no caderno. Só o que ele já sabe da própria vida.
+- id: prensa_engasga
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [prensa, caldeiraria, fornal]
+  versions:
+    - {id: base, text: "A prensa da caldeiraria vem engasgando. Otmar Gerst, do turno da manhã, ouve a máquina melhor que ninguém; Brenn Hask, o supervisor, só ouve a cota."}
+- id: aluguel_do_quarto
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [aluguel, cortico, fornal]
+  versions:
+    - {id: base, text: "O quarto custa seis fichas a cada sete dias, na caixa da parede. Três dias de atraso e Hedda Lom troca a fechadura."}
+- id: quarta_na_assembleia
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [assembleia, sindicato, fornal]
+  versions:
+    - {id: base, text: "Às quartas, das seis às nove da noite, a casa da assembleia abre no Meio, subindo a escada do Fundo. Rosa Trenk anota queixa de qualquer um."}

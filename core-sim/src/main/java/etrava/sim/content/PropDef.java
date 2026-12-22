@@ -12,9 +12,10 @@ import java.util.List;
  * @param lights    luzes que o prop acende à noite (janelas, lamparina)
  * @param states    variantes (RF-043): estado → ID do asset; o primeiro é o estado inicial.
  *                  Só vale para props posicionados no mapa com uma {@code key}.
+ * @param livreEm  estados em que ele não impede a passagem, mesmo com {@code blocks} (D-211: a ponte antes de fechar)
  */
 public record PropDef(String id, String category, double[] footprint, double height, boolean blocks,
-        String sprite, List<Light> lights, java.util.LinkedHashMap<String, String> states) {
+        String sprite, List<Light> lights, java.util.LinkedHashMap<String, String> states, List<String> livreEm) {
 
     /**
      * @param offset posição da luz relativa ao centro da base: x, y, z em metros
@@ -28,6 +29,11 @@ public record PropDef(String id, String category, double[] footprint, double hei
     public String spriteId() { return sprite != null ? sprite : "prop." + id; }
     public List<Light> lightList() { return lights != null ? lights : List.of(); }
     public java.util.Map<String, String> stateMap() { return states != null ? states : java.util.Map.of(); }
+
+    /** Impede a passagem neste estado? {@code null} = o estado inicial. */
+    public boolean bloqueiaEm(String state) {
+        return blocks && (livreEm == null || !livreEm.contains(state != null ? state : initialState()));
+    }
 
     /** Estado em que o prop começa, ou null se ele não tem variantes. */
     public String initialState() { return stateMap().isEmpty() ? null : stateMap().keySet().iterator().next(); }

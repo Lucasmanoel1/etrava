@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 3, 30 dias
-hash: 7a0c768039a3904608783dee06cfcd00f77274a4d3ad7fb9ce1fb5b24194b54b
+hash: f242e3ca76314cff5284158beddbae76304d3d81cebd682af4fdd8c403abd9a4
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 08:00 → vozes d9 07:00 → impasse d12 20:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 07:00 → comitiva d8 08:00 → carta d18 12:00 → encontrado d19 22:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d12 03:00 → tapado d19 11:00 → desfecho ambiguo
@@ -9,7 +9,7 @@ arco b1_rota: dormente d1 06:00 (em andamento)
 arco b2_carroca: antes d1 06:00 (em andamento)
 arco j5_caolho: dormente d1 06:00 (em andamento)
 arco b3_sal: dormente d1 06:00 (em andamento)
-arco c1_prensa: antes d1 06:00 → para_um d3 14:00 → para_dois d10 17:00 → para_tres d18 09:00 → linha_parada d23 12:00 → desfecho ambiguo
+arco c1_prensa: antes d1 06:00 → para_um d1 11:00 → para_dois d8 14:00 → para_tres d16 06:00 → linha_parada d21 09:00 → desfecho ambiguo
 arco c2_irmao: antes d1 06:00 → assinou d12 14:00 → sumiu d16 15:00 → emil_some d22 17:00 → desfecho tragico
 arco c3_tracado: antes d1 06:00 → edital d3 17:00 → votada d9 20:00 → greve_em_pauta d13 22:00 → sem_greve d25 02:00 → desfecho ambiguo
 arco m10_escoria: dormente d1 06:00 → comprando d5 22:00 → segue_comprando d20 07:00 → desfecho neutro
@@ -62,6 +62,7 @@ cronica: d1 06:00 [arco] A festa da colheita: o trigo está quase todo no celeir
 cronica: d1 07:00 [arco] A agrimensora em Fornal: a agrimensora de Caldris mede o Meio de Fornal com a corda de nós
 cronica: d1 07:00 [npc] Sena, agrimensora: present
 cronica: d1 07:00 [arco] Os lugares da estrada: sabido [desfecho neutro]
+cronica: d1 11:00 [arco] A máquina que quebra: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
 cronica: d2 07:00 [arco] A comitiva e o segredo de Avel: um homem de fora chegou ao vilarejo perguntando por gente de Mir
 cronica: d2 07:00 [npc] Oren, o homem de fora: present
 cronica: d2 18:00 [arco] Nalia e a árvore: Nalia fez a árvore brotar de novo
@@ -72,7 +73,6 @@ cronica: d3 06:00 [npc] Guarda da caravana: away
 cronica: d3 06:00 [npc] Guarda da caravana: away
 cronica: d3 12:00 [arco] O preço do sal medicinal: o preço do sal medicinal subiu [desfecho neutro]
 cronica: d3 12:00 [preco] preço de 'sal' agora ×1.50
-cronica: d3 14:00 [arco] A máquina que quebra: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
 cronica: d3 17:00 [arco] O traçado: Wern Adal pregou no Meio o edital do traçado da ferrovia, assinado por Mara Voss
 cronica: d3 18:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d3 18:00 [npc] A caravaneira: present
@@ -119,6 +119,7 @@ cronica: d8 08:00 [arco] A comitiva e o segredo de Avel: chegou a comitiva de Ca
 cronica: d8 08:00 [npc] Aurel Dask, registrador: present
 cronica: d8 08:00 [npc] Sena, agrimensora: present
 cronica: d8 08:00 [prop] tenda_comitiva agora está: montada
+cronica: d8 14:00 [arco] A máquina que quebra: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
 cronica: d8 22:00 [npc] A caravaneira: away
 cronica: d8 22:00 [npc] O carroceiro: away
 cronica: d8 22:00 [npc] Guarda da caravana: away
@@ -140,7 +141,6 @@ cronica: d10 08:00 [npc] O carroceiro: away
 cronica: d10 08:00 [npc] Guarda da caravana: away
 cronica: d10 08:00 [npc] Guarda da caravana: away
 cronica: d10 09:00 [arco] A festa da colheita: Marta anunciou a festa da colheita para a noite seguinte
-cronica: d10 17:00 [arco] A máquina que quebra: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
 cronica: d10 20:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d10 20:00 [npc] A caravaneira: present
 cronica: d10 20:00 [npc] O carroceiro: present
@@ -170,6 +170,7 @@ cronica: d13 04:00 [npc] Guarda da caravana: away
 cronica: d13 04:00 [npc] Guarda da caravana: away
 cronica: d13 10:00 [arco] A negociação fracassada: os dois mercadores racharam a diferença do carvão e voltaram a se cumprimentar [desfecho leve]
 cronica: d13 13:00 [arco] A ponte fechada: a ponte do canal amanheceu fechada com um cordão, por segurança, e o Fundo achou que era pela ferrovia
+cronica: d13 13:00 [prop] ponte_do_canal agora está: fechada
 cronica: d13 14:00 [arco] O gato do telhado da caldeira: o gato do telhado da caldeira desceu para o bar de Ruhl e passou a cuidar dos ratos da despensa [desfecho leve]
 cronica: d13 16:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d13 16:00 [npc] A caravaneira: present
@@ -196,6 +197,7 @@ cronica: d16 00:00 [npc] A caravaneira: away
 cronica: d16 00:00 [npc] O carroceiro: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
+cronica: d16 06:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d16 10:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
 cronica: d16 12:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d16 12:00 [npc] A caravaneira: present
@@ -215,7 +217,6 @@ cronica: d17 22:00 [npc] A caravaneira: present
 cronica: d17 22:00 [npc] O carroceiro: present
 cronica: d17 22:00 [npc] Guarda da caravana: present
 cronica: d17 22:00 [npc] Guarda da caravana: present
-cronica: d18 09:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d18 10:00 [arco] O sacerdote de Orra: um sacerdote importante de Orra desapareceu em viagem [desfecho neutro]
 cronica: d18 12:00 [arco] A comitiva e o segredo de Avel: Avel recebeu uma carta pela estrada e queimou o envelope na lareira
 cronica: d18 18:00 [arco] Os apostadores da taverna: Lauro e Ciro voltaram a jogar dois dias depois, como se nada fosse [desfecho leve]
@@ -250,6 +251,7 @@ cronica: d20 18:00 [npc] Guarda da caravana: present
 cronica: d20 18:00 [npc] Guarda da caravana: present
 cronica: d21 06:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d21 07:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d21 09:00 [arco] A máquina que quebra: a Companhia mandou parar a linha da prensa, e o turno perdeu a semana e a cota [desfecho ambiguo]
 cronica: d21 12:00 [npc] Aurel Dask, registrador: departed
 cronica: d21 12:00 [npc] Sena, agrimensora: departed
 cronica: d21 12:00 [prop] tenda_comitiva agora está: ausente
@@ -257,7 +259,7 @@ cronica: d21 16:00 [npc] A caravaneira: away
 cronica: d21 16:00 [npc] O carroceiro: away
 cronica: d21 16:00 [npc] Guarda da caravana: away
 cronica: d21 16:00 [npc] Guarda da caravana: away
-cronica: d21 22:00 [arco] A ponte fechada: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela escada [desfecho ambiguo]
+cronica: d21 22:00 [arco] A ponte fechada: a ponte do canal segue fechada, e quem mora do outro lado dá a volta pela ponte de tábuas [desfecho ambiguo]
 cronica: d22 04:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d22 04:00 [npc] A caravaneira: present
 cronica: d22 04:00 [npc] O carroceiro: present
@@ -270,7 +272,6 @@ cronica: d23 02:00 [npc] A caravaneira: away
 cronica: d23 02:00 [npc] O carroceiro: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
 cronica: d23 02:00 [npc] Guarda da caravana: away
-cronica: d23 12:00 [arco] A máquina que quebra: a Companhia mandou parar a linha da prensa, e o turno perdeu a semana e a cota [desfecho ambiguo]
 cronica: d23 14:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
 cronica: d23 14:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d23 14:00 [npc] A caravaneira: present

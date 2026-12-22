@@ -19,6 +19,10 @@ nodes:
         alts: ["Você é irmão do Jonas?", "O Jonas é da sua família?"]
         when: {not: {flag: emil_falou_jonas}}
         goto: jonas
+      - text: "Precisa de braço para a carga?"
+        alts: ["Tem caixa para mais um?", "Quer ajuda com esses sacos?"]
+        when: {job: carga_mercado}
+        effects: [{startJob: carga_mercado}]
       - {text: "Bom dia."}
   jonas:
     text: "É. Segundo turno, come mal, e eu já falei. Dormimos no mesmo corredor desde que a mãe se foi."
@@ -29,6 +33,10 @@ nodes:
     choices:
       - text: "E o Jonas, falou alguma coisa?"
         goto: prato_dois
+      - text: "Precisa de braço para a carga?"
+        alts: ["Tem caixa para mais um?", "Quer ajuda com esses sacos?"]
+        when: {job: carga_mercado}
+        effects: [{startJob: carga_mercado}]
       - {text: "Deixa o Jonas no tempo dele."}
   prato_dois:
     text: "Disse que o trabalho vai melhorar. Eu não perguntei como, e agora acho que devia."

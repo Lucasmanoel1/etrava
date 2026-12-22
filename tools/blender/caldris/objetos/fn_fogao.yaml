@@ -1,0 +1,11 @@
+# D-211: Fogão de ferro com cano. Pegada 1 x 1 m, altura 2.5 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_fogao
+quadro: [194, 196]
+ancora: [97, 140]
+manifesto:
+  - {id: prop.fn_fogao, folhas: [fn_fogao]}
+elementos:
+  - {nome: fn_fogao, forma: fogao}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

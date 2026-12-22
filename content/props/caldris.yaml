@@ -204,3 +204,84 @@
   footprint: [0.0, 0.0]
   height: 24.0
   blocks: false
+
+# D-211: segunda leva de móveis e objetos (formas em tools/blender/caldris/moveis.py)
+- id: fn_armario
+  category: mobilia
+  footprint: [1.0, 1.0]
+  height: 2.0
+  blocks: true
+- id: fn_fogao
+  category: mobilia
+  footprint: [1.0, 1.0]
+  height: 2.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 0.5, 0.5], radius: 3.5, color: [0.78, 0.84, 0.5]}
+- id: fn_estante
+  category: mobilia
+  footprint: [2.0, 0.6]
+  height: 1.95
+  blocks: true
+- id: fn_torno
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.7
+  blocks: true
+- id: fn_beliche
+  category: mobilia
+  footprint: [1.0, 2.0]
+  height: 1.9
+  blocks: true
+- id: fn_varal
+  category: mobilia
+  footprint: [3.0, 0.6]
+  height: 2.1
+  blocks: true
+- id: fn_relogio_ponto
+  category: mobilia
+  footprint: [1.0, 0.5]
+  height: 2.2
+  blocks: true
+- id: fn_lousa
+  category: mobilia
+  footprint: [2.0, 0.5]
+  height: 1.9
+  blocks: true
+- id: fn_tanque
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.1
+  blocks: true
+- id: fn_carvao
+  category: objeto
+  footprint: [3.0, 2.0]
+  height: 1.1
+  blocks: true
+- id: fn_sacaria
+  category: objeto
+  footprint: [2.0, 1.0]
+  height: 1.0
+  blocks: true
+- id: fn_guarda_ponte
+  category: objeto
+  footprint: [0.5, 2.0]
+  height: 1.2
+  blocks: true
+- id: fn_mesinha
+  category: mobilia
+  footprint: [1.0, 1.0]
+  height: 1.2
+  blocks: true
+  lights:
+    - {offset: [0.2, -0.15, 1.0], radius: 4.5, color: [0.78, 0.84, 0.5]}
+# D-211: a ponte do canal (m25_ponte). Aberta, não se vê nada; fechada, ninguém passa.
+- id: fn_cordao
+  category: objeto
+  footprint: [3.0, 0.5]
+  height: 1.1
+  blocks: true
+  states:
+    aberta: prop.vazio
+    fechada: prop.fn_cordao
+  livreEm: [aberta]

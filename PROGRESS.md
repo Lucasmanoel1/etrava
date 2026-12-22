@@ -1,12 +1,29 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-12-21
+Última atualização: 2026-12-22
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
-- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Etiqueta `v0.3.5` criada (D-198). **0.4 — Sobrenatural (Fase S) aberta:** plano em `docs/expansao/v0.4/PLANO.md` (S0–S6, ST-01 a ST-11). **S0 feito:** conferência em `v0.4/S0.md`, espinhas das práticas e de D1 em `v0.4/ESPINHAS.md`, saves `esquema9_*` em `core-sim/src/test/resources/saves/`, cartões do S1 em `v0.4/S1.md`. **S1 aprovado** (D-199). **S2 aprovado** (D-200). **O caminho agora é `docs/expansao/demo/PLANO.md`: 10 etapas até a demo** (D-201). **Etapa 1 (S3) aprovada** (D-202). **Etapa 2 (aberturas de conversa) aprovada** (D-203). Medalhão do relógio refeito a pedido do diretor (D-204, `docs/capturas/medalhao/comparar.png`, roteiro `medalhao`). **Etapa 3 (história do nó de cobre, S4) aprovada** (D-205; "o sol ficou perfeito"). **Etapas 4, 5 e 6 (aberturas de todo mundo e frases de passante) aprovadas** (D-206, D-207). **Etapa 7 (fim da demo no dia 60) aprovada** (D-208). **Etapa 8 (começo e acabamento) feita, na parada** (D-209).
+- **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Etiqueta `v0.3.5` criada (D-198). **0.4 — Sobrenatural (Fase S) aberta:** plano em `docs/expansao/v0.4/PLANO.md` (S0–S6, ST-01 a ST-11). **S0 feito:** conferência em `v0.4/S0.md`, espinhas das práticas e de D1 em `v0.4/ESPINHAS.md`, saves `esquema9_*` em `core-sim/src/test/resources/saves/`, cartões do S1 em `v0.4/S1.md`. **S1 aprovado** (D-199). **S2 aprovado** (D-200). **O caminho agora é `docs/expansao/demo/PLANO.md`: 10 etapas até a demo** (D-201). **Etapa 1 (S3) aprovada** (D-202). **Etapa 2 (aberturas de conversa) aprovada** (D-203). Medalhão do relógio refeito a pedido do diretor (D-204, `docs/capturas/medalhao/comparar.png`, roteiro `medalhao`). **Etapa 3 (história do nó de cobre, S4) aprovada** (D-205; "o sol ficou perfeito"). **Etapas 4, 5 e 6 (aberturas de todo mundo e frases de passante) aprovadas** (D-206, D-207). **Etapa 7 (fim da demo no dia 60) aprovada** (D-208). **Etapa 8 (começo e acabamento) feita** (D-209). **Pedidos do diretor antes da etapa 9 feitos, na parada** (D-210: venda, respostas e retratos; D-211: Fornal maior).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Parada dos pedidos antes da etapa 9 (D-210, D-211) — aprovação
+**Feito:**
+- **Venda só no ponto** (D-210): Marta só vende na taverna, e assim com cada comerciante (`at` em `merchants`).
+- **Respostas do jogador mudam** (D-210): cada abertura tem a resposta própria (2.722), metade com réplica; as perguntas que se repetem têm três redações.
+- **Retratos de Fornal** (D-210): os 10 bustos do Blender trocados por retratos da Dreamina.
+- **Fornal maior** (D-211): Fundo 96×59 (canal, duas pontes, cais, pátio, armazém), Meio 84×40, quatro interiores novos (dormitório, lavanderia, armazém, tornearia) e os antigos mobiliados (13 móveis novos).
+- **Gente fazendo coisa:** figurantes conversam em roda, fazem fila, sentam, trabalham, param nas bancas e entram por portas. Esperar ou dormir refaz a rua na hora nova.
+- **O que fazer:** a prensa para no primeiro turno; três anotações no caderno desde o começo; trabalhos com Emil (Meio, 7h–13h45), Lom (cortiço, 9h–17h) e Trenk (Meio, 8h–14h45, Ofício 20). A ponte de ferro fecha de verdade por volta do dia 12.
+
+**Testes:** `:core-sim:test`, `:tools:test`, `:game-client:test` verdes; `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 passou; VT-03 176/0; AT-16 ok. (Rodados em separado, não pelo `gradlew verificar`: a máquina ficou sem memória com dois ao mesmo tempo.)
+
+**Como ver:** novo jogo, operário de Fornal; caderno (J), turno na caldeiraria, depois a escada para o Meio e a ponte para a outra margem. Capturas em `docs/capturas/d211/` (roteiro `fornal_d211`).
+
+**Problemas conhecidos:**
+- Saves feitos em Fornal antes desta mudança continuam abrindo; o arco da prensa neles segue o prazo antigo.
+- Os interiores novos não têm personagem com nome nem conversa própria: são lugares com figurantes. Os trabalhos ficam com Emil, Lom e Trenk.
 
 ## Parada da etapa 8 da demo (começo e acabamento) — aprovação
 **Feito (D-209):**
@@ -21,7 +38,7 @@
 **Como ver:** novo jogo nas duas origens (a página aparece antes do primeiro passo); console `abertura`. Capturas em `docs/capturas/demo8/`. Retratos: converse com Ilka ou o supervisor em Fornal.
 
 **Problemas conhecidos:**
-- Os 10 retratos do Blender são provisórios e ficam bem abaixo dos da Dreamina (cara de boneco 3D). Com crédito, `bash tools/dreamina/retratos_fornal.sh` e `gradlew :tools:importPortraits` os trocam (o script pula os que já têm imagem bruta).
+- (Resolvido na D-210) Os 10 retratos do Blender foram trocados.
 - O epílogo e o fim da demo do operário seguem sem ilustração própria (precisa da Dreamina).
 - O retrato da conversa continua menor que o da maquete (U5).
 

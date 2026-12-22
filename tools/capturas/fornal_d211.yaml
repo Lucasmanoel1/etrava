@@ -1,0 +1,29 @@
+# D-211: Fornal maior. gradlew :game-client:captures -Proteiro=fornal_d211 -Psaida=docs/capturas/d211
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: fundo_geral, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 26 29", "zoom 0"]}
+  - {nome: fundo_oeste, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 18 29", "zoom 1"]}
+  - {nome: fundo_leste, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 72 29", "zoom 1"]}
+  - {nome: patio_carga, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 80.5 21.5", "zoom 2"]}
+  - {nome: ponte, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 26 41", "zoom 1"]}
+  - {nome: patio_sul, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 40 53", "zoom 1"]}
+  - {nome: cais_sopa, area: fornal_fundo, cmds: ["hora 18", "area fornal_fundo", "tp 61 53", "zoom 2"]}
+  - {nome: lavanderia_rua, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 15 54.5", "zoom 1"]}
+  - {nome: sul_leste, area: fornal_fundo, cmds: ["hora 18", "area fornal_fundo", "tp 80 54.5", "zoom 1"]}
+  - {nome: fundo_noite, area: fornal_fundo, cmds: ["hora 21", "area fornal_fundo", "tp 26 46", "zoom 1"]}
+  - {nome: fim_turno, area: fornal_fundo, cmds: ["hora 18", "area fornal_fundo", "tp 20 28.5", "zoom 2"]}
+  - {nome: meio_oeste, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 20 27", "zoom 1"]}
+  - {nome: meio_leste, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 63 24", "zoom 1"]}
+  - {nome: meio_carvao, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 70 31", "zoom 1"]}
+  - {nome: meio_tarde, area: fornal_meio, cmds: ["hora 18", "area fornal_meio", "tp 50 33", "zoom 1"]}
+  - {nome: quarto, area: fornal_quarto, cmds: ["hora 10", "area fornal_quarto", "tp 3.5 3.5", "zoom 2"]}
+  - {nome: caldeiraria, area: fornal_caldeiraria, cmds: ["hora 10", "area fornal_caldeiraria", "tp 12.5 6", "zoom 1"]}
+  - {nome: oficina, area: fornal_oficina, cmds: ["hora 10", "area fornal_oficina", "tp 7.5 6", "zoom 2"]}
+  - {nome: bar, area: fornal_bar, cmds: ["hora 20", "area fornal_bar", "tp 9.5 4.2", "zoom 2"]}
+  - {nome: assembleia, area: fornal_assembleia, cmds: ["hora 10", "area fornal_assembleia", "tp 8.5 4.6", "zoom 2"]}
+  - {nome: dormitorio, area: fornal_dormitorio, cmds: ["hora 20", "area fornal_dormitorio", "tp 7.5 4", "zoom 2"]}
+  - {nome: lavanderia, area: fornal_lavanderia, cmds: ["hora 10", "area fornal_lavanderia", "tp 7.6 3.6", "zoom 2"]}
+  - {nome: armazem, area: fornal_armazem, cmds: ["hora 10", "area fornal_armazem", "tp 14.5 4.2", "zoom 2"]}
+  - {nome: tornearia, area: fornal_tornearia, cmds: ["hora 10", "area fornal_tornearia", "tp 7 4", "zoom 2"]}
+  - {nome: ponte_fechada, area: fornal_fundo, cmds: ["area fornal_fundo", "prop ponte_do_canal fechada", "tp 64 32", "hora 10", "zoom 2"]}

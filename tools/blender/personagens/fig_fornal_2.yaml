@@ -1,13 +1,13 @@
-# fig_fornal_2 (F3-05): figurante de Fornal, so parado e andar. Roupa escura de turno.
+# fig_fornal_2 (F3-05): figurante de Fornal, com a vida comum (D-211). Roupa escura de turno.
 tipo: personagem
 id: fig_fornal_2
-manifesto: {id: personagem.fig_fornal_2, papel: camada}
+manifesto: {id: personagem.fig_fornal_2, papel: comum}
 ficha:
   idade: 27
   oficio: operária de turno
   traco: paletó curto quase preto + saia azul-escura + ficha de latão + cabelo preso
   postura: ombros retos, passo curto
-  trabalho: nenhum
+  trabalho: trabalhar_bancada
 pixelorama: true
 quadro: [64, 80]
 ancora: [32, 72]

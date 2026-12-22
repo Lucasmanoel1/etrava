@@ -217,6 +217,17 @@ stages:
 
 No Tiled, o objeto ganha a propriedade `key` (ex.: `arvore_nalia`). Muda com `{setProp: {key: arvore_nalia, state: viva}}`.
 
+`livreEm: [aberta]` lista os estados em que um prop com `blocks: true` deixa passar (a ponte do canal de Fornal, `fn_cordao`).
+
+## Gente na rua — `crowds.yaml`
+
+Uma faixa por área e hora (`area`, `de`, `ate`). `quantos` anda pelas `rotas` (2 ou mais pontos; nos do meio, às vezes para).
+`paradas` é quem fica: `{ponto, quantos, jeito, faz, olhar, raio, aparencias}`.
+
+- `jeito`: `roda` (em volta do ponto), `fileira` (lado a lado) ou `fila` (um atrás do outro); as duas últimas pedem `olhar`.
+- `faz`: atividade de `assets/config/animacoes.yaml`. A animação só sai perto do objeto dela (sentar pede banco, `carregar` pede saco ou carvão).
+- `saidas`: por onde quem fica entra e sai; sem isso, as pontas das rotas. Em interior, `[porta]`.
+
 ## Epílogo — `content/epilogues/cap1.yaml`
 
 ```yaml

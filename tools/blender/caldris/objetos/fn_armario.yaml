@@ -1,0 +1,11 @@
+# D-211: Armário de duas portas. Pegada 1 x 1 m, altura 2.0 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_armario
+quadro: [194, 176]
+ancora: [97, 120]
+manifesto:
+  - {id: prop.fn_armario, folhas: [fn_armario]}
+elementos:
+  - {nome: fn_armario, forma: armario}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

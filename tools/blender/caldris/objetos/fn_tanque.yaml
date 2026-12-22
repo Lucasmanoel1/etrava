@@ -1,0 +1,11 @@
+# D-211: Tanque de lavar. Pegada 2 x 1 m, altura 1.1 m.
+# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
+tipo: objetos_caldris
+id: fn_tanque
+quadro: [226, 156]
+ancora: [113, 92]
+manifesto:
+  - {id: prop.fn_tanque, folhas: [fn_tanque]}
+elementos:
+  - {nome: fn_tanque, forma: tanque}
+pixelizador: {ambiente: 0.30, difusa: 0.52}
