@@ -364,7 +364,7 @@ public final class ComandosDeConsole {
                 var m = p.length < 2 ? null : ctx.content.merchants().get(p[1]);
                 if (m == null) return "use: cambista COMERCIO (um de: " + String.join(", ", ctx.content.merchants().keySet()) + ")";
                 ctx.content.merchants().put(m.id(), new etrava.sim.content.MerchantDef(m.id(), m.npc(), m.cash(), m.stock(),
-                        m.buys(), m.restockDays(), m.when(), m.supply(), new etrava.sim.content.MerchantDef.Exchange("cobre", "ficha", 3)));
+                        m.buys(), m.restockDays(), m.when(), m.supply(), new etrava.sim.content.MerchantDef.Exchange("cobre", "ficha", 3), m.at()));
                 return p[1] + " agora troca cobre por ficha (3 para 1)";
             }
             case "clima": { // F8-02: força o tempo de hoje, só visual (capturas); sem argumento volta ao sorteio

@@ -10,6 +10,7 @@ nodes:
     text: "Duas moedas e um pouco de coragem. Sentou, jogou."
     choices:
       - text: "Uma rodada."
+        alts: ["Joga uma comigo.", "Tira o dado."]
         when: {has: {money: 2}}
         goto: rodada
       - text: "Esse dado cai sempre no seis."

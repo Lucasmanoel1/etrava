@@ -2,60 +2,60 @@
 # não citam a divisa nem o buraco: o nó de início pergunta "Que divisa?" e "E o buraco?" logo depois.
 npc: bento
 act1:
-  - "Choveu de noite e o campo bebeu tudo. Até o meio-dia ele já está com sede de novo."
-  - "Quebrei o cabo da enxada no primeiro golpe do dia. O resto do dia foi só reclamação."
-  - "O menino sumiu com o pão do almoço outra vez. Ele cresce, o pão não."
-  - "Não pisa no sulco. Pisa na terra que eu já estraguei."
-  - "Tem um corvo no meu campo que eu conheço pelo jeito. Ele também me conhece."
-  - "Acordei antes do galo. Ele que se acostume."
-  - "Três dias capinando a mesma ponta. A erva tem mais vontade que eu."
-  - "Trigo bom se conhece pelo barulho no vento. O meu canta grosso."
-  - "Dor nas costas é o que o campo me paga de volta. E paga em dia, coisa que ninguém mais faz."
-  - "Se for falar, fala andando. O sol não espera."
-  - "Arranquei uma raiz do tamanho do meu braço. Ela brigou mais do que eu esperava."
-  - "O espantalho perdeu o chapéu. Agora ele assusta menos, e eu assusto mais."
-  - "Comi o feijão de ontem no almoço de hoje. Amanhã ele vira sopa."
-  - "Não sei de quem é aquela cabra. Sei que é a terceira vez que ela come o meu repolho."
-  - "Tenho bolha em cima de bolha na mão. Dá para fazer conta."
-  - "O Tomé diz que eu falo alto. Eu falo do tamanho do campo que eu tenho."
-  - "Meu avô lavrou isto aqui com um boi só e uma opinião. Fiquei com a opinião."
-  - "Semente boa eu não empresto. A ruim eu vendo."
-  - "Se alguém perguntar, eu não estou cansado. Estou parado de pé."
-  - "A lua de ontem estava torta. Planto quando ela endireitar."
-  - "O menino jura que não foi ele. Ele jura com a boca suja de amora."
+  - {text: "Choveu de noite e o campo bebeu tudo. Até o meio-dia ele já está com sede de novo.", reply: "Puxou ao dono."}
+  - {text: "Quebrei o cabo da enxada no primeiro golpe do dia. O resto do dia foi só reclamação.", reply: "Eu seguro o cabo, você reclama.", back: "Já é uma sociedade."}
+  - {text: "O menino sumiu com o pão do almoço outra vez. Ele cresce, o pão não.", reply: "O pão cresce, só que dentro dele."}
+  - {text: "Não pisa no sulco. Pisa na terra que eu já estraguei.", reply: "Qual é a que você já estragou?", back: "Essa onde você está. Pode ficar."}
+  - {text: "Tem um corvo no meu campo que eu conheço pelo jeito. Ele também me conhece.", reply: "Vocês se cumprimentam?", back: "Ele grita, eu grito."}
+  - {text: "Acordei antes do galo. Ele que se acostume.", reply: "O galo veio reclamar comigo."}
+  - {text: "Três dias capinando a mesma ponta. A erva tem mais vontade que eu.", reply: "Convida ela para a colheita."}
+  - {text: "Trigo bom se conhece pelo barulho no vento. O meu canta grosso.", reply: "E o do vizinho?", back: "Desafina. Não vou dizer quem."}
+  - {text: "Dor nas costas é o que o campo me paga de volta. E paga em dia, coisa que ninguém mais faz.", reply: "Pagamento em dia é raro mesmo."}
+  - {text: "Se for falar, fala andando. O sol não espera.", reply: "Então ando. Para onde?", back: "Até o fim do rego e volta."}
+  - {text: "Arranquei uma raiz do tamanho do meu braço. Ela brigou mais do que eu esperava.", reply: "E quem ganhou?", back: "Eu. Mas ela levou o cabo da enxada."}
+  - {text: "O espantalho perdeu o chapéu. Agora ele assusta menos, e eu assusto mais.", reply: "Põe o seu nele.", back: "Aí quem assusta o sol?"}
+  - {text: "Comi o feijão de ontem no almoço de hoje. Amanhã ele vira sopa.", reply: "E depois de amanhã?", back: "Vira assunto."}
+  - {text: "Não sei de quem é aquela cabra. Sei que é a terceira vez que ela come o meu repolho.", reply: "Já conhece o caminho, pelo menos."}
+  - {text: "Tenho bolha em cima de bolha na mão. Dá para fazer conta.", reply: "E dá quanto?", back: "Dá até sexta."}
+  - {text: "O Tomé diz que eu falo alto. Eu falo do tamanho do campo que eu tenho.", reply: "Pelo tamanho, dava para gritar mais."}
+  - {text: "Meu avô lavrou isto aqui com um boi só e uma opinião. Fiquei com a opinião.", reply: "E o boi?", back: "Comemos o boi. A opinião não dá para comer."}
+  - {text: "Semente boa eu não empresto. A ruim eu vendo.", reply: "E como eu sei qual é qual?", back: "Pelo preço."}
+  - {text: "Se alguém perguntar, eu não estou cansado. Estou parado de pé.", reply: "Ninguém me perguntou nada. Bom descanso.", back: "Não é descanso!"}
+  - {text: "A lua de ontem estava torta. Planto quando ela endireitar.", reply: "Eu vi. Estava torta para o lado do Gil."}
+  - {text: "O menino jura que não foi ele. Ele jura com a boca suja de amora.", reply: "Podia ser sangue.", back: "Sangue não tem semente."}
 act2:
-  - "Passa carroça na estrada todo dia agora. Ninguém para, mas todo mundo olha o meu trigo."
-  - "A semente subiu de preço, a farinha não. Faz a conta você, que eu já fiz duas vezes."
-  - "O menino já me bate no ombro. E ainda come como se fosse dois."
-  - "Remendei a bota com couro de arreio. Agora ela quer puxar carroça."
-  - "Vendi um saco a um homem de passagem. Ele pechinchou tanto que eu quase paguei para ele levar."
-  - "Colheita boa, mesa curta. Não me pergunta como, que eu também não sei."
-  - "O espantalho ganhou chapéu novo. Era o meu."
-  - "Tem gente de fora pedindo para dormir no palheiro. Deixo, se carregar saco de manhã."
-  - "Minha mão já está mais grossa que o cabo da enxada. Um dia eu troco os dois."
-  - "Plantei nabo onde era trigo. A terra ficou ofendida, mas deu."
-  - "Os pardais perderam o medo de mim. Isso é velhice, e a velhice é minha."
-  - "A moeda anda tão escondida que até de mim eu desconfio."
-  - "A cabra do repolho voltou. Agora ela me cumprimenta."
-  - "Cochilei na taverna e acordei com a conta debaixo da caneca. A Marta não dorme."
-  - "Choveu na hora certa uma vez neste ano. Não comemorei, para não estragar."
-  - "Consertei a cerca com arame de fardo. Galinha ela segura; boi, ela deixa passar com educação."
-  - "Meu joelho estalou e o trigo ouviu. Estamos os dois maduros."
-  - "Quem chega da estrada pergunta se o campo é meu. É, e eu repito alto, para o campo ouvir."
-  - "Comprei um chapéu de palha de um mascate. Desfiou no segundo dia, igual a ele."
-  - "Fiz as contas do inverno três vezes. Na terceira parei de somar e fui lavrar."
-  - "O milho saiu baixo e teimoso este ano. Puxou a mim."
+  - {text: "Passa carroça na estrada todo dia agora. Ninguém para, mas todo mundo olha o meu trigo.", reply: "Olhar é o começo de comprar.", back: "É o começo de roubar também."}
+  - {text: "A semente subiu de preço, a farinha não. Faz a conta você, que eu já fiz duas vezes.", reply: "Na terceira ela melhora?", back: "Na terceira eu bebo."}
+  - {text: "O menino já me bate no ombro. E ainda come como se fosse dois.", reply: "Daqui a pouco ele carrega você."}
+  - {text: "Remendei a bota com couro de arreio. Agora ela quer puxar carroça.", reply: "Deixa ela puxar. Descansa o pé."}
+  - {text: "Vendi um saco a um homem de passagem. Ele pechinchou tanto que eu quase paguei para ele levar.", reply: "E ele levou?", back: "Levou. E voltou pelo barbante."}
+  - {text: "Colheita boa, mesa curta. Não me pergunta como, que eu também não sei.", reply: "Vou jantar em casa, então.", back: "Não disse isso. Tem feijão."}
+  - {text: "O espantalho ganhou chapéu novo. Era o meu.", reply: "E ficou bem nele?", back: "Melhor que em mim."}
+  - {text: "Tem gente de fora pedindo para dormir no palheiro. Deixo, se carregar saco de manhã.", reply: "E carregam?", back: "Os que têm fome mesmo, sim."}
+  - {text: "Minha mão já está mais grossa que o cabo da enxada. Um dia eu troco os dois.", reply: "Aí nenhum reconhece o outro."}
+  - {text: "Plantei nabo onde era trigo. A terra ficou ofendida, mas deu.", reply: "Terra ofendida trabalha mais."}
+  - {text: "Os pardais perderam o medo de mim. Isso é velhice, e a velhice é minha.", reply: "Fala mais alto com eles."}
+  - {text: "A moeda anda tão escondida que até de mim eu desconfio.", reply: "Vê no outro bolso.", back: "Já vi. Estava furado."}
+  - {text: "A cabra do repolho voltou. Agora ela me cumprimenta.", reply: "É educação de quem come bem."}
+  - {text: "Cochilei na taverna e acordei com a conta debaixo da caneca. A Marta não dorme.", reply: "E o que você devia?", back: "O cochilo."}
+  - {text: "Choveu na hora certa uma vez neste ano. Não comemorei, para não estragar.", reply: "Eu também não digo nada."}
+  - {text: "Consertei a cerca com arame de fardo. Galinha ela segura; boi, ela deixa passar com educação.", reply: "O boi agradece?", back: "Muge antes de passar."}
+  - {text: "Meu joelho estalou e o trigo ouviu. Estamos os dois maduros.", reply: "Maduro ainda não é passado."}
+  - {text: "Quem chega da estrada pergunta se o campo é meu. É, e eu repito alto, para o campo ouvir.", reply: "Eu ouvi lá da praça. O campo também."}
+  - {text: "Comprei um chapéu de palha de um mascate. Desfiou no segundo dia, igual a ele.", reply: "Pelo menos fez sombra num dia."}
+  - {text: "Fiz as contas do inverno três vezes. Na terceira parei de somar e fui lavrar.", reply: "Lavrar é uma conta também."}
+  - {text: "O milho saiu baixo e teimoso este ano. Puxou a mim.", reply: "Então vai dar trabalho para arrancar."}
 any:
-  - {when: {weather: chuva}, text: "Mais água. Meu campo já não sabe onde guardar."}
-  - {when: {weather: chuva}, text: "Chove igual para todo mundo, mas na minha ponta chove dobrado. Sempre foi assim."}
-  - {when: {weather: sol}, text: "Sol desses racha a terra e a minha nuca. A terra reclama menos."}
-  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Cedo assim, só eu e o orvalho. O orvalho trabalha menos."}
-  - {when: {time: {hourFrom: 18, hourTo: 21}}, text: "Agora não é hora de campo. Agora é hora de reclamar do campo."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você pega na enxada direito. Não conta para ninguém que eu disse."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Está pisando no meu sulco. De novo."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está vermelho feito tomate passado. Vai deitar, que aqui não se morre de pé."}
-  - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Não chega perto da beira. Aquela terra ainda não decidiu o que quer."}
-  - {when: {arc: {id: a3_estrutura, stage: [tapado, registrado, mostrado]}}, text: "Plantei por cima. Vamos ver se o trigo tem coragem."}
-  - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Não me pergunta do Gil. E não me diz que ele perguntou de mim."}
-  - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Passei pela faixa hoje e ninguém brigou comigo. Fiquei sem assunto o resto da tarde."}
-  - {when: {flag: esteve_fora}, text: "Sumiu uns dias. O campo nem notou; eu notei um pouco."}
+  - {when: {weather: chuva}, text: "Mais água. Meu campo já não sabe onde guardar.", reply: "Manda um pouco para o poço."}
+  - {when: {weather: chuva}, text: "Chove igual para todo mundo, mas na minha ponta chove dobrado. Sempre foi assim.", reply: "A nuvem conhece o seu nome."}
+  - {when: {weather: sol}, text: "Sol desses racha a terra e a minha nuca. A terra reclama menos.", reply: "Lenço molhado na nuca ajuda.", back: "A Odila diz isso. Não dou razão."}
+  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Cedo assim, só eu e o orvalho. O orvalho trabalha menos.", reply: "Cheguei eu. Agora somos três."}
+  - {when: {time: {hourFrom: 18, hourTo: 21}}, text: "Agora não é hora de campo. Agora é hora de reclamar do campo.", reply: "Então reclama. Eu tenho tempo.", back: "Começo pela pedra ou pela chuva?"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você pega na enxada direito. Não conta para ninguém que eu disse.", reply: "O quê? Não ouvi.", back: "Melhor assim."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Está pisando no meu sulco. De novo.", reply: "Desculpa. Saio por onde entrei.", back: "Aí pisa duas vezes!"}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está vermelho feito tomate passado. Vai deitar, que aqui não se morre de pé.", reply: "Vou. Mas eu estava quase de pé."}
+  - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Não chega perto da beira. Aquela terra ainda não decidiu o que quer.", reply: "Fico daqui. Dá para ouvir alguma coisa?", back: "Dá. Por isso não chega perto."}
+  - {when: {arc: {id: a3_estrutura, stage: [tapado, registrado, mostrado]}}, text: "Plantei por cima. Vamos ver se o trigo tem coragem.", reply: "Se nascer, é o trigo mais valente daqui."}
+  - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Não me pergunta do Gil. E não me diz que ele perguntou de mim.", reply: "Não perguntei nada.", back: "Ele perguntou?"}
+  - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Passei pela faixa hoje e ninguém brigou comigo. Fiquei sem assunto o resto da tarde.", reply: "Pode reclamar comigo, se faltar.", back: "Não é a mesma coisa."}
+  - {when: {flag: esteve_fora}, text: "Sumiu uns dias. O campo nem notou; eu notei um pouco.", reply: "Eu também notei o campo."}

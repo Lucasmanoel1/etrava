@@ -3,36 +3,36 @@
 npc: estranho
 passing: true
 act1:
-  - "Hoje bati em nove portas. Sete abriram, duas só olharam pela fresta."
-  - "Dormi quatro horas na mesa do canto. A Marta cobra a mesa como se fosse cama."
-  - "Meus sapatos têm onze anos e duas solas. A terceira vai ser da estrada de vocês."
-  - "Li todas as pedras do cemitério. As mais velhas já não dizem nada, mas eu li igual."
-  - "Tomei a sopa devagar, para durar até a noite. Não durou."
-  - "Aqui o povo responde com outra pergunta. Eu tenho paciência; tenho pouco mais que isso."
-  - "Contei os passos da praça até a taverna: cento e doze. Amanhã conto de novo, para ter o que fazer."
-  - "Lavei a única camisa no poço. Estou esperando ela secar e o dia passar, o que vier primeiro."
-  - "Perguntei a um menino o caminho do moinho. Ele me levou até lá e cobrou na volta."
-  - "Não precisa ter pressa comigo. Eu espero melhor do que falo."
-  - "A cama do canto tem uma tábua solta. Já sei de que lado ela range."
-  - "Comprei pão de ontem pelo preço de hoje. Na estrada a gente aprende a não discutir com padeiro."
-  - "Desculpe a barba. Em cada vila nova eu prometo fazer, e em cada vila nova eu esqueço."
+  - {text: "Hoje bati em nove portas. Sete abriram, duas só olharam pela fresta.", reply: "E o que havia nas frestas?", back: "Olhos. Costumam bastar."}
+  - {text: "Dormi quatro horas na mesa do canto. A Marta cobra a mesa como se fosse cama.", reply: "Peça desconto no travesseiro.", back: "Pedi. Ela me deu um pano de prato."}
+  - {text: "Meus sapatos têm onze anos e duas solas. A terceira vai ser da estrada de vocês.", reply: "As pedras daqui são boas de sola."}
+  - {text: "Li todas as pedras do cemitério. As mais velhas já não dizem nada, mas eu li igual.", reply: "Procurava alguém?", back: "Quem lê pedra sempre procura."}
+  - {text: "Tomei a sopa devagar, para durar até a noite. Não durou.", reply: "Eu também já tentei com pão."}
+  - {text: "Aqui o povo responde com outra pergunta. Eu tenho paciência; tenho pouco mais que isso.", reply: "E isso não cansa o senhor?", back: "Por que cansaria?"}
+  - {text: "Contei os passos da praça até a taverna: cento e doze. Amanhã conto de novo, para ter o que fazer.", reply: "Cento e onze, pelo atalho.", back: "Então amanhã já tenho o que comparar."}
+  - {text: "Lavei a única camisa no poço. Estou esperando ela secar e o dia passar, o que vier primeiro.", reply: "Hoje seca. O vento está bom."}
+  - {text: "Perguntei a um menino o caminho do moinho. Ele me levou até lá e cobrou na volta.", reply: "Foi o Pipo.", back: "Ele disse que não era ele."}
+  - {text: "Não precisa ter pressa comigo. Eu espero melhor do que falo.", reply: "Então espero junto, um pouco."}
+  - {text: "A cama do canto tem uma tábua solta. Já sei de que lado ela range.", reply: "De qual?", back: "Do lado em que a gente pensa."}
+  - {text: "Comprei pão de ontem pelo preço de hoje. Na estrada a gente aprende a não discutir com padeiro.", reply: "O de ontem já sabe esperar."}
+  - {text: "Desculpe a barba. Em cada vila nova eu prometo fazer, e em cada vila nova eu esqueço.", reply: "E a próxima vila acredita?", back: "A barba é que não."}
 act2:
-  - "O forno daqui esquenta a rua inteira. Durmo melhor do que mereço."
-  - "Subi a escada do Cadinho trinta e uma vezes desde que cheguei. Ela não ficou mais curta."
-  - "Aqui o pão vem com cinza. Já me disseram que a cinza é de graça."
-  - "Fiz a mesma pergunta a três pessoas e ganhei quatro respostas. Cidade é isso."
-  - "Meus joelhos sabem quando chego a um lugar novo. Reclamam dois dias e depois se calam."
-  - "O cão do forno me cheirou e foi embora. Pelo menos alguém aqui decide depressa."
-  - "Fiz a barba, enfim. Ninguém notou, o que diz muito da barba."
-  - "Sentei na mesa de sempre. Em dois dias, qualquer mesa vira a de sempre."
-  - "Comi carne hoje. Não sei de quê, e antes do almoço eu não pergunto mais nada."
+  - {text: "O forno daqui esquenta a rua inteira. Durmo melhor do que mereço.", reply: "Todo mundo dorme melhor do que diz."}
+  - {text: "Subi a escada do Cadinho trinta e uma vezes desde que cheguei. Ela não ficou mais curta.", reply: "E o senhor conta também quando desce?", back: "Desço pensando no que me disseram."}
+  - {text: "Aqui o pão vem com cinza. Já me disseram que a cinza é de graça.", reply: "Então é o que mais dão por aqui."}
+  - {text: "Fiz a mesma pergunta a três pessoas e ganhei quatro respostas. Cidade é isso.", reply: "E alguma servia?", back: "A quarta. Era de alguém que não perguntei."}
+  - {text: "Meus joelhos sabem quando chego a um lugar novo. Reclamam dois dias e depois se calam.", reply: "Dê dois dias a eles."}
+  - {text: "O cão do forno me cheirou e foi embora. Pelo menos alguém aqui decide depressa.", reply: "Se ele voltar, é que pensou."}
+  - {text: "Fiz a barba, enfim. Ninguém notou, o que diz muito da barba.", reply: "Agora que disse, ficou bem.", back: "Obrigado. Era para ser hoje, então."}
+  - {text: "Sentei na mesa de sempre. Em dois dias, qualquer mesa vira a de sempre.", reply: "E depois a gente sente falta dela."}
+  - {text: "Comi carne hoje. Não sei de quê, e antes do almoço eu não pergunto mais nada.", reply: "E estava boa?", back: "Estava quente. É a mesma coisa."}
 any:
-  - {when: {weather: chuva}, text: "Choveu na minha única camisa. Está chovendo dentro dela agora."}
-  - {when: {weather: sol}, text: "Sol bom para andar. Pena que eu já cheguei."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acordei antes do galo. Ele ainda não me perdoou."}
-  - {when: {time: {hourFrom: 17, hourTo: 22}}, text: "A essa hora eu sento e espero. Não é nada; é só costume."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você me cumprimenta como quem lembra de mim. Faz tempo que ninguém lembra."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode passar. Eu não peço o que não me dão."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também anda contando as tábuas do teto? Eu conto as minhas faz anos."}
-  - {when: {flag: esteve_fora}, text: "Andou pela estrada? Então já sabe que ela não termina, só muda de nome."}
-  - {when: {flag: operario_de_fornal}, text: "Você tem a tosse de quem respirou fumaça. Passa com o tempo; o tempo é que não passa."}
+  - {when: {weather: chuva}, text: "Choveu na minha única camisa. Está chovendo dentro dela agora.", reply: "Entre um pouco. Aqui ainda está seco."}
+  - {when: {weather: sol}, text: "Sol bom para andar. Pena que eu já cheguei.", reply: "Dá para sentar nele também."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acordei antes do galo. Ele ainda não me perdoou.", reply: "Peça desculpa com migalha."}
+  - {when: {time: {hourFrom: 17, hourTo: 22}}, text: "A essa hora eu sento e espero. Não é nada; é só costume.", reply: "Pode ser costume e ser alguma coisa.", back: "Pode. O senhor repara."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você me cumprimenta como quem lembra de mim. Faz tempo que ninguém lembra.", reply: "É que eu lembro mesmo.", back: "Então fico devendo um rosto."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode passar. Eu não peço o que não me dão.", reply: "Não ia oferecer. Boa noite."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também anda contando as tábuas do teto? Eu conto as minhas faz anos.", reply: "Chego em vinte e me perco.", back: "É onde todo mundo se perde."}
+  - {when: {flag: esteve_fora}, text: "Andou pela estrada? Então já sabe que ela não termina, só muda de nome.", reply: "E esta aqui, como se chama?", back: "Depende de quem o senhor deixou nela."}
+  - {when: {flag: operario_de_fornal}, text: "Você tem a tosse de quem respirou fumaça. Passa com o tempo; o tempo é que não passa.", reply: "O senhor conhece bem essa tosse?", back: "De ouvir pela parede."}

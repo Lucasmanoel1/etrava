@@ -11,7 +11,7 @@ nodes:
   oi:
     text: "Você é daqui? Procuro gente que veio de Mir. Faz tempo. Vinte e tantos anos."
     choices:
-      - {text: "Procura quem?", goto: quem}
+      - {text: "Procura quem?", alts: ["Ainda procura alguém?", "Quem é que o senhor procura?"], goto: quem}
       - text: "Avel, da oficina, chegou aqui com uma criança. Uns vinte e quatro anos atrás."
         when: {all: [{knows: {who: player, fact: avel_chegou_com_crianca}}, {not: {flag: estranho_conversou_avel}}]}
         relevant: true

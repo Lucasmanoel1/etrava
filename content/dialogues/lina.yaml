@@ -6,8 +6,8 @@ nodes:
   oi:
     text: "Se for pedir, pede rápido, que a mesa três está com sede."
     choices:
-      - {text: "Cansada?", goto: cansada}
-      - {text: "O que andam dizendo?", goto: novidades}
+      - {text: "Cansada?", alts: ["Dia comprido?", "Muito serviço?"], goto: cansada}
+      - {text: "O que andam dizendo?", alts: ["O que corre nas mesas?", "Ouviu alguma coisa boa?"], goto: novidades}
       - text: "Quem é a moça de Caldris?"
         when: {npc: {id: agrimensora, status: present}}
         goto: moca
@@ -15,6 +15,7 @@ nodes:
         when: {arc: {id: h1_frutas, stage: sumindo}}
         goto: macas
       - text: "Lauro ganha sempre, não?"
+        alts: ["E a sorte do Lauro?", "O Lauro nunca perde?"]
         when: {knows: {who: player, fact: lauro_ganha_sempre}}
         goto: lauro
       - text: "Você está dormindo em pé."

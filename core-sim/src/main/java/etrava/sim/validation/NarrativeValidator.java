@@ -429,6 +429,7 @@ final class NarrativeValidator {
             NpcDef dono = db.npcs().get(o.npc());
             if (dono != null && dono.dialogue() == null) errors.add(file + ": '" + o.npc() + "' não tem diálogo");
             boolean vazio = o.act1().isEmpty() && o.act2().isEmpty();
+            int semResposta = 0;
             for (int ato = 1; ato <= 3; ato++) {
                 List<etrava.sim.content.OpeningsDef.Line> falas = ato == 1 ? o.act1() : ato == 2 ? o.act2() : o.any();
                 String where = ato == 3 ? "qualquer ato" : "ato " + ato;
@@ -437,6 +438,9 @@ final class NarrativeValidator {
                     errors.add(file + ": " + where + ": " + livres + " aberturas sem condição; precisa de " + o.minimo());
                 for (var l : falas) {
                     condition(file, where, l.when());
+                    if (l.reply() == null) semResposta++;
+                    if (l.back() != null && l.reply() == null)
+                        errors.add(file + ": " + where + ": 'back' sem 'reply': \"" + l.text() + "\"");
                     if (l.only() && l.free()) errors.add(file + ": " + where + ": 'only' sem 'when': \"" + l.text() + "\"");
                     if (l.text().split("[.!?…]+(\\s+|$)").length > 3)
                         errors.add(file + ": " + where + ": abertura com mais de 3 frases: \"" + l.text() + "\"");
@@ -445,6 +449,7 @@ final class NarrativeValidator {
                         errors.add(file + ": " + where + ": \"" + l.text() + "\" já existe em " + antes);
                 }
             }
+            if (semResposta > 0) errors.add(file + ": " + semResposta + " aberturas sem 'reply' (a resposta do jogador)");
         }
     }
 
@@ -524,6 +529,10 @@ final class NarrativeValidator {
             }
             case Condition.Group g -> {
                 if (!db.groups().containsKey(g.id())) errors.add(file + ": " + where + ": grupo inexistente '" + g.id() + "' (ver world/groups.yaml)");
+            }
+            case Condition.Selling s -> {
+                if (!db.merchants().containsKey(s.id()))
+                    errors.add(file + ": " + where + ": comerciante inexistente '" + s.id() + "'");
             }
             case Condition.Job j -> {
                 if (!db.jobs().containsKey(j.id())) errors.add(file + ": " + where + ": trabalho inexistente '" + j.id() + "'");
@@ -802,6 +811,10 @@ final class NarrativeValidator {
                             + "', mas nenhum item tem essa categoria ou marca");
             }
             condition("merchants.yaml", where, m.condition());
+            for (String at : m.atList()) {
+                if (at.indexOf('/') >= 0) place("merchants.yaml", where, at);
+                else if (db.area(at) == null) errors.add("merchants.yaml: " + where + ": área inexistente '" + at + "'");
+            }
         }
         for (JobDef j : db.jobs().values()) {
             String where = "trabalho '" + j.id() + "'";

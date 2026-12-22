@@ -2,56 +2,56 @@
 # Não fala do mapa que é diferente dos outros: jura pelos mapas em geral, nunca diz qual presta.
 npc: quirino
 act1:
-  - "Juro por esta banca: hoje vendi um mapa. Tá, não vendi. Você viu aquela nuvem com cara de cavalo?"
-  - "Pela minha avó, que andou mais que todo carroceiro, esse papel é dos bons. Já viu calor assim?"
-  - "Juro pelos meus dois joelhos que a tinta não borra. O esquerdo jura menos. Comeu hoje?"
-  - "Pelos ossos do meu pai, que ainda estão nele, ninguém desenha estrada como eu. Ou quase ninguém."
-  - "Esse aqui mostra o caminho de Caldris, juro pela minha barba. Não tenho barba, mas jurei."
-  - "Tem um rato no meu baú que come papel. Juro que ele não sabe ler. Você gosta de rato?"
-  - "Pela minha sombra, que nunca me largou, hoje chove. Ou não. Que sapato bonito, o seu."
-  - "Juro que vendi um mapa ontem. O homem voltou hoje perguntando onde ele estava. Vamos falar de comida?"
-  - "Pela minha palavra, que vale mais de manhã, esse papel é de couro de bode. É de pano. O bode é figura."
-  - "Juro pelo Cadinho e pela sopa dele. Pela sopa, nem tanto."
-  - "A pena escorregou e saiu um borrão. Juro que é uma colina. Colina é bonito, não acha?"
-  - "Pelos meus dedos, que são dez quando eu conto, essa é a banca mais honesta do pátio. Viu o Teo hoje?"
-  - "Juro que não bebi nada ontem no Cadinho. Uma caneca. Duas, se você contar a que caiu."
-  - "Pela luz deste dia: a melhor tinta é de fuligem do forno com saliva. A saliva é minha."
-  - "Juro pelo meu chapéu. Perdi o chapéu, mas o juramento ficou."
-  - "Por minha honra, que é pequena mas é limpa, esse mapa tem norte. Gosta de cachorro?"
-  - "Juro pelo vento do leste que hoje é dia de vender. Ninguém comprou. O vento mudou."
-  - "Pela minha mãe, que fazia o melhor pão da Ferrugem, você está com cara de quem não almoçou."
-  - "Juro pelo que tenho no bolso. Não tenho nada no bolso, então é juramento leve."
-  - "Desenhar é fácil. Difícil é achar papel que não rasga. Você vai para onde, mesmo?"
-  - "Pelos meus olhos, que ainda enxergam a banca do Teo daqui, juro que ele dorme em pé."
+  - {text: "Juro por esta banca: hoje vendi um mapa. Tá, não vendi. Você viu aquela nuvem com cara de cavalo?", reply: "Era mais um bode.", back: "Bode! Juro que você tem olho de desenhista."}
+  - {text: "Pela minha avó, que andou mais que todo carroceiro, esse papel é dos bons. Já viu calor assim?", reply: "Bom para acender forno.", back: "Para isso é ótimo, juro também."}
+  - {text: "Juro pelos meus dois joelhos que a tinta não borra. O esquerdo jura menos. Comeu hoje?", reply: "Ainda não. E o direito, jura o quê?", back: "Que o esquerdo mente."}
+  - {text: "Pelos ossos do meu pai, que ainda estão nele, ninguém desenha estrada como eu. Ou quase ninguém.", reply: "Quem é o quase?", back: "Um menino. Mas ele só desenha a rua dele."}
+  - {text: "Esse aqui mostra o caminho de Caldris, juro pela minha barba. Não tenho barba, mas jurei.", reply: "Barba imaginária é mais fácil de lavar."}
+  - {text: "Tem um rato no meu baú que come papel. Juro que ele não sabe ler. Você gosta de rato?", reply: "Gosto mais dele que do mapa.", back: "Ele também. Vocês dois se dariam bem."}
+  - {text: "Pela minha sombra, que nunca me largou, hoje chove. Ou não. Que sapato bonito, o seu.", reply: "Bonito não, honesto.", back: "Então ele não é daqui."}
+  - {text: "Juro que vendi um mapa ontem. O homem voltou hoje perguntando onde ele estava. Vamos falar de comida?", reply: "Vamos. Sopa ou sopa?", back: "Você acertou nas duas."}
+  - {text: "Pela minha palavra, que vale mais de manhã, esse papel é de couro de bode. É de pano. O bode é figura.", reply: "E o bode sabe?", back: "Pelo bode eu não juro."}
+  - {text: "Juro pelo Cadinho e pela sopa dele. Pela sopa, nem tanto.", reply: "A Ilda ouviu o \"nem tanto\".", back: "Juro que era elogio!"}
+  - {text: "A pena escorregou e saiu um borrão. Juro que é uma colina. Colina é bonito, não acha?", reply: "E nessa colina mora quem?", back: "Um pingo. Família pequena."}
+  - {text: "Pelos meus dedos, que são dez quando eu conto, essa é a banca mais honesta do pátio. Viu o Teo hoje?", reply: "Conta de novo. Vi nove.", back: "Não faz isso comigo... Dez. Ufa."}
+  - {text: "Juro que não bebi nada ontem no Cadinho. Uma caneca. Duas, se você contar a que caiu.", reply: "E se contar a que você derrubou?", back: "Três. Mas essa quem bebeu foi a mesa."}
+  - {text: "Pela luz deste dia: a melhor tinta é de fuligem do forno com saliva. A saliva é minha.", reply: "Não me mostra como se faz.", back: "Tarde demais. Olha que preto bonito!"}
+  - {text: "Juro pelo meu chapéu. Perdi o chapéu, mas o juramento ficou.", reply: "E a cabeça?", back: "Está onde a deixei. Acho."}
+  - {text: "Por minha honra, que é pequena mas é limpa, esse mapa tem norte. Gosta de cachorro?", reply: "Gosto. E esse norte, fica onde?", back: "Para cima. Do papel."}
+  - {text: "Juro pelo vento do leste que hoje é dia de vender. Ninguém comprou. O vento mudou.", reply: "Culpa do vento, então.", back: "Sempre foi. Desde pequeno."}
+  - {text: "Pela minha mãe, que fazia o melhor pão da Ferrugem, você está com cara de quem não almoçou.", reply: "É cara de nascença.", back: "Então você nasceu perto da hora do almoço."}
+  - {text: "Juro pelo que tenho no bolso. Não tenho nada no bolso, então é juramento leve.", reply: "E pesado, qual é?", back: "Pelo que eu devo."}
+  - {text: "Desenhar é fácil. Difícil é achar papel que não rasga. Você vai para onde, mesmo?", reply: "Para um lugar que não está aí.", back: "Diz onde, que eu desenho em dois minutos!"}
+  - {text: "Pelos meus olhos, que ainda enxergam a banca do Teo daqui, juro que ele dorme em pé.", reply: "Ele diz que está em luto.", back: "Em luto e roncando."}
 act2:
-  - "Juro pela poeira dessa estrada: nunca vi tanta gente comprando nada."
-  - "Pela minha mãe, subi o preço e ninguém notou, porque ninguém comprou. E esse tempo, hein?"
-  - "Juro que o papel encareceu. O mapa não, o papel. Falando em caro, viu o preço do pão?"
-  - "Gente da estrada para na banca, olha o mapa e pergunta onde tem comida. Juro que eu ia desenhar uma."
-  - "Por todas as minhas penas de escrever, hoje vendi meio mapa. O homem só tinha meia moeda."
-  - "Juro pelo Cadinho que a sopa está mais rala. Ou fui eu que engrossei. Gosta de sopa?"
-  - "Pela minha palavra, hoje não juro mais nada. Bom, juro isso."
-  - "Um carroceiro quis trocar mapa por cebola. Juro que eu pensei."
-  - "Por minha mãe e pela mãe do vizinho, a estrada nunca andou tão cheia. Todo mundo indo, e ninguém compra mapa para saber para onde."
-  - "Juro pelo meu banco que ele aguenta. Senta, não. Melhor em pé."
-  - "Pelos meus dedos manchados de tinta: estou trocando mapa por pão. Pão anda melhor que moeda."
-  - "Juro que hoje acordei rico. Depois acordei de verdade."
-  - "Pela fumaça desse forno, nunca suei tanto vendendo tão pouco. Já foi ao portão hoje?"
-  - "Juro pela vela que gastei desenhando. A vela acabou, o mapa não."
-  - "Meu baú está mais leve. Juro que não é o rato. É o rato."
-  - "Por minha mãe: um menino me ensinou um atalho hoje. Desenhei e vendi para o pai dele."
-  - "Juro pela sola que me resta que andei até o Posto e voltei. Ou sonhei. Os pés dizem que andei."
-  - "Pelas minhas costas, que doem de verdade, essa banca precisa de sombra. Conhece alguém que venda sombra?"
-  - "Juro pelo cheiro de carvão que o mês vai melhorar. O mês passado também jurei."
-  - "Por minha mãe, que me ensinou a jurar: ninguém regateia como gente com fome. Eu também regateio."
+  - {text: "Juro pela poeira dessa estrada: nunca vi tanta gente comprando nada.", reply: "Eu ajudo: não compro também.", back: "Obrigado. Dá consistência."}
+  - {text: "Pela minha mãe, subi o preço e ninguém notou, porque ninguém comprou. E esse tempo, hein?", reply: "Bonito tempo para baixar o preço.", back: "Olha outra nuvem!"}
+  - {text: "Juro que o papel encareceu. O mapa não, o papel. Falando em caro, viu o preço do pão?", reply: "Vi. E sem desenho nenhum."}
+  - {text: "Gente da estrada para na banca, olha o mapa e pergunta onde tem comida. Juro que eu ia desenhar uma.", reply: "Desenha. Essa eu comprava.", back: "Juro que vou fazer. Com pão no lugar do norte."}
+  - {text: "Por todas as minhas penas de escrever, hoje vendi meio mapa. O homem só tinha meia moeda.", reply: "Qual metade?", back: "A de chegar. A de ir ele já sabia."}
+  - {text: "Juro pelo Cadinho que a sopa está mais rala. Ou fui eu que engrossei. Gosta de sopa?", reply: "Gosto da de antes.", back: "Da de antes todo mundo gosta. Juro sem jurar."}
+  - {text: "Pela minha palavra, hoje não juro mais nada. Bom, juro isso.", reply: "Um dia inteiro?", back: "Já perdi? Já. Juro que tentei."}
+  - {text: "Um carroceiro quis trocar mapa por cebola. Juro que eu pensei.", reply: "Cebola tem mais camadas.", back: "E faz chorar igual!"}
+  - {text: "Por minha mãe e pela mãe do vizinho, a estrada nunca andou tão cheia. Todo mundo indo, e ninguém compra mapa para saber para onde.", reply: "Eles vão atrás uns dos outros.", back: "É. E quem vai na frente está perdido. Já vi."}
+  - {text: "Juro pelo meu banco que ele aguenta. Senta, não. Melhor em pé.", reply: "Fico em pé, por segurança.", back: "Ele agradeceu. Ouviu o rangido?"}
+  - {text: "Pelos meus dedos manchados de tinta: estou trocando mapa por pão. Pão anda melhor que moeda.", reply: "E pão de quem?", back: "De quem se perdeu com o meu mapa. Voltou, pelo menos."}
+  - {text: "Juro que hoje acordei rico. Depois acordei de verdade.", reply: "E o que tinha no sonho?", back: "Freguês."}
+  - {text: "Pela fumaça desse forno, nunca suei tanto vendendo tão pouco. Já foi ao portão hoje?", reply: "Fui. Ninguém pediu mapa.", back: "Ninguém nem perguntou por mim? Ninguém?"}
+  - {text: "Juro pela vela que gastei desenhando. A vela acabou, o mapa não.", reply: "Vela boa morre trabalhando."}
+  - {text: "Meu baú está mais leve. Juro que não é o rato. É o rato.", reply: "Ele está ficando culto.", back: "E gordo. De Caldris ele já comeu metade."}
+  - {text: "Por minha mãe: um menino me ensinou um atalho hoje. Desenhei e vendi para o pai dele.", reply: "E o pai já sabia?", back: "Sabia. Pagou de orgulho."}
+  - {text: "Juro pela sola que me resta que andei até o Posto e voltei. Ou sonhei. Os pés dizem que andei.", reply: "Os pés não mentem.", back: "São os únicos da família."}
+  - {text: "Pelas minhas costas, que doem de verdade, essa banca precisa de sombra. Conhece alguém que venda sombra?", reply: "O Teo. Ele vende tudo o que é escuro.", back: "Isso! Sombra eterna. Não, obrigado."}
+  - {text: "Juro pelo cheiro de carvão que o mês vai melhorar. O mês passado também jurei.", reply: "E esse jurou de volta?", back: "Esse mês não é de palavra."}
+  - {text: "Por minha mãe, que me ensinou a jurar: ninguém regateia como gente com fome. Eu também regateio.", reply: "Então empatamos com fome.", back: "Juro que é a melhor maneira de empatar."}
 any:
-  - {when: {weather: chuva}, text: "Juro que papel encerado não molha. Mesmo assim, vou cobrir a banca."}
-  - {when: {weather: sol}, text: "Pelo sol que está fazendo, a tinta seca antes de eu terminar a letra."}
-  - {when: {weather: nublado}, text: "Juro pelo céu fechado que ele abre de tarde. Você trouxe chapéu?"}
-  - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Juro que abri a banca antes de todo mundo. O Teo diz que não, mas o Teo dorme."}
-  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "No Cadinho eu não vendo, só juro. Juro que esta caneca é a primeira."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu juro em voz baixa, que é como eu juro a verdade."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Juro que estou ocupado. Olha, um passarinho."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Pela minha mãe, você está com cor de mapa velho. Vai deitar."}
-  - {when: {flag: esteve_fora}, text: "Voltou da estrada? Juro que eu via você daqui, no horizonte. Não via."}
-  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, text: "Hoje eu não vendo. Hoje eu juro de mesa em mesa."}
+  - {when: {weather: chuva}, text: "Juro que papel encerado não molha. Mesmo assim, vou cobrir a banca.", reply: "É só para o mapa não ter frio."}
+  - {when: {weather: sol}, text: "Pelo sol que está fazendo, a tinta seca antes de eu terminar a letra.", reply: "Então faz letra menor.", back: "Menor ninguém lê, e aí ninguém reclama. Gênio!"}
+  - {when: {weather: nublado}, text: "Juro pelo céu fechado que ele abre de tarde. Você trouxe chapéu?", reply: "Não trouxe. O seu apareceu?", back: "Não. Mas ainda juro por ele."}
+  - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Juro que abri a banca antes de todo mundo. O Teo diz que não, mas o Teo dorme.", reply: "Quem dorme também madruga."}
+  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "No Cadinho eu não vendo, só juro. Juro que esta caneca é a primeira.", reply: "A primeira de qual conta?", back: "Da segunda."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu juro em voz baixa, que é como eu juro a verdade.", reply: "Então me diz baixinho: algum presta?", back: "...O do Posto. Conta com ele. Só com ele."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Juro que estou ocupado. Olha, um passarinho.", reply: "Eu vi. Voou para longe.", back: "Para o norte! Juro!"}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Pela minha mãe, você está com cor de mapa velho. Vai deitar.", reply: "Amarelo e dobrado.", back: "Isso. E leva você até a cama, juro."}
+  - {when: {flag: esteve_fora}, text: "Voltou da estrada? Juro que eu via você daqui, no horizonte. Não via.", reply: "Acenei.", back: "Eu acenei primeiro! De costas!"}
+  - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, text: "Hoje eu não vendo. Hoje eu juro de mesa em mesa.", reply: "E a que mesa chega?", back: "À que ainda tiver sopa."}

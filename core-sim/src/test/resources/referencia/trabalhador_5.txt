@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 5, 30 dias
-hash: 2cecbd7b6d16415b90d61056bb1cc8588ecd3d13966c897a91a420c8398b42aa
+hash: 5da6b6739e8f9404c4fb1d78b7b299f2f2871b1852918ff06e76c8cca4acd548
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d11 08:00 → estabilizada d22 16:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 12:00 → comitiva d9 08:00 → carta d19 23:00 → partiu d21 10:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 08:00 → registrado d18 12:00 → desfecho ambiguo
@@ -552,10 +552,6 @@ cronica: d10 21:00 [jogador.area] Foi para oficina
 cronica: d10 21:00 [jogador.area] Foi para vila
 cronica: d10 21:00 [jogador.area] Foi para estrada
 cronica: d10 21:00 [jogador.area] Foi para vila
-cronica: d10 21:00 [jogador.area] Foi para oficina
-cronica: d10 21:00 [jogador.area] Foi para vila
-cronica: d10 21:00 [jogador.area] Foi para estrada
-cronica: d10 22:00 [jogador.area] Foi para vila
 cronica: d10 22:00 [jogador.area] Foi para estrada
 cronica: d11 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
 cronica: d11 05:00 [arco] A máquina que quebra: a prensa parou outra vez, e Hask mandou marcar na lousa quem estava no turno
@@ -588,14 +584,14 @@ cronica: d11 18:00 [npc] Guarda da caravana: away
 cronica: d11 18:00 [npc] Guarda da caravana: away
 cronica: d11 18:00 [jogador.area] Foi para vila
 cronica: d11 18:00 [jogador.area] Foi para estrada
-cronica: d11 18:00 [encontro] Encontro: saqueadores_estrada (2)
+cronica: d11 19:00 [encontro] Encontro: saqueadores_estrada (2)
 cronica: d11 19:00 [jogador.area] Foi para oficina
 cronica: d11 19:00 [jogador.area] Foi para vila
 cronica: d11 19:00 [jogador.area] Foi para estrada
 cronica: d11 19:00 [jogador.area] Foi para taverna
-cronica: d11 19:01 [jogador.area] Foi para oficina
-cronica: d11 19:01 [jogador.area] Foi para vila
-cronica: d11 19:01 [jogador.area] Foi para estrada
+cronica: d11 19:00 [jogador.area] Foi para oficina
+cronica: d11 19:00 [jogador.area] Foi para vila
+cronica: d11 19:00 [jogador.area] Foi para estrada
 cronica: d11 20:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d11 20:00 [jogador.area] Foi para oficina
 cronica: d11 20:00 [jogador.area] Foi para vila
@@ -707,11 +703,11 @@ cronica: d13 21:01 [jogador.area] Foi para estrada
 cronica: d13 22:01 [jogador.area] Foi para oficina
 cronica: d13 22:01 [jogador.area] Foi para vila
 cronica: d13 22:01 [jogador.area] Foi para estrada
-cronica: d13 23:00 [encontro] Encontro: lobos_estrada (2)
-cronica: d13 23:00 [jogador.dormiu] Sono interrompido
-cronica: d13 23:00 [jogador.area] Foi para oficina
-cronica: d13 23:00 [jogador.area] Foi para vila
-cronica: d13 23:00 [jogador.area] Foi para estrada
+cronica: d14 00:00 [encontro] Encontro: lobos_estrada (2)
+cronica: d14 00:00 [jogador.dormiu] Sono interrompido
+cronica: d14 00:00 [jogador.area] Foi para oficina
+cronica: d14 00:00 [jogador.area] Foi para vila
+cronica: d14 00:00 [jogador.area] Foi para estrada
 cronica: d14 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d14 06:00 [jogador.area] Foi para oficina
 cronica: d14 10:00 [trabalho] Serviço na oficina: 4.0 h, 10 moedas

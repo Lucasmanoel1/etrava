@@ -2,57 +2,57 @@
 # Vai e volta com a caravana o jogo todo: elenco fixo, 20+ por ato. Depois do vau, o olho só aparece de lado.
 npc: carroceiro
 act1:
-  - "A mula está de mau humor desde o Posto. Eu também, mas ela começou."
-  - "Troquei um raio da roda por um pau de cerca. Aguenta até alguém procurar a cerca."
-  - "Engraxei o eixo e a mão. A mão ficou melhor."
-  - "Essa carroça tem mais remendo que tábua. Gosto dela assim."
-  - "A mula só come se eu virar de costas. Vergonha dela."
-  - "Dormi debaixo da carroça. Pingou graxa no meu sonho."
-  - "A roda canta em três tons. Hoje está no do meio, que é o bom."
-  - "Carreguei saco a manhã toda. O braço direito está um palmo mais comprido."
-  - "Tenho calo na mão da rédea. A outra mão é de luxo."
-  - "Sal é carga que não reclama e não ajuda. Parece a mula num dia bom."
-  - "Na descida eu seguro a carroça; na subida, a carroça me segura."
-  - "A mula perdeu uma ferradura. Andou o resto do caminho de nariz empinado."
-  - "Prego eu tenho; martelo eu emprestei. Quem pegou devolve quando a estrada quiser."
-  - "A caravaneira conta as horas e eu conto os buracos. Os buracos dão mais."
-  - "Comi em pé, do lado da mula. Ela me olhou como quem pede a metade."
-  - "O eixo estala quando a carga passa do ponto. Hoje estalou desde o Posto."
-  - "Pus um sino na mula. Ela não gostou e eu também não, mas agora sei onde ela está."
-  - "Lavei a carroça. Ficou com cara de nova por quase uma hora."
-  - "Minhas costas estalam junto com a roda. A gente se entende."
-  - "Conheço a carroça pelo barulho. De olho fechado, sei qual tábua está solta."
-  - "A rédea gastou no mesmo ponto da minha mão. Estamos combinando."
+  - {text: "A mula está de mau humor desde o Posto. Eu também, mas ela começou.", reply: "E vocês já se pediram desculpa?", back: "Ela não é disso."}
+  - {text: "Troquei um raio da roda por um pau de cerca. Aguenta até alguém procurar a cerca.", reply: "E se procurarem?", back: "Digo que ela passou por aqui."}
+  - {text: "Engraxei o eixo e a mão. A mão ficou melhor.", reply: "Engraxa a outra e bate palma."}
+  - {text: "Essa carroça tem mais remendo que tábua. Gosto dela assim.", reply: "E o que ainda é da carroça?", back: "O caminho. Esse é o mesmo."}
+  - {text: "A mula só come se eu virar de costas. Vergonha dela.", reply: "Eu viro também.", back: "Obrigado. Escuta. Está comendo."}
+  - {text: "Dormi debaixo da carroça. Pingou graxa no meu sonho.", reply: "E escorregou?", back: "Acordei do outro lado."}
+  - {text: "A roda canta em três tons. Hoje está no do meio, que é o bom.", reply: "E qual é o ruim?", back: "O fino. O fino é prego."}
+  - {text: "Carreguei saco a manhã toda. O braço direito está um palmo mais comprido.", reply: "Carrega com o outro amanhã.", back: "Aí fico com dois compridos."}
+  - {text: "Tenho calo na mão da rédea. A outra mão é de luxo.", reply: "Mão de luxo segura a caneca."}
+  - {text: "Sal é carga que não reclama e não ajuda. Parece a mula num dia bom.", reply: "E em dia ruim?", back: "Aí o sal ajuda mais."}
+  - {text: "Na descida eu seguro a carroça; na subida, a carroça me segura.", reply: "E no plano?", back: "No plano a gente conversa."}
+  - {text: "A mula perdeu uma ferradura. Andou o resto do caminho de nariz empinado.", reply: "Andou orgulhosa."}
+  - {text: "Prego eu tenho; martelo eu emprestei. Quem pegou devolve quando a estrada quiser.", reply: "E a estrada costuma devolver?", back: "Devolve. Outro martelo."}
+  - {text: "A caravaneira conta as horas e eu conto os buracos. Os buracos dão mais.", reply: "Conta você para ela.", back: "Contei. Cobrou a hora."}
+  - {text: "Comi em pé, do lado da mula. Ela me olhou como quem pede a metade.", reply: "E você deu?", back: "Dei. Ela olha muito bem."}
+  - {text: "O eixo estala quando a carga passa do ponto. Hoje estalou desde o Posto.", reply: "É a carroça pedindo a palavra."}
+  - {text: "Pus um sino na mula. Ela não gostou e eu também não, mas agora sei onde ela está.", reply: "Agora ela também sabe onde você está."}
+  - {text: "Lavei a carroça. Ficou com cara de nova por quase uma hora.", reply: "E depois?", back: "Depois passou um cavalo."}
+  - {text: "Minhas costas estalam junto com a roda. A gente se entende.", reply: "Alguém engraxa você?", back: "A Ilda. Com sopa."}
+  - {text: "Conheço a carroça pelo barulho. De olho fechado, sei qual tábua está solta.", reply: "E qual está hoje?", back: "A terceira. Não pisa. Pisou."}
+  - {text: "A rédea gastou no mesmo ponto da minha mão. Estamos combinando.", reply: "Quando romper, rompem os dois."}
 act2:
-  - "Carga mais leve e mula mais magra. Uma coisa compensa a outra, mais ou menos."
-  - "Muita gente pede carona. A carroça aguenta, a mula faz cara feia."
-  - "Troquei a roda de trás por uma usada. Ainda não aprendeu a música da outra."
-  - "A graxa subiu de preço. Agora a roda canta mais e eu reclamo menos."
-  - "Um menino quis montar na mula. Ela deixou, e depois mordeu o meu chapéu, que não tinha nada com isso."
-  - "Tem buraco novo na estrada. A roda achou antes de mim."
-  - "Durmo encostado na roda. Se ela girar, eu acordo."
-  - "A mula está velha. Eu também, mas ninguém me troca."
-  - "O sal agora vem em saco menor. Carrego mais vezes e menos peso, e o braço não entendeu."
-  - "Arrumei o eixo com arame. Sai barulho, mas sai a carroça."
-  - "Gente nova anda pela estrada de olho no chão. Faz bem, que o chão daqui morde."
-  - "Comprei cenoura para a mula. Comi uma no caminho, e ela sabe."
-  - "Fiquei um dia parado com a roda solta. A mula achou ótimo."
-  - "Meu chapéu já foi mais da mula do que meu."
-  - "Hoje a roda nem cantou. Fiquei olhando para ela o caminho todo, desconfiado."
-  - "Comer de pé virou costume. Sentar dá sono, e sono na estrada sai caro."
-  - "Tem mais carroça na estrada. Agora a gente se cumprimenta pelo barulho da roda."
-  - "A ferradura nova machucou a mula. Fui a pé do lado dela, por solidariedade."
-  - "Remendei a lona com o meu casaco velho. O frio ficou comigo, mas o sal ficou seco."
-  - "Ensinei a mula a parar com assobio. Agora ela para quando qualquer um assobia."
-  - "Faz tempo que não levo carga que não seja sal. Já sonho com saco."
+  - {text: "Carga mais leve e mula mais magra. Uma coisa compensa a outra, mais ou menos.", reply: "E a sua paga?", back: "Essa ficou do lado da mula."}
+  - {text: "Muita gente pede carona. A carroça aguenta, a mula faz cara feia.", reply: "E quem ela aceita?", back: "Quem não fala. Você, sozinho, talvez."}
+  - {text: "Troquei a roda de trás por uma usada. Ainda não aprendeu a música da outra.", reply: "Põe a velha para ensinar."}
+  - {text: "A graxa subiu de preço. Agora a roda canta mais e eu reclamo menos.", reply: "Cobra ingresso para ouvir."}
+  - {text: "Um menino quis montar na mula. Ela deixou, e depois mordeu o meu chapéu, que não tinha nada com isso.", reply: "O chapéu estava rindo."}
+  - {text: "Tem buraco novo na estrada. A roda achou antes de mim.", reply: "E avisou alto.", back: "Avisou nos dentes."}
+  - {text: "Durmo encostado na roda. Se ela girar, eu acordo.", reply: "É um despertador pesado."}
+  - {text: "A mula está velha. Eu também, mas ninguém me troca.", reply: "Ninguém troca porque ninguém entende o serviço."}
+  - {text: "O sal agora vem em saco menor. Carrego mais vezes e menos peso, e o braço não entendeu.", reply: "O braço ainda conta os sacos."}
+  - {text: "Arrumei o eixo com arame. Sai barulho, mas sai a carroça.", reply: "Saindo, já está bom.", back: "Isso eu digo todo dia, na saída."}
+  - {text: "Gente nova anda pela estrada de olho no chão. Faz bem, que o chão daqui morde.", reply: "E o céu, alguém olha?", back: "Quem olha cai no buraco."}
+  - {text: "Comprei cenoura para a mula. Comi uma no caminho, e ela sabe.", reply: "Conta a verdade para ela.", back: "Ela contou primeiro. Em coice."}
+  - {text: "Fiquei um dia parado com a roda solta. A mula achou ótimo.", reply: "E para você?", back: "Para mim foi um dia comprido."}
+  - {text: "Meu chapéu já foi mais da mula do que meu.", reply: "Compra um para ela.", back: "Aí ela ia querer o meu."}
+  - {text: "Hoje a roda nem cantou. Fiquei olhando para ela o caminho todo, desconfiado.", reply: "Então elogia ela.", back: "Baixinho, que ela se estraga."}
+  - {text: "Comer de pé virou costume. Sentar dá sono, e sono na estrada sai caro.", reply: "E deitar?", back: "Deitar é para quem chegou."}
+  - {text: "Tem mais carroça na estrada. Agora a gente se cumprimenta pelo barulho da roda.", reply: "E a sua, o que diz?", back: "\"Sai da frente.\" Ela é tímida, mas diz."}
+  - {text: "A ferradura nova machucou a mula. Fui a pé do lado dela, por solidariedade.", reply: "E ela agradeceu?", back: "Pisou no meu pé. É do jeito dela."}
+  - {text: "Remendei a lona com o meu casaco velho. O frio ficou comigo, mas o sal ficou seco.", reply: "Põe a mula mais perto."}
+  - {text: "Ensinei a mula a parar com assobio. Agora ela para quando qualquer um assobia.", reply: "E quem assobia mais?", back: "Um passarinho. Já me atrasou meio dia."}
+  - {text: "Faz tempo que não levo carga que não seja sal. Já sonho com saco.", reply: "E o que o saco faz?", back: "Fica. É um sonho parado."}
 any:
-  - {when: {weather: chuva}, text: "Chuva entra no eixo e a roda muda de voz. Hoje ela canta rouca."}
-  - {when: {weather: sol}, text: "Sol forte seca a madeira. A roda reclama de sede."}
-  - {when: {here: estrada}, text: "No Posto a mula descansa e eu remendo. Um dia eu descanso e ela remenda."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, a mula ainda não decidiu se vai trabalhar."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. A mula já nem abaixa a orelha para você."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Tenho roda para cuidar. Fala rápido."}
-  - {when: {flag: esteve_fora}, text: "Andou por aí? Na estrada se perde um pouco de sola e um pouco de juízo."}
-  - {when: {flag: incidente_a}, text: "O olho já abre. Abre pouco, mas abre."}
-  - {when: {flag: incidente_a}, text: "Durmo de lado, por causa do olho. Do outro lado, dói a costela."}
-  - {when: {flag: operario_de_fornal}, text: "Mão de Fornal é mão de segurar ferro quente. Rédea é mais fácil."}
+  - {when: {weather: chuva}, text: "Chuva entra no eixo e a roda muda de voz. Hoje ela canta rouca.", reply: "Dá um gole de graxa."}
+  - {when: {weather: sol}, text: "Sol forte seca a madeira. A roda reclama de sede.", reply: "Molha ela um pouco.", back: "Aí incha e reclama de aperto."}
+  - {when: {here: estrada}, text: "No Posto a mula descansa e eu remendo. Um dia eu descanso e ela remenda.", reply: "E quem segura o martelo?", back: "Ela morde melhor que eu bato."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, a mula ainda não decidiu se vai trabalhar.", reply: "E você, já?", back: "Eu espero ela."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. A mula já nem abaixa a orelha para você.", reply: "Isso é confiança?", back: "É. Ou sono."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Tenho roda para cuidar. Fala rápido.", reply: "Rápido: boa roda."}
+  - {when: {flag: esteve_fora}, text: "Andou por aí? Na estrada se perde um pouco de sola e um pouco de juízo.", reply: "E o meu, voltou?", back: "O juízo? Olha na sola."}
+  - {when: {flag: incidente_a}, text: "O olho já abre. Abre pouco, mas abre.", reply: "Já dá para me ver?", back: "Dá. Um pouco borrado. Melhorou."}
+  - {when: {flag: incidente_a}, text: "Durmo de lado, por causa do olho. Do outro lado, dói a costela.", reply: "E de barriga para cima?", back: "De barriga para cima eu penso. Não quero."}
+  - {when: {flag: operario_de_fornal}, text: "Mão de Fornal é mão de segurar ferro quente. Rédea é mais fácil.", reply: "Um dia você me ensina.", back: "Se ela deixar."}

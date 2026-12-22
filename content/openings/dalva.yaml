@@ -2,62 +2,62 @@
 # De cama (B3 queimado) só valem as `only`. O nó `assembleia` (B1) ficou com keep: é notícia, sem escolhas.
 npc: dalva
 act1:
-  - "Fala andando. Eu tenho fole para puxar."
-  - "Turno da manhã é de quem chegou antes. Eu cheguei depois e vou ficar depois, pelo visto."
-  - "Dormi de dia de novo. A rua não deixa, e o galo do vizinho menos ainda."
-  - "Afiei o cinzel duas vezes. A primeira foi com raiva."
-  - "Com essa bota você não entra no forno. Brasa no chão não pede licença."
-  - "Martelei um prego torto até ficar reto. Foi a coisa mais certa do meu dia."
-  - "A Mina deixa o forno arrumado. Eu desarrumo em uma hora."
-  - "Quero o turno da manhã. Já pedi três vezes, a quarta eu peço gritando."
-  - "Queimei a sobrancelha. Cresce de novo; a paciência é que não."
-  - "O carvão de hoje é metade pedra. Alguém no carvoeiro está rindo de mim."
-  - "Sonhei com o fole. Puxei a noite inteira e acordei com o braço doendo."
-  - "Comi correndo e engoli um osso. Ele desceu, eu acho."
-  - "Me chamaram de aprendiz hoje. Faz dois anos que eu não sou."
-  - "Tem um mosquito que me segue do forno até a cama. Trabalha mais que muito homem."
-  - "Se for ferradura, a fila começa ali. Não furo fila por ninguém."
-  - "A pinça escorregou e o ferro caiu perto do meu pé. O susto foi no pé mesmo."
-  - "Calor bom para ferro, ruim para gente. Eu sou ferro até a noite."
-  - "Bebi três canecas de água e suei quatro. A conta não fecha."
-  - "Remendei o avental com couro de sapato velho. Agora ele pisa forte."
-  - "Não me pergunta as horas. Aqui dentro é sempre a mesma: quente."
-  - "Uma faísca entrou pela manga e saiu no cotovelo. Costuro quando tiver tempo, que é nunca."
+  - {text: "Fala andando. Eu tenho fole para puxar.", reply: "Puxo de um lado.", back: "Do esquerdo. E não para."}
+  - {text: "Turno da manhã é de quem chegou antes. Eu cheguei depois e vou ficar depois, pelo visto.", reply: "É só o turno que anda atrasado."}
+  - {text: "Dormi de dia de novo. A rua não deixa, e o galo do vizinho menos ainda.", reply: "Fala com o vizinho.", back: "Falei. Agora são dois galos."}
+  - {text: "Afiei o cinzel duas vezes. A primeira foi com raiva.", reply: "E a segunda?", back: "Com mais raiva. Ficou ótimo."}
+  - {text: "Com essa bota você não entra no forno. Brasa no chão não pede licença.", reply: "E com qual entra?", back: "Com a que você não tem medo de perder."}
+  - {text: "Martelei um prego torto até ficar reto. Foi a coisa mais certa do meu dia.", reply: "É mais do que eu acertei hoje."}
+  - {text: "A Mina deixa o forno arrumado. Eu desarrumo em uma hora.", reply: "E ela diz o quê?", back: "Nada. Arruma de novo. É pior."}
+  - {text: "Quero o turno da manhã. Já pedi três vezes, a quarta eu peço gritando.", reply: "Grito com você.", back: "Então do peito. Assim ninguém ouve."}
+  - {text: "Queimei a sobrancelha. Cresce de novo; a paciência é que não.", reply: "Dá um ar de surpresa.", back: "Surpresa eu tenho. Todo dia de paga."}
+  - {text: "O carvão de hoje é metade pedra. Alguém no carvoeiro está rindo de mim.", reply: "A pedra também quer trabalhar."}
+  - {text: "Sonhei com o fole. Puxei a noite inteira e acordei com o braço doendo.", reply: "E aquecia?", back: "Aquecia. Sem carvão! Era o sonho."}
+  - {text: "Comi correndo e engoli um osso. Ele desceu, eu acho.", reply: "Bebe água em cima.", back: "Bebi. Ele aprendeu a nadar."}
+  - {text: "Me chamaram de aprendiz hoje. Faz dois anos que eu não sou.", reply: "E você disse o quê?", back: "Nada. Entortei a ferradura dele."}
+  - {text: "Tem um mosquito que me segue do forno até a cama. Trabalha mais que muito homem.", reply: "Põe ele no fole."}
+  - {text: "Se for ferradura, a fila começa ali. Não furo fila por ninguém.", reply: "Eu espero lá.", back: "Bom. O último foi reclamar com o poço."}
+  - {text: "A pinça escorregou e o ferro caiu perto do meu pé. O susto foi no pé mesmo.", reply: "E o pé disse alguma coisa?", back: "O que eu não posso repetir."}
+  - {text: "Calor bom para ferro, ruim para gente. Eu sou ferro até a noite.", reply: "E de noite?", back: "De noite eu sou sono."}
+  - {text: "Bebi três canecas de água e suei quatro. A conta não fecha.", reply: "O que falta está no avental."}
+  - {text: "Remendei o avental com couro de sapato velho. Agora ele pisa forte.", reply: "É um avental que chuta."}
+  - {text: "Não me pergunta as horas. Aqui dentro é sempre a mesma: quente.", reply: "E lá fora é tarde.", back: "Está vendo? Agora você me deu a hora."}
+  - {text: "Uma faísca entrou pela manga e saiu no cotovelo. Costuro quando tiver tempo, que é nunca.", reply: "Quer que eu procure uma agulha?", back: "Procura um dia livre. Agulha eu tenho."}
 act2:
-  - "Mais gente pedindo serviço, menos gente pagando. O fole não sabe a diferença."
-  - "O turno da manhã ficou com um rapaz novo. Novo! E eu ainda na tarde."
-  - "Pagaram em carvão outra vez. Vou fazer sopa de carvão."
-  - "Cinco carroças no portão antes do almoço. Todas querem ferradura para ontem."
-  - "Pouco sal no Cadinho. A comida está com gosto de obrigação."
-  - "Dormi quatro horas e trabalhei oito. Se eu faço a conta fico com raiva, então não faço."
-  - "Um carroceiro quis pagar com promessa. Aceitei a promessa e fiquei com a roda dele."
-  - "Meu martelo novo é bom. Pesa como o velho, mas reclama menos."
-  - "O pátio está tão cheio que eu passo de lado. Sou larga de ombro, não de paciência."
-  - "Aprendi a dormir sentada no banco do forno. Não conta para a mestra."
-  - "Fiz sessenta cravos no turno. Amanhã a mesma conta."
-  - "A estrada traz gente com fome e ferro quebrado. O ferro eu conserto."
-  - "Bota nova custa um turno inteiro. Remendei a velha pela quarta vez."
-  - "Tem criança nova no pátio querendo olhar o fogo. Deixo olhar de longe."
-  - "Já não pergunto quando chega a moeda. Pergunto quando chega a sopa."
-  - "A fila do poço dobrou. Agora eu busco água de madrugada, antes do sono."
-  - "Hoje acordei antes do galo. O galo que lute."
-  - "Um homem perguntou se eu era a ferreira. Disse que era o fole, e ele acreditou."
-  - "Ficou tudo mais caro, menos o meu turno. Esse continua barato."
-  - "Quebrei o cabo da tenaz. Amarrei com arame; dura até quebrar de novo."
+  - {text: "Mais gente pedindo serviço, menos gente pagando. O fole não sabe a diferença.", reply: "E o braço, sabe?", back: "O braço sabe até dormindo."}
+  - {text: "O turno da manhã ficou com um rapaz novo. Novo! E eu ainda na tarde.", reply: "Quem deu a ele?", back: "O tio dele. O tio não tem nome quando eu falo."}
+  - {text: "Pagaram em carvão outra vez. Vou fazer sopa de carvão.", reply: "Põe sal.", back: "Sal está mais caro que a sopa."}
+  - {text: "Cinco carroças no portão antes do almoço. Todas querem ferradura para ontem.", reply: "E quantas saíram?", back: "Três. Duas voltaram para agradecer. Uma, para xingar."}
+  - {text: "Pouco sal no Cadinho. A comida está com gosto de obrigação.", reply: "E quem obriga?", back: "A barriga."}
+  - {text: "Dormi quatro horas e trabalhei oito. Se eu faço a conta fico com raiva, então não faço.", reply: "Então deixa que eu faço. Dá...", back: "Não termina."}
+  - {text: "Um carroceiro quis pagar com promessa. Aceitei a promessa e fiquei com a roda dele.", reply: "E o carroceiro?", back: "Prometeu voltar rodando."}
+  - {text: "Meu martelo novo é bom. Pesa como o velho, mas reclama menos.", reply: "Reclamar também é peso."}
+  - {text: "O pátio está tão cheio que eu passo de lado. Sou larga de ombro, não de paciência.", reply: "Eu saio da frente.", back: "Não era para você. Mas sai."}
+  - {text: "Aprendi a dormir sentada no banco do forno. Não conta para a mestra.", reply: "Que banco? Não vi banco.", back: "Boa memória ruim. Gostei."}
+  - {text: "Fiz sessenta cravos no turno. Amanhã a mesma conta.", reply: "E alguém agradece por cravo?", back: "O sessenta e um, quando falta."}
+  - {text: "A estrada traz gente com fome e ferro quebrado. O ferro eu conserto.", reply: "E a fome?", back: "A fome vai lá na Ilda."}
+  - {text: "Bota nova custa um turno inteiro. Remendei a velha pela quarta vez.", reply: "E ainda é bota?", back: "É uma lembrança com sola."}
+  - {text: "Tem criança nova no pátio querendo olhar o fogo. Deixo olhar de longe.", reply: "Alguém também te deixou olhar.", back: "De perto. Olha a sobrancelha."}
+  - {text: "Já não pergunto quando chega a moeda. Pergunto quando chega a sopa.", reply: "É mais fácil de acertar a hora."}
+  - {text: "A fila do poço dobrou. Agora eu busco água de madrugada, antes do sono.", reply: "Eu te levo um balde.", back: "Leva cheio. Vazio eu sei levar."}
+  - {text: "Hoje acordei antes do galo. O galo que lute.", reply: "Ele deve ter ouvido o fole."}
+  - {text: "Um homem perguntou se eu era a ferreira. Disse que era o fole, e ele acreditou.", reply: "E ele pediu o quê?", back: "Que eu soprasse. Soprei."}
+  - {text: "Ficou tudo mais caro, menos o meu turno. Esse continua barato.", reply: "Um dia ele sobe.", back: "Diz isso à mestra. Diz alto."}
+  - {text: "Quebrei o cabo da tenaz. Amarrei com arame; dura até quebrar de novo.", reply: "Arame é o amigo de quem não tem tempo."}
 any:
   # ---- B3: de cama no prático; enquanto durar, só estas
-  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Já disse que estou bem. Digo de novo, para ver se o braço acredita."}
-  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Dias olhando teto. O teto do prático tem onze manchas."}
-  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Se alguém mexer no meu martelo enquanto eu estou aqui, eu fico sabendo."}
-  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "O cheiro de unguento não sai. Prefiro o de carvão."}
+  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Já disse que estou bem. Digo de novo, para ver se o braço acredita.", reply: "E ele acreditou?", back: "Pediu para eu dizer mais uma vez."}
+  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Dias olhando teto. O teto do prático tem onze manchas.", reply: "São doze. Tem uma na quina.", back: "Droga. Agora não vou dormir."}
+  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "Se alguém mexer no meu martelo enquanto eu estou aqui, eu fico sabendo.", reply: "Fico de guarda no martelo.", back: "Fica. Se a Mina mexer, deixa. Só ela."}
+  - {when: {arc: {id: b3_sal, stage: queimado}}, only: true, text: "O cheiro de unguento não sai. Prefiro o de carvão.", reply: "Eu trago um pedaço de carvão.", back: "Um pequeno. Põe embaixo do travesseiro."}
   # ---- o momento
-  - {when: {weather: chuva}, text: "Chuva aqui dentro vira chiado. A brasa odeia, eu gosto."}
-  - {when: {weather: sol}, text: "Sol lá fora e eu no forno. Alguém vai aproveitar esse sol, e não sou eu."}
-  - {when: {time: {hourFrom: 9, hourTo: 13}}, text: "É a minha folga. Se for trabalho, volta à tarde."}
-  - {when: {time: {hourFrom: 21, hourTo: 23}}, text: "Agora eu como. Depois eu durmo. Entre as duas não cabe conversa comprida."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você puxa o fole direito. Isso eu respeito."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Rápido. Mais rápido que isso."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Não dormi. Se eu errar a batida, sai de lado."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com olho de segundo turno. Conheço."}
-  - {when: {flag: esteve_fora}, text: "Estrada boa? Não conta, que eu fico com inveja."}
-  - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá deixam escolher o turno, ou também é sorteio de azar?"}
+  - {when: {weather: chuva}, text: "Chuva aqui dentro vira chiado. A brasa odeia, eu gosto.", reply: "É a brasa xingando.", back: "Eu respondo. A gente se dá bem."}
+  - {when: {weather: sol}, text: "Sol lá fora e eu no forno. Alguém vai aproveitar esse sol, e não sou eu.", reply: "Conto depois como estava.", back: "Mente um pouco. Diz que estava feio."}
+  - {when: {time: {hourFrom: 9, hourTo: 13}}, text: "É a minha folga. Se for trabalho, volta à tarde.", reply: "Não é nada. Boa folga."}
+  - {when: {time: {hourFrom: 21, hourTo: 23}}, text: "Agora eu como. Depois eu durmo. Entre as duas não cabe conversa comprida.", reply: "Cabe um bom apetite?", back: "Cabe. Fecha a boca e some."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você puxa o fole direito. Isso eu respeito.", reply: "E você, isso eu vi.", back: "Viu o quê? ...Tá. Bom."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Rápido. Mais rápido que isso.", reply: "Boa tarde.", back: "Quase."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Não dormi. Se eu errar a batida, sai de lado.", reply: "Fico atrás de você.", back: "Aí é que sai mesmo. Fica do lado."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com olho de segundo turno. Conheço.", reply: "E tem cura?", back: "Terceiro turno."}
+  - {when: {flag: esteve_fora}, text: "Estrada boa? Não conta, que eu fico com inveja.", reply: "Então digo que foi horrível.", back: "Obrigada. Mentiroso."}
+  - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá deixam escolher o turno, ou também é sorteio de azar?", reply: "É sorteio. Eles só não dizem.", back: "Então é igual. Só muda o apito."}

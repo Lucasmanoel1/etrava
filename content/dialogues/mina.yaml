@@ -11,15 +11,18 @@ nodes:
     text: "Se for falar, fala olhando o fogo. Eu olho o fogo."
     choices:
       - text: "Como se pesa um turno?"
+        alts: ["E a balança do turno?", "Como vocês contam a paga?"]
         when: {not: {flag: mina_falou_oficio}}
         goto: oficio
       - text: "O cão do Nonô gosta de você."
         when: {flag: caolho_festa}
         goto: cao
       - text: "Era do Tavo, este forno?"
+        alts: ["Este era o forno do Tavo?", "O Tavo trabalhava aqui?"]
         when: {not: {flag: mina_falou_tavo}}
         goto: tavo
       - text: "Você é daqui mesmo?"
+        alts: ["Nasceu aqui?", "Sempre viveu nos fornos?"]
         goto: corta
       - text: "Preciso comparar umas coisas com você. Sobre a carroça."
         when:

@@ -8,11 +8,14 @@ nodes:
     text: "Agulha, pavio, semente e uma coisa que você ainda não sabe que quer. Começa por qual?"
     choices:
       - text: "Deixa ver o saco."
+        alts: ["O que tem no saco hoje?", "Abre esse saco."]
         effects: [{startTrade: miudezas}]
       - text: "Qual é a coisa que eu não sei?"
+        alts: ["O que é que não me contou?", "E o que eu devia saber?"]
         when: {not: {knowsPractice: nao_queimar}}
         goto: o_no
       - text: "Mostra de novo aquilo do fogo."
+        alts: ["Faz aquilo do fogo outra vez.", "E o truque do fogo?"]
         when: {knowsPractice: nao_queimar}
         goto: de_novo
       - text: "Quem mais comprou um nó desses?"

@@ -9,7 +9,9 @@ nodes:
   balcao:
     text: "Cerveja é uma ficha. Silêncio é de graça."
     choices:
+      - {text: "O que tem para comer?", alts: ["Tem coisa quente?", "Que prato saiu hoje?"], effects: [{startTrade: bar_ruhl}]}
       - text: "Uma cerveja."
+        alts: ["Me serve uma.", "A de sempre."]
         when: {has: {money: 1}}
         effects: [{take: {money: 1}}]
         goto: cerveja
@@ -35,6 +37,7 @@ nodes:
         when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
         goto: ponte
       - text: "Alguma conversa de fora?"
+        alts: ["O que contam os viajantes?", "Ouviu algo de fora do Fundo?"]
         when: {any: [{knows: {who: fn_ruhl, fact: f7_nalia_moinho}}, {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}]}
         goto: moinho_de_fora
       - {text: "Só olhando."}

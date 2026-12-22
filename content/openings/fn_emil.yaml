@@ -3,61 +3,61 @@
 # no meio do Cap. I); o irmão só aparece nas falas presas aos estágios do c2_irmao.
 npc: fn_emil
 act1:
-  - "Saco de sal, saco de sal, caixa de prego. Hoje é dia de sal."
-  - "Carreguei quarenta caixas antes do almoço. Quarenta! Contei alto para não perder."
-  - "Comi três pães. Três. O estômago pediu quatro, mas eu sou educado."
-  - "Ombro bom é ombro usado. O meu está muito bom."
-  - "Quebrei uma caixa de ovos hoje. Uma. Ainda estou andando de cabeça baixa."
-  - "Eu falo alto porque o mercado fala alto. Fora daqui eu tento, mas não dá."
-  - "O dono da banca me paga por viagem. Eu ando depressa, e ele paga devagar."
-  - "Bati a cabeça na viga da escada. De novo! A viga continua lá, e eu continuo aqui."
-  - "Gosto de carga pesada. Carga leve cai e quebra, carga pesada fica quieta."
-  - "Me chamaram de boi hoje. Boi não ganha por viagem, eu ganho."
-  - "Banho de balde no pátio. Água fria, água fria, e eu ainda cantei."
-  - "Tem um menino que corre do meu lado quando eu carrego. Diz que vai ser grande. Vai, se comer."
-  - "Sobrou peixe na banca e me deram. Peixe! Comi até as espinhas."
-  - "Minha mão não fecha direito de manhã. Depois da décima caixa, fecha."
-  - "Tropecei na mesma pedra três dias seguidos. Amanhã eu levo ela embora."
-  - "Uma velha me pediu para levar a compra até o Alto, e eu levei. Me pagou com bala, como se eu fosse criança."
-  - "Durmo de barriga para cima. De lado eu não caibo."
-  - "Hoje ninguém gritou comigo. Eu é que gritei com todo mundo, de alegria."
-  - "Cadeira de bar quebra quando eu sento. Já paguei duas. Agora sento no caixote."
-  - "Carvão de manhã, e fico preto até a noite. Eu lavo, lavo, e a toalha fica preta no meu lugar."
-  - "Me pediram para empurrar uma carroça atolada. Empurrei. Atolou de novo, um pouco mais adiante."
-  - "Não gosto de dia de pouca carga. Parado eu penso, e pensar cansa mais."
+  - {text: "Saco de sal, saco de sal, caixa de prego. Hoje é dia de sal.", reply: "E amanhã?", back: "Amanhã é dia de descobrir."}
+  - {text: "Carreguei quarenta caixas antes do almoço. Quarenta! Contei alto para não perder.", reply: "Eu ouvi lá da escada. Trinta e nove!", back: "QUARENTA!"}
+  - {text: "Comi três pães. Três. O estômago pediu quatro, mas eu sou educado.", reply: "Dá o quarto para o estômago. Ele pediu com jeito."}
+  - {text: "Ombro bom é ombro usado. O meu está muito bom.", reply: "O meu está péssimo, então."}
+  - {text: "Quebrei uma caixa de ovos hoje. Uma. Ainda estou andando de cabeça baixa.", reply: "Uma em quantas?", back: "Em mil! Mas a uma dói."}
+  - {text: "Eu falo alto porque o mercado fala alto. Fora daqui eu tento, mas não dá.", reply: "Eu entendo. De longe também."}
+  - {text: "O dono da banca me paga por viagem. Eu ando depressa, e ele paga devagar.", reply: "Anda devagar até ele correr.", back: "Aí eu morro parado."}
+  - {text: "Bati a cabeça na viga da escada. De novo! A viga continua lá, e eu continuo aqui.", reply: "Vou pintar ela de branco para você.", back: "Pinta! Não. Vou bater olhando."}
+  - {text: "Gosto de carga pesada. Carga leve cai e quebra, carga pesada fica quieta.", reply: "Vou lembrar disso quando for carregar."}
+  - {text: "Me chamaram de boi hoje. Boi não ganha por viagem, eu ganho.", reply: "E boi não reclama, você sim."}
+  - {text: "Banho de balde no pátio. Água fria, água fria, e eu ainda cantei.", reply: "Então era você. Achei que era o cano."}
+  - {text: "Tem um menino que corre do meu lado quando eu carrego. Diz que vai ser grande. Vai, se comer.", reply: "Já está maior que eu."}
+  - {text: "Sobrou peixe na banca e me deram. Peixe! Comi até as espinhas.", reply: "As espinhas também eram de graça."}
+  - {text: "Minha mão não fecha direito de manhã. Depois da décima caixa, fecha.", reply: "A minha fecha e não abre."}
+  - {text: "Tropecei na mesma pedra três dias seguidos. Amanhã eu levo ela embora.", reply: "Leva para perto do Hask.", back: "Boa! Perto da bota dele!"}
+  - {text: "Uma velha me pediu para levar a compra até o Alto, e eu levei. Me pagou com bala, como se eu fosse criança.", reply: "E que bala era?", back: "De mel. Comi antes do segundo degrau."}
+  - {text: "Durmo de barriga para cima. De lado eu não caibo.", reply: "Dorme no corredor. Atravessado."}
+  - {text: "Hoje ninguém gritou comigo. Eu é que gritei com todo mundo, de alegria.", reply: "Deu para ouvir a alegria."}
+  - {text: "Cadeira de bar quebra quando eu sento. Já paguei duas. Agora sento no caixote.", reply: "O caixote também tem limite.", back: "Esse é de ferro. Conferi."}
+  - {text: "Carvão de manhã, e fico preto até a noite. Eu lavo, lavo, e a toalha fica preta no meu lugar.", reply: "A toalha trabalhou mais que você."}
+  - {text: "Me pediram para empurrar uma carroça atolada. Empurrei. Atolou de novo, um pouco mais adiante.", reply: "Então o buraco andou.", back: "Foi o que eu disse! Ninguém acreditou."}
+  - {text: "Não gosto de dia de pouca carga. Parado eu penso, e pensar cansa mais.", reply: "Então toma, segura isto aqui.", back: "Leve demais. Já pensei."}
 act2:
-  - "A carga diminuiu e o preço da viagem também. O peso não diminuiu nada."
-  - "Agora carrego duas caixas de uma vez. Ganho igual e chego antes, que é a única vantagem."
-  - "Pão está caro. Caro! Como dois em vez de três, e o terceiro fica me olhando da banca."
-  - "O dono da banca me deve três dias. Três. Eu lembro, ele finge que não."
-  - "As costas reclamam de manhã. Eu digo anda, e elas andam."
-  - "Cozinho para um agora. Sobra sempre, e eu como a sobra no outro dia, fria."
-  - "Tem carregador novo no mercado, magrinho. Leva metade e cobra metade. Justo."
-  - "Comprei bota usada. Aperta no dedão. O dedão vai aprender."
-  - "Ninguém me dá mais peixe de sobra. Agora vendem a sobra."
-  - "Carreguei ferro o dia inteiro. Ferro, ferro, ferro, e nenhum era meu."
-  - "Durmo cedo para não gastar vela. Acordo cedo porque durmo cedo."
-  - "O mercado está mais quieto. Eu falo pelos dois lados da rua."
-  - "Pedi aumento. O dono riu, e eu ri junto, que é melhor que nada."
-  - "Hoje carreguei um caixão até o Alto. Pesava menos que carvão e cansou mais."
-  - "Meu ombro esquerdo estalou. Estalou alto! Agora estala todo dia, para avisar que está vivo."
-  - "A cadeira do bar continua quebrada, e eu continuo no caixote. Combina comigo."
-  - "Carreguei batata a manhã toda. Agora tudo que eu olho parece batata, até você."
-  - "Gastei a sola da bota na escada do Meio. Subo, desço, subo, e a escada não gasta."
-  - "Faz uma semana que não vou ao bar. O Ruhl perguntou se eu morri. Disse que não, só fiquei pobre."
-  - "A caixa de prego rasgou no caminho. Catei um por um, todos. Todos!"
-  - "Eu não trabalho por apito. Mas acordo com ele igual, todo dia."
-  - "Fiz a barba com faca de cozinha. Saiu sangue e saiu barba. Empatou."
+  - {text: "A carga diminuiu e o preço da viagem também. O peso não diminuiu nada.", reply: "Peso não lê tabela."}
+  - {text: "Agora carrego duas caixas de uma vez. Ganho igual e chego antes, que é a única vantagem.", reply: "E as costas, chegam junto?"}
+  - {text: "Pão está caro. Caro! Como dois em vez de três, e o terceiro fica me olhando da banca.", reply: "Come olhando para ele. Engana.", back: "Engana o olho. A barriga sabe."}
+  - {text: "O dono da banca me deve três dias. Três. Eu lembro, ele finge que não.", reply: "Conta alto perto dos fregueses dele.", back: "Rá! Amanhã. Amanhã eu conto."}
+  - {text: "As costas reclamam de manhã. Eu digo anda, e elas andam.", reply: "Obedientes, as suas."}
+  - {text: "Cozinho para um agora. Sobra sempre, e eu como a sobra no outro dia, fria.", reply: "Sopa fria também é companhia."}
+  - {text: "Tem carregador novo no mercado, magrinho. Leva metade e cobra metade. Justo.", reply: "Você está ensinando o que é peso?", back: "Estou ensinando a dobrar o joelho."}
+  - {text: "Comprei bota usada. Aperta no dedão. O dedão vai aprender.", reply: "O dedão sempre aprende primeiro."}
+  - {text: "Ninguém me dá mais peixe de sobra. Agora vendem a sobra.", reply: "Vendem até o cheiro."}
+  - {text: "Carreguei ferro o dia inteiro. Ferro, ferro, ferro, e nenhum era meu.", reply: "Um dia você leva um prego de lembrança.", back: "Nunca. Nem prego."}
+  - {text: "Durmo cedo para não gastar vela. Acordo cedo porque durmo cedo.", reply: "A vela é que descansa."}
+  - {text: "O mercado está mais quieto. Eu falo pelos dois lados da rua.", reply: "E quem responde?", back: "Eu. Também falo alto do outro lado."}
+  - {text: "Pedi aumento. O dono riu, e eu ri junto, que é melhor que nada.", reply: "Pede de novo amanhã. Ele se diverte."}
+  - {text: "Hoje carreguei um caixão até o Alto. Pesava menos que carvão e cansou mais.", reply: "Quem era?", back: "Ninguém me disse. Eu perguntei."}
+  - {text: "Meu ombro esquerdo estalou. Estalou alto! Agora estala todo dia, para avisar que está vivo.", reply: "Eu ouvi daqui. Achei que era a escada."}
+  - {text: "A cadeira do bar continua quebrada, e eu continuo no caixote. Combina comigo.", reply: "A cadeira ficou com medo."}
+  - {text: "Carreguei batata a manhã toda. Agora tudo que eu olho parece batata, até você.", reply: "Cozida ou crua?", back: "Você? Crua. Desculpa."}
+  - {text: "Gastei a sola da bota na escada do Meio. Subo, desço, subo, e a escada não gasta.", reply: "Um dia a escada pede desculpa."}
+  - {text: "Faz uma semana que não vou ao bar. O Ruhl perguntou se eu morri. Disse que não, só fiquei pobre.", reply: "Eu pago uma. Pobre com pobre.", back: "Uma! Só uma. Depois eu pago outra."}
+  - {text: "A caixa de prego rasgou no caminho. Catei um por um, todos. Todos!", reply: "Nenhum ficou para trás?", back: "Um torto. Desentortei."}
+  - {text: "Eu não trabalho por apito. Mas acordo com ele igual, todo dia.", reply: "O apito mora em todo mundo."}
+  - {text: "Fiz a barba com faca de cozinha. Saiu sangue e saiu barba. Empatou.", reply: "Da próxima, afia antes.", back: "Afiei! Foi por isso."}
 any:
-  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "Guardei pão para o Jonas. Ele come de noite, frio, e diz que prefere assim. Mentira."}
-  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "O Jonas dorme até as dez. Dez! A essa hora eu já carreguei meio mercado."}
-  - {when: {arc: {id: c2_irmao, stage: assinou}}, text: "O Jonas anda calado no jantar. Calado ele é pior que falando."}
-  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Ainda não aconteceu nada. Eu espero carregando, que parado eu estouro."}
-  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Cada vez que passa alguém de pasta no mercado, eu paro a caixa no ar."}
-  - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, text: "Caixa, saco, caixa. Não pergunto mais nada a ninguém, só o peso."}
-  - {when: {flag: carta_de_jonas_chegou}, text: "Estou comendo direito. Três vezes por dia. Quem mandou pode vir conferir."}
-  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo é quando o mercado é meu. Depois chegam os outros e eu divido."}
-  - {when: {weather: chuva_fina}, text: "Com chuva a carga escorrega e eu escorrego atrás. Nunca soltei uma caixa. Nunca!"}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é gente boa. Eu digo alto, para o mercado ouvir."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou carregando. Se for coisa sua, fala de longe."}
-  - {when: {flag: operario_de_fornal}, text: "Você é do cortiço, já te vi no corredor. Eu sou o que bate a cabeça na viga."}
+  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "Guardei pão para o Jonas. Ele come de noite, frio, e diz que prefere assim. Mentira.", reply: "Ele me disse que come.", back: "Disse? Viu o prato? Então."}
+  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "O Jonas dorme até as dez. Dez! A essa hora eu já carreguei meio mercado.", reply: "Deixa ele. Alguém tem que descansar por vocês dois."}
+  - {when: {arc: {id: c2_irmao, stage: assinou}}, text: "O Jonas anda calado no jantar. Calado ele é pior que falando.", reply: "Pergunta baixo. Baixo mesmo.", back: "Eu? Baixo? Vou tentar."}
+  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Ainda não aconteceu nada. Eu espero carregando, que parado eu estouro.", reply: "Se precisar de outro braço, me chama."}
+  - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Cada vez que passa alguém de pasta no mercado, eu paro a caixa no ar.", reply: "Eu fico de olho junto."}
+  - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, text: "Caixa, saco, caixa. Não pergunto mais nada a ninguém, só o peso.", reply: "O peso pelo menos responde."}
+  - {when: {flag: carta_de_jonas_chegou}, text: "Estou comendo direito. Três vezes por dia. Quem mandou pode vir conferir.", reply: "Eu confiro. Tem migalha no colete.", back: "Rá! Viu? Prova!"}
+  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo é quando o mercado é meu. Depois chegam os outros e eu divido.", reply: "Me empresta um pedaço?", back: "Pega aquele canto. Só até as sete."}
+  - {when: {weather: chuva_fina}, text: "Com chuva a carga escorrega e eu escorrego atrás. Nunca soltei uma caixa. Nunca!", reply: "Um dia deixa cair uma, só para descansar.", back: "NUNCA!"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é gente boa. Eu digo alto, para o mercado ouvir.", reply: "O mercado inteiro ouviu. O canal também."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou carregando. Se for coisa sua, fala de longe.", reply: "Falo de longe: bom serviço!"}
+  - {when: {flag: operario_de_fornal}, text: "Você é do cortiço, já te vi no corredor. Eu sou o que bate a cabeça na viga.", reply: "Eu sou o que ouve a viga."}

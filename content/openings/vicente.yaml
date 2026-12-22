@@ -2,59 +2,59 @@
 # Não diz se Torek é bom nem onde ele está. Depois do portão invadido e do portão com dono, falas `only`.
 npc: vicente
 act1:
-  - "Vara no lugar, livro seco, portão varrido. Hoje é um dia bonito."
-  - "O Garran disse que eu conto bem. Não disse para mim, mas eu ouvi."
-  - "Engraxei a fivela. Ninguém repara, mas o portão repara."
-  - "Gosto de regra. Regra não muda de humor no meio da tarde."
-  - "Passou uma carroça torta e eu mandei endireitar a carga. Agradeceram, depois de xingar."
-  - "Um dia eu tenho balcão próprio. Já sei até onde ponho o tinteiro."
-  - "Fico de pé o dia todo. Sentado, a gente perde o portão de vista."
-  - "O Rui conta sentado. Cada um serve do jeito que pode."
-  - "Quem entra limpando o pé, eu cumprimento duas vezes."
-  - "Aprendi a ler número antes de ler nome. Nome muda, número não."
-  - "Hoje foi sem confusão. Dia sem confusão é dia bem trabalhado."
-  - "Ganhei um elogio e uma bolha no pé. Fiquei com os dois."
-  - "Tenho a melhor vista de Brasa-Velha. É o portão, mas é a melhor."
-  - "Corrigi a fila duas vezes antes do almoço. Fila boa é fila reta."
-  - "O Garran tem a letra mais bonita que eu já vi. Treino a minha à noite."
-  - "Alguém deixou uma cesta no portão. Guardei e anotei; o dono que venha buscar, com nome e tudo."
-  - "Na mesa do Cadinho eu sento de frente para a porta. Costume de portão."
-  - "Não sou de bater papo no serviço. Mas portão vazio é quase folga."
-  - "Um carroceiro me ofereceu fumo. No serviço, não; quando acabou o serviço, ele já tinha ido."
-  - "Lustrei a vara. Ela não precisa, mas eu gosto de ver brilhar."
-  - "Quem passa torto não precisa ter medo de mim. É só endireitar."
+  - {text: "Vara no lugar, livro seco, portão varrido. Hoje é um dia bonito.", reply: "Está tudo no lugar, sim.", back: "Está. Obrigado por reparar."}
+  - {text: "O Garran disse que eu conto bem. Não disse para mim, mas eu ouvi.", reply: "E contou bem mesmo?", back: "Conferi três vezes. Contei."}
+  - {text: "Engraxei a fivela. Ninguém repara, mas o portão repara.", reply: "Eu reparei.", back: "Reparou? Está boa, não está?"}
+  - {text: "Gosto de regra. Regra não muda de humor no meio da tarde.", reply: "E quando a regra está torta?", back: "Aí se escreve outra. Não se entorta o portão."}
+  - {text: "Passou uma carroça torta e eu mandei endireitar a carga. Agradeceram, depois de xingar.", reply: "Em que ordem se xinga, na regra?", back: "Depois da fila. Sempre depois da fila."}
+  - {text: "Um dia eu tenho balcão próprio. Já sei até onde ponho o tinteiro.", reply: "E onde vai o tinteiro?", back: "À direita. Longe do cotovelo."}
+  - {text: "Fico de pé o dia todo. Sentado, a gente perde o portão de vista.", reply: "E de noite?", back: "De noite ele está fechado. Sento meio."}
+  - {text: "O Rui conta sentado. Cada um serve do jeito que pode.", reply: "Ele conta certo, sentado.", back: "Conta. Isso eu nunca neguei."}
+  - {text: "Quem entra limpando o pé, eu cumprimento duas vezes.", reply: "Limpei. Os dois.", back: "Boa tarde. Boa tarde."}
+  - {text: "Aprendi a ler número antes de ler nome. Nome muda, número não.", reply: "E o meu, você leu?", back: "Primeiro o número. Depois o nome. Os dois bem."}
+  - {text: "Hoje foi sem confusão. Dia sem confusão é dia bem trabalhado.", reply: "E o que você faz com ela no fim?", back: "Durmo reto."}
+  - {text: "Ganhei um elogio e uma bolha no pé. Fiquei com os dois.", reply: "Qual dura mais?", back: "A bolha. Mas o elogio não estoura."}
+  - {text: "Tenho a melhor vista de Brasa-Velha. É o portão, mas é a melhor.", reply: "E o que se vê?", back: "Quem vem. É quase tudo o que há."}
+  - {text: "Corrigi a fila duas vezes antes do almoço. Fila boa é fila reta.", reply: "E eu, estou reto?", back: "Meio palmo. Agora sim."}
+  - {text: "O Garran tem a letra mais bonita que eu já vi. Treino a minha à noite.", reply: "Escreve uma linha para eu ver.", back: "Ainda não. A perna do g está frouxa."}
+  - {text: "Alguém deixou uma cesta no portão. Guardei e anotei; o dono que venha buscar, com nome e tudo.", reply: "O que tinha dentro?", back: "Não olhei. Pesei. É o que me cabe."}
+  - {text: "Na mesa do Cadinho eu sento de frente para a porta. Costume de portão.", reply: "E quem senta de costas?", back: "O Rui. Confia mais em mim do que eu."}
+  - {text: "Não sou de bater papo no serviço. Mas portão vazio é quase folga.", reply: "Então é quase conversa.", back: "Quase. Fala daí, que daí eu vejo a estrada."}
+  - {text: "Um carroceiro me ofereceu fumo. No serviço, não; quando acabou o serviço, ele já tinha ido.", reply: "E você fumava?", back: "Não. Mas foi gentil. Anotei a gentileza."}
+  - {text: "Lustrei a vara. Ela não precisa, mas eu gosto de ver brilhar.", reply: "Dá para se ver nela.", back: "Dá. Um pouco comprido."}
+  - {text: "Quem passa torto não precisa ter medo de mim. É só endireitar.", reply: "E quem não consegue endireitar?", back: "...Esse passa devagar. Eu espero."}
 act2:
-  - "Mais gente na estrada, mais gente na fila. Bom sinal, para quem gosta de fila."
-  - "O Garran me deixou anotar uma tarde inteira. Ainda estou com a mão tremendo, de orgulho."
-  - "Briguei com a fome hoje. Ganhou a fome, mas só depois do turno."
-  - "Treinei a cara séria no espelho do Cadinho. Ficou séria demais, assustei a Ilda."
-  - "Tem quem passe resmungando. Resmungo não está proibido, então eu deixo."
-  - "Dormi pouco e bem. Gente com serviço dorme bem."
-  - "Meu cinto ganhou um furo novo. Para dentro."
-  - "Hoje um menino me imitou, de vara e tudo. Fiz que não vi, mas fiquei contente."
-  - "Comprei botina nova com o mês inteiro. O pé agradece, e a bolsa não fala mais comigo."
-  - "O portão tem mais movimento do que olho para olhar. Olho dobrado."
-  - "O Rui anda cansado. Digo para ele comer mais, e ele me olha como se eu falasse outra língua."
-  - "Fiz a ronda duas vezes porque a primeira foi boa demais. Desconfiei."
-  - "Gente nova chega sem saber onde pisa. Eu ensino de graça, que é o melhor preço."
-  - "A vara rachou na ponta. Amarrei com couro; agora ela tem história."
-  - "O sal da sopa sumiu. Disciplina é comer igual."
-  - "Do portão a gente vê a cidade mudar de cara. Hoje ela está de cara amarrada."
-  - "Fiz a conta de quantos anos até ter balcão próprio. Deu poucos, se ninguém atrapalhar."
-  - "Bebo uma caneca só, de noite. Duas atrapalham a manhã."
-  - "Hoje empurraram a fila e eu segurei. Segurar fila é arte."
-  - "Um forasteiro perguntou se eu mando no portão. Ainda não, respondi, e gostei do ainda."
-  - "Guardo os papéis dobrados em quatro, sempre do mesmo lado. Papel bem dobrado não perde a vez."
+  - {text: "Mais gente na estrada, mais gente na fila. Bom sinal, para quem gosta de fila.", reply: "E para quem está nela?", back: "Para esses eu tento que ande."}
+  - {text: "O Garran me deixou anotar uma tarde inteira. Ainda estou com a mão tremendo, de orgulho.", reply: "E ele disse o quê?", back: "\"Legível.\" Vou guardar essa."}
+  - {text: "Briguei com a fome hoje. Ganhou a fome, mas só depois do turno.", reply: "Come antes, da próxima.", back: "Antes tem fila."}
+  - {text: "Treinei a cara séria no espelho do Cadinho. Ficou séria demais, assustei a Ilda.", reply: "Faz para mim.", back: "Assim. ...Por que você riu?"}
+  - {text: "Tem quem passe resmungando. Resmungo não está proibido, então eu deixo.", reply: "É a música do portão.", back: "Se ficar na fila, pode cantar."}
+  - {text: "Dormi pouco e bem. Gente com serviço dorme bem.", reply: "Pouco e reto.", back: "Isso. Você entende."}
+  - {text: "Meu cinto ganhou um furo novo. Para dentro.", reply: "Pede sopa grossa à Ilda.", back: "Peço. Ela diz que é a mesma. Eu acredito."}
+  - {text: "Hoje um menino me imitou, de vara e tudo. Fiz que não vi, mas fiquei contente.", reply: "E ele fazia direito?", back: "A vara na mão errada. Um dia eu corrijo."}
+  - {text: "Comprei botina nova com o mês inteiro. O pé agradece, e a bolsa não fala mais comigo.", reply: "Deram um aperto bom?", back: "Um pouco. É aperto de coisa nova."}
+  - {text: "O portão tem mais movimento do que olho para olhar. Olho dobrado.", reply: "Pede outro par de olhos.", back: "Pedi. Mandaram um tinteiro."}
+  - {text: "O Rui anda cansado. Digo para ele comer mais, e ele me olha como se eu falasse outra língua.", reply: "Talvez ele fale de casa.", back: "Fala. Eu devia perguntar mais."}
+  - {text: "Fiz a ronda duas vezes porque a primeira foi boa demais. Desconfiei.", reply: "E a segunda?", back: "Boa também. Aí fiquei preocupado mesmo."}
+  - {text: "Gente nova chega sem saber onde pisa. Eu ensino de graça, que é o melhor preço.", reply: "E eu, onde pisei errado?", back: "Na poça. Mas foi só uma vez."}
+  - {text: "A vara rachou na ponta. Amarrei com couro; agora ela tem história.", reply: "E conta para ela uma nova.", back: "Mais nova não. Essa já dói."}
+  - {text: "O sal da sopa sumiu. Disciplina é comer igual.", reply: "Reclamar um pouco também é.", back: "Baixinho. E depois do prato."}
+  - {text: "Do portão a gente vê a cidade mudar de cara. Hoje ela está de cara amarrada.", reply: "Amanhã ela lava o rosto.", back: "Se chover. Eu varro, por via das dúvidas."}
+  - {text: "Fiz a conta de quantos anos até ter balcão próprio. Deu poucos, se ninguém atrapalhar.", reply: "E se alguém atrapalhar?", back: "Aí são poucos e mais um."}
+  - {text: "Bebo uma caneca só, de noite. Duas atrapalham a manhã.", reply: "A segunda dorme no copo."}
+  - {text: "Hoje empurraram a fila e eu segurei. Segurar fila é arte.", reply: "E ninguém caiu?", back: "Ninguém. Um agradeceu. Um!"}
+  - {text: "Um forasteiro perguntou se eu mando no portão. Ainda não, respondi, e gostei do ainda.", reply: "E se um dia for sim?", back: "Então a fila vai ser linda. E mais curta."}
+  - {text: "Guardo os papéis dobrados em quatro, sempre do mesmo lado. Papel bem dobrado não perde a vez.", reply: "E se for dobrado errado?", back: "Desdobro. Mas ele fica com a marca."}
 any:
-  - {when: {time: {hourFrom: 19, hourTo: 23}}, text: "Fora do serviço eu ainda sento direito. Não sei sentar torto."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cheguei antes de o portão abrir. Gosto de ver ele acordar."}
-  - {when: {weather: chuva}, text: "Chuva no portão. Lama até a canela, e a fila reta mesmo assim."}
-  - {when: {weather: sol}, text: "Sol bom. Dá para ver quem vem lá do alto da estrada."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você sempre limpa o pé no portão. Reparei."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fica na fila. Fila é para todo mundo, até para você."}
-  - {when: {flag: esteve_fora}, text: "Faz dias que não passa no meu portão. Saiu pelo outro lado?"}
-  - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá sabem o que é turno. Aqui tem gente que ainda está aprendendo."}
-  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Não durmo direito desde aquilo. Mas fico de pé."}
-  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Lavei as tábuas do portão três vezes. Ainda vejo onde pisaram."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "Agora as ordens chegam escritas. Leio duas vezes, para não ter dúvida."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "Portão quieto, fila curta. Não pergunto mais nada a ninguém."}
+  - {when: {time: {hourFrom: 19, hourTo: 23}}, text: "Fora do serviço eu ainda sento direito. Não sei sentar torto.", reply: "O banco agradece.", back: "Range igual para todo mundo. Gosto disso nele."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cheguei antes de o portão abrir. Gosto de ver ele acordar.", reply: "E ele acorda bem?", back: "Range uma vez. É bom dia."}
+  - {when: {weather: chuva}, text: "Chuva no portão. Lama até a canela, e a fila reta mesmo assim.", reply: "Até a fila tem brio.", back: "Tem lama. Mas reta."}
+  - {when: {weather: sol}, text: "Sol bom. Dá para ver quem vem lá do alto da estrada.", reply: "Quem vem hoje?", back: "Três carroças e um que devia ter dormido."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você sempre limpa o pé no portão. Reparei.", reply: "Aprendi com você.", back: "...Vou contar isso para o Garran. Posso?"}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fica na fila. Fila é para todo mundo, até para você.", reply: "Estou nela. Atrás de quem?", back: "Do senhor da cabra. Atrás da cabra, aliás."}
+  - {when: {flag: esteve_fora}, text: "Faz dias que não passa no meu portão. Saiu pelo outro lado?", reply: "Fui longe. Por este mesmo.", back: "Então fui eu que pisquei. Não vai se repetir."}
+  - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá sabem o que é turno. Aqui tem gente que ainda está aprendendo.", reply: "E o apito não deixa esquecer.", back: "Um apito. Aqui seria bom. Um só, bem dado."}
+  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Não durmo direito desde aquilo. Mas fico de pé.", reply: "Senta. Eu olho o portão.", back: "Não posso. ...Um minuto. Você vê bem?"}
+  - {when: {all: [{flag: incidente_b}, {not: {flag: portao_segurou}}, {not: {flag: rota_tem_portao}}]}, only: true, text: "Lavei as tábuas do portão três vezes. Ainda vejo onde pisaram.", reply: "Deixa que o tempo lava.", back: "Ele não limpa o pé quando entra."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Agora as ordens chegam escritas. Leio duas vezes, para não ter dúvida.", reply: "E tira?", back: "Não. Mas aí a dúvida está dobrada em quatro."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Portão quieto, fila curta. Não pergunto mais nada a ninguém.", reply: "Eu ainda pergunto: tudo bem?", back: "Fila curta. ...Não. Mas obrigado."}

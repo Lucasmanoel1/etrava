@@ -20,18 +20,22 @@ nodes:
           - {opinion: {npc: npc, add: 8}}
         goto: recebe
       - text: "Está com pouco sal?"
+        alts: ["E o sal, dá para quanto tempo?", "Falta sal aqui?"]
         when: {arc: {id: b3_sal, stage: [pote_baixo, queimado, queimado_outro, sem_sal]}}
         goto: pote
       - text: "Quem está de cama aí?"
+        alts: ["Quem é o doente?", "Tem gente na cama do fundo?"]
         when: {arc: {id: b3_sal, stage: [queimado, queimado_outro, sem_sal]}}
         goto: de_cama
       - text: "Me vê esta mão."
+        alts: ["Dá uma olhada nesta mão?", "A mão piorou. Olha."]
         goto: cobra
       - text: "Me ensina a fechar corte. Eu pago vinte."
         when: {all: [{has: {money: 20}}, {not: {knowsPractice: fechar_corte}}]}
         effects: [{take: {money: 20}}, {learnPractice: fechar_corte}]
         goto: ensina
       - text: "Já viu um nó de cobre sem ponta?"
+        alts: ["Conhece este nó de cobre?", "Isto aqui: sabe o que é?"]
         when: {any: [{has: {item: no_de_cobre}}, {knows: {who: player, fact: celi_tem_no}}]}
         goto: o_no
       - text: "O Rui está cochilando no balcão."

@@ -3,57 +3,57 @@
 # O nó `despedida` (noite da despedida, J1) ficou com keep: "A dívida era sua." depende da fala.
 npc: teodoro
 act1:
-  - "Bom dia. Ou, como eu digo, mais um dia para planejar a sua despedida com calma."
-  - "Vendi uma coroa de flores para um homem que vai casar. Ele disse que dá no mesmo."
-  - "Meus sentimentos. Não morreu ninguém, eu digo por costume."
-  - "O senhor está com ótima cara. Seria uma pena gastar essa cara num funeral comum."
-  - "Hoje o pátio está animado. Eu fico sério por todos."
-  - "Comi um bolinho de milho. Ficou parado no peito, com dignidade."
-  - "Ensaiei um discurso de despedida no espelho. Eu chorei. O espelho, não."
-  - "Tenho flor seca, vela, pano preto e paciência. A paciência é a mais cara."
-  - "Um homem recusou a despedida porque disse que não vai morrer. Anotei o nome, para quando mudar de ideia."
-  - "Minha banca é a primeira do pátio. É bom ser o primeiro em alguma coisa antes do fim."
-  - "Uma mosca pousou na vela. Fiz um minuto de silêncio por ela, e ela foi embora no meio."
-  - "Dormi mal. Pensei em todas as despedidas que ninguém fez, depois pensei em sopa."
-  - "Lustrei a banca. Banca de funeral tem de brilhar mais que a dos vivos."
-  - "O calor da Ferrugem é ótimo para flor seca. Para gente, menos."
-  - "Me perguntaram se eu tenho medo de morrer. Tenho medo de morrer na baixa estação."
-  - "Cumprimento todo mundo com a mão no peito. Metade acha que eu estou passando mal."
-  - "Escrevi o meu próprio epitáfio. Três linhas e uma vírgula a mais."
-  - "O cão do forno passou pela banca e não parou. Nem ele quer falar de despedida."
-  - "Sapato novo. Serve para enterro e para casamento, que eu não perco nenhum dos dois."
-  - "Um minuto, por favor. Estou contando as velas, que é o que eu faço quando estou feliz."
-  - "Que dia lindo para lembrar que tudo acaba. O senhor quer um pano preto? Está barato."
+  - {text: "Bom dia. Ou, como eu digo, mais um dia para planejar a sua despedida com calma.", reply: "Com muita calma, então.", back: "A calma está incluída no pacote."}
+  - {text: "Vendi uma coroa de flores para um homem que vai casar. Ele disse que dá no mesmo.", reply: "E a noiva?", back: "Pediu lírio. Tem visão."}
+  - {text: "Meus sentimentos. Não morreu ninguém, eu digo por costume.", reply: "Quase respondi obrigado.", back: "Pode responder. Combina."}
+  - {text: "O senhor está com ótima cara. Seria uma pena gastar essa cara num funeral comum.", reply: "E um funeral incomum, como é?", back: "O senhor assiste. E reclama do vinho."}
+  - {text: "Hoje o pátio está animado. Eu fico sério por todos.", reply: "Eu rio por um, para equilibrar."}
+  - {text: "Comi um bolinho de milho. Ficou parado no peito, com dignidade.", reply: "Fez-se silêncio?", back: "Fez-se soluço."}
+  - {text: "Ensaiei um discurso de despedida no espelho. Eu chorei. O espelho, não.", reply: "Espelho não entende de texto.", back: "É o que eu digo a ele. De luto."}
+  - {text: "Tenho flor seca, vela, pano preto e paciência. A paciência é a mais cara.", reply: "E quanto custa meia paciência?", back: "Já está gastando. Por enquanto é cortesia."}
+  - {text: "Um homem recusou a despedida porque disse que não vai morrer. Anotei o nome, para quando mudar de ideia.", reply: "E se ele tiver razão?", back: "Então é o melhor freguês: paga e volta."}
+  - {text: "Minha banca é a primeira do pátio. É bom ser o primeiro em alguma coisa antes do fim.", reply: "E no fim, também quer ser o primeiro?", back: "No fim eu cedo a vez."}
+  - {text: "Uma mosca pousou na vela. Fiz um minuto de silêncio por ela, e ela foi embora no meio.", reply: "Foi despedida breve.", back: "As mais sinceras são."}
+  - {text: "Dormi mal. Pensei em todas as despedidas que ninguém fez, depois pensei em sopa.", reply: "A sopa ajuda mais.", back: "Ajuda. E não chora em cima da gente."}
+  - {text: "Lustrei a banca. Banca de funeral tem de brilhar mais que a dos vivos.", reply: "A minha cara apareceu nela.", back: "Ficou bem. Um pouco pálida. Perfeita."}
+  - {text: "O calor da Ferrugem é ótimo para flor seca. Para gente, menos.", reply: "A gente também seca, só que falando."}
+  - {text: "Me perguntaram se eu tenho medo de morrer. Tenho medo de morrer na baixa estação.", reply: "E quando é a alta?", back: "No frio. Tenho casaco para os dois."}
+  - {text: "Cumprimento todo mundo com a mão no peito. Metade acha que eu estou passando mal.", reply: "Quase trouxe água para o senhor.", back: "Traga. Fica bonito, alguém trazendo água."}
+  - {text: "Escrevi o meu próprio epitáfio. Três linhas e uma vírgula a mais.", reply: "E qual é a primeira linha?", back: "\"Já volto.\" Ainda estou mexendo nela."}
+  - {text: "O cão do forno passou pela banca e não parou. Nem ele quer falar de despedida.", reply: "Ele só fala de osso.", back: "É quase o mesmo ramo."}
+  - {text: "Sapato novo. Serve para enterro e para casamento, que eu não perco nenhum dos dois.", reply: "E em qual se dança melhor?", back: "No enterro. Ninguém repara no erro."}
+  - {text: "Um minuto, por favor. Estou contando as velas, que é o que eu faço quando estou feliz.", reply: "E deu quantas?", back: "Trinta e uma. Uma já está acesa por dentro."}
+  - {text: "Que dia lindo para lembrar que tudo acaba. O senhor quer um pano preto? Está barato.", reply: "Hoje não. Mas é um belo preto.", back: "Fico com o elogio para o pano."}
 act2:
-  - "Muita gente nova na estrada. Muita gente que ninguém vai lembrar. Tenho preço para isso."
-  - "Com o sal caro, até o caldo do Cadinho está de luto."
-  - "Fiz desconto para família de três. Família de três chega todo dia agora."
-  - "Funeral em vida não leva sal, sabia? É o que eu digo aos clientes da estrada."
-  - "Baixei o preço da vela e subi o do discurso. Alguém tem de ganhar alguma coisa neste mês."
-  - "Vendi uma despedida a um carroceiro. Ele foi embora no dia seguinte, então foi despedida mesmo."
-  - "Me pagaram com uma galinha. Fiz o recibo em nome dela."
-  - "Fiz um discurso para um homem que só estava dormindo no pátio. Ele acordou na melhor parte."
-  - "Quando o pão encolhe, as pessoas pensam na vida. Quando pensam na vida, passam na minha banca."
-  - "Gastei a última vela boa. As de agora choram cera antes da hora."
-  - "Ninguém quer pensar em despedida de barriga vazia. Eu entendo. Eu penso por eles."
-  - "Fiquei de pé a manhã toda, por respeito. O respeito não senta."
-  - "Um menino me perguntou se eu faço despedida de cachorro. Disse que estou estudando o caso."
-  - "O pano preto subiu de preço. Agora até o luto é luxo."
-  - "Estou economizando palavras. Esta conversa vai ter só o essencial. Pronto."
-  - "Gente vindo, gente indo. Eu fico, que alguém tem de se despedir de todos."
-  - "Comi no Cadinho do lado de um homem que roncava. Achei falta de respeito, mas o ronco era bonito."
-  - "Lembrei de um amigo que já se foi. Ele me devia um prego, e eu fiz as pazes com o prego."
-  - "A coroa de flor seca durou a estação inteira. Já se despediu e continua aqui."
-  - "O portão vive lotado. Tanta gente se despedindo de graça; lamentável."
-  - "Minha bota range no minuto de silêncio. Estou pensando em fazer o silêncio descalço."
+  - {text: "Muita gente nova na estrada. Muita gente que ninguém vai lembrar. Tenho preço para isso.", reply: "E o senhor lembra de alguém de graça?", back: "De uns quantos. Não espalhe, arruína o negócio."}
+  - {text: "Com o sal caro, até o caldo do Cadinho está de luto.", reply: "O luto dele é ralo."}
+  - {text: "Fiz desconto para família de três. Família de três chega todo dia agora.", reply: "E quem vem sozinho?", back: "Desses eu cobro a conversa."}
+  - {text: "Funeral em vida não leva sal, sabia? É o que eu digo aos clientes da estrada.", reply: "Então é a única coisa sem sal de propósito."}
+  - {text: "Baixei o preço da vela e subi o do discurso. Alguém tem de ganhar alguma coisa neste mês.", reply: "E o discurso ficou melhor?", back: "Mais curto. Dizem que é o mesmo."}
+  - {text: "Vendi uma despedida a um carroceiro. Ele foi embora no dia seguinte, então foi despedida mesmo.", reply: "Pelo menos teve quem dissesse tchau.", back: "Teve. Fiquei no portão. Não costumo."}
+  - {text: "Me pagaram com uma galinha. Fiz o recibo em nome dela.", reply: "E ela assinou?", back: "Com o pé. Muito firme."}
+  - {text: "Fiz um discurso para um homem que só estava dormindo no pátio. Ele acordou na melhor parte.", reply: "E o que ele achou?", back: "Pediu para repetir a parte da coragem."}
+  - {text: "Quando o pão encolhe, as pessoas pensam na vida. Quando pensam na vida, passam na minha banca.", reply: "E o que levam?", back: "Um suspiro. E às vezes uma vela."}
+  - {text: "Gastei a última vela boa. As de agora choram cera antes da hora.", reply: "Mais dramáticas.", back: "Exageradas. Vela tem que esperar a deixa."}
+  - {text: "Ninguém quer pensar em despedida de barriga vazia. Eu entendo. Eu penso por eles.", reply: "E pela sua barriga, quem pensa?", back: "A Ilda. Com moderação."}
+  - {text: "Fiquei de pé a manhã toda, por respeito. O respeito não senta.", reply: "O respeito tem boas pernas."}
+  - {text: "Um menino me perguntou se eu faço despedida de cachorro. Disse que estou estudando o caso.", reply: "E o cachorro, o que quer?", back: "Um osso e poucas palavras. É o cliente ideal."}
+  - {text: "O pano preto subiu de preço. Agora até o luto é luxo.", reply: "Dá para enlutar só um braço.", back: "É o meu plano popular!"}
+  - {text: "Estou economizando palavras. Esta conversa vai ter só o essencial. Pronto.", reply: "Entendido.", back: "Que alívio."}
+  - {text: "Gente vindo, gente indo. Eu fico, que alguém tem de se despedir de todos.", reply: "E quem se despede do senhor?", back: "Olhe. Nunca me perguntaram. Pode ser o senhor."}
+  - {text: "Comi no Cadinho do lado de um homem que roncava. Achei falta de respeito, mas o ronco era bonito.", reply: "Tinha compasso?", back: "De marcha. Lenta."}
+  - {text: "Lembrei de um amigo que já se foi. Ele me devia um prego, e eu fiz as pazes com o prego.", reply: "E o amigo, quem era?", back: "Um que ria nos meus enterros. Faz falta no fundo."}
+  - {text: "A coroa de flor seca durou a estação inteira. Já se despediu e continua aqui.", reply: "É a mais experiente da banca."}
+  - {text: "O portão vive lotado. Tanta gente se despedindo de graça; lamentável.", reply: "Cobre pelo lenço.", back: "Lenço! Um ramo inteiro parado!"}
+  - {text: "Minha bota range no minuto de silêncio. Estou pensando em fazer o silêncio descalço.", reply: "Descalço o silêncio esfria.", back: "Mas ganha verdade."}
 any:
-  - {when: {weather: chuva}, text: "Chuva é o tempo certo para uma despedida. Molha o chapéu e ninguém repara no olho."}
-  - {when: {weather: sol}, text: "Sol forte. Tão bonito que dá vontade de encomendar alguma coisa."}
-  - {when: {weather: nublado}, text: "Céu de velório, finalmente. Hoje eu vendo."}
-  - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Primeiro freguês do dia. Não compra nada, mas é o primeiro, e o primeiro dá sorte."}
-  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "No Cadinho eu não trabalho. Só observo, com carinho, quem anda precisando."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Para o senhor eu faria a despedida quase de graça. Com carinho, cobro pouco."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah, o senhor. Ainda vivo, pelo visto."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "O senhor está corado e suando. Não quero vender nada, mas tenho o catálogo aqui."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olheira funda assim eu só vejo em velório. Durma, por favor, que eu não tenho pressa."}
-  - {when: {flag: esteve_fora}, text: "Voltou inteiro da estrada. Uma pena para o comércio, uma alegria para mim."}
+  - {when: {weather: chuva}, text: "Chuva é o tempo certo para uma despedida. Molha o chapéu e ninguém repara no olho.", reply: "Hoje então todo mundo está se despedindo."}
+  - {when: {weather: sol}, text: "Sol forte. Tão bonito que dá vontade de encomendar alguma coisa.", reply: "Uma sombra, por favor.", back: "Tenho em preto."}
+  - {when: {weather: nublado}, text: "Céu de velório, finalmente. Hoje eu vendo.", reply: "Eu não vim comprar o céu.", back: "Ele é só a vitrine."}
+  - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Primeiro freguês do dia. Não compra nada, mas é o primeiro, e o primeiro dá sorte.", reply: "Dou sorte, então.", back: "E sai barata. Obrigado, senhor."}
+  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "No Cadinho eu não trabalho. Só observo, com carinho, quem anda precisando.", reply: "E o que o senhor vê?", back: "Que o Quirino vai viver muito. É desanimador."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para o senhor eu faria a despedida quase de graça. Com carinho, cobro pouco.", reply: "Pouco quanto?", back: "O que o senhor quiser que digam. Por palavra."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah, o senhor. Ainda vivo, pelo visto.", reply: "Teimosamente.", back: "É uma linda palavra. Posso usar?"}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "O senhor está corado e suando. Não quero vender nada, mas tenho o catálogo aqui.", reply: "Tire o catálogo da minha frente.", back: "Tirado. Beba água. Isso eu digo de graça."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olheira funda assim eu só vejo em velório. Durma, por favor, que eu não tenho pressa.", reply: "Vou dormir. Deitado, mas voltando.", back: "Voltando! Por favor. Eu espero acordado."}
+  - {when: {flag: esteve_fora}, text: "Voltou inteiro da estrada. Uma pena para o comércio, uma alegria para mim.", reply: "Uma alegria cara.", back: "Pago com gosto. Hoje."}

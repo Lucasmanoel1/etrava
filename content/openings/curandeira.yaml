@@ -2,63 +2,64 @@
 # As falas comuns não falam de doença de ninguém com nome: quem está doente é assunto do arco, não da abertura.
 npc: curandeira
 act1:
-  - "Mostra a língua. Não, já vi. Pode guardar."
-  - "Colhi a hortelã antes do sol. Depois do sol ela fica de mau humor."
-  - "Quem não tem moeda me paga em ovo. Tenho ovo para o ano inteiro e nenhuma moeda para a panela."
-  - "Me trouxeram um menino com dor de barriga. Era goiaba verde. Curei com sermão."
-  - "Não pisa no canteiro. Aquilo não é mato, é remédio de alguém."
-  - "Dormi bem pela primeira vez no mês. Ninguém bateu na porta, nem me lembro da última vez."
-  - "Arruda não cura nada. Mas cheira, e o doente acha que está sendo tratado."
-  - "Tenho um gato que só aparece quando eu faço chá de camomila. É o único paciente que volta agradecido."
-  - "Você está com a cor boa. Então não me dá trabalho."
-  - "Ajoelhar na horta me custa o joelho do dia seguinte. Ninguém me receita nada."
-  - "Mandei o Firmino parar de comer cebola crua. Ele disse que os vizinhos dele não reclamam."
-  - "Estou cozinhando a mesma raiz há três horas. É mais teimosa que o Bento."
-  - "Lavei as mãos onze vezes hoje. Nove por obrigação."
-  - "Erva boa nasce onde ninguém pisa. Vê se aprende."
-  - "Quem me paga com galinha viva leva a galinha de volta. Galinha viva come."
-  - "Pus casca de laranja para secar no telhado. O vento achou que era dele."
-  - "Tem gente que vem aqui só para contar a dor. Eu escuto, e cobro meio ovo."
-  - "Acabou o barbante. Amarrei os maços com fio de saia velha, e a saia nem fez falta."
-  - "Não me pergunta o que é bom para tosse. Pergunta o que é ruim, que a lista é mais curta."
-  - "Hoje ninguém sangrou e ninguém quebrou nada. Dia esquisito."
-  - "A dor de cabeça da semana é do vinho da Marta. Falei com ela, e ela riu."
+  - {text: "Mostra a língua. Não, já vi. Pode guardar.", reply: "Guardei. E o que ela disse?", back: "Que você come depressa."}
+  - {text: "Colhi a hortelã antes do sol. Depois do sol ela fica de mau humor.", reply: "Eu também, antes do sol e depois."}
+  - {text: "Quem não tem moeda me paga em ovo. Tenho ovo para o ano inteiro e nenhuma moeda para a panela.", reply: "Troca um ovo por uma moeda, na praça.", back: "Já tentei. Me deram outro ovo."}
+  - {text: "Me trouxeram um menino com dor de barriga. Era goiaba verde. Curei com sermão.", reply: "E o sermão, tem gosto de quê?", back: "De goiaba madura."}
+  - {text: "Não pisa no canteiro. Aquilo não é mato, é remédio de alguém.", reply: "Dou a volta por fora."}
+  - {text: "Dormi bem pela primeira vez no mês. Ninguém bateu na porta, nem me lembro da última vez.", reply: "Então eu não bati. Nunca estive aqui."}
+  - {text: "Arruda não cura nada. Mas cheira, e o doente acha que está sendo tratado.", reply: "Então me dá uma, para eu achar também.", back: "Um ovo."}
+  - {text: "Tenho um gato que só aparece quando eu faço chá de camomila. É o único paciente que volta agradecido.", reply: "Que quer dizer: ele paga."}
+  - {text: "Você está com a cor boa. Então não me dá trabalho.", reply: "Vou embora antes que ela mude."}
+  - {text: "Ajoelhar na horta me custa o joelho do dia seguinte. Ninguém me receita nada.", reply: "Compressa quente e uma ajudante.", back: "Olha só. Sente-se e cobre um ovo."}
+  - {text: "Mandei o Firmino parar de comer cebola crua. Ele disse que os vizinhos dele não reclamam.", reply: "Os vizinhos dele têm paciência."}
+  - {text: "Estou cozinhando a mesma raiz há três horas. É mais teimosa que o Bento.", reply: "Bota o Bento junto. Um dos dois amolece."}
+  - {text: "Lavei as mãos onze vezes hoje. Nove por obrigação.", reply: "E as outras duas?", back: "Pelo gosto."}
+  - {text: "Erva boa nasce onde ninguém pisa. Vê se aprende.", reply: "Vou crescer no meio do mato."}
+  - {text: "Quem me paga com galinha viva leva a galinha de volta. Galinha viva come.", reply: "Eu fico com a galinha, se ninguém quiser."}
+  - {text: "Pus casca de laranja para secar no telhado. O vento achou que era dele.", reply: "Ele devolve quando enjoar."}
+  - {text: "Tem gente que vem aqui só para contar a dor. Eu escuto, e cobro meio ovo.", reply: "Meu caso é de um ovo inteiro.", back: "Então começa logo."}
+  - {text: "Acabou o barbante. Amarrei os maços com fio de saia velha, e a saia nem fez falta.", reply: "A saia velha ainda serve a alguém."}
+  - {text: "Não me pergunta o que é bom para tosse. Pergunta o que é ruim, que a lista é mais curta.", reply: "O que é ruim, então?", back: "Fumaça, friagem e palpite."}
+  - {text: "Hoje ninguém sangrou e ninguém quebrou nada. Dia esquisito.", reply: "Não fala alto, que alguém escuta."}
+  - {text: "A dor de cabeça da semana é do vinho da Marta. Falei com ela, e ela riu.", reply: "E a cura é qual?", back: "Outra dor, em outro lugar."}
 act2:
-  - "Chega gente da estrada com bolha no pé e conversa comprida. A bolha eu trato."
-  - "Agora até ovo anda faltando. Me pagam em promessa, e promessa não frita."
-  - "A camomila deu flor de novo. Pelo menos ela não reclama do ano."
-  - "Tive febre três dias. Tratei sozinha e fui a pior paciente que já atendi."
-  - "Meus dedos estão verdes de tanto amassar folha. Lavar não adianta, já é cor minha."
-  - "Um mascate quis me vender uma raiz de longe que cura tudo. Cheirei: era nabo."
-  - "Atendi um homem que dormiu numa vala da estrada. Doía a vala inteira nele."
-  - "Plantei mais sálvia este ano. Gente nervosa gasta muita."
-  - "O sal subiu e o povo come mais insosso. A pressão de todo mundo melhorou; o humor, não."
-  - "Já não espero ninguém pagar no dia. Espero a colheita, e depois a outra."
-  - "Perdi a tesoura de poda. Corto erva com a faca do pão, e o pão com os dentes."
-  - "Uma moça da estrada perguntou se eu leio a sorte. Disse que leio dente, que mente menos."
-  - "Tem um ninho de vespa no meu telhado. Por enquanto, a gente se respeita."
-  - "Mandei uma mulher tomar chá de casca de salgueiro. Ela comeu a casca."
-  - "Mudei os potes de lugar. Agora sei onde fica tudo, menos o que eu procuro."
-  - "Fiz um xarope tão amargo que o doente sarou só para não tomar de novo."
-  - "Ensinei uma criança a não pôr a mão na urtiga. Ela aprendeu do jeito que todo mundo aprende."
-  - "Meus pés incham no fim do dia. Ponho na água fria e fico ouvindo a vila reclamar."
-  - "Tem menos mel este ano. As abelhas também andam fazendo conta."
-  - "Dormi de janela aberta e acordei com uma lesma no travesseiro. Pelo menos ela estava com saúde."
-  - "Quem me procura agora chega com fome e chama de cansaço. Eu sei a diferença."
+  - {text: "Chega gente da estrada com bolha no pé e conversa comprida. A bolha eu trato.", reply: "A minha estrada também foi comprida.", back: "Dá para ver no calcanhar."}
+  - {text: "Agora até ovo anda faltando. Me pagam em promessa, e promessa não frita.", reply: "Eu pago com lenha, quando puder.", back: "Lenha frita. Aceito."}
+  - {text: "A camomila deu flor de novo. Pelo menos ela não reclama do ano.", reply: "E não cobra ovo dela."}
+  - {text: "Tive febre três dias. Tratei sozinha e fui a pior paciente que já atendi.", reply: "O que a paciente fez?", back: "Levantou no segundo dia. Tive de brigar comigo."}
+  - {text: "Meus dedos estão verdes de tanto amassar folha. Lavar não adianta, já é cor minha.", reply: "Fica bem com o avental."}
+  - {text: "Um mascate quis me vender uma raiz de longe que cura tudo. Cheirei: era nabo.", reply: "Curava fome, pelo menos."}
+  - {text: "Atendi um homem que dormiu numa vala da estrada. Doía a vala inteira nele.", reply: "E a vala melhorou?", back: "A vala está ótima."}
+  - {text: "Plantei mais sálvia este ano. Gente nervosa gasta muita.", reply: "Reserva um pé para mim."}
+  - {text: "O sal subiu e o povo come mais insosso. A pressão de todo mundo melhorou; o humor, não.", reply: "Vou reclamar com saúde, então."}
+  - {text: "Já não espero ninguém pagar no dia. Espero a colheita, e depois a outra.", reply: "E entre uma e outra?", back: "Ovo."}
+  - {text: "Perdi a tesoura de poda. Corto erva com a faca do pão, e o pão com os dentes.", reply: "Eu procuro no canteiro.", back: "Procura de fora do canteiro."}
+  - {text: "Uma moça da estrada perguntou se eu leio a sorte. Disse que leio dente, que mente menos.", reply: "E o meu dente, o que diz?", back: "Que você vai voltar aqui."}
+  - {text: "Tem um ninho de vespa no meu telhado. Por enquanto, a gente se respeita.", reply: "Vespa também gosta de sossego."}
+  - {text: "Mandei uma mulher tomar chá de casca de salgueiro. Ela comeu a casca.", reply: "E passou a dor?", back: "Passou. Entupiu."}
+  - {text: "Mudei os potes de lugar. Agora sei onde fica tudo, menos o que eu procuro.", reply: "O que procura está no lugar de antes."}
+  - {text: "Fiz um xarope tão amargo que o doente sarou só para não tomar de novo.", reply: "É o melhor tipo de remédio."}
+  - {text: "Ensinei uma criança a não pôr a mão na urtiga. Ela aprendeu do jeito que todo mundo aprende.", reply: "Todo mundo que sabe já chorou."}
+  - {text: "Meus pés incham no fim do dia. Ponho na água fria e fico ouvindo a vila reclamar.", reply: "E do que reclamam hoje?", back: "Do sal. E de mim."}
+  - {text: "Tem menos mel este ano. As abelhas também andam fazendo conta.", reply: "A conta delas deve ser mais doce."}
+  - {text: "Dormi de janela aberta e acordei com uma lesma no travesseiro. Pelo menos ela estava com saúde.", reply: "Consulta de graça, para ela."}
+  - {text: "Quem me procura agora chega com fome e chama de cansaço. Eu sei a diferença.", reply: "E o que a senhora dá?", back: "Sopa. Digo que é remédio, para aceitarem."}
 any:
   # ---- o momento
-  - {when: {weather: chuva}, text: "Chuva boa para a horta e ruim para os ossos de todo mundo. Amanhã eu tenho fila."}
-  - {when: {weather: sol}, text: "Sol assim seca a erva no varal e o juízo na cabeça. Põe um chapéu."}
-  - {when: {time: {hourFrom: 6, hourTo: 11}}, text: "Estou colhendo. Fala abaixado, que a erva não sobe até você."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Separei um punhado de hortelã para você. Não é remédio, é agrado."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Se não é doença, não é comigo."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa quente e olho brilhando. Senta, que eu não vou correr atrás de você."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Esse olho fundo eu conheço. Chá de alface, e nada de vinho."}
-  - {when: {knowsPractice: fechar_corte}, text: "E a mão, está firme? Corte não espera mão tremendo."}
-  - {when: {flag: esteve_fora}, text: "Voltou inteiro? Mostra o pé."}
-  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Muita olheira na vila esta semana. Estou ficando sem camomila."}
+  - {when: {weather: chuva}, text: "Chuva boa para a horta e ruim para os ossos de todo mundo. Amanhã eu tenho fila.", reply: "Então hoje a senhora descansa.", back: "Hoje eu colho para amanhã."}
+  - {when: {weather: sol}, text: "Sol assim seca a erva no varal e o juízo na cabeça. Põe um chapéu.", reply: "Ponho. E a senhora, cadê o seu?", back: "Emprestei. Vá, anda."}
+  - {when: {time: {hourFrom: 6, hourTo: 11}}, text: "Estou colhendo. Fala abaixado, que a erva não sobe até você.", reply: "Já me abaixei. O que é esta?", back: "Essa é a que você ia pisar."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Separei um punhado de hortelã para você. Não é remédio, é agrado.", reply: "Agrado também faz bem."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Se não é doença, não é comigo.", reply: "É só visita. Pode não anotar."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa quente e olho brilhando. Senta, que eu não vou correr atrás de você.", reply: "Sentei. É grave?", back: "Grave é teimosia. Bebe isto e dorme."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Esse olho fundo eu conheço. Chá de alface, e nada de vinho.", reply: "Nem um dedo de vinho?", back: "Nem o cheiro."}
+  - {when: {knowsPractice: fechar_corte}, text: "E a mão, está firme? Corte não espera mão tremendo.", reply: "Está. Olha.", back: "Está. Hoje."}
+  - {when: {flag: esteve_fora}, text: "Voltou inteiro? Mostra o pé.", reply: "Voltou com bolha.", back: "Bolha é diploma. Senta."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Muita olheira na vila esta semana. Estou ficando sem camomila.", reply: "Eu ajudo a colher.", back: "Então amanhã, antes do sol."}
   - when: {all: [{flag: aprendiz_de_avel}, {not: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}}]}
     text: "Teu tio come mal e não confessa. Fica de olho nele por mim."
+    reply: "Fico. Mas ele olha de volta."
   # ---- no impasse do A1 o nó de início muda ("Já sei o que vai perguntar"): só estas
-  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Volto do moinho todo dia com a mesma cara. Pergunta, se precisar."}
-  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Perdi o sono pensando. Isso eu não receito para ninguém."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Volto do moinho todo dia com a mesma cara. Pergunta, se precisar.", reply: "Como ela está?", back: "Cansada. E educada, que é o que me preocupa."}
+  - {when: {arc: {id: a1_nalia, stage: impasse}}, only: true, text: "Perdi o sono pensando. Isso eu não receito para ninguém.", reply: "Alface não resolve?", back: "Para os outros, resolve."}

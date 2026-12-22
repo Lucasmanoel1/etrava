@@ -3,59 +3,59 @@
 # as escolhas dele foram reescritas para se sustentar sem a fala original.
 npc: nono
 act1:
-  - "Por que o fogo é laranja e a brasa é vermelha? Você sabe? Ninguém sabe."
-  - "Você tem bicho? Eu tenho o Caolho, mas ele acha que é dono da rua."
-  - "Quantos passos tem daqui até a sua casa? Eu contei até o Cadinho e deu muitos."
-  - "Se eu comer carvão eu fico forte? A Mina disse que não, mas disse sem olhar."
-  - "Você já atravessou um rio? Molha até onde?"
-  - "O Caolho tem um olho só. Ele vê metade das coisas ou vê tudo pela metade?"
-  - "Por que adulto toma sopa fervendo? Eu assopro até esfriar e aí todo mundo já comeu."
-  - "Levei doze baldes hoje. Doze é muito? Parece muito."
-  - "Você dorme de lado ou de costas? Eu durmo de lado, e o Caolho dorme em cima."
-  - "Quem inventou o martelo? Ele devia ter ganhado muita moeda."
-  - "Por que o seu sapato é assim? Longe tem sapato diferente?"
-  - "A Dalva grita com o fole. O fole ouve?"
-  - "Se eu segurar a porta muito tempo, eu fico com braço de porta?"
-  - "Achei um prego torto. Dá para fazer anzol? Pescar o quê, aqui?"
-  - "Por que o céu fica marrom de tarde? É a fumaça ou o céu daqui é assim?"
-  - "Você tem cicatriz? Mostra? A minha é no joelho, foi uma pedra que não me viu."
-  - "Hoje a sopa tinha uma coisa verde. O que é coisa verde? Eu comi."
-  - "Quantos anos você tem? Eu tenho oito e meio. O meio conta."
-  - "Por que você fala diferente? Fala de novo aquela palavra."
-  - "O Caolho comeu uma bota. Era de quem? Não era minha, então tudo bem?"
-  - "Se o forno apagar, ele morre? Ou só dorme, igual gente?"
+  - {text: "Por que o fogo é laranja e a brasa é vermelha? Você sabe? Ninguém sabe.", reply: "Porque a brasa já cansou.", back: "Então o fogo é criança! Eu sabia!"}
+  - {text: "Você tem bicho? Eu tenho o Caolho, mas ele acha que é dono da rua.", reply: "E a rua é dele?", back: "Só até o Cadinho. Depois é do gato."}
+  - {text: "Quantos passos tem daqui até a sua casa? Eu contei até o Cadinho e deu muitos.", reply: "Mais que muitos.", back: "Mais que muitos é quanto? Muitíssimos?"}
+  - {text: "Se eu comer carvão eu fico forte? A Mina disse que não, mas disse sem olhar.", reply: "Fica com a boca preta e só.", back: "Já fiquei. Não fiquei forte."}
+  - {text: "Você já atravessou um rio? Molha até onde?", reply: "Até onde ele quiser.", back: "Então eu ia de bota. Duas botas!"}
+  - {text: "O Caolho tem um olho só. Ele vê metade das coisas ou vê tudo pela metade?", reply: "Pergunta a ele, do lado que vê.", back: "Perguntei. Ele olhou para a comida."}
+  - {text: "Por que adulto toma sopa fervendo? Eu assopro até esfriar e aí todo mundo já comeu.", reply: "Porque adulto tem pressa até de se queimar."}
+  - {text: "Levei doze baldes hoje. Doze é muito? Parece muito.", reply: "Para dois braços, é muito.", back: "São dois mesmo! Contei."}
+  - {text: "Você dorme de lado ou de costas? Eu durmo de lado, e o Caolho dorme em cima.", reply: "Hoje, em pé, se deixarem.", back: "Cavalo faz assim! Você é um pouco cavalo?"}
+  - {text: "Quem inventou o martelo? Ele devia ter ganhado muita moeda.", reply: "Deve ter inventado com o dedo.", back: "E doeu? Foi por isso que ele parou?"}
+  - {text: "Por que o seu sapato é assim? Longe tem sapato diferente?", reply: "É para andar mais.", back: "E se eu puser, eu ando longe também?"}
+  - {text: "A Dalva grita com o fole. O fole ouve?", reply: "Ouve e faz mais vento.", back: "Eu também faço vento quando ela grita. Correndo."}
+  - {text: "Se eu segurar a porta muito tempo, eu fico com braço de porta?", reply: "Fica com paciência de porta.", back: "Paciência é aquilo que não dá para ver?"}
+  - {text: "Achei um prego torto. Dá para fazer anzol? Pescar o quê, aqui?", reply: "Um peixe torto.", back: "Tem! Deve ter! No balde!"}
+  - {text: "Por que o céu fica marrom de tarde? É a fumaça ou o céu daqui é assim?", reply: "É a fumaça que vai dormir lá em cima.", back: "E ela tem cama?"}
+  - {text: "Você tem cicatriz? Mostra? A minha é no joelho, foi uma pedra que não me viu.", reply: "Tenho uma no dedo, da lima.", back: "A lima viu você? A pedra não me viu."}
+  - {text: "Hoje a sopa tinha uma coisa verde. O que é coisa verde? Eu comi.", reply: "Era boa?", back: "Era verde. Só deu para sentir isso."}
+  - {text: "Quantos anos você tem? Eu tenho oito e meio. O meio conta.", reply: "Mais que oito e meio.", back: "Nove?! ...Dez?!"}
+  - {text: "Por que você fala diferente? Fala de novo aquela palavra.", reply: "Qual? \"Estrada\"?", back: "Essa! Você faz ela comprida!"}
+  - {text: "O Caolho comeu uma bota. Era de quem? Não era minha, então tudo bem?", reply: "Esconde a outra.", back: "Já está escondida. Ele escondeu."}
+  - {text: "Se o forno apagar, ele morre? Ou só dorme, igual gente?", reply: "Dorme. A Juna sabe acordar.", back: "E quem acorda a Juna?"}
 act2:
-  - "Por que tem tanta gente nova? Elas vão ficar? Onde elas dormem?"
-  - "Contei as carroças hoje e deu um monte. Depois de vinte eu chamo de monte, pode?"
-  - "Por que a sopa da Ilda está sem gosto? Acabou o sal ou ela esqueceu?"
-  - "Um menino da estrada disse que corre mais que eu. Corremos, e ele corre. Por quê?"
-  - "Eu cresci? Acho que cresci. A porta do forno ficou mais baixa."
-  - "Por que as pessoas contam moeda baixinho? Moeda ouve?"
-  - "O Caolho latiu para uma galinha. Ela quase latiu de volta. Galinha aprende?"
-  - "Por que todo mundo anda com pressa agora? Pressa de quê?"
-  - "Dei meu pão para o Caolho e ele largou metade. Isso é dividir?"
-  - "Se eu juntar todo o carvão que cai no chão, eu fico rico? Quanto vale um carvão?"
-  - "Por que a moeda é redonda? Se fosse quadrada ia rolar menos."
-  - "Segurei o cavalo de um homem da estrada e ganhei uma moeda. Se eu segurar dois, ganho duas?"
-  - "Por que adulto suspira tanto? Dói?"
-  - "Por que as estrelas não caem? Elas estão pregadas?"
-  - "Hoje eu segurei a pinça com a Dalva olhando. Ela não gritou. Isso é bom?"
-  - "Por que o pão ficou menor? O forno encolheu?"
-  - "Você vai embora também? Todo mundo que chega vai embora. Por quê?"
-  - "Ontem caiu fuligem na minha cabeça. Fuligem é a chuva do forno?"
-  - "Eu sei fazer nó de carroceiro. Quer ver? Espera, desfez."
-  - "Por que você está sempre com cara de quem pensa? Pensa em quê? Eu penso em pão."
-  - "Se eu dormir encostado no forno eu viro pão? A Mina disse que eu viro carvão."
+  - {text: "Por que tem tanta gente nova? Elas vão ficar? Onde elas dormem?", reply: "Umas ficam. Dormem apertado.", back: "Eu cabia. Eu sou estreito."}
+  - {text: "Contei as carroças hoje e deu um monte. Depois de vinte eu chamo de monte, pode?", reply: "Pode. Monte começa no vinte.", back: "E depois do monte? Montão?"}
+  - {text: "Por que a sopa da Ilda está sem gosto? Acabou o sal ou ela esqueceu?", reply: "Acabou o sal, eu acho.", back: "Eu posso chorar dentro. Lágrima é salgada!"}
+  - {text: "Um menino da estrada disse que corre mais que eu. Corremos, e ele corre. Por quê?", reply: "Porque ele treinou com a estrada.", back: "Então eu vou treinar com a rua!"}
+  - {text: "Eu cresci? Acho que cresci. A porta do forno ficou mais baixa.", reply: "Cresceu. Ou ela abaixou para te ver.", back: "Acho que os dois!"}
+  - {text: "Por que as pessoas contam moeda baixinho? Moeda ouve?", reply: "Porque moeda foge.", back: "Tem perna?! Não vi a perna."}
+  - {text: "O Caolho latiu para uma galinha. Ela quase latiu de volta. Galinha aprende?", reply: "Aprende o que não devia.", back: "Igual a mim! A Dalva que disse."}
+  - {text: "Por que todo mundo anda com pressa agora? Pressa de quê?", reply: "De chegar antes da fome.", back: "E ela chega onde?"}
+  - {text: "Dei meu pão para o Caolho e ele largou metade. Isso é dividir?", reply: "É, se ele deixou de propósito.", back: "Ele deixou e lambeu. Está valendo?"}
+  - {text: "Se eu juntar todo o carvão que cai no chão, eu fico rico? Quanto vale um carvão?", reply: "Um só, nada. Um monte, uma sopa.", back: "Montão, então!"}
+  - {text: "Por que a moeda é redonda? Se fosse quadrada ia rolar menos.", reply: "Para nunca ficar de pé.", back: "Eu faço ficar! Olha! ...Quase."}
+  - {text: "Segurei o cavalo de um homem da estrada e ganhei uma moeda. Se eu segurar dois, ganho duas?", reply: "Ganha, se eles não brigarem.", back: "Um é bravo. Então ganho uma e meia."}
+  - {text: "Por que adulto suspira tanto? Dói?", reply: "Só um pouco. É para esvaziar.", back: "Vou tentar. Ahhh. Funcionou!"}
+  - {text: "Por que as estrelas não caem? Elas estão pregadas?", reply: "Pregadas, e bem.", back: "Foi a Mina? Ela prega bem."}
+  - {text: "Hoje eu segurei a pinça com a Dalva olhando. Ela não gritou. Isso é bom?", reply: "É muito bom.", back: "Ela disse \"hm\". É bom também?"}
+  - {text: "Por que o pão ficou menor? O forno encolheu?", reply: "A farinha é que encolheu.", back: "Molha ela! Roupa encolhe quando molha. Ah. Não."}
+  - {text: "Você vai embora também? Todo mundo que chega vai embora. Por quê?", reply: "Vou e volto.", back: "Todo mundo fala. O Caolho vai esperar, eu aviso."}
+  - {text: "Ontem caiu fuligem na minha cabeça. Fuligem é a chuva do forno?", reply: "É. E você é a planta.", back: "Eu cresço com fuligem?! Joga mais!"}
+  - {text: "Eu sei fazer nó de carroceiro. Quer ver? Espera, desfez.", reply: "Espero. Qual parte é a orelha?", back: "Essa! Não puxa! ...Puxou."}
+  - {text: "Por que você está sempre com cara de quem pensa? Pensa em quê? Eu penso em pão.", reply: "Agora, em pão.", back: "Viu?! A gente é igual!"}
+  - {text: "Se eu dormir encostado no forno eu viro pão? A Mina disse que eu viro carvão.", reply: "Vira menino torrado.", back: "O Caolho ia me comer?"}
 any:
-  - {when: {weather: chuva}, text: "Por que a chuva chia quando cai no telhado do forno? Ela está brava?"}
-  - {when: {weather: sol}, text: "Sol lá fora e forno aqui dentro. Hoje tem dois sóis?"}
-  - {when: {weather: nublado}, text: "O céu está da cor da cinza. Ele queimou?"}
-  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Já trouxe a água. Você chegou cedo ou eu que acordei tarde?"}
-  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Daqui a pouco eu vou dormir. Por que a noite chega antes do sono?"}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é meu amigo? O Caolho ainda não decidiu, mas eu já."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Você está bravo? Parece bravo. Vou ficar ali."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está quente. Está virando forno?"}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você não dormiu? Quer que eu conte até você dormir? Eu conto até cem."}
-  - {when: {flag: esteve_fora}, text: "Onde você foi? Tinha cão lá? Era maior que o Caolho?"}
-  - {when: {flag: operario_de_fornal}, text: "Fornal é grande? Tem mais forno que aqui? Quantos?"}
-  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "Por que o Caolho abana o rabo para você? Ele não abana para ninguém."}
+  - {when: {weather: chuva}, text: "Por que a chuva chia quando cai no telhado do forno? Ela está brava?", reply: "É um susto bom.", back: "Então eu chio também quando caio no balde."}
+  - {when: {weather: sol}, text: "Sol lá fora e forno aqui dentro. Hoje tem dois sóis?", reply: "Um que se apaga e um que não.", back: "Qual é o que não?"}
+  - {when: {weather: nublado}, text: "O céu está da cor da cinza. Ele queimou?", reply: "Queimou um pouco nas beiradas.", back: "Eu vi! Tem um furinho!"}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Já trouxe a água. Você chegou cedo ou eu que acordei tarde?", reply: "Cedo. Você já trabalhou hoje.", back: "Já! Sou quase gente grande."}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Daqui a pouco eu vou dormir. Por que a noite chega antes do sono?", reply: "Porque ela anda mais depressa.", back: "Eu vou esperar o sono sentado, então."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você é meu amigo? O Caolho ainda não decidiu, mas eu já.", reply: "Sou. E o Caolho pensa bem.", back: "Ele cheirou seu sapato. É quase um sim."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Você está bravo? Parece bravo. Vou ficar ali.", reply: "Não estou. Volta aqui.", back: "Está com a testa. Mas eu volto."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está quente. Está virando forno?", reply: "Quase. Não encosta.", back: "Dá para assar batata?"}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você não dormiu? Quer que eu conte até você dormir? Eu conto até cem.", reply: "Conta. Eu acompanho até o vinte.", back: "Um, dois, três... dorme!"}
+  - {when: {flag: esteve_fora}, text: "Onde você foi? Tinha cão lá? Era maior que o Caolho?", reply: "Longe. Tinha, menor e mais bravo.", back: "O Caolho é o maior! Vou contar para ele!"}
+  - {when: {flag: operario_de_fornal}, text: "Fornal é grande? Tem mais forno que aqui? Quantos?", reply: "É. Uns quatro, mas do tamanho de casa.", back: "De casa?! Quem mora dentro?"}
+  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "Por que o Caolho abana o rabo para você? Ele não abana para ninguém.", reply: "Acho que ele lembra de alguma coisa.", back: "Lembra de você? Você já foi cachorro?"}

@@ -2,6 +2,7 @@
 # Só abrem em dia de mercado: hora de feira, depois que o arco j2_mapas levantou a flag j2_dia_de_mercado.
 - id: patio_quirino
   npc: quirino
+  at: [brasa_velha/patio_banca_2]
   cash: 20
   restockDays: 5
   when: {all: [{flag: j2_dia_de_mercado}, {time: {hourFrom: 8, hourTo: 18}}]}
@@ -12,6 +13,7 @@
 
 - id: patio_teodoro
   npc: teodoro
+  at: [brasa_velha/patio_banca_1]
   cash: 30
   restockDays: 5
   when: {time: {hourFrom: 8, hourTo: 17}}

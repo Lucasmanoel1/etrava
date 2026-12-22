@@ -3,39 +3,39 @@
 npc: abdon
 passing: true
 act1:
-  - "Três cobres por um balde de carvão. Ontem eram dois e meio, e meio cobre não existe."
-  - "Contei a lenha do pátio. Falta um feixe, ou sobra um erro meu, e eu não erro."
-  - "Se veio vender, fala o preço primeiro. Se veio comprar, também."
-  - "O livro de hoje fechou com dois cobres a mais. Isso me incomoda mais que faltar."
-  - "Comprei tinta nova para o livro. A velha estava rendendo demais, desconfiei."
-  - "Um carroceiro quis pagar com galinha. Galinha não cabe na coluna."
-  - "Minha pena raspa no papel. Cada traço é um cobre que eu escuto."
-  - "O fole novo custou o que dois velhos custaram juntos. Sopra igual."
-  - "Hoje é dia de pesar escória. Ninguém compra, mas eu peso."
-  - "Não pago nada antes de ver. Paguei uma vez antes de ver e ainda estou vendo."
-  - "Senta do outro lado da mesa. Desse lado está a soma."
-  - "Um balde furado custa mais que um balde novo. Só que aos poucos, e ninguém anota."
+  - {text: "Três cobres por um balde de carvão. Ontem eram dois e meio, e meio cobre não existe.", reply: "E para onde vai a metade?", back: "Para mim. Alguém tem que guardar."}
+  - {text: "Contei a lenha do pátio. Falta um feixe, ou sobra um erro meu, e eu não erro.", reply: "Conta de novo.", back: "Contei. O feixe está errado."}
+  - {text: "Se veio vender, fala o preço primeiro. Se veio comprar, também.", reply: "E se vim só passar?", back: "Então o preço é o tempo. Está correndo."}
+  - {text: "O livro de hoje fechou com dois cobres a mais. Isso me incomoda mais que faltar.", reply: "Dois cobres não reclamam.", back: "Reclamam em mim."}
+  - {text: "Comprei tinta nova para o livro. A velha estava rendendo demais, desconfiei.", reply: "E a nova rende menos?", back: "Rende certo. Já me acostumei com a diferença."}
+  - {text: "Um carroceiro quis pagar com galinha. Galinha não cabe na coluna.", reply: "Abre uma coluna de galinhas.", back: "Aí elas põem, e eu tenho que somar."}
+  - {text: "Minha pena raspa no papel. Cada traço é um cobre que eu escuto.", reply: "Então fala menos.", back: "Falar não custa. Escrever, sim."}
+  - {text: "O fole novo custou o que dois velhos custaram juntos. Sopra igual.", reply: "Pelo menos não sopra pior."}
+  - {text: "Hoje é dia de pesar escória. Ninguém compra, mas eu peso.", reply: "E quanto deu?", back: "Nada. Doze sacas de nada."}
+  - {text: "Não pago nada antes de ver. Paguei uma vez antes de ver e ainda estou vendo.", reply: "E o que era?", back: "Disseram que era um telhado."}
+  - {text: "Senta do outro lado da mesa. Desse lado está a soma.", reply: "E deste lado, o que está?", back: "O que falta."}
+  - {text: "Um balde furado custa mais que um balde novo. Só que aos poucos, e ninguém anota.", reply: "Anota você.", back: "Anotei. Por isso está furado e não vazio."}
 act2:
-  - "O carvão subiu um cobre por saco. Escrevi em vermelho, que é a cor da semana."
-  - "Mais gente na estrada é mais boca no Cadinho. A Ilda ganha, o pão some."
-  - "Agora conto as moedas duas vezes e mordo uma. Por desconfiança, não por fome."
-  - "Paguei o turno de ontem em carvão e metade. A outra metade fica para quando houver."
-  - "O sal está caro. Quase não uso sal, mas anoto o preço todo dia, por esporte."
-  - "Tenho um livro só para o que me devem. Está mais grosso que o outro."
-  - "Uma moça me pediu adiantamento. Adiantei um conselho, que é de graça."
-  - "Ferro velho vende melhor que ferro novo esta estação. Não entendo, mas anoto."
-  - "Os números da semana estão magros. Igual a todo mundo nessa fila."
-  - "Comprei uma vela mais grossa para fechar o livro à noite. Durou menos que a fina."
-  - "Dizem que tempo é dinheiro. Então eu estou devendo muito."
-  - "Cobrei um homem pelo banco que ele usou. Ele cobrou por ter esquentado o banco. Empatamos."
+  - {text: "O carvão subiu um cobre por saco. Escrevi em vermelho, que é a cor da semana.", reply: "E a semana passada?", back: "Preta. Dava gosto."}
+  - {text: "Mais gente na estrada é mais boca no Cadinho. A Ilda ganha, o pão some.", reply: "E o senhor come onde?", back: "Onde me convidam a revisar a conta."}
+  - {text: "Agora conto as moedas duas vezes e mordo uma. Por desconfiança, não por fome.", reply: "E que gosto tem?", back: "De quem já mordeu antes."}
+  - {text: "Paguei o turno de ontem em carvão e metade. A outra metade fica para quando houver.", reply: "E quando vai haver?", back: "Depois da linha vermelha."}
+  - {text: "O sal está caro. Quase não uso sal, mas anoto o preço todo dia, por esporte.", reply: "Esporte caro.", back: "É o único em que eu ganho."}
+  - {text: "Tenho um livro só para o que me devem. Está mais grosso que o outro.", reply: "E o meu nome, está nele?", back: "Está a página. O nome é que falta."}
+  - {text: "Uma moça me pediu adiantamento. Adiantei um conselho, que é de graça.", reply: "E qual foi?", back: "Gasta menos. Ela já sabia."}
+  - {text: "Ferro velho vende melhor que ferro novo esta estação. Não entendo, mas anoto.", reply: "O velho já provou que aguenta."}
+  - {text: "Os números da semana estão magros. Igual a todo mundo nessa fila.", reply: "Põe um zero do lado.", back: "Zero engorda só na mentira."}
+  - {text: "Comprei uma vela mais grossa para fechar o livro à noite. Durou menos que a fina.", reply: "Compra das duas e apaga a cara."}
+  - {text: "Dizem que tempo é dinheiro. Então eu estou devendo muito.", reply: "E paga em quê?", back: "Em dia. Sempre em dia."}
+  - {text: "Cobrei um homem pelo banco que ele usou. Ele cobrou por ter esquentado o banco. Empatamos.", reply: "Então os dois ficaram quentes."}
 any:
-  - {when: {weather: chuva}, text: "Lenha molhada pesa mais e queima menos. Pago pelo peso, perco no fogo."}
-  - {when: {weather: sol}, text: "Sol forte seca a tinta depressa. Um dia sem borrão no livro."}
-  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo. A conta de ontem ainda está esfriando."}
-  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Já fechei a coluna do dia. Se for gastar, deixa para amanhã."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga o que deve sem pechinchar. Anotei isso também."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Seu nome está do lado errado do livro. É só uma coluna, mas é a errada."}
-  - {when: {flag: aprendiz_de_avel}, text: "Gente de Pedra-Mansa pechincha com educação. Sai mais caro."}
-  - {when: {flag: operario_de_fornal}, text: "Quem vem de Fornal faz conta de cabeça. Gosto disso, mas confiro."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Trouxe o livro e duas penas. Assembleia gasta tinta."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Muita gente falando e ninguém dizendo número."}
+  - {when: {weather: chuva}, text: "Lenha molhada pesa mais e queima menos. Pago pelo peso, perco no fogo.", reply: "Paga depois de seco.", back: "Depois de seco ele some."}
+  - {when: {weather: sol}, text: "Sol forte seca a tinta depressa. Um dia sem borrão no livro.", reply: "E o que se faz sem borrão?", back: "Desconfio."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo. A conta de ontem ainda está esfriando.", reply: "Eu também estou."}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Já fechei a coluna do dia. Se for gastar, deixa para amanhã.", reply: "Só gasto a sua paciência.", back: "Essa está em outra coluna. Vazia."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga o que deve sem pechinchar. Anotei isso também.", reply: "Tem desconto por isso?", back: "Tem anotação. Vale mais."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Seu nome está do lado errado do livro. É só uma coluna, mas é a errada.", reply: "E como se passa para a outra?", back: "Traz troco."}
+  - {when: {flag: aprendiz_de_avel}, text: "Gente de Pedra-Mansa pechincha com educação. Sai mais caro.", reply: "Com licença: e por menos?", back: "Está vendo? Já me custou."}
+  - {when: {flag: operario_de_fornal}, text: "Quem vem de Fornal faz conta de cabeça. Gosto disso, mas confiro.", reply: "E eles acertam?", back: "Acertam. É isso que eu confiro."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Trouxe o livro e duas penas. Assembleia gasta tinta.", reply: "Uma pena é reserva?", back: "Uma é para o que dizem. A outra, para o que custa."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Muita gente falando e ninguém dizendo número.", reply: "Diz um você.", back: "Quarenta e um. É quanto falta."}

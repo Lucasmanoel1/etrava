@@ -378,8 +378,25 @@ public final class Economy {
     /** O comerciante está atendendo: presente, acordado, à vista, na área do jogador, e quer negociar. */
     public boolean canTrade(MerchantDef m) {
         ActorState npc = world.npcs.get(m.npc());
+        if (!noPonto(m)) return false;
         return npc != null && npc.present() && !npc.hidden && !SLEEPING.equals(npc.activity)
                 && world.areaId.equals(npc.areaId) && story.test(m.condition(), m.npc());
+    }
+
+    /** O comerciante está no ponto de venda dele ({@code at})? No meio da rua ele conversa, mas não vende. */
+    public boolean noPonto(MerchantDef m) {
+        ActorState npc = world.npcs.get(m.npc());
+        if (npc == null || npc.areaId == null) return false;
+        if (m.atList().isEmpty()) return true;
+        for (String at : m.atList()) {
+            int barra = at.indexOf('/');
+            if (!npc.areaId.equals(barra < 0 ? at : at.substring(0, barra))) continue;
+            if (barra < 0) return true;
+            var area = content.area(npc.areaId);
+            var p = area == null ? null : area.spots().get(at.substring(barra + 1));
+            if (p != null && Math.hypot(p.x() - npc.x, p.y() - npc.y) <= MerchantDef.ALCANCE_DO_PONTO) return true;
+        }
+        return false;
     }
 
     public boolean openTrade(String merchantId, List<SimEvent> events) {

@@ -12,9 +12,9 @@ nodes:
   forno:
     text: "Doze fornos, um aceso. Aqui ninguém briga por fogo; briga por turno."
     choices:
-      - {text: "Quem manda aqui?", goto: mesa}
-      - {text: "O que se paga no turno?", goto: carvao}
-      - {text: "O que há no sete?", goto: sete}
+      - {text: "Quem manda aqui?", alts: ["Quem decide as coisas aqui?", "E quem é o chefe?"], goto: mesa}
+      - {text: "O que se paga no turno?", alts: ["Quanto vale um turno?", "E a paga do turno?"], goto: carvao}
+      - {text: "O que há no sete?", alts: ["E o forno sete?", "Por que o sete está apagado?"], goto: sete}
       - text: "O cão do Nonô fez festa para mim."
         when: {flag: caolho_festa}
         goto: cao

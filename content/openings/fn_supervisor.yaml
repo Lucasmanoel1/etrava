@@ -2,60 +2,60 @@
 # Na caldeiraria das cinco e meia às duas; depois, na rua do Meio. Não fala da prensa nas falas comuns.
 npc: fn_supervisor
 act1:
-  - "Duas fornalhas acesas e três homens para quatro. A conta não fecha, e eu é que assino."
-  - "Lavei a lousa às cinco. Às cinco e meia já tinha número nela."
-  - "Meu pai também foi supervisor. Ele dizia que o apito é o único que nunca falta."
-  - "O giz acabou na quarta. Escrevi a cota com carvão, e ela ficou mais escura."
-  - "Tenho calo no polegar de tanto assinar. Lá embaixo chamam de calo de escritório."
-  - "Não me chame de chefe. Chefe mora no Alto; eu moro no Meio e trabalho no Fundo."
-  - "O livro tem trezentas páginas. Estou na duzentos e oito, e nenhuma é boa."
-  - "Quem chega antes do apito não ganha nada, mas eu vejo. Quem chega depois, eu também vejo."
-  - "A caldeira três assobia antes de todo mundo. Às vezes eu queria ser ela."
-  - "Comi em pé de novo. Sentado, a cota parece maior."
-  - "Mandaram uma vassoura nova. Durou até o turno da noite, e o turno da noite levou."
-  - "As luvas são de couro bom, da Companhia. Pena que só vieram as da mão direita."
-  - "Não durmo antes das dez. Fico contando de cabeça o que faltou."
-  - "A fornalha me pegou o bigode. Agora ele é mais curto de um lado, e ninguém comenta."
-  - "Gosto do barulho daqui. Barulho quer dizer que está andando."
-  - "Cinco minutos de atraso viram uma linha no livro. Uma linha vira uma pergunta lá em cima."
-  - "Tenho uma cadeira na sala do turno. Nunca sento, mas ela é minha."
-  - "Pedi lâmpada nova para o corredor. Chegou uma vela, com recibo."
-  - "Bebi da caneca errada, a da água da lousa. Hoje tudo tem gosto de giz."
-  - "O da fornalha dois canta no turno. Eu deixo, porque canto não pesa na cota."
-  - "Hoje cedo o vapor embaçou a lousa inteira. Por dez minutos ninguém devia nada."
+  - {text: "Duas fornalhas acesas e três homens para quatro. A conta não fecha, e eu é que assino.", reply: "O quarto homem é o senhor.", back: "Eu sou o que assina."}
+  - {text: "Lavei a lousa às cinco. Às cinco e meia já tinha número nela.", reply: "Número nasce sozinho nessa lousa."}
+  - {text: "Meu pai também foi supervisor. Ele dizia que o apito é o único que nunca falta.", reply: "O meu dizia para eu dormir antes dele."}
+  - {text: "O giz acabou na quarta. Escrevi a cota com carvão, e ela ficou mais escura.", reply: "Dá para ler até do portão."}
+  - {text: "Tenho calo no polegar de tanto assinar. Lá embaixo chamam de calo de escritório.", reply: "Lá embaixo o calo é na mão inteira."}
+  - {text: "Não me chame de chefe. Chefe mora no Alto; eu moro no Meio e trabalho no Fundo.", reply: "E como eu chamo?", back: "De Hask. E só quando precisar."}
+  - {text: "O livro tem trezentas páginas. Estou na duzentos e oito, e nenhuma é boa.", reply: "Pula para a trezentos.", back: "Já olhei. Está em branco. É a pior."}
+  - {text: "Quem chega antes do apito não ganha nada, mas eu vejo. Quem chega depois, eu também vejo.", reply: "Então o senhor não dorme."}
+  - {text: "A caldeira três assobia antes de todo mundo. Às vezes eu queria ser ela.", reply: "O senhor assobiaria bem."}
+  - {text: "Comi em pé de novo. Sentado, a cota parece maior.", reply: "Senta e vira a lousa para a parede.", back: "Eu sei o que está nela."}
+  - {text: "Mandaram uma vassoura nova. Durou até o turno da noite, e o turno da noite levou.", reply: "Vassoura boa anda sozinha."}
+  - {text: "As luvas são de couro bom, da Companhia. Pena que só vieram as da mão direita.", reply: "E a esquerda se vira?", back: "Como sempre se virou."}
+  - {text: "Não durmo antes das dez. Fico contando de cabeça o que faltou.", reply: "Conta o que não faltou. Acaba mais cedo."}
+  - {text: "A fornalha me pegou o bigode. Agora ele é mais curto de um lado, e ninguém comenta.", reply: "Eu não ia comentar.", back: "Então não comentou."}
+  - {text: "Gosto do barulho daqui. Barulho quer dizer que está andando.", reply: "Eu gosto quando ela para para respirar."}
+  - {text: "Cinco minutos de atraso viram uma linha no livro. Uma linha vira uma pergunta lá em cima.", reply: "E lá em cima respondem?", back: "Lá em cima só perguntam."}
+  - {text: "Tenho uma cadeira na sala do turno. Nunca sento, mas ela é minha.", reply: "Por que não senta?", back: "Porque aí alguém ia ver."}
+  - {text: "Pedi lâmpada nova para o corredor. Chegou uma vela, com recibo.", reply: "O recibo ilumina mais."}
+  - {text: "Bebi da caneca errada, a da água da lousa. Hoje tudo tem gosto de giz.", reply: "Faz bem para os números."}
+  - {text: "O da fornalha dois canta no turno. Eu deixo, porque canto não pesa na cota.", reply: "E canta bem?", back: "Canta no compasso da pá. É o que basta."}
+  - {text: "Hoje cedo o vapor embaçou a lousa inteira. Por dez minutos ninguém devia nada.", reply: "Devia embaçar toda segunda."}
 act2:
-  - "A cota subiu e o giz continua o mesmo. Escrevo os números menores para caberem."
-  - "Me deram um ajudante. Ele anota o que eu anoto, e alguém anota nós dois."
-  - "Cortaram dez minutos do almoço. Eu como mais rápido; a fome ainda não entendeu."
-  - "Passei a contar carvão por balde, não por saco. Saco mente, balde não tem como."
-  - "O livro novo chegou. Comecei pela página um com a mesma letra cansada."
-  - "Faz um mês que não vejo o sol do lado de fora. Dizem que ele continua lá em cima."
-  - "As luvas da mão esquerda chegaram. Agora me falta a direita, que gastou."
-  - "Fiz as contas da paga duas vezes. Deu menos nas duas."
-  - "A caldeira três parou de assobiar. Mandei olhar, porque o que não reclama me assusta."
-  - "Sonhei com a lousa. Ela estava vazia, e eu acordei achando ruim."
-  - "O apito agora toca dois minutos antes. Não fui eu que pedi, mas fui eu que ouvi as queixas."
-  - "Tem gente dobrando turno para pagar o quarto. Eu anoto as horas e não pergunto o quarto de ninguém."
-  - "O carvão chegou molhado. Pesa mais, e se paga pelo peso."
-  - "Engoli fuligem a manhã inteira. À tarde eu tusso relatório."
-  - "Me perguntaram se a cota um dia desce. Eu disse que desce, sim, junto com o Alto."
-  - "Assinei uma folha sem ler. Foi a primeira vez em doze anos, e ninguém notou, o que é pior."
-  - "Comprei botas novas com o dinheiro das velhas. Ficaram as velhas."
-  - "A lousa rachou num canto. Escrevo em volta da rachadura, como todo mundo aqui."
-  - "Pedi folga no domingo e me deram meio. Meio domingo é segunda com sol."
-  - "Hoje faltaram dois. Um com febre, o outro com motivo. Escrevi os dois como febre."
-  - "O vapor anda mais quente este mês. Ou eu é que esfriei, também pode ser."
+  - {text: "A cota subiu e o giz continua o mesmo. Escrevo os números menores para caberem.", reply: "Continua pesando igual."}
+  - {text: "Me deram um ajudante. Ele anota o que eu anoto, e alguém anota nós dois.", reply: "E quem anota o terceiro?"}
+  - {text: "Cortaram dez minutos do almoço. Eu como mais rápido; a fome ainda não entendeu.", reply: "A minha também não foi avisada."}
+  - {text: "Passei a contar carvão por balde, não por saco. Saco mente, balde não tem como.", reply: "O balde do almoxarifado tem fundo falso.", back: "Eu sei. Eu conto com ele."}
+  - {text: "O livro novo chegou. Comecei pela página um com a mesma letra cansada.", reply: "Ainda dá tempo de mudar a letra."}
+  - {text: "Faz um mês que não vejo o sol do lado de fora. Dizem que ele continua lá em cima.", reply: "Continua. Ontem durou dez minutos."}
+  - {text: "As luvas da mão esquerda chegaram. Agora me falta a direita, que gastou.", reply: "Casa a nova com a velha.", back: "Foi o que eu fiz. Não se gostam."}
+  - {text: "Fiz as contas da paga duas vezes. Deu menos nas duas.", reply: "Então pare na primeira."}
+  - {text: "A caldeira três parou de assobiar. Mandei olhar, porque o que não reclama me assusta.", reply: "E o que ela tinha?", back: "Nada. Estava só calada."}
+  - {text: "Sonhei com a lousa. Ela estava vazia, e eu acordei achando ruim.", reply: "Eu acordaria descansado."}
+  - {text: "O apito agora toca dois minutos antes. Não fui eu que pedi, mas fui eu que ouvi as queixas.", reply: "Dois minutos por dia. No fim do ano é um turno.", back: "Não faça essa conta alto."}
+  - {text: "Tem gente dobrando turno para pagar o quarto. Eu anoto as horas e não pergunto o quarto de ninguém.", reply: "É uma gentileza, não perguntar."}
+  - {text: "O carvão chegou molhado. Pesa mais, e se paga pelo peso.", reply: "Então vamos secar e devolver a água."}
+  - {text: "Engoli fuligem a manhã inteira. À tarde eu tusso relatório.", reply: "Tosse para o lado de lá, então."}
+  - {text: "Me perguntaram se a cota um dia desce. Eu disse que desce, sim, junto com o Alto.", reply: "Boa resposta. Mandaram anotar?", back: "Eu mesmo anoto as minhas."}
+  - {text: "Assinei uma folha sem ler. Foi a primeira vez em doze anos, e ninguém notou, o que é pior.", reply: "E o que dizia?", back: "É isso que não me deixa dormir."}
+  - {text: "Comprei botas novas com o dinheiro das velhas. Ficaram as velhas.", reply: "As velhas já sabem o caminho."}
+  - {text: "A lousa rachou num canto. Escrevo em volta da rachadura, como todo mundo aqui.", reply: "Se cair um pedaço, que caia o da cota."}
+  - {text: "Pedi folga no domingo e me deram meio. Meio domingo é segunda com sol.", reply: "Qual metade o senhor escolheu?", back: "A que chovia."}
+  - {text: "Hoje faltaram dois. Um com febre, o outro com motivo. Escrevi os dois como febre.", reply: "O senhor escreveu certo.", back: "Escrevi. Não espalhe."}
+  - {text: "O vapor anda mais quente este mês. Ou eu é que esfriei, também pode ser.", reply: "É ela. O senhor continua morno."}
 any:
-  - {when: {weather: fumaca}, text: "Com essa fumaça eu leio a lousa de perto. De longe ela diz o que quiser."}
-  - {when: {weather: chuva_fina}, text: "Goteira em cima da fornalha quatro. Chia o turno inteiro, e ninguém consegue cochilar em pé."}
-  - {when: {time: {hourFrom: 5.5, hourTo: 6.5}}, text: "Cedo assim, só eu e a caldeira acordados. Ela pelo menos não reclama de mim."}
-  - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Saí do turno agora. Me dê um minuto para lembrar que a rua não tem cota."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você bate a sua parte e não faz cena. Lá em cima isso não vale nada; aqui vale."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale da cota ou fale com outro. Tenho a lousa para encher."}
-  - {when: {flag: operario_de_fornal}, text: "Vi seu nome no livro hoje, na coluna certa. Não se acostume."}
-  - {when: {flag: aprendiz_de_avel}, text: "Você não é do turno e sabe segurar ferramenta. Aqui isso é mais raro do que parece."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, vá para casa. Anoto como falta justificada, e é raro eu anotar isso."}
-  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "A prensa anda tão bem que dá para ouvir o resto do turno. Eu não sabia que o resto fazia tanto barulho."}
-  - {when: {arc: {id: c1_prensa, stage: denunciada}}, text: "Desde aquela quarta, me olham diferente na saída. Ainda não sei de que lado."}
-  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Ficou uma folha em branco no livro. É a folha mais cara que eu já vi."}
-  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Lavo as mãos duas vezes depois do turno. Não adianta, mas eu lavo."}
+  - {when: {weather: fumaca}, text: "Com essa fumaça eu leio a lousa de perto. De longe ela diz o que quiser.", reply: "E o que ela diz a meu respeito?", back: "De longe, que está tudo certo."}
+  - {when: {weather: chuva_fina}, text: "Goteira em cima da fornalha quatro. Chia o turno inteiro, e ninguém consegue cochilar em pé.", reply: "Põe um balde com a cota escrita."}
+  - {when: {time: {hourFrom: 5.5, hourTo: 6.5}}, text: "Cedo assim, só eu e a caldeira acordados. Ela pelo menos não reclama de mim.", reply: "Eu também não reclamo. Hoje."}
+  - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Saí do turno agora. Me dê um minuto para lembrar que a rua não tem cota.", reply: "Tome o seu minuto."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você bate a sua parte e não faz cena. Lá em cima isso não vale nada; aqui vale.", reply: "Já me vale o dia."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale da cota ou fale com outro. Tenho a lousa para encher.", reply: "Da cota eu só sei que é muita."}
+  - {when: {flag: operario_de_fornal}, text: "Vi seu nome no livro hoje, na coluna certa. Não se acostume.", reply: "Vou copiar o dia num papel.", back: "Copie. Eu não repito."}
+  - {when: {flag: aprendiz_de_avel}, text: "Você não é do turno e sabe segurar ferramenta. Aqui isso é mais raro do que parece.", reply: "Aprendi com quem batia na minha mão."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, vá para casa. Anoto como falta justificada, e é raro eu anotar isso.", reply: "Vou. Obrigado por anotar certo."}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "A prensa anda tão bem que dá para ouvir o resto do turno. Eu não sabia que o resto fazia tanto barulho.", reply: "É o barulho de quem ainda tem emprego."}
+  - {when: {arc: {id: c1_prensa, stage: denunciada}}, text: "Desde aquela quarta, me olham diferente na saída. Ainda não sei de que lado.", reply: "Do lado de quem estava lá, talvez."}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Ficou uma folha em branco no livro. É a folha mais cara que eu já vi.", reply: "E o senhor vai escrever o quê nela?", back: "Não vou. É essa a despesa."}
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Lavo as mãos duas vezes depois do turno. Não adianta, mas eu lavo.", reply: "Eu também não sei onde ela fica."}

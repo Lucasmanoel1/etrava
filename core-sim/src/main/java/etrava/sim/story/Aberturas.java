@@ -34,7 +34,7 @@ final class Aberturas {
     }
 
     /** A próxima abertura do NPC, ou null se ele não tem nenhuma que valha agora. */
-    String proxima(String npcId) {
+    Line proxima(String npcId) {
         OpeningsDef def = content.openings().get(npcId);
         if (def == null) return null;
         List<Line> valem = def.lines(World.CAPITULO_INICIAL.equals(world.chapter) ? 1 : 2).stream()
@@ -57,7 +57,13 @@ final class Aberturas {
         List<Line> monte = momento ? doMomento : comuns;
         Line l = monte.get(sorte.nextInt(monte.size()));
         ditas.add(l.key());
-        return l.text();
+        return l;
+    }
+
+    /** Quantas falas ele já disse ao jogador: alterna as redações das escolhas de uma conversa para a outra. */
+    int conversas(String npcId) {
+        Set<String> d = world.falasDitas.get(npcId);
+        return d == null ? 0 : Math.max(0, d.size() - 1); // a fala do nó de início já conta: a 1ª conversa é a 0
     }
 
     private Set<String> ditas(String npcId) {

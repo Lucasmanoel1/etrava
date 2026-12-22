@@ -7,8 +7,8 @@ nodes:
   carroca:
     text: "A roda da esquerda canta desde o Posto. Se eu der óleo, ela canta mais baixo e pior."
     choices:
-      - {text: "Leva muita carga?", goto: carga}
-      - {text: "A estrada é longa?", goto: estrada}
+      - {text: "Leva muita carga?", alts: ["Pesada, hoje?", "O que vai na carroça?"], goto: carga}
+      - {text: "A estrada é longa?", alts: ["Falta muita estrada?", "E a estrada, como está?"], goto: estrada}
       - {text: "Boa viagem."}
   carga:
     text: "Sal, quase tudo. Sal pesa quieto, que é o pior jeito de pesar."

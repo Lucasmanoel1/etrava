@@ -10,6 +10,7 @@ nodes:
     text: "Ronda do Fundo ao Meio, de manhã e de tarde. Está em ordem, e vai continuar assim enquanto eu estiver nele."
     choices:
       - text: "Por que a ponte do canal fechou?"
+        alts: ["E a ponte, abre quando?", "O que houve com a ponte?"]
         when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}
         goto: ponte
       - text: "O bar de Ruhl tem banda. A guarda se importa?"

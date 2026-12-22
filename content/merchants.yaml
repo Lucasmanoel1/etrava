@@ -6,11 +6,14 @@
 #   buys:        categorias ou marcas que ele compra do jogador (paga 40% do que cobraria)
 #   restockDays: de quantos em quantos dias repõe
 #   when:        condição para aceitar negociar ("npc" = o próprio comerciante)
+#   at:          onde ele vende: "area" (a área toda) ou "area/ponto" (até 5 m do ponto); longe daí a
+#                escolha de comprar some da conversa e ele só conversa
 # Abre-se o comércio pela conversa, com o efeito {startTrade: <id>}.
 
 # A taverna é o comércio do vilarejo: comida, bebida, e compra o que sai da horta e do moinho.
 - id: taverna
   npc: taberneira
+  at: [taverna]
   cash: 40
   restockDays: 1
   when: {reputation: {faction: pedra_mansa, min: -25}}
@@ -27,6 +30,7 @@
 # O Posto da Encruzilhada: o que vem de fora. Até o M7 ele fica na área de teste, que faz as vezes da estrada.
 - id: posto
   npc: comerciante_posto
+  at: [estrada/posto_banca]
   cash: 120
   restockDays: 3
   stock:
@@ -54,6 +58,7 @@
 # Evaristo (D1): um nó de cada vez, e ele compra de volta sem perguntar.
 - id: miudezas
   npc: vendedor_no
+  at: [estrada/encruzilhada]
   cash: 40
   restockDays: 4
   stock:

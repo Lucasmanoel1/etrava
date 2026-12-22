@@ -15,11 +15,15 @@ import java.util.List;
  * @param buys        categorias ou marcas que ele compra do jogador
  * @param restockDays de quantos em quantos dias repõe o estoque
  * @param when        condição para aceitar negociar (com "npc" = o próprio comerciante); null = sempre
+ * @param at       onde ele vende: "area" (a área toda) ou "area/ponto" (a até {@link #ALCANCE_DO_PONTO} m do ponto);
+ *                 longe daí ele conversa, mas não vende. Ausente = em qualquer lugar
  * @param exchange câmbio: ausente = não troca moeda (só o cambista troca)
  * @param supply      de onde vem o estoque: ausente ou {@code local} = reposição local; {@code {caravan: id}} = só o que a caravana traz
  */
 public record MerchantDef(String id, String npc, int cash, List<Entry> stock, List<String> buys, int restockDays,
-        JsonNode when, JsonNode supply, Exchange exchange) {
+        JsonNode when, JsonNode supply, Exchange exchange, List<String> at) {
+    /** Até onde do ponto de venda o comerciante ainda está "na banca", em metros. */
+    public static final double ALCANCE_DO_PONTO = 5.0;
 
     /**
      * Câmbio (F1-03): este comerciante troca moeda. {@code taxa} é quantas unidades de {@code de} valem 1 de {@code para}.
@@ -30,6 +34,7 @@ public record MerchantDef(String id, String npc, int cash, List<Entry> stock, Li
     /** @param min estoque abaixo disso é reposto; @param max teto do estoque (o excedente some na reposição) */
     public record Entry(String item, int min, int max) {}
 
+    public List<String> atList() { return at != null ? at : List.of(); }
     public List<Entry> stockList() { return stock != null ? stock : List.of(); }
     public List<String> buysList() { return buys != null ? buys : List.of(); }
     public int restockEvery() { return restockDays > 0 ? restockDays : 3; }

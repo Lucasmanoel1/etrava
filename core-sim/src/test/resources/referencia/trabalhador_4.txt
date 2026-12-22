@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: e27b900d995329875a95149b943c8947585c917587915f70bc896c02a1d45482
+hash: 3a7d7fe4e30fbd1cc14bd06a86773417a6e574846e8fa52185e4528077d03cf3
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -537,16 +537,7 @@ cronica: d10 21:01 [jogador.area] Foi para oficina
 cronica: d10 21:01 [jogador.area] Foi para vila
 cronica: d10 21:01 [jogador.area] Foi para estrada
 cronica: d10 21:01 [jogador.area] Foi para vila
-cronica: d10 21:01 [jogador.area] Foi para oficina
-cronica: d10 21:01 [jogador.area] Foi para vila
-cronica: d10 21:01 [jogador.area] Foi para estrada
-cronica: d10 22:01 [jogador.area] Foi para vila
 cronica: d10 22:01 [jogador.area] Foi para estrada
-cronica: d11 02:00 [encontro] Encontro: lobos_estrada (2)
-cronica: d11 02:00 [jogador.dormiu] Sono interrompido
-cronica: d11 02:00 [jogador.area] Foi para oficina
-cronica: d11 02:00 [jogador.area] Foi para vila
-cronica: d11 02:00 [jogador.area] Foi para estrada
 cronica: d11 03:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
 cronica: d11 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d11 06:00 [jogador.area] Foi para oficina

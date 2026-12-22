@@ -7,8 +7,8 @@ nodes:
   balcao:
     text: "Senta. O nome vem com a sopa."
     choices:
-      - {text: "O que tem no fogo?", effects: [{startTrade: cadinho}]}
-      - {text: "O que andam dizendo?", goto: novidades}
+      - {text: "O que tem no fogo?", alts: ["O que saiu hoje da panela?", "Tem lugar e tem sopa?"], effects: [{startTrade: cadinho}]}
+      - {text: "O que andam dizendo?", alts: ["O que se conta no salão?", "Ouviu alguma boa?"], goto: novidades}
       - text: "Que convite é esse?"
         when: {has: {item: convite_despedida}}
         goto: convite

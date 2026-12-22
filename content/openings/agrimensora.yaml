@@ -2,56 +2,56 @@
 # por ninguém. Fica boa parte dos dois atos: Fornal (d1–6), a vila com a comitiva, e o vau a partir do d31.
 npc: agrimensora
 act1:
-  - "Cuidado onde pisa. Tem nó debaixo do seu pé."
-  - "A corda encolheu com o orvalho. Hoje o mundo ficou um palmo maior."
-  - "Estaca torta é como dente torto: ninguém esquece onde está."
-  - "Andei duzentos passos de corda e perdi a conta no último. Volto ao começo."
-  - "Minhas mãos cheiram a cânhamo. Lavo e continuam cheirando, então parei de lavar."
-  - "Tem uma vaca que deita em cima da minha linha. Ela entende de terra mais do que eu."
-  - "Carreguei estaca a manhã inteira. Se não se importa, eu sento enquanto você fala."
-  - "Medi uma cerca que ninguém lembra quem fez. Estava certa, por acaso."
-  - "O almoço da comitiva é pão e conta. Do pão eu gosto."
-  - "Sol na nuca, barro no joelho, corda no ombro. Dia normal."
-  - "Errei um nó ontem e o campo ficou dois passos mais largo. Alguém ficou contente sem saber."
-  - "Uso a mesma corda há nove anos. Remendada em quatro lugares, e eu conheço os quatro."
-  - "Fiz bolha no dedo de tanto dar nó. Quem diria que nó dá bolha."
-  - "As crianças pulam a minha corda como se fosse brincadeira. Às vezes é."
-  - "Se ouvir alguém contando passos em voz alta atrás do muro, sou eu. Não chame ninguém."
-  - "Escrevo os números no braço quando o papel acaba. Hoje acabou cedo."
-  - "Gosto de terreno plano. Ele não discute."
-  - "Corda molhada pesa o dobro e mede o mesmo. É a única coisa justa que eu conheço."
-  - "Meu chapéu voou para o campo do lado. Fui buscar e medi na volta, já que estava lá."
-  - "Comi de pé, ao lado da estaca. Ela não ofereceu cadeira."
+  - {text: "Cuidado onde pisa. Tem nó debaixo do seu pé.", reply: "Já tirei. Estragou?", back: "Não. Só acordou."}
+  - {text: "A corda encolheu com o orvalho. Hoje o mundo ficou um palmo maior.", reply: "Então andei menos do que achei."}
+  - {text: "Estaca torta é como dente torto: ninguém esquece onde está.", reply: "A senhora desentorta?", back: "Tiro e finjo que nunca esteve."}
+  - {text: "Andei duzentos passos de corda e perdi a conta no último. Volto ao começo.", reply: "Eu conto com você desta vez.", back: "Alto. E não ri no cem."}
+  - {text: "Minhas mãos cheiram a cânhamo. Lavo e continuam cheirando, então parei de lavar.", reply: "É cheiro de quem trabalha."}
+  - {text: "Tem uma vaca que deita em cima da minha linha. Ela entende de terra mais do que eu.", reply: "E ela deu o número certo?", back: "Deu a hora de parar."}
+  - {text: "Carreguei estaca a manhã inteira. Se não se importa, eu sento enquanto você fala.", reply: "Senta. Eu falo pouco.", back: "Pode falar muito. Eu fecho os olhos."}
+  - {text: "Medi uma cerca que ninguém lembra quem fez. Estava certa, por acaso.", reply: "Quem fez também contou passos."}
+  - {text: "O almoço da comitiva é pão e conta. Do pão eu gosto.", reply: "E da conta?", back: "A conta eu engulo."}
+  - {text: "Sol na nuca, barro no joelho, corda no ombro. Dia normal.", reply: "Falta alguma coisa na lista?", back: "Banho."}
+  - {text: "Errei um nó ontem e o campo ficou dois passos mais largo. Alguém ficou contente sem saber.", reply: "E você contou a ele?", back: "Contei à corda. Ela já sabia."}
+  - {text: "Uso a mesma corda há nove anos. Remendada em quatro lugares, e eu conheço os quatro.", reply: "Cada remendo tem história?", back: "Tem lugar. História é com o Registrador."}
+  - {text: "Fiz bolha no dedo de tanto dar nó. Quem diria que nó dá bolha.", reply: "E passa com quê?", back: "Com outro nó."}
+  - {text: "As crianças pulam a minha corda como se fosse brincadeira. Às vezes é.", reply: "E você também pula?", back: "Quando os homens olham para o outro lado."}
+  - {text: "Se ouvir alguém contando passos em voz alta atrás do muro, sou eu. Não chame ninguém.", reply: "E se eu contar junto?", back: "Aí me perco e a culpa é sua."}
+  - {text: "Escrevo os números no braço quando o papel acaba. Hoje acabou cedo.", reply: "Mostra. Isso é um sete?", back: "Era. Suei em cima."}
+  - {text: "Gosto de terreno plano. Ele não discute.", reply: "A subida é que gosta de conversa."}
+  - {text: "Corda molhada pesa o dobro e mede o mesmo. É a única coisa justa que eu conheço.", reply: "Devia cobrar por ela molhada."}
+  - {text: "Meu chapéu voou para o campo do lado. Fui buscar e medi na volta, já que estava lá.", reply: "E o dono do campo?", back: "Achou que era obra. Tirou o chapéu dele."}
+  - {text: "Comi de pé, ao lado da estaca. Ela não ofereceu cadeira.", reply: "Estaca é má anfitriã."}
 act2:
-  - "Perto da água a terra é mole. A estaca entra fácil e sai mais fácil ainda."
-  - "Pendurei a corda numa árvore para secar. Um passarinho já se mudou para o terceiro nó."
-  - "O rio come a margem um pouco por noite. Medi ontem, e hoje ela me deve meio passo."
-  - "Durmo ouvindo água. No começo dava vontade de levantar; agora só dá sono."
-  - "Acendi o fogo com lenha úmida. Eu fiquei defumada, a lenha nem tanto."
-  - "Lavo a corda no rio e ela volta mais curta. O rio também mede, do jeito dele."
-  - "Os sapos daqui contam mais alto que eu. Perdi a conta duas vezes por causa deles."
-  - "Achei um marco velho caído na lama. Alguém mediu isso antes de mim, e mediu bem."
-  - "Tem barro até no meu caderno. Os números agora têm cor de margem."
-  - "Pesquei um peixe pequeno com a corda, sem querer. Devolvi; ele não estava no registro."
-  - "A lona da tenda pinga no meu pé a noite inteira. Mudei o pé, não a lona."
-  - "Acordei com a corda enrolada no braço. Não lembro de ter dormido medindo."
-  - "No vau a gente vê quem vem antes de ouvir. Bom para quem gosta de silêncio."
-  - "Comprei uma panela de um carroceiro. Ela é torta e cozinha reto."
-  - "O frio da água sobe pela bota às seis em ponto. Mais pontual que qualquer registrador."
-  - "Remendei a corda num quinto lugar. Agora conheço cinco."
-  - "Daqui a ponte parece reta. De perto, nem tanto, como quase tudo."
-  - "Medi a sombra da tenda ao meio-dia, por costume. Não cresceu, e isso me acalma."
-  - "Molhei a bota até o tornozelo na travessia. Agora tenho uma bota de cada margem."
-  - "Faço conta de cabeça antes de dormir. Ontem sobrou um passo e eu não sei de onde."
+  - {text: "Perto da água a terra é mole. A estaca entra fácil e sai mais fácil ainda.", reply: "Então o rio está devolvendo."}
+  - {text: "Pendurei a corda numa árvore para secar. Um passarinho já se mudou para o terceiro nó.", reply: "E você deixou?", back: "É o melhor inquilino que a corda teve."}
+  - {text: "O rio come a margem um pouco por noite. Medi ontem, e hoje ela me deve meio passo.", reply: "E para onde vai o que ele come?", back: "Para a conta de alguém lá embaixo."}
+  - {text: "Durmo ouvindo água. No começo dava vontade de levantar; agora só dá sono.", reply: "Bom lugar para sonhar molhado."}
+  - {text: "Acendi o fogo com lenha úmida. Eu fiquei defumada, a lenha nem tanto.", reply: "Defumada dura mais."}
+  - {text: "Lavo a corda no rio e ela volta mais curta. O rio também mede, do jeito dele.", reply: "E em quem você acredita?", back: "Na corda. O rio muda de ideia."}
+  - {text: "Os sapos daqui contam mais alto que eu. Perdi a conta duas vezes por causa deles.", reply: "Conta com os pés, em vez da boca."}
+  - {text: "Achei um marco velho caído na lama. Alguém mediu isso antes de mim, e mediu bem.", reply: "E de quem era?", back: "Sem nome. Só a medida. Achei bonito."}
+  - {text: "Tem barro até no meu caderno. Os números agora têm cor de margem.", reply: "É a cor certa para eles."}
+  - {text: "Pesquei um peixe pequeno com a corda, sem querer. Devolvi; ele não estava no registro.", reply: "E ele entendeu?", back: "Foi embora sem assinar."}
+  - {text: "A lona da tenda pinga no meu pé a noite inteira. Mudei o pé, não a lona.", reply: "É mais fácil convencer o pé."}
+  - {text: "Acordei com a corda enrolada no braço. Não lembro de ter dormido medindo.", reply: "E deu quanto?", back: "Um braço certinho."}
+  - {text: "No vau a gente vê quem vem antes de ouvir. Bom para quem gosta de silêncio.", reply: "E o que já veio?", back: "Uma garça e uma preocupação."}
+  - {text: "Comprei uma panela de um carroceiro. Ela é torta e cozinha reto.", reply: "Reto é o que importa na panela."}
+  - {text: "O frio da água sobe pela bota às seis em ponto. Mais pontual que qualquer registrador.", reply: "Ele também sai às seis?", back: "Ele sai quando a bota permite."}
+  - {text: "Remendei a corda num quinto lugar. Agora conheço cinco.", reply: "Cinco conhecidos é uma boa turma."}
+  - {text: "Daqui a ponte parece reta. De perto, nem tanto, como quase tudo.", reply: "E as de perto, quem conserta?", back: "Quem atravessa."}
+  - {text: "Medi a sombra da tenda ao meio-dia, por costume. Não cresceu, e isso me acalma.", reply: "Alguma coisa tem que ficar do mesmo tamanho."}
+  - {text: "Molhei a bota até o tornozelo na travessia. Agora tenho uma bota de cada margem.", reply: "Qual ficou mais longe?", back: "A esquerda. É da outra comarca."}
+  - {text: "Faço conta de cabeça antes de dormir. Ontem sobrou um passo e eu não sei de onde.", reply: "Deve ser de quem mora em cima da linha.", back: "Não fala isso à noite."}
 any:
-  - {when: {weather: chuva}, text: "Corda molhada, mão dura, estaca escorregando. Volta mais tarde, que eu também volto."}
-  - {when: {weather: sol}, text: "Com sol a linha fica bonita no chão. Dura até a primeira cabra."}
-  - {when: {weather: fumaca}, text: "Fuligem no caderno de novo. Aqui até os números ficam pretos."}
-  - {when: {arc: {id: f7_agrimensora, stage: em_fornal}}, text: "A rua daqui é reta. A gente que anda nela, não."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo é melhor para medir. A sombra ainda não deitou em cima da linha."}
-  - {when: {time: {hourFrom: 19, hourTo: 22}}, text: "Já larguei a corda. Se for conversa de medida, fica para amanhã."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Segura a ponta um instante? Você segura melhor que o último."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala daí mesmo, por favor. A corda está esticada."}
-  - {when: {afflicted: {who: player, id: esquecimento}}, text: "Quer que eu escreva alguma coisa no seu braço? Eu escrevo no meu tudo o que esqueço."}
-  - {when: {flag: esteve_fora}, text: "Veio da estrada? Quantos passos, mais ou menos? Desculpa, é vício."}
-  - {when: {flag: operario_de_fornal}, text: "Você também passou por Fornal. A fuligem demora a sair do cabelo, eu sei."}
+  - {when: {weather: chuva}, text: "Corda molhada, mão dura, estaca escorregando. Volta mais tarde, que eu também volto.", reply: "Então abriga a corda e você."}
+  - {when: {weather: sol}, text: "Com sol a linha fica bonita no chão. Dura até a primeira cabra.", reply: "Põe um aviso para as cabras.", back: "Elas passam por cima do aviso."}
+  - {when: {weather: fumaca}, text: "Fuligem no caderno de novo. Aqui até os números ficam pretos.", reply: "O meu lenço também desistiu."}
+  - {when: {arc: {id: f7_agrimensora, stage: em_fornal}}, text: "A rua daqui é reta. A gente que anda nela, não.", reply: "E dá para medir gente?", back: "Dá. Mas elas se mexem."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo é melhor para medir. A sombra ainda não deitou em cima da linha.", reply: "Então não faço sombra.", back: "Um pouco para lá. Aí. Ótimo."}
+  - {when: {time: {hourFrom: 19, hourTo: 22}}, text: "Já larguei a corda. Se for conversa de medida, fica para amanhã.", reply: "De medida, nada. Só boa noite."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Segura a ponta um instante? Você segura melhor que o último.", reply: "Seguro. Esticada assim?", back: "Assim. Não respira tanto."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala daí mesmo, por favor. A corda está esticada.", reply: "Falo daqui: está bonita a linha."}
+  - {when: {afflicted: {who: player, id: esquecimento}}, text: "Quer que eu escreva alguma coisa no seu braço? Eu escrevo no meu tudo o que esqueço.", reply: "Escreve que eu volto.", back: "Vai ficar torto. Pronto."}
+  - {when: {flag: esteve_fora}, text: "Veio da estrada? Quantos passos, mais ou menos? Desculpa, é vício.", reply: "Uns muitos.", back: "Muitos mil. Vou aceitar. Vou dormir mal."}
+  - {when: {flag: operario_de_fornal}, text: "Você também passou por Fornal. A fuligem demora a sair do cabelo, eu sei.", reply: "O seu ainda tem?", back: "Atrás da orelha. Nunca sai tudo."}

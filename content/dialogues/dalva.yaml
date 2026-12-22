@@ -10,11 +10,13 @@ nodes:
     text: "Turno da tarde é forno com sono. Fala logo, que o fole não espera."
     choices:
       - text: "Preciso de braço no fole?"
+        alts: ["O fole quer mais um braço?", "Tem vaga no fole hoje?"]
         when: {job: fole_forno}
         effects: [{startJob: fole_forno}]
         goto: fole
-      - {text: "O que se paga no turno?", goto: carvao}
+      - {text: "O que se paga no turno?", alts: ["Quanto dá um turno?", "E a paga, como está?"], goto: carvao}
       - text: "E a Mina?"
+        alts: ["Viu a Mina?", "Como vai a Mina?"]
         when: {arc: {id: b2_carroca, stage: [pressao, averiguada]}}
         goto: mina
       - {text: "Até mais."}
@@ -29,7 +31,7 @@ nodes:
   de_cama:
     text: "O fole mordeu. Foi um segundo. Belmiro diz que são quatro dias de cama, eu digo que é exagero."
     choices:
-      - {text: "Dói muito?", goto: dor}
+      - {text: "Dói muito?", alts: ["E a dor?", "Como está o braço?"], goto: dor}
       - {text: "Descansa."}
   dor:
     text: "Dói mais ficar parada."

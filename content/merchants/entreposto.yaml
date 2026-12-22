@@ -2,6 +2,7 @@
 # caravana do sal (R3-02). Atende no horário de Rede (balcão, 06:00 às 20:00).
 - id: entreposto
   npc: rede
+  at: [bv_entreposto]
   cash: 80
   restockDays: 2
   supply: {caravan: caravana_sal}

@@ -2,58 +2,58 @@
 # desconfia e faz graça. As falas comuns não explicam a divisa: o nó de início pergunta por ela logo depois.
 npc: gil
 act1:
-  - "Pisei no sulco com o pé esquerdo hoje. Voltei e pisei de novo com o direito."
-  - "Meu pai dizia que trigo plantado na minguante sai envergonhado. O meu saiu tímido."
-  - "Achei um trevo de três folhas. Guardei, que de quatro ninguém acha mesmo."
-  - "Tenho uma galinha que só bota quando ninguém olha. Então eu não olho, e fico sem saber."
-  - "Escrevi num papel tudo o que plantei. Agora tenho dois papéis e nenhum inteiro."
-  - "Gato preto passou na frente da minha casa. Voltou e passou de novo. Deve ter esquecido alguma coisa."
-  - "Não varro a casa de noite. Meu pai varria, e olha onde ele está."
-  - "Hoje eu cheguei no campo antes de todo mundo. Todo mundo é um só, mas cheguei."
-  - "Tem uma pedra no meu campo que eu tiro todo ano. Todo ano ela volta, mais folgada."
-  - "Minha mão direita coça. Ou é dinheiro chegando, ou é urtiga."
-  - "Feijão com toucinho hoje. Sem o toucinho, mas a ideia estava lá."
-  - "Dizem que três espirros é visita. Espirrei quatro e chegou você."
-  - "Plantei a cebola do lado do alho. Os dois não se falam, igual gente."
-  - "O vento de hoje vem do lado certo. Não vou dizer qual, que dá azar."
-  - "Remendei o chapéu com palha de milho. Agora os passarinhos me seguem."
-  - "Meu pai não sabia ler e lia o céu inteiro. Eu sei ler e erro a chuva."
-  - "Joguei dado com o Lauro ontem. Perdi o que tinha e um pouco do que ia ter."
-  - "Uma coruja cantou no meu telhado. Mudei a cama de lado, por garantia."
-  - "A enxada é a mesma do meu pai. O cabo é o quarto e a lâmina é a segunda, mas é a mesma."
-  - "Não empresto sal. Sal emprestado volta como briga."
-  - "Mordi a língua no almoço. Alguém está falando de mim, e eu sei de que lado."
+  - {text: "Pisei no sulco com o pé esquerdo hoje. Voltei e pisei de novo com o direito.", reply: "E o campo aceitou?", back: "Aceitou. Mas ficou me olhando."}
+  - {text: "Meu pai dizia que trigo plantado na minguante sai envergonhado. O meu saiu tímido.", reply: "Fala bem dele, que ele levanta a cabeça."}
+  - {text: "Achei um trevo de três folhas. Guardei, que de quatro ninguém acha mesmo.", reply: "Três já é uma sorte de trabalhador."}
+  - {text: "Tenho uma galinha que só bota quando ninguém olha. Então eu não olho, e fico sem saber.", reply: "Pergunta para a galinha.", back: "E se ela mentir?"}
+  - {text: "Escrevi num papel tudo o que plantei. Agora tenho dois papéis e nenhum inteiro.", reply: "Junta os dois com goma.", back: "Aí são três papéis."}
+  - {text: "Gato preto passou na frente da minha casa. Voltou e passou de novo. Deve ter esquecido alguma coisa.", reply: "Esqueceu o azar. Voltou para levar.", back: "Não brinca com isso!"}
+  - {text: "Não varro a casa de noite. Meu pai varria, e olha onde ele está.", reply: "Onde ele está?", back: "Embaixo do pó, do mesmo jeito."}
+  - {text: "Hoje eu cheguei no campo antes de todo mundo. Todo mundo é um só, mas cheguei.", reply: "E ganhou de todo mundo."}
+  - {text: "Tem uma pedra no meu campo que eu tiro todo ano. Todo ano ela volta, mais folgada.", reply: "Cobra aluguel dela.", back: "Ela paga em topada."}
+  - {text: "Minha mão direita coça. Ou é dinheiro chegando, ou é urtiga.", reply: "Coça com a esquerda, aí vale dobro.", back: "Quem te disse? ...Funciona?"}
+  - {text: "Feijão com toucinho hoje. Sem o toucinho, mas a ideia estava lá.", reply: "E a ideia estava salgada?"}
+  - {text: "Dizem que três espirros é visita. Espirrei quatro e chegou você.", reply: "Então uma parte de mim é visita, e o resto não."}
+  - {text: "Plantei a cebola do lado do alho. Os dois não se falam, igual gente.", reply: "E quem está ganhando?", back: "O alho. Cala melhor."}
+  - {text: "O vento de hoje vem do lado certo. Não vou dizer qual, que dá azar.", reply: "Não digo que eu também reparei."}
+  - {text: "Remendei o chapéu com palha de milho. Agora os passarinhos me seguem.", reply: "É melhor companhia que espantalho.", back: "Espantalho pelo menos não bica."}
+  - {text: "Meu pai não sabia ler e lia o céu inteiro. Eu sei ler e erro a chuva.", reply: "E hoje, chove?", back: "Eu digo que não. Leva a capa."}
+  - {text: "Joguei dado com o Lauro ontem. Perdi o que tinha e um pouco do que ia ter.", reply: "O que você ia ter, já deve?", back: "Devo até quarta."}
+  - {text: "Uma coruja cantou no meu telhado. Mudei a cama de lado, por garantia.", reply: "E ela mudou também?", back: "Mudou. Para o lado de cá."}
+  - {text: "A enxada é a mesma do meu pai. O cabo é o quarto e a lâmina é a segunda, mas é a mesma.", reply: "Então é a mesma, sim.", back: "Todo mundo ri. Você não riu."}
+  - {text: "Não empresto sal. Sal emprestado volta como briga.", reply: "Nem pedi. Mas fico sabendo."}
+  - {text: "Mordi a língua no almoço. Alguém está falando de mim, e eu sei de que lado.", reply: "O lado do Bento?", back: "Eu não disse nome. Você ouviu? Eu não disse."}
 act2:
-  - "Tanta gente passando na estrada, e nenhuma traz notícia boa. Já nem pergunto, para não atrair."
-  - "Vendi meio saco de feijão para comprar meio saco de sal. Ficou tudo pela metade, eu inclusive."
-  - "Meu pai dizia que ano de muita carroça é ano de pouco pão. Dizia muita coisa, mas essa acertou."
-  - "Pendurei uma ferradura em cima da porta. Caiu na minha cabeça. Sorte não é para todo mundo."
-  - "O milho deste ano tem mais palha que espiga. Igual conversa de taverna."
-  - "Um forasteiro me pediu o caminho de Caldris. Mostrei o mais comprido, por costume."
-  - "Engordei uma galinha para vender e me afeiçoei. Agora ela come e eu olho."
-  - "Choveu de lado a semana inteira. Deve ser chuva de outro lugar, perdida."
-  - "Contei as telhas do telhado. Tenho uma de sobra e uma goteira. A conta não fecha."
-  - "Troquei uma abóbora por um par de meias. As meias já furaram; a abóbora, lá com ele, ainda está boa."
-  - "Dormi de botina para não perder tempo de manhã. Perdi foi o sono."
-  - "Achei no campo uma moeda tão gasta que não se sabe de onde é. Para comprar não serve; para sorte, serve."
-  - "Prometi a mim mesmo uma caneca só. Cumpri, e depois prometi outra."
-  - "O sapo que mora no meu poço está gordo. Pelo menos alguém aqui está."
-  - "Pedi em voz alta para a chuva parar, e ela parou. Agora tenho medo de pedir mais nada."
-  - "Pintei a porta de azul, que espanta mau-olhado. Sobrou tinta para meia janela."
-  - "O preço do sal está um assalto. E eu nem salgo tanto, é por princípio."
-  - "Ganhei um gato de um mascate. Na manhã seguinte, o gato foi embora com ele."
-  - "Este ano troquei a palha do telhado antes do inverno. Meu pai trocava depois. Vamos ver quem tinha razão."
-  - "Fiz um banco para a porta de casa. Cabe um só, que é para ninguém ficar."
-  - "Bom dia, ou boa tarde. Já não sei, que hoje começou cedo demais."
+  - {text: "Tanta gente passando na estrada, e nenhuma traz notícia boa. Já nem pergunto, para não atrair.", reply: "A minha notícia é que está tudo igual.", back: "Isso já é boa."}
+  - {text: "Vendi meio saco de feijão para comprar meio saco de sal. Ficou tudo pela metade, eu inclusive.", reply: "Duas metades dão um jantar."}
+  - {text: "Meu pai dizia que ano de muita carroça é ano de pouco pão. Dizia muita coisa, mas essa acertou.", reply: "E o que mais ele acertou?", back: "Que eu ia repetir tudo isso."}
+  - {text: "Pendurei uma ferradura em cima da porta. Caiu na minha cabeça. Sorte não é para todo mundo.", reply: "Pendura mais baixo."}
+  - {text: "O milho deste ano tem mais palha que espiga. Igual conversa de taverna.", reply: "Palha também serve para dormir."}
+  - {text: "Um forasteiro me pediu o caminho de Caldris. Mostrei o mais comprido, por costume.", reply: "Ele agradeceu?", back: "Agradeceu. Ainda deve estar indo."}
+  - {text: "Engordei uma galinha para vender e me afeiçoei. Agora ela come e eu olho.", reply: "Agora ela é da família.", back: "Não fala alto. Ela cobra."}
+  - {text: "Choveu de lado a semana inteira. Deve ser chuva de outro lugar, perdida.", reply: "Se ela perguntar, mostra o caminho."}
+  - {text: "Contei as telhas do telhado. Tenho uma de sobra e uma goteira. A conta não fecha.", reply: "Põe a telha na goteira.", back: "E se eu precisar da telha?"}
+  - {text: "Troquei uma abóbora por um par de meias. As meias já furaram; a abóbora, lá com ele, ainda está boa.", reply: "Pede de volta a abóbora."}
+  - {text: "Dormi de botina para não perder tempo de manhã. Perdi foi o sono.", reply: "O sono volta. A botina também."}
+  - {text: "Achei no campo uma moeda tão gasta que não se sabe de onde é. Para comprar não serve; para sorte, serve.", reply: "Deixa eu ver a sorte.", back: "De longe. Não se toca."}
+  - {text: "Prometi a mim mesmo uma caneca só. Cumpri, e depois prometi outra.", reply: "Então cumpriu duas promessas."}
+  - {text: "O sapo que mora no meu poço está gordo. Pelo menos alguém aqui está.", reply: "E o poço?", back: "O poço está magro."}
+  - {text: "Pedi em voz alta para a chuva parar, e ela parou. Agora tenho medo de pedir mais nada.", reply: "Pede moeda.", back: "Fala baixo! Se ouvem, é imposto."}
+  - {text: "Pintei a porta de azul, que espanta mau-olhado. Sobrou tinta para meia janela.", reply: "E o mau-olhado entra pela outra meia?", back: "...Você tinha que dizer isso."}
+  - {text: "O preço do sal está um assalto. E eu nem salgo tanto, é por princípio.", reply: "Princípio também tem gosto."}
+  - {text: "Ganhei um gato de um mascate. Na manhã seguinte, o gato foi embora com ele.", reply: "O gato tinha razão social com ele."}
+  - {text: "Este ano troquei a palha do telhado antes do inverno. Meu pai trocava depois. Vamos ver quem tinha razão.", reply: "Se não pingar, foi você.", back: "Se pingar, foi ele que me ensinou errado."}
+  - {text: "Fiz um banco para a porta de casa. Cabe um só, que é para ninguém ficar.", reply: "Eu falo em pé.", back: "É para isso que serve."}
+  - {text: "Bom dia, ou boa tarde. Já não sei, que hoje começou cedo demais.", reply: "Bom o que for.", back: "Isso. Assim não erra."}
 any:
-  - {when: {weather: chuva}, text: "Chuva lava o azar. Por isso eu fico um pouco debaixo dela."}
-  - {when: {weather: nublado}, text: "Céu fechado assim eu não semeio. Meu pai dizia que a semente fica triste."}
-  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Fim de tarde é a hora de falar dos outros. Começo por quem?"}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você dá sorte. Toda vez que passa, o dia melhora um pouco. Não abusa."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa rápido, que eu não quero azar no feijão."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho fundo desse jeito é de quem dorme com o pé virado para a porta. Muda a cama."}
-  - {when: {arc: {id: h2_divisa, stage: demarcada}}, text: "Toda manhã eu bato com o dedo nas estacas, para ver se continuam de pé."}
-  - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Tem gente que arranca o que não plantou. Não digo o nome, digo a direção."}
-  - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Agora passa gente pela faixa e me dá bom dia. Eu respondo, para não dar azar."}
-  - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Dizem que o campo do Bento abriu a boca. Eu é que não vou lá olhar dentro."}
-  - {when: {flag: operario_de_fornal}, text: "Fornal, é? Meu pai dizia que lá o ar tem gosto de moeda queimada. Ele nunca foi."}
+  - {when: {weather: chuva}, text: "Chuva lava o azar. Por isso eu fico um pouco debaixo dela.", reply: "Posso ficar também?", back: "Um pouco para lá. O meu azar é grande."}
+  - {when: {weather: nublado}, text: "Céu fechado assim eu não semeio. Meu pai dizia que a semente fica triste.", reply: "Então conta uma piada para ela."}
+  - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Fim de tarde é a hora de falar dos outros. Começo por quem?", reply: "Pela direção ou pelo nome?", back: "Pela direção, claro."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você dá sorte. Toda vez que passa, o dia melhora um pouco. Não abusa.", reply: "Vou racionar, então. Uma vez por dia.", back: "Uma está bom."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa rápido, que eu não quero azar no feijão.", reply: "Já passei. Com o pé direito.", back: "Obrigado. Isso é educação."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho fundo desse jeito é de quem dorme com o pé virado para a porta. Muda a cama.", reply: "E para onde eu viro?", back: "Para a parede. Ela já viu coisa pior."}
+  - {when: {arc: {id: h2_divisa, stage: demarcada}}, text: "Toda manhã eu bato com o dedo nas estacas, para ver se continuam de pé.", reply: "E respondem?", back: "Três batem bem. Uma está oca."}
+  - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Tem gente que arranca o que não plantou. Não digo o nome, digo a direção.", reply: "Era para lá?", back: "Eu não disse. Mas se você viu..."}
+  - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Agora passa gente pela faixa e me dá bom dia. Eu respondo, para não dar azar.", reply: "Bom dia, então. Mais um."}
+  - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Dizem que o campo do Bento abriu a boca. Eu é que não vou lá olhar dentro.", reply: "E se ele perguntar de você?", back: "Diz que eu não perguntei dele."}
+  - {when: {flag: operario_de_fornal}, text: "Fornal, é? Meu pai dizia que lá o ar tem gosto de moeda queimada. Ele nunca foi.", reply: "Ele acertou. É isso mesmo.", back: "Sem ir! Está vendo? Era assim em tudo."}

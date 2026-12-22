@@ -2,18 +2,18 @@
 npc: vendedor_no
 passing: true
 act1:
-  - "Voltou. Freguês que volta é freguês que pensou, e pensar cansa. Senta."
-  - "Agulha de osso, de ferro e de cobre. A de cobre não serve para costurar. Serve para outra coisa."
-  - "Tenho semente que pega em pedra. Em pedra, não. Mas pega."
-  - "Dormi no fogo do Posto. Acordei inteiro. Não é todo mundo que pode dizer isso."
-  - "Pavio que não fumega. Fumega, mas pouco. Menos que o do Ibbo, isso eu juro."
-  - "Ninguém aqui pechincha. Que lugar bom. Vou ficar mais uns dias."
-  - "Tudo no saco funciona. Funciona do jeito dele, mas funciona."
-  - "Já vendi para padre, para soldado e para quem enterra os dois. Todos voltaram. Quase todos."
-  - "O Ibbo me olha torto. Concorrência faz isso com a vista."
-  - "Pergunta o que quiser. Eu respondo tudo o que me perguntam. O que não perguntam, aí já é outro preço."
+  - {text: "Voltou. Freguês que volta é freguês que pensou, e pensar cansa. Senta.", reply: "Sento, mas a bolsa fica fechada.", back: "Fechada também pensa."}
+  - {text: "Agulha de osso, de ferro e de cobre. A de cobre não serve para costurar. Serve para outra coisa.", reply: "Que coisa?", back: "Para quem pergunta, ainda não."}
+  - {text: "Tenho semente que pega em pedra. Em pedra, não. Mas pega.", reply: "E pega em quê?", back: "Em quem compra."}
+  - {text: "Dormi no fogo do Posto. Acordei inteiro. Não é todo mundo que pode dizer isso.", reply: "E quem não pode dizer?", back: "Não está aqui para dizer, está?"}
+  - {text: "Pavio que não fumega. Fumega, mas pouco. Menos que o do Ibbo, isso eu juro.", reply: "Quanto menos?", back: "Um pouco menos que muito."}
+  - {text: "Ninguém aqui pechincha. Que lugar bom. Vou ficar mais uns dias.", reply: "Mais uns quantos?", back: "Até alguém pechinchar."}
+  - {text: "Tudo no saco funciona. Funciona do jeito dele, mas funciona.", reply: "Qual é o jeito dele?", back: "Demora um pouco para mostrar. Educado."}
+  - {text: "Já vendi para padre, para soldado e para quem enterra os dois. Todos voltaram. Quase todos.", reply: "E o quase?", back: "Ainda está a caminho."}
+  - {text: "O Ibbo me olha torto. Concorrência faz isso com a vista.", reply: "A vista ou o fogão?", back: "Fogão? Que fogão?"}
+  - {text: "Pergunta o que quiser. Eu respondo tudo o que me perguntam. O que não perguntam, aí já é outro preço.", reply: "O que eu não perguntei?", back: "Essa é boa. Essa custa mais."}
 any:
-  - {when: {weather: chuva}, text: "Chuva é bom para vender lona. Eu não vendo lona. Que pena."}
-  - {when: {time: {hourFrom: 17, hourTo: 21}}, text: "Fim de tarde, fogo aceso, e ninguém comprando. É a minha hora favorita para contar o que vendi."}
-  - {when: {arc: {id: d1_no, stage: [em_uso, sintomas]}}, text: "A viúva das maçãs passou aqui de novo, contente. Contente demais para comprar."}
-  - {when: {has: {item: no_de_cobre}}, text: "Esse aí na sua bolsa está bem guardado? Cobre gosta de ficar perto de gente."}
+  - {when: {weather: chuva}, text: "Chuva é bom para vender lona. Eu não vendo lona. Que pena.", reply: "Vende o que tapa a cabeça, então.", back: "Para cabeça eu tenho agulha."}
+  - {when: {time: {hourFrom: 17, hourTo: 21}}, text: "Fim de tarde, fogo aceso, e ninguém comprando. É a minha hora favorita para contar o que vendi.", reply: "E vendeu muito?", back: "O bastante para mudar de lugar logo."}
+  - {when: {arc: {id: d1_no, stage: [em_uso, sintomas]}}, text: "A viúva das maçãs passou aqui de novo, contente. Contente demais para comprar.", reply: "E isso não te preocupa?", back: "Freguês contente não volta. Isso preocupa."}
+  - {when: {has: {item: no_de_cobre}}, text: "Esse aí na sua bolsa está bem guardado? Cobre gosta de ficar perto de gente.", reply: "O meu está longe de todo mundo.", back: "Está? E você está longe de você?"}

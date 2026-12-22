@@ -3,71 +3,71 @@
 # Nada de Mir nem do antes. Com A2 em `averiguacao` (sob guarda no vau), só as falas marcadas `only`.
 npc: avel
 act1:
-  - "A dobradiça da minha porta range desde a primavera. Eu conserto a dos outros."
-  - "Dormi com o braço torto. Agora ele acha que manda em mim."
-  - "Carvão pela hora da morte. Daqui a pouco eu queimo a cadeira."
-  - "Perdi a lima pequena. Ela sempre aparece quando eu compro outra."
-  - "Esse parafuso tem rosca de um lado só. Quem fez estava com pressa ou com raiva."
-  - "Doran jura que o martelo dele é mais leve. Pesei os dois, e ele não quis saber."
-  - "A mão tremeu no furo fino hoje. Foi o frio. Vou dizer que foi o frio."
-  - "Marta quer a manivela do poço consertada. Vai pagar em sopa, que é como ela paga tudo."
-  - "Bento trouxe um arado quebrado e uma história comprida. O arado tinha conserto."
-  - "Mora um rato atrás da bancada. Come cera e não incomoda. Ainda."
-  - "Afiei três facas e cortei o dedo na quarta. A quarta era a minha."
-  - "Mola boa é a que a gente esquece que existe."
-  - "Pão duro no almoço. No jantar, o mesmo pão, mais duro."
-  - "O vento entra pela fresta da janela e assobia desafinado."
-  - "Odila manda descansar a vista. Descanso quando a peça ficar pronta."
-  - "Contei os dentes dessa engrenagem três vezes. Um sempre some na terceira."
-  - "Óleo de semente fede, mas não engrossa no frio. Cada um escolhe o que aguenta."
-  - "Fiz um apito para o Pipo. Me arrependi no primeiro assobio."
-  - "A chaleira furou e eu soldei. Agora a água tem gosto de solda."
-  - "Pouca conversa hoje. A cabeça ficou numa porca que não aperta."
-  - "As costas avisam a hora de parar. Eu finjo que não entendo a língua delas."
+  - {text: "A dobradiça da minha porta range desde a primavera. Eu conserto a dos outros.", reply: "Eu conserto a sua, hoje.", back: "Deixa. Já conheço a nota dela."}
+  - {text: "Dormi com o braço torto. Agora ele acha que manda em mim.", reply: "E o que ele mandou fazer?", back: "Segurar o copo com a outra."}
+  - {text: "Carvão pela hora da morte. Daqui a pouco eu queimo a cadeira.", reply: "A cadeira não. O banco, talvez."}
+  - {text: "Perdi a lima pequena. Ela sempre aparece quando eu compro outra.", reply: "Então compra outra.", back: "Comprei. Não funcionou."}
+  - {text: "Esse parafuso tem rosca de um lado só. Quem fez estava com pressa ou com raiva.", reply: "Dá para salvar?", back: "Dá. Com calma, que foi o que faltou."}
+  - {text: "Doran jura que o martelo dele é mais leve. Pesei os dois, e ele não quis saber.", reply: "E qual é mais leve?", back: "O dele. Não conta."}
+  - {text: "A mão tremeu no furo fino hoje. Foi o frio. Vou dizer que foi o frio.", reply: "Eu faço os furos finos hoje.", back: "Faz. Eu olho. Só olho."}
+  - {text: "Marta quer a manivela do poço consertada. Vai pagar em sopa, que é como ela paga tudo.", reply: "É sopa boa, pelo menos."}
+  - {text: "Bento trouxe um arado quebrado e uma história comprida. O arado tinha conserto.", reply: "E a história?", back: "Essa não tem peça."}
+  - {text: "Mora um rato atrás da bancada. Come cera e não incomoda. Ainda.", reply: "Ele já tem nome?", back: "Não dou nome a quem come a cera."}
+  - {text: "Afiei três facas e cortei o dedo na quarta. A quarta era a minha.", reply: "A nossa é sempre a que corta."}
+  - {text: "Mola boa é a que a gente esquece que existe.", reply: "E a ruim?", back: "A ruim faz questão de lembrar."}
+  - {text: "Pão duro no almoço. No jantar, o mesmo pão, mais duro.", reply: "Eu passo na Marta e trago sopa."}
+  - {text: "O vento entra pela fresta da janela e assobia desafinado.", reply: "Dá para tapar com cera.", back: "Se o rato deixar."}
+  - {text: "Odila manda descansar a vista. Descanso quando a peça ficar pronta.", reply: "Então a vista nunca descansa.", back: "É o que ela diz. Com mais palavras."}
+  - {text: "Contei os dentes dessa engrenagem três vezes. Um sempre some na terceira.", reply: "Eu conto do outro lado.", back: "Assim dá um a mais."}
+  - {text: "Óleo de semente fede, mas não engrossa no frio. Cada um escolhe o que aguenta.", reply: "Eu aguento o cheiro.", back: "Então a lata é sua."}
+  - {text: "Fiz um apito para o Pipo. Me arrependi no primeiro assobio.", reply: "Ele diz que não sabe assobiar.", back: "Ele diz."}
+  - {text: "A chaleira furou e eu soldei. Agora a água tem gosto de solda.", reply: "Fica bom com pão duro."}
+  - {text: "Pouca conversa hoje. A cabeça ficou numa porca que não aperta.", reply: "Deixo você e a porca."}
+  - {text: "As costas avisam a hora de parar. Eu finjo que não entendo a língua delas.", reply: "Eu traduzo: ela disse agora.", back: "Ela tem parentes aqui, pelo jeito."}
 act2:
-  - "Cada vez mais gente na estrada. Ninguém para, todo mundo olha a oficina."
-  - "Pagaram o conserto em ovos. Três estavam bons."
-  - "Comprei metade do carvão de sempre. Ou o fogo fica menor, ou o inverno."
-  - "O rato da bancada sumiu. Sinto falta, e isso me preocupa."
-  - "O olho direito já não acha o furo fino. O esquerdo acha e não conta."
-  - "Ferramenta boa dura mais que o dono. É o consolo de quem faz ferramenta."
-  - "Doran subiu o preço da ferradura e eu subi o da dobradiça. Continuamos amigos, só mais caros."
-  - "Fiz uma tranca nova para a taverna. Marta trancou o pagamento junto."
-  - "A lima perdida apareceu no bolso do avental. Não comento."
-  - "Ando mais consertando do que fazendo. É o que se faz quando o dinheiro encurta."
-  - "Acordei antes do galo e fiquei olhando a lareira apagada. Coisa de velho."
-  - "Um viajante me deu um banco torto por uma chave. Ele saiu ganhando, eu saí sentado."
-  - "A ferrugem chega mais depressa que os fregueses."
-  - "Tem dia que a peça fica pronta antes do almoço. Hoje não é esse dia."
-  - "Um carroceiro quis eixo novo pelo preço de remendo. Remendei a conversa e ele foi embora."
-  - "Acabou a cera. Estou passando sebo, e a oficina cheira a cozinha."
-  - "Odila trouxe um chá para a vista. A vista ficou igual, o chá era bom."
-  - "A geada queimou a couve da janela. Eu nem sabia que tinha couve."
-  - "Anda aparecendo moeda de longe na vila. Pesa diferente na mão."
-  - "Endireitei uma fivela de criança hoje. Foi o melhor serviço da semana."
-  - "Pus telha nova no canto da oficina. A velha ainda está melhor que a nova."
+  - {text: "Cada vez mais gente na estrada. Ninguém para, todo mundo olha a oficina.", reply: "Um dia um deles entra.", back: "Tomara que com uma roda quebrada."}
+  - {text: "Pagaram o conserto em ovos. Três estavam bons.", reply: "E os outros?", back: "Um já piava."}
+  - {text: "Comprei metade do carvão de sempre. Ou o fogo fica menor, ou o inverno.", reply: "Eu busco lenha seca."}
+  - {text: "O rato da bancada sumiu. Sinto falta, e isso me preocupa.", reply: "Ele volta quando fizer frio.", back: "Volta. Se for esperto."}
+  - {text: "O olho direito já não acha o furo fino. O esquerdo acha e não conta.", reply: "Deixa o furo fino comigo.", back: "Aos poucos. Não me aposenta hoje."}
+  - {text: "Ferramenta boa dura mais que o dono. É o consolo de quem faz ferramenta.", reply: "Mas alguém fica com ela.", back: "Fica. É bom que saiba usar."}
+  - {text: "Doran subiu o preço da ferradura e eu subi o da dobradiça. Continuamos amigos, só mais caros.", reply: "Amizade com reajuste."}
+  - {text: "Fiz uma tranca nova para a taverna. Marta trancou o pagamento junto.", reply: "E a chave?", back: "Ela trancou junto."}
+  - {text: "A lima perdida apareceu no bolso do avental. Não comento.", reply: "Também não vou comentar.", back: "Já comentou com a cara."}
+  - {text: "Ando mais consertando do que fazendo. É o que se faz quando o dinheiro encurta.", reply: "Consertar também é fazer."}
+  - {text: "Acordei antes do galo e fiquei olhando a lareira apagada. Coisa de velho.", reply: "Da próxima me acorda.", back: "Para quê? Para dois olharem?"}
+  - {text: "Um viajante me deu um banco torto por uma chave. Ele saiu ganhando, eu saí sentado.", reply: "Balança?", back: "Só quando eu penso."}
+  - {text: "A ferrugem chega mais depressa que os fregueses.", reply: "Posso passar óleo nas de fora.", back: "Pode. Nas dobradiças primeiro."}
+  - {text: "Tem dia que a peça fica pronta antes do almoço. Hoje não é esse dia.", reply: "Ainda sobra a tarde."}
+  - {text: "Um carroceiro quis eixo novo pelo preço de remendo. Remendei a conversa e ele foi embora.", reply: "E voltou?", back: "Volta. O eixo é teimoso igual a ele."}
+  - {text: "Acabou a cera. Estou passando sebo, e a oficina cheira a cozinha.", reply: "Dá fome trabalhar assim."}
+  - {text: "Odila trouxe um chá para a vista. A vista ficou igual, o chá era bom.", reply: "Mais um motivo para tomar."}
+  - {text: "A geada queimou a couve da janela. Eu nem sabia que tinha couve.", reply: "A gente tinha couve?", back: "Agora é que não."}
+  - {text: "Anda aparecendo moeda de longe na vila. Pesa diferente na mão.", reply: "E de onde é?", back: "De onde tem mais que aqui."}
+  - {text: "Endireitei uma fivela de criança hoje. Foi o melhor serviço da semana.", reply: "E de quem era?", back: "De um que já perdeu o sapato."}
+  - {text: "Pus telha nova no canto da oficina. A velha ainda está melhor que a nova.", reply: "Telha aprende com o tempo também."}
 any:
   # ---- o momento
-  - {when: {weather: chuva}, text: "Chuva enferruja tudo o que eu deixei lá fora. Inclusive a vontade."}
-  - {when: {all: [{weather: sol}, {time: {hourFrom: 13, hourTo: 17}}]}, text: "Sol bom para trabalhar na rua. Os curiosos também acham."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Chá ralo e a primeira lima do dia. O resto espera."}
-  - {when: {time: {hourFrom: 19.5, hourTo: 22}}, text: "A lareira já está fraca. Eu também, mas não conta para ela."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta aí, se quiser. O banco não morde, só balança."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou ocupado. Para alguns, eu sempre estou."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho fundo. Ou é sono ou é conta, e para nenhum dos dois eu tenho remédio."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite ouvindo a madeira estalar. A madeira dormiu melhor."}
-  - {when: {flag: esteve_fora}, text: "Voltou com o sapato gasto. Sapato eu não conserto."}
+  - {when: {weather: chuva}, text: "Chuva enferruja tudo o que eu deixei lá fora. Inclusive a vontade.", reply: "Eu recolho o que ficou.", back: "Deixa a vontade por último."}
+  - {when: {all: [{weather: sol}, {time: {hourFrom: 13, hourTo: 17}}]}, text: "Sol bom para trabalhar na rua. Os curiosos também acham.", reply: "Vou espantar os curiosos.", back: "Se um trouxer panela, deixa."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Chá ralo e a primeira lima do dia. O resto espera.", reply: "Faço outro, mais forte?", back: "Faz. Põe o dobro do que você acha."}
+  - {when: {time: {hourFrom: 19.5, hourTo: 22}}, text: "A lareira já está fraca. Eu também, mas não conta para ela.", reply: "Não conto. Ela já desconfiava."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta aí, se quiser. O banco não morde, só balança.", reply: "Sento. De que lado cai?", back: "Do que você escolher."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou ocupado. Para alguns, eu sempre estou.", reply: "Então volto depois."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho fundo. Ou é sono ou é conta, e para nenhum dos dois eu tenho remédio.", reply: "É um pouco dos dois.", back: "Então come. Isso eu resolvo."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite ouvindo a madeira estalar. A madeira dormiu melhor.", reply: "Amanhã a gente troca essa viga."}
+  - {when: {flag: esteve_fora}, text: "Voltou com o sapato gasto. Sapato eu não conserto.", reply: "O sapato aguenta mais uma.", back: "Você diz isso de tudo."}
   # ---- de cada origem
-  - {when: {flag: aprendiz_de_avel}, text: "Comeu? Não me olha assim, é pergunta de tio."}
-  - {when: {flag: aprendiz_de_avel}, text: "Arrumei a sua metade da bancada. Agora nenhum dos dois acha nada."}
-  - {when: {flag: operario_de_fornal}, text: "Você olha a bancada como quem conhece. Olha à vontade, mas não mexe."}
+  - {when: {flag: aprendiz_de_avel}, text: "Comeu? Não me olha assim, é pergunta de tio.", reply: "Comi.", back: "O quê? Não. Não diz. Tem pão ali."}
+  - {when: {flag: aprendiz_de_avel}, text: "Arrumei a sua metade da bancada. Agora nenhum dos dois acha nada.", reply: "A lima está do seu lado.", back: "Eu sei. Do meu lado que você arrumou."}
+  - {when: {flag: operario_de_fornal}, text: "Você olha a bancada como quem conhece. Olha à vontade, mas não mexe.", reply: "Só olho. É bancada de quem cuida.", back: "É de quem não tem outra."}
   # ---- A2: com o homem de fora por perto, ele não sai da oficina
-  - {when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}, text: "Hoje não saio. Tem serviço demais aqui dentro."}
-  - {when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}, text: "Fecha a porta quando entrar. É o vento."}
-  - {when: {arc: {id: a2_avel, stage: encontrado}}, text: "A oficina ficou quieta de novo. Era o que eu queria, eu acho."}
+  - {when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}, text: "Hoje não saio. Tem serviço demais aqui dentro.", reply: "Eu trago o que precisar de fora.", back: "Nada. ...Pregos. Se passar."}
+  - {when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}, text: "Fecha a porta quando entrar. É o vento.", reply: "Fechada. É só o vento mesmo?", back: "É. Só."}
+  - {when: {arc: {id: a2_avel, stage: encontrado}}, text: "A oficina ficou quieta de novo. Era o que eu queria, eu acho.", reply: "Não vou fazer barulho.", back: "Um pouco pode."}
   # ---- sob guarda no vau: enquanto durar, só estas
-  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Dormi na lona. As costas reclamaram por nós dois."}
-  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Aqui a comida chega na hora. É a única coisa que chega."}
-  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "O rio faz barulho a noite toda. Já sei de cor."}
-  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Me deram água e o canto da tenda. Do resto eu não falo aqui."}
-  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Contei as estacas da cerca. Vinte e duas. Não serve para nada, mas passa a hora."}
+  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Dormi na lona. As costas reclamaram por nós dois.", reply: "Trouxe um cobertor?", back: "Trouxe a mim. Já é muito peso."}
+  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Aqui a comida chega na hora. É a única coisa que chega.", reply: "E é boa?", back: "É quente. Não reclamo."}
+  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "O rio faz barulho a noite toda. Já sei de cor.", reply: "Lá em casa o silêncio é maior."}
+  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Me deram água e o canto da tenda. Do resto eu não falo aqui.", reply: "Falo eu, então. A oficina está de pé.", back: "É bom ouvir."}
+  - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Contei as estacas da cerca. Vinte e duas. Não serve para nada, mas passa a hora.", reply: "Vinte e duas aí. Aqui eu conto os dias.", back: "Não conta. Trabalha."}

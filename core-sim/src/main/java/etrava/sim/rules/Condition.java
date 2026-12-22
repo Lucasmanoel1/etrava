@@ -81,6 +81,9 @@ public sealed interface Condition {
     /** O trabalho pode começar agora: na janela de horário, com quem o dá disponível, ainda não feito hoje. */
     record Job(String id) implements Condition {}
 
+    /** O comerciante está no ponto de venda dele ({@code at} em merchants.yaml), e não de passagem pela rua. */
+    record Selling(String id) implements Condition {}
+
     /** O jogador está nesta área agora ({@code {here: estrada}}). */
     record Here(String area) implements Condition {}
 

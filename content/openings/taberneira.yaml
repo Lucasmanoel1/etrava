@@ -2,63 +2,63 @@
 # nada aqui obriga a cena a ser no balcão.
 npc: taberneira
 act1:
-  - "Se veio pelo calor, o fogo é de graça. A cadeira perto dele, não."
-  - "Quebraram outra caneca ontem. Ninguém viu, todo mundo ouviu."
-  - "Limpa o pé. Barro da estrada eu já tenho bastante."
-  - "Dormi mal, acordei cedo e o pão solou. Fala baixo."
-  - "O Bento deve três sopas e um pedido de desculpa. A sopa eu perdoo primeiro."
-  - "Sumiu uma colher de pau. Se estiver no seu bolso, eu não pergunto, só estendo a mão."
-  - "Tem um gato novo no telhado. Come mais que freguês e paga igual."
-  - "Você tem cara de quem vai pedir pouco e ficar muito."
-  - "Cebola. Não é choro, é cebola."
-  - "Minhas costas dizem que vai mudar o tempo. Elas erram, mas avisam."
-  - "Contei as moedas da semana duas vezes. Deu pouco nas duas."
-  - "O banco do meio está manco. Se for sentar, senta no da ponta."
-  - "Quem foi que ensinou o Pipo a assobiar? Quero o nome."
-  - "Lavei o avental hoje. Dura até o primeiro prato."
-  - "Um velho disse que a minha sopa lembrava a da mãe dele. Não sei se foi elogio, ele deixou metade."
-  - "Hoje já me pediram fiado, conselho e silêncio. Só tenho o último, e está acabando."
-  - "Entrou um marimbondo na cozinha. Quem matar ganha caneca cheia, quem gritar paga."
-  - "Aprendi a fazer conta com devedor. Nunca mais errei."
-  - "Trouxeram lenha molhada. A fumaça é o tempero do dia."
-  - "Procuro uma tampa que sirva na panela grande. Faz onze anos."
+  - {text: "Se veio pelo calor, o fogo é de graça. A cadeira perto dele, não.", reply: "Fico em pé, então. Em pé também esquenta."}
+  - {text: "Quebraram outra caneca ontem. Ninguém viu, todo mundo ouviu.", reply: "Eu não ouvi nada. Já estou aprendendo."}
+  - {text: "Limpa o pé. Barro da estrada eu já tenho bastante.", reply: "O barro é de brinde.", back: "Brinde eu varro."}
+  - {text: "Dormi mal, acordei cedo e o pão solou. Fala baixo.", reply: "Falo baixo. O pão eu como assim mesmo."}
+  - {text: "O Bento deve três sopas e um pedido de desculpa. A sopa eu perdoo primeiro.", reply: "E a desculpa, quanto vale?", back: "Quatro sopas. Ele sabe."}
+  - {text: "Sumiu uma colher de pau. Se estiver no seu bolso, eu não pergunto, só estendo a mão.", reply: "Revistei. Só tem migalha.", back: "Migalha é minha também."}
+  - {text: "Tem um gato novo no telhado. Come mais que freguês e paga igual.", reply: "Gato pelo menos não reclama do sal."}
+  - {text: "Você tem cara de quem vai pedir pouco e ficar muito.", reply: "Pouco eu peço. Muito, depende da cadeira."}
+  - {text: "Cebola. Não é choro, é cebola.", reply: "Nem perguntei.", back: "Mas olhou."}
+  - {text: "Minhas costas dizem que vai mudar o tempo. Elas erram, mas avisam.", reply: "As minhas avisam depois que choveu."}
+  - {text: "Contei as moedas da semana duas vezes. Deu pouco nas duas.", reply: "Conta a terceira. Às vezes elas têm pena."}
+  - {text: "O banco do meio está manco. Se for sentar, senta no da ponta.", reply: "Obrigado pelo aviso. E quem não foi avisado?", back: "Ri dele quem foi."}
+  - {text: "Quem foi que ensinou o Pipo a assobiar? Quero o nome.", reply: "Não fui eu. Eu só sei bater palma."}
+  - {text: "Lavei o avental hoje. Dura até o primeiro prato.", reply: "Então aproveito e elogio agora.", back: "Elogiado. Pode sair da frente do prato."}
+  - {text: "Um velho disse que a minha sopa lembrava a da mãe dele. Não sei se foi elogio, ele deixou metade.", reply: "Pela metade que comeu, foi elogio."}
+  - {text: "Hoje já me pediram fiado, conselho e silêncio. Só tenho o último, e está acabando.", reply: "Fico com um pedaço do silêncio."}
+  - {text: "Entrou um marimbondo na cozinha. Quem matar ganha caneca cheia, quem gritar paga.", reply: "Se eu gritar baixo, pago meia?"}
+  - {text: "Aprendi a fazer conta com devedor. Nunca mais errei.", reply: "Me ensina a conta.", back: "Primeiro fica me devendo."}
+  - {text: "Trouxeram lenha molhada. A fumaça é o tempero do dia.", reply: "Achei que era sopa nova."}
+  - {text: "Procuro uma tampa que sirva na panela grande. Faz onze anos.", reply: "Já tentou trocar a panela?", back: "Casei com a panela."}
 act2:
-  - "Quem vem da estrada chega com sede e com queixa. A sede eu resolvo."
-  - "Mudei o balcão um palmo para a esquerda. Três pessoas já bateram o quadril."
-  - "Estou fazendo render. Não pergunte o quê."
-  - "Achei a colher de pau que tinha sumido. Estava dentro da panela."
-  - "O gato do telhado teve cria. Era gata."
-  - "Já tem freguês que senta, pergunta o preço e levanta. Perguntar eu ainda não cobro."
-  - "Meu joelho estala quando eu subo da adega. Os ratos já sabem que sou eu."
-  - "Inventei um ensopado novo. É o velho com nome."
-  - "Uma mulher pediu chá. Fui procurar o bule e achei três contas velhas. Cobrei as três."
-  - "Se o assunto for comprido, ajuda a secar caneca."
-  - "Anda todo mundo contando moeda em voz baixa. Eu ouço igual."
-  - "Remendei a cortina com pano de saco. Agora a janela diz farinha."
-  - "Sonhei que o balcão andava. Acordei cansada de correr atrás."
-  - "Tem um freguês que só fala do cavalo. O cavalo deve ter mais assunto."
-  - "Hoje eu acordei de bom humor. Já passou."
-  - "Apostei em quem ia pedir desculpa primeiro. Perdi, fui eu, por engano."
-  - "O vinagre deste mês saiu melhor que o vinho. Não conta para quem bebe vinho."
-  - "Passei a manhã raspando vela de castiçal. É isso que chamam de descanso."
-  - "Consertaram a mesa do fundo com prego torto. Combina com a mesa."
-  - "Quer um conselho? Nunca case com quem promete lavar a panela depois."
+  - {text: "Quem vem da estrada chega com sede e com queixa. A sede eu resolvo.", reply: "Queixa eu deixo do lado de fora."}
+  - {text: "Mudei o balcão um palmo para a esquerda. Três pessoas já bateram o quadril.", reply: "Quatro. Acabei de bater.", back: "Põe gelo e não me conta."}
+  - {text: "Estou fazendo render. Não pergunte o quê.", reply: "Não pergunto. Mas o cheiro responde."}
+  - {text: "Achei a colher de pau que tinha sumido. Estava dentro da panela.", reply: "E ninguém achou na sopa?"}
+  - {text: "O gato do telhado teve cria. Era gata.", reply: "Vai distribuir ou vai criar?", back: "Quer um? Come igual a você."}
+  - {text: "Já tem freguês que senta, pergunta o preço e levanta. Perguntar eu ainda não cobro.", reply: "E quanto custava saber, se cobrasse?"}
+  - {text: "Meu joelho estala quando eu subo da adega. Os ratos já sabem que sou eu.", reply: "Se os ratos sabem, já é companhia."}
+  - {text: "Inventei um ensopado novo. É o velho com nome.", reply: "O velho era bom. Pode trocar o nome à vontade."}
+  - {text: "Uma mulher pediu chá. Fui procurar o bule e achei três contas velhas. Cobrei as três.", reply: "Da próxima eu peço água."}
+  - {text: "Se o assunto for comprido, ajuda a secar caneca.", reply: "Dá cá uma caneca, eu seco enquanto falo.", back: "Devagar. Essa já tem lasca."}
+  - {text: "Anda todo mundo contando moeda em voz baixa. Eu ouço igual.", reply: "E o que dizem os cochichos?", back: "Que falta moeda. Precisava cochichar?"}
+  - {text: "Remendei a cortina com pano de saco. Agora a janela diz farinha.", reply: "Melhor farinha que fiado."}
+  - {text: "Sonhei que o balcão andava. Acordei cansada de correr atrás.", reply: "Conseguiu alcançar?", back: "Só quando acordei."}
+  - {text: "Tem um freguês que só fala do cavalo. O cavalo deve ter mais assunto.", reply: "Pergunta o nome do cavalo. Ele vai chorar."}
+  - {text: "Hoje eu acordei de bom humor. Já passou.", reply: "Volto amanhã para ver se pega."}
+  - {text: "Apostei em quem ia pedir desculpa primeiro. Perdi, fui eu, por engano.", reply: "Desculpa por engano vale dobrado."}
+  - {text: "O vinagre deste mês saiu melhor que o vinho. Não conta para quem bebe vinho.", reply: "Segredo meu. Do vinagre também."}
+  - {text: "Passei a manhã raspando vela de castiçal. É isso que chamam de descanso.", reply: "O meu descanso é ver você descansar.", back: "Então cansa os olhos longe daqui."}
+  - {text: "Consertaram a mesa do fundo com prego torto. Combina com a mesa.", reply: "Mesa torta não derruba caneca de quem bebe depressa."}
+  - {text: "Quer um conselho? Nunca case com quem promete lavar a panela depois.", reply: "E prometer lavar depois de comer, vale?", back: "É a mesma promessa, com a barriga cheia."}
 any:
-  - {when: {weather: chuva}, text: "Chove, e de repente todo mundo gosta da minha sopa."}
-  - {when: {weather: chuva}, text: "A goteira mudou de lugar. Eu mudei o balde."}
-  - {when: {weather: chuva}, text: "Com essa chuva, até quem me deve aparece."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "O que está no chão é de ontem, e ontem ainda não me pagou."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Já varri aí. Se cair migalha, é com você."}
-  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Última caneca. Eu digo isso toda noite, mas hoje é com sono."}
-  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Daqui a pouco apago o lampião, e quem ficar bebe no escuro."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a ponta do pão para você. Não espalha, que eu tenho fama."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu atendo sem suspirar. Repara, que é raro."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah. É você."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala logo, que eu tenho caneca para lavar."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Se eu cochilar em pé, me chama. Com respeito."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de pão de anteontem. Dormiu?"}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Dá para sentir o seu calor daqui. Fica longe do pão."}
-  - {when: {flag: esteve_fora}, text: "Estrada dá fome. Isso não é carinho, é comércio."}
-  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "A Lina serviu a mesma sopa duas vezes. Cobrei as duas. Alguém aqui tem que estar acordado."}
-  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "O Anselmo dormiu no banco da praça às três da tarde. Antes ele dormia às três da manhã. Algum dia acerta."}
-  - {when: {arc: {id: d1_no, stage: expulsa}}, text: "A casa da Celi está fechada. Ninguém comprou as maçãs, e agora ninguém tem maçã. Esperteza."}
+  - {when: {weather: chuva}, text: "Chove, e de repente todo mundo gosta da minha sopa.", reply: "Com chuva ou sem chuva, eu gosto."}
+  - {when: {weather: chuva}, text: "A goteira mudou de lugar. Eu mudei o balde.", reply: "Podia pôr o balde debaixo do Bento."}
+  - {when: {weather: chuva}, text: "Com essa chuva, até quem me deve aparece.", reply: "Então reza para chover a semana toda."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "O que está no chão é de ontem, e ontem ainda não me pagou.", reply: "O de ontem não fui eu."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Já varri aí. Se cair migalha, é com você.", reply: "Como de boca fechada."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Última caneca. Eu digo isso toda noite, mas hoje é com sono.", reply: "Dorme um pouco. O balcão não foge.", back: "Já sonhei que fugia."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Daqui a pouco apago o lampião, e quem ficar bebe no escuro.", reply: "No escuro a cerveja fica até melhor."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a ponta do pão para você. Não espalha, que eu tenho fama.", reply: "Não conto. A fama continua a mesma.", back: "Acho bom. Come antes que esfrie."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu atendo sem suspirar. Repara, que é raro.", reply: "Reparei. Vou me comportar para durar."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Ah. É você.", reply: "Sou eu. Também não esperava festa."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala logo, que eu tenho caneca para lavar.", reply: "Então falo outra hora."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Se eu cochilar em pé, me chama. Com respeito.", reply: "Eu chamo. De longe, por via das dúvidas."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de pão de anteontem. Dormiu?", reply: "Dormi pouco. Estou tão mal assim?", back: "Pão de anteontem ainda serve. Para sopa."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Dá para sentir o seu calor daqui. Fica longe do pão.", reply: "Vou deitar. Guarda uma casca para mim."}
+  - {when: {flag: esteve_fora}, text: "Estrada dá fome. Isso não é carinho, é comércio.", reply: "Então eu pago com fome.", back: "Paga com moeda. A fome eu já tenho."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "A Lina serviu a mesma sopa duas vezes. Cobrei as duas. Alguém aqui tem que estar acordado.", reply: "Eu tomei uma das duas."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "O Anselmo dormiu no banco da praça às três da tarde. Antes ele dormia às três da manhã. Algum dia acerta.", reply: "Vou cobrir ele com alguma coisa.", back: "Cobre com o chapéu. É o que ele perde."}
+  - {when: {arc: {id: d1_no, stage: expulsa}}, text: "A casa da Celi está fechada. Ninguém comprou as maçãs, e agora ninguém tem maçã. Esperteza.", reply: "Vou passar por lá e bater na porta."}

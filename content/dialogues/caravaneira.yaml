@@ -6,11 +6,12 @@ nodes:
   estrada:
     text: "Doze horas de ida e doze de volta, e a mula não sabe contar nenhuma. Fala, que o sal não espera."
     choices:
-      - {text: "Quanto é a passagem?", goto: passagem}
+      - {text: "Quanto é a passagem?", alts: ["Tem lugar na carroça?", "Quanto cobra para me levar?"], goto: passagem}
       - text: "E se eu pagar a passagem com trabalho?"
+        alts: ["Posso ir trabalhando?", "E de braço, serve?"]
         when: {job: guarda_caravana}
         goto: guarda
-      - {text: "O sal custa mais aqui do que lá?", goto: preco}
+      - {text: "O sal custa mais aqui do que lá?", alts: ["E o preço do sal, muda muito?", "O sal vale mais em qual ponta?"], goto: preco}
       - text: "Ouvi dizer que os Cantões vão segurar o sal de remédio."
         when: {knows: {who: caravaneira, fact: f1_restricao_sal}}
         goto: sal_cantoes

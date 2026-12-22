@@ -4,25 +4,25 @@
 npc: fn_jonas
 passing: true
 act1:
-  - "Acordei às dez, que para mim é madrugada. Não conta para o meu irmão."
-  - "O Emil acha que eu não como. Eu como, só que não na frente dele, que ele conta."
-  - "Durmo de dia e ouço o mercado inteiro pela parede. Sei o preço do sal sem sair da cama."
-  - "Segundo turno tem uma vantagem: o Hask já gastou a voz quando eu chego."
-  - "Perdi um botão da camisa. Vou dizer que é moda."
-  - "Tem uma cadeira no corredor que é minha. Ninguém sabe disso, nem a dona."
-  - "Joguei dado ontem e ganhei uma moeda. Gastei duas comemorando."
-  - "Não sou de reclamar. Reclamo baixo, que é outra coisa."
-  - "Perguntaram se eu e o Emil somos irmãos mesmo. Ele ficou com a carne, eu fiquei com o juízo."
-  - "Fuligem no cabelo, fuligem na orelha. Minha mãe diria que eu saí do forno."
-  - "Tenho uma meia de cada cor. De longe ninguém repara, e de perto eu já fui embora."
-  - "O bar fecha à meia-noite e eu saio às onze e cinquenta e nove. Pontual para alguma coisa."
-  - "Faço cara de sono o dia inteiro. Economiza conversa."
-  - "Comprei um pente. Usei uma vez e ele achou que era trabalho demais."
+  - {text: "Acordei às dez, que para mim é madrugada. Não conta para o meu irmão.", reply: "Bom dia, então. Baixinho."}
+  - {text: "O Emil acha que eu não como. Eu como, só que não na frente dele, que ele conta.", reply: "E ele acerta a conta?", back: "Sempre para menos."}
+  - {text: "Durmo de dia e ouço o mercado inteiro pela parede. Sei o preço do sal sem sair da cama.", reply: "E a quanto está hoje?", back: "Caro. Gritaram duas vezes."}
+  - {text: "Segundo turno tem uma vantagem: o Hask já gastou a voz quando eu chego.", reply: "De manhã ele gasta tudo com a gente."}
+  - {text: "Perdi um botão da camisa. Vou dizer que é moda.", reply: "Aberta em cima ou embaixo?", back: "Onde cair o próximo."}
+  - {text: "Tem uma cadeira no corredor que é minha. Ninguém sabe disso, nem a dona.", reply: "A dona sabe. Ela sempre sabe."}
+  - {text: "Joguei dado ontem e ganhei uma moeda. Gastei duas comemorando.", reply: "É o melhor prejuízo que existe."}
+  - {text: "Não sou de reclamar. Reclamo baixo, que é outra coisa.", reply: "Reclama. Eu ouço baixo também."}
+  - {text: "Perguntaram se eu e o Emil somos irmãos mesmo. Ele ficou com a carne, eu fiquei com o juízo.", reply: "Dá para ver pelo queixo.", back: "E pelo prato, ele diria."}
+  - {text: "Fuligem no cabelo, fuligem na orelha. Minha mãe diria que eu saí do forno.", reply: "Bem passado, pelo menos."}
+  - {text: "Tenho uma meia de cada cor. De longe ninguém repara, e de perto eu já fui embora.", reply: "Agora que reparei, é tarde.", back: "Já fui embora, está vendo?"}
+  - {text: "O bar fecha à meia-noite e eu saio às onze e cinquenta e nove. Pontual para alguma coisa.", reply: "Um minuto de caneca vale o turno."}
+  - {text: "Faço cara de sono o dia inteiro. Economiza conversa.", reply: "Funcionou. Quase não falei com você."}
+  - {text: "Comprei um pente. Usei uma vez e ele achou que era trabalho demais.", reply: "Coitado do pente."}
 any:
-  - {when: {time: {hourFrom: 10, hourTo: 14}}, text: "Ainda é a minha manhã. Fala devagar."}
-  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Saí da caldeira agora. A cerveja já está me esperando, educada."}
-  - {when: {weather: fumaca}, text: "Fumaça? Para quem passa a tarde dentro da caldeiraria, isso aqui é ar de serra."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não pergunta demais. Gente assim é rara, e eu coleciono."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. Estou indo para algum lugar. Qualquer um."}
-  - {when: {flag: operario_de_fornal}, text: "Você é do primeiro turno, não é? Obrigado por deixar a caldeira quente."}
-  - {when: {flag: aprendiz_de_avel}, text: "Você não é daqui, dá para ver pela bota. Ainda tem cor."}
+  - {when: {time: {hourFrom: 10, hourTo: 14}}, text: "Ainda é a minha manhã. Fala devagar.", reply: "Devagar: bom... dia."}
+  - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Saí da caldeira agora. A cerveja já está me esperando, educada.", reply: "Não deixo ela esperando."}
+  - {when: {weather: fumaca}, text: "Fumaça? Para quem passa a tarde dentro da caldeiraria, isso aqui é ar de serra.", reply: "Então respira fundo por mim."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não pergunta demais. Gente assim é rara, e eu coleciono.", reply: "Quantos já tem?", back: "Com você, dois e meio."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. Estou indo para algum lugar. Qualquer um.", reply: "Vai com calma. O qualquer não foge."}
+  - {when: {flag: operario_de_fornal}, text: "Você é do primeiro turno, não é? Obrigado por deixar a caldeira quente.", reply: "E você devolve quente?", back: "Morna. É o segundo turno."}
+  - {when: {flag: aprendiz_de_avel}, text: "Você não é daqui, dá para ver pela bota. Ainda tem cor.", reply: "Dou uma semana para ela.", back: "Quatro dias. Já apostei."}

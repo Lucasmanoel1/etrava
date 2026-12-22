@@ -2,59 +2,59 @@
 # Não fala de Torek nem da conta que dizem que não fecha. O nó `portao` (cobrança com preço) tem keep.
 npc: garran
 act1:
-  - "Seis carroças, onze a pé, um bode sem dono. O bode eu anotei à parte."
-  - "Treze telhas no telhado do balcão. Ontem eram catorze, e o vento não deixou recibo."
-  - "Comi de pé, contando. A sopa entrou na conta de ontem."
-  - "Uma mula parou no meio do portão e ficou. Anotei como gente; ficou mais que muita gente."
-  - "Minha letra é pequena para o livro durar. O livro dura, a vista é que não."
-  - "Pergunte o que quiser. As duas primeiras são de graça."
-  - "Faz frio no portão de madrugada. Conto as tosses, que também passam."
-  - "O Vicente me trouxe pão. Anotei: um pão, de boa vontade, a devolver em boa vontade."
-  - "Dois de carroça, um a cavalo, eu de pé. Estou sempre na conta, mas sempre no fim."
-  - "Tenho três penas, duas tintas e uma paciência. A paciência é a que acaba primeiro."
-  - "Errei uma soma hoje cedo. Corrigi antes do almoço, e o almoço desceu melhor."
-  - "Quem passa duas vezes no mesmo dia, eu anoto duas vezes. Não é desconfiança, é aritmética."
-  - "Este banco tem um pé mais curto. Calcei com o livro do ano passado; enfim serviu para alguma coisa."
-  - "Um menino quis saber quantos passaram desde sempre. Disse que não sei, e ele saiu decepcionado comigo."
-  - "Bom dia, pela ordem. Se alguém chegou antes, também já foi cumprimentado."
-  - "A fumaça do forno de todos chega até o balcão. Anoto os dias em que ela não chega: nenhum até agora."
-  - "Quatro pés de boi contam como um boi. Levei um mês para convencer o Vicente."
-  - "A Ilda manda sopa para o balcão quando sobra. Anoto como doação; ela diz que é empréstimo."
-  - "Tenho tinta até o fim do mês. Depois escrevo com carvão e peço desculpa ao livro."
-  - "Fico mais tranquilo com tudo escrito. Até o que eu esqueci está ali, esperando."
-  - "O Rui conta baixinho e eu conto alto. Somando os dois, dá uma pessoa normal."
+  - {text: "Seis carroças, onze a pé, um bode sem dono. O bode eu anotei à parte.", reply: "E o bode foi para onde?", back: "Consta como em trânsito."}
+  - {text: "Treze telhas no telhado do balcão. Ontem eram catorze, e o vento não deixou recibo.", reply: "Suspeita de alguém?", back: "De um menino e de uma pedra. Falta prova."}
+  - {text: "Comi de pé, contando. A sopa entrou na conta de ontem.", reply: "E a de hoje?", back: "Vai na de amanhã. A sopa vive adiantada."}
+  - {text: "Uma mula parou no meio do portão e ficou. Anotei como gente; ficou mais que muita gente.", reply: "E pagou como gente?", back: "Com menos discussão."}
+  - {text: "Minha letra é pequena para o livro durar. O livro dura, a vista é que não.", reply: "Empresta a do livro.", back: "Ele também só vê o que eu mostro."}
+  - {text: "Pergunte o que quiser. As duas primeiras são de graça.", reply: "E a terceira?", back: "Essa era a segunda. Cuidado."}
+  - {text: "Faz frio no portão de madrugada. Conto as tosses, que também passam.", reply: "E quantas hoje?", back: "Vinte e duas. Uma era minha."}
+  - {text: "O Vicente me trouxe pão. Anotei: um pão, de boa vontade, a devolver em boa vontade.", reply: "E como se devolve?", back: "Com o que faltar no dia dele."}
+  - {text: "Dois de carroça, um a cavalo, eu de pé. Estou sempre na conta, mas sempre no fim.", reply: "Fico na conta depois de você.", back: "Então deixo de ser o último. Que estranho."}
+  - {text: "Tenho três penas, duas tintas e uma paciência. A paciência é a que acaba primeiro.", reply: "Eu trouxe um pouco da minha.", back: "Anotado. Um pouco. Devolvo sexta."}
+  - {text: "Errei uma soma hoje cedo. Corrigi antes do almoço, e o almoço desceu melhor.", reply: "E qual era o erro?", back: "Um homem que voltou. Contei como dois."}
+  - {text: "Quem passa duas vezes no mesmo dia, eu anoto duas vezes. Não é desconfiança, é aritmética.", reply: "E se eu passar três?", back: "Aí eu pergunto se perdeu alguma coisa."}
+  - {text: "Este banco tem um pé mais curto. Calcei com o livro do ano passado; enfim serviu para alguma coisa.", reply: "O livro sustentou o dono."}
+  - {text: "Um menino quis saber quantos passaram desde sempre. Disse que não sei, e ele saiu decepcionado comigo.", reply: "Podia ter inventado um número.", back: "Podia. E ele ia dormir com ele errado."}
+  - {text: "Bom dia, pela ordem. Se alguém chegou antes, também já foi cumprimentado.", reply: "Bom dia, por último.", back: "Não há último antes da noite."}
+  - {text: "A fumaça do forno de todos chega até o balcão. Anoto os dias em que ela não chega: nenhum até agora.", reply: "Vai chegar um dia.", back: "Deixei a linha pronta. Espero não usar."}
+  - {text: "Quatro pés de boi contam como um boi. Levei um mês para convencer o Vicente.", reply: "E ele, o que defendia?", back: "Quatro. Tinha lógica. Era uma lógica cara."}
+  - {text: "A Ilda manda sopa para o balcão quando sobra. Anoto como doação; ela diz que é empréstimo.", reply: "E no fim do mês?", back: "A gente soma e não fala disso."}
+  - {text: "Tenho tinta até o fim do mês. Depois escrevo com carvão e peço desculpa ao livro.", reply: "E ele perdoa?", back: "Mancha menos do que a tinta."}
+  - {text: "Fico mais tranquilo com tudo escrito. Até o que eu esqueci está ali, esperando.", reply: "E o que está lá esperando?", back: "Se eu soubesse, não esperava."}
+  - {text: "O Rui conta baixinho e eu conto alto. Somando os dois, dá uma pessoa normal.", reply: "E um conta a soma do outro?", back: "Conferimos na sexta. Dá certo três vezes em quatro."}
 act2:
-  - "Trinta e uma carroças ontem. Passei a usar as duas mãos e uma tábua."
-  - "Gente de toda parte agora. Escrevo o nome como ouço, e se ouço errado o nome fica errado para sempre."
-  - "Comprei um livro novo. O velho ficou sem página e eu fiquei sem moeda."
-  - "A tinta subiu de preço. Escrevo mais apertado, e a letra reclama."
-  - "Hoje passou um homem com três filhos e um saco vazio. Anotei os quatro e o saco."
-  - "Dormi no balcão, de livro aberto. Acordei com a página marcada na bochecha."
-  - "Contei mais pés e menos carroças. A estrada está andando a pé."
-  - "O sal na sopa da Ilda diminuiu. Não anoto, mas percebo."
-  - "Faço as contas em voz alta para não dormir. O Vicente diz que conta junto; não conta."
-  - "Ninguém sabe a data certa, mas eu sei. Está no alto da página, onde ninguém olha."
-  - "Quebrei um dente num pão de ontem. O pão saiu inteiro."
-  - "Cumprimento todo mundo pelo nome que anotei. Metade corrige, a outra metade aceita o nome novo."
-  - "O portão range mais. Ou passa mais gente, ou eu fiquei velho de ouvido."
-  - "Bom dia. A terceira pergunta de hoje já foi; pode fazer a quarta, mas sem garantia."
-  - "Tenho câimbra no dedo da pena. Conto de cabeça até passar."
-  - "Gente do Posto, de Fornal, dos Cantões. A coluna de onde vieram ficou a maior do livro."
-  - "Contei as moscas do balcão por falta de carroça. Deu quarenta, e nenhuma parou para eu conferir."
-  - "Usei o verso da página de ontem. O livro já não cabe nos dias."
-  - "Um velho perguntou se eu lembrava dele. Não lembrava, mas achei o nome dele no livro, e ele chorou."
-  - "Durmo atrás do balcão. É a parede mais firme que eu tenho."
-  - "Dizem que o pão vai subir de novo. Já reservei uma coluna para isso."
+  - {text: "Trinta e uma carroças ontem. Passei a usar as duas mãos e uma tábua.", reply: "A tábua ajuda?", back: "Ela não erra. Também não anota."}
+  - {text: "Gente de toda parte agora. Escrevo o nome como ouço, e se ouço errado o nome fica errado para sempre.", reply: "E o meu, como está?", back: "Certo. Perguntei duas vezes."}
+  - {text: "Comprei um livro novo. O velho ficou sem página e eu fiquei sem moeda.", reply: "Os dois ficaram vazios.", back: "O livro, por pouco tempo."}
+  - {text: "A tinta subiu de preço. Escrevo mais apertado, e a letra reclama.", reply: "Letra também tem fome."}
+  - {text: "Hoje passou um homem com três filhos e um saco vazio. Anotei os quatro e o saco.", reply: "E o saco, como se chama?", back: "\"Vazio, por ora.\""}
+  - {text: "Dormi no balcão, de livro aberto. Acordei com a página marcada na bochecha.", reply: "Que dia dizia?", back: "Quinta. Era sábado."}
+  - {text: "Contei mais pés e menos carroças. A estrada está andando a pé.", reply: "Pé gasta menos que roda.", back: "Gasta outra coisa."}
+  - {text: "O sal na sopa da Ilda diminuiu. Não anoto, mas percebo.", reply: "Eu também percebi.", back: "Então somos dois. Já é quase um dado."}
+  - {text: "Faço as contas em voz alta para não dormir. O Vicente diz que conta junto; não conta.", reply: "E em que número ele para?", back: "No sete. Depois mexe a boca."}
+  - {text: "Ninguém sabe a data certa, mas eu sei. Está no alto da página, onde ninguém olha.", reply: "E que dia é hoje?", back: "É a quarta pergunta desta página. Valeu."}
+  - {text: "Quebrei um dente num pão de ontem. O pão saiu inteiro.", reply: "Anota o pão como arma.", back: "Está em \"ferramentas\". É provisório."}
+  - {text: "Cumprimento todo mundo pelo nome que anotei. Metade corrige, a outra metade aceita o nome novo.", reply: "E ficam com ele?", back: "Um voltou mês passado e atendeu."}
+  - {text: "O portão range mais. Ou passa mais gente, ou eu fiquei velho de ouvido.", reply: "Ou o portão ficou velho de gente."}
+  - {text: "Bom dia. A terceira pergunta de hoje já foi; pode fazer a quarta, mas sem garantia.", reply: "E a quinta?", back: "A quinta sou eu que faço: o senhor dorme?"}
+  - {text: "Tenho câimbra no dedo da pena. Conto de cabeça até passar.", reply: "Até quanto vai de cabeça?", back: "Até alguém falar comigo."}
+  - {text: "Gente do Posto, de Fornal, dos Cantões. A coluna de onde vieram ficou a maior do livro.", reply: "E a coluna de para onde vão?", back: "Está quase vazia. Ninguém responde."}
+  - {text: "Contei as moscas do balcão por falta de carroça. Deu quarenta, e nenhuma parou para eu conferir.", reply: "Alguma pagou?", back: "Uma caiu na tinta. Considerei quitado."}
+  - {text: "Usei o verso da página de ontem. O livro já não cabe nos dias.", reply: "Os dias é que não cabem no livro."}
+  - {text: "Um velho perguntou se eu lembrava dele. Não lembrava, mas achei o nome dele no livro, e ele chorou.", reply: "E o senhor disse o quê?", back: "O dia, a hora e que chovia. Bastou."}
+  - {text: "Durmo atrás do balcão. É a parede mais firme que eu tenho.", reply: "E ela conta alguma coisa?", back: "O vento. De ouvido."}
+  - {text: "Dizem que o pão vai subir de novo. Já reservei uma coluna para isso.", reply: "E a coluna já tem número?", back: "Tem. A lápis, por esperança."}
 any:
-  - {when: {weather: chuva}, text: "Chuva no portão. Conto as poças, já que gente não passa."}
-  - {when: {weather: nublado}, text: "Dia nublado é bom de contar. Ninguém passa correndo, e quem não corre é fácil de anotar."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Primeira página do dia, ainda limpa. Não me suje a primeira linha."}
-  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "Fim de tarde no portão. A conta da noite é mais curta e mais desconfiada."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. O seu nome eu já escrevo com a letra boa."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode passar. Já anotei; não precisa ficar para conferir."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho de febre. Senta no banco, que eu conto por nós dois."}
-  - {when: {flag: esteve_fora}, text: "Faz dias que não entra na minha conta. Deixei a linha em branco, esperando."}
-  - {when: {flag: rota_cobra}, text: "Agora o livro tem duas colunas, a de quem passa e a de quem paga. A segunda é sempre a mais curta."}
-  - {when: {flag: operario_de_fornal}, text: "De Fornal, a pé, sem carroça. Tenho uma coluna inteira de gente igual a você."}
-  - {when: {flag: rota_saiu}, only: true, text: "Livro amarrado. Hoje eu só conto a noite que falta."}
-  - {when: {flag: rota_saiu}, only: true, text: "Pela primeira vez não sei quanta gente passou hoje. Não gosto disso."}
+  - {when: {weather: chuva}, text: "Chuva no portão. Conto as poças, já que gente não passa.", reply: "E deu quantas?", back: "Dezenove. Vinte, você pisou numa."}
+  - {when: {weather: nublado}, text: "Dia nublado é bom de contar. Ninguém passa correndo, e quem não corre é fácil de anotar.", reply: "Eu também vim devagar.", back: "Reparei. Letra bonita, a sua linha."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Primeira página do dia, ainda limpa. Não me suje a primeira linha.", reply: "Eu fico do lado de fora da linha."}
+  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "Fim de tarde no portão. A conta da noite é mais curta e mais desconfiada.", reply: "E eu, sou de qual?", back: "Da curta. Por enquanto."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. O seu nome eu já escrevo com a letra boa.", reply: "Posso ver?", back: "De longe. Assim. É essa."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Pode passar. Já anotei; não precisa ficar para conferir.", reply: "Passo, então.", back: "Passou. Onze e vinte."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho de febre. Senta no banco, que eu conto por nós dois.", reply: "E em que número eu estou?", back: "Trinta e sete e meio. Bebe água."}
+  - {when: {flag: esteve_fora}, text: "Faz dias que não entra na minha conta. Deixei a linha em branco, esperando.", reply: "Pode preencher.", back: "Já preenchi. Faltava só a tinta secar."}
+  - {when: {flag: rota_cobra}, text: "Agora o livro tem duas colunas, a de quem passa e a de quem paga. A segunda é sempre a mais curta.", reply: "E o que entra no meio?", back: "A noite. É quando eu olho as duas."}
+  - {when: {flag: operario_de_fornal}, text: "De Fornal, a pé, sem carroça. Tenho uma coluna inteira de gente igual a você.", reply: "E eles voltam?", back: "A coluna não tem volta. Nunca tive coragem de abrir."}
+  - {when: {flag: rota_saiu}, only: true, text: "Livro amarrado. Hoje eu só conto a noite que falta.", reply: "E quanto falta?", back: "Uma vela e meia."}
+  - {when: {flag: rota_saiu}, only: true, text: "Pela primeira vez não sei quanta gente passou hoje. Não gosto disso.", reply: "E como é não saber?", back: "Largo. Tem espaço demais."}

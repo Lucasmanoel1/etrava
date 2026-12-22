@@ -2,64 +2,64 @@
 # As falas comuns não falam de sono: o que depende do arco D1 fica em `any`, com condição.
 npc: lina
 act1:
-  - "A mesa do canto pediu vinho e pagou em ovo. A mãe aceitou. Eu que não vou fritar."
-  - "Fala andando, que eu tenho prato na mão."
-  - "Passou uma carroça com a roda pintada de azul. Fiquei olhando até virar a curva."
-  - "Quebrei uma caneca e a mãe disse que foi o gato. Ela me deve uma."
-  - "Tenho calo de alça de balde. Ainda não sei se é de orgulho ou de raiva."
-  - "Alguém deixou uma moeda de outro lugar na mesa. Guardei. Vai que um dia eu passo por lá."
-  - "O pomar está cheio de vespa hoje. Elas gostam de maçã caída e de mim."
-  - "A mãe diz que eu ando com a cabeça na estrada. Melhor que no balde."
-  - "Já decorei o pedido de todo mundo da vila. Quero gente nova, nem que seja para errar."
-  - "Lavei roupa a manhã toda. Minhas mãos estão mais limpas que a roupa."
-  - "Sorri para um bêbado e ele achou que era desconto. Não era."
-  - "Se eu ganhasse uma moeda por cada 'só mais uma', já estava longe daqui."
-  - "Tem uma bota largada no caminho do poço faz três dias. Estou torcendo pelo dono."
-  - "Do telhado da taverna dá para ver a estrada. Não conta para a mãe que eu subo."
-  - "Cortei o dedo numa casca de pão. Não, sério. O pão daqui é assim."
-  - "Um homem me perguntou se eu era a dona. Respondi que ainda não, graças."
-  - "Aprendi três palavras com um viajante. Uma acho que era palavrão."
-  - "Prendi o cabelo com um garfo. Ninguém reparou, e isso diz muito sobre esta vila."
-  - "A colheita da manhã paga pouco e cansa muito. Igual à tarde, só que com sol."
-  - "Contei os passos até a encruzilhada. Não fui, só contei."
-  - "A Nalia me deu uma pedra com furo. Disse que dá para ver longe. Dá para ver a Nalia."
+  - {text: "A mesa do canto pediu vinho e pagou em ovo. A mãe aceitou. Eu que não vou fritar.", reply: "Fritado, eu ajudo a comer."}
+  - {text: "Fala andando, que eu tenho prato na mão.", reply: "Ando. Cuidado com o banco.", back: "Eu conheço o banco. Olha você."}
+  - {text: "Passou uma carroça com a roda pintada de azul. Fiquei olhando até virar a curva.", reply: "Para onde ela ia?", back: "Para lá. É só o que eu sei de tudo."}
+  - {text: "Quebrei uma caneca e a mãe disse que foi o gato. Ela me deve uma.", reply: "O gato confessou?", back: "Miou. Ela aceitou."}
+  - {text: "Tenho calo de alça de balde. Ainda não sei se é de orgulho ou de raiva.", reply: "De braço forte."}
+  - {text: "Alguém deixou uma moeda de outro lugar na mesa. Guardei. Vai que um dia eu passo por lá.", reply: "De onde ela era?", back: "De longe. Dá para sentir no peso."}
+  - {text: "O pomar está cheio de vespa hoje. Elas gostam de maçã caída e de mim.", reply: "Bom gosto, o das vespas.", back: "Ih. Fala isso para a mãe. Não, não fala."}
+  - {text: "A mãe diz que eu ando com a cabeça na estrada. Melhor que no balde.", reply: "O balde não vai a lugar nenhum mesmo."}
+  - {text: "Já decorei o pedido de todo mundo da vila. Quero gente nova, nem que seja para errar.", reply: "Então hoje eu mudo o meu.", back: "Muda. Me surpreende."}
+  - {text: "Lavei roupa a manhã toda. Minhas mãos estão mais limpas que a roupa.", reply: "É o cabelo que vai agradecer."}
+  - {text: "Sorri para um bêbado e ele achou que era desconto. Não era.", reply: "E o que era?", back: "Cansaço com dente."}
+  - {text: "Se eu ganhasse uma moeda por cada 'só mais uma', já estava longe daqui.", reply: "Só mais uma, então.", back: "Está vendo? Uma moeda."}
+  - {text: "Tem uma bota largada no caminho do poço faz três dias. Estou torcendo pelo dono.", reply: "E se vier o outro pé?", back: "Aí é uma história."}
+  - {text: "Do telhado da taverna dá para ver a estrada. Não conta para a mãe que eu subo.", reply: "E o que passa hoje?", back: "Poeira. Mas da boa."}
+  - {text: "Cortei o dedo numa casca de pão. Não, sério. O pão daqui é assim.", reply: "Vira faca boa, esse pão."}
+  - {text: "Um homem me perguntou se eu era a dona. Respondi que ainda não, graças.", reply: "E ele?", back: "Pediu desconto do mesmo jeito."}
+  - {text: "Aprendi três palavras com um viajante. Uma acho que era palavrão.", reply: "Qual das três?", back: "A que ele disse sorrindo."}
+  - {text: "Prendi o cabelo com um garfo. Ninguém reparou, e isso diz muito sobre esta vila.", reply: "Eu reparei agora.", back: "Tarde. Mas conta."}
+  - {text: "A colheita da manhã paga pouco e cansa muito. Igual à tarde, só que com sol.", reply: "Pelo menos não promete nada."}
+  - {text: "Contei os passos até a encruzilhada. Não fui, só contei.", reply: "E deu quanto?", back: "Menos do que eu queria. Dá para ir."}
+  - {text: "A Nalia me deu uma pedra com furo. Disse que dá para ver longe. Dá para ver a Nalia.", reply: "É uma boa vista também.", back: "É. Não conta que eu disse."}
 act2:
-  - "Agora passa tanta gente que eu nem pergunto de onde vêm. Pergunto se pagam."
-  - "A mãe anda economizando sal. A sopa ficou mais honesta e mais triste."
-  - "Juntei moeda numa meia. A meia furou. Recomecei numa bota."
-  - "Um tropeiro disse que me levava se eu cozinhasse na viagem. Comeu primeiro e foi embora sozinho."
-  - "Estou aprendendo a levar quatro canecas numa mão. Na estrada isso deve valer alguma coisa."
-  - "As mesas agora pedem menos e ficam mais. Gente sem dinheiro senta comprido."
-  - "Meu sapato abriu a boca. Parece que quer contar alguma coisa."
-  - "Tem freguês que eu nunca vi e já me chama pelo nome. A mãe grita alto demais."
-  - "Vi um mapa na mão de um viajante. Era uma risca e uns pontos. Fiquei com inveja da risca."
-  - "Remendei a saia com pano da cortina. A mãe ainda não achou o buraco na cortina."
-  - "Sorri menos para os fregueses esta semana. A gorjeta foi a mesma."
-  - "Já me pediram em casamento duas vezes, os dois na mesma caneca. Falei que ia pensar e servi outra."
-  - "A mãe está mais calada. Quando a mãe fica calada, é que o dinheiro gritou."
-  - "Aprendi a ver pela poeira se a carroça vem cheia. Ninguém pediu, mas aprendi."
-  - "Achei um cabelo branco na mãe. Não contei. Guardo para usar de troco."
-  - "O Ciro jurou de novo que parou de jogar. Eu risco as juras dele atrás da porta, e já não cabe."
-  - "Pus os pés na água do poço. A água reclamou menos que os pés."
-  - "Sonhei que estava longe. Acordei com cheiro de cebola e soube onde estava."
-  - "Tem uma moça da estrada que trança cabelo por moeda. Trancei o meu sozinha, e ficou torto de graça."
-  - "Já guardei pão para a viagem três vezes. Comi os três."
-  - "Aqui ninguém muda de lugar. Nem as cadeiras. Eu arrasto uma de vez em quando, só para ver."
+  - {text: "Agora passa tanta gente que eu nem pergunto de onde vêm. Pergunto se pagam.", reply: "E a resposta?", back: "A maioria já responde andando."}
+  - {text: "A mãe anda economizando sal. A sopa ficou mais honesta e mais triste.", reply: "Honesta é um jeito bom de dizer aguada."}
+  - {text: "Juntei moeda numa meia. A meia furou. Recomecei numa bota.", reply: "Bota aguenta mais. E ninguém procura."}
+  - {text: "Um tropeiro disse que me levava se eu cozinhasse na viagem. Comeu primeiro e foi embora sozinho.", reply: "O próximo paga antes.", back: "O próximo cozinha."}
+  - {text: "Estou aprendendo a levar quatro canecas numa mão. Na estrada isso deve valer alguma coisa.", reply: "Lá vão pedir cinco."}
+  - {text: "As mesas agora pedem menos e ficam mais. Gente sem dinheiro senta comprido.", reply: "Eu sento curto, então.", back: "Senta. Você pode ser médio."}
+  - {text: "Meu sapato abriu a boca. Parece que quer contar alguma coisa.", reply: "E o que ele diz?", back: "Que quer ir. Ele também."}
+  - {text: "Tem freguês que eu nunca vi e já me chama pelo nome. A mãe grita alto demais.", reply: "Pelo menos eles sabem quem chamar."}
+  - {text: "Vi um mapa na mão de um viajante. Era uma risca e uns pontos. Fiquei com inveja da risca.", reply: "Eu risco um para você.", back: "Com pontos? Quero muitos pontos."}
+  - {text: "Remendei a saia com pano da cortina. A mãe ainda não achou o buraco na cortina.", reply: "Quando ela achar, a saia já andou longe."}
+  - {text: "Sorri menos para os fregueses esta semana. A gorjeta foi a mesma.", reply: "Este é de graça.", back: "O seu ou o meu? Tá. Os dois."}
+  - {text: "Já me pediram em casamento duas vezes, os dois na mesma caneca. Falei que ia pensar e servi outra.", reply: "E pensou?", back: "Pensei: a caneca era boa."}
+  - {text: "A mãe está mais calada. Quando a mãe fica calada, é que o dinheiro gritou.", reply: "Eu fico para lavar uma mesa.", back: "Fica nada. Mas obrigada."}
+  - {text: "Aprendi a ver pela poeira se a carroça vem cheia. Ninguém pediu, mas aprendi.", reply: "E aquela lá?", back: "Vazia. Olha como ela pula."}
+  - {text: "Achei um cabelo branco na mãe. Não contei. Guardo para usar de troco.", reply: "É um troco perigoso."}
+  - {text: "O Ciro jurou de novo que parou de jogar. Eu risco as juras dele atrás da porta, e já não cabe.", reply: "Falta riscar a parede."}
+  - {text: "Pus os pés na água do poço. A água reclamou menos que os pés.", reply: "Os pés trabalharam mais."}
+  - {text: "Sonhei que estava longe. Acordei com cheiro de cebola e soube onde estava.", reply: "E como era o longe?", back: "Sem cebola. É tudo o que lembro."}
+  - {text: "Tem uma moça da estrada que trança cabelo por moeda. Trancei o meu sozinha, e ficou torto de graça.", reply: "Torto dá um ar de viagem."}
+  - {text: "Já guardei pão para a viagem três vezes. Comi os três.", reply: "Então falta pouco: só a fome acabar."}
+  - {text: "Aqui ninguém muda de lugar. Nem as cadeiras. Eu arrasto uma de vez em quando, só para ver.", reply: "Põe aquela perto da janela.", back: "Já pus ontem. Ela pôs de volta."}
 any:
   # ---- o arco D1 (o nó de cobre): perde o sono e não sabe por quê
-  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Passei a noite ouvindo a mãe roncar. Antes eu só ouvia o fim."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Fechei o olho para piscar e quase não abri."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 5}}, text: "Está tudo um pouco longe hoje. Você também. Chega mais."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Passei a noite ouvindo a mãe roncar. Antes eu só ouvia o fim.", reply: "E agora?", back: "Agora eu sei a música inteira."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Fechei o olho para piscar e quase não abri.", reply: "Senta um minuto. Eu grito se ela vier.", back: "Um minuto. Conta alto."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 5}}, text: "Está tudo um pouco longe hoje. Você também. Chega mais.", reply: "Cheguei. Está melhor?", back: "Está mais perto. Obrigada."}
   # ---- febre forte: não sai da cama
-  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A mãe me prendeu na cama. A estrada vai ter de esperar mais um pouco."}
-  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Daqui eu ouço a taverna inteira. Alguém pediu vinho e ninguém atendeu. Gosto disso."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A mãe me prendeu na cama. A estrada vai ter de esperar mais um pouco.", reply: "A estrada espera. Ela não faz outra coisa."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Daqui eu ouço a taverna inteira. Alguém pediu vinho e ninguém atendeu. Gosto disso.", reply: "Eu atendo, se você ficar deitada.", back: "Você? Quero ouvir isso."}
   # ---- o momento
-  - {when: {weather: chuva}, text: "Chuva enche a taverna e esvazia a minha paciência."}
-  - {when: {weather: chuva}, text: "Com chuva a estrada vira lama e ninguém sai. Nem eu, que nunca saio mesmo."}
-  - {when: {time: {hourFrom: 17, hourTo: 23.5}}, text: "Hora cheia. Se for conversa, cabe entre dois pratos."}
-  - {when: {time: {hourFrom: 7, hourTo: 10}}, text: "Balde de manhã pesa o dobro. Não sei quem enche."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a mesa da janela para você. Mentira, ela estava vazia. Mas pensei em você."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "A mãe está no balcão. Ela é mais paciente. Pouco, mas é."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho. Senta longe do fogo e perto da porta."}
-  - {when: {flag: esteve_fora}, text: "Foi para onde? Não, agora não. Conta devagar, quando a mesa esvaziar."}
-  - {when: {flag: operario_de_fornal}, text: "Como é Fornal de perto? Me diz uma coisa só, uma de que eu não vá gostar."}
+  - {when: {weather: chuva}, text: "Chuva enche a taverna e esvazia a minha paciência.", reply: "Fico no canto, então, sem gastar."}
+  - {when: {weather: chuva}, text: "Com chuva a estrada vira lama e ninguém sai. Nem eu, que nunca saio mesmo.", reply: "Um dia sem chuva, você vai.", back: "Não me empurra. Empurra."}
+  - {when: {time: {hourFrom: 17, hourTo: 23.5}}, text: "Hora cheia. Se for conversa, cabe entre dois pratos.", reply: "Cabe em meio prato: tudo bem?", back: "Meio."}
+  - {when: {time: {hourFrom: 7, hourTo: 10}}, text: "Balde de manhã pesa o dobro. Não sei quem enche.", reply: "Eu levo um até a porta.", back: "Até a porta. Senão ela vê."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei a mesa da janela para você. Mentira, ela estava vazia. Mas pensei em você.", reply: "Pensar já guarda lugar."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "A mãe está no balcão. Ela é mais paciente. Pouco, mas é.", reply: "Prefiro a menos paciente.", back: "Então espera. Está vendo?"}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho. Senta longe do fogo e perto da porta.", reply: "Perto da porta. Já estou lá."}
+  - {when: {flag: esteve_fora}, text: "Foi para onde? Não, agora não. Conta devagar, quando a mesa esvaziar.", reply: "Eu conto. Tem uma parte com lama.", back: "É dessa que eu quero."}
+  - {when: {flag: operario_de_fornal}, text: "Como é Fornal de perto? Me diz uma coisa só, uma de que eu não vá gostar.", reply: "O chão treme. A sopa anda no prato.", back: "Droga. Eu ia gostar disso."}

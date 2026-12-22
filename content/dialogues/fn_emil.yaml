@@ -16,6 +16,7 @@ nodes:
     text: "Caixa de ferro, saco de carvão, caixa de ferro. O Jonas diz que eu falo alto. Eu falo do tamanho que eu sou."
     choices:
       - text: "Jonas, da caldeiraria, é seu irmão?"
+        alts: ["Você é irmão do Jonas?", "O Jonas é da sua família?"]
         when: {not: {flag: emil_falou_jonas}}
         goto: jonas
       - {text: "Bom dia."}

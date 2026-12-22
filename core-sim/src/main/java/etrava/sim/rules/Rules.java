@@ -61,6 +61,7 @@ public final class Rules {
             case "reputation" -> new Condition.Reputation(text(v, "faction"), integer(v, "min"), integer(v, "max"));
             case "group" -> new Condition.Group(text(v, "id"), integer(v, "min"), integer(v, "max"));
             case "job" -> new Condition.Job(v.isTextual() ? v.asText() : text(v, "id"));
+            case "selling" -> new Condition.Selling(v.isTextual() ? v.asText() : text(v, "id"));
             case "here" -> new Condition.Here(v.isTextual() ? v.asText() : text(v, "area"));
             case "location" -> location(v);
             case "knowsPlace" -> new Condition.KnowsPlace(v.isTextual() ? v.asText() : text(v, "id"));

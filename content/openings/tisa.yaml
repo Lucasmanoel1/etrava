@@ -2,61 +2,61 @@
 # Depois da denúncia (`denunciou_tisa`, o nó `fechada` para sempre) só valem as `only`, frias.
 npc: tisa
 act1:
-  - "Carga de cal hoje. Fica no cabelo até a chuva lavar."
-  - "Saco furado pesa menos no fim. No começo, não."
-  - "Me pagaram dez sacos. Carreguei onze. O onze foi de graça e de raiva."
-  - "Ombro direito hoje. Amanhã o esquerdo. Eles se revezam."
-  - "Não sei de quem é a carroça. Sei que o eixo dela chora."
-  - "Fiz o caminho do pátio ao entreposto sete vezes. Os buracos já me cumprimentam."
-  - "Tem um gato no pátio que dorme nos sacos de grão. Dele ninguém cobra."
-  - "Hoje ninguém me chamou de nada. Melhor assim."
-  - "A corda do fardo arrebentou na subida. Cheguei com o fardo no colo."
-  - "Um homem me ofereceu ajuda e depois cobrou. Ajuda boa é a que não fala."
-  - "Água, pão e um banco na sombra. Hoje tive dois dos três."
-  - "Calo novo no pé. Igual ao velho, um palmo do lado."
-  - "Carvão suja, cal arde. Grão é o melhor saco: só tem rato."
-  - "Quem pergunta muito carrega pouco."
-  - "O carroceiro gritou comigo. Gritei de volta com o saco nas costas, que é mais alto."
-  - "Tem dia que a carga é leve e a cabeça é pesada. Hoje é esse."
-  - "Achei um botão de osso no chão do pátio. Não procuro o dono."
-  - "Bebi água da tina dos cavalos. Eles não reclamaram."
-  - "Prefiro saco a gente. Saco não puxa conversa."
-  - "Dormi de costas no chão frio. Acordei com elas no lugar."
-  - "Me chamam de 'a do pátio'. Está bom. É verdade."
+  - {text: "Carga de cal hoje. Fica no cabelo até a chuva lavar.", reply: "Ficou de inverno.", back: "É. Coça como inverno."}
+  - {text: "Saco furado pesa menos no fim. No começo, não.", reply: "E quem paga o que vazou?", back: "Quem carregou."}
+  - {text: "Me pagaram dez sacos. Carreguei onze. O onze foi de graça e de raiva.", reply: "E alguém agradeceu?", back: "O saco."}
+  - {text: "Ombro direito hoje. Amanhã o esquerdo. Eles se revezam.", reply: "E a cabeça?", back: "A cabeça só aponta."}
+  - {text: "Não sei de quem é a carroça. Sei que o eixo dela chora.", reply: "Deve ser saudade de graxa.", back: "Deve. Conheço o som."}
+  - {text: "Fiz o caminho do pátio ao entreposto sete vezes. Os buracos já me cumprimentam.", reply: "Já têm nome?", back: "Um tem. É o que me derrubou."}
+  - {text: "Tem um gato no pátio que dorme nos sacos de grão. Dele ninguém cobra.", reply: "Ele paga em rato.", back: "Paga bem."}
+  - {text: "Hoje ninguém me chamou de nada. Melhor assim.", reply: "Então não vou chamar.", back: "Pode ficar aí. Sem chamar."}
+  - {text: "A corda do fardo arrebentou na subida. Cheguei com o fardo no colo.", reply: "E pesou diferente?", back: "Pesou perto."}
+  - {text: "Um homem me ofereceu ajuda e depois cobrou. Ajuda boa é a que não fala.", reply: "Fico calado e pego uma ponta.", back: "...Pega."}
+  - {text: "Água, pão e um banco na sombra. Hoje tive dois dos três.", reply: "Qual faltou?", back: "O banco. Sempre é o banco."}
+  - {text: "Calo novo no pé. Igual ao velho, um palmo do lado.", reply: "O pé está fazendo escada."}
+  - {text: "Carvão suja, cal arde. Grão é o melhor saco: só tem rato.", reply: "E qual é o pior?", back: "O que o dono abraça antes."}
+  - {text: "Quem pergunta muito carrega pouco.", reply: "Entendi.", back: "Pega aquele, então."}
+  - {text: "O carroceiro gritou comigo. Gritei de volta com o saco nas costas, que é mais alto.", reply: "E ele?", back: "Baixou a voz. O saco estava em cima da minha."}
+  - {text: "Tem dia que a carga é leve e a cabeça é pesada. Hoje é esse.", reply: "Põe um pouco de cabeça no saco.", back: "Cabe não."}
+  - {text: "Achei um botão de osso no chão do pátio. Não procuro o dono.", reply: "Fica com ele.", back: "Já costurei."}
+  - {text: "Bebi água da tina dos cavalos. Eles não reclamaram.", reply: "E era boa?", back: "Era fria. Eles sabem escolher."}
+  - {text: "Prefiro saco a gente. Saco não puxa conversa.", reply: "Então sou um pouco saco.", back: "Por enquanto."}
+  - {text: "Dormi de costas no chão frio. Acordei com elas no lugar.", reply: "Chão conserta?", back: "Ou conserta ou acaba."}
+  - {text: "Me chamam de 'a do pátio'. Está bom. É verdade.", reply: "E você prefere outro?", back: "Prefiro que não chamem."}
 act2:
-  - "Mais carroça, mais saco, o mesmo par de costas."
-  - "Pagam menos por saco agora. O saco não ficou mais leve."
-  - "Gente da estrada dormindo no pátio. Passo por cima com cuidado."
-  - "Tem gente carregando por comida. O preço de todo mundo cai junto."
-  - "Saco de grão chega pela metade. O preço chega cheio."
-  - "Uma mulher com três crianças pediu para eu levar a trouxa dela. Levei. Não cobrei, não conta para ninguém."
-  - "O entreposto conta os sacos duas vezes agora. Eu conto três, para não ficar atrás."
-  - "Meus joelhos fazem barulho na escada. Os sacos ficam quietos."
-  - "Hoje o fardo era de pano. Leve e grande. O vento quis levar junto."
-  - "Me perguntaram o nome de novo. Disse o do saco: grão."
-  - "Comi o pão inteiro de uma vez. Assim ninguém pede."
-  - "O pátio está cheio de quem quer ser carregador. Nenhum dura uma semana."
-  - "Corda nova é cara. Dou nó na velha até ela ser só nó."
-  - "Ninguém tem moeda. Todo mundo tem pressa."
-  - "Calor de forno até no portão. A roupa seca no corpo."
-  - "Vi um homem chorar em cima de uma carroça. Não perguntei. Ajudei a descarregar."
-  - "A sombra do pátio ficou pequena. Tem gente demais debaixo dela."
-  - "Carvão de manhã, cal de tarde. Agora sou cinza das duas cores."
-  - "Conversa de pátio eu ouço. Escutar, não escuto."
-  - "Tem um cachorro magro seguindo carroça. Dou casca de pão, e ele já sabe a hora."
+  - {text: "Mais carroça, mais saco, o mesmo par de costas.", reply: "Descansa um lado de cada vez.", back: "Só tem dois. Já acabaram."}
+  - {text: "Pagam menos por saco agora. O saco não ficou mais leve.", reply: "Carrega um a menos.", back: "Aí falta o pão."}
+  - {text: "Gente da estrada dormindo no pátio. Passo por cima com cuidado.", reply: "Eles nem acordam?", back: "Um menino acordou. Pus o dedo na boca. Ele também."}
+  - {text: "Tem gente carregando por comida. O preço de todo mundo cai junto.", reply: "E não dá para juntar todo mundo?", back: "Junta. Na fila."}
+  - {text: "Saco de grão chega pela metade. O preço chega cheio.", reply: "A outra metade fica na estrada.", back: "Fica no bolso de alguém."}
+  - {text: "Uma mulher com três crianças pediu para eu levar a trouxa dela. Levei. Não cobrei, não conta para ninguém.", reply: "Eu não ouvi nada.", back: "Bom. Não aconteceu."}
+  - {text: "O entreposto conta os sacos duas vezes agora. Eu conto três, para não ficar atrás.", reply: "E quem acerta?", back: "Eu. Eles contam sentados."}
+  - {text: "Meus joelhos fazem barulho na escada. Os sacos ficam quietos.", reply: "Eles que têm vergonha.", back: "Eles que têm escolha."}
+  - {text: "Hoje o fardo era de pano. Leve e grande. O vento quis levar junto.", reply: "E você segurou?", back: "Quase fui. Ia ser barato."}
+  - {text: "Me perguntaram o nome de novo. Disse o do saco: grão.", reply: "Então bom dia, Grão.", back: "...Hm. Bom dia."}
+  - {text: "Comi o pão inteiro de uma vez. Assim ninguém pede.", reply: "E de noite?", back: "De noite eu lembro dele."}
+  - {text: "O pátio está cheio de quem quer ser carregador. Nenhum dura uma semana.", reply: "E você, há quanto tempo?", back: "Mais que uma semana."}
+  - {text: "Corda nova é cara. Dou nó na velha até ela ser só nó.", reply: "Nó também é corda.", back: "É. Só que cansada."}
+  - {text: "Ninguém tem moeda. Todo mundo tem pressa.", reply: "Eu só tenho um pouco de tempo.", back: "Guarda. Está caro."}
+  - {text: "Calor de forno até no portão. A roupa seca no corpo.", reply: "Tem sombra ali.", back: "Tem gente nela. Deixa eles."}
+  - {text: "Vi um homem chorar em cima de uma carroça. Não perguntei. Ajudei a descarregar.", reply: "Ajudou mais do que perguntar.", back: "Pergunta não pesa. Saco pesa."}
+  - {text: "A sombra do pátio ficou pequena. Tem gente demais debaixo dela.", reply: "Eu saio dela.", back: "Fica. Você é estreito."}
+  - {text: "Carvão de manhã, cal de tarde. Agora sou cinza das duas cores.", reply: "Combina com a cidade.", back: "Então ninguém me vê. Bom."}
+  - {text: "Conversa de pátio eu ouço. Escutar, não escuto.", reply: "E o que você ouviu?", back: "Que vai chover. E outra coisa que não escutei."}
+  - {text: "Tem um cachorro magro seguindo carroça. Dou casca de pão, e ele já sabe a hora.", reply: "E ele tem nome?", back: "Se eu der, fica meu."}
 any:
   # ---- depois da denúncia: o nó `fechada` para sempre; só estas
-  - {when: {flag: denunciou_tisa}, only: true, text: "Carrega o seu, que eu carrego o meu."}
-  - {when: {flag: denunciou_tisa}, only: true, text: "Não tenho nada para vender. Nem conversa."}
-  - {when: {flag: denunciou_tisa}, only: true, text: "Passa. O caminho é largo."}
-  - {when: {flag: denunciou_tisa}, only: true, text: "Já disse o que tinha para dizer. Foi pouco, e foi demais."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Carrega o seu, que eu carrego o meu.", reply: "Carrego. Bom serviço."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Não tenho nada para vender. Nem conversa.", reply: "Só ia dizer oi.", back: "Oi eu tenho. Um."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Passa. O caminho é largo.", reply: "Passei."}
+  - {when: {flag: denunciou_tisa}, only: true, text: "Já disse o que tinha para dizer. Foi pouco, e foi demais.", reply: "Pelo menos disse.", back: "É. Fica dito."}
   # ---- o momento
-  - {when: {weather: chuva}, text: "Saco molhado pesa o dobro. A chuva não paga a diferença."}
-  - {when: {weather: sol}, text: "Sol no pátio. A cal brilha e a vista arde."}
-  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "A primeira carga é a que mais pesa. Vem com o sono junto."}
-  - {when: {time: {hourFrom: 15, hourTo: 17}}, text: "Mais uma carga e acabou. Ou mais duas. Sempre tem mais duas."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta no saco, se quiser. Esse é de grão, não reclama."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Tô carregando. Não dá para parar."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está suando parado. Isso não é calor de pátio."}
-  - {when: {flag: esteve_fora}, text: "Pé de estrada. Conheço pelo pó."}
-  - {when: {flag: entreposto_sem_sal}, text: "Hoje me perguntaram três vezes o que tem no saco. Era cal, as três."}
+  - {when: {weather: chuva}, text: "Saco molhado pesa o dobro. A chuva não paga a diferença.", reply: "Eu cubro com a lona.", back: "Cobre o de cima. O resto já foi."}
+  - {when: {weather: sol}, text: "Sol no pátio. A cal brilha e a vista arde.", reply: "Fecha um pouco os olhos.", back: "Aí eu tropeço nos buracos. Eles sabem meu nome."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "A primeira carga é a que mais pesa. Vem com o sono junto.", reply: "E a última?", back: "A última a gente nem sente. É o perigo."}
+  - {when: {time: {hourFrom: 15, hourTo: 17}}, text: "Mais uma carga e acabou. Ou mais duas. Sempre tem mais duas.", reply: "Eu levo uma das duas.", back: "A menor. ...Obrigada."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Senta no saco, se quiser. Esse é de grão, não reclama.", reply: "Obrigado. Ele não reclama mesmo.", back: "Nem de mim."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Tô carregando. Não dá para parar.", reply: "Ando do lado, então.", back: "Do lado de fora. Esse aí tem buraco."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está suando parado. Isso não é calor de pátio.", reply: "Eu paro um pouco.", back: "Para. Eu não posso, você pode."}
+  - {when: {flag: esteve_fora}, text: "Pé de estrada. Conheço pelo pó.", reply: "E o seu é de quê?", back: "De pátio. Não sai."}
+  - {when: {flag: entreposto_sem_sal}, text: "Hoje me perguntaram três vezes o que tem no saco. Era cal, as três.", reply: "E se eu perguntar?", back: "Cal. Quatro."}

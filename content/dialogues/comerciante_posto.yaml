@@ -19,11 +19,14 @@ nodes:
     text: "Olha à vontade. Pegou na mão, comprou."
     choices:
       - text: "Quero ver o que tem."
+        alts: ["Mostra o balcão.", "O que chegou?"]
         effects: [{startTrade: posto}]
       - text: "Precisa de braço para descarregar?"
+        alts: ["Tem carga para baixar?", "Quer ajuda com os sacos?"]
         when: {job: carga_posto}
         goto: carga
       - text: "Precisa de alguém de vigia esta noite?"
+        alts: ["Quem fica de olho esta noite?", "Tem vaga na vigia?"]
         when: {job: vigia_posto}
         goto: vigia
       - text: "Pelo tanto que eu já carreguei aqui, merecia preço de amigo."
@@ -32,12 +35,13 @@ nodes:
         effects: [{setFlag: posto_preco_amigo}, {opinion: {npc: npc, add: 12}}]
         goto: amigo
       - text: "Como anda a estrada?"
+        alts: ["E a estrada, hoje?", "O que a estrada trouxe?"]
         when: {not: {flag: posto_falou_estrada}}
         goto: estrada
       - text: "Foi você que me achou na beira da estrada?"
         when: {all: [{remembers: {npc: npc, type: socorreu}}, {not: {flag: posto_falou_socorro}}]}
         goto: socorro
-      - {text: "O que dizem os que passam?", goto: novidades}
+      - {text: "O que dizem os que passam?", alts: ["Ouviu alguma coisa no balcão?", "E a conversa dos carroceiros?"], goto: novidades}
       - text: "Sobre a outra noite..."
         when: {arc: {id: h4_posto, stage: [defendido, roubado]}}
         goto: noite

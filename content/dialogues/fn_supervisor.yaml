@@ -14,9 +14,11 @@ nodes:
     text: "Seis horas, a cota está na lousa. O que faltar sai da sua paga, não da minha."
     choices:
       - text: "Pego o turno agora."
+        alts: ["Vim para o turno.", "Pode marcar: estou no turno."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
+        alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
         when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
         goto: prensa
       - {text: "Já volto."}
@@ -25,9 +27,11 @@ nodes:
     text: "Ontem o vizinho de fornalha bateu a sua parte e a dele. Ele não reclamou. Ainda."
     choices:
       - text: "Pego agora."
+        alts: ["Já vou para a linha.", "Estou indo para a caldeira."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
+        alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
         when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
         goto: prensa
       - {text: "Já volto."}
@@ -36,9 +40,11 @@ nodes:
     text: "Seu lugar ficou vazio e a Companhia anotou antes de mim. Eu só assino embaixo."
     choices:
       - text: "Pego agora."
+        alts: ["Já vou para a linha.", "Estou indo para a caldeira."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
+        alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
         when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
         goto: prensa
       - {text: "Não vai se repetir."}
@@ -83,6 +89,7 @@ nodes:
     text: "A prensa anda. Não vou perguntar quem abriu antes de eu chegar. A lousa está contente."
     choices:
       - text: "Pego o turno agora."
+        alts: ["Vim para o turno.", "Pode marcar: estou no turno."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Bom."}
@@ -90,6 +97,7 @@ nodes:
     text: "Foi falado na quarta, e a Companhia mandou conferir o lote. Parou a linha, e a cota correu do mesmo jeito."
     choices:
       - text: "Pego o turno agora."
+        alts: ["Vim para o turno.", "Pode marcar: estou no turno."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Já volto."}
@@ -97,6 +105,7 @@ nodes:
     text: "A Companhia mandou parar a linha. A semana saiu da paga de todo mundo, a minha também, se serve."
     choices:
       - text: "Pego o turno agora."
+        alts: ["Vim para o turno.", "Pode marcar: estou no turno."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Já volto."}
@@ -104,6 +113,7 @@ nodes:
     text: "O rapaz da tarde perdeu a mão. Escrevi no livro. A cota da semana foi batida."
     choices:
       - text: "Pego o turno agora."
+        alts: ["Vim para o turno.", "Pode marcar: estou no turno."]
         when: {job: turno_caldeiraria}
         effects: [{startJob: turno_caldeiraria}]
       - {text: "Já volto."}

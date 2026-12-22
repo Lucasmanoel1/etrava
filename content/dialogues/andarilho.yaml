@@ -7,14 +7,15 @@ nodes:
   oi:
     text: "Você já me disse o seu nome? Não diz. Se eu esquecer, foi porque você não disse."
     choices:
-      - {text: "O que você procura?", goto: procura}
+      - {text: "O que você procura?", alts: ["Ainda procurando?", "E o que falta achar?"], goto: procura}
       - text: "Me ensina a achar."
+        alts: ["Como é que se acha?", "Quero aprender a procurar."]
         when: {all: [{flag: andarilho_contou}, {not: {knowsPractice: achar_perdido}}]}
         goto: preco
       - text: "Conhece um nó assim, de cobre?"
         when: {any: [{has: {item: no_de_cobre}}, {knows: {who: player, fact: celi_tem_no}}]}
         goto: o_no
-      - {text: "De quem são os nomes na manga?", goto: manga}
+      - {text: "De quem são os nomes na manga?", alts: ["E esses nomes todos?", "Lê um nome da manga para mim."], goto: manga}
       - {text: "Boa estrada."}
   procura:
     text: "Acho o que os outros perdem. Anel, bezerro, irmão. O meu já não sei o que era. Continuo andando por hábito."

@@ -2,56 +2,56 @@
 # Gosta de bicho e de criança, conta mal e sabe disso. Nada de estrada perigosa: isso é da Vessa.
 npc: tobias
 act1:
-  - "Opa, desculpa. Foi o saco, não fui eu."
-  - "Levantei doze fardos antes do sol. O décimo terceiro me levantou."
-  - "Comi três pães no almoço. O Ibbo diz que sou o carregador mais caro da estrada."
-  - "Desculpa o cheiro. É sal com suor, não sai."
-  - "Tem uma andorinha fazendo ninho em cima da porta. Eu abaixo a cabeça para não incomodar."
-  - "Meu ombro está roxo. Não dói, só está roxo."
-  - "A Vessa me ensinou a contar até cem. Eu conto saco, ela conta gente."
-  - "Pisei no pé de um carroceiro sem querer e pedi desculpa três vezes. Na terceira ele ficou mais bravo."
-  - "Se ficar parado aí, eu desvio. Mas desvio devagar."
-  - "Hoje o sal está pesado. O Ibbo diz que sal pesa sempre igual, mas hoje não."
-  - "Minha mãe dizia que eu já nasci grande. Acho que ela exagerava."
-  - "Quebrei a alça do cesto. Não foi força, foi costume."
-  - "Gosto de carregar de manhã. O sal ainda está frio."
-  - "Achei uma ferradura na estrada e guardei para dar sorte. Já tropecei nela duas vezes."
-  - "O banco do fogo quebrou quando eu sentei. Já consertei. Quase direito."
-  - "Desculpa, eu estava cantando. Canto mal quando carrego, e carrego sempre."
-  - "Uma criança de caravana subiu no meu ombro e não quis descer. Fiquei parado até a mãe chamar."
-  - "Tenho calo em cima de calo. O de baixo já nem reclama."
-  - "O Ibbo me deu folga e eu vim carregar. Não sei o que fazer com a mão parada."
-  - "Cuidado com a tábua solta. Eu já caí nela duas vezes, para ter certeza."
-  - "Esbarrei no poste da cerca e pedi desculpa para ele. Ninguém viu, né?"
+  - {text: "Opa, desculpa. Foi o saco, não fui eu.", reply: "O saco que peça, então.", back: "Ele pede. Só que baixinho."}
+  - {text: "Levantei doze fardos antes do sol. O décimo terceiro me levantou.", reply: "E quem levantou ele?", back: "Nós dois. Um de cada vez."}
+  - {text: "Comi três pães no almoço. O Ibbo diz que sou o carregador mais caro da estrada.", reply: "Três é justo.", back: "Eram grandes. Desculpa."}
+  - {text: "Desculpa o cheiro. É sal com suor, não sai.", reply: "Já não sinto. Dá para conservar carne em você."}
+  - {text: "Tem uma andorinha fazendo ninho em cima da porta. Eu abaixo a cabeça para não incomodar.", reply: "Ela agradece?", back: "Ela me conhece pela nuca."}
+  - {text: "Meu ombro está roxo. Não dói, só está roxo.", reply: "Troca de ombro um pouco.", back: "O outro é verde."}
+  - {text: "A Vessa me ensinou a contar até cem. Eu conto saco, ela conta gente.", reply: "E dá certo?", back: "Sobra saco e falta gente."}
+  - {text: "Pisei no pé de um carroceiro sem querer e pedi desculpa três vezes. Na terceira ele ficou mais bravo.", reply: "Na quarta era você que ficava."}
+  - {text: "Se ficar parado aí, eu desvio. Mas desvio devagar.", reply: "Eu saio. Você não precisa.", back: "Obrigado. Desculpa."}
+  - {text: "Hoje o sal está pesado. O Ibbo diz que sal pesa sempre igual, mas hoje não.", reply: "É você que está mais leve de sono."}
+  - {text: "Minha mãe dizia que eu já nasci grande. Acho que ela exagerava.", reply: "Se perguntasse à sua mãe, ela não ria."}
+  - {text: "Quebrei a alça do cesto. Não foi força, foi costume.", reply: "Então faz uma alça com costume também."}
+  - {text: "Gosto de carregar de manhã. O sal ainda está frio.", reply: "E de tarde?", back: "De tarde ele já me conhece."}
+  - {text: "Achei uma ferradura na estrada e guardei para dar sorte. Já tropecei nela duas vezes.", reply: "Deu sorte de não cair.", back: "É verdade! Funcionou."}
+  - {text: "O banco do fogo quebrou quando eu sentei. Já consertei. Quase direito.", reply: "De que lado é o quase?", back: "Desse. Senta do outro."}
+  - {text: "Desculpa, eu estava cantando. Canto mal quando carrego, e carrego sempre.", reply: "Continua. Estava indo bem.", back: "Estava? Vou errar agora."}
+  - {text: "Uma criança de caravana subiu no meu ombro e não quis descer. Fiquei parado até a mãe chamar.", reply: "Quanto tempo?", back: "Uma sopa e meia."}
+  - {text: "Tenho calo em cima de calo. O de baixo já nem reclama.", reply: "O de cima vai aprender."}
+  - {text: "O Ibbo me deu folga e eu vim carregar. Não sei o que fazer com a mão parada.", reply: "Segura esta caneca.", back: "Pronto. Já estou melhor."}
+  - {text: "Cuidado com a tábua solta. Eu já caí nela duas vezes, para ter certeza.", reply: "E teve?", back: "Tive. É aquela ali."}
+  - {text: "Esbarrei no poste da cerca e pedi desculpa para ele. Ninguém viu, né?", reply: "Eu vi. Ele aceitou.", back: "Que bom. Fiquei preocupado."}
 act2:
-  - "Tem tanta carroça agora que eu carrego até dormindo. Sonhei com saco."
-  - "O Ibbo está pagando metade em pão. Eu não ligo, eu gosto de pão."
-  - "Desculpa. A estrada encheu e eu continuo do mesmo tamanho."
-  - "Ajudei uma família a tirar a carroça da lama. Não tinham moeda, me deram uma maçã."
-  - "A andorinha da porta foi embora. Deixou o ninho, e eu não mexo."
-  - "Um velho pediu para eu carregar ele até o fogo. Pesava menos que um fardo."
-  - "Ando com fome mais cedo. Deve ser a idade, ou o pão que diminuiu."
-  - "Aprendi a fazer conta de cabeça. Erro menos que antes e mais que a Vessa."
-  - "Meu joelho estala quando eu agacho. Agacho devagar, para ele não acordar."
-  - "Tem gente dormindo encostada nos fardos. Eu tiro o fardo bem devagar."
-  - "Rasguei a camisa nas costas. Agora todo mundo vê o meu ombro roxo."
-  - "Desculpa ficar olhando. É que eu não conheço mais quase ninguém que passa."
-  - "O cachorro da estrada agora me segue. Eu divido o pão, ele divide o caminho."
-  - "Carreguei um baú que tilintava. Não perguntei o que era, mas fiquei curioso o dia inteiro."
-  - "Choveu no sal de uma carroça e o dono chorou. Eu ajudei a chorar um pouco."
-  - "Uma moça de caravana disse que eu tenho voz bonita. Agora canto mais, desculpa."
-  - "O Ibbo anda contando tudo duas vezes. Eu carrego tudo uma, que é o meu jeito."
-  - "Achei uma bota sozinha na estrada. Esperei o dono até o almoço."
-  - "Teve carroça chegando a noite toda e eu dormi pouco. Desculpa se eu bocejar em você."
-  - "Não cabe mais saco no barracão. Estou empilhando do lado de fora e pedindo para não chover."
-  - "Tem menino de estrada que quer medir força comigo. Eu sempre perco, é mais rápido."
+  - {text: "Tem tanta carroça agora que eu carrego até dormindo. Sonhei com saco.", reply: "E pesava?", back: "Pesava nada. Acordei triste."}
+  - {text: "O Ibbo está pagando metade em pão. Eu não ligo, eu gosto de pão.", reply: "O pão não some no bolso.", back: "Some. Eu vejo ele sumindo."}
+  - {text: "Desculpa. A estrada encheu e eu continuo do mesmo tamanho.", reply: "A estrada é que devia pedir."}
+  - {text: "Ajudei uma família a tirar a carroça da lama. Não tinham moeda, me deram uma maçã.", reply: "Troca boa.", back: "Era doce. Dividi com eles."}
+  - {text: "A andorinha da porta foi embora. Deixou o ninho, e eu não mexo.", reply: "Ela volta e acha tudo no lugar."}
+  - {text: "Um velho pediu para eu carregar ele até o fogo. Pesava menos que um fardo.", reply: "Ele disse alguma coisa?", back: "Disse que dali se via longe."}
+  - {text: "Ando com fome mais cedo. Deve ser a idade, ou o pão que diminuiu.", reply: "Divide o meu.", back: "Metade. Não. Um pedaço. Desculpa."}
+  - {text: "Aprendi a fazer conta de cabeça. Erro menos que antes e mais que a Vessa.", reply: "Quanto é sete e oito?", back: "Quinze sacos. Sem saco eu não sei."}
+  - {text: "Meu joelho estala quando eu agacho. Agacho devagar, para ele não acordar.", reply: "Eu falo baixo para ele também."}
+  - {text: "Tem gente dormindo encostada nos fardos. Eu tiro o fardo bem devagar.", reply: "E eles não acordam?", back: "Um acordou e me ajudou."}
+  - {text: "Rasguei a camisa nas costas. Agora todo mundo vê o meu ombro roxo.", reply: "Costuro, se tiver linha.", back: "Vai muita linha. Olha o tamanho."}
+  - {text: "Desculpa ficar olhando. É que eu não conheço mais quase ninguém que passa.", reply: "Me conhece. Já é um.", back: "É mesmo. Oi."}
+  - {text: "O cachorro da estrada agora me segue. Eu divido o pão, ele divide o caminho.", reply: "É uma sociedade boa.", back: "Ele fica com a parte de cheirar."}
+  - {text: "Carreguei um baú que tilintava. Não perguntei o que era, mas fiquei curioso o dia inteiro.", reply: "O que você acha que era?", back: "Colher. Tomara que colher."}
+  - {text: "Choveu no sal de uma carroça e o dono chorou. Eu ajudei a chorar um pouco.", reply: "Então ele carregou menos."}
+  - {text: "Uma moça de caravana disse que eu tenho voz bonita. Agora canto mais, desculpa.", reply: "Ela tem ouvido bom.", back: "Desculpa. Fiquei vermelho?"}
+  - {text: "O Ibbo anda contando tudo duas vezes. Eu carrego tudo uma, que é o meu jeito.", reply: "Um dos dois está certo."}
+  - {text: "Achei uma bota sozinha na estrada. Esperei o dono até o almoço.", reply: "Ele apareceu?", back: "Veio um cachorro. Não servia nele."}
+  - {text: "Teve carroça chegando a noite toda e eu dormi pouco. Desculpa se eu bocejar em você.", reply: "Boceja. Eu bocejo junto.", back: "Aaah... Desculpa. Pegou."}
+  - {text: "Não cabe mais saco no barracão. Estou empilhando do lado de fora e pedindo para não chover.", reply: "Eu peço junto.", back: "Obrigado. Você pede com jeito."}
+  - {text: "Tem menino de estrada que quer medir força comigo. Eu sempre perco, é mais rápido.", reply: "E eles contam para todos.", back: "Contam. Já fui vencido por uma aldeia."}
 any:
-  - {when: {weather: chuva}, text: "Sal e chuva não se gostam. Eu fico no meio, apartando."}
-  - {when: {weather: sol}, text: "Com esse sol, o saco esquenta no ombro. Parece que carrego pão."}
-  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Bom dia. Já carreguei metade do dia, e o dia nem acordou."}
-  - {when: {time: {hourFrom: 19, hourTo: 21}}, text: "Agora é a hora do fogo. Pode sentar, que eu chego para lá."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei o lugar perto do fogo para você. Sentei em cima, para ninguém pegar."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Desculpa. Quer dizer, não sei se é desculpa. Estou carregando."}
-  - {when: {afflicted: {who: npc, id: febre, min: 2}}, text: "Estou quente, mas carrego igual. Só que mais devagar."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de quem carregou a noite inteira. Senta um pouco."}
-  - {when: {flag: esteve_fora}, text: "Você sumiu uns dias. Eu contei, mas perdi a conta."}
+  - {when: {weather: chuva}, text: "Sal e chuva não se gostam. Eu fico no meio, apartando.", reply: "E a quem você dá razão?", back: "À lona."}
+  - {when: {weather: sol}, text: "Com esse sol, o saco esquenta no ombro. Parece que carrego pão.", reply: "Então põe na mesa que eu trago queijo."}
+  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Bom dia. Já carreguei metade do dia, e o dia nem acordou.", reply: "Bom dia. Vou acordar ele devagar."}
+  - {when: {time: {hourFrom: 19, hourTo: 21}}, text: "Agora é a hora do fogo. Pode sentar, que eu chego para lá.", reply: "Cabe nós dois?", back: "Cabe você e um pedaço de mim."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Guardei o lugar perto do fogo para você. Sentei em cima, para ninguém pegar.", reply: "Então ainda está quente.", back: "Está. Desculpa. É bom, não é?"}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Desculpa. Quer dizer, não sei se é desculpa. Estou carregando.", reply: "Vai com calma. Não é nada."}
+  - {when: {afflicted: {who: npc, id: febre, min: 2}}, text: "Estou quente, mas carrego igual. Só que mais devagar.", reply: "Para um pouco. O saco não foge.", back: "Foge não. Mas ele espera."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de quem carregou a noite inteira. Senta um pouco.", reply: "Só um pouco. Obrigado."}
+  - {when: {flag: esteve_fora}, text: "Você sumiu uns dias. Eu contei, mas perdi a conta.", reply: "Contou até quanto?", back: "Até doze. Depois dormi."}

@@ -46,7 +46,7 @@ class MoedaTest {
     private MerchantDef cambista(Simulation sim, int taxa) {
         MerchantDef base = content.merchants().get("taverna");
         MerchantDef m = new MerchantDef("cambista_teste", base.npc(), 0, List.of(), List.of(), 3, null, null,
-                new MerchantDef.Exchange("cobre", "ficha", taxa));
+                new MerchantDef.Exchange("cobre", "ficha", taxa), null);
         content.merchants().put(m.id(), m);
         sim.stateWorld().merchants.put(m.id(), new MerchantState());
         sim.stateWorld().trade = new TradeSession(m.id(), false);

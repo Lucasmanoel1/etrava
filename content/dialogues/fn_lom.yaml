@@ -9,8 +9,9 @@ nodes:
   porta:
     text: "Seis fichas por semana, na caixa do quarto. Na minha mão eu não pego, e na minha porta eu não discuto."
     choices:
-      - {text: "E se eu atrasar o aluguel?", goto: atraso}
+      - {text: "E se eu atrasar o aluguel?", alts: ["E se faltar para o quarto?", "O aluguel espera uns dias?"], goto: atraso}
       - text: "Soube de algo pela rua?"
+        alts: ["O que contam na escada?", "Alguma coisa nova no Fundo?"]
         goto: rua
       - {text: "Até mais."}
   atraso:

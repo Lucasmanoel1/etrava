@@ -3,61 +3,61 @@
 # estas falas valem antes e depois, para qualquer desfecho.
 npc: fn_gerst
 act1:
-  - "Meu joelho range igual à porta do almoxarifado. Os dois precisam de óleo e ninguém dá."
-  - "Quarenta anos de caldeira. Ela ficou mais velha que eu, só que ninguém pergunta a idade dela."
-  - "Sento nesta escada porque ela me conhece. Escada nova não sabe onde eu ponho a mão."
-  - "Ouço melhor do ouvido esquerdo. O direito ficou com o barulho de vinte anos atrás."
-  - "Martelo também tem humor. De manhã bate certo, de tarde quer conversa."
-  - "Comi mingau. Velho e mingau se entendem."
-  - "Já fui o mais novo do turno. Durou pouco, como tudo que é bom."
-  - "Volante que chia está pedindo, não reclamando. Gente também."
-  - "Minha mulher dizia que eu falava mais com ferro do que com ela. O ferro nunca me respondeu mal."
-  - "Hoje o vapor saiu bonito, branco. Tem dia que ela respira bem."
-  - "Gosto de ver a rua de cima da escada. Ninguém sobe para me ver, e está certo."
-  - "Engraxei a bota. Ela não vai a lugar nenhum, mas vai brilhando."
-  - "Tem menino que bate no ferro como quem bate em cachorro. O ferro lembra."
-  - "Dormi sentado de novo. A cama fica ofendida."
-  - "Quando eu era moço, o apito era mais grave. Ou eu ouvia mais fundo."
-  - "Lima boa dura a vida inteira de quem cuida. A minha está na terceira vida."
-  - "Os ratos do cortiço já me conhecem. Passam devagar, de respeito."
-  - "Minha roupa cheira a ferro quente até no domingo. No domingo eu cheiro igual."
-  - "Mão de velho treme na asa da xícara. No cabo da chave, não."
-  - "Parafuso que espana não tem culpa. Alguém apertou demais antes."
-  - "A tosse vem de manhã e vai embora no turno. Ela também trabalha."
-  - "Sempre deixo um pedaço de pão para o fim do turno. É o que me faz chegar no fim."
+  - {text: "Meu joelho range igual à porta do almoxarifado. Os dois precisam de óleo e ninguém dá.", reply: "Eu trago o óleo. Para qual primeiro?", back: "Para a porta. Ela reclama mais alto."}
+  - {text: "Quarenta anos de caldeira. Ela ficou mais velha que eu, só que ninguém pergunta a idade dela.", reply: "E que idade ela tem?", back: "A minha, menos o que descansei."}
+  - {text: "Sento nesta escada porque ela me conhece. Escada nova não sabe onde eu ponho a mão.", reply: "Então eu subo devagar, para ela me conhecer."}
+  - {text: "Ouço melhor do ouvido esquerdo. O direito ficou com o barulho de vinte anos atrás.", reply: "Vinte anos? Que barulho era?", back: "O último de alguém."}
+  - {text: "Martelo também tem humor. De manhã bate certo, de tarde quer conversa.", reply: "O meu só bate certo na sexta."}
+  - {text: "Comi mingau. Velho e mingau se entendem.", reply: "Eu e o pão duro também."}
+  - {text: "Já fui o mais novo do turno. Durou pouco, como tudo que é bom.", reply: "Eu ainda sou. O que eu faço com isso?", back: "Gasta devagar."}
+  - {text: "Volante que chia está pedindo, não reclamando. Gente também.", reply: "E quando a gente pede e ninguém ouve?", back: "Aí chia mais alto."}
+  - {text: "Minha mulher dizia que eu falava mais com ferro do que com ela. O ferro nunca me respondeu mal.", reply: "Ela tinha ciúme?", back: "Tinha razão."}
+  - {text: "Hoje o vapor saiu bonito, branco. Tem dia que ela respira bem.", reply: "Queria respirar assim também."}
+  - {text: "Gosto de ver a rua de cima da escada. Ninguém sobe para me ver, e está certo.", reply: "Subi. Estraguei a vista?", back: "Um pouco. Fica."}
+  - {text: "Engraxei a bota. Ela não vai a lugar nenhum, mas vai brilhando.", reply: "Bota brilhando já é passeio."}
+  - {text: "Tem menino que bate no ferro como quem bate em cachorro. O ferro lembra.", reply: "Vou bater com mais respeito."}
+  - {text: "Dormi sentado de novo. A cama fica ofendida.", reply: "Faz as pazes com ela hoje."}
+  - {text: "Quando eu era moço, o apito era mais grave. Ou eu ouvia mais fundo.", reply: "Para mim ele só é cedo."}
+  - {text: "Lima boa dura a vida inteira de quem cuida. A minha está na terceira vida.", reply: "O que o senhor fez dela?", back: "Limpei. É só isso."}
+  - {text: "Os ratos do cortiço já me conhecem. Passam devagar, de respeito.", reply: "Eles me ignoram. Ainda sou novo."}
+  - {text: "Minha roupa cheira a ferro quente até no domingo. No domingo eu cheiro igual.", reply: "É o cheiro de quem paga o aluguel."}
+  - {text: "Mão de velho treme na asa da xícara. No cabo da chave, não.", reply: "Ela sabe a hora de tremer."}
+  - {text: "Parafuso que espana não tem culpa. Alguém apertou demais antes.", reply: "E tem conserto?", back: "Tem. Com outro parafuso."}
+  - {text: "A tosse vem de manhã e vai embora no turno. Ela também trabalha.", reply: "Podiam dar uma ficha para ela."}
+  - {text: "Sempre deixo um pedaço de pão para o fim do turno. É o que me faz chegar no fim.", reply: "Vou começar a fazer isso.", back: "Não come antes. É aí que está."}
 act2:
-  - "A cota subiu e a máquina não ficou mais nova. Nem eu."
-  - "Fizeram turno dobrado. Velho de turno dobrado é velho pela metade."
-  - "Meu mingau agora é água e paciência. A paciência eu tenho."
-  - "O joelho parou de ranger. Agora ele estala, que sai mais barato."
-  - "Me deram um menino para ensinar. Ensino devagar, que a pressa ele já traz."
-  - "Desconto daqui, desconto dali. O salário chega magro como gato de rua."
-  - "A graxa subiu de preço. Passo menos e passo melhor, que é o jeito de velho."
-  - "Fiquei olhando o fogo da fornalha. Ele também está cansado de mim."
-  - "Vendi minha lima velha a um menino. Vai durar mais nele do que o dinheiro durou em mim."
-  - "Subo esta escada mais devagar a cada semana. Um dia ela ganha."
-  - "Ferro frio não perdoa, ferro quente não esquece. Entre os dois, a gente vive."
-  - "Tem noite que eu durmo e o turno continua na cabeça. Acordo cansado de trabalho que não fiz."
-  - "Os novos não cumprimentam a máquina. Ela também não cumprimenta eles."
-  - "Pão com banha, de novo. Banha é o que sobra de tudo."
-  - "Já não estranho o barulho. Estranho é o silêncio de domingo."
-  - "O menino da escada me chamou de avô. Não sou, mas aceitei o cargo."
-  - "Remendei o casaco com pano de saco. Esquenta igual e coça mais."
-  - "Minha mão esquerda já não fecha inteira. A direita fecha por ela."
-  - "Ponho o ouvido na parede da caldeira e ela me diz como vai. Pior do que eu, mas sem reclamar."
-  - "Ganhei a cadeira de quem foi embora do cortiço. Prefiro a escada, mas sento nela para ela não se sentir sozinha."
-  - "Contei os dentes que me sobram. Dá para o pão de hoje."
-  - "Rangido, chiado, batida. Quem escuta, ouve a máquina contar o dia inteiro dela."
+  - {text: "A cota subiu e a máquina não ficou mais nova. Nem eu.", reply: "Nem eu, e olha que sou mais novo."}
+  - {text: "Fizeram turno dobrado. Velho de turno dobrado é velho pela metade.", reply: "E a outra metade?", back: "Fica aqui na escada."}
+  - {text: "Meu mingau agora é água e paciência. A paciência eu tenho.", reply: "Trago um pão para dentro dele."}
+  - {text: "O joelho parou de ranger. Agora ele estala, que sai mais barato.", reply: "Estala no compasso, pelo menos."}
+  - {text: "Me deram um menino para ensinar. Ensino devagar, que a pressa ele já traz.", reply: "Ele escuta?", back: "Escuta com o pé batendo."}
+  - {text: "Desconto daqui, desconto dali. O salário chega magro como gato de rua.", reply: "Gato de rua ainda acha peixe."}
+  - {text: "A graxa subiu de preço. Passo menos e passo melhor, que é o jeito de velho.", reply: "Pouca graxa no lugar certo.", back: "Isso. Já pode ensinar."}
+  - {text: "Fiquei olhando o fogo da fornalha. Ele também está cansado de mim.", reply: "Dá as costas para ele um dia."}
+  - {text: "Vendi minha lima velha a um menino. Vai durar mais nele do que o dinheiro durou em mim.", reply: "Foi bem vendida, então."}
+  - {text: "Subo esta escada mais devagar a cada semana. Um dia ela ganha.", reply: "Eu ajudo a empatar.", back: "Ajuda não. Só sobe do lado."}
+  - {text: "Ferro frio não perdoa, ferro quente não esquece. Entre os dois, a gente vive.", reply: "E o que faz o ferro morno?", back: "Mente."}
+  - {text: "Tem noite que eu durmo e o turno continua na cabeça. Acordo cansado de trabalho que não fiz.", reply: "Devia mandar a conta para o Hask."}
+  - {text: "Os novos não cumprimentam a máquina. Ela também não cumprimenta eles.", reply: "Eu cumprimento. Ela que é fria.", back: "De manhã é. Insiste."}
+  - {text: "Pão com banha, de novo. Banha é o que sobra de tudo.", reply: "Banha segura o frio."}
+  - {text: "Já não estranho o barulho. Estranho é o silêncio de domingo.", reply: "No domingo eu acordo com ele."}
+  - {text: "O menino da escada me chamou de avô. Não sou, mas aceitei o cargo.", reply: "Vem com benção para dar?", back: "Vem com escada para varrer."}
+  - {text: "Remendei o casaco com pano de saco. Esquenta igual e coça mais.", reply: "Coceira também esquenta."}
+  - {text: "Minha mão esquerda já não fecha inteira. A direita fecha por ela.", reply: "Elas combinaram bem."}
+  - {text: "Ponho o ouvido na parede da caldeira e ela me diz como vai. Pior do que eu, mas sem reclamar.", reply: "E da minha saúde, o que ela diz?", back: "Que você fala demais perto dela."}
+  - {text: "Ganhei a cadeira de quem foi embora do cortiço. Prefiro a escada, mas sento nela para ela não se sentir sozinha.", reply: "O senhor tem cuidado até com cadeira."}
+  - {text: "Contei os dentes que me sobram. Dá para o pão de hoje.", reply: "Então amanhã eu trago mingau."}
+  - {text: "Rangido, chiado, batida. Quem escuta, ouve a máquina contar o dia inteiro dela.", reply: "Estou tentando ouvir. Só ouço barulho.", back: "É assim que começa."}
 any:
-  - {when: {weather: fumaca}, text: "Dia de fumaça a caldeira puxa mal. Ela também respira esse ar."}
-  - {when: {weather: chuva_fina}, text: "Chuva fina enferruja o que a gente esquece fora. Eu me recolho cedo."}
-  - {when: {weather: nublado}, text: "Céu pesado, joelho pesado. Um avisa o outro."}
-  - {when: {time: {hourFrom: 15, hourTo: 21}}, text: "Da escada eu vejo a rua inteira passar. A rua não me vê, e está bem assim."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, a máquina ainda está fria. Tenho que acordar ela com jeito."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você tem paciência de escutar velho. Isso também é ofício."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou ouvindo a rua. Você atrapalha a rua."}
-  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Ainda ouço aquele grito quando ela para. Velho não esquece barulho."}
-  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "Ela anda redonda. Encosto a mão e ela está quente do jeito certo."}
-  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Máquina parada esfria de saudade. Vou lá olhar ela mesmo sem turno."}
-  - {when: {flag: operario_de_fornal}, text: "Você segura a chave com a mão inteira. Segura com os dedos, que a chave sente."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Conta batida de martelo. Eu chego no trezentos e acordo no cem."}
+  - {when: {weather: fumaca}, text: "Dia de fumaça a caldeira puxa mal. Ela também respira esse ar.", reply: "Tossimos juntos, eu e ela."}
+  - {when: {weather: chuva_fina}, text: "Chuva fina enferruja o que a gente esquece fora. Eu me recolho cedo.", reply: "Boa ideia. Eu também recolho."}
+  - {when: {weather: nublado}, text: "Céu pesado, joelho pesado. Um avisa o outro.", reply: "O meu ainda não aprendeu a falar."}
+  - {when: {time: {hourFrom: 15, hourTo: 21}}, text: "Da escada eu vejo a rua inteira passar. A rua não me vê, e está bem assim.", reply: "Eu aceno lá de baixo.", back: "Eu vejo. Só não respondo."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, a máquina ainda está fria. Tenho que acordar ela com jeito.", reply: "Fala meu nome para ela."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você tem paciência de escutar velho. Isso também é ofício.", reply: "Aprendo mais aqui do que no turno."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou ouvindo a rua. Você atrapalha a rua.", reply: "Vou ouvir de outro canto."}
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Ainda ouço aquele grito quando ela para. Velho não esquece barulho.", reply: "Quer que eu fique um pouco?", back: "Fica. Não precisa dizer nada."}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "Ela anda redonda. Encosto a mão e ela está quente do jeito certo.", reply: "É o senhor que segura ela inteira."}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Máquina parada esfria de saudade. Vou lá olhar ela mesmo sem turno.", reply: "Diz que a gente volta."}
+  - {when: {flag: operario_de_fornal}, text: "Você segura a chave com a mão inteira. Segura com os dedos, que a chave sente.", reply: "Assim?", back: "Assim. Sentiu? Ela agradece."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Conta batida de martelo. Eu chego no trezentos e acordo no cem.", reply: "Eu paro no duzentos. Hoje tento o senhor."}

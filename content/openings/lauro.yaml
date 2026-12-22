@@ -2,57 +2,57 @@
 # As comuns servem de dia (nó `oi`, carregando feno) e de noite na taverna (nó `mesa`, com rodada e "Hoje não").
 npc: lauro
 act1:
-  - "Aposto que você ia dizer alguma coisa. Ganhei."
-  - "Carreguei trinta fardos hoje. Contei para ter o que contar."
-  - "Gente de sorte não precisa de sorte. Precisa de gente sem sorte por perto."
-  - "O feno coça até a alma. A minha coça pouco, que é pequena."
-  - "O Gil diz que eu falo demais carregando peso. É para o peso não reparar."
-  - "Comprei uma camisa nova. Paguei com o dinheiro dos outros, como todo homem honesto."
-  - "Nunca jogo contra amigo. Por isso tenho poucos."
-  - "Eu sorrio porque é de graça. O resto eu cobro."
-  - "Vi um gato preto hoje cedo. Ele que teve azar, me viu primeiro."
-  - "A vida é igual a dado: quem reclama é quem perdeu."
-  - "Meu pai jogava. Perdeu a casa e ganhou uma história. Eu fico com a casa."
-  - "Se eu ganhar hoje, pago uma rodada. Se perder, também não pago."
-  - "Tem palha no meu cabelo? Deixa. Dá um ar de trabalhador."
-  - "Ninguém fica rico carregando feno. Nem pobre. Fica só cansado."
-  - "Quer saber um segredo? Não. Ninguém quer, depois que sabe."
-  - "O Ciro já jurou que é a última quantas vezes este mês? Eu perdi a conta, e ele perdeu o resto."
-  - "Assobio enquanto trabalho. O celeiro inteiro já sabe três músicas minhas."
-  - "As moças da vila me olham. Umas com raiva, outras com mais raiva."
-  - "Aposto um pão que chove antes do fim da semana. O pão não, a casca."
-  - "Lavei as mãos e a sorte não saiu. É de dentro."
+  - {text: "Aposto que você ia dizer alguma coisa. Ganhei.", reply: "Ia dizer que você não ganha sempre.", back: "Então perdi uma. Anota."}
+  - {text: "Carreguei trinta fardos hoje. Contei para ter o que contar.", reply: "E alguém conferiu?", back: "O feno. É testemunha."}
+  - {text: "Gente de sorte não precisa de sorte. Precisa de gente sem sorte por perto.", reply: "Então eu fico um passo para trás."}
+  - {text: "O feno coça até a alma. A minha coça pouco, que é pequena.", reply: "Coça pelo tamanho ou pela falta de uso?", back: "Boa. Você devia jogar."}
+  - {text: "O Gil diz que eu falo demais carregando peso. É para o peso não reparar.", reply: "O peso já reparou. Só o Gil é que não sai."}
+  - {text: "Comprei uma camisa nova. Paguei com o dinheiro dos outros, como todo homem honesto.", reply: "Eu quero o recibo da honestidade."}
+  - {text: "Nunca jogo contra amigo. Por isso tenho poucos.", reply: "E inimigo, joga?", back: "Esses pagam melhor."}
+  - {text: "Eu sorrio porque é de graça. O resto eu cobro.", reply: "Quanto custa a cara séria?", back: "Não tenho no estoque."}
+  - {text: "Vi um gato preto hoje cedo. Ele que teve azar, me viu primeiro.", reply: "E ele perdeu quanto?", back: "Um pulo."}
+  - {text: "A vida é igual a dado: quem reclama é quem perdeu.", reply: "E quem ganhou sempre, é igual a quê?", back: "A quem não pergunta."}
+  - {text: "Meu pai jogava. Perdeu a casa e ganhou uma história. Eu fico com a casa.", reply: "E ela tem goteira?", back: "Tem. Era do meu pai também."}
+  - {text: "Se eu ganhar hoje, pago uma rodada. Se perder, também não pago.", reply: "Vou beber água por precaução."}
+  - {text: "Tem palha no meu cabelo? Deixa. Dá um ar de trabalhador.", reply: "O ar está convencendo pouco.", back: "Faltou o suor. Já providencio."}
+  - {text: "Ninguém fica rico carregando feno. Nem pobre. Fica só cansado.", reply: "E quem faz dado, fica o quê?", back: "Conhecido."}
+  - {text: "Quer saber um segredo? Não. Ninguém quer, depois que sabe.", reply: "Então guarda. Durmo melhor."}
+  - {text: "O Ciro já jurou que é a última quantas vezes este mês? Eu perdi a conta, e ele perdeu o resto.", reply: "E você já disse que não jogava com ele?", back: "Já. Ele chorou mais."}
+  - {text: "Assobio enquanto trabalho. O celeiro inteiro já sabe três músicas minhas.", reply: "E a quarta?", back: "A quarta eu só assobio devendo."}
+  - {text: "As moças da vila me olham. Umas com raiva, outras com mais raiva.", reply: "E a raiva é por quê?", back: "Por ordem de chegada."}
+  - {text: "Aposto um pão que chove antes do fim da semana. O pão não, a casca.", reply: "Casca eu aceito. Dura quanto?", back: "Mais que a aposta."}
+  - {text: "Lavei as mãos e a sorte não saiu. É de dentro.", reply: "Esfrega mais.", back: "Se sair, quem fica com ela?"}
 act2:
-  - "Com a estrada cheia, a mesa enche. Gente cansada aposta mais e pensa menos."
-  - "O feno subiu de preço. Carrego o mesmo tanto, mas agora ele vale mais que eu."
-  - "Ando com menos moeda na mão. É moda, todo mundo está usando."
-  - "Comprei um chapéu de um viajante. Ficou largo. Ele tinha mais cabeça que eu."
-  - "Tem freguês novo que olha o dado antes de jogar. Que falta de confiança no próximo."
-  - "Machuquei o ombro no celeiro. Agora jogo com a outra mão, e ganho igual."
-  - "O Gil anda calado. Quando o Gil fica calado, é que eu estou devendo favor."
-  - "Me chamaram de sortudo e de outra coisa na mesma noite. As duas são verdade, em dias diferentes."
-  - "Estou economizando. Não ri, que é assim que começa todo homem rico."
-  - "O celeiro está cheio de rato este mês. Bicho esperto, só come o que não é dele."
-  - "Perdi uma vez esta semana. Fiquei tão espantado que paguei sorrindo."
-  - "Uma velha da estrada leu a minha mão. Disse que eu ia ficar rico. Paguei, e fiquei menos."
-  - "Acordei generoso hoje. Vou tentar dormir de novo para passar."
-  - "Carregar feno ensina uma coisa: o que é leve de manhã pesa de tarde. Dívida também."
-  - "Meu cinto ganhou um furo novo. Ou eu engordei, ou o cinto perdeu no dado."
-  - "Ninguém joga mais por duas moedas sem fazer careta. Careta não muda o dado."
-  - "Ensinei o Pipo a jogar pedrinha. Ele ganhou de mim. Menino perigoso."
-  - "Vi um moço da estrada roubando no jogo de cartas. Mal. Fiquei com vergonha por ele."
-  - "Quem anda com sorte tem de tomar cuidado com o ciúme dos outros. Eu ando com os dois."
-  - "Dormi no feno e acordei com uma galinha no peito. Pelo menos alguém confia em mim."
+  - {text: "Com a estrada cheia, a mesa enche. Gente cansada aposta mais e pensa menos.", reply: "E você descansa bem antes.", back: "É a base do ofício."}
+  - {text: "O feno subiu de preço. Carrego o mesmo tanto, mas agora ele vale mais que eu.", reply: "Pede para ser carregado, então."}
+  - {text: "Ando com menos moeda na mão. É moda, todo mundo está usando.", reply: "Pelo menos nisso eu ando na moda."}
+  - {text: "Comprei um chapéu de um viajante. Ficou largo. Ele tinha mais cabeça que eu.", reply: "Põe a sorte dentro para firmar."}
+  - {text: "Tem freguês novo que olha o dado antes de jogar. Que falta de confiança no próximo.", reply: "Olhar não custa. O que ele achou?", back: "Que estava calor. Largou."}
+  - {text: "Machuquei o ombro no celeiro. Agora jogo com a outra mão, e ganho igual.", reply: "Igual? Que ombro honesto."}
+  - {text: "O Gil anda calado. Quando o Gil fica calado, é que eu estou devendo favor.", reply: "E qual favor é?", back: "O de não ter contado uns fardos."}
+  - {text: "Me chamaram de sortudo e de outra coisa na mesma noite. As duas são verdade, em dias diferentes.", reply: "E hoje é dia de qual?", back: "Ainda é cedo."}
+  - {text: "Estou economizando. Não ri, que é assim que começa todo homem rico.", reply: "Não ri. Foi o vento.", back: "O vento é invejoso."}
+  - {text: "O celeiro está cheio de rato este mês. Bicho esperto, só come o que não é dele.", reply: "Vocês se cumprimentam?", back: "De colega."}
+  - {text: "Perdi uma vez esta semana. Fiquei tão espantado que paguei sorrindo.", reply: "E gostou?", back: "Barato demais para gostar."}
+  - {text: "Uma velha da estrada leu a minha mão. Disse que eu ia ficar rico. Paguei, e fiquei menos.", reply: "Ela leu certo a mão dela."}
+  - {text: "Acordei generoso hoje. Vou tentar dormir de novo para passar.", reply: "Aproveita e me paga a de ontem.", back: "Está vendo? Já está passando."}
+  - {text: "Carregar feno ensina uma coisa: o que é leve de manhã pesa de tarde. Dívida também.", reply: "E quem carrega a dos outros?", back: "Eu, com muito cuidado."}
+  - {text: "Meu cinto ganhou um furo novo. Ou eu engordei, ou o cinto perdeu no dado.", reply: "Aposto no dado.", back: "Agora quer apostar. Agora."}
+  - {text: "Ninguém joga mais por duas moedas sem fazer careta. Careta não muda o dado.", reply: "A careta é de quem paga."}
+  - {text: "Ensinei o Pipo a jogar pedrinha. Ele ganhou de mim. Menino perigoso.", reply: "Ele te cobrou?", back: "Em besouro. Recusei."}
+  - {text: "Vi um moço da estrada roubando no jogo de cartas. Mal. Fiquei com vergonha por ele.", reply: "E contou para os outros?", back: "Contei para ele. Aula de graça."}
+  - {text: "Quem anda com sorte tem de tomar cuidado com o ciúme dos outros. Eu ando com os dois.", reply: "O ciúme leva mais tempo para passar."}
+  - {text: "Dormi no feno e acordei com uma galinha no peito. Pelo menos alguém confia em mim.", reply: "Ela não joga. Por isso."}
 any:
   # ---- H3: o que ficou depois da briga
-  - {when: {arc: {id: h3_apostas, stage: briga}}, text: "O Ciro anda batendo prego como se o prego tivesse culpa. Eu não fiz nada com o prego."}
-  - {when: {arc: {id: h3_apostas, stage: lauro_barrado}}, text: "A Marta me olha como quem conta colher. Eu nem gosto de colher."}
-  - {when: {flag: lauro_comprou_silencio}, text: "Tudo certo entre nós? Tudo certo. Eu sabia."}
+  - {when: {arc: {id: h3_apostas, stage: briga}}, text: "O Ciro anda batendo prego como se o prego tivesse culpa. Eu não fiz nada com o prego.", reply: "Vai lá e pede desculpa.", back: "Ao prego? ...Um dia desses."}
+  - {when: {arc: {id: h3_apostas, stage: lauro_barrado}}, text: "A Marta me olha como quem conta colher. Eu nem gosto de colher.", reply: "Falta alguma?", back: "Uma. Mas foi para mexer um caldo."}
+  - {when: {flag: lauro_comprou_silencio}, text: "Tudo certo entre nós? Tudo certo. Eu sabia.", reply: "Você perguntou e respondeu.", back: "Assim ninguém se atrapalha."}
   # ---- o momento
-  - {when: {here: taverna}, text: "Sentou perto do dado. Ele gosta de plateia."}
-  - {when: {here: taverna}, text: "A noite está boa para quem não tem nada a perder. Você tem?"}
-  - {when: {time: {hourFrom: 8, hourTo: 18}}, text: "De dia eu sou só um homem com feno. Vem mais tarde ver o outro."}
-  - {when: {weather: chuva}, text: "Choveu e o feno molhou. Hoje a mesa enche de gente de mau humor. Gosto."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo ganhar uma de vez em quando. Não espalha que eu deixo."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Cara feia não ganha dado. Mas pode tentar."}
-  - {when: {flag: esteve_fora}, text: "Lá fora tem mesa de jogo? Diz que não, que eu durmo melhor."}
+  - {when: {here: taverna}, text: "Sentou perto do dado. Ele gosta de plateia.", reply: "Só estou olhando.", back: "É assim que ele começa."}
+  - {when: {here: taverna}, text: "A noite está boa para quem não tem nada a perder. Você tem?", reply: "Tenho sono. Vou perder isso."}
+  - {when: {time: {hourFrom: 8, hourTo: 18}}, text: "De dia eu sou só um homem com feno. Vem mais tarde ver o outro.", reply: "E o outro carrega o quê?", back: "A culpa dos outros."}
+  - {when: {weather: chuva}, text: "Choveu e o feno molhou. Hoje a mesa enche de gente de mau humor. Gosto.", reply: "Molhado o feno pesa e você sorri."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo ganhar uma de vez em quando. Não espalha que eu deixo.", reply: "Eu percebi qual foi.", back: "Percebeu nada. Percebeu?"}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Cara feia não ganha dado. Mas pode tentar.", reply: "A minha é de nascença.", back: "Então está perdoada e continua perdendo."}
+  - {when: {flag: esteve_fora}, text: "Lá fora tem mesa de jogo? Diz que não, que eu durmo melhor.", reply: "Tem. E lá ninguém ganha sempre.", back: "Que lugar triste."}

@@ -6,11 +6,11 @@ nodes:
   oi:
     text: "Cuidado aí, que eu não enxergo atrás do saco."
     choices:
-      - {text: "Muito serviço?", goto: servico}
+      - {text: "Muito serviço?", alts: ["Muita carga hoje?", "Ainda falta muito saco?"], goto: servico}
       - text: "Vessa achou rastros na curva."
         when: {knows: {who: player, fact: rastros_na_curva}}
         goto: rastros
-      - {text: "O que dizem na estrada?", goto: novidades}
+      - {text: "O que dizem na estrada?", alts: ["O que contam os carroceiros?", "Ouviu algo na estrada?"], goto: novidades}
       - {text: "Desculpa."}
   servico:
     text: "Sempre tem. Sal não anda sozinho."

@@ -6,8 +6,9 @@ nodes:
   oi:
     text: "Senta. Não para conversar: para ficar sentado. Faz bem."
     choices:
-      - {text: "O que o senhor faz tanto no cemitério?", goto: cemiterio}
+      - {text: "O que o senhor faz tanto no cemitério?", alts: ["Vai ao cemitério hoje?", "E a sua caminhada até lá?"], goto: cemiterio}
       - text: "Já viu árvore morta voltar?"
+        alts: ["Árvore seca dá folha, seu Anselmo?", "E a árvore, o que o senhor acha?"]
         when: {knows: {who: player, fact: arvore_voltou}}
         goto: arvore
       - text: "As estacas de Caldris atravessam o cemitério."

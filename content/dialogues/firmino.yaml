@@ -7,7 +7,7 @@ nodes:
   oi:
     text: "Cova eu abro de manhã, que de tarde a terra endurece. Morreu alguém?"
     choices:
-      - {text: "Ninguém, graças.", goto: gracas}
+      - {text: "Ninguém, graças.", alts: ["Hoje ninguém.", "Vim com as mãos vazias, seu Firmino."], goto: gracas}
       - text: "Bento e Gil brigam pela faixa da divisa."
         when: {knows: {who: player, fact: divisa_disputada}}
         goto: faixa

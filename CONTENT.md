@@ -119,7 +119,7 @@ volta antes de saírem todas as que valem (o save guarda o que já foi dito).
 npc: taberneira
 # passing: true                  # quem só passa pela história: 8 por ato em vez de 20, e pode ter um ato só
 act1:                            # Capítulo I: pelo menos 20 sem condição
-  - "Cebola. Não é choro, é cebola."
+  - {text: "Cebola. Não é choro, é cebola.", reply: "Não perguntei.", back: "Ia perguntar."}
 act2:                            # Capítulo II em diante: pelo menos 20 sem condição
   - "Inventei um ensopado novo. É o velho com nome."
 any:                             # dos dois atos; as do momento têm metade da chance de sair primeiro
@@ -130,6 +130,10 @@ any:                             # dos dois atos; as do momento têm metade da c
 - `only: true`: enquanto a condição passa, só valem as falas marcadas assim (gente de cama).
 - `weather`: `sol`, `nublado`, `chuva` na Ferrugem; `fumaca`, `nublado`, `chuva_fina` em Caldris.
 - `keep: true` num nó de início do diálogo: ele repete sempre o próprio texto (informação de que o jogador precisa).
+- `reply` (obrigatório): o que o jogador responde a **esta** fala; entra no lugar da despedida do nó. `back`
+  (opcional): a réplica do NPC; com ela a conversa continua nas perguntas, sem ela a conversa acaba na resposta.
+- As perguntas fixas dos nós de início variam por `alts` na própria escolha do diálogo
+  (`{text: "Cansada?", alts: ["Dia comprido?", "Muito serviço?"], goto: ...}`): a 1ª conversa usa `text`, as outras alternam.
 - A abertura não ensina fato nem conta novidade de arco: é conversa de todo dia. As escolhas que já existem têm de
   continuar fazendo sentido depois dela.
 - O validador recusa frase igual a outra (mesmo de outro personagem), mais de 3 frases e quantidade abaixo do mínimo.
@@ -269,6 +273,9 @@ Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a co
 ```
 
 Abre-se o comércio pela conversa: uma escolha com `effects: [{startTrade: taverna}]` (sem `goto`: a conversa fecha e o balcão abre).
+
+- `at: [taverna, estrada/posto_banca]`: onde ele vende — a área toda ou a até 5 m de um ponto. Fora daí conversa, mas a
+  escolha com `startTrade` some. A condição `{selling: <comerciante>}` serve para trocar o nó de início fora do balcão.
 
 ## Trabalhos — `content/jobs.yaml`
 

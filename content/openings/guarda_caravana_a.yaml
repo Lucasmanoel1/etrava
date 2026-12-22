@@ -3,30 +3,30 @@
 npc: guarda_caravana_a
 passing: true
 act1:
-  - "Estou olhando. Fala do lado, não na frente."
-  - "Comi. Agora vigio."
-  - "Carga inteira. Dia bom."
-  - "Não sento. Sentado, a estrada some."
-  - "Ouvi você chegando. Pisa alto."
-  - "Faca afiada, bota apertada. Pronto."
-  - "A mula viu antes de mim. Ela ganha menos."
-  - "Não conto história. Conto saco."
-  - "Três dias sem chuva. Poeira em tudo."
-  - "Fala. Eu olho para lá enquanto isso."
+  - {text: "Estou olhando. Fala do lado, não na frente.", reply: "Do lado. Está bom?", back: "Está."}
+  - {text: "Comi. Agora vigio.", reply: "E bebeu?", back: "Depois."}
+  - {text: "Carga inteira. Dia bom.", reply: "Então vai ser uma noite boa.", back: "Não diz isso."}
+  - {text: "Não sento. Sentado, a estrada some.", reply: "Fico em pé também."}
+  - {text: "Ouvi você chegando. Pisa alto.", reply: "É a bota.", back: "É o jeito."}
+  - {text: "Faca afiada, bota apertada. Pronto.", reply: "Pronto para quê?", back: "Para nada, se der certo."}
+  - {text: "A mula viu antes de mim. Ela ganha menos.", reply: "Divide o mérito.", back: "Dividi. Dei cenoura."}
+  - {text: "Não conto história. Conto saco.", reply: "E quantos deu?", back: "Todos."}
+  - {text: "Três dias sem chuva. Poeira em tudo.", reply: "Até na sopa.", back: "Mastiga."}
+  - {text: "Fala. Eu olho para lá enquanto isso.", reply: "É só boa noite.", back: "Boa."}
 act2:
-  - "Mais gente na estrada. Mais gente para olhar."
-  - "Recebi menos este mês. Vigio igual."
-  - "Bota furou. Ando igual."
-  - "Gente estranha atrás da carroça. Eu ando atrás deles."
-  - "Na estrada não durmo. Durmo aqui, quando der."
-  - "Cansado. Não importa."
-  - "A carga diminuiu. O cuidado não."
-  - "Tem mais olho em cima do sal agora. O meu também."
-  - "Pergunta curta, resposta curta."
-  - "Pão seco de novo. Mastigo e vigio."
+  - {text: "Mais gente na estrada. Mais gente para olhar.", reply: "E o que você procura?", back: "Quem olha de volta."}
+  - {text: "Recebi menos este mês. Vigio igual.", reply: "Quem paga menos merecia menos.", back: "O sal não sabe disso."}
+  - {text: "Bota furou. Ando igual.", reply: "A minha também.", back: "Papelão. Depois couro."}
+  - {text: "Gente estranha atrás da carroça. Eu ando atrás deles.", reply: "E eles percebem?", back: "Os certos, não."}
+  - {text: "Na estrada não durmo. Durmo aqui, quando der.", reply: "Então aproveita.", back: "Com um olho."}
+  - {text: "Cansado. Não importa.", reply: "Eu acho que importa.", back: "Hm. Obrigado."}
+  - {text: "A carga diminuiu. O cuidado não.", reply: "E a conversa também não."}
+  - {text: "Tem mais olho em cima do sal agora. O meu também.", reply: "Então ele está bem vestido."}
+  - {text: "Pergunta curta, resposta curta.", reply: "Entendido.", back: "Bom."}
+  - {text: "Pão seco de novo. Mastigo e vigio.", reply: "Trouxe um pouco de queijo.", back: "Deixa ali. Obrigado."}
 any:
-  - {when: {weather: chuva}, text: "Chuva tapa barulho. Olho dobrado."}
-  - {when: {weather: nublado}, text: "Céu fechado. Melhor; sol cega."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. Tudo bem."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Longe da carga."}
-  - {when: {flag: esteve_fora}, text: "Andou estrada. Chegou inteiro. Bom."}
+  - {when: {weather: chuva}, text: "Chuva tapa barulho. Olho dobrado.", reply: "Eu ouço desse lado.", back: "Ouve calado."}
+  - {when: {weather: nublado}, text: "Céu fechado. Melhor; sol cega.", reply: "Ainda bem que choveu cinza."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. Tudo bem.", reply: "Tudo bem por aqui também."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Longe da carga.", reply: "Já afastei.", back: "Mais."}
+  - {when: {flag: esteve_fora}, text: "Andou estrada. Chegou inteiro. Bom.", reply: "Você também.", back: "Também."}

@@ -15,9 +15,10 @@ nodes:
     choices:
       - {text: "Parada, com trigo esperando?", goto: mo}
       - text: "Ouvi falar da árvore."
+        alts: ["E a árvore lá em cima?", "Falam muito da árvore."]
         when: {knows: {who: player, fact: arvore_voltou}}
         goto: arvore
-      - {text: "E a menina, como vai?", goto: menina}
+      - {text: "E a menina, como vai?", alts: ["Como está a sua filha?", "E a Nália?"], goto: menina}
       - text: "É sobre a menina. Dá para repartir o que a árvore tira."
         when: {all: [{knows: {who: player, fact: custo_pode_ser_dividido}}, {arc: {id: a1_nalia, stage: impasse}}, {not: {flag: vol_moleiro}}]}
         goto: repartir

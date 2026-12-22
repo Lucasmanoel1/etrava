@@ -3,60 +3,60 @@
 # quase toda fala comum tem um pé de defesa. As comuns não citam o cachorro: o que depende de H1 fica em `any`.
 npc: pipo
 act1:
-  - "Não fui eu que soltei a cabra. Ela soltou sozinha."
-  - "Tenho um besouro no bolso. Não é roubado, ele que entrou."
-  - "O pai disse que se eu sujar a roupa de novo eu lavo. Então não sujei. Isso aí é sombra."
-  - "Eu sei assobiar com dois dedos! Agora não sai, meu dedo está cansado."
-  - "Não tem nada no meu bolso. É pedra, um pão e uma coisa que eu não sei o que é."
-  - "Você viu um sapo grande passar? Não é meu. Só estou procurando."
-  - "A Nalia disse que eu não sei contar até cem. Sei sim, só pulo uns."
-  - "Eu não estava correndo. Estava andando rápido."
-  - "Achei uma moeda! Não, achei um botão. Mas parece moeda."
-  - "Se a dona Marta perguntar do assobio, você não me conhece."
-  - "Eu sou o mais rápido da vila. Ninguém correu comigo ainda, então eu ganhei."
-  - "Comi terra uma vez. Não é ruim, só é seco."
-  - "Ajudei o pai no campo. Arranquei três pés de mato e um de feijão. Sem querer."
-  - "Tem formiga no meu pé! Não, era só coceira."
-  - "O galo do pai me odeia. Eu não fiz nada com ele. Quase nada."
-  - "Você é grande. Alcança a fruta lá do alto? Não é para mim, é para uma pessoa."
-  - "Minha meia furou e eu vi o dedo. Ele está bem."
-  - "Não estou com a mão para trás. É que eu ando assim."
-  - "Vi um rato do tamanho de um gato. Ou um gato pequeno. Correu."
-  - "Já sei fazer barco de folha. Afundou, mas era barco."
-  - "Quando eu crescer vou ser carroceiro. Ou sapo. Ainda não decidi."
+  - {text: "Não fui eu que soltei a cabra. Ela soltou sozinha.", reply: "Cabra é assim mesmo.", back: "É! Fala isso para o meu pai!"}
+  - {text: "Tenho um besouro no bolso. Não é roubado, ele que entrou.", reply: "E ele paga aluguel do bolso?", back: "Paga em cosquinha."}
+  - {text: "O pai disse que se eu sujar a roupa de novo eu lavo. Então não sujei. Isso aí é sombra.", reply: "Sombra cheira a barro?", back: "A minha cheira."}
+  - {text: "Eu sei assobiar com dois dedos! Agora não sai, meu dedo está cansado.", reply: "Amanhã, com o dedo descansado."}
+  - {text: "Não tem nada no meu bolso. É pedra, um pão e uma coisa que eu não sei o que é.", reply: "E a coisa, mexe?", back: "Agora parou."}
+  - {text: "Você viu um sapo grande passar? Não é meu. Só estou procurando.", reply: "Vi. Ele perguntou de você.", back: "Perguntou? Para onde ele foi?"}
+  - {text: "A Nalia disse que eu não sei contar até cem. Sei sim, só pulo uns.", reply: "Quais você pula?", back: "Os que têm sete. Sete é chato."}
+  - {text: "Eu não estava correndo. Estava andando rápido.", reply: "Bem rápido. Quase correndo."}
+  - {text: "Achei uma moeda! Não, achei um botão. Mas parece moeda.", reply: "Vale mais, então. Moeda não fecha camisa."}
+  - {text: "Se a dona Marta perguntar do assobio, você não me conhece.", reply: "Que assobio?", back: "Isso! Assim mesmo!"}
+  - {text: "Eu sou o mais rápido da vila. Ninguém correu comigo ainda, então eu ganhei.", reply: "Até aquela árvore, então?", back: "Hoje não. Hoje eu já ganhei."}
+  - {text: "Comi terra uma vez. Não é ruim, só é seco.", reply: "Põe água, aí vira sopa.", back: "Já pus. Vira lama."}
+  - {text: "Ajudei o pai no campo. Arranquei três pés de mato e um de feijão. Sem querer.", reply: "O feijão perdoa. Seu pai, não sei."}
+  - {text: "Tem formiga no meu pé! Não, era só coceira.", reply: "Formiga às vezes é coceira."}
+  - {text: "O galo do pai me odeia. Eu não fiz nada com ele. Quase nada.", reply: "O que é quase nada?", back: "Só um pouquinho de rabo."}
+  - {text: "Você é grande. Alcança a fruta lá do alto? Não é para mim, é para uma pessoa.", reply: "E a pessoa é do seu tamanho?", back: "É. Igualzinha."}
+  - {text: "Minha meia furou e eu vi o dedo. Ele está bem.", reply: "Manda lembrança para ele."}
+  - {text: "Não estou com a mão para trás. É que eu ando assim.", reply: "Então anda de costas para mim.", back: "...Não quero mais conversar."}
+  - {text: "Vi um rato do tamanho de um gato. Ou um gato pequeno. Correu.", reply: "Se miava, era gato.", back: "Ele não falou nada."}
+  - {text: "Já sei fazer barco de folha. Afundou, mas era barco.", reply: "Barco que afunda também é barco. É barco de fundo."}
+  - {text: "Quando eu crescer vou ser carroceiro. Ou sapo. Ainda não decidi.", reply: "Carroceiro que pula.", back: "Isso! Os dois!"}
 act2:
-  - "Eu cresci! O pai riscou na porta. Riscou mais alto que eu, mas eu chego lá."
-  - "Perdi um dente. Não foi briga. Foi pão duro."
-  - "Agora passa um monte de carroça. Eu conto. Ontem deu muitas."
-  - "O pai está comendo menos para eu comer mais. Ele acha que eu não vi. Eu vi."
-  - "Não fui eu que comi o mel. Foi uma abelha muito grande."
-  - "Um homem da estrada me deu uma castanha. Guardei para ver se vira árvore."
-  - "A Nalia fez um boneco de palha pra mim. Ela diz que é boneca. É soldado."
-  - "Eu sei o nome de todas as galinhas do pai. Ele não deixa dar nome. Então é segredo."
-  - "Hoje eu não fiz nada. Ainda."
-  - "Achei uma pena azul. É de passarinho rico."
-  - "Meu sapato ficou pequeno. O pai diz que foi o pé que cresceu, mas foi o sapato."
-  - "O Lauro me ensinou a jogar pedrinha. Eu ganhei. Ele ficou com uma cara!"
-  - "Não fala alto. Tem um ninho ali e eles estão dormindo."
-  - "Eu já sei ir até o Posto sozinho. Não fui. Mas sei."
-  - "Peguei uma rã e ela fez xixi na minha mão. Agora somos amigos."
-  - "Eu não chorei quando o pai brigou. Entrou poeira. Nos dois olhos."
-  - "Quanto você pagou nesse sapato? Não é para comprar, é para saber."
-  - "Dormi no feno e acordei cheio de palha. O pai disse que eu parecia espantalho. Espantei uma galinha."
-  - "A dona Marta me deu um pedaço de bolo. Disse que era o último. Ela sempre diz."
-  - "Eu tenho um segredo. Não é sobre você, nem sobre ninguém. Esquece."
+  - {text: "Eu cresci! O pai riscou na porta. Riscou mais alto que eu, mas eu chego lá.", reply: "Fica na ponta do pé.", back: "Assim não vale. O pai olha o pé."}
+  - {text: "Perdi um dente. Não foi briga. Foi pão duro.", reply: "Põe embaixo do travesseiro.", back: "Já plantei."}
+  - {text: "Agora passa um monte de carroça. Eu conto. Ontem deu muitas.", reply: "Quantas é muitas?", back: "Mais que os dedos. De todo mundo."}
+  - {text: "O pai está comendo menos para eu comer mais. Ele acha que eu não vi. Eu vi.", reply: "Então come tudo, para valer a pena.", back: "Eu como. Mas deixo a casca para ele."}
+  - {text: "Não fui eu que comi o mel. Foi uma abelha muito grande.", reply: "Ela deixou o dedo marcado no pote.", back: "Abelha tem dedo?"}
+  - {text: "Um homem da estrada me deu uma castanha. Guardei para ver se vira árvore.", reply: "Põe na terra, não no bolso."}
+  - {text: "A Nalia fez um boneco de palha pra mim. Ela diz que é boneca. É soldado.", reply: "Soldado, claro. Olha a cara dele.", back: "Viu? Eu disse!"}
+  - {text: "Eu sei o nome de todas as galinhas do pai. Ele não deixa dar nome. Então é segredo.", reply: "Me diz só uma.", back: "A ruiva é Marta. Não conta!"}
+  - {text: "Hoje eu não fiz nada. Ainda.", reply: "Ainda está cedo."}
+  - {text: "Achei uma pena azul. É de passarinho rico.", reply: "Guarda bem. Ele pode voltar para buscar."}
+  - {text: "Meu sapato ficou pequeno. O pai diz que foi o pé que cresceu, mas foi o sapato.", reply: "Sapato é assim, encolhe de noite."}
+  - {text: "O Lauro me ensinou a jogar pedrinha. Eu ganhei. Ele ficou com uma cara!", reply: "Jogaram valendo?", back: "Valendo uma pedrinha. É esta!"}
+  - {text: "Não fala alto. Tem um ninho ali e eles estão dormindo.", reply: "Falo baixinho. Quantos são?", back: "Três bicos e um pai bravo."}
+  - {text: "Eu já sei ir até o Posto sozinho. Não fui. Mas sei.", reply: "Quando for, vai com alguém.", back: "Com você?"}
+  - {text: "Peguei uma rã e ela fez xixi na minha mão. Agora somos amigos.", reply: "É assim que rã assina."}
+  - {text: "Eu não chorei quando o pai brigou. Entrou poeira. Nos dois olhos.", reply: "Poeira faz isso comigo também.", back: "Nos dois?"}
+  - {text: "Quanto você pagou nesse sapato? Não é para comprar, é para saber.", reply: "Mais do que ele vale.", back: "Então eu não quero saber."}
+  - {text: "Dormi no feno e acordei cheio de palha. O pai disse que eu parecia espantalho. Espantei uma galinha.", reply: "Espantalho bom espanta galinha primeiro."}
+  - {text: "A dona Marta me deu um pedaço de bolo. Disse que era o último. Ela sempre diz.", reply: "O meu também era o último.", back: "Eu sabia!"}
+  - {text: "Eu tenho um segredo. Não é sobre você, nem sobre ninguém. Esquece.", reply: "Já esqueci. Que segredo?", back: "Nenhum! ...Era grande."}
 any:
   # ---- H1: atrás do feno, no fim da tarde, com o cachorro (nó `pego`); enquanto durar, só estas
-  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Shh! Fala baixinho, ele está comendo."}
-  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Agacha! Ele foge se você ficar em pé."}
-  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Não chega perto ainda. Deixa ele cheirar sua mão primeiro."}
-  - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, text: "Dei banho nele. Quer dizer, ele caiu no balde e eu ajudei."}
-  - {when: {arc: {id: h1_frutas, stage: segredo_guardado}}, text: "Ele aprendeu a sentar! Só senta quando quer, mas aprendeu."}
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Shh! Fala baixinho, ele está comendo.", reply: "O que ele come?", back: "O que eu como. Metade. Quase tudo."}
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Agacha! Ele foge se você ficar em pé.", reply: "Agachei. E agora?", back: "Agora respira pouquinho."}
+  - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Não chega perto ainda. Deixa ele cheirar sua mão primeiro.", reply: "Pronto. Cheirou.", back: "Ele gostou! Ele só faz isso com quem presta."}
+  - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, text: "Dei banho nele. Quer dizer, ele caiu no balde e eu ajudei.", reply: "E quem se molhou mais?", back: "O balde ficou seco."}
+  - {when: {arc: {id: h1_frutas, stage: segredo_guardado}}, text: "Ele aprendeu a sentar! Só senta quando quer, mas aprendeu.", reply: "É mais do que eu consigo."}
   # ---- o momento
-  - {when: {weather: chuva}, text: "Choveu e tem poça. Pulei em todas. Só em uma eu caí."}
-  - {when: {time: {hourFrom: 6.5, hourTo: 9}}, text: "O balde é mais pesado que eu. Eu carrego metade e a água carrega a outra."}
-  - {when: {time: {hourFrom: 13, hourTo: 17.5}}, text: "Estou brincando de ninguém me achar. Você me achou, então eu perdi."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Se quiser, eu te mostro onde tem amora. Mas é segredo, e a amora é minha."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Não falo com você. Você é chato. Não é xingamento, é verdade."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho igual maçã. Não é para comer, é só igual."}
-  - {when: {flag: esteve_fora}, text: "Você foi longe? Trouxe alguma coisa? Uma pedra serve."}
+  - {when: {weather: chuva}, text: "Choveu e tem poça. Pulei em todas. Só em uma eu caí.", reply: "E a que você caiu?", back: "Era funda. Eu vou lá de novo."}
+  - {when: {time: {hourFrom: 6.5, hourTo: 9}}, text: "O balde é mais pesado que eu. Eu carrego metade e a água carrega a outra.", reply: "Troca comigo: eu levo a água.", back: "Aí eu levo o quê? Ah."}
+  - {when: {time: {hourFrom: 13, hourTo: 17.5}}, text: "Estou brincando de ninguém me achar. Você me achou, então eu perdi.", reply: "Fecho os olhos. Vai de novo.", back: "Conta até cem! Sem pular!"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Se quiser, eu te mostro onde tem amora. Mas é segredo, e a amora é minha.", reply: "Eu só como as que caírem."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Não falo com você. Você é chato. Não é xingamento, é verdade.", reply: "É verdade. Volto menos chato."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho igual maçã. Não é para comer, é só igual.", reply: "É calor. Não morde."}
+  - {when: {flag: esteve_fora}, text: "Você foi longe? Trouxe alguma coisa? Uma pedra serve.", reply: "Trouxe esta. Veio no sapato.", back: "Essa é de longe mesmo. Obrigado!"}

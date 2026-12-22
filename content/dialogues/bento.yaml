@@ -7,13 +7,15 @@ nodes:
     text: "Se veio pela vala, a pá está ali. Se veio pela divisa, a resposta é não."
     choices:
       - text: "Vim pela vala."
+        alts: ["É a vala de hoje.", "Cadê a pá? Vim cavar."]
         when: {job: vala_campo}
         goto: vala
-      - {text: "Que divisa?", goto: divisa}
+      - {text: "Que divisa?", alts: ["E a divisa, como anda?", "Me explica essa divisa."], goto: divisa}
       - text: "A faixa era o caminho dos enterros. Está no livro de Firmino."
         when: {all: [{knows: {who: player, fact: divisa_era_caminho}}, {not: {flag: acordo_divisa}}, {not: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve, piorou]}}}]}
         goto: caminho
       - text: "E o buraco no seu campo?"
+        alts: ["O buraco continua lá?", "E lá no buraco?"]
         when: {arc: {id: a3_estrutura, stage: desabamento}}
         goto: buraco
       - text: "Olha o que eu trouxe lá de baixo."

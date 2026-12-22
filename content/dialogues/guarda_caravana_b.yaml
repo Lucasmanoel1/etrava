@@ -6,8 +6,8 @@ nodes:
   ronda:
     text: "Pé dói. O resto eu aguento."
     choices:
-      - {text: "Faz a ronda a noite toda?", goto: noite}
-      - {text: "E o seu colega?", goto: colega}
+      - {text: "Faz a ronda a noite toda?", alts: ["Vai rondar até amanhecer?", "A ronda é longa?"], goto: noite}
+      - {text: "E o seu colega?", alts: ["E o outro guarda?", "O outro não fala muito."], goto: colega}
       - {text: "Até."}
   noite:
     text: "De noite sou eu. De dia, ele. Ninguém sente falta de ninguém."

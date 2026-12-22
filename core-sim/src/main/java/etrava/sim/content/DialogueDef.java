@@ -45,10 +45,24 @@ public record DialogueDef(String id, List<Start> start, Map<String, Node> nodes)
      * @param tag      rótulo mostrado entre colchetes, ex.: "Lábia" (RF-103); nunca a consequência
      * @param relevant escolha que precisa mudar o mundo em pelo menos 2 canais (RF-161)
      * @param target   nó de destino; null encerra a conversa
+     * @param alts      outras redações da mesma escolha, para o jogador não dizer sempre a mesma frase
      * @param interrupt cena (F4-06): o jogador corta a cena e ela cai em outro ramo
      */
     public record Choice(String text, Condition when, String tag, boolean relevant, List<String> channels,
-            List<Effect> effects, String target, boolean interrupt) {}
+            List<Effect> effects, String target, boolean interrupt, List<String> alts) {
+
+        /** Despedida comum: não leva a lugar nenhum, não faz nada e está sempre lá. */
+        public boolean despedida() {
+            return target == null && effects.isEmpty() && !relevant && !interrupt && tag == null
+                    && Condition.ALWAYS.equals(when);
+        }
+
+        /** A redação da vez {@code n}: o texto principal na primeira, depois as outras em rodízio. */
+        public String redacao(int n) {
+            int i = Math.floorMod(n, alts.size() + 1);
+            return i == 0 ? text : alts.get(i - 1);
+        }
+    }
 
     /** Lê a definição de um arquivo YAML já convertido em árvore. */
     public static DialogueDef parse(JsonNode root) {
@@ -65,9 +79,11 @@ public record DialogueDef(String id, List<Start> start, Map<String, Node> nodes)
             for (JsonNode c : n.path("choices")) {
                 List<String> channels = new ArrayList<>();
                 for (JsonNode ch : c.path("channels")) channels.add(ch.asText());
+                List<String> alts = new ArrayList<>();
+                for (JsonNode a : c.path("alts")) alts.add(a.asText());
                 choices.add(new Choice(required(c, "text", "escolha em " + where), Rules.condition(c.get("when")),
                         text(c, "tag"), c.path("relevant").asBoolean(false), channels,
-                        Rules.effects(c.get("effects")), text(c, "goto"), c.path("interrupt").asBoolean(false)));
+                        Rules.effects(c.get("effects")), text(c, "goto"), c.path("interrupt").asBoolean(false), List.copyOf(alts)));
             }
             String gossip = text(n, "gossip");
             List<Start> branch = new ArrayList<>();

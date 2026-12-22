@@ -13,19 +13,48 @@ start:
     goto: taxa_resmungando
   - when: {all: [{time: {dayMin: 31}}, {arc: {id: p1_taxa, stage: manda_embora}}, {not: {flag: marta_falou_taxa}}]}
     goto: taxa_embora
+  # fora da taverna ela conversa, mas não vende (merchants.yaml: at)
+  - {when: {not: {selling: taverna}}, goto: fora}
   - {goto: balcao}
 nodes:
+  fora:
+    text: "Aqui fora eu não vendo nada. Aqui fora eu descanso, e já está acabando."
+    choices:
+      - {text: "O que andam dizendo?", alts: ["O que se ouviu no balcão?", "Alguma conversa nova?"], goto: novidades_fora}
+      - text: "Quem é o homem de fora?"
+        alts: ["E aquele homem de fora?", "O forasteiro do quarto, quem é?"]
+        when: {npc: {id: estranho, status: present}}
+        goto: homem_de_fora
+      - text: "Vai ter festa?"
+        when: {arc: {id: h5_festa, stage: [anuncio, vespera]}}
+        goto: festa_vai
+      - text: "É sobre a menina do moinho. Repartir o peso entre três."
+        when: {all: [{knows: {who: player, fact: custo_pode_ser_dividido}}, {arc: {id: a1_nalia, stage: impasse}}, {not: {flag: vol_taberneira}}]}
+        goto: repartir
+      - {text: "Bom descanso."}
+  novidades_fora:
+    gossip: nada_fora
+    text: "Ouvi no balcão:"
+    choices:
+      - {text: "E o que mais?", goto: novidades_fora}
+      - {text: "Hm."}
+  nada_fora:
+    text: "Nada que valha parar no meio da rua."
   balcao:
+    branch: [{when: {not: {selling: taverna}}, goto: fora}]   # a novidade contada na rua não volta para o balcão
     text: "Senta, pede ou sai da frente da porta. Uma das três."
     choices:
       - text: "O que tem no caldeirão?"
+        alts: ["Tem alguma coisa quente?", "O que saiu do fogo hoje?"]
         when: {reputation: {faction: pedra_mansa, min: -25}}
         effects: [{startTrade: taverna}]
       - text: "O que tem no caldeirão?"
+        alts: ["Tem alguma coisa quente?", "O que saiu do fogo hoje?"]
         when: {reputation: {faction: pedra_mansa, max: -26}}
         goto: fechado
-      - {text: "O que andam dizendo?", goto: novidades}
+      - {text: "O que andam dizendo?", alts: ["O que se ouviu no balcão?", "Alguma conversa nova?"], goto: novidades}
       - text: "Quem é o homem de fora?"
+        alts: ["E aquele homem de fora?", "O forasteiro do quarto, quem é?"]
         when: {npc: {id: estranho, status: present}}
         goto: homem_de_fora
       - text: "Olha o que eu trouxe do buraco do campo."
@@ -66,7 +95,7 @@ nodes:
         when: {reputation: {faction: pedra_mansa, min: -25}}
         effects: [{give: {item: sopa}}]
         goto: tigela
-      - {text: "O que andam dizendo?", goto: novidades}
+      - {text: "O que andam dizendo?", alts: ["O que se ouviu no balcão?", "Alguma conversa nova?"], goto: novidades}
       - {text: "Boa festa, Marta."}
   tigela:
     text: "Essa é de graça. A segunda tem gosto de cobrança."

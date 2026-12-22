@@ -10,6 +10,7 @@ nodes:
     text: "Ferradura é amanhã. Prego é hoje, se tiver o ferro."
     choices:
       - text: "Precisa de mão na forja?"
+        alts: ["Tem ferro para bater?", "Quer um braço na forja hoje?"]
         when: {job: forja}
         goto: servico
       - text: "Deixa que eu tiro essa peça do fogo com a mão."
@@ -21,7 +22,7 @@ nodes:
           - {give: {money: 14}}
           - {practice: {id: nao_queimar, target: player}}
         goto: com_a_mao
-      - {text: "Você conhece o Avel há quanto tempo?", goto: avel}
+      - {text: "Você conhece o Avel há quanto tempo?", alts: ["Faz tempo que conhece o meu tio?", "Como conheceu o Avel?"], goto: avel}
       - text: "O Avel anda estranho."
         when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva, carta]}}
         goto: estranho
@@ -41,6 +42,7 @@ nodes:
     text: "A oficina é sua agora. Se precisar de encomenda, eu passo. Se precisar de outra coisa, não sei dar."
     choices:
       - text: "Precisa de mão na forja?"
+        alts: ["Tem ferro para bater?", "Quer um braço na forja hoje?"]
         when: {job: forja}
         goto: servico
       - {text: "Ele disse alguma coisa a você?", goto: disse}

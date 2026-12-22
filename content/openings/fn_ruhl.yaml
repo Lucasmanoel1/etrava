@@ -2,59 +2,59 @@
 # Abre ao meio-dia, fecha às duas da manhã. Fala do bar, do copo e da conta; nunca da vida dos fregueses.
 npc: fn_ruhl
 act1:
-  - "Limpei este copo três vezes. Ele continua com cara de Fundo."
-  - "Dormi atrás do balcão, como sempre. O balcão acordou primeiro."
-  - "Tem uma mesa que manca. Calço com uma ficha, e é a ficha mais bem gasta da casa."
-  - "Freguês que fala alto paga igual. Só bebe mais rápido."
-  - "Varri o chão às onze. Ao meio-dia já tinha a mesma serragem, só que de outra gente."
-  - "Meu avô abriu esta porta. Eu ainda não consegui fechar."
-  - "A torneira do barril pinga. Cada pingo eu considero imposto."
-  - "Comprei um espelho para o fundo da sala. Agora o bar parece cheio até quando não está."
-  - "Aqui ninguém pergunta o seu nome. Eu pergunto o pedido."
-  - "Tem dia que a melhor conversa do balcão é com o pano."
-  - "O cheiro de cerveja entra na madeira e não sai mais. Eu também não."
-  - "Um sujeito bateu na porta às oito. Abro ao meio-dia, e ele sabia; só queria conversar com a porta."
-  - "Pendurei um sino na porta. Agora sei quando alguém entra e quando alguém sai sem pagar."
-  - "Fiado eu anoto na parede, a giz. Quando chove, perdoo metade."
-  - "Ganhei uma rolha de presente. Era da garrafa que me devem."
-  - "O banco perto da janela é o mais disputado. A janela não abre, mas dá vista para a janela da frente."
-  - "Tem uma barata que mora no rodapé há três anos. Não cobro aluguel, que eu não sou dono de cortiço."
-  - "Fecho às duas. Às duas e cinco sempre aparece alguém que acabou de chegar."
-  - "Minha cama é uma tábua com cobertor atrás do balcão. Pelo menos não atravesso a rua para trabalhar."
-  - "Servi água para um rapaz hoje. Ele pagou como cerveja e saiu feliz, e eu não corrigi."
-  - "Ninguém lava copo como eu. Ninguém quer, também."
+  - {text: "Limpei este copo três vezes. Ele continua com cara de Fundo.", reply: "Serve assim. Eu também tenho essa cara."}
+  - {text: "Dormi atrás do balcão, como sempre. O balcão acordou primeiro.", reply: "E te chamou?", back: "Rangeu. É o jeito dele."}
+  - {text: "Tem uma mesa que manca. Calço com uma ficha, e é a ficha mais bem gasta da casa.", reply: "A ficha nunca trabalhou tanto."}
+  - {text: "Freguês que fala alto paga igual. Só bebe mais rápido.", reply: "Então vou cochichar e demorar."}
+  - {text: "Varri o chão às onze. Ao meio-dia já tinha a mesma serragem, só que de outra gente.", reply: "Serragem é a única que volta todo dia."}
+  - {text: "Meu avô abriu esta porta. Eu ainda não consegui fechar.", reply: "Seu avô deixou a chave?", back: "Deixou. Ela só abre."}
+  - {text: "A torneira do barril pinga. Cada pingo eu considero imposto.", reply: "E quem recebe?", back: "A caneca embaixo."}
+  - {text: "Comprei um espelho para o fundo da sala. Agora o bar parece cheio até quando não está.", reply: "Somos dois eu, então. Um paga."}
+  - {text: "Aqui ninguém pergunta o seu nome. Eu pergunto o pedido.", reply: "O pedido também não digo ainda."}
+  - {text: "Tem dia que a melhor conversa do balcão é com o pano.", reply: "O pano concorda com tudo."}
+  - {text: "O cheiro de cerveja entra na madeira e não sai mais. Eu também não.", reply: "Dá para sentir da rua. É um elogio."}
+  - {text: "Um sujeito bateu na porta às oito. Abro ao meio-dia, e ele sabia; só queria conversar com a porta.", reply: "E a porta respondeu?", back: "Melhor do que eu responderia."}
+  - {text: "Pendurei um sino na porta. Agora sei quando alguém entra e quando alguém sai sem pagar.", reply: "E toca mais em qual dos dois?", back: "Não toca nenhum. Aprenderam a abrir devagar."}
+  - {text: "Fiado eu anoto na parede, a giz. Quando chove, perdoo metade.", reply: "Então torço para chover.", back: "Todo mundo torce."}
+  - {text: "Ganhei uma rolha de presente. Era da garrafa que me devem.", reply: "Guarda. É meia dívida."}
+  - {text: "O banco perto da janela é o mais disputado. A janela não abre, mas dá vista para a janela da frente.", reply: "E a da frente, dá vista para onde?", back: "Para cá."}
+  - {text: "Tem uma barata que mora no rodapé há três anos. Não cobro aluguel, que eu não sou dono de cortiço.", reply: "Ela bebe?", back: "Só o que cai."}
+  - {text: "Fecho às duas. Às duas e cinco sempre aparece alguém que acabou de chegar.", reply: "E você serve?", back: "Sirvo. Eu também acabei de chegar."}
+  - {text: "Minha cama é uma tábua com cobertor atrás do balcão. Pelo menos não atravesso a rua para trabalhar.", reply: "É o melhor caminho para casa."}
+  - {text: "Servi água para um rapaz hoje. Ele pagou como cerveja e saiu feliz, e eu não corrigi.", reply: "Ele que é feliz de graça."}
+  - {text: "Ninguém lava copo como eu. Ninguém quer, também.", reply: "Eu seco um, se precisar.", back: "Precisar, precisa. Deixar, não deixo."}
 act2:
-  - "Diminuí a caneca e mantive a ficha. Ninguém mediu ainda."
-  - "Agora tem mais fiado do que parede. Comecei a usar a porta."
-  - "O barril custa mais e a cerveja é a mesma. A espuma é que ficou mais alta, por coincidência."
-  - "Vendi o espelho. O bar agora parece vazio quando está vazio."
-  - "O sino da porta quebrou. Voltei a ouvir com os ouvidos, que sai mais barato."
-  - "Tem freguês que pede um copo e fica quatro horas. Cobro a cadeira em silêncio."
-  - "Acendi só metade das lamparinas. Quem precisa ver o copo para beber?"
-  - "Troquei a serragem por areia. Areia não reclama e dura mais."
-  - "Um freguês dormiu na mesa e eu deixei. De manhã cobrei como pensão."
-  - "Faz uma semana que ninguém quebra copo. Ou estão educados, ou estão sem força."
-  - "Lavei o pano. Ele estranhou."
-  - "A barata do rodapé teve família. Agora sou eu que devo aluguel."
-  - "Hoje entrou mais gente para esquentar do que para beber. Tudo bem, o fogo eu já pagava."
-  - "Fiz uma sopa no barril velho. Tem gosto de barril, e vendeu inteira."
-  - "Me pediram uma cadeira mais macia. Ofereci uma cerveja mais forte, que dá no mesmo."
-  - "A torneira parou de pingar. Agora pinga o teto, e o teto não me paga imposto."
-  - "Durmo menos este mês. Ou o balcão ficou mais duro, ou a conta ficou."
-  - "Um freguês antigo voltou depois de semanas e pediu o de sempre. Eu nem lembrava o que era, e servi igual."
-  - "O giz da parede acabou. Passei a lembrar de cabeça, e o fiado diminuiu."
-  - "Tem gente pagando com botão. Botão bom eu aceito; já tenho um casaco quase inteiro."
-  - "Ninguém pergunta como eu vou. Por isso continuo abrindo."
+  - {text: "Diminuí a caneca e mantive a ficha. Ninguém mediu ainda.", reply: "Eu medi agora, com o olho.", back: "Olho engana. Beba."}
+  - {text: "Agora tem mais fiado do que parede. Comecei a usar a porta.", reply: "Acabando a porta, tem o teto."}
+  - {text: "O barril custa mais e a cerveja é a mesma. A espuma é que ficou mais alta, por coincidência.", reply: "A espuma também mata a sede. De longe."}
+  - {text: "Vendi o espelho. O bar agora parece vazio quando está vazio.", reply: "Pelo menos agora ele não mente."}
+  - {text: "O sino da porta quebrou. Voltei a ouvir com os ouvidos, que sai mais barato.", reply: "E ouviu a mim?", back: "Ouvi a bota."}
+  - {text: "Tem freguês que pede um copo e fica quatro horas. Cobro a cadeira em silêncio.", reply: "Um silêncio bem cobrado."}
+  - {text: "Acendi só metade das lamparinas. Quem precisa ver o copo para beber?", reply: "Achar o copo é parte da diversão."}
+  - {text: "Troquei a serragem por areia. Areia não reclama e dura mais.", reply: "E fica bom para enterrar ficha.", back: "Já procurei. Nada."}
+  - {text: "Um freguês dormiu na mesa e eu deixei. De manhã cobrei como pensão.", reply: "Com café da manhã?", back: "Com a porta aberta. É quase."}
+  - {text: "Faz uma semana que ninguém quebra copo. Ou estão educados, ou estão sem força.", reply: "Quer que eu quebre um?", back: "Quero que pague um."}
+  - {text: "Lavei o pano. Ele estranhou.", reply: "Eu também estranharia."}
+  - {text: "A barata do rodapé teve família. Agora sou eu que devo aluguel.", reply: "Cuidado que ela sobe o preço."}
+  - {text: "Hoje entrou mais gente para esquentar do que para beber. Tudo bem, o fogo eu já pagava.", reply: "Vim para os dois."}
+  - {text: "Fiz uma sopa no barril velho. Tem gosto de barril, e vendeu inteira.", reply: "Tem mais?", back: "Tem o barril."}
+  - {text: "Me pediram uma cadeira mais macia. Ofereci uma cerveja mais forte, que dá no mesmo.", reply: "Funciona. A cadeira ficou macia ontem."}
+  - {text: "A torneira parou de pingar. Agora pinga o teto, e o teto não me paga imposto.", reply: "Põe a caneca maior."}
+  - {text: "Durmo menos este mês. Ou o balcão ficou mais duro, ou a conta ficou.", reply: "Foi a conta. Balcão não muda."}
+  - {text: "Um freguês antigo voltou depois de semanas e pediu o de sempre. Eu nem lembrava o que era, e servi igual.", reply: "E era o de sempre?", back: "Ele disse que sim. Bom freguês."}
+  - {text: "O giz da parede acabou. Passei a lembrar de cabeça, e o fiado diminuiu.", reply: "Quem se lembra dele também?", back: "Eles. É por isso que diminuiu."}
+  - {text: "Tem gente pagando com botão. Botão bom eu aceito; já tenho um casaco quase inteiro.", reply: "O meu casaco está ficando sem.", back: "Então beba devagar."}
+  - {text: "Ninguém pergunta como eu vou. Por isso continuo abrindo.", reply: "E como você vai?", back: "Aberto."}
 any:
-  - {when: {weather: fumaca}, text: "Fecha a porta, que a fumaça entra sem pagar."}
-  - {when: {weather: chuva_fina}, text: "Chuva fina é bom para o bar. Ninguém quer molhar a cabeça; prefere molhar por dentro."}
-  - {when: {time: {hourFrom: 0, hourTo: 2}}, text: "Quase duas. Tudo o que você disser agora eu já esqueci."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga e não conta a vida no balcão. Sente onde quiser, até perto da cadeira do Gerst."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Peça e beba. Conversa hoje está em falta."}
-  - {when: {flag: operario_de_fornal}, text: "Turno da caldeiraria, pela cor do pescoço. Aqui todo pescoço é dessa cor."}
-  - {when: {flag: aprendiz_de_avel}, text: "Sotaque de fora. Para mim, fora é tudo o que fica do outro lado do canal."}
-  - {when: {flag: esteve_fora}, text: "Sumiu um tempo. A cadeira não sentiu falta; eu, um pouco."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Cerveja não cura febre. Mas não piora, que eu saiba."}
-  - {when: {arc: {id: m_gato, stage: gato_do_bar}}, text: "O gato dormiu no barril vazio. Não acorde, que ele é o único aqui que trabalha."}
-  - {when: {arc: {id: m_gato, stage: gato_do_bar}}, text: "Comprei uma tigela para o gato. Ganhou louça antes de mim."}
-  - {when: {arc: {id: m_banda, stage: toca_na_quarta}}, text: "Na quarta eu tiro as mesas do meio. Sobra chão para dançar e copo para quebrar."}
+  - {when: {weather: fumaca}, text: "Fecha a porta, que a fumaça entra sem pagar.", reply: "Fechada. Ela que pague do outro lado."}
+  - {when: {weather: chuva_fina}, text: "Chuva fina é bom para o bar. Ninguém quer molhar a cabeça; prefere molhar por dentro.", reply: "Então vim ao lugar certo."}
+  - {when: {time: {hourFrom: 0, hourTo: 2}}, text: "Quase duas. Tudo o que você disser agora eu já esqueci.", reply: "Então vou dizer uma verdade: a cerveja é boa.", back: "Já esqueci."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga e não conta a vida no balcão. Sente onde quiser, até perto da cadeira do Gerst.", reply: "Perto, mas não na dele.", back: "Aprendeu rápido."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Peça e beba. Conversa hoje está em falta.", reply: "Então só vou ficar parado aqui."}
+  - {when: {flag: operario_de_fornal}, text: "Turno da caldeiraria, pela cor do pescoço. Aqui todo pescoço é dessa cor.", reply: "E sai com sabão?", back: "Sai com aposentadoria."}
+  - {when: {flag: aprendiz_de_avel}, text: "Sotaque de fora. Para mim, fora é tudo o que fica do outro lado do canal.", reply: "E o que tem do lado de cá?", back: "Eu."}
+  - {when: {flag: esteve_fora}, text: "Sumiu um tempo. A cadeira não sentiu falta; eu, um pouco.", reply: "Senti falta dela também."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Cerveja não cura febre. Mas não piora, que eu saiba.", reply: "Então só água hoje.", back: "Água é o mesmo preço."}
+  - {when: {arc: {id: m_gato, stage: gato_do_bar}}, text: "O gato dormiu no barril vazio. Não acorde, que ele é o único aqui que trabalha.", reply: "Fico de olho nele. É um bom exemplo."}
+  - {when: {arc: {id: m_gato, stage: gato_do_bar}}, text: "Comprei uma tigela para o gato. Ganhou louça antes de mim.", reply: "Ele merece mais.", back: "Ele diz a mesma coisa."}
+  - {when: {arc: {id: m_banda, stage: toca_na_quarta}}, text: "Na quarta eu tiro as mesas do meio. Sobra chão para dançar e copo para quebrar.", reply: "Eu quebro o chão e danço no copo."}

@@ -10,7 +10,7 @@ nodes:
   antes:
     text: "Estou contando. Quando acabo de contar, começo de novo."
     choices:
-      - {text: "O que você tanto conta?", goto: conta}
+      - {text: "O que você tanto conta?", alts: ["Contando o quê?", "Quanto já deu hoje?"], goto: conta}
       - text: "Passou uma carroça e você não contou."
         when: {arc: {id: m29_cochilo, stage: cochila}}
         goto: cochilo

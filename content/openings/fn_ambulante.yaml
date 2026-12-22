@@ -2,61 +2,61 @@
 # De manhã na rua do Fundo, depois no mercado do Meio. Nada de fofoca de arco aqui: isso fica nas escolhas.
 npc: fn_ambulante
 act1:
-  - "Linha preta, linha branca, linha cor de fuligem, que é a que mais sai!"
-  - "Sal grosso, dois punhados por uma moeda. Três, se você não contar para ninguém."
-  - "Vendi um botão hoje cedo e já é o melhor dia da semana."
-  - "Agulha boa, agulha que não entorta! Essa aqui entortou, mas foi a última."
-  - "Acordo antes do apito para pegar a rua vazia. A rua nunca está vazia."
-  - "O cesto pesa mais na escada do Meio. Na descida pesa igual, mas eu desço cantando."
-  - "Tem freguesa que pechincha botão. Botão! Dei a linha de brinde só para ela ir embora."
-  - "Pente de osso, pente de chifre, pente de pau! Cabelo de Fornal quebra todos, mas a gente tenta."
-  - "Troquei um carretel por meio pão. Foi o melhor negócio que o pão já fez."
-  - "Passou uma moça do Alto, olhou o cesto de longe e comprou fita de perto."
-  - "Meu pé direito conhece cada pedra do Fundo. O esquerdo ainda está aprendendo."
-  - "Sabão de cinza! Lava tudo, menos a cinza."
-  - "Meu pregão o cortiço inteiro sabe de cor. Tem criança que grita junto e não me paga nada."
-  - "Cordão de sapato, o par por uma moeda! O sapato é por sua conta."
-  - "Vendi três agulhas para a mesma velha esta semana. Ou ela costura muito, ou engole."
-  - "Choveu fuligem no meu sal. Agora é sal temperado, pelo mesmo preço."
-  - "O padeiro da esquina subiu o pão e eu subi o botão junto. Por solidariedade."
-  - "Dedal de latão, dedal de ferro! O de prata eu só vendi em sonho."
-  - "Contei as moedas três vezes e deu três contas. Fico com a maior."
-  - "Tem um rato que me segue do Fundo até o Meio. Não compra nada, mas é constante."
-  - "Grampo, alfinete, prego pequeno, que tudo é ferro e tudo espeta!"
-  - "Hoje o mercado está cheio de gente olhando e vazio de gente comprando."
+  - {text: "Linha preta, linha branca, linha cor de fuligem, que é a que mais sai!", reply: "Então é linha para mim, já que me vestiu."}
+  - {text: "Sal grosso, dois punhados por uma moeda. Três, se você não contar para ninguém.", reply: "Não conto. Mas a rua inteira ouviu."}
+  - {text: "Vendi um botão hoje cedo e já é o melhor dia da semana.", reply: "Vendeu para quem?", back: "Para um que tinha perdido o dele aqui."}
+  - {text: "Agulha boa, agulha que não entorta! Essa aqui entortou, mas foi a última.", reply: "A última sempre é a torta."}
+  - {text: "Acordo antes do apito para pegar a rua vazia. A rua nunca está vazia.", reply: "A rua também acorda antes para te ver."}
+  - {text: "O cesto pesa mais na escada do Meio. Na descida pesa igual, mas eu desço cantando.", reply: "O que você canta?", back: "Preço. Rima com tudo."}
+  - {text: "Tem freguesa que pechincha botão. Botão! Dei a linha de brinde só para ela ir embora.", reply: "E ela voltou?", back: "Voltou pela linha."}
+  - {text: "Pente de osso, pente de chifre, pente de pau! Cabelo de Fornal quebra todos, mas a gente tenta.", reply: "O meu já desistiu de cabelo."}
+  - {text: "Troquei um carretel por meio pão. Foi o melhor negócio que o pão já fez.", reply: "Do lado de cima ou o de baixo?", back: "O de cima. Eu não sou boba."}
+  - {text: "Passou uma moça do Alto, olhou o cesto de longe e comprou fita de perto.", reply: "E pechinchou?", back: "Pagou sem olhar. Nem tem graça."}
+  - {text: "Meu pé direito conhece cada pedra do Fundo. O esquerdo ainda está aprendendo.", reply: "Pisa com o direito primeiro."}
+  - {text: "Sabão de cinza! Lava tudo, menos a cinza.", reply: "Honesta, pelo menos."}
+  - {text: "Meu pregão o cortiço inteiro sabe de cor. Tem criança que grita junto e não me paga nada.", reply: "Já me peguei gritando também.", back: "Então você me deve um botão."}
+  - {text: "Cordão de sapato, o par por uma moeda! O sapato é por sua conta.", reply: "O sapato já é por conta do cordão."}
+  - {text: "Vendi três agulhas para a mesma velha esta semana. Ou ela costura muito, ou engole.", reply: "Conta os botões dela. Se faltar, engole também."}
+  - {text: "Choveu fuligem no meu sal. Agora é sal temperado, pelo mesmo preço.", reply: "Vou dizer que é importado.", back: "Isso! Leva dois!"}
+  - {text: "O padeiro da esquina subiu o pão e eu subi o botão junto. Por solidariedade.", reply: "O padeiro sabe?", back: "Sabe. Subiu de novo."}
+  - {text: "Dedal de latão, dedal de ferro! O de prata eu só vendi em sonho.", reply: "Em sonho também pechincham?", back: "Pior. Em sonho eu dou."}
+  - {text: "Contei as moedas três vezes e deu três contas. Fico com a maior.", reply: "Eu ficaria com a do meio, por educação."}
+  - {text: "Tem um rato que me segue do Fundo até o Meio. Não compra nada, mas é constante.", reply: "Cobra pela companhia."}
+  - {text: "Grampo, alfinete, prego pequeno, que tudo é ferro e tudo espeta!", reply: "E tudo acha o dedo da gente."}
+  - {text: "Hoje o mercado está cheio de gente olhando e vazio de gente comprando.", reply: "Estou olhando também. Pode contar."}
 act2:
-  - "Botão subiu, linha subiu, e eu subo a escada do Meio do mesmo jeito, de graça."
-  - "Agora vendo agulha avulsa. Quem compra pacote é gente rica ou gente otimista."
-  - "Sal grosso ainda tem! O fino acabou, junto com a paciência de quem pagava."
-  - "Ontem fiado, hoje fiado. Amanhã eu cobro com cara feia, que é a única coisa que não me custa."
-  - "Comprei cesto novo. O velho ainda servia, mas eu precisava de uma coisa nova na vida."
-  - "Ninguém compra fita em mês de cota. Fita é coisa de quem tem sobra."
-  - "Vendo prego por unidade agora. O pessoal conserta a porta um prego por vez."
-  - "Uma mulher me pagou em batata. Aceitei, que batata não perde valor do dia para a noite."
-  - "Fiz a conta da semana com pedrinha no chão. As pedrinhas ganharam."
-  - "Linha de remendo, a mais vendida do mês! Diz muito do mês."
-  - "Estou gritando mais alto para vender o mesmo tanto. A garganta não recebe por isso."
-  - "Tem freguês que passa três vezes na banca antes de levar um botão. Eu conto as voltas e cobro a última."
-  - "Abriram outra banca igual à minha ali adiante. Mais barata e pior, que é como se começa."
-  - "Trago sabão do Fundo para o Meio. No Meio cobram o dobro pela mesma sujeira."
-  - "Tem dia que o cesto vende sozinho. Hoje ele está de folga e eu não."
-  - "Remendei a saia com a minha própria linha. Propaganda."
-  - "Comprei um pão inteiro hoje. Fiquei olhando para ele como quem olha parente rico."
-  - "A banca do lado vende carvão, e eu volto para casa preta igual. Devia cobrar dele."
-  - "Agora dou desconto para quem paga com moeda inteira. Ninguém mais paga com moeda inteira."
-  - "Troco botão de osso por botão de pau, sem perguntar. Botão é botão até cair."
-  - "Dormi pouco e vendi pouco. Uma coisa puxa a outra, só não sei qual puxa qual."
-  - "Agulha, linha, alfinete! Remendar ainda sai mais barato que comprar!"
+  - {text: "Botão subiu, linha subiu, e eu subo a escada do Meio do mesmo jeito, de graça.", reply: "A escada devia pagar pedágio a você."}
+  - {text: "Agora vendo agulha avulsa. Quem compra pacote é gente rica ou gente otimista.", reply: "E eu, qual dos dois?", back: "Você pede uma e olha o pacote."}
+  - {text: "Sal grosso ainda tem! O fino acabou, junto com a paciência de quem pagava.", reply: "Sobrou o grosso, como nós."}
+  - {text: "Ontem fiado, hoje fiado. Amanhã eu cobro com cara feia, que é a única coisa que não me custa.", reply: "Mostra a cara feia.", back: "É esta. Está assustado?"}
+  - {text: "Comprei cesto novo. O velho ainda servia, mas eu precisava de uma coisa nova na vida.", reply: "Está bonito.", back: "Está vazio também. Mas bonito."}
+  - {text: "Ninguém compra fita em mês de cota. Fita é coisa de quem tem sobra.", reply: "Fica guardada para o mês que vem."}
+  - {text: "Vendo prego por unidade agora. O pessoal conserta a porta um prego por vez.", reply: "E a porta aguenta?", back: "Até o próximo pagamento."}
+  - {text: "Uma mulher me pagou em batata. Aceitei, que batata não perde valor do dia para a noite.", reply: "Batata também não discute."}
+  - {text: "Fiz a conta da semana com pedrinha no chão. As pedrinhas ganharam.", reply: "Pedrinha não tem aluguel."}
+  - {text: "Linha de remendo, a mais vendida do mês! Diz muito do mês.", reply: "O mês está todo costurado."}
+  - {text: "Estou gritando mais alto para vender o mesmo tanto. A garganta não recebe por isso.", reply: "Então cochicha. Todo mundo chega perto.", back: "Tentei. Chegou só o rato."}
+  - {text: "Tem freguês que passa três vezes na banca antes de levar um botão. Eu conto as voltas e cobro a última.", reply: "Eu já dei duas. Falta uma.", back: "Estou contando, viu?"}
+  - {text: "Abriram outra banca igual à minha ali adiante. Mais barata e pior, que é como se começa.", reply: "Vai acabar como?", back: "Como a minha. Com sorte."}
+  - {text: "Trago sabão do Fundo para o Meio. No Meio cobram o dobro pela mesma sujeira.", reply: "É a mesma, só que subiu a escada."}
+  - {text: "Tem dia que o cesto vende sozinho. Hoje ele está de folga e eu não.", reply: "Deixa ele aí e vai dormir."}
+  - {text: "Remendei a saia com a minha própria linha. Propaganda.", reply: "Está bem costurada. Vendeu alguma coisa?", back: "A saia, quase."}
+  - {text: "Comprei um pão inteiro hoje. Fiquei olhando para ele como quem olha parente rico.", reply: "E comeu ou só olhou?", back: "Comi. Pedi licença antes."}
+  - {text: "A banca do lado vende carvão, e eu volto para casa preta igual. Devia cobrar dele.", reply: "E ele devia cobrar de você a sombra."}
+  - {text: "Agora dou desconto para quem paga com moeda inteira. Ninguém mais paga com moeda inteira.", reply: "A minha tem um pedaço faltando.", back: "Então é meio desconto."}
+  - {text: "Troco botão de osso por botão de pau, sem perguntar. Botão é botão até cair.", reply: "Vou conferir a minha camisa."}
+  - {text: "Dormi pouco e vendi pouco. Uma coisa puxa a outra, só não sei qual puxa qual.", reply: "Se descobrir, me vende a resposta."}
+  - {text: "Agulha, linha, alfinete! Remendar ainda sai mais barato que comprar!", reply: "E você remenda também o bolso?", back: "Por dentro e por fora."}
 any:
-  - {when: {weather: chuva_fina}, text: "Chuvinha preta! Cubro o cesto e fico eu na chuva, que eu não estrago."}
-  - {when: {weather: fumaca}, text: "Na fumaça ninguém acha a minha banca, então eu grito o dobro."}
-  - {when: {weather: nublado}, text: "Céu fechado vende linha escura. Não me pergunte por quê, eu só vendo."}
-  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo assim, só eu, o padeiro e os ratos. O padeiro é o que menos fala."}
-  - {when: {time: {hourFrom: 15, hourTo: 17}}, text: "Fim de feira: o que sobrou vai mais barato, e eu vou mais cansada."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu separei o botão menos torto. Não conta para ninguém."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Olha à vontade. Olhar é de graça, e é só o que você faz."}
-  - {when: {arc: {id: m_rifa, stage: ganhou_nena}}, text: "Ainda estou rica. Rica até quinta, se ninguém adoecer."}
-  - {when: {arc: {id: m_gato, stage: gato_da_nena}}, text: "O gato dormiu no cesto das fitas. Agora toda fita sai com pelo, e ninguém reclama."}
-  - {when: {flag: aprendiz_de_avel}, text: "Você tem cara de quem anda muito. Leva cordão de sapato, então, dois pares."}
-  - {when: {flag: operario_de_fornal}, text: "Mão rachada de caldeira eu conheço. Tenho pomada de sebo, se a pele abrir."}
-  - {when: {flag: esteve_fora}, text: "Sumiu uns dias! Achei que tinha morrido ou ficado rico, que por aqui dá no mesmo."}
+  - {when: {weather: chuva_fina}, text: "Chuvinha preta! Cubro o cesto e fico eu na chuva, que eu não estrago.", reply: "Entra aqui embaixo do telheiro."}
+  - {when: {weather: fumaca}, text: "Na fumaça ninguém acha a minha banca, então eu grito o dobro.", reply: "Achei você pela garganta."}
+  - {when: {weather: nublado}, text: "Céu fechado vende linha escura. Não me pergunte por quê, eu só vendo.", reply: "Então o céu trabalha com você."}
+  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo assim, só eu, o padeiro e os ratos. O padeiro é o que menos fala.", reply: "E os ratos falam de quê?", back: "Do padeiro."}
+  - {when: {time: {hourFrom: 15, hourTo: 17}}, text: "Fim de feira: o que sobrou vai mais barato, e eu vou mais cansada.", reply: "Descansa. Amanhã a rua continua aí."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu separei o botão menos torto. Não conta para ninguém.", reply: "Vou usar no lugar que aparece.", back: "Assim todo mundo vê que é meu."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Olha à vontade. Olhar é de graça, e é só o que você faz.", reply: "Olhei. Está tudo muito bonito."}
+  - {when: {arc: {id: m_rifa, stage: ganhou_nena}}, text: "Ainda estou rica. Rica até quinta, se ninguém adoecer.", reply: "Então hoje quem paga é a senhora.", back: "Rá! Rica, não doida."}
+  - {when: {arc: {id: m_gato, stage: gato_da_nena}}, text: "O gato dormiu no cesto das fitas. Agora toda fita sai com pelo, e ninguém reclama.", reply: "Vende como fita de inverno."}
+  - {when: {flag: aprendiz_de_avel}, text: "Você tem cara de quem anda muito. Leva cordão de sapato, então, dois pares.", reply: "Dois pares? Eu só tenho dois pés.", back: "Tem dois hoje. E a estrada?"}
+  - {when: {flag: operario_de_fornal}, text: "Mão rachada de caldeira eu conheço. Tenho pomada de sebo, se a pele abrir.", reply: "Ainda não abriu. Mas guardo a oferta."}
+  - {when: {flag: esteve_fora}, text: "Sumiu uns dias! Achei que tinha morrido ou ficado rico, que por aqui dá no mesmo.", reply: "Nem um nem outro. Só cansado."}

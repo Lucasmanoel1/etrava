@@ -6,8 +6,8 @@ nodes:
   banca:
     text: "Por minha mãe. Por minha outra mãe também. Só um desses leva a algum lugar."
     choices:
-      - {text: "Mostra os mapas.", effects: [{startTrade: patio_quirino}]}
-      - {text: "Qual dos mapas é o bom?", goto: qual}
+      - {text: "Mostra os mapas.", alts: ["Deixa ver o que tem de mapa.", "Que mapas tem hoje?"], effects: [{startTrade: patio_quirino}]}
+      - {text: "Qual dos mapas é o bom?", alts: ["E o que presta, qual é?", "Se fosse para você, levava qual?"], goto: qual}
       - {text: "Passando só."}
   qual:
     text: "Se eu soubesse, não vendia. Já comeu? O Cadinho está com sopa."

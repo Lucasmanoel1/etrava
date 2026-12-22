@@ -2,26 +2,26 @@
 npc: andarilho
 passing: true
 act1:
-  - "Já nos vimos? Diz que sim. Eu gosto de achar que já."
-  - "Acordei com a mão fechada. Abri e não tinha nada. Fiquei contente assim mesmo."
-  - "O fogo do Posto é bom. Ninguém pergunta para onde eu vou."
-  - "Andei até a curva e voltei. Achei uma ferradura. Não era o que eu procurava."
-  - "Como é mesmo o seu nome? Não, não fala. Eu quero tentar lembrar."
-  - "Em Orra escrevem os nomes dos mortos numa parede. Eu escrevo os dos vivos na manga. Sai mais barato."
-  - "Comi. Acho que comi. A barriga diz que sim."
-  - "Hoje o pé quis parar três vezes. Eu não deixei. Não era hora de pagar."
-  - "Tem gente que guarda as coisas. Eu guardo o lugar onde estavam."
-  - "Chovia quando eu saí de casa. Disso eu lembro. Da casa, não."
+  - {text: "Já nos vimos? Diz que sim. Eu gosto de achar que já.", reply: "Já. Aqui mesmo.", back: "Aqui. Isso. Então é aqui que eu volto."}
+  - {text: "Acordei com a mão fechada. Abri e não tinha nada. Fiquei contente assim mesmo.", reply: "Vai ver soltou na hora certa."}
+  - {text: "O fogo do Posto é bom. Ninguém pergunta para onde eu vou.", reply: "Para onde você vai?", back: "...Agora perguntaram. Tudo bem. Para lá."}
+  - {text: "Andei até a curva e voltei. Achei uma ferradura. Não era o que eu procurava.", reply: "E o que era?", back: "Se eu soubesse, não achava ferradura."}
+  - {text: "Como é mesmo o seu nome? Não, não fala. Eu quero tentar lembrar.", reply: "Leva o tempo que quiser.", back: "Tem um som redondo. Quase."}
+  - {text: "Em Orra escrevem os nomes dos mortos numa parede. Eu escrevo os dos vivos na manga. Sai mais barato.", reply: "Cabe o meu aí?", back: "Cabe. Se eu escrever, você não some."}
+  - {text: "Comi. Acho que comi. A barriga diz que sim.", reply: "Come mais um pouco, para ter certeza."}
+  - {text: "Hoje o pé quis parar três vezes. Eu não deixei. Não era hora de pagar.", reply: "Pagar a quem?", back: "Ao que faz o pé andar. Ele não esquece."}
+  - {text: "Tem gente que guarda as coisas. Eu guardo o lugar onde estavam.", reply: "E elas voltam para o lugar?", back: "O lugar volta. Elas, nem sempre."}
+  - {text: "Chovia quando eu saí de casa. Disso eu lembro. Da casa, não.", reply: "Tinha alguém na porta?", back: "Tinha uma porta. Acho que tinha."}
 act2:
-  - "Achei um botão de casaco na beira da estrada. Alguém vai voltar para buscar. Eu deixei onde estava."
-  - "Me deram sopa no Posto. Escrevi o nome de quem deu. A tinta borrou, mas eu sei."
-  - "Os dias estão ficando curtos. Ou eu estou andando mais devagar."
-  - "Uma moça me perguntou o caminho. Eu disse. Depois me lembrei que eu não sabia."
-  - "Ajudei uma criança a achar uma cabra. Não paguei nada por isso. Foi sorte, só."
-  - "Estou de saída. Faz um mês que estou de saída."
-  - "Você tem cara de quem perdeu alguma coisa e não sabe. Todo mundo tem."
-  - "Dormi debaixo da carroça do Ibbo. Ela também não sabe para onde vai."
+  - {text: "Achei um botão de casaco na beira da estrada. Alguém vai voltar para buscar. Eu deixei onde estava.", reply: "Fez bem. É o que eu faria."}
+  - {text: "Me deram sopa no Posto. Escrevi o nome de quem deu. A tinta borrou, mas eu sei.", reply: "Lê para mim.", back: "T... o... Era alguém grande."}
+  - {text: "Os dias estão ficando curtos. Ou eu estou andando mais devagar.", reply: "Os dois. Mas você chega."}
+  - {text: "Uma moça me perguntou o caminho. Eu disse. Depois me lembrei que eu não sabia.", reply: "E ela chegou?", back: "Não voltou para reclamar."}
+  - {text: "Ajudei uma criança a achar uma cabra. Não paguei nada por isso. Foi sorte, só.", reply: "Obrigado por ela.", back: "Pela cabra ou pela criança? Foi sorte."}
+  - {text: "Estou de saída. Faz um mês que estou de saída.", reply: "O que está te segurando?", back: "Falta lembrar o que eu vou deixar."}
+  - {text: "Você tem cara de quem perdeu alguma coisa e não sabe. Todo mundo tem.", reply: "E como eu descubro?", back: "Conta de novo o que você tem. Devagar."}
+  - {text: "Dormi debaixo da carroça do Ibbo. Ela também não sabe para onde vai.", reply: "Então fizeram companhia um ao outro."}
 any:
-  - {when: {weather: chuva}, text: "Na chuva o chão conta onde as coisas caíram. Mas conta baixo."}
-  - {when: {knowsPractice: achar_perdido}, text: "Já procurou? Não me conta o que achou. Me conta o que sumiu, se lembrar."}
-  - {when: {afflicted: {who: player, id: esquecimento}}, text: "Ah. Você também. Dá para ver: a gente fala olhando para o lado."}
+  - {when: {weather: chuva}, text: "Na chuva o chão conta onde as coisas caíram. Mas conta baixo.", reply: "E o que ele está dizendo?", back: "Um botão. Uma colher. Alguém correndo."}
+  - {when: {knowsPractice: achar_perdido}, text: "Já procurou? Não me conta o que achou. Me conta o que sumiu, se lembrar.", reply: "Um rosto. Às vezes some um rosto.", back: "Escreve. Na manga. Hoje."}
+  - {when: {afflicted: {who: player, id: esquecimento}}, text: "Ah. Você também. Dá para ver: a gente fala olhando para o lado.", reply: "Eu não reparei que olhava.", back: "Ninguém repara. Dói menos assim."}

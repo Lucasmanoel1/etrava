@@ -1,56 +1,56 @@
 # Hedda Lom. Voz: seca, de quem faz conta; o prédio é o assunto e o inimigo. Sempre sentada à porta do cortiço.
 npc: fn_lom
 act1:
-  - "Dezoito quartos, dezessete lampiões. Adivinhe quem vai ler no escuro."
-  - "Se o degrau do meio ranger, pise no canto. Se quebrar, eu sei o preço."
-  - "Esta cadeira é minha, esta porta é minha. A fuligem no seu casaco é da Companhia."
-  - "Perdi uma chave. Tenho quarenta e duas e sinto falta justo dela."
-  - "O do segundo andar canta enquanto lava a roupa. A roupa sai limpa, a música não."
-  - "Subiram com um armário às cinco da manhã. Desceram com ele às seis. Não coube, como eu disse."
-  - "Carvão eu conto por pedaço. Gente também, depois das dez."
-  - "O telhado pediu mais duas telhas. Pede sempre em dia de pagamento."
-  - "Alguém anda deixando bota na escada. Vou começar a cobrar o quarto das botas."
-  - "Este xale tem mais anos que o prédio. E menos goteira."
-  - "Me ofereceram um relógio parado para pagar a semana. Acerta duas vezes por dia, mais que o dono."
-  - "Rato eu tolero um por andar. No terceiro são dois."
-  - "Quem limpa a escada sou eu. Quem suja, estou descobrindo."
-  - "Fiz sopa de repolho. O corredor inteiro já sabe."
-  - "Ou o apito adiantou hoje, ou fui eu que atrasei. Aposto no apito."
-  - "Tem inquilino que me dá bom-dia seis dias. No sétimo, sai pelos fundos."
-  - "Pus um capacho novo na entrada. Dou três dias."
-  - "Minha mãe dizia que porta aberta chama visita. Chama é poeira."
-  - "A parede do quatro e a do cinco são a mesma. Os dois reclamam do mesmo ronco."
-  - "Não se encoste no corrimão. Ele está de pé por hábito."
+  - {text: "Dezoito quartos, dezessete lampiões. Adivinhe quem vai ler no escuro.", reply: "Eu leio de dia, então.", back: "De dia o senhor trabalha."}
+  - {text: "Se o degrau do meio ranger, pise no canto. Se quebrar, eu sei o preço.", reply: "Piso no canto. O preço eu prefiro não saber."}
+  - {text: "Esta cadeira é minha, esta porta é minha. A fuligem no seu casaco é da Companhia.", reply: "Vou devolver a fuligem para ela."}
+  - {text: "Perdi uma chave. Tenho quarenta e duas e sinto falta justo dela.", reply: "E abre o quê?", back: "Se eu lembrasse, não fazia falta."}
+  - {text: "O do segundo andar canta enquanto lava a roupa. A roupa sai limpa, a música não.", reply: "Pede para ele cantar com água mais fria."}
+  - {text: "Subiram com um armário às cinco da manhã. Desceram com ele às seis. Não coube, como eu disse.", reply: "Eu ouvi. Na ida e na volta."}
+  - {text: "Carvão eu conto por pedaço. Gente também, depois das dez.", reply: "E antes das dez?", back: "Antes das dez eu só olho."}
+  - {text: "O telhado pediu mais duas telhas. Pede sempre em dia de pagamento.", reply: "Telhado conhece calendário."}
+  - {text: "Alguém anda deixando bota na escada. Vou começar a cobrar o quarto das botas.", reply: "As minhas estão no pé. Pode conferir."}
+  - {text: "Este xale tem mais anos que o prédio. E menos goteira.", reply: "E menos inquilino também."}
+  - {text: "Me ofereceram um relógio parado para pagar a semana. Acerta duas vezes por dia, mais que o dono.", reply: "A senhora aceitou?", back: "Aceitei. Vendi antes de ele errar."}
+  - {text: "Rato eu tolero um por andar. No terceiro são dois.", reply: "Vou avisar o que está sobrando."}
+  - {text: "Quem limpa a escada sou eu. Quem suja, estou descobrindo.", reply: "Eu bato a bota antes de subir.", back: "Eu sei. Eu escuto."}
+  - {text: "Fiz sopa de repolho. O corredor inteiro já sabe.", reply: "O corredor e a rua. Sobrou?", back: "Sopa sobra. Tigela, não."}
+  - {text: "Ou o apito adiantou hoje, ou fui eu que atrasei. Aposto no apito.", reply: "O apito nunca se atrasa a favor da gente."}
+  - {text: "Tem inquilino que me dá bom-dia seis dias. No sétimo, sai pelos fundos.", reply: "E eu, por onde saio?", back: "Pela frente. Por enquanto."}
+  - {text: "Pus um capacho novo na entrada. Dou três dias.", reply: "Eu aposto em dois."}
+  - {text: "Minha mãe dizia que porta aberta chama visita. Chama é poeira.", reply: "Fecho, então. Eu e a poeira."}
+  - {text: "A parede do quatro e a do cinco são a mesma. Os dois reclamam do mesmo ronco.", reply: "Vai ver os dois roncam.", back: "Vai ver. Mas nenhum confessa."}
+  - {text: "Não se encoste no corrimão. Ele está de pé por hábito.", reply: "Então ele e eu somos parecidos."}
 act2:
-  - "Achei a chave que faltava. Estava na fechadura, do lado de dentro."
-  - "Levaram o capacho. Durou quatro dias. Eu tinha dado três."
-  - "Chegou família nova no seis. Disseram que eram quatro, contei sete pares de sapato."
-  - "O sabão subiu e a roupa continua suja. Alguém está ganhando com isso."
-  - "Troquei a corda do varal. A velha segurava por educação."
-  - "Meus dedos incham quando o ar pesa. Aí as chaves pesam junto."
-  - "Um rapaz me chamou de tia. Não tenho sobrinho que me deva."
-  - "Consertei a janela da escada com papelão. De longe é vidro."
-  - "Hoje a caixa fechou certa. Contei de novo, por desconfiança."
-  - "O do segundo andar parou de cantar. Agora assobia. Eu preferia antes."
-  - "Tem gente fritando peixe com a porta fechada. Como se cheiro usasse porta."
-  - "Guarda-chuva esquecido eu guardo por um mês. Depois é meu. Tenho onze."
-  - "Veio um homem me vender tranca. Vendi duas para ele."
-  - "Pus um aviso na entrada: limpe os pés. Limparam os pés no aviso."
-  - "O terceiro andar brigou por causa de uma panela. A panela fica comigo até se acertarem."
-  - "Eu fecho os olhos, mas não durmo. É assim que se descobre quem volta tarde."
-  - "Um tijolo desceu do beiral sozinho. Pedi satisfação ao prédio, ele não deu."
-  - "Faz dez anos que eu digo que vendo isto aqui. Faz dez anos que ninguém pergunta o preço."
-  - "Comprei tinta para o corredor. Cinza, que é a cor que ele ia ficar."
-  - "Quem arrasta cadeira depois das onze acorda o prédio. Quem acorda o prédio fala comigo."
+  - {text: "Achei a chave que faltava. Estava na fechadura, do lado de dentro.", reply: "Quem estava do lado de dentro?", back: "Eu, pelo visto."}
+  - {text: "Levaram o capacho. Durou quatro dias. Eu tinha dado três.", reply: "Aguentou bem, coitado."}
+  - {text: "Chegou família nova no seis. Disseram que eram quatro, contei sete pares de sapato.", reply: "Os outros três são de visita.", back: "Visita que lava roupa, eu cobro."}
+  - {text: "O sabão subiu e a roupa continua suja. Alguém está ganhando com isso.", reply: "Eu lavo com cinza. Fica cinza igual."}
+  - {text: "Troquei a corda do varal. A velha segurava por educação.", reply: "E a nova, segura por quê?", back: "Porque é nova. Passa."}
+  - {text: "Meus dedos incham quando o ar pesa. Aí as chaves pesam junto.", reply: "Deixa que eu abro a porta hoje."}
+  - {text: "Um rapaz me chamou de tia. Não tenho sobrinho que me deva.", reply: "E ele devia?", back: "Agora deve."}
+  - {text: "Consertei a janela da escada com papelão. De longe é vidro.", reply: "De perto também, se a gente apertar o olho."}
+  - {text: "Hoje a caixa fechou certa. Contei de novo, por desconfiança.", reply: "Quando fecha certo é que dá medo."}
+  - {text: "O do segundo andar parou de cantar. Agora assobia. Eu preferia antes.", reply: "Peço para ele assobiar mais baixo?", back: "Peça para ele assobiar outra."}
+  - {text: "Tem gente fritando peixe com a porta fechada. Como se cheiro usasse porta.", reply: "Peixe não respeita fechadura."}
+  - {text: "Guarda-chuva esquecido eu guardo por um mês. Depois é meu. Tenho onze.", reply: "Onze? Então espero chover e perco o meu.", back: "Doze."}
+  - {text: "Veio um homem me vender tranca. Vendi duas para ele.", reply: "Essa eu queria ter visto."}
+  - {text: "Pus um aviso na entrada: limpe os pés. Limparam os pés no aviso.", reply: "Limparam, pelo menos."}
+  - {text: "O terceiro andar brigou por causa de uma panela. A panela fica comigo até se acertarem.", reply: "E o que a senhora cozinha nela?", back: "Paz."}
+  - {text: "Eu fecho os olhos, mas não durmo. É assim que se descobre quem volta tarde.", reply: "Então me ouviu ontem.", back: "Terceiro degrau. Sempre o terceiro."}
+  - {text: "Um tijolo desceu do beiral sozinho. Pedi satisfação ao prédio, ele não deu.", reply: "Vou andar pelo meio da rua."}
+  - {text: "Faz dez anos que eu digo que vendo isto aqui. Faz dez anos que ninguém pergunta o preço.", reply: "Quanto é?", back: "Agora que perguntaram, não vendo."}
+  - {text: "Comprei tinta para o corredor. Cinza, que é a cor que ele ia ficar.", reply: "Economizou anos de fuligem."}
+  - {text: "Quem arrasta cadeira depois das onze acorda o prédio. Quem acorda o prédio fala comigo.", reply: "A minha eu levanto do chão."}
 any:
-  - {when: {weather: chuva_fina}, text: "Essa chuva não molha, suja. Passe pela beirada."}
-  - {when: {weather: chuva_fina}, text: "Três baldes no último andar, e já me perguntaram se balde paga aluguel."}
-  - {when: {weather: fumaca}, text: "A fumaça desceu hoje. Quem lavou lençol, lavou à toa."}
-  - {when: {weather: fumaca}, text: "Não dá para ver o outro lado do canal. Não se perde muito."}
-  - {when: {time: {hourFrom: 8, hourTo: 9.5}}, text: "Cedo para conversa e tarde para desculpa. O que foi?"}
-  - {when: {time: {hourFrom: 18.5, hourTo: 20}}, text: "Já vou recolher a cadeira. Diga de pé."}
-  - {when: {opinion: {npc: npc, min: 20}}, text: "Você paga e não bate porta. Se eu fosse de elogio, era esse."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou contando. Quando eu terminar, conto de novo."}
-  - {when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}, text: "Com a ponte fechada, sobra gente na minha calçada. Calçada eu ainda não alugo."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Ouvi você andar a noite inteira. Assoalho também gasta."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, fique no quarto. Se for o calor da caldeira, fique também."}
+  - {when: {weather: chuva_fina}, text: "Essa chuva não molha, suja. Passe pela beirada.", reply: "Pela beirada. Obrigado."}
+  - {when: {weather: chuva_fina}, text: "Três baldes no último andar, e já me perguntaram se balde paga aluguel.", reply: "E paga?", back: "Só quando enche."}
+  - {when: {weather: fumaca}, text: "A fumaça desceu hoje. Quem lavou lençol, lavou à toa.", reply: "O meu lençol já era cinza."}
+  - {when: {weather: fumaca}, text: "Não dá para ver o outro lado do canal. Não se perde muito.", reply: "Vejo a senhora, e já me basta.", back: "Galanteio não abate semana."}
+  - {when: {time: {hourFrom: 8, hourTo: 9.5}}, text: "Cedo para conversa e tarde para desculpa. O que foi?", reply: "Nenhuma das duas. Só um oi."}
+  - {when: {time: {hourFrom: 18.5, hourTo: 20}}, text: "Já vou recolher a cadeira. Diga de pé.", reply: "De pé, então: boa noite."}
+  - {when: {opinion: {npc: npc, min: 20}}, text: "Você paga e não bate porta. Se eu fosse de elogio, era esse.", reply: "Vou fingir que não ouvi, para a senhora não se arrepender."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Estou contando. Quando eu terminar, conto de novo.", reply: "Espero. Não quero ser o erro da conta."}
+  - {when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}, text: "Com a ponte fechada, sobra gente na minha calçada. Calçada eu ainda não alugo.", reply: "Não dê a ideia a si mesma.", back: "Já dei."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Ouvi você andar a noite inteira. Assoalho também gasta.", reply: "Desculpe. Hoje eu ando na cama."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, fique no quarto. Se for o calor da caldeira, fique também.", reply: "Fico. Se eu não descer amanhã, bata.", back: "Bato. E abro."}

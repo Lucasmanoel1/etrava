@@ -3,39 +3,39 @@
 npc: silvana
 passing: true
 act1:
-  - "Esse canto do muro foi levantado num inverno ruim. Os tijolos ainda estão com frio."
-  - "Escrevo devagar. Cada letra que eu faço, alguém já não faz."
-  - "Hoje acendi uma vela a mais. Não foi por ninguém, foi por costume."
-  - "O forno estala de manhã, quando esquenta. Eu conto os estalos, como quem conta passos no corredor."
-  - "Meus dedos estão manchados de tinta. Melhor tinta que cinza."
-  - "Varri a frente do forno. Tem tijolo aqui que eu conheci quando era barro."
-  - "Senta, se quiser. Eu falo devagar e não volto atrás."
-  - "Tomo chá de casca de manhã. É amargo e acorda a memória."
-  - "Esqueci o almoço de novo. Lembro de tudo, menos de comer."
-  - "Os meninos do forno correm demais. Eu digo para andarem; eles riem, e eu também ria."
-  - "Tem um banco ali em que ninguém senta. Era de quem chegava primeiro."
-  - "O vento trouxe fuligem para dentro da casa dos fornos. Limpei a página com a manga."
+  - {text: "Esse canto do muro foi levantado num inverno ruim. Os tijolos ainda estão com frio.", reply: "Dá para sentir com a mão.", back: "Dá. Você pôs a mão direito."}
+  - {text: "Escrevo devagar. Cada letra que eu faço, alguém já não faz.", reply: "E o meu nome, a senhora já escreveu?", back: "Só a lápis. Lápis se apaga."}
+  - {text: "Hoje acendi uma vela a mais. Não foi por ninguém, foi por costume.", reply: "O costume também é alguém.", back: "É. Eu não ia dizer."}
+  - {text: "O forno estala de manhã, quando esquenta. Eu conto os estalos, como quem conta passos no corredor.", reply: "E quantos deu hoje?", back: "Um a menos. Alguém ficou em casa."}
+  - {text: "Meus dedos estão manchados de tinta. Melhor tinta que cinza.", reply: "Tinta sai com o tempo.", back: "Cinza também. É isso."}
+  - {text: "Varri a frente do forno. Tem tijolo aqui que eu conheci quando era barro.", reply: "E ele lembra da senhora?", back: "Está mais duro. Mas lembra."}
+  - {text: "Senta, se quiser. Eu falo devagar e não volto atrás.", reply: "Sento. Não tenho pressa."}
+  - {text: "Tomo chá de casca de manhã. É amargo e acorda a memória.", reply: "E esquece alguma coisa boa?", back: "Se esqueço, não sei. É a bondade dele."}
+  - {text: "Esqueci o almoço de novo. Lembro de tudo, menos de comer.", reply: "Eu trago uma sopa da Ilda.", back: "Se eu esquecer de comer, me lembre dela."}
+  - {text: "Os meninos do forno correm demais. Eu digo para andarem; eles riem, e eu também ria.", reply: "Do que a senhora ria?", back: "De quem mandava andar."}
+  - {text: "Tem um banco ali em que ninguém senta. Era de quem chegava primeiro.", reply: "Quer que eu sente ali?", back: "Não hoje. Mas obrigada por perguntar."}
+  - {text: "O vento trouxe fuligem para dentro da casa dos fornos. Limpei a página com a manga.", reply: "E a página ficou marcada?", back: "Ficou. Agora ela sabe que ventou."}
 act2:
-  - "Muita gente nova no pátio. Vou ter que aprender nome outra vez."
-  - "O carvão está curto e o forno fica mais tempo frio. Gosto dele frio; parece que descansa."
-  - "Gastei mais tinta este mês. Não foi com morte, foi com conta, e isso também cansa."
-  - "Minha vista anda curta. Escrevo maior, e o livro acaba mais cedo."
-  - "Gente de estrada tem pressa até para sentar. Aqui se senta devagar."
-  - "Remendei a capa do livro com couro de avental. Combina."
-  - "Os tijolos da frente estão rachando com a geada. É só a parede contando a idade."
-  - "Comi pão com cinza hoje. Lembrou o pão da minha mãe, que também era ruim."
-  - "Fico na janela vendo as carroças. Nenhuma para, e eu também não chamo."
-  - "Aprendi a dormir com o barulho do portão. Levei a vida inteira para dormir com o do forno."
-  - "Sal caro, vela cara, papel caro. Só a lembrança continua de graça, e pesa igual."
-  - "Hoje ninguém se machucou. Escrevi isso também; é a linha de que eu mais gosto."
+  - {text: "Muita gente nova no pátio. Vou ter que aprender nome outra vez.", reply: "Um por dia, sem pressa.", back: "Hoje foi o seu. De novo."}
+  - {text: "O carvão está curto e o forno fica mais tempo frio. Gosto dele frio; parece que descansa.", reply: "Tudo o que é quente precisa disso."}
+  - {text: "Gastei mais tinta este mês. Não foi com morte, foi com conta, e isso também cansa.", reply: "A conta cansa mais ou menos?", back: "Mais. A morte sabe onde termina."}
+  - {text: "Minha vista anda curta. Escrevo maior, e o livro acaba mais cedo.", reply: "Letra grande se ouve melhor."}
+  - {text: "Gente de estrada tem pressa até para sentar. Aqui se senta devagar.", reply: "Estou aprendendo.", back: "Está. Já cruzou as mãos."}
+  - {text: "Remendei a capa do livro com couro de avental. Combina.", reply: "De quem era o avental?", back: "De um que não queria ficar de fora."}
+  - {text: "Os tijolos da frente estão rachando com a geada. É só a parede contando a idade.", reply: "E quantos anos ela diz?", back: "Mais do que eu conto para os outros."}
+  - {text: "Comi pão com cinza hoje. Lembrou o pão da minha mãe, que também era ruim.", reply: "Ruim como era?", back: "Duro, cinzento e com ela perto."}
+  - {text: "Fico na janela vendo as carroças. Nenhuma para, e eu também não chamo.", reply: "Um dia alguém acena.", back: "Acenaram ontem. Escrevi."}
+  - {text: "Aprendi a dormir com o barulho do portão. Levei a vida inteira para dormir com o do forno.", reply: "E se os dois se calassem?", back: "Aí eu acordava."}
+  - {text: "Sal caro, vela cara, papel caro. Só a lembrança continua de graça, e pesa igual.", reply: "Eu ajudo a carregar uma.", back: "Então escuta, um dia desses. É assim que se carrega."}
+  - {text: "Hoje ninguém se machucou. Escrevi isso também; é a linha de que eu mais gosto.", reply: "É uma linha bonita.", back: "É a mais curta também."}
 any:
-  - {when: {weather: chuva}, text: "Chuva no pátio lava a escória. Por um dia o chão fica da cor de antes."}
-  - {when: {weather: nublado}, text: "Dia cinza. Escrevo perto da janela, que a vela eu guardo para a noite."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, o forno ainda está morno. É a hora de olhar sem queimar o rosto."}
-  - {when: {time: {hourFrom: 13, hourTo: 16}}, text: "Agora é hora de escrever. Fala baixo, que eu perco a linha."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você volta sempre. Eu reparo em quem volta."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Eu lembro de você. Nem sempre isso é bom."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Dormi pouco. A cabeça ficou repassando o livro, página por página."}
-  - {when: {flag: esteve_fora}, text: "Andou longe. Eu reparei na falta; é o meu ofício."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Quando o pátio enche assim, eu conto também quem não pôde vir."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico na banca de trás. De lá se vê quem fala e quem só balança a cabeça."}
+  - {when: {weather: chuva}, text: "Chuva no pátio lava a escória. Por um dia o chão fica da cor de antes.", reply: "Que cor era?", back: "Vermelho de tijolo novo. Olha ali."}
+  - {when: {weather: nublado}, text: "Dia cinza. Escrevo perto da janela, que a vela eu guardo para a noite.", reply: "Fico de lado, para não tapar a luz."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, o forno ainda está morno. É a hora de olhar sem queimar o rosto.", reply: "O que se vê?", back: "Os tijolos de dentro. São mais claros."}
+  - {when: {time: {hourFrom: 13, hourTo: 16}}, text: "Agora é hora de escrever. Fala baixo, que eu perco a linha.", reply: "Fico calado até o ponto.", back: "...Pronto. Obrigada."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você volta sempre. Eu reparo em quem volta.", reply: "E escreve?", back: "Quem volta não precisa. Mas às vezes escrevo."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Eu lembro de você. Nem sempre isso é bom.", reply: "Eu também me lembro.", back: "Então somos duas testemunhas."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Dormi pouco. A cabeça ficou repassando o livro, página por página.", reply: "Parou em qual?", back: "Numa em branco. É a que demora."}
+  - {when: {flag: esteve_fora}, text: "Andou longe. Eu reparei na falta; é o meu ofício.", reply: "Foi uma falta pequena.", back: "Falta não tem tamanho."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Quando o pátio enche assim, eu conto também quem não pôde vir.", reply: "E quantos faltam hoje?", back: "Mais do que os que vieram."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico na banca de trás. De lá se vê quem fala e quem só balança a cabeça.", reply: "E quem só escuta?", back: "Esse eu escrevo primeiro."}

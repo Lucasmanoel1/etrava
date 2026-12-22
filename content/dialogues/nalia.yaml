@@ -13,7 +13,7 @@ nodes:
   antes:
     text: "O pai mandou dizer que farinha, só amanhã."
     choices:
-      - {text: "Você vive olhando aquela árvore seca.", goto: arvore_seca}
+      - {text: "Você vive olhando aquela árvore seca.", alts: ["Olhando a árvore de novo?", "O que você vê naquela árvore?"], goto: arvore_seca}
       - {text: "Tá bom."}
   arvore_seca:
     text: "Minha mãe sentava ali. Dava sombra, naquele tempo."

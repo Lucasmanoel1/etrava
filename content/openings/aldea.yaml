@@ -2,74 +2,74 @@
 # As falas comuns não falam de sono: o arco D1 mexe com isso. O que depende dele fica em `any`, com condição.
 npc: aldea
 act1:
-  - "Contei de manhã: trezentas e doze no pé da frente. De noite eu conto de novo, para ver quem mente."
-  - "Passarinho bica a maçã e deixa. Nem come, só estraga. Parece gente."
-  - "Subi na escada com a saia errada. A vila inteira já sabe a cor da minha meia."
-  - "Tem um galho que dá maçã torta todo ano. Eu deixo, por teimosia dele."
-  - "O poço hoje estava com gosto de ferro. Ou eu estou."
-  - "Vendi meio cesto para a Marta. Ela pagou com sopa e com conselho. A sopa estava boa."
-  - "Minha mão cheira a maçã até de noite. Já nem lavo."
-  - "Achei uma lagarta do tamanho do meu dedo. Mandei embora com a mão e com raiva."
-  - "A cerca do fundo caiu de novo. Eu ergo, o vento deita. Estamos nessa faz um mês."
-  - "Fiz doce demais. Agora tenho doce e não tenho pote."
-  - "O banco da praça tem um lado que esquenta mais. Eu chego cedo para pegar."
-  - "Me perguntaram se eu caso de novo. Respondi que estou ocupada com as maçãs."
-  - "Macieira é feito criança: só dá trabalho no ano em que você não pode."
-  - "Rasguei o avental no galho. Costuro de noite, que de noite eu tenho tempo."
-  - "Quem passa pela cerca pega uma maçã e acha que eu não vejo. Eu vejo, só não corro."
-  - "Cesto vazio pesa mais que cheio. Pergunta para quem já voltou da feira sem vender."
-  - "Mordi uma maçã e achei metade do bicho. A outra metade, não quero saber."
-  - "A casa ficou grande. Encho de cesto, para ver se diminui."
-  - "Me olharam torto no poço porque eu cheguei primeiro. Cheguei primeiro porque acordo antes."
-  - "Tem um pé que dá mais que os outros. Não conto para os outros."
+  - {text: "Contei de manhã: trezentas e doze no pé da frente. De noite eu conto de novo, para ver quem mente.", reply: "E quem costuma mentir?", back: "A noite. Sempre tem uma a menos."}
+  - {text: "Passarinho bica a maçã e deixa. Nem come, só estraga. Parece gente.", reply: "Gente pelo menos pergunta o preço.", back: "Pergunta. E deixa também."}
+  - {text: "Subi na escada com a saia errada. A vila inteira já sabe a cor da minha meia.", reply: "De que cor é?", back: "Agora paga para saber."}
+  - {text: "Tem um galho que dá maçã torta todo ano. Eu deixo, por teimosia dele.", reply: "Teimosia dá fruta, então."}
+  - {text: "O poço hoje estava com gosto de ferro. Ou eu estou.", reply: "O meu também estava. É o poço."}
+  - {text: "Vendi meio cesto para a Marta. Ela pagou com sopa e com conselho. A sopa estava boa.", reply: "E o conselho?", back: "Azedo."}
+  - {text: "Minha mão cheira a maçã até de noite. Já nem lavo.", reply: "É melhor que cheirar a cebola."}
+  - {text: "Achei uma lagarta do tamanho do meu dedo. Mandei embora com a mão e com raiva.", reply: "Ela vai contar para as outras.", back: "Tomara. Com detalhe."}
+  - {text: "A cerca do fundo caiu de novo. Eu ergo, o vento deita. Estamos nessa faz um mês.", reply: "Eu seguro um lado, um dia desses.", back: "Um dia desses eu aceito."}
+  - {text: "Fiz doce demais. Agora tenho doce e não tenho pote.", reply: "Eu empresto a boca.", back: "Rá. Traz um pote que eu encho."}
+  - {text: "O banco da praça tem um lado que esquenta mais. Eu chego cedo para pegar.", reply: "E hoje, esquentou?", back: "Hoje a Odila chegou antes."}
+  - {text: "Me perguntaram se eu caso de novo. Respondi que estou ocupada com as maçãs.", reply: "E as maçãs, o que acham?", back: "São contra."}
+  - {text: "Macieira é feito criança: só dá trabalho no ano em que você não pode.", reply: "Elas sabem escolher."}
+  - {text: "Rasguei o avental no galho. Costuro de noite, que de noite eu tenho tempo.", reply: "De noite a linha some.", back: "A preta. Eu uso a branca."}
+  - {text: "Quem passa pela cerca pega uma maçã e acha que eu não vejo. Eu vejo, só não corro.", reply: "E quem é?", back: "Quem precisa de uma não me ofende."}
+  - {text: "Cesto vazio pesa mais que cheio. Pergunta para quem já voltou da feira sem vender.", reply: "Eu já voltei com a bolsa assim."}
+  - {text: "Mordi uma maçã e achei metade do bicho. A outra metade, não quero saber.", reply: "Era doce, pelo menos?", back: "Ele achou que sim."}
+  - {text: "A casa ficou grande. Encho de cesto, para ver se diminui.", reply: "Cesto também faz barulho de gente?", back: "Range. Já serve."}
+  - {text: "Me olharam torto no poço porque eu cheguei primeiro. Cheguei primeiro porque acordo antes.", reply: "Amanhã eu olho torto para eles."}
+  - {text: "Tem um pé que dá mais que os outros. Não conto para os outros.", reply: "Qual é?", back: "Eu disse que não conto."}
 act2:
-  - "O preço da maçã caiu e o do pão subiu. Vou ter de aprender a comer maçã com maçã."
-  - "Passa mais gente na estrada agora. Todo mundo olha o pomar e ninguém compra."
-  - "A macieira velha deu menos este ano. Está ficando igual a mim: escolhe o que dá."
-  - "Remendei a escada com corda. Ela aguenta, mas reclama."
-  - "Fiz a conta da estação. Sobrou o suficiente para fazer conta de novo no ano que vem."
-  - "Um moço da estrada trocou maçã por uma fivela. Tenho fivela agora. Não tenho cinto."
-  - "Um corvo me rouba uma maçã por dia. Eu deixo, porque ele pelo menos não finge que não foi ele."
-  - "A Marta diz que eu falo sozinha no pomar. Falo com as árvores, que não respondem, que é o que eu quero."
-  - "Guardei maçã no porão para o frio. O porão está com cheiro de festa."
-  - "O joelho reclama na escada. Vou colher do meio para baixo, e o alto fica para os passarinhos."
-  - "Tem gente vendendo maçã na estrada mais barato que eu. Maçã murcha, mas barata."
-  - "Cortei o cabelo sozinha. Ficou reto de um lado. Do outro, ficou."
-  - "Troquei a tranca do portão. A velha abria com qualquer prego."
-  - "Pediram maçã fiado. Eu disse que a maçã apodrece antes da dívida, e ficaram de pensar."
-  - "Fiz vinagre com as que caíram. A casa inteira está com cheiro de taverna velha."
-  - "As abelhas estão bravas este mês. Eu também, mas eu não pico."
-  - "Comprei um pente na estrada. Era caro. Penteio devagar, para durar."
-  - "Uma geada pegou as flores do canto. Fiquei olhando como quem olha conta errada."
-  - "O Lauro quis apostar quantas maçãs tem no pé. Eu sei quantas tem, e não aposto com quem não sabe."
-  - "Desisti de deixar o pomar bonito. Deixo ele com maçã, que é o que ele sabe fazer."
-  - "Usei o vestido bom num dia comum. Ninguém perguntou por quê, e foi bom."
+  - {text: "O preço da maçã caiu e o do pão subiu. Vou ter de aprender a comer maçã com maçã.", reply: "Com queijo fica melhor.", back: "Traz o queijo."}
+  - {text: "Passa mais gente na estrada agora. Todo mundo olha o pomar e ninguém compra.", reply: "Estou olhando também. Está bonito."}
+  - {text: "A macieira velha deu menos este ano. Está ficando igual a mim: escolhe o que dá.", reply: "Ela escolheu bem este ano?", back: "Escolheu pouco. Mas escolheu bem."}
+  - {text: "Remendei a escada com corda. Ela aguenta, mas reclama.", reply: "Escada quieta é que é perigosa."}
+  - {text: "Fiz a conta da estação. Sobrou o suficiente para fazer conta de novo no ano que vem.", reply: "Conta que dá para outra conta já é lucro."}
+  - {text: "Um moço da estrada trocou maçã por uma fivela. Tenho fivela agora. Não tenho cinto.", reply: "Agora falta alguém trocar o cinto."}
+  - {text: "Um corvo me rouba uma maçã por dia. Eu deixo, porque ele pelo menos não finge que não foi ele.", reply: "Ladrão honesto é difícil de achar."}
+  - {text: "A Marta diz que eu falo sozinha no pomar. Falo com as árvores, que não respondem, que é o que eu quero.", reply: "E quando elas respondem?", back: "Aí eu desço."}
+  - {text: "Guardei maçã no porão para o frio. O porão está com cheiro de festa.", reply: "Vou visitar o porão, então.", back: "Pela porta. E batendo."}
+  - {text: "O joelho reclama na escada. Vou colher do meio para baixo, e o alto fica para os passarinhos.", reply: "Os passarinhos mandam agradecer."}
+  - {text: "Tem gente vendendo maçã na estrada mais barato que eu. Maçã murcha, mas barata.", reply: "Murcha mata a fome igual.", back: "Mata. E é isso que me irrita."}
+  - {text: "Cortei o cabelo sozinha. Ficou reto de um lado. Do outro, ficou.", reply: "Ficou diferente.", back: "É a palavra que todo mundo usou."}
+  - {text: "Troquei a tranca do portão. A velha abria com qualquer prego.", reply: "E a nova?", back: "Só abre com a chave. Já perdi uma."}
+  - {text: "Pediram maçã fiado. Eu disse que a maçã apodrece antes da dívida, e ficaram de pensar.", reply: "Ainda estão pensando?", back: "A maçã já foi."}
+  - {text: "Fiz vinagre com as que caíram. A casa inteira está com cheiro de taverna velha.", reply: "Um dedo dele e a carne fica macia.", back: "Leva um pouco. Estou nadando nele."}
+  - {text: "As abelhas estão bravas este mês. Eu também, mas eu não pico.", reply: "Ainda bem. Eu vim sem chapéu."}
+  - {text: "Comprei um pente na estrada. Era caro. Penteio devagar, para durar.", reply: "O cabelo agradece os dois lados."}
+  - {text: "Uma geada pegou as flores do canto. Fiquei olhando como quem olha conta errada.", reply: "Ainda sobrou flor?", back: "Sobrou. As que ninguém olha."}
+  - {text: "O Lauro quis apostar quantas maçãs tem no pé. Eu sei quantas tem, e não aposto com quem não sabe.", reply: "Quantas?", back: "Boa tentativa."}
+  - {text: "Desisti de deixar o pomar bonito. Deixo ele com maçã, que é o que ele sabe fazer.", reply: "É o que ele faz melhor."}
+  - {text: "Usei o vestido bom num dia comum. Ninguém perguntou por quê, e foi bom.", reply: "Combinou com o dia.", back: "Combinou com nada. Foi por isso."}
 any:
   # ---- o arco D1 (o nó de cobre)
-  - {when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}, text: "Hoje eu estou de bom humor. Não pergunta, que estraga."}
-  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Andam me olhando diferente no poço. Deve ser a cor boa."}
-  - {when: {arc: {id: d1_no, stage: suspeita}}, text: "Ninguém comprou maçã hoje. Ontem também não. Deve ser o tempo."}
-  - {when: {arc: {id: d1_no, stage: [devolvido, levado, quebrado]}}, text: "Voltei a conhecer a noite. Ela não mudou nada."}
+  - {when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}, text: "Hoje eu estou de bom humor. Não pergunta, que estraga.", reply: "Não pergunto. Fico só do lado."}
+  - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Andam me olhando diferente no poço. Deve ser a cor boa.", reply: "A cor está boa mesmo.", back: "Está, não é? Dormi feito pedra."}
+  - {when: {arc: {id: d1_no, stage: suspeita}}, text: "Ninguém comprou maçã hoje. Ontem também não. Deve ser o tempo.", reply: "Me vê uma, então.", back: "Leva. Hoje eu não conto."}
+  - {when: {arc: {id: d1_no, stage: [devolvido, levado, quebrado]}}, text: "Voltei a conhecer a noite. Ela não mudou nada.", reply: "Quer companhia por um pedaço dela?", back: "Um pedaço curto."}
   # ---- de cama: o nó de início é `de_cama`, cuja escolha é "Ele quem?"; enquanto durar, só estas
-  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Fecha a porta devagar. Se ele ouvir, vai embora de novo."}
-  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Já é noite? Ele vem quando é noite. Às vezes."}
-  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Senta do lado da janela. Deixa o lado da cama para ele."}
-  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Não acende nada. Ele não gosta de luz."}
-  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Estou quase. Ele também estava quase."}
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Fecha a porta devagar. Se ele ouvir, vai embora de novo.", reply: "Devagar. Assim. Quem vai ouvir?", back: "Ele. Já foi."}
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Já é noite? Ele vem quando é noite. Às vezes.", reply: "Ainda não. Descansa enquanto isso."}
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Senta do lado da janela. Deixa o lado da cama para ele.", reply: "Sento do lado da janela.", back: "Isso. Ele agradece."}
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Não acende nada. Ele não gosta de luz.", reply: "Fica no escuro. Eu também fico."}
+  - {when: {arc: {id: d1_no, stage: celi_carrega}}, only: true, text: "Estou quase. Ele também estava quase.", reply: "Quase é bom. Vai com calma."}
   # ---- febre forte: não sai de casa
-  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A febre não deixa eu levantar para contar as maçãs. Conta você, se passar lá."}
-  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Me dá a caneca. Não, a outra. A que está fria."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "A febre não deixa eu levantar para contar as maçãs. Conta você, se passar lá.", reply: "Passo lá e conto duas vezes.", back: "De noite também. Ela mente."}
+  - {when: {afflicted: {who: npc, id: febre, min: 5}}, only: true, text: "Me dá a caneca. Não, a outra. A que está fria.", reply: "Esta?", back: "Essa. Você acha tudo. Obrigada."}
   # ---- o cachorro (H1)
-  - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, text: "Ele dormiu atravessado na porta de novo. Tive de pular para sair."}
+  - {when: {arc: {id: h1_frutas, stage: [celi_descobre, contado]}}, text: "Ele dormiu atravessado na porta de novo. Tive de pular para sair.", reply: "Então ele guarda bem a porta."}
   # ---- o momento
-  - {when: {weather: chuva}, text: "Chuva boa. As maçãs incham e eu não preciso carregar balde."}
-  - {when: {weather: chuva}, text: "Com chuva a escada escorrega. Hoje eu colho com os olhos."}
-  - {when: {weather: sol}, text: "Sol assim e a fruta amadurece no pé enquanto eu olho. Tenho de correr."}
-  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Água do poço de manhã cedo é a mais fria. Boa para acordar quem já está acordado."}
-  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Fim de tarde eu fico aqui. Não é desconfiança. É costume com desconfiança."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Escolhi uma para você. Não a mais bonita, a mais doce."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "O pomar é ali, e você é aqui. Vamos manter assim."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você tem a cara que eu tinha no inverno. Come uma maçã: não resolve, mas ocupa."}
-  - {when: {flag: esteve_fora}, text: "Voltou. Trouxe alguma coisa da estrada ou só poeira?"}
-  - {when: {flag: aprendiz_de_avel}, text: "Diz para o Avel que a dobradiça do portão voltou a gemer. Ele sabe qual."}
-  - {when: {flag: operario_de_fornal}, text: "Em Fornal tem maçã? Não precisa responder, já vi pela sua cara."}
+  - {when: {weather: chuva}, text: "Chuva boa. As maçãs incham e eu não preciso carregar balde.", reply: "E a escada descansa junto."}
+  - {when: {weather: chuva}, text: "Com chuva a escada escorrega. Hoje eu colho com os olhos.", reply: "É a colheita mais segura."}
+  - {when: {weather: sol}, text: "Sol assim e a fruta amadurece no pé enquanto eu olho. Tenho de correr.", reply: "Eu corro com um cesto, se quiser.", back: "Quero. Da esquerda para a direita."}
+  - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Água do poço de manhã cedo é a mais fria. Boa para acordar quem já está acordado.", reply: "Eu lavei o rosto. Ainda estou acordando."}
+  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Fim de tarde eu fico aqui. Não é desconfiança. É costume com desconfiança.", reply: "Boa vigília, então.", back: "Vigília é de igreja. Isto é teimosia."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Escolhi uma para você. Não a mais bonita, a mais doce.", reply: "A mais doce serve. Obrigado.", back: "Não obriga. Come."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "O pomar é ali, e você é aqui. Vamos manter assim.", reply: "Fico daqui. Bonito pomar."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você tem a cara que eu tinha no inverno. Come uma maçã: não resolve, mas ocupa.", reply: "E o que você fez no inverno?", back: "Esperei. Come a maçã."}
+  - {when: {flag: esteve_fora}, text: "Voltou. Trouxe alguma coisa da estrada ou só poeira?", reply: "Só poeira. Mas é da boa.", back: "Sacode do lado de lá."}
+  - {when: {flag: aprendiz_de_avel}, text: "Diz para o Avel que a dobradiça do portão voltou a gemer. Ele sabe qual.", reply: "Digo. Ele vai fingir que não sabe.", back: "Vai. E vai consertar."}
+  - {when: {flag: operario_de_fornal}, text: "Em Fornal tem maçã? Não precisa responder, já vi pela sua cara.", reply: "Tem. Já chega cansada."}

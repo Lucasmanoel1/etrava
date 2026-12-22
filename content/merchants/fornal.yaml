@@ -1,0 +1,30 @@
+# Fornal: onde o operário gasta a ficha. O bar do Ruhl dá de comer; o cesto da Nena tem o miúdo da casa e do serviço.
+- id: bar_ruhl
+  npc: fn_ruhl
+  at: [fornal_bar]
+  cash: 40
+  restockDays: 1
+  stock:
+    - {item: sopa, min: 3, max: 8}
+    - {item: pao_preto, min: 3, max: 10}
+    - {item: queijo, min: 1, max: 4}
+    - {item: carne_salgada, min: 1, max: 4}
+    - {item: cha_ervas, min: 2, max: 5}
+  buys: [horta, moinho, combustivel]
+
+- id: cesto_nena
+  npc: fn_ambulante
+  at: [fornal_fundo/ambulante, fornal_meio/banca_1]
+  cash: 25
+  restockDays: 2
+  stock:
+    - {item: maca, min: 2, max: 8}
+    - {item: biscoito, min: 2, max: 6}
+    - {item: pregos, min: 2, max: 6}
+    - {item: rebite, min: 1, max: 4}
+    - {item: oleo, min: 1, max: 4}
+    - {item: atadura, min: 1, max: 3}
+    - {item: unguento_queimadura, min: 1, max: 2}
+    - {item: capuz_la, min: 0, max: 1}
+    - {item: lamparina, min: 0, max: 1}
+  buys: [material, ferramenta, horta]

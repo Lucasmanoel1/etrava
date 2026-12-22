@@ -2,57 +2,57 @@
 # desconto. Olha o Evaristo torto. Não conta da estrada nem da taxa: isso é dos nós próprios do diálogo.
 npc: comerciante_posto
 act1:
-  - "Pode olhar. Olhar ainda é de graça, mas eu anoto quanto tempo."
-  - "Chegou corda nova de Orra. Dizem que aguenta um boi, e eu não testei no boi."
-  - "O Evaristo vendeu um pavio para freguês meu. Na minha porta, no meu fogo."
-  - "Troquei duas lanternas por um queijo hoje. O queijo vai render mais."
-  - "Tobias quebrou outra alça de cesto. Sai do almoço dele, e ele sabe."
-  - "Tenho prego de três tamanhos e nenhum do que você vai pedir."
-  - "Nos Cantões a gente aprende a pesar antes de falar. Aqui ninguém pesa nada."
-  - "O fiado acabou ontem. Volta amanhã para saber se acabou de novo."
-  - "Pechincha à vontade, que eu gosto. No fim o preço é o mesmo."
-  - "Meu pé incha quando passo o dia em pé. Passo o dia em pé."
-  - "Um carroceiro me pagou com moeda raspada. O troco dele vai sair raspado."
-  - "A balança está certa. Se alguém disser o contrário, foi o Evaristo."
-  - "Cheiro de sal não sai da mão. Desisti de lavar, agora chamo de perfume."
-  - "Vendi um cobertor de manhã e comprei o mesmo de volta à tarde, mais barato. Dia bom."
-  - "A Vessa contou vinte e três passantes hoje. Eu contei nove que compraram, e a conta dela é mais bonita."
-  - "Quem entra sem pressa compra mais. Por isso o banco é macio."
-  - "Sal molhado pesa mais e vale menos. Quem me vendeu sabe as duas coisas."
-  - "Hoje não tem desconto. Ontem também não tinha, mas eu estava mais simpático."
-  - "Tem um cachorro da estrada que vem todo dia ver se eu morri. Sigo decepcionando."
-  - "Conto o dinheiro à noite, perto do fogo. De dia ele some sozinho."
-  - "Essa fivela está barata porque está torta. Endireitar é com você."
+  - {text: "Pode olhar. Olhar ainda é de graça, mas eu anoto quanto tempo.", reply: "Quanto tempo já deu?", back: "O bastante para pedir desculpa ou comprar."}
+  - {text: "Chegou corda nova de Orra. Dizem que aguenta um boi, e eu não testei no boi.", reply: "E o boi concordou?", back: "O boi não foi consultado."}
+  - {text: "O Evaristo vendeu um pavio para freguês meu. Na minha porta, no meu fogo.", reply: "E era bom o pavio?", back: "Era. É isso que não perdoo."}
+  - {text: "Troquei duas lanternas por um queijo hoje. O queijo vai render mais.", reply: "Deixou de ser lanterna, virou ceia."}
+  - {text: "Tobias quebrou outra alça de cesto. Sai do almoço dele, e ele sabe.", reply: "E ele come menos por isso?", back: "Come igual. A alça é que emagrece."}
+  - {text: "Tenho prego de três tamanhos e nenhum do que você vai pedir.", reply: "Eu ia pedir o quarto.", back: "Está vendo? Eu avisei."}
+  - {text: "Nos Cantões a gente aprende a pesar antes de falar. Aqui ninguém pesa nada.", reply: "E eu, quanto peso?", back: "Você? Ainda não falou o bastante."}
+  - {text: "O fiado acabou ontem. Volta amanhã para saber se acabou de novo.", reply: "Volto amanhã, então.", back: "Amanhã também acabou."}
+  - {text: "Pechincha à vontade, que eu gosto. No fim o preço é o mesmo.", reply: "E se eu pechinchar para cima?", back: "Aí eu puxo uma cadeira."}
+  - {text: "Meu pé incha quando passo o dia em pé. Passo o dia em pé.", reply: "Senta e vende sentado.", back: "Sentado eu dou desconto. Deus me livre."}
+  - {text: "Um carroceiro me pagou com moeda raspada. O troco dele vai sair raspado.", reply: "É justo, raspado com raspado."}
+  - {text: "A balança está certa. Se alguém disser o contrário, foi o Evaristo.", reply: "E se o Evaristo disser que está certa?", back: "Aí eu mando conferir."}
+  - {text: "Cheiro de sal não sai da mão. Desisti de lavar, agora chamo de perfume.", reply: "Combina com o lugar."}
+  - {text: "Vendi um cobertor de manhã e comprei o mesmo de volta à tarde, mais barato. Dia bom.", reply: "E o homem dormiu com quê?", back: "Com a moeda. É o que ele quis."}
+  - {text: "A Vessa contou vinte e três passantes hoje. Eu contei nove que compraram, e a conta dela é mais bonita.", reply: "E a sua enche a gaveta.", back: "Gaveta não tem poesia, mas fecha."}
+  - {text: "Quem entra sem pressa compra mais. Por isso o banco é macio.", reply: "Então eu fico em pé.", back: "Em pé também compra. Só mais depressa."}
+  - {text: "Sal molhado pesa mais e vale menos. Quem me vendeu sabe as duas coisas.", reply: "E o senhor comprou assim mesmo?", back: "Comprei. Vou vender seco e com raiva."}
+  - {text: "Hoje não tem desconto. Ontem também não tinha, mas eu estava mais simpático.", reply: "Eu gostava mais de ontem."}
+  - {text: "Tem um cachorro da estrada que vem todo dia ver se eu morri. Sigo decepcionando.", reply: "Ele gosta de você.", back: "Gosta é do queijo."}
+  - {text: "Conto o dinheiro à noite, perto do fogo. De dia ele some sozinho.", reply: "De noite ele só cochicha."}
+  - {text: "Essa fivela está barata porque está torta. Endireitar é com você.", reply: "Torta segura do mesmo jeito."}
 act2:
-  - "Passa mais gente e compra menos. A estrada engordou e a bolsa emagreceu."
-  - "Subi o preço da corda. Não fui eu, foi a corda."
-  - "Agora me pedem fiado em três sotaques. Eu nego nos três."
-  - "Tobias aprendeu a fazer conta de cabeça. Perdi o único carregador que não sabia contar."
-  - "O Evaristo ainda anda por aí? Pergunto por comércio, não por saudade."
-  - "Aceito troca. Moeda sumiu, mas coisa boa ninguém escondeu ainda."
-  - "Vendi a última lanterna para um homem que só anda de dia. Não perguntei."
-  - "As caravanas chegam mais magras. Os carroceiros também."
-  - "Remendei o toldo com saco vazio. Saco vazio, pelo menos, eu tenho."
-  - "Paguei um carregador avulso com pão. Ele comeu na minha frente, e eu senti que paguei caro."
-  - "Hoje alguém pagou adiantado. Passei o dia desconfiado."
-  - "Barganha agora é assim: você me dá a metade e eu finjo que é o preço."
-  - "Comprei batata de um lavrador que chorou no meio da venda. Paguei um pouco mais, e isso fica aqui."
-  - "Meu ombro estala quando eu baixo o toldo. É o único barulho de graça no Posto."
-  - "Escrevo as dívidas a carvão na tábua. Já não cabem na tábua."
-  - "Tem gente vendendo panela velha para comprar pão. Eu compro a panela e vendo o pão, e não me orgulho."
-  - "O fogo do Posto anda mais disputado que o meu balcão. Fogo não cobra."
-  - "A Vessa diz que eu conto moeda alto demais. Cada um com a sua mania."
-  - "Mandei pedir mais sal aos Cantões. Responderam pedindo paciência, e paciência eu não vendo."
-  - "Não é dia de feira em lugar nenhum, e mesmo assim eu abro."
-  - "Achei uma moeda de Caldris no fundo da gaveta. Não sei quem pagou com ela, mas pagou mal."
+  - {text: "Passa mais gente e compra menos. A estrada engordou e a bolsa emagreceu.", reply: "A minha está de dieta também."}
+  - {text: "Subi o preço da corda. Não fui eu, foi a corda.", reply: "A corda anda se achando."}
+  - {text: "Agora me pedem fiado em três sotaques. Eu nego nos três.", reply: "E quem pede em Orra?", back: "Orra não pede. Orra manda a conta."}
+  - {text: "Tobias aprendeu a fazer conta de cabeça. Perdi o único carregador que não sabia contar.", reply: "Ele já pediu aumento?", back: "Pediu. Com a conta feita e certa."}
+  - {text: "O Evaristo ainda anda por aí? Pergunto por comércio, não por saudade.", reply: "Se eu vir, digo que você mandou lembrança.", back: "Não mandei nada. Diz que é preço."}
+  - {text: "Aceito troca. Moeda sumiu, mas coisa boa ninguém escondeu ainda.", reply: "E o que você chama de coisa boa?", back: "O que eu não tenho."}
+  - {text: "Vendi a última lanterna para um homem que só anda de dia. Não perguntei.", reply: "Vai ver ele quer que anoiteça."}
+  - {text: "As caravanas chegam mais magras. Os carroceiros também.", reply: "E o que falta nelas?", back: "Do meio para trás."}
+  - {text: "Remendei o toldo com saco vazio. Saco vazio, pelo menos, eu tenho.", reply: "Aqui até a sombra é de sal."}
+  - {text: "Paguei um carregador avulso com pão. Ele comeu na minha frente, e eu senti que paguei caro.", reply: "Caro por quê?", back: "Porque ele dividiu com o cachorro."}
+  - {text: "Hoje alguém pagou adiantado. Passei o dia desconfiado.", reply: "E ele voltou para pedir o troco?", back: "Não. Isso é o que me tira o sono."}
+  - {text: "Barganha agora é assim: você me dá a metade e eu finjo que é o preço.", reply: "E quando eu dou inteiro?", back: "Eu finjo que é metade."}
+  - {text: "Comprei batata de um lavrador que chorou no meio da venda. Paguei um pouco mais, e isso fica aqui.", reply: "Ninguém ouviu nada.", back: "Ouvi que era batata. Só."}
+  - {text: "Meu ombro estala quando eu baixo o toldo. É o único barulho de graça no Posto.", reply: "Cobra dele também."}
+  - {text: "Escrevo as dívidas a carvão na tábua. Já não cabem na tábua.", reply: "Vira a tábua.", back: "Do outro lado é o ano passado."}
+  - {text: "Tem gente vendendo panela velha para comprar pão. Eu compro a panela e vendo o pão, e não me orgulho.", reply: "Pelo menos você sabe disso.", back: "Saber não abaixa o preço do pão."}
+  - {text: "O fogo do Posto anda mais disputado que o meu balcão. Fogo não cobra.", reply: "Põe um caixote de sal em volta."}
+  - {text: "A Vessa diz que eu conto moeda alto demais. Cada um com a sua mania.", reply: "Conta mais baixo que ela te perdoa.", back: "Baixo parece pouco."}
+  - {text: "Mandei pedir mais sal aos Cantões. Responderam pedindo paciência, e paciência eu não vendo.", reply: "Paciência a Vessa tem de sobra.", back: "Não vende. Já perguntei."}
+  - {text: "Não é dia de feira em lugar nenhum, e mesmo assim eu abro.", reply: "Abrir já é meia venda."}
+  - {text: "Achei uma moeda de Caldris no fundo da gaveta. Não sei quem pagou com ela, mas pagou mal.", reply: "Guarda. Um dia alguém pergunta.", back: "Alguém já perguntou. Foi por isso que guardei."}
 any:
-  - {when: {weather: chuva}, text: "Com chuva o freguês entra e não compra. Mas entra, que já é um começo."}
-  - {when: {weather: chuva}, text: "Lona encharcada, sal coberto. Se pingar no sal, eu choro em moeda."}
-  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acabei de abrir. O primeiro preço do dia é o mais caro, é tradição."}
-  - {when: {time: {hourFrom: 20, hourTo: 22}}, text: "Estou contando. Se eu perder a conta por sua causa, a diferença é sua."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu arredondo para baixo. Só desta vez, todas as vezes."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Olha, mas olha de longe."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está suando parado. Compra água e não encosta no pano."}
-  - {when: {flag: esteve_fora}, text: "Andou longe. Trouxe alguma coisa para vender, ou só o cansaço?"}
-  - {when: {flag: sal_subiu}, text: "Agora me cumprimentam perguntando o preço do sal. Antes era bom dia."}
-  - {when: {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, text: "Carroceiro agora chega reclamando de taxa antes do bom dia. Eu reclamo do preço, e empatamos."}
+  - {when: {weather: chuva}, text: "Com chuva o freguês entra e não compra. Mas entra, que já é um começo.", reply: "Só vim me secar.", back: "Está vendo? É um começo."}
+  - {when: {weather: chuva}, text: "Lona encharcada, sal coberto. Se pingar no sal, eu choro em moeda.", reply: "Eu seguro uma ponta da lona.", back: "Segura. Isso vale um biscoito velho."}
+  - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acabei de abrir. O primeiro preço do dia é o mais caro, é tradição.", reply: "Então eu volto no segundo.", back: "O segundo é igual, mas sem tradição."}
+  - {when: {time: {hourFrom: 20, hourTo: 22}}, text: "Estou contando. Se eu perder a conta por sua causa, a diferença é sua.", reply: "Fico mudo.", back: "Mudo você também me distrai."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu arredondo para baixo. Só desta vez, todas as vezes.", reply: "Vou contar as vezes.", back: "Não conta. Conta estraga a gentileza."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Olha, mas olha de longe.", reply: "Daqui está bom?", back: "Mais um passo. Aí."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está suando parado. Compra água e não encosta no pano.", reply: "Uma água, então. E fico longe.", back: "A água é barata. O pano, não."}
+  - {when: {flag: esteve_fora}, text: "Andou longe. Trouxe alguma coisa para vender, ou só o cansaço?", reply: "Só o cansaço. Quanto você dá?", back: "Nada. Já tenho estoque."}
+  - {when: {flag: sal_subiu}, text: "Agora me cumprimentam perguntando o preço do sal. Antes era bom dia.", reply: "Bom dia.", back: "...Bom dia. Olha só. Doeu nada."}
+  - {when: {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, text: "Carroceiro agora chega reclamando de taxa antes do bom dia. Eu reclamo do preço, e empatamos.", reply: "E quem ganhou a reclamação?", back: "A taxa."}

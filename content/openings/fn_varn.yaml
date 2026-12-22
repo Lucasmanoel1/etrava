@@ -2,58 +2,58 @@
 # Ronda entre o Fundo e o Meio das oito às oito; dorme perto da escada do Fundo.
 npc: fn_varn
 act1:
-  - "Ronda feita, três vezes no Fundo. Os pés fizeram quatro, por conta própria."
-  - "Farda passada, botão no lugar. O resto de mim está em ordem também, aproximadamente."
-  - "Contei os lampiões da subida. Onze acesos e dois de opinião."
-  - "Um cachorro me segue da escada até o Meio. Não é da guarda, mas faz a ronda melhor que alguns."
-  - "Dormi de pé encostado no poste. Não conte; também não aconteceu."
-  - "A bota esquerda bebe água da poça. A direita, por enquanto, recusa."
-  - "Mandaram tirar o caixote da esquina. Tirei. Amanhã ele volta e eu tiro de novo, que é assim que a gente se conhece."
-  - "O apito das seis é o meu despertador. O das dez é o meu travesseiro, quando deixam."
-  - "Estou de serviço. Se for queixa, diga devagar, que eu escrevo devagar."
-  - "Um menino me perguntou se eu prendo gente. Respondi que prendo o chapéu, quando venta."
-  - "Comi de pé, no mercado, olhando o mercado. É o almoço da farda."
-  - "Já ganhei maçã, pão e uma praga, tudo na mesma manhã. O pão era o melhor."
-  - "A escada do Fundo tem sessenta e três degraus. Conto subindo e descendo, para dar o mesmo número."
-  - "Ando com o apito na boca o dia inteiro e nunca usei. É só para lembrar que tenho."
-  - "Hoje ninguém brigou no meu trecho. Fiquei preocupado até a hora do almoço."
-  - "Tem uma senhora no Meio que me dá bom-dia e depois reza. Não sei por qual das duas coisas."
-  - "O cinturão aperta mais depois do almoço. Conta a meu favor, é sinal de almoço."
-  - "Lavei a farda e ela voltou mais escura. A água do Fundo tem ideias próprias."
-  - "Multei uma carroça mal parada. O cavalo assinou com o casco."
-  - "Sem novidade no Fundo. Escrevo isso todo dia, e todo dia é verdade de um jeito diferente."
-  - "Quem anda de cabeça baixa no Fundo não está escondendo nada. É o teto da escada que é baixo."
+  - {text: "Ronda feita, três vezes no Fundo. Os pés fizeram quatro, por conta própria.", reply: "Cobra a quarta da Companhia.", back: "Pé não faz requerimento."}
+  - {text: "Farda passada, botão no lugar. O resto de mim está em ordem também, aproximadamente.", reply: "O chapéu está um pouco torto.", back: "É aproximadamente, então."}
+  - {text: "Contei os lampiões da subida. Onze acesos e dois de opinião.", reply: "Eu ouvi a opinião de um. Apagou."}
+  - {text: "Um cachorro me segue da escada até o Meio. Não é da guarda, mas faz a ronda melhor que alguns.", reply: "Ele tem farda?", back: "Tem pulga. Dá no mesmo."}
+  - {text: "Dormi de pé encostado no poste. Não conte; também não aconteceu.", reply: "Não vi. Também não aconteceu."}
+  - {text: "A bota esquerda bebe água da poça. A direita, por enquanto, recusa.", reply: "Troca de lado e elas empatam."}
+  - {text: "Mandaram tirar o caixote da esquina. Tirei. Amanhã ele volta e eu tiro de novo, que é assim que a gente se conhece.", reply: "Vou dar bom-dia ao caixote."}
+  - {text: "O apito das seis é o meu despertador. O das dez é o meu travesseiro, quando deixam.", reply: "Hoje deixaram?", back: "Deixaram. O vizinho, não."}
+  - {text: "Estou de serviço. Se for queixa, diga devagar, que eu escrevo devagar.", reply: "Não é queixa. É só boa tarde.", back: "Então nem escrevo."}
+  - {text: "Um menino me perguntou se eu prendo gente. Respondi que prendo o chapéu, quando venta.", reply: "O senhor já prendeu coisa pior."}
+  - {text: "Comi de pé, no mercado, olhando o mercado. É o almoço da farda.", reply: "E o mercado olha de volta?", back: "Olha para o prato."}
+  - {text: "Já ganhei maçã, pão e uma praga, tudo na mesma manhã. O pão era o melhor.", reply: "E a praga, pegou?", back: "Ainda estou esperando."}
+  - {text: "A escada do Fundo tem sessenta e três degraus. Conto subindo e descendo, para dar o mesmo número.", reply: "Sessenta e quatro. O último é solto.", back: "Esse eu não conto. Não ajuda."}
+  - {text: "Ando com o apito na boca o dia inteiro e nunca usei. É só para lembrar que tenho.", reply: "Fica com gosto de quê?", back: "De gaveta."}
+  - {text: "Hoje ninguém brigou no meu trecho. Fiquei preocupado até a hora do almoço.", reply: "E depois do almoço?", back: "Depois do almoço eu não penso."}
+  - {text: "Tem uma senhora no Meio que me dá bom-dia e depois reza. Não sei por qual das duas coisas.", reply: "Eu diria amém por via das dúvidas."}
+  - {text: "O cinturão aperta mais depois do almoço. Conta a meu favor, é sinal de almoço.", reply: "É o cinturão que devia comer menos."}
+  - {text: "Lavei a farda e ela voltou mais escura. A água do Fundo tem ideias próprias.", reply: "Azul de fábrica, agora."}
+  - {text: "Multei uma carroça mal parada. O cavalo assinou com o casco.", reply: "E pagou?", back: "Em esterco. Lavrei recibo."}
+  - {text: "Sem novidade no Fundo. Escrevo isso todo dia, e todo dia é verdade de um jeito diferente.", reply: "Hoje a verdade é qual?", back: "Que o meu pé dói."}
+  - {text: "Quem anda de cabeça baixa no Fundo não está escondendo nada. É o teto da escada que é baixo.", reply: "Vou levantar a cabeça na rua, então.", back: "Lá pode. Por enquanto."}
 act2:
-  - "A ronda ganhou meia volta e a farda é a mesma. Os botões contam os dias por mim."
-  - "O cachorro que me seguia achou outro dono. Esse anda mais devagar que eu, e o cachorro preferiu."
-  - "A farda nova saiu descontada da paga. A velha ainda servia, mas o desconto não perguntou."
-  - "Prendi o chapéu com barbante, por causa do vento. O barbante agora também é da guarda."
-  - "Hoje a maçã veio pela metade. Tudo no Fundo anda pela metade, até o agrado."
-  - "Os pés incham na última ronda. Tiro a bota de noite e ela fica com a forma do dia."
-  - "Me deram uma lanterna. O óleo eu compro, que lanterna não vem com noite inclusa."
-  - "Bebi água do chafariz do Meio. Ela sabe a ferro, e eu também, depois de tantos anos."
-  - "Tem mais gente dormindo nas escadas do Fundo. Passo devagar, para não ter de ver."
-  - "O caixote da esquina sumiu de vez. Sinto falta, e é a primeira vez que digo isso de um caixote."
-  - "Escrevo o relatório à luz da lanterna dos outros. Rende mais."
-  - "Pararam de me dar bom-dia no mercado. Agora é só dia."
-  - "Pedi botas novas por escrito. A resposta veio por escrito também: aguarde."
-  - "Ninguém brigou hoje, de novo. Acho que todo mundo está cansado demais, eu incluso."
-  - "Me ofereceram uma cadeira na porta da caldeiraria. Não sento em serviço; sentei só um pouco."
-  - "O apito enferrujou. Quando preciso, assobio com a boca mesmo."
-  - "Vi um rato carregando um pão inteiro no Fundo. Não autuei, ele estava trabalhando."
-  - "A farda nova pinica no pescoço. Daqui a um ano ela vira a velha e para de pinicar."
-  - "Cochilei dez minutos no banco do Meio e acordei com uma ficha no colo. Ainda não sei se foi esmola ou suborno."
-  - "Fiz a ronda inteira sem pisar em poça. Choveu menos, ou eu aprendi."
-  - "As crianças do Fundo me imitam andando. Fazem os joelhos melhor que eu."
+  - {text: "A ronda ganhou meia volta e a farda é a mesma. Os botões contam os dias por mim.", reply: "Quantos faltam?", back: "Dois. Dias e botões."}
+  - {text: "O cachorro que me seguia achou outro dono. Esse anda mais devagar que eu, e o cachorro preferiu.", reply: "Outro cachorro vai pedir a vaga."}
+  - {text: "A farda nova saiu descontada da paga. A velha ainda servia, mas o desconto não perguntou.", reply: "O desconto nunca bate na porta."}
+  - {text: "Prendi o chapéu com barbante, por causa do vento. O barbante agora também é da guarda.", reply: "Tem número de série?", back: "Tem nó."}
+  - {text: "Hoje a maçã veio pela metade. Tudo no Fundo anda pela metade, até o agrado.", reply: "É a maçã inteira de quem deu."}
+  - {text: "Os pés incham na última ronda. Tiro a bota de noite e ela fica com a forma do dia.", reply: "Põe os pés no canal.", back: "O canal não merece."}
+  - {text: "Me deram uma lanterna. O óleo eu compro, que lanterna não vem com noite inclusa.", reply: "Podiam ter mandado de dia."}
+  - {text: "Bebi água do chafariz do Meio. Ela sabe a ferro, e eu também, depois de tantos anos.", reply: "Ferro faz bem, dizem.", back: "Dizem os que vendem."}
+  - {text: "Tem mais gente dormindo nas escadas do Fundo. Passo devagar, para não ter de ver.", reply: "Obrigado por passar devagar.", back: "Não vi nada. Já disse."}
+  - {text: "O caixote da esquina sumiu de vez. Sinto falta, e é a primeira vez que digo isso de um caixote.", reply: "Eu arranjo outro. Só dizer onde.", back: "Na esquina. Amanhã eu tiro."}
+  - {text: "Escrevo o relatório à luz da lanterna dos outros. Rende mais.", reply: "E gasta o olho do vizinho."}
+  - {text: "Pararam de me dar bom-dia no mercado. Agora é só dia.", reply: "Bom dia. Com o bom.", back: "Bom dia. Anotei esse."}
+  - {text: "Pedi botas novas por escrito. A resposta veio por escrito também: aguarde.", reply: "Aguarde sentado, pelo menos.", back: "Descalço, também."}
+  - {text: "Ninguém brigou hoje, de novo. Acho que todo mundo está cansado demais, eu incluso.", reply: "É a paz mais barata que tem."}
+  - {text: "Me ofereceram uma cadeira na porta da caldeiraria. Não sento em serviço; sentei só um pouco.", reply: "Pouco não conta como sentar."}
+  - {text: "O apito enferrujou. Quando preciso, assobio com a boca mesmo.", reply: "E alguém obedece?", back: "O cachorro obedecia."}
+  - {text: "Vi um rato carregando um pão inteiro no Fundo. Não autuei, ele estava trabalhando.", reply: "Esse sobe de cargo antes de nós."}
+  - {text: "A farda nova pinica no pescoço. Daqui a um ano ela vira a velha e para de pinicar.", reply: "A gola também está em serviço."}
+  - {text: "Cochilei dez minutos no banco do Meio e acordei com uma ficha no colo. Ainda não sei se foi esmola ou suborno.", reply: "Se foi esmola, pague uma cerveja.", back: "E se foi suborno?"}
+  - {text: "Fiz a ronda inteira sem pisar em poça. Choveu menos, ou eu aprendi.", reply: "Foi a bota que aprendeu."}
+  - {text: "As crianças do Fundo me imitam andando. Fazem os joelhos melhor que eu.", reply: "Mostra como elas fazem.", back: "Em serviço, não."}
 any:
-  - {when: {weather: fumaca}, text: "Na fumaça eu faço a ronda pelo som dos passos. Os meus eu reconheço; os outros eu escuto."}
-  - {when: {weather: chuva_fina}, text: "Chuva fina não lava, só espalha. A farda fica com cara de mapa."}
-  - {when: {time: {hourFrom: 8, hourTo: 9}}, text: "Primeira ronda do dia. Ainda estou acordando a perna direita."}
-  - {when: {time: {hourFrom: 18.5, hourTo: 20}}, text: "Última volta antes da escada. Diga logo, que eu já ando falando dormindo."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não me dá trabalho. Para a farda, isso é quase amizade."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Mantenha a distância de uma farda. É do regulamento, e hoje é do meu gosto também."}
-  - {when: {flag: operario_de_fornal}, text: "Vejo você descer para o turno todo dia. Pelo menos um de nós sabe aonde vai."}
-  - {when: {flag: aprendiz_de_avel}, text: "Veio de fora, dá para ver pelo sapato. Aqui sapato de fora dura uma semana."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Eu conto degrau. Não ajuda, mas passa."}
-  - {when: {arc: {id: m25_ponte, stage: reaberta_a_pe}}, text: "A ponte segue a pé, um de cada vez. Quem tenta passar com saco volta com o saco."}
-  - {when: {arc: {id: m_banda, stage: toca_na_quarta}}, text: "Ainda sinto o tambor na sola da bota. Isso não está em regulamento nenhum."}
+  - {when: {weather: fumaca}, text: "Na fumaça eu faço a ronda pelo som dos passos. Os meus eu reconheço; os outros eu escuto.", reply: "E o meu, já conhece?", back: "Arrasta o esquerdo. Um pouco."}
+  - {when: {weather: chuva_fina}, text: "Chuva fina não lava, só espalha. A farda fica com cara de mapa.", reply: "Mapa de onde?", back: "De onde eu já pisei."}
+  - {when: {time: {hourFrom: 8, hourTo: 9}}, text: "Primeira ronda do dia. Ainda estou acordando a perna direita.", reply: "Bom dia para a esquerda."}
+  - {when: {time: {hourFrom: 18.5, hourTo: 20}}, text: "Última volta antes da escada. Diga logo, que eu já ando falando dormindo.", reply: "Boa noite. Era só isso."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você não me dá trabalho. Para a farda, isso é quase amizade.", reply: "Vou tentar chegar na outra metade."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Mantenha a distância de uma farda. É do regulamento, e hoje é do meu gosto também.", reply: "Distância mantida. Boa ronda."}
+  - {when: {flag: operario_de_fornal}, text: "Vejo você descer para o turno todo dia. Pelo menos um de nós sabe aonde vai.", reply: "E é o senhor ou sou eu?", back: "Era para ser você."}
+  - {when: {flag: aprendiz_de_avel}, text: "Veio de fora, dá para ver pelo sapato. Aqui sapato de fora dura uma semana.", reply: "Então ainda tenho três dias."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Eu conto degrau. Não ajuda, mas passa.", reply: "Conto com o senhor amanhã. Do último para o primeiro."}
+  - {when: {arc: {id: m25_ponte, stage: reaberta_a_pe}}, text: "A ponte segue a pé, um de cada vez. Quem tenta passar com saco volta com o saco.", reply: "E quem volta sem o saco?", back: "Volta mais leve. É do regulamento."}
+  - {when: {arc: {id: m_banda, stage: toca_na_quarta}}, text: "Ainda sinto o tambor na sola da bota. Isso não está em regulamento nenhum.", reply: "O pé batia bem, por sinal.", back: "Isso também não está."}

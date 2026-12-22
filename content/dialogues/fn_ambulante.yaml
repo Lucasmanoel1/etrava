@@ -9,6 +9,7 @@ nodes:
   rua:
     text: "Fita, agulha, botão, sal grosso! O que o senhor não achar, eu trago amanhã."
     choices:
+      - {text: "Deixa ver o cesto.", alts: ["O que tem no cesto?", "Está quente ainda, esse pão?"], effects: [{startTrade: cesto_nena}]}
       - text: "Quem compra escória das carroças?"
         when: {arc: {id: m10_escoria, stage: [comprando, segue_comprando]}}
         goto: escoria
@@ -31,6 +32,7 @@ nodes:
         when: {arc: {id: m_banda, stage: ensaios}}
         goto: banda
       - text: "Chegou notícia de fora?"
+        alts: ["O que contam os de fora?", "E de fora, alguma novidade?"]
         when: {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}
         goto: moinho_de_fora
       - {text: "Só passando."}

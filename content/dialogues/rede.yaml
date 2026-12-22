@@ -8,6 +8,7 @@ nodes:
   balcao:
     text: "Bom dia custa nada, e eu ainda assim desconto. Os Saran nunca deram nada de graça e nunca roubaram de ninguém."
     choices:
+      - {text: "Quero ver o que tem no balcão.", alts: ["Mostra o sal, então.", "O que tem para vender?"], effects: [{startTrade: entreposto}]}
       - text: "Está sem sal no balcão."
         when: {flag: entreposto_sem_sal}
         goto: sem_sal
@@ -15,8 +16,10 @@ nodes:
         when: {all: [{not: {flag: denunciou_tisa}}, {arc: {id: b3_sal, stage: sem_sal}}]}
         goto: denuncia
       - text: "A estrada anda cara?"
+        alts: ["E a estrada, pesa no preço?", "Está custando caro trazer?"]
         goto: estrada
       - text: "Quanto custa o sal por aqui?"
+        alts: ["A quanto está o sal?", "E o sal, subiu?"]
         goto: preco
       - {text: "Só olhando."}
   sem_sal:

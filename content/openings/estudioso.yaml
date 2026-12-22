@@ -3,19 +3,19 @@
 npc: estudioso
 passing: true
 act1:
-  - "Esqueci de comer de novo. O moleiro trouxe pão, e eu anotei que ele trouxe."
-  - "Meu caderno pegou orvalho. As notas de ontem ficaram mais tristes."
-  - "Dormi perto da lareira do moinho. Acordei cheio de farinha, como pão mal assado."
-  - "Contei as folhas novas três vezes e cheguei a três números. Vou ficar com o do meio."
-  - "Tem uma lagarta subindo pela cerca desde ontem. Estou torcendo por ela, mas com método."
-  - "Desculpe, eu estava desenhando a sua sombra. Saiu melhor que a da cerca."
-  - "Trouxe seis livros e leio um só. Os outros vieram para pesar."
-  - "O pó do moinho entra na pena. Escrevo tudo meio branco."
-  - "Fiquei de cócoras a manhã inteira. Os joelhos apresentaram queixa formal."
-  - "A menina do moinho me corrigiu o nome de um passarinho. Ela tinha razão, e eu tinha o livro."
+  - {text: "Esqueci de comer de novo. O moleiro trouxe pão, e eu anotei que ele trouxe.", reply: "Anotou se comeu?", back: "...Falta essa coluna."}
+  - {text: "Meu caderno pegou orvalho. As notas de ontem ficaram mais tristes.", reply: "Põe no sol, que elas se alegram."}
+  - {text: "Dormi perto da lareira do moinho. Acordei cheio de farinha, como pão mal assado.", reply: "Mais um pouco e crescia.", back: "Fermentei. Tive uma ideia às quatro da manhã."}
+  - {text: "Contei as folhas novas três vezes e cheguei a três números. Vou ficar com o do meio.", reply: "E se ele estiver certo por acaso?", back: "É o caso mais comum. Não publico."}
+  - {text: "Tem uma lagarta subindo pela cerca desde ontem. Estou torcendo por ela, mas com método.", reply: "E quanto ela já andou?", back: "Dois palmos e um arrependimento."}
+  - {text: "Desculpe, eu estava desenhando a sua sombra. Saiu melhor que a da cerca.", reply: "E eu apareço?", back: "Só o chapéu que o senhor não usa."}
+  - {text: "Trouxe seis livros e leio um só. Os outros vieram para pesar.", reply: "E pesam bem?", back: "Muito bem. Um deles eu nem gosto."}
+  - {text: "O pó do moinho entra na pena. Escrevo tudo meio branco.", reply: "Fica com cara de carta antiga."}
+  - {text: "Fiquei de cócoras a manhã inteira. Os joelhos apresentaram queixa formal.", reply: "E foi deferida?", back: "Estou de pé, por enquanto."}
+  - {text: "A menina do moinho me corrigiu o nome de um passarinho. Ela tinha razão, e eu tinha o livro.", reply: "E o que o senhor fez com o livro?", back: "Corrigi. A lápis. Com vergonha."}
 any:
-  - {when: {weather: chuva}, text: "Com chuva eu não enxergo nada lá fora. Releio o que escrevi, que é pior."}
-  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo, o orvalho faz a cerca brilhar. Não serve para nada, mas eu anotei."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você pergunta pouco e olha bastante. Já pensou em estudar?"}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale baixo, por favor. Estou contando."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Eu culpo a lareira, que estala a noite toda."}
+  - {when: {weather: chuva}, text: "Com chuva eu não enxergo nada lá fora. Releio o que escrevi, que é pior.", reply: "Lê para mim um pedaço.", back: "\"Terça. Verde.\" ...Era importante."}
+  - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo, o orvalho faz a cerca brilhar. Não serve para nada, mas eu anotei.", reply: "Serve para começar bem o dia."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você pergunta pouco e olha bastante. Já pensou em estudar?", reply: "Pago com o quê?", back: "Com sapato. É o que mais se gasta."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale baixo, por favor. Estou contando.", reply: "Fico aqui parado.", back: "Quarenta e... Obrigado. Quarenta e alguma."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Também não dorme? Eu culpo a lareira, que estala a noite toda.", reply: "E ela estala de quantas em quantas?", back: "Doze minutos! Mais ou menos. Menos."}

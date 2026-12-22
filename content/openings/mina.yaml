@@ -2,60 +2,60 @@
 # O nó `turno_errado` (B2 pressao) ficou com keep: as escolhas dependem do "errei duas vezes".
 npc: mina
 act1:
-  - "Sua mão está limpa demais para essa hora."
-  - "Carvão molhado hoje. O fogo reclama e eu ouço."
-  - "Queimei o dedo de manhã. Foi o dedo que pediu."
-  - "Fala. Eu ouço com a mão ocupada."
-  - "Comi pão com cinza. Aqui a cinza é tempero."
-  - "O fole chiou a manhã toda. Ou era o meu peito."
-  - "Hoje o turno durou dois dias. Pelo menos nas costas."
-  - "Perdi uma luva. Fico com a outra, para lembrar."
-  - "O ferro de hoje está bom. Não é sempre."
-  - "Tem uma brasa no canto que não apaga. Deixo, ela é teimosa igual a mim."
-  - "Dormi cedo e acordei cansada. O corpo cobra adiantado."
-  - "Você segura a alça do saco do jeito errado. Vai doer amanhã."
-  - "A água do balde ferveu sozinha perto do forno. Bebi assim mesmo."
-  - "Hoje ninguém me pediu nada. Dia bom."
-  - "O Nonô me perguntou quantos anos tem o fogo. Eu disse que mais que ele."
-  - "Mora uma barata atrás do fole. Tem mais turno que eu."
-  - "Lavei o rosto e a água ficou preta. Agora sim, estou limpa."
-  - "Minha bota tem um furo onde a brasa caiu. Ela deixou recado."
-  - "O ombro dói do lado que eu puxo. O outro tem inveja."
-  - "A Dalva chegou atrasada de novo. Eu não conto, mas eu vejo."
-  - "Mão firme e boca fechada. É assim que se aprende aqui."
-  - "A sopa do Cadinho hoje tinha mais sal que caldo. Bebi água a tarde inteira."
+  - {text: "Sua mão está limpa demais para essa hora.", reply: "Ainda dá tempo de sujar.", back: "Dá. O balde está ali."}
+  - {text: "Carvão molhado hoje. O fogo reclama e eu ouço.", reply: "E o que ele diz?", back: "Que está com frio. Imagina."}
+  - {text: "Queimei o dedo de manhã. Foi o dedo que pediu.", reply: "Que o resto não peça."}
+  - {text: "Fala. Eu ouço com a mão ocupada.", reply: "Só vim ver o fogo.", back: "Olha. Ele deixa."}
+  - {text: "Comi pão com cinza. Aqui a cinza é tempero.", reply: "E é bom?", back: "É de graça."}
+  - {text: "O fole chiou a manhã toda. Ou era o meu peito.", reply: "Era o fole. Espero.", back: "Hm. Eu também."}
+  - {text: "Hoje o turno durou dois dias. Pelo menos nas costas.", reply: "Põe as costas de folga amanhã."}
+  - {text: "Perdi uma luva. Fico com a outra, para lembrar.", reply: "Se eu achar, trago.", back: "Só traz se for a esquerda."}
+  - {text: "O ferro de hoje está bom. Não é sempre.", reply: "Aproveita ele, então.", back: "Já estou."}
+  - {text: "Tem uma brasa no canto que não apaga. Deixo, ela é teimosa igual a mim.", reply: "Ela tem de quem puxar.", back: "Ou eu puxei a ela."}
+  - {text: "Dormi cedo e acordei cansada. O corpo cobra adiantado.", reply: "E devolve o troco?", back: "Nunca."}
+  - {text: "Você segura a alça do saco do jeito errado. Vai doer amanhã.", reply: "Assim?", back: "Mais para dentro. Isso. Agora só dói um pouco."}
+  - {text: "A água do balde ferveu sozinha perto do forno. Bebi assim mesmo.", reply: "E tinha gosto?", back: "De pressa."}
+  - {text: "Hoje ninguém me pediu nada. Dia bom.", reply: "Não vim pedir.", back: "Eu sei. Por isso te contei."}
+  - {text: "O Nonô me perguntou quantos anos tem o fogo. Eu disse que mais que ele.", reply: "Ele aceitou?", back: "Perguntou quantos a mais. Fiquei sem número."}
+  - {text: "Mora uma barata atrás do fole. Tem mais turno que eu.", reply: "Paga melhor a ela."}
+  - {text: "Lavei o rosto e a água ficou preta. Agora sim, estou limpa.", reply: "Limpa por dentro.", back: "O dedo diz que não."}
+  - {text: "Minha bota tem um furo onde a brasa caiu. Ela deixou recado.", reply: "E o que dizia?", back: "\"Olha para baixo.\""}
+  - {text: "O ombro dói do lado que eu puxo. O outro tem inveja.", reply: "Troca, para ela não sofrer de inveja."}
+  - {text: "A Dalva chegou atrasada de novo. Eu não conto, mas eu vejo.", reply: "E ela sabe que você vê?", back: "Sabe. Chega olhando para mim."}
+  - {text: "Mão firme e boca fechada. É assim que se aprende aqui.", reply: "Aprendi a metade.", back: "Qual?"}
+  - {text: "A sopa do Cadinho hoje tinha mais sal que caldo. Bebi água a tarde inteira.", reply: "O sal estava com pressa também."}
 act2:
-  - "Tem gente nova no pátio todo dia. Nenhuma sabe segurar uma pinça."
-  - "Pagaram o turno em carvão de novo. Carvão eu já tenho, até no nariz."
-  - "Pouco sal na sopa. A gente sua do mesmo jeito."
-  - "Um rapaz da estrada pediu serviço. Mostrei o fogo, ele mostrou as costas."
-  - "O fole ganhou remendo novo. Assobia agora."
-  - "Tem barulho de carroça a noite inteira. Aprendi a dormir no meio."
-  - "Sua mão mudou. Mais calo, menos conversa."
-  - "O ferro chega pior e custa mais. O fogo não liga para preço."
-  - "Troquei um prego bom por uma faca de carroceiro. Ele saiu perdendo e sabia."
-  - "Meu braço esquerdo está ficando mais forte que o direito. Vou ter que trocar de lado."
-  - "Fiz um gancho para a panela da Ilda. Ela pagou com pão, que paga melhor que o turno."
-  - "Ventou fuligem a noite toda. Acordei de bigode."
-  - "Quanto mais gente na cidade, menos lugar perto do fogo. Eu tenho o meu."
-  - "O Caolho dormiu no meu pé hoje. Não reclamei, ele é quente."
-  - "Contei as moedas do mês e deu para pouco. Deu para a bota."
-  - "Tem cheiro de cebola na rua desde cedo. Alguém ganhou uma."
-  - "Tirei uma farpa de ferro do dedo com o dente. Saiu inteira."
-  - "A rua está cheia de criança que eu não conheço. Todas olham o fogo igual."
-  - "Pão mais duro esta semana. O dente está aguentando."
-  - "Manhã inteira de turno, tarde inteira de sono. Troco a tarde por qualquer coisa."
-  - "Quem vem da estrada chega com a mão mole. Em uma semana endurece ou vai embora."
+  - {text: "Tem gente nova no pátio todo dia. Nenhuma sabe segurar uma pinça.", reply: "Ensina uma.", back: "Ensinei. Ela queimou a pinça. Não sei como."}
+  - {text: "Pagaram o turno em carvão de novo. Carvão eu já tenho, até no nariz.", reply: "Paga a sopa com ele.", back: "A Ilda aceita. Faz cara, mas aceita."}
+  - {text: "Pouco sal na sopa. A gente sua do mesmo jeito.", reply: "E quem repõe?", back: "A água. Água ainda tem."}
+  - {text: "Um rapaz da estrada pediu serviço. Mostrei o fogo, ele mostrou as costas.", reply: "E o que as costas diziam?", back: "\"Até logo.\""}
+  - {text: "O fole ganhou remendo novo. Assobia agora.", reply: "É uma música?", back: "Duas notas. Ele se esforça."}
+  - {text: "Tem barulho de carroça a noite inteira. Aprendi a dormir no meio.", reply: "E se parar?", back: "Aí eu acordo."}
+  - {text: "Sua mão mudou. Mais calo, menos conversa.", reply: "Notou.", back: "Eu noto mão."}
+  - {text: "O ferro chega pior e custa mais. O fogo não liga para preço.", reply: "Ele come o que vem.", back: "Eu também. Por isso a gente se entende."}
+  - {text: "Troquei um prego bom por uma faca de carroceiro. Ele saiu perdendo e sabia.", reply: "E a faca é boa?", back: "Corta. O prego só furava."}
+  - {text: "Meu braço esquerdo está ficando mais forte que o direito. Vou ter que trocar de lado.", reply: "Vai ficar torta para os dois lados.", back: "Reta, então."}
+  - {text: "Fiz um gancho para a panela da Ilda. Ela pagou com pão, que paga melhor que o turno.", reply: "E ela gostou?", back: "Pendurou a panela sem olhar. É gostar."}
+  - {text: "Ventou fuligem a noite toda. Acordei de bigode.", reply: "Ficou respeitável.", back: "Lavei. Pena."}
+  - {text: "Quanto mais gente na cidade, menos lugar perto do fogo. Eu tenho o meu.", reply: "Tem lugar para mais meio?", back: "Meio tem. Senta de lado."}
+  - {text: "O Caolho dormiu no meu pé hoje. Não reclamei, ele é quente.", reply: "Ele também não reclama.", back: "Não. Ele escolhe bem."}
+  - {text: "Contei as moedas do mês e deu para pouco. Deu para a bota.", reply: "Bota anda. Moeda não."}
+  - {text: "Tem cheiro de cebola na rua desde cedo. Alguém ganhou uma.", reply: "E dividiu?", back: "O cheiro, sim."}
+  - {text: "Tirei uma farpa de ferro do dedo com o dente. Saiu inteira.", reply: "Doeu?", back: "Menos que o prego seguinte."}
+  - {text: "A rua está cheia de criança que eu não conheço. Todas olham o fogo igual.", reply: "E como elas olham?", back: "Como eu olhava. De boca aberta."}
+  - {text: "Pão mais duro esta semana. O dente está aguentando.", reply: "Molha no caldo.", back: "Que caldo?"}
+  - {text: "Manhã inteira de turno, tarde inteira de sono. Troco a tarde por qualquer coisa.", reply: "Troca por conversa.", back: "Curta?"}
+  - {text: "Quem vem da estrada chega com a mão mole. Em uma semana endurece ou vai embora.", reply: "E a minha?", back: "Endureceu. Sua sorte."}
 any:
-  - {when: {weather: chuva}, text: "Chuva no telhado do forno vira vapor. A gente trabalha dentro de uma nuvem."}
-  - {when: {weather: sol}, text: "Sol lá fora e fogo aqui. Fico com o fogo, que nele eu mando."}
-  - {when: {weather: nublado}, text: "Céu fechado. O forno fica mais claro que o dia."}
-  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim, quem não é do turno está perdido ou com fome."}
-  - {when: {time: {hourFrom: 13, hourTo: 21}}, text: "Agora eu não trabalho. Fala de outra coisa que não seja ferro."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo chegar mais perto do fogo."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala da porta. Daí está bom."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Os olhos ardem. Não é a brasa."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está mais quente que o ferro da tarde. Vai deitar."}
-  - {when: {flag: esteve_fora}, text: "Voltou. Mão mais seca. Estrada faz isso."}
-  - {when: {flag: operario_de_fornal}, text: "Calo de Fornal. Esse eu reconheço."}
-  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "O cão do Nonô anda feliz demais. Cão feliz me deixa desconfiada."}
+  - {when: {weather: chuva}, text: "Chuva no telhado do forno vira vapor. A gente trabalha dentro de uma nuvem.", reply: "Pelo menos a nuvem é quente."}
+  - {when: {weather: sol}, text: "Sol lá fora e fogo aqui. Fico com o fogo, que nele eu mando.", reply: "E ele obedece?", back: "Quando eu peço direito."}
+  - {when: {weather: nublado}, text: "Céu fechado. O forno fica mais claro que o dia.", reply: "E você fica mais fácil de achar."}
+  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim, quem não é do turno está perdido ou com fome.", reply: "Estou um pouco dos dois.", back: "A Ilda é ali. O turno é aqui. Escolhe."}
+  - {when: {time: {hourFrom: 13, hourTo: 21}}, text: "Agora eu não trabalho. Fala de outra coisa que não seja ferro.", reply: "Então: gostei do gancho da Ilda.", back: "Isso é ferro. ...Gostou?"}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo chegar mais perto do fogo.", reply: "E é perto demais?", back: "Não. Aí ele te esquenta. Ali ele te come."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala da porta. Daí está bom.", reply: "Daqui, então. Boa tarde."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Os olhos ardem. Não é a brasa.", reply: "Eu fico calado um pouco.", back: "Fica. Não vai embora."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está mais quente que o ferro da tarde. Vai deitar.", reply: "Vou deitar. Desculpa.", back: "Não é culpa. É febre."}
+  - {when: {flag: esteve_fora}, text: "Voltou. Mão mais seca. Estrada faz isso.", reply: "Endurece de volta com o fogo.", back: "Uma semana. Aposto."}
+  - {when: {flag: operario_de_fornal}, text: "Calo de Fornal. Esse eu reconheço.", reply: "Você olha a mão antes da cara.", back: "A mão não mente para mim."}
+  - {when: {arc: {id: j5_caolho, stage: festa}}, text: "O cão do Nonô anda feliz demais. Cão feliz me deixa desconfiada.", reply: "Ele achou alguém de quem gosta.", back: "É. ...É isso que me preocupa."}

@@ -11,7 +11,7 @@ nodes:
   antes:
     text: "Portão limpo, vara no lugar, nome anotado. Dá gosto quando as coisas fazem sentido."
     choices:
-      - {text: "Quem é você?", goto: quem}
+      - {text: "Quem é você?", alts: ["E você, quem é?", "Como te chamo?"], goto: quem}
       - {text: "Até mais."}
   quem:
     text: "Vicente. Estou no portão. Quem está no portão, vê o mundo passar e anota."

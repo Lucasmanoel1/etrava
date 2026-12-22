@@ -17,7 +17,7 @@ nodes:
         channels: [npc, ambiente, dialogue]
         effects: [{setFlag: ciro_sabe_dado}, {opinion: {npc: lauro, add: -25}}, {opinion: {npc: npc, add: 8}}]
         goto: sabia
-      - {text: "Por que continua jogando com ele?", goto: honesto}
+      - {text: "Por que continua jogando com ele?", alts: ["E ainda senta com o Lauro?", "Por que não larga esse dado?"], goto: honesto}
       - {text: "Boa sorte."}
   sabia:
     text: "Eu sabia. Eu sempre soube. Por que ninguém me disse antes?"

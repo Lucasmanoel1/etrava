@@ -8,8 +8,8 @@ nodes:
   oi:
     text: "Se o senhor tem título de terra, apresente-o até o fim do prazo. Se não tem, apresente-se do mesmo modo."
     choices:
-      - {text: "Que prazo?", goto: prazo}
-      - {text: "Para que tanta medição?", goto: medir}
+      - {text: "Que prazo?", alts: ["E o prazo, vence quando?", "Quanto falta do prazo?"], goto: prazo}
+      - {text: "Para que tanta medição?", alts: ["O que se faz com tanta medida?", "Medir tudo isso para quê?"], goto: medir}
       - text: "Vocês fincaram estaca no cemitério."
         when: {knows: {who: player, fact: estacas_no_cemiterio}}
         goto: cemiterio
@@ -49,8 +49,8 @@ nodes:
     text: "O acampamento é provisório. O registro, não. Quem passa por aqui passa também pelo livro."
     effects: [{learn: {who: player, fact: acampamento_no_vau, certainty: witnessed}}]
     choices:
-      - {text: "O que o senhor registra no vau?", goto: registra_vau}
-      - {text: "A ferrovia vem por aqui?", goto: linha_vau}
+      - {text: "O que o senhor registra no vau?", alts: ["E o que se anota aqui?", "O que entra no livro do vau?"], goto: registra_vau}
+      - {text: "A ferrovia vem por aqui?", alts: ["É por aqui que passa o trilho?", "O trem cruza o vau?"], goto: linha_vau}
       - text: "A ponte é obra de Caldris?"
         when: {flag: j3_obra_no_vau}
         goto: ponte_vau

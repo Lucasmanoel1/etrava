@@ -2,56 +2,56 @@
 # reconhece os vivos pelo passo. As falas comuns não anunciam morte de ninguém.
 npc: firmino
 act1:
-  - "Te reconheci pelo passo. Você pisa um pouco mais forte com o pé esquerdo."
-  - "Terra boa de cavar hoje. Pena não ter freguês."
-  - "Os de lá dentro estão quietos. Sempre estão, mas hoje parece de propósito."
-  - "Aparei a grama de cima de todo mundo. Ninguém agradeceu, como sempre."
-  - "Pá nova. A velha eu enterrei, que ela merecia."
-  - "Sento aqui de tarde porque é sombra e ninguém me pede nada."
-  - "Choveu e a terra baixou em três covas. Eles se ajeitam."
-  - "O Anselmo diz que vai durar mais que eu. Já separei o lugar dele, por via das dúvidas."
-  - "Tenho uma cabra que pasta no cemitério. É a única que me ajuda."
-  - "Gente viva me cumprimenta olhando para o chão. Os vizinhos lá de dentro só olham para cima."
-  - "Hoje vi enterro de passarinho. Os outros passarinhos não me deixaram ajudar."
-  - "Comi pão com ovo cozido. Ovo cozido dura mais que muita gente."
-  - "As flores da cova da ponta murcharam. Ninguém vem mais. Eu rego, por educação."
-  - "Minhas costas doem igual terra seca: de cima para baixo."
-  - "Tenho mais conhecido lá dentro do que aqui fora. Os de lá dentro escutam melhor."
-  - "Não tenho pressa. Ninguém que eu atendo reclama da demora."
-  - "Um corvo me segue de cova em cova. Acho que ele quer aprender o serviço."
-  - "Caiei a cerca de branco. Não durou, a cal não tem paciência."
-  - "Tem gente que anda como quem deve. Você anda como quem ainda está decidindo."
-  - "Sabe quanta gente cabe num cemitério pequeno? Toda, com o tempo."
-  - "Tirei do caminho uma pedra que estava ali desde antes de mim. Já sinto falta dela."
+  - {text: "Te reconheci pelo passo. Você pisa um pouco mais forte com o pé esquerdo.", reply: "O esquerdo foi o que a estrada gostou mais."}
+  - {text: "Terra boa de cavar hoje. Pena não ter freguês.", reply: "Não olhe para mim.", back: "Não estava. Agora estou."}
+  - {text: "Os de lá dentro estão quietos. Sempre estão, mas hoje parece de propósito.", reply: "Melhor assim do que o contrário."}
+  - {text: "Aparei a grama de cima de todo mundo. Ninguém agradeceu, como sempre.", reply: "Está bonito. Pronto, agradeci por eles.", back: "Vou repassar."}
+  - {text: "Pá nova. A velha eu enterrei, que ela merecia.", reply: "E ela tem pedra com nome?", back: "Tem. \"Pá.\""}
+  - {text: "Sento aqui de tarde porque é sombra e ninguém me pede nada.", reply: "Então eu só sento.", back: "Isso pode."}
+  - {text: "Choveu e a terra baixou em três covas. Eles se ajeitam.", reply: "Pelo menos mudam de posição."}
+  - {text: "O Anselmo diz que vai durar mais que eu. Já separei o lugar dele, por via das dúvidas.", reply: "E ele sabe?", back: "Foi ele que escolheu a sombra."}
+  - {text: "Tenho uma cabra que pasta no cemitério. É a única que me ajuda.", reply: "Ela aceita companhia?", back: "Aceita couve."}
+  - {text: "Gente viva me cumprimenta olhando para o chão. Os vizinhos lá de dentro só olham para cima.", reply: "Eu olho para o senhor, então.", back: "Assusta um pouco. Continue."}
+  - {text: "Hoje vi enterro de passarinho. Os outros passarinhos não me deixaram ajudar.", reply: "Foi bonito?", back: "Foi rápido. Eles não fazem discurso."}
+  - {text: "Comi pão com ovo cozido. Ovo cozido dura mais que muita gente.", reply: "É a casca. A gente não tem."}
+  - {text: "As flores da cova da ponta murcharam. Ninguém vem mais. Eu rego, por educação.", reply: "Um dia eu trago uma flor.", back: "Traga duas. A do lado repara."}
+  - {text: "Minhas costas doem igual terra seca: de cima para baixo.", reply: "Deita um pouco na sombra.", back: "Aqui? Vão se animar."}
+  - {text: "Tenho mais conhecido lá dentro do que aqui fora. Os de lá dentro escutam melhor.", reply: "Eles nunca interrompem."}
+  - {text: "Não tenho pressa. Ninguém que eu atendo reclama da demora.", reply: "É um serviço sem pressa mesmo."}
+  - {text: "Um corvo me segue de cova em cova. Acho que ele quer aprender o serviço.", reply: "E leva jeito?", back: "Leva. Só não segura a pá."}
+  - {text: "Caiei a cerca de branco. Não durou, a cal não tem paciência.", reply: "Cerca de vivo também descasca."}
+  - {text: "Tem gente que anda como quem deve. Você anda como quem ainda está decidindo.", reply: "Ainda estou. Quando decidir, eu aviso.", back: "O pé avisa antes."}
+  - {text: "Sabe quanta gente cabe num cemitério pequeno? Toda, com o tempo.", reply: "Então não preciso de reserva."}
+  - {text: "Tirei do caminho uma pedra que estava ali desde antes de mim. Já sinto falta dela.", reply: "Põe de volta.", back: "Já pus. Não é a mesma."}
 act2:
-  - "Muita gente nova na estrada, toda com pressa. Um dia todo mundo chega aqui, e sem pressa nenhuma."
-  - "A terra está dura este ano. Até os de lá dentro devem estar estranhando."
-  - "Comprei um lampião novo. Lá dentro ninguém tem medo do escuro; eu tenho do tropeço."
-  - "O Anselmo passou aqui e disse uma coisa sem sentido. Anotei. Às vezes o sentido chega depois."
-  - "Pouca moeda e muita terra para cuidar. A terra não cobra, mas também não paga."
-  - "Um viajante me deu um chapéu, achou que eu precisava de sombra. Eu precisava era de conversa."
-  - "Meus joelhos agora fazem barulho de cascalho. Combina com o serviço."
-  - "A cabra do cemitério teve cria. Agora são duas que não me ajudam."
-  - "Reescrevi os nomes nas tábuas que o sol apagou. Minha letra piora, os nomes não."
-  - "Gente nova pergunta quem eu sou. Respondo pelo que faço, que nome eles esquecem."
-  - "O inverno vem com fome. Já afiei a pá, sem querer agourar."
-  - "Plantei margarida na beira das covas. Vingou melhor que muito jardim de vivo."
-  - "Pão está mais caro. Como devagar, para render."
-  - "Quando falta dinheiro, ninguém visita os mortos. Visitam quando sobra, ou quando falta tudo."
-  - "Cochilei encostado na cerca e acordei com formiga no bolso. Elas trabalham, eu não."
-  - "Remendei o portão. Agora ele range numa nota só, que é mais educado."
-  - "Contei os passos do portão até a última cova. Este ano deu dois a mais. Ando mais devagar."
-  - "Me pediram para guardar um lugar perto do portão. Avisei que ali venta. Disseram que não vão sentir."
-  - "Não é o morto que pesa, é a terra por cima. Aprendi com o tempo e com as costas."
-  - "Um gato dormiu em cima da cova da ponta. Deixei, que companhia ali faz falta."
-  - "Você anda diferente de quando te vi a primeira vez. Mais firme ou mais cansado; de longe é igual."
+  - {text: "Muita gente nova na estrada, toda com pressa. Um dia todo mundo chega aqui, e sem pressa nenhuma.", reply: "E o senhor acolhe todos?", back: "Nunca devolvi ninguém."}
+  - {text: "A terra está dura este ano. Até os de lá dentro devem estar estranhando.", reply: "Uma chuva resolve.", back: "Resolve por fora."}
+  - {text: "Comprei um lampião novo. Lá dentro ninguém tem medo do escuro; eu tenho do tropeço.", reply: "E tropeça em quê?", back: "Nos meus próprios baldes."}
+  - {text: "O Anselmo passou aqui e disse uma coisa sem sentido. Anotei. Às vezes o sentido chega depois.", reply: "Me mostra o que ele disse.", back: "\"O nabo sabe.\" Estou esperando."}
+  - {text: "Pouca moeda e muita terra para cuidar. A terra não cobra, mas também não paga.", reply: "A terra paga em margarida."}
+  - {text: "Um viajante me deu um chapéu, achou que eu precisava de sombra. Eu precisava era de conversa.", reply: "Então vamos conversar de chapéu.", back: "Já está ajudando."}
+  - {text: "Meus joelhos agora fazem barulho de cascalho. Combina com o serviço.", reply: "Toca alguma coisa com eles."}
+  - {text: "A cabra do cemitério teve cria. Agora são duas que não me ajudam.", reply: "E quem elas ajudam?", back: "Uma à outra."}
+  - {text: "Reescrevi os nomes nas tábuas que o sol apagou. Minha letra piora, os nomes não.", reply: "Quem lê agradece.", back: "Quem lê já é um favor."}
+  - {text: "Gente nova pergunta quem eu sou. Respondo pelo que faço, que nome eles esquecem.", reply: "E o meu nome, o senhor guarda?", back: "O passo. O nome eu escrevo só uma vez."}
+  - {text: "O inverno vem com fome. Já afiei a pá, sem querer agourar.", reply: "Deixa a pá descansar um pouco também."}
+  - {text: "Plantei margarida na beira das covas. Vingou melhor que muito jardim de vivo.", reply: "Tem com que se alimentar.", back: "Ia dizer isso. Não disse."}
+  - {text: "Pão está mais caro. Como devagar, para render.", reply: "Eu trago um pedaço na volta."}
+  - {text: "Quando falta dinheiro, ninguém visita os mortos. Visitam quando sobra, ou quando falta tudo.", reply: "Eu vim com nada sobrando.", back: "Então é da segunda turma."}
+  - {text: "Cochilei encostado na cerca e acordei com formiga no bolso. Elas trabalham, eu não.", reply: "Mas o portão ficou guardado."}
+  - {text: "Remendei o portão. Agora ele range numa nota só, que é mais educado.", reply: "Range em qual?", back: "Na de quem chega."}
+  - {text: "Contei os passos do portão até a última cova. Este ano deu dois a mais. Ando mais devagar.", reply: "O chão é que cresceu."}
+  - {text: "Me pediram para guardar um lugar perto do portão. Avisei que ali venta. Disseram que não vão sentir.", reply: "E está guardado?", back: "Está. Com vento e tudo."}
+  - {text: "Não é o morto que pesa, é a terra por cima. Aprendi com o tempo e com as costas.", reply: "Vou lembrar disso com as costas dos outros."}
+  - {text: "Um gato dormiu em cima da cova da ponta. Deixei, que companhia ali faz falta.", reply: "Bom gato.", back: "Já tem nome. Fica entre nós três."}
+  - {text: "Você anda diferente de quando te vi a primeira vez. Mais firme ou mais cansado; de longe é igual.", reply: "Põe os dois.", back: "Então é adulto."}
 any:
-  - {when: {weather: chuva}, text: "Chuva assim desce pelas covas sem pedir licença. Vou ter que ajeitar a terra de todo mundo."}
-  - {when: {weather: nublado}, text: "Dia cinzento. Os de lá dentro gostam; ninguém reclama do sol."}
-  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim a terra está mole. Cavo antes que ela endureça e mude de ideia."}
-  - {when: {time: {hourFrom: 17, hourTo: 20}}, text: "Fim de tarde eu sento e conto quem passa na estrada. Hoje foi pouca gente, e toda viva."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu reconheço até de costas. Isso não é elogio, é ofício."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa. Eu não tenho pressa, mas tenho cova para ajeitar."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa vermelha. Vai deitar, que esta semana eu não estou pegando freguês."}
-  - {when: {arc: {id: h2_divisa, stage: firmino_resolve}}, text: "Levei o livro para passear. Voltou com terra no canto e dois teimosos a menos."}
-  - {when: {flag: esteve_fora}, text: "Faz dias que eu não ouvia esse passo. Achei que você tinha mudado o jeito de andar."}
+  - {when: {weather: chuva}, text: "Chuva assim desce pelas covas sem pedir licença. Vou ter que ajeitar a terra de todo mundo.", reply: "Eu ajudo com um lado.", back: "O lado de cá. São mais leves."}
+  - {when: {weather: nublado}, text: "Dia cinzento. Os de lá dentro gostam; ninguém reclama do sol.", reply: "Vamos deixar eles aproveitarem."}
+  - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim a terra está mole. Cavo antes que ela endureça e mude de ideia.", reply: "Então não atraso o senhor."}
+  - {when: {time: {hourFrom: 17, hourTo: 20}}, text: "Fim de tarde eu sento e conto quem passa na estrada. Hoje foi pouca gente, e toda viva.", reply: "Eu conto como um?", back: "Dois. Hoje pisou forte."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu reconheço até de costas. Isso não é elogio, é ofício.", reply: "Vou aceitar como elogio.", back: "Não posso impedir."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Passa. Eu não tenho pressa, mas tenho cova para ajeitar.", reply: "Passo. Bom ajeito."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa vermelha. Vai deitar, que esta semana eu não estou pegando freguês.", reply: "Vou direto, sem passar por aqui.", back: "É o caminho mais curto e o melhor."}
+  - {when: {arc: {id: h2_divisa, stage: firmino_resolve}}, text: "Levei o livro para passear. Voltou com terra no canto e dois teimosos a menos.", reply: "Os dois assinaram?", back: "Um assinou. O outro cuspiu no lugar certo."}
+  - {when: {flag: esteve_fora}, text: "Faz dias que eu não ouvia esse passo. Achei que você tinha mudado o jeito de andar.", reply: "Fui longe. O passo voltou comigo."}

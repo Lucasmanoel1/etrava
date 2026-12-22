@@ -179,6 +179,7 @@ public final class LeituraDeRegras {
                 var j = db.jobs().get(x.id());
                 yield "o trabalho \"" + (j != null ? j.name() : x.id()) + "\" pode começar agora";
             }
+            case Condition.Selling x -> "\"" + x.id() + "\" está no ponto de venda";
             case Condition.Here x -> "o jogador está em " + area(x.area(), db);
             case Condition.Location x -> x.id() != null ? "o jogador está em " + lugar(x.id(), db)
                     : "o jogador está na comarca \"" + x.comarca() + "\"";

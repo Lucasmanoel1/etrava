@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 2, 30 dias
-hash: a302d893f095c7540b81f5be38addc096d35ac1faf9e1325aa13fa7ab1189be1
+hash: 901a057b2ecd449ab8f8d59bbcf817f2dac8285fd5072bb6a59d276e8ca2f903
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -593,23 +593,25 @@ cronica: d11 19:00 [jogador.area] Foi para oficina
 cronica: d11 19:00 [jogador.area] Foi para vila
 cronica: d11 19:00 [jogador.area] Foi para estrada
 cronica: d11 19:00 [jogador.area] Foi para vila
-cronica: d11 19:01 [jogador.area] Foi para oficina
-cronica: d11 19:01 [jogador.area] Foi para vila
-cronica: d11 19:01 [jogador.area] Foi para estrada
 cronica: d11 20:00 [arco] O traçado: a assembleia do Meio votou o primeiro traçado da ferrovia, e ele passou por cima do lado leste do Fundo
 cronica: d11 20:00 [arco] O gato do telhado da caldeira: o gato do telhado da caldeira desceu para o bar de Ruhl e passou a cuidar dos ratos da despensa [desfecho leve]
-cronica: d11 20:01 [jogador.area] Foi para oficina
+cronica: d11 20:00 [jogador.area] Foi para oficina
 cronica: d11 20:01 [jogador.area] Foi para vila
 cronica: d11 20:01 [jogador.area] Foi para estrada
+cronica: d11 20:01 [jogador.area] Foi para vila
 cronica: d11 21:00 [arco] Nalia e a árvore: a família procurou a curandeira; o ferreiro quer cortar a árvore; Nalia se recusa
 cronica: d11 21:01 [jogador.area] Foi para oficina
 cronica: d11 21:01 [jogador.area] Foi para vila
 cronica: d11 21:01 [jogador.area] Foi para estrada
+cronica: d11 21:01 [jogador.area] Foi para vila
 cronica: d11 22:00 [arco] A negociação fracassada: os dois mercadores racharam a diferença do carvão e voltaram a se cumprimentar [desfecho leve]
-cronica: d11 22:00 [encontro] Encontro: lobos_estrada (2)
-cronica: d11 22:00 [jogador.area] Foi para vila
-cronica: d11 22:00 [jogador.area] Foi para estrada
+cronica: d11 22:01 [jogador.area] Foi para estrada
 cronica: d12 00:00 [arco] A festa da colheita: a festa acabou tarde; ninguém brigou, e o trigo ficou guardado [desfecho leve]
+cronica: d12 00:00 [encontro] Encontro: lobos_estrada (2)
+cronica: d12 00:00 [jogador.dormiu] Sono interrompido
+cronica: d12 00:00 [jogador.area] Foi para oficina
+cronica: d12 00:00 [jogador.area] Foi para vila
+cronica: d12 00:00 [jogador.area] Foi para estrada
 cronica: d12 06:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d12 06:00 [npc] A caravaneira: present
 cronica: d12 06:00 [npc] O carroceiro: present

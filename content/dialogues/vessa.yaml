@@ -18,8 +18,8 @@ nodes:
   oi:
     text: "Veio pela estrada do oeste. Sozinho. Sem carga. Anotado."
     choices:
-      - {text: "Anotado onde?", goto: onde}
-      - {text: "Algum perigo por aqui?", goto: perigo}
+      - {text: "Anotado onde?", alts: ["E onde fica anotado?", "Você anota em quê?"], goto: onde}
+      - {text: "Algum perigo por aqui?", alts: ["Viu alguma coisa estranha?", "Está tudo quieto?"], goto: perigo}
       - {text: "Até."}
   onde:
     text: "Aqui. Conto quem chega e quem vai. Faz um mês que as contas não fecham."
@@ -70,9 +70,9 @@ nodes:
   em_brasa:
     text: "Seis ruas, um portão e uma chaminé. Já contei tudo. Falta contar quem."
     choices:
-      - {text: "O que faz aqui?", goto: o_que_faz}
-      - {text: "Por que saiu da milícia?", goto: nao_conta}
-      - {text: "Conhece alguém daqui?", goto: conhece}
+      - {text: "O que faz aqui?", alts: ["E você, por aqui?", "O que veio fazer na cidade?"], goto: o_que_faz}
+      - {text: "Por que saiu da milícia?", alts: ["E a milícia, por que largou?", "Você era da milícia. O que houve?"], goto: nao_conta}
+      - {text: "Conhece alguém daqui?", alts: ["Tem conhecido nesta cidade?", "Alguém daqui te conhece?"], goto: conhece}
       - {text: "Até."}
   o_que_faz:
     text: "Vigio o que me pagam para vigiar. Aqui pagam em dia, por enquanto. É o que eu procuro."
@@ -114,7 +114,7 @@ nodes:
   guarda_cidade:
     text: "Fiz da porta o meu lugar. Quem entra, eu conto. Quem sai, também."
     choices:
-      - {text: "Boa guarda.", goto: obrigada_cidade}
+      - {text: "Boa guarda.", alts: ["Fica bem aí.", "Bom turno, Vessa."], goto: obrigada_cidade}
       - {text: "Até."}
   obrigada_cidade:
     text: "Boa é a que ninguém repara. Eu ainda reparo em mim."
@@ -123,8 +123,8 @@ nodes:
   viagem:
     text: "Estou contando. Pode falar."
     choices:
-      - {text: "Como está o braço?", goto: braco}
-      - {text: "Por que saiu da milícia?", goto: nao_conta_viagem}
+      - {text: "Como está o braço?", alts: ["E o braço, dói?", "O braço melhorou?"], goto: braco}
+      - {text: "Por que saiu da milícia?", alts: ["E a milícia, por que largou?", "Você era da milícia. O que houve?"], goto: nao_conta_viagem}
       - text: "Fica na cidade, em Brasa-Velha?"
         when: {all: [{here: brasa_velha}, {arc: {id: v1_vessa, stage: [reconhecida, depois_assembleia]}}]}
         relevant: true

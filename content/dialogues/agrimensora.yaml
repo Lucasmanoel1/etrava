@@ -12,9 +12,10 @@ nodes:
     text: "Cuidado com a corda. Cada nó é um passo de Caldris."
     choices:
       - text: "Por que você pergunta por Mir?"
+        alts: ["Mir outra vez. Por quê?", "O que Mir é para você?"]
         when: {knows: {who: player, fact: agrimensora_pergunta_mir}}
         goto: mir
-      - {text: "Essa linha de vocês passa por onde?", goto: linha}
+      - {text: "Essa linha de vocês passa por onde?", alts: ["E a linha, vai dar onde?", "Me mostra por onde ela passa."], goto: linha}
       - text: "A faixa da divisa: vocês deram para Gil."
         when: {arc: {id: h2_divisa, stage: [disputa, demarcada]}}
         goto: divisa
@@ -59,11 +60,12 @@ nodes:
     text: "Armei aqui porque a água é boa e o chão segura estaca. Em Pedra-Mansa eu media um campo de cada vez; aqui me deram uma margem."
     effects: [{learn: {who: player, fact: acampamento_no_vau, certainty: witnessed}}]
     choices:
-      - {text: "Essas estacas são da ferrovia?", goto: estacas_vau}
+      - {text: "Essas estacas são da ferrovia?", alts: ["Estaca de trilho, essas?", "É o trem que vem por aqui?"], goto: estacas_vau}
       - text: "A ponte, a senhora mediu?"
+        alts: ["E a ponte, aguenta a conta?", "Já mediu a ponte?"]
         when: {arc: {id: j3_ponte, stage: [obra, entendem_se, noite_da_ponte]}}
         goto: ponte_vau
-      - {text: "Ainda pergunta por gente de Mir?", goto: mir_vau}
+      - {text: "Ainda pergunta por gente de Mir?", alts: ["E Mir, ainda procura?", "Achou alguém de Mir?"], goto: mir_vau}
       - text: "O mestre Dask veio com a senhora."
         when: {npc: {id: registrador, area: cobre_vau}}
         goto: aurel_vau
@@ -105,7 +107,7 @@ nodes:
   fornal:
     text: "Corda de nós. O Meio tem rua reta, e o Fundo só tem vontade de ter."
     choices:
-      - {text: "Mede para quê?", goto: fornal_medir}
+      - {text: "Mede para quê?", alts: ["Para que serve essa medida?", "E quem usa esses números?"], goto: fornal_medir}
       - {text: "Boa medida."}
   fornal_medir:
     text: "Para o papel. O papel mede para o resto."

@@ -12,7 +12,7 @@ nodes:
   antes:
     text: "Um, dois, três de carroça. Quatro a pé. O senhor faz cinco. Bem-vindo, cinco."
     choices:
-      - {text: "Que conta é essa?", goto: de_que}
+      - {text: "Que conta é essa?", alts: ["O que tanto se conta aqui?", "E essa conta, para quê?"], goto: de_que}
       - {text: "Só passando."}
   de_que:
     text: "De gente que passou hoje. Eu anoto. Quem anota não precisa lembrar, e quem não lembra dorme."

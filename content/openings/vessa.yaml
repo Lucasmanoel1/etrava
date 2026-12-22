@@ -2,62 +2,62 @@
 # do porquê de nada. As livres do Capítulo II servem no Posto, em Brasa-Velha e na estrada, ao lado do jogador.
 npc: vessa
 act1:
-  - "Três carroças hoje. Duas voltaram. A terceira eu ainda espero."
-  - "Você pisa forte. Dá para ouvir do outro lado da cerca."
-  - "Dormi quatro horas. Sobrou uma, eu guardo."
-  - "O vento vira no meio do dia. Os cheiros da estrada viram junto."
-  - "Um cachorro cruzou a estrada duas vezes. Contei as duas. Não pagou nenhuma."
-  - "Ibbo pesa sal, eu peso gente. A balança dele erra mais."
-  - "Bota furada. Pé molhado. Vigia igual."
-  - "Tobias pediu desculpa à porta de novo. Ela aceitou."
-  - "Comi em pé. Sentada eu durmo."
-  - "Poeira na estrada do leste. Carroça ou vento. Espero e conto."
-  - "Ninguém passou na última hora. Contei ninguém também."
-  - "Afiei a lança de manhã. Ela não precisava. Eu precisava."
-  - "Não fico de costas para a estrada. Nem para conversar."
-  - "Os mosquitos daqui não respeitam turno."
-  - "Remendei o casaco com linha de saco. Segura. Coça."
-  - "O Evaristo me ofereceu um amuleto. Eu ofereci o caminho de volta."
-  - "Céu limpo de manhã, chuva de tarde. Aqui o céu mente."
-  - "Sete corvos no muro. Seis foram embora. O que ficou me olha."
-  - "O joelho range. É o frio da porta, não a idade. Diz que é a porta."
-  - "Fala. Eu ouço olhando para lá."
-  - "Um carroceiro me deu bom dia três vezes. Anotei três."
+  - {text: "Três carroças hoje. Duas voltaram. A terceira eu ainda espero.", reply: "Eu espero um pouco também.", back: "Do lado. Não na frente."}
+  - {text: "Você pisa forte. Dá para ouvir do outro lado da cerca.", reply: "Vou pisar menos.", back: "Não. Assim eu sei que é você."}
+  - {text: "Dormi quatro horas. Sobrou uma, eu guardo.", reply: "Guarda para quando?", back: "Para quando precisar correr."}
+  - {text: "O vento vira no meio do dia. Os cheiros da estrada viram junto.", reply: "E o que veio agora?", back: "Mula. Fumaça. Você."}
+  - {text: "Um cachorro cruzou a estrada duas vezes. Contei as duas. Não pagou nenhuma.", reply: "Cachorro é passagem livre."}
+  - {text: "Ibbo pesa sal, eu peso gente. A balança dele erra mais.", reply: "E eu, peso quanto?", back: "O normal. Mais a bolsa."}
+  - {text: "Bota furada. Pé molhado. Vigia igual.", reply: "Eu te arranjo um remendo.", back: "Couro. Não pano."}
+  - {text: "Tobias pediu desculpa à porta de novo. Ela aceitou.", reply: "Porta educada.", back: "Melhor que carroceiro."}
+  - {text: "Comi em pé. Sentada eu durmo.", reply: "Então não te ofereço cadeira."}
+  - {text: "Poeira na estrada do leste. Carroça ou vento. Espero e conto.", reply: "Aposto em carroça.", back: "Vento. Olha a altura."}
+  - {text: "Ninguém passou na última hora. Contei ninguém também.", reply: "E ninguém pagou?", back: "Ninguém nunca paga."}
+  - {text: "Afiei a lança de manhã. Ela não precisava. Eu precisava.", reply: "E ficou boa?", back: "Ficou calada. É a mesma coisa."}
+  - {text: "Não fico de costas para a estrada. Nem para conversar.", reply: "Eu falo daqui, então."}
+  - {text: "Os mosquitos daqui não respeitam turno.", reply: "Põe eles na conta.", back: "Já pus. Perdi."}
+  - {text: "Remendei o casaco com linha de saco. Segura. Coça.", reply: "E ficou firme?", back: "Fica até alguém puxar."}
+  - {text: "O Evaristo me ofereceu um amuleto. Eu ofereci o caminho de volta.", reply: "E ele tomou?", back: "Tomou outro caminho. Não o que eu dei."}
+  - {text: "Céu limpo de manhã, chuva de tarde. Aqui o céu mente.", reply: "E a gente?", back: "A gente molha."}
+  - {text: "Sete corvos no muro. Seis foram embora. O que ficou me olha.", reply: "Qual dos dois pisca primeiro?", back: "Ele. Ontem fui eu."}
+  - {text: "O joelho range. É o frio da porta, não a idade. Diz que é a porta.", reply: "É a porta. Eu também sinto daqui.", back: "Bom."}
+  - {text: "Fala. Eu ouço olhando para lá.", reply: "Não era nada. Só companhia.", back: "Isso não faz barulho. Fica."}
+  - {text: "Um carroceiro me deu bom dia três vezes. Anotei três.", reply: "O terceiro ele estava com medo.", back: "O primeiro também."}
 act2:
-  - "Mais gente na estrada, menos carga em cada um. Conta ruim."
-  - "Mudei o jeito de amarrar a bota. Não melhorou. Mudei de volta."
-  - "Pagaram o mês com dois dias de atraso. Anotei os dois."
-  - "Três famílias andando com uma carroça só. A carroça cede antes delas."
-  - "Fumaça no horizonte de manhã. Era fogo de cozinha. Anotei mesmo assim."
-  - "Durmo melhor de dia. A noite me deve umas horas."
-  - "Gastei primeiro a sola da bota esquerda. Eu puxo para um lado e não sabia."
-  - "Gente nova não olha nos olhos. Gente velha olha demais. Prefiro a nova."
-  - "Pão menor pelo mesmo preço. Contei as mordidas. Sete."
-  - "Uma menina perguntou se a lança era pesada. Disse que não. Mentira pequena, de serviço."
-  - "Achei uma moeda no chão. Fiquei com ela. Essa eu não anotei."
-  - "Contando os dias até a próxima paga. Sem pressa. Eu conto bem."
-  - "Ninguém anda mais sozinho. Ou anda, e chega menos."
-  - "Cortei o cabelo com faca. Ficou torto. Não atrapalha a vista."
-  - "Um bêbado quis saber o meu nome. Dei um número."
-  - "Tem gato que faz ronda melhor que muito vigia. Aquele do muro, por exemplo."
-  - "Lavei a camisa e ela secou no corpo. Economia."
-  - "Hoje ninguém tentou nada. Desconfio igual."
-  - "Andei mais do que fiquei parada hoje. Não gosto."
-  - "Fiz as contas da semana. Fecharam. Estranhei."
-  - "Me ofereceram vinho para deixar passar sem contar. Bebi água e contei."
+  - {text: "Mais gente na estrada, menos carga em cada um. Conta ruim.", reply: "E a sua, fecha?", back: "A minha é só contar. A deles é que não."}
+  - {text: "Mudei o jeito de amarrar a bota. Não melhorou. Mudei de volta.", reply: "Quanto tempo levou?", back: "Dois dias. Dois dias de pé errado."}
+  - {text: "Pagaram o mês com dois dias de atraso. Anotei os dois.", reply: "E eles sabem que você anotou?", back: "Agora pagam olhando para o chão."}
+  - {text: "Três famílias andando com uma carroça só. A carroça cede antes delas.", reply: "Para onde vão?", back: "Para onde não perguntem. Não perguntei."}
+  - {text: "Fumaça no horizonte de manhã. Era fogo de cozinha. Anotei mesmo assim.", reply: "Um dia não vai ser cozinha.", back: "Por isso."}
+  - {text: "Durmo melhor de dia. A noite me deve umas horas.", reply: "Cobra dela.", back: "Ela sabe onde eu fico."}
+  - {text: "Gastei primeiro a sola da bota esquerda. Eu puxo para um lado e não sabia.", reply: "Troca de lado na estrada.", back: "Já troquei. Agora puxo para o outro."}
+  - {text: "Gente nova não olha nos olhos. Gente velha olha demais. Prefiro a nova.", reply: "E eu, olho como?", back: "Reto. Pisca pouco."}
+  - {text: "Pão menor pelo mesmo preço. Contei as mordidas. Sete.", reply: "Eu dou a oitava.", back: "Não precisa. ...Dá."}
+  - {text: "Uma menina perguntou se a lança era pesada. Disse que não. Mentira pequena, de serviço.", reply: "Mentira de serviço nem conta."}
+  - {text: "Achei uma moeda no chão. Fiquei com ela. Essa eu não anotei.", reply: "Que moeda?", back: "Isso."}
+  - {text: "Contando os dias até a próxima paga. Sem pressa. Eu conto bem.", reply: "E o que você faz com ela?", back: "Bota. Depois pedra de amolar."}
+  - {text: "Ninguém anda mais sozinho. Ou anda, e chega menos.", reply: "Eu estou andando com alguém.", back: "Então olha se ele também está."}
+  - {text: "Cortei o cabelo com faca. Ficou torto. Não atrapalha a vista.", reply: "Ficou bem.", back: "Ficou curto. Basta."}
+  - {text: "Um bêbado quis saber o meu nome. Dei um número.", reply: "E qual número?", back: "O dele. Era o décimo segundo."}
+  - {text: "Tem gato que faz ronda melhor que muito vigia. Aquele do muro, por exemplo.", reply: "Contrata.", back: "Ele cobra caro. Dorme em serviço."}
+  - {text: "Lavei a camisa e ela secou no corpo. Economia.", reply: "E o frio?", back: "Também secou."}
+  - {text: "Hoje ninguém tentou nada. Desconfio igual.", reply: "Eu também desconfiei do silêncio.", back: "Aprendeu."}
+  - {text: "Andei mais do que fiquei parada hoje. Não gosto.", reply: "Quer que eu fique e você ande?", back: "Você conta errado. Fica do meu lado."}
+  - {text: "Fiz as contas da semana. Fecharam. Estranhei.", reply: "Deixa fechar uma vez."}
+  - {text: "Me ofereceram vinho para deixar passar sem contar. Bebi água e contei.", reply: "E quantos eram?", back: "Sete e um barril. O barril respirava."}
 any:
-  - {when: {weather: chuva}, text: "Chuva apaga rastro. Por isso eu olho antes dela."}
-  - {when: {weather: nublado}, text: "Céu fechado. Vista curta. Fico mais perto."}
-  - {when: {time: {hourFrom: 18, hourTo: 20}}, text: "Troca de turno. O meu, comigo mesma."}
-  - {when: {time: {hourFrom: 0, hourTo: 4}}, text: "Madrugada é quando o mundo conta menos. Eu conto mais."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu nem anoto mais. Já sei de cor."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Chegou. Anotado. Pode ir."}
-  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também está de vigia, pela cara. Ninguém te paga por isso."}
-  - {when: {flag: esteve_fora}, text: "Saiu por um lado, voltou pelo outro. Anotei os dois."}
-  - {when: {companion: vessa}, text: "Ando atrás. É de onde se vê tudo."}
-  - {when: {companion: vessa}, text: "Você anda no meio da estrada. Bom. Continua."}
-  - {when: {arc: {id: v1_vessa, stage: em_brasa}}, text: "Aqui o pão vem com cinza. Já me acostumei com o gosto."}
+  - {when: {weather: chuva}, text: "Chuva apaga rastro. Por isso eu olho antes dela.", reply: "Eu vi um, perto da curva.", back: "Bota ou casco?"}
+  - {when: {weather: nublado}, text: "Céu fechado. Vista curta. Fico mais perto.", reply: "Então eu fico perto também."}
+  - {when: {time: {hourFrom: 18, hourTo: 20}}, text: "Troca de turno. O meu, comigo mesma.", reply: "E quem manda no turno?", back: "A que está acordada."}
+  - {when: {time: {hourFrom: 0, hourTo: 4}}, text: "Madrugada é quando o mundo conta menos. Eu conto mais.", reply: "E quanto dá?", back: "Hoje, um. E nós."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu nem anoto mais. Já sei de cor.", reply: "Então me cumprimenta.", back: "Já olhei. É isso."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Chegou. Anotado. Pode ir.", reply: "Bom dia para você também."}
+  - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você também está de vigia, pela cara. Ninguém te paga por isso.", reply: "Quanto cobra uma vigia dessas?", back: "Sono."}
+  - {when: {flag: esteve_fora}, text: "Saiu por um lado, voltou pelo outro. Anotei os dois.", reply: "Estava tudo quieto do outro lado.", back: "Quieto como?"}
+  - {when: {companion: vessa}, text: "Ando atrás. É de onde se vê tudo.", reply: "E o que você viu?", back: "Que você manca quando pensa."}
+  - {when: {companion: vessa}, text: "Você anda no meio da estrada. Bom. Continua.", reply: "Do meio dá para correr para os dois lados.", back: "Alguém te ensinou bem."}
+  - {when: {arc: {id: v1_vessa, stage: em_brasa}}, text: "Aqui o pão vem com cinza. Já me acostumei com o gosto.", reply: "E o caldo, com que vem?", back: "Com gente olhando."}
   # ---- reconhecida: o nó de início pergunta "Vocês se conhecem.", então só estas enquanto durar
-  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Ele passa pelo portão e me chama pelo nome. Eu chamo pelo dele. Ficamos quites."}
-  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "O portão é largo. Mesmo assim, a gente se esbarra."}
-  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Cidade nova, cara velha. Não era a conta que eu esperava."}
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Ele passa pelo portão e me chama pelo nome. Eu chamo pelo dele. Ficamos quites.", reply: "É muito tempo sem dizer nome.", back: "É."}
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "O portão é largo. Mesmo assim, a gente se esbarra.", reply: "Escolhe outra hora para passar.", back: "Ele também escolheu."}
+  - {when: {all: [{time: {dayMin: 31}}, {not: {companion: vessa}}, {arc: {id: v1_vessa, stage: reconhecida}}]}, only: true, text: "Cidade nova, cara velha. Não era a conta que eu esperava.", reply: "E qual você esperava?", back: "Uma mais curta."}

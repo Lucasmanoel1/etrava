@@ -2,57 +2,57 @@
 # Vai e volta do Posto a Brasa-Velha o jogo todo (sai a cada ~2 dias e para 22 h): elenco fixo, 20+ por ato.
 npc: caravaneira
 act1:
-  - "Quatro horas até o vau, oito até aqui. Fala depressa, que eu conto o seu tempo também."
-  - "A mula comeu metade do meu chapéu. A outra metade vale menos sozinha."
-  - "Perdi um saco no buraco da subida. Agora o buraco tem nome e eu tenho prejuízo."
-  - "Sento, como, conto, durmo. Amanhã é ao contrário."
-  - "Pão duro de estrada. Molha no caldo, que ele amolece e você aprende paciência."
-  - "Meu ombro conhece cada pedra da estrada. Pelo menos as que fazem a carroça pular."
-  - "Cheguei com poeira até no dente. Fala, que eu cuspo depois."
-  - "A roda da esquerda canta e o carroceiro canta junto. Cobro silêncio e ninguém paga."
-  - "Duas horas para descarregar, uma para discutir o peso. A discussão sempre passa da hora."
-  - "Trouxe uma bolha no calcanhar do Posto até aqui. Vou levar de volta, que é minha."
-  - "Não durmo bem em cama de pedra. Não durmo bem em lugar nenhum, então tanto faz."
-  - "Comi o mesmo ensopado nas duas pontas da estrada. Um é melhor, e não digo qual."
-  - "Contei as moedas de ontem e sobrou uma. Desconfio de moeda que sobra."
-  - "A mula empaca na descida do vau, sempre no mesmo lugar. Já não brigo; espero."
-  - "Vida de estrada é isso: meio dia de pressa e meio dia esperando alguém assinar."
-  - "Gastei um dia de sola em doze horas. A sola não volta."
-  - "Os guardas comem mais que a mula. A mula, pelo menos, carrega."
-  - "Pergunta logo. Pergunta comprida eu cobro por hora."
-  - "Choveu numa metade da estrada e secou na outra. Cheguei molhada pela metade."
-  - "Lona nova na carroça. Durou até a primeira árvore baixa."
-  - "Faço a mesma estrada desde nova. Ela mudou de buraco, eu mudei de joelho."
+  - {text: "Quatro horas até o vau, oito até aqui. Fala depressa, que eu conto o seu tempo também.", reply: "Então: boa tarde.", back: "Três segundos. Está melhorando."}
+  - {text: "A mula comeu metade do meu chapéu. A outra metade vale menos sozinha.", reply: "Dá o resto para ela terminar."}
+  - {text: "Perdi um saco no buraco da subida. Agora o buraco tem nome e eu tenho prejuízo.", reply: "E que nome tem?", back: "Não digo na frente da mula."}
+  - {text: "Sento, como, conto, durmo. Amanhã é ao contrário.", reply: "Pula o conto e dorme mais cedo.", back: "Quem pula o conto acorda pobre."}
+  - {text: "Pão duro de estrada. Molha no caldo, que ele amolece e você aprende paciência.", reply: "Pão que ensina é caro."}
+  - {text: "Meu ombro conhece cada pedra da estrada. Pelo menos as que fazem a carroça pular.", reply: "E as outras?", back: "As outras conhecem a minha língua."}
+  - {text: "Cheguei com poeira até no dente. Fala, que eu cuspo depois.", reply: "Cospe primeiro. Eu espero.", back: "Educação. Que coisa cara."}
+  - {text: "A roda da esquerda canta e o carroceiro canta junto. Cobro silêncio e ninguém paga.", reply: "Põe os dois na feira.", back: "Já me pagaram para tirar."}
+  - {text: "Duas horas para descarregar, uma para discutir o peso. A discussão sempre passa da hora.", reply: "Quem ganha?", back: "Quem está menos cansado. Nunca sou eu."}
+  - {text: "Trouxe uma bolha no calcanhar do Posto até aqui. Vou levar de volta, que é minha.", reply: "Ela devia pagar passagem."}
+  - {text: "Não durmo bem em cama de pedra. Não durmo bem em lugar nenhum, então tanto faz.", reply: "E onde dorme menos mal?", back: "Em cima de uma conta fechada."}
+  - {text: "Comi o mesmo ensopado nas duas pontas da estrada. Um é melhor, e não digo qual.", reply: "Diz só a letra.", back: "É a que você come primeiro."}
+  - {text: "Contei as moedas de ontem e sobrou uma. Desconfio de moeda que sobra.", reply: "Pode ser gentileza.", back: "Moeda não é gentil."}
+  - {text: "A mula empaca na descida do vau, sempre no mesmo lugar. Já não brigo; espero.", reply: "O que será que ela vê ali?", back: "O fundo. Eu também via."}
+  - {text: "Vida de estrada é isso: meio dia de pressa e meio dia esperando alguém assinar.", reply: "E quando ele assina?", back: "Quando já é tarde."}
+  - {text: "Gastei um dia de sola em doze horas. A sola não volta.", reply: "E quem paga a sola?", back: "O sal. Diz ele."}
+  - {text: "Os guardas comem mais que a mula. A mula, pelo menos, carrega.", reply: "E os guardas não relincham.", back: "Reclamam. É pior."}
+  - {text: "Pergunta logo. Pergunta comprida eu cobro por hora.", reply: "Tudo bem?", back: "Quase caro. Tudo."}
+  - {text: "Choveu numa metade da estrada e secou na outra. Cheguei molhada pela metade.", reply: "Qual metade?", back: "A que estava trabalhando."}
+  - {text: "Lona nova na carroça. Durou até a primeira árvore baixa.", reply: "Põe a árvore na conta."}
+  - {text: "Faço a mesma estrada desde nova. Ela mudou de buraco, eu mudei de joelho.", reply: "E quem mudou mais?", back: "O buraco. Cresceu na vida."}
 act2:
-  - "Mais gente na estrada e menos carga na carroça. Faz a conta e chora baixo."
-  - "A mula emagreceu junto com a gente. Pelo menos é solidária."
-  - "Agora tem gente andando atrás da carroça para não andar sozinha. Não cobro, mas conto."
-  - "Doze horas viraram treze. A estrada é a mesma; eu é que paro mais."
-  - "Vendi rápido e mal. Pelo menos vendi."
-  - "O caldo do Cadinho ficou ralo. O meu também, mas o meu é de estrada."
-  - "Tem dia que eu carrego mais gente que sal. Gente não paga como sal."
-  - "Remendei a lona três vezes este mês. Daqui a pouco é só remendo."
-  - "Moeda de três lugares na mesma bolsa. Separo de noite, que de dia não dá tempo."
-  - "Perguntam o preço antes do nome. Já respondo os dois juntos."
-  - "Dormi na carroça, em cima da carga. Pelo menos sei que ninguém levou."
-  - "Uma mulher quis pagar a viagem com uma galinha. A galinha veio e pôs ovo no saco de sal."
-  - "Já não faço plano para a volta. Faço para a próxima hora."
-  - "O joelho piorou com o tempo. Ou o tempo piorou com o joelho."
-  - "Os guardas pediram aumento. Dei uma caneca e um tapa nas costas."
-  - "Tem buraco novo depois do Posto, e o velho continua lá. A estrada não joga nada fora."
-  - "Desci da carroça e o chão balançou. Gente de estrada estranha chão parado."
-  - "O saco pesa o mesmo, a bolsa de quem compra é que pesa menos. Quem fica no meio sou eu."
-  - "A mula aprendeu a parar sozinha no Posto. Sair, ainda não aprendeu."
-  - "Quero chegar, vender, comer e dormir, nessa ordem. Hoje já pulei duas."
-  - "A estrada anda cheia de gente que nunca andou nela. Dá para ver pelo sapato."
+  - {text: "Mais gente na estrada e menos carga na carroça. Faz a conta e chora baixo.", reply: "Eu choro baixo com você.", back: "Baixo e andando."}
+  - {text: "A mula emagreceu junto com a gente. Pelo menos é solidária.", reply: "Solidária ela é; carregar, carrega?", back: "Até o Posto. Depois discute."}
+  - {text: "Agora tem gente andando atrás da carroça para não andar sozinha. Não cobro, mas conto.", reply: "E dá quantos hoje?", back: "Nove e uma avó."}
+  - {text: "Doze horas viraram treze. A estrada é a mesma; eu é que paro mais.", reply: "Uma hora para respirar.", back: "Uma hora é uma hora. Mas respiro."}
+  - {text: "Vendi rápido e mal. Pelo menos vendi.", reply: "Vendido não volta na carroça."}
+  - {text: "O caldo do Cadinho ficou ralo. O meu também, mas o meu é de estrada.", reply: "E o de quem faz falta?", back: "O de ninguém. Tinha carne."}
+  - {text: "Tem dia que eu carrego mais gente que sal. Gente não paga como sal.", reply: "Mas gente ajuda a empurrar.", back: "Ajuda. E pergunta se falta muito."}
+  - {text: "Remendei a lona três vezes este mês. Daqui a pouco é só remendo.", reply: "Então não rasga mais. Não tem onde."}
+  - {text: "Moeda de três lugares na mesma bolsa. Separo de noite, que de dia não dá tempo.", reply: "E a qual você gosta mais?", back: "A que está no meu bolso."}
+  - {text: "Perguntam o preço antes do nome. Já respondo os dois juntos.", reply: "E o meu nome, custa?", back: "O seu é de graça. O resto não."}
+  - {text: "Dormi na carroça, em cima da carga. Pelo menos sei que ninguém levou.", reply: "E a carga te deu espaço?", back: "Um saco roncou."}
+  - {text: "Uma mulher quis pagar a viagem com uma galinha. A galinha veio e pôs ovo no saco de sal.", reply: "Então a galinha pagou a volta também."}
+  - {text: "Já não faço plano para a volta. Faço para a próxima hora.", reply: "E o que vem na próxima?", back: "Sentar. Por isso estou de olho em você."}
+  - {text: "O joelho piorou com o tempo. Ou o tempo piorou com o joelho.", reply: "Fizeram isso juntos."}
+  - {text: "Os guardas pediram aumento. Dei uma caneca e um tapa nas costas.", reply: "E eles aceitaram?", back: "A caneca, sim. O tapa eles devolveram."}
+  - {text: "Tem buraco novo depois do Posto, e o velho continua lá. A estrada não joga nada fora.", reply: "Dá nome ao novo também.", back: "Já dei. É o seu, se perguntar outra vez."}
+  - {text: "Desci da carroça e o chão balançou. Gente de estrada estranha chão parado.", reply: "Balança um pouco. Eu seguro.", back: "Não precisa. Fica perto."}
+  - {text: "O saco pesa o mesmo, a bolsa de quem compra é que pesa menos. Quem fica no meio sou eu.", reply: "E no meio é pesado.", back: "É. E ninguém compra o meio."}
+  - {text: "A mula aprendeu a parar sozinha no Posto. Sair, ainda não aprendeu.", reply: "Meio caminho aprendido."}
+  - {text: "Quero chegar, vender, comer e dormir, nessa ordem. Hoje já pulei duas.", reply: "Sobrou comer e dormir.", back: "Comer. Dormir foi uma das duas."}
+  - {text: "A estrada anda cheia de gente que nunca andou nela. Dá para ver pelo sapato.", reply: "E o meu, diz o quê?", back: "Diz que já apanhou. Bom sapato."}
 any:
-  - {when: {here: estrada}, text: "No Posto a carga espera e eu espero com ela. Ninguém paga a espera."}
-  - {when: {here: estrada}, text: "Esse fogo do Posto é o mais disputado da estrada. Cheguei cedo e sentei primeiro."}
-  - {when: {weather: chuva}, text: "Chuva na estrada é hora a mais e moeda a menos. Hoje perdi duas de cada."}
-  - {when: {weather: sol}, text: "Sol de estrada racha a boca. Fala você, que eu poupo a minha."}
-  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Estou fechando a conta do dia. Senta, mas não respira em cima das moedas."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. Se continuar assim, vira carga: aparece em toda viagem."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Tempo é moeda, e o seu já gastou o meu."}
-  - {when: {flag: esteve_fora}, text: "Andou estrada? Tem cara. A minha é essa desde sempre."}
-  - {when: {job: guarda_caravana}, text: "Guarda meu chega na hora. A carroça sai com você ou sem você."}
-  - {when: {flag: operario_de_fornal}, text: "Gente de Fornal anda rápido na estrada. Deve ser pressa de turno."}
+  - {when: {here: estrada}, text: "No Posto a carga espera e eu espero com ela. Ninguém paga a espera.", reply: "Eu faço companhia de graça.", back: "De graça? Olha. Quase sentei."}
+  - {when: {here: estrada}, text: "Esse fogo do Posto é o mais disputado da estrada. Cheguei cedo e sentei primeiro.", reply: "Então chega para o lado.", back: "Só um palmo."}
+  - {when: {weather: chuva}, text: "Chuva na estrada é hora a mais e moeda a menos. Hoje perdi duas de cada.", reply: "E as moedas, foram para onde?", back: "Com as horas. Andam juntas."}
+  - {when: {weather: sol}, text: "Sol de estrada racha a boca. Fala você, que eu poupo a minha.", reply: "Então: boa sombra para você."}
+  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Estou fechando a conta do dia. Senta, mas não respira em cima das moedas.", reply: "Respiro para o lado.", back: "Isso. Setenta e... Isso."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você de novo. Se continuar assim, vira carga: aparece em toda viagem.", reply: "Carga que anda sozinha.", back: "A melhor que tem."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Tempo é moeda, e o seu já gastou o meu.", reply: "Devolvo indo embora."}
+  - {when: {flag: esteve_fora}, text: "Andou estrada? Tem cara. A minha é essa desde sempre.", reply: "E nunca tirou férias dela?", back: "Do quê? Da cara?"}
+  - {when: {job: guarda_caravana}, text: "Guarda meu chega na hora. A carroça sai com você ou sem você.", reply: "Chego antes do sol.", back: "Antes da mula. O sol atrasa."}
+  - {when: {flag: operario_de_fornal}, text: "Gente de Fornal anda rápido na estrada. Deve ser pressa de turno.", reply: "É medo do apito.", back: "Aqui apito só a roda."}

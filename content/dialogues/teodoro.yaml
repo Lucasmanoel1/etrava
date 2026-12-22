@@ -7,8 +7,8 @@ nodes:
   banca:
     text: "Funeral depois de morto é desperdício. O senhor nem vê."
     choices:
-      - {text: "Quanto custa uma despedida em vida?", effects: [{startTrade: patio_teodoro}]}
-      - {text: "Já vendeu muitas despedidas?", goto: vendas}
+      - {text: "Quanto custa uma despedida em vida?", alts: ["E o preço da despedida?", "Por quanto o senhor se despede de mim?"], effects: [{startTrade: patio_teodoro}]}
+      - {text: "Já vendeu muitas despedidas?", alts: ["E tem quem compre?", "Vende bem, esse ramo?"], goto: vendas}
       - {text: "Passando só."}
   vendas:
     text: "Uma. Duas, contando a que eu devo. O resto eu conto quando a viúva for embora."

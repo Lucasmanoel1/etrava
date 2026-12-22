@@ -66,18 +66,105 @@ class AberturasTest {
         }
     }
 
-    @Test
-    void aFalaDeHistoriaSaiInteiraNaPrimeiraVezEAsEscolhasContinuam() {
+    /** Entra na taverna à tarde, com a Marta servindo. */
+    private static Simulation naTaverna() {
         Simulation sim = Simulation.newGame(DB, 5, null);
+        double agora = sim.view().clock().minuteOfDay() / 60.0;
+        sim.fastForward(Math.round((16 - agora + 24) % 24 * sim.view().clock().ticksPerHour()));
+        sim.submit(new Command.EnterArea("taverna", null));
+        sim.step();
+        return sim;
+    }
+
+    /** Conversa com a Marta onde ela estiver, sem tirá-la do lugar. */
+    private static void falarNoBalcao(Simulation sim) {
+        World w = sim.stateWorld();
+        w.player.x = w.npcs.get("taberneira").x;
+        w.player.y = w.npcs.get("taberneira").y;
         abrir(sim, "taberneira");
-        String historia = sim.view().dialogue().text();
-        List<DialogueView.Choice> escolhas = List.copyOf(sim.view().dialogue().choices());
-        assertEquals(DB.dialogues().get("taberneira").nodes().get("balcao").text(), historia);
+    }
+
+    private static List<String> textos(Simulation sim) {
+        return sim.view().dialogue().choices().stream().map(DialogueView.Choice::text).toList();
+    }
+
+    @Test
+    void aFalaDeHistoriaSaiInteiraNaPrimeiraVezEAsPerguntasContinuam() {
+        Simulation sim = naTaverna();
+        falarNoBalcao(sim);
+        var balcao = DB.dialogues().get("taberneira").nodes().get("balcao");
+        assertEquals(balcao.text(), sim.view().dialogue().text());
+        int escolhas = sim.view().dialogue().choices().size();
         sim.submit(new Command.LeaveDialogue());
         sim.step();
-        abrir(sim, "taberneira");
-        assertNotEquals(historia, sim.view().dialogue().text());
-        assertEquals(escolhas, sim.view().dialogue().choices());
+        falarNoBalcao(sim);
+        assertNotEquals(balcao.text(), sim.view().dialogue().text());
+        assertEquals(escolhas, sim.view().dialogue().choices().size()); // as mesmas perguntas, com a resposta da vez
+    }
+
+    @Test
+    void asRespostasDoJogadorNaoSeRepetem() {
+        for (OpeningsDef o : DB.openings().values()) {
+            Simulation sim = Simulation.newGame(DB, 5, null);
+            conversar(sim, o.npc());
+            Set<String> ditas = new HashSet<>();
+            List<String> antes = List.of();
+            for (int i = 0; i < 10; i++) {
+                abrir(sim, o.npc());
+                List<String> agora = textos(sim);
+                assertNotEquals(antes, agora, o.npc() + " conversa " + i);
+                if (!agora.isEmpty()) ditas.add(agora.get(agora.size() - 1));
+                antes = agora;
+                sim.submit(new Command.LeaveDialogue());
+                sim.step();
+            }
+            assertTrue(ditas.size() >= 9, o.npc() + ": " + ditas);
+        }
+    }
+
+    @Test
+    void aReplicaVemDepoisDaRespostaESemReplicaAConversaAcaba() {
+        Simulation sim = Simulation.newGame(DB, 5, null);
+        conversar(sim, "nalia");
+        boolean comReplica = false, semReplica = false;
+        for (int i = 0; i < 40 && !(comReplica && semReplica); i++) {
+            abrir(sim, "nalia");
+            String fala = sim.view().dialogue().text();
+            OpeningsDef o = DB.openings().get("nalia");
+            OpeningsDef.Line l = java.util.stream.Stream.of(o.act1(), o.act2(), o.any()).flatMap(List::stream)
+                    .filter(x -> x.text().equals(fala)).findFirst().orElseThrow();
+            int resposta = textos(sim).indexOf(l.reply());
+            assertTrue(resposta >= 0, fala);
+            sim.submit(new Command.Choose(resposta));
+            sim.step();
+            if (l.back() == null) {
+                semReplica = true;
+                assertEquals(null, sim.view().dialogue());
+            } else {
+                comReplica = true;
+                assertEquals(l.back(), sim.view().dialogue().text());
+                sim.submit(new Command.LeaveDialogue());
+                sim.step();
+            }
+        }
+        assertTrue(comReplica && semReplica);
+    }
+
+    @Test
+    void martaSoVendeNaTaverna() {
+        Set<String> vende = new HashSet<>();
+        for (var c : DB.dialogues().get("taberneira").nodes().get("balcao").choices())
+            if (c.effects().stream().anyMatch(e -> e instanceof etrava.sim.rules.Effect.StartTrade)) {
+                vende.add(c.text());
+                vende.addAll(c.alts());
+            }
+        Simulation rua = Simulation.newGame(DB, 5, null);
+        abrir(rua, "taberneira");
+        assertTrue(java.util.Collections.disjoint(textos(rua), vende));
+        assertFalse(rua.stateWorld().dialogue.choiceIndex.isEmpty());
+        Simulation dentro = naTaverna();
+        falarNoBalcao(dentro);
+        assertFalse(java.util.Collections.disjoint(textos(dentro), vende));
     }
 
     @Test

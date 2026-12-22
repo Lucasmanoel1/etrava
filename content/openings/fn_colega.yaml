@@ -3,61 +3,61 @@
 # estas falas valem antes da prensa e depois que ela se resolve, para qualquer desfecho.
 npc: fn_colega
 act1:
-  - "Fala rápido. Tenho meia hora de sentar e já gastei dez."
-  - "Lavei a mão três vezes. A fuligem ficou nas unhas por teimosia."
-  - "Comi pão em pé. Sentada eu durmo."
-  - "O apito tocou dois minutos antes hoje. Ninguém me devolve esses dois minutos."
-  - "Ninguém me pergunta como vai o braço. Vai bem, obrigada."
-  - "Minha bota tem um furo. A meia tem outro, no mesmo lugar, para combinar."
-  - "Não sento de costas para a porta. Quem senta, um dia leva susto."
-  - "Dormi seis horas. Sonhei com o turno e acordei cansada dele."
-  - "Hoje não discuti com ninguém. Ainda é cedo."
-  - "Me ofereceram cerveja de graça. Desconfiei e bebi assim mesmo."
-  - "A sopa do cortiço veio com uma cenoura. Uma. Contei para ela não se sentir sozinha."
-  - "Cortei o cabelo com a tesoura da costura. Ficou torto e ficou meu."
-  - "Gosto de chegar primeiro. Assim ninguém escolhe o meu lugar."
-  - "Não sei fazer conversa de enrolar. Ou é, ou não é."
-  - "Meu pai fez trinta anos de caldeiraria e saiu com uma tosse. A tosse ainda mora com a gente."
-  - "Assobiar no turno dá multa. Assobio no caminho de casa, de vingança."
-  - "Remendei a luva pela quinta vez. Agora ela é mais remendo que luva."
-  - "Tem gente que dorme no intervalo. Eu fico de olho em quem dorme."
-  - "Ri hoje de uma bobagem no portão. Não lembro o quê, só que foi bom."
-  - "Não me olha assim. A cara é essa mesma, de manhã e de noite."
-  - "Paguei o que devia ao Ruhl. Agora ele me cumprimenta de outro jeito."
-  - "Meu banco no portão tem uma farpa. Sei onde ela está e sento do outro lado."
+  - {text: "Fala rápido. Tenho meia hora de sentar e já gastei dez.", reply: "Então eu sento junto e fico quieto."}
+  - {text: "Lavei a mão três vezes. A fuligem ficou nas unhas por teimosia.", reply: "Na minha já é cor de pele."}
+  - {text: "Comi pão em pé. Sentada eu durmo.", reply: "Eu durmo em pé também. Cuidado."}
+  - {text: "O apito tocou dois minutos antes hoje. Ninguém me devolve esses dois minutos.", reply: "Anota na lousa do Hask.", back: "E ele me multa o giz."}
+  - {text: "Ninguém me pergunta como vai o braço. Vai bem, obrigada.", reply: "E como vai o braço?", back: "Agora está pior. Você lembrou."}
+  - {text: "Minha bota tem um furo. A meia tem outro, no mesmo lugar, para combinar.", reply: "Pelo menos entra ar."}
+  - {text: "Não sento de costas para a porta. Quem senta, um dia leva susto.", reply: "Já levou?", back: "Uma vez. Foi a última."}
+  - {text: "Dormi seis horas. Sonhei com o turno e acordei cansada dele.", reply: "Amanhã sonha com domingo."}
+  - {text: "Hoje não discuti com ninguém. Ainda é cedo.", reply: "Me avisa quando começar, que eu saio."}
+  - {text: "Me ofereceram cerveja de graça. Desconfiei e bebi assim mesmo.", reply: "Era do Ruhl? Então desconfiou certo."}
+  - {text: "A sopa do cortiço veio com uma cenoura. Uma. Contei para ela não se sentir sozinha.", reply: "Devia ter guardado para semente."}
+  - {text: "Cortei o cabelo com a tesoura da costura. Ficou torto e ficou meu.", reply: "Está bom. Torto combina com a rua."}
+  - {text: "Gosto de chegar primeiro. Assim ninguém escolhe o meu lugar.", reply: "E se eu chegar antes?", back: "Aí eu te acordo do meu lugar."}
+  - {text: "Não sei fazer conversa de enrolar. Ou é, ou não é.", reply: "Então é.", back: "É."}
+  - {text: "Meu pai fez trinta anos de caldeiraria e saiu com uma tosse. A tosse ainda mora com a gente.", reply: "Lembranças minhas para os dois."}
+  - {text: "Assobiar no turno dá multa. Assobio no caminho de casa, de vingança.", reply: "Hoje eu assobio com você.", back: "Longe do portão. Bem longe."}
+  - {text: "Remendei a luva pela quinta vez. Agora ela é mais remendo que luva.", reply: "Guarda o primeiro pedaço. É história."}
+  - {text: "Tem gente que dorme no intervalo. Eu fico de olho em quem dorme.", reply: "E eu, já dormi?", back: "Terça. Quatro minutos."}
+  - {text: "Ri hoje de uma bobagem no portão. Não lembro o quê, só que foi bom.", reply: "Quando lembrar, me conta."}
+  - {text: "Não me olha assim. A cara é essa mesma, de manhã e de noite.", reply: "Não falei nada da cara.", back: "Pensou."}
+  - {text: "Paguei o que devia ao Ruhl. Agora ele me cumprimenta de outro jeito.", reply: "Ele cumprimenta a ficha, não a gente."}
+  - {text: "Meu banco no portão tem uma farpa. Sei onde ela está e sento do outro lado.", reply: "De que lado?", back: "Senta e descobre."}
 act2:
-  - "Agora a cota sobe e o pão não. Alguém fez essa conta, e não fui eu."
-  - "Trabalhei dobrado ontem. Hoje o corpo me cobrou, com juros."
-  - "Cortei a cerveja para uma por noite. A segunda eu bebo olhando."
-  - "Remendo a luva com pedaço de bota velha. A bota não reclamou."
-  - "Dormi de bota. Acordei de bota. Economizei tempo."
-  - "A sopa está mais rala e a paciência da gente também. Uma hora acaba uma das duas."
-  - "Me descontaram meio dia por cinco minutos de atraso. A Companhia ganha mais com o meu relógio que com o meu braço."
-  - "Fiquei com dor no ombro esquerdo. O direito ficou com ciúme e dói também."
-  - "Agora conto as moedas antes de dormir. Não para saber quanto tem, para saber quanto falta."
-  - "O pessoal anda calado no portão. Calado eu não gosto, calado é quando a gente engole."
-  - "Comprei o sabão mais barato. Lava a mão e deixa um cheiro de desculpa."
-  - "Troquei de mesa no bar para longe da janela. Frio é luxo que eu não pago mais."
-  - "Disseram que melhora no fim do mês. Todo fim de mês alguém diz isso."
-  - "Minha bota voltou a furar. Já conhece o caminho."
-  - "Não tenho mais tempo de ficar brava com tudo. Escolho uma coisa por dia."
-  - "O cortiço está mais cheio e o corredor mais estreito. Ou eu fiquei mais larga de cansaço."
-  - "Ontem cochilei no banco do portão esperando o apito. Ninguém me acordou, que todo mundo estava igual."
-  - "Fiz pão em casa para economizar. Gastei mais lenha do que o pão valia."
-  - "Ainda tenho a mão firme. É o que eu confiro de manhã, antes das moedas."
-  - "Não peço aumento, peço que não tirem. Já é pedido grande."
-  - "Ganhei um lenço de uma vizinha. Uso no pescoço, que é onde a fuligem mais gruda."
-  - "Fiquei mais velha este mês. Não foi o mês, foi o turno."
+  - {text: "Agora a cota sobe e o pão não. Alguém fez essa conta, e não fui eu.", reply: "Quem fez a conta não come pão, come carne."}
+  - {text: "Trabalhei dobrado ontem. Hoje o corpo me cobrou, com juros.", reply: "O corpo devia abrir uma lousa."}
+  - {text: "Cortei a cerveja para uma por noite. A segunda eu bebo olhando.", reply: "Eu olho a terceira por você."}
+  - {text: "Remendo a luva com pedaço de bota velha. A bota não reclamou.", reply: "Daqui a pouco você calça a luva."}
+  - {text: "Dormi de bota. Acordei de bota. Economizei tempo.", reply: "E o lençol agradeceu."}
+  - {text: "A sopa está mais rala e a paciência da gente também. Uma hora acaba uma das duas.", reply: "Que acabe a sopa. Sopa se faz outra."}
+  - {text: "Me descontaram meio dia por cinco minutos de atraso. A Companhia ganha mais com o meu relógio que com o meu braço.", reply: "Meu relógio está quebrado. Vão me levar tudo."}
+  - {text: "Fiquei com dor no ombro esquerdo. O direito ficou com ciúme e dói também.", reply: "Carrega o ciúme com as duas mãos."}
+  - {text: "Agora conto as moedas antes de dormir. Não para saber quanto tem, para saber quanto falta.", reply: "E falta muito?", back: "Falta igual. É isso que cansa."}
+  - {text: "O pessoal anda calado no portão. Calado eu não gosto, calado é quando a gente engole.", reply: "Então fala você primeiro.", back: "Estou juntando fôlego."}
+  - {text: "Comprei o sabão mais barato. Lava a mão e deixa um cheiro de desculpa.", reply: "Desculpa é mais do que a Companhia dá."}
+  - {text: "Troquei de mesa no bar para longe da janela. Frio é luxo que eu não pago mais.", reply: "Perto da estufa também ouvem melhor a conversa."}
+  - {text: "Disseram que melhora no fim do mês. Todo fim de mês alguém diz isso.", reply: "E o fim do mês, o que responde?", back: "Que é cedo."}
+  - {text: "Minha bota voltou a furar. Já conhece o caminho.", reply: "Põe papelão. O meu durou uma semana."}
+  - {text: "Não tenho mais tempo de ficar brava com tudo. Escolho uma coisa por dia.", reply: "E a de hoje?", back: "Ainda não escolhi. Não se oferece."}
+  - {text: "O cortiço está mais cheio e o corredor mais estreito. Ou eu fiquei mais larga de cansaço.", reply: "O corredor é que encolhe. Eu também esbarro."}
+  - {text: "Ontem cochilei no banco do portão esperando o apito. Ninguém me acordou, que todo mundo estava igual.", reply: "Eu teria acordado você.", back: "Não faça isso nunca."}
+  - {text: "Fiz pão em casa para economizar. Gastei mais lenha do que o pão valia.", reply: "Mas ficou bom?", back: "Ficou meu."}
+  - {text: "Ainda tenho a mão firme. É o que eu confiro de manhã, antes das moedas.", reply: "Mão firme paga a semana."}
+  - {text: "Não peço aumento, peço que não tirem. Já é pedido grande.", reply: "Eu assino embaixo desse."}
+  - {text: "Ganhei um lenço de uma vizinha. Uso no pescoço, que é onde a fuligem mais gruda.", reply: "Ficou bem.", back: "Fica preto amanhã. Hoje eu aproveito."}
+  - {text: "Fiquei mais velha este mês. Não foi o mês, foi o turno.", reply: "O turno envelhece por dois."}
 any:
-  - {when: {weather: fumaca}, text: "Fumaça baixa. Respira pelo nariz e reclama pela boca, que é para isso que ela serve."}
-  - {when: {weather: chuva_fina}, text: "Com essa chuva o caminho do portão vira sabão. Já escorreguei duas vezes, uma de raiva."}
-  - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Acabei de sair. Me dá cinco minutos para virar gente."}
-  - {when: {time: {hourFrom: 19, hourTo: 22}}, text: "Aqui no bar eu não falo de trabalho. Falo mal dele, que é outra coisa."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você escuta sem cutucar. Aqui isso vale mais que dinheiro."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Diga o que quer e siga. Não tenho banco para você."}
-  - {when: {flag: operario_de_fornal}, text: "Você chegou depois de mim e saiu antes. Amanhã é o contrário, que eu anoto."}
-  - {when: {flag: aprendiz_de_avel}, text: "Você ainda olha a chaminé como quem olha uma coisa. Daqui a um mês olha como parede."}
-  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Ainda não tenho vontade de conversa. Fala o que for e me deixa."}
-  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "Hoje a prensa não deu um soluço. Passei o dia esperando, de desconfiada."}
-  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Sem a linha, a gente varre o chão da caldeiraria. Nunca esteve tão limpo nem tão pobre."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está suando parado. Vai deitar, que febre não espera apito."}
+  - {when: {weather: fumaca}, text: "Fumaça baixa. Respira pelo nariz e reclama pela boca, que é para isso que ela serve.", reply: "Respiro mal pelos dois."}
+  - {when: {weather: chuva_fina}, text: "Com essa chuva o caminho do portão vira sabão. Já escorreguei duas vezes, uma de raiva.", reply: "E a outra de quê?", back: "De pressa. Que é raiva sem dono."}
+  - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Acabei de sair. Me dá cinco minutos para virar gente.", reply: "Cinco minutos. Eu conto.", back: "Devagar."}
+  - {when: {time: {hourFrom: 19, hourTo: 22}}, text: "Aqui no bar eu não falo de trabalho. Falo mal dele, que é outra coisa.", reply: "Então falo mal junto."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você escuta sem cutucar. Aqui isso vale mais que dinheiro.", reply: "Eu cutuco por dentro."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Diga o que quer e siga. Não tenho banco para você.", reply: "Já segui."}
+  - {when: {flag: operario_de_fornal}, text: "Você chegou depois de mim e saiu antes. Amanhã é o contrário, que eu anoto.", reply: "Amanhã eu chego primeiro.", back: "Quero ver."}
+  - {when: {flag: aprendiz_de_avel}, text: "Você ainda olha a chaminé como quem olha uma coisa. Daqui a um mês olha como parede.", reply: "E você, já olha como parede?", back: "Eu olho para ver se ainda está de pé."}
+  - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Ainda não tenho vontade de conversa. Fala o que for e me deixa.", reply: "Deixo. Depois eu volto."}
+  - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, text: "Hoje a prensa não deu um soluço. Passei o dia esperando, de desconfiada.", reply: "Ela pode só estar bem.", back: "Nada aqui está só bem."}
+  - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Sem a linha, a gente varre o chão da caldeiraria. Nunca esteve tão limpo nem tão pobre.", reply: "Se pagassem por chão limpo, a gente era rico."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está suando parado. Vai deitar, que febre não espera apito.", reply: "Vou deitar. Diz ao Hask que não é preguiça."}

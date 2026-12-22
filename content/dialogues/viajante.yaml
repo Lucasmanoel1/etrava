@@ -7,8 +7,9 @@ nodes:
   oi:
     text: "Estrada boa é a que acaba em sopa."
     choices:
-      - {text: "O que há de novo lá fora?", goto: novidades}
+      - {text: "O que há de novo lá fora?", alts: ["O que se conta na estrada?", "Que notícia traz?"], goto: novidades}
       - text: "Já viu árvore morta voltar?"
+        alts: ["Já viu árvore seca dar folha?", "Por onde andou, viu árvore reviver?"]
         when: {knows: {who: player, fact: arvore_voltou}}
         goto: poco
       - {text: "Boa sopa."}

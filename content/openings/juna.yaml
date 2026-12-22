@@ -3,66 +3,66 @@
 # Na assembleia o nó dela é `keep`; depois de dita a fala, no pátio, só as falas `only` da assembleia.
 npc: juna
 act1:
-  - "Doze fornos e eu ainda conto o apagado. Força do hábito, ou teimosia."
-  - "Bati uma barra hoje que parecia boa. Rachou no terceiro golpe, como gente que fala demais."
-  - "Mostra a mão. Hm. Mão de quem segura, não de quem bate."
-  - "Tem dia que o forno puxa reto e tem dia que puxa de lado. Hoje puxa de lado."
-  - "Meu joelho conhece o calor do forno pelo nome. Reclama antes de eu chegar."
-  - "Ferro bom avisa antes de quebrar. Gente boa, às vezes, também."
-  - "Não fica na porta. Corrente de ar estraga têmpera, e paciência também."
-  - "Comi em pé de novo. Na minha idade, sentar é compromisso."
-  - "O Nonô perguntou quantos anos eu tenho. Disse que mais que o forno cinco, e ele foi conferir."
-  - "Escória de ontem ainda no pátio. Ninguém tira porque todo mundo acha que é de outro."
-  - "Água no balde, sempre. Quem esquece o balde aprende com a mão."
-  - "Isso que você carrega é ferro de terceira. Serve, mas não confia nele."
-  - "Tem fuligem até na minha sopa. Pelo menos sei que é minha."
-  - "O fole do três geme como velho. Eu também, e ninguém troca nenhum dos dois."
-  - "Medi a parede do forno com o palmo. Engordou de fuligem, como todo mundo aqui."
-  - "Não me chama de mestra antes do almoço. Antes do almoço eu sou só velha."
-  - "Alguém pôs pão para assar na boca do forno grande. Saiu carvão com casca."
-  - "Gente nova chega achando que calor se aguenta. Calor não se aguenta, se respeita."
-  - "Dormi pouco e bati muito. A conta fecha amanhã."
-  - "O Caolho deitou na minha sombra a tarde inteira. Bicho esperto acha o lugar mais fresco do pátio."
-  - "Tenho uma tenaz mais velha que a Dalva. E mais firme, mas isso eu não digo a ela."
-  - "Fala devagar, que o ouvido esquerdo ficou no forno faz tempo."
+  - {text: "Doze fornos e eu ainda conto o apagado. Força do hábito, ou teimosia.", reply: "E ele responde à conta?", back: "Fica quieto. É resposta."}
+  - {text: "Bati uma barra hoje que parecia boa. Rachou no terceiro golpe, como gente que fala demais.", reply: "E a que não rachou?", back: "Essa ninguém comenta."}
+  - {text: "Mostra a mão. Hm. Mão de quem segura, não de quem bate.", reply: "E bater, se aprende?", back: "Aprende-se a errar menos no dedo."}
+  - {text: "Tem dia que o forno puxa reto e tem dia que puxa de lado. Hoje puxa de lado.", reply: "E o que faz a mestra?", back: "Bato de lado."}
+  - {text: "Meu joelho conhece o calor do forno pelo nome. Reclama antes de eu chegar.", reply: "E qual é o nome?", back: "Quatro. O quatro é o pior."}
+  - {text: "Ferro bom avisa antes de quebrar. Gente boa, às vezes, também.", reply: "E como se escuta?", back: "Calando o martelo."}
+  - {text: "Não fica na porta. Corrente de ar estraga têmpera, e paciência também.", reply: "Já entrei. Fechei.", back: "Bom. Agora fala do lado de dentro."}
+  - {text: "Comi em pé de novo. Na minha idade, sentar é compromisso.", reply: "Senta, e desmarca depois."}
+  - {text: "O Nonô perguntou quantos anos eu tenho. Disse que mais que o forno cinco, e ele foi conferir.", reply: "E qual ganhou?", back: "Deu empate. Ele me deu o benefício."}
+  - {text: "Escória de ontem ainda no pátio. Ninguém tira porque todo mundo acha que é de outro.", reply: "Eu tiro.", back: "Então agora é sua. Regra do pátio."}
+  - {text: "Água no balde, sempre. Quem esquece o balde aprende com a mão.", reply: "A mão tem boa memória.", back: "A minha tem doze lembranças."}
+  - {text: "Isso que você carrega é ferro de terceira. Serve, mas não confia nele.", reply: "E de primeira, onde se acha?", back: "Não se acha. Sobra."}
+  - {text: "Tem fuligem até na minha sopa. Pelo menos sei que é minha.", reply: "Dá gosto?", back: "Dá corpo."}
+  - {text: "O fole do três geme como velho. Eu também, e ninguém troca nenhum dos dois.", reply: "Eu troco o pano dele.", back: "E o meu? Deixa. Começa por ele."}
+  - {text: "Medi a parede do forno com o palmo. Engordou de fuligem, como todo mundo aqui.", reply: "E a do palmo?", back: "Encolheu. Deu na mesma."}
+  - {text: "Não me chama de mestra antes do almoço. Antes do almoço eu sou só velha.", reply: "E depois?", back: "Depois sou velha e almocei."}
+  - {text: "Alguém pôs pão para assar na boca do forno grande. Saiu carvão com casca.", reply: "Alguém comeu?", back: "O Nonô. Diz que ficou mais forte."}
+  - {text: "Gente nova chega achando que calor se aguenta. Calor não se aguenta, se respeita.", reply: "Vou respeitar daqui.", back: "Um passo mais. Respeito não é medo."}
+  - {text: "Dormi pouco e bati muito. A conta fecha amanhã.", reply: "E quem confere?", back: "As costas."}
+  - {text: "O Caolho deitou na minha sombra a tarde inteira. Bicho esperto acha o lugar mais fresco do pátio.", reply: "Você faz boa sombra.", back: "Larga, pelo menos."}
+  - {text: "Tenho uma tenaz mais velha que a Dalva. E mais firme, mas isso eu não digo a ela.", reply: "Ela já desconfia.", back: "Desconfia de tudo. Por isso presta."}
+  - {text: "Fala devagar, que o ouvido esquerdo ficou no forno faz tempo.", reply: "E o que o direito ouve?", back: "O que me interessa."}
 act2:
-  - "Mais carroça no portão do que forno aceso. A cidade cheira a cavalo."
-  - "O carvão subiu de novo. Agora eu meço brasa como quem mede sal."
-  - "Tem gente de fora pedindo turno. Olho a mão primeiro, a cara depois."
-  - "Fizemos uma grade nova para a janela do três. Ninguém sabe para quê, mas ficou bonita."
-  - "Já não jogo fora nem a rebarba. Ferro está mais caro que conselho."
-  - "Ensinei um rapaz de fora a segurar a tenaz. Segurou o dedo."
-  - "As noites esfriaram e o forno ficou disputado. Agora brigam pelo lado de dentro do muro."
-  - "Meu cabelo está mais branco que cinza. Antes era o contrário."
-  - "Contei os turnos da semana e faltou gente em dois. Fome cansa mais que calor."
-  - "Troquei o cabo do martelo. A cabeça é a mesma de trinta anos, o cabo é o quarto."
-  - "Gente demais passando, gente de menos ficando. Forno não se acende com quem passa."
-  - "Quebrei a tigela de barro. Comi na concha, e era melhor."
-  - "Vendi uma panela velha para comprar carvão. A panela era melhor negócio."
-  - "Meus olhos já não leem a cor do ferro de longe. Chego perto e queimo o nariz."
-  - "Pesei o pão de hoje na mão. Está mais leve que o de ontem, e o de ontem já era magro."
-  - "Achei uma ferradura enterrada no pátio. Pendurei na porta, que sorte velha ainda serve."
-  - "Quem chega de longe traz poeira no pescoço e pressa nos pés. A poeira eu tiro com água."
-  - "Fiz as contas do inverno de cabeça. Deu frio."
-  - "Tem menino do forno que já mede o ferro pelo som. Daqui a pouco eu sobro."
-  - "Remendaram meu avental com couro de bota. Agora ele anda sozinho."
+  - {text: "Mais carroça no portão do que forno aceso. A cidade cheira a cavalo.", reply: "O cavalo reclama igual?", back: "Do contrário."}
+  - {text: "O carvão subiu de novo. Agora eu meço brasa como quem mede sal.", reply: "E quanto custa um punhado?", back: "Um turno e um suspiro."}
+  - {text: "Tem gente de fora pedindo turno. Olho a mão primeiro, a cara depois.", reply: "E a minha, serviria?", back: "Mostraria que você já fugiu de serviço. Mas voltou."}
+  - {text: "Fizemos uma grade nova para a janela do três. Ninguém sabe para quê, mas ficou bonita.", reply: "É para olhar o fogo com moldura."}
+  - {text: "Já não jogo fora nem a rebarba. Ferro está mais caro que conselho.", reply: "O conselho também está de terceira."}
+  - {text: "Ensinei um rapaz de fora a segurar a tenaz. Segurou o dedo.", reply: "E o dedo passa bem?", back: "Passa. Agora aponta melhor."}
+  - {text: "As noites esfriaram e o forno ficou disputado. Agora brigam pelo lado de dentro do muro.", reply: "E quem ganha o lugar?", back: "Quem ronca menos."}
+  - {text: "Meu cabelo está mais branco que cinza. Antes era o contrário.", reply: "A cinza é que se cansou."}
+  - {text: "Contei os turnos da semana e faltou gente em dois. Fome cansa mais que calor.", reply: "E o que se faz?", back: "Encurta o turno e engrossa a sopa. Quando tem."}
+  - {text: "Troquei o cabo do martelo. A cabeça é a mesma de trinta anos, o cabo é o quarto.", reply: "Ainda é o mesmo martelo?", back: "Pergunta à mão. Ela diz que sim."}
+  - {text: "Gente demais passando, gente de menos ficando. Forno não se acende com quem passa.", reply: "Mas quem passa sopra um pouco.", back: "Uma vez. Forno quer todo dia."}
+  - {text: "Quebrei a tigela de barro. Comi na concha, e era melhor.", reply: "Ficou com uma colher e uma tigela só."}
+  - {text: "Vendi uma panela velha para comprar carvão. A panela era melhor negócio.", reply: "E sopa em quê?", back: "No carvão, não. Já perguntaram."}
+  - {text: "Meus olhos já não leem a cor do ferro de longe. Chego perto e queimo o nariz.", reply: "Eu digo a cor, de longe.", back: "Diz. E eu digo se você está errado."}
+  - {text: "Pesei o pão de hoje na mão. Está mais leve que o de ontem, e o de ontem já era magro.", reply: "O peso está indo para onde?", back: "Para quem vende."}
+  - {text: "Achei uma ferradura enterrada no pátio. Pendurei na porta, que sorte velha ainda serve.", reply: "Sorte enterrada rende?", back: "Rende ferrugem. Mas bem acomodada."}
+  - {text: "Quem chega de longe traz poeira no pescoço e pressa nos pés. A poeira eu tiro com água.", reply: "E a pressa?", back: "Essa, só o joelho."}
+  - {text: "Fiz as contas do inverno de cabeça. Deu frio.", reply: "Põe lenha na conta.", back: "Já pus. Foi aí que esfriou."}
+  - {text: "Tem menino do forno que já mede o ferro pelo som. Daqui a pouco eu sobro.", reply: "Você não sobra. Você ensina.", back: "Ensinar é sobrar devagar. Mas gosto."}
+  - {text: "Remendaram meu avental com couro de bota. Agora ele anda sozinho.", reply: "E para onde ele vai?", back: "Para o forno. Está bem treinado."}
 any:
-  - {when: {weather: chuva}, text: "Chuva no telhado do forno faz um chiado bom. É o único elogio que ele recebe."}
-  - {when: {weather: sol}, text: "Sol e forno no mesmo dia. A gente sua em dobro e reclama pela metade."}
-  - {when: {weather: nublado}, text: "Céu de cinza. Por um dia a fumaça não leva a culpa."}
-  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Cheguei antes de o forno acordar. Ele demora mais que eu."}
-  - {when: {time: {hourFrom: 20, hourTo: 22}}, text: "Já escureceu e eu ainda cheiro a brasa. Vou para casa levando o forno no cabelo."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu já sei medir. Não erro mais que dois dedos."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala do jeito que veio. Eu já sei o peso."}
-  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está quente demais para quem nem chegou perto do forno. Vai beber água e não discute."}
-  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite ouvindo o forno estalar de longe. Ou era o meu joelho."}
-  - {when: {flag: esteve_fora}, text: "Voltou com o passo mais curto. A estrada cobra no joelho."}
-  - {when: {flag: aprendiz_de_avel}, text: "Mão de Pedra-Mansa. Lá se bate ferro frio e se conversa muito."}
-  - {when: {flag: operario_de_fornal}, text: "Fornal tem forno maior e gente menor. Aqui é o contrário, e eu prefiro."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "O pátio está cheio e ninguém quer ser o primeiro. Parece ferro frio esperando martelo."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico de pé, que sentada eu não convenço ninguém."}
-  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Hoje a minha voz acaba antes do dia."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "A cadeira ficou para outro. A tenaz ficou comigo, que é a que pesa direito."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "Agora eu só tenho um forno para olhar. Ele não discute comigo."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "Fico com o turno das cinco. Velha acorda cedo de qualquer jeito."}
-  - {when: {flag: rota_tem_portao}, only: true, text: "Não me chama de mestra. O forno nunca chamou."}
+  - {when: {weather: chuva}, text: "Chuva no telhado do forno faz um chiado bom. É o único elogio que ele recebe.", reply: "Merecia mais um.", back: "Dá. Ele não escuta, mas eu conto."}
+  - {when: {weather: sol}, text: "Sol e forno no mesmo dia. A gente sua em dobro e reclama pela metade.", reply: "Reclamo pela outra metade."}
+  - {when: {weather: nublado}, text: "Céu de cinza. Por um dia a fumaça não leva a culpa.", reply: "Hoje quem apanha é a nuvem."}
+  - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Cheguei antes de o forno acordar. Ele demora mais que eu.", reply: "E do que ele acorda?", back: "De mau humor e de brasa. Como eu."}
+  - {when: {time: {hourFrom: 20, hourTo: 22}}, text: "Já escureceu e eu ainda cheiro a brasa. Vou para casa levando o forno no cabelo.", reply: "Assim ninguém pergunta onde você trabalha."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu já sei medir. Não erro mais que dois dedos.", reply: "E dois dedos para cima ou para baixo?", back: "Para baixo. Assim você surpreende."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fala do jeito que veio. Eu já sei o peso.", reply: "E quanto pesa?", back: "Menos do que você acha. Fala."}
+  - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está quente demais para quem nem chegou perto do forno. Vai beber água e não discute.", reply: "Não discuto. Estou indo.", back: "Já é febre, então."}
+  - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite ouvindo o forno estalar de longe. Ou era o meu joelho.", reply: "Os dois combinam o compasso."}
+  - {when: {flag: esteve_fora}, text: "Voltou com o passo mais curto. A estrada cobra no joelho.", reply: "E devolve em outro lugar?", back: "No olho. O seu está mais fundo."}
+  - {when: {flag: aprendiz_de_avel}, text: "Mão de Pedra-Mansa. Lá se bate ferro frio e se conversa muito.", reply: "E sai alguma coisa?", back: "Conversa. Às vezes sai uma foice."}
+  - {when: {flag: operario_de_fornal}, text: "Fornal tem forno maior e gente menor. Aqui é o contrário, e eu prefiro.", reply: "Eu também comecei a preferir.", back: "Fala baixo, que o seis fica vaidoso."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "O pátio está cheio e ninguém quer ser o primeiro. Parece ferro frio esperando martelo.", reply: "Alguém tem que dar a primeira batida.", back: "Tem. E eu já estou velha para ser sempre eu."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico de pé, que sentada eu não convenço ninguém.", reply: "Então eu fico de pé junto."}
+  - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Hoje a minha voz acaba antes do dia.", reply: "Guarda um pouco para mandar alguém calar.", back: "Essa parte eu faço com o olho."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "A cadeira ficou para outro. A tenaz ficou comigo, que é a que pesa direito.", reply: "E a sua mão, ficou leve?", back: "Ficou estranha. Leve é outra coisa."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Agora eu só tenho um forno para olhar. Ele não discute comigo.", reply: "Quer que eu discuta um pouco?", back: "Discute. Baixo. Sinto falta."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Fico com o turno das cinco. Velha acorda cedo de qualquer jeito.", reply: "Às cinco eu trago o pão.", back: "Às cinco menos dez. Velha não espera."}
+  - {when: {flag: rota_tem_portao}, only: true, text: "Não me chama de mestra. O forno nunca chamou.", reply: "E como ele chama?", back: "Estala. E eu vou."}

@@ -197,6 +197,10 @@ public final class Story {
                 yield (g.min() == null || value >= g.min()) && (g.max() == null || value <= g.max());
             }
             case Condition.Job j -> economy.canWork(content.jobs().get(j.id()));
+            case Condition.Selling s -> {
+                var m = content.merchants().get(s.id());
+                yield m != null && economy.noPonto(m);
+            }
             case Condition.Here h -> h.area().equals(world.areaId);
             case Condition.Location l -> {
                 etrava.sim.world.Lugares lugares = new etrava.sim.world.Lugares(content, world);
@@ -607,12 +611,13 @@ public final class Story {
             text = (text.isBlank() ? "" : text + " ") + content.facts().get(news.fact()).text(news.version());
             learn(PLAYER, news.fact(), news.version(), "claim", "npc:" + session.npcId, events);
         }
+        etrava.sim.content.OpeningsDef.Line abertura = null;
         if (session.abrindo && node.gossip() == null && node.speaker() == null && !node.keep()
                 && dialogue.start().stream().anyMatch(s -> s.target().equals(nodeId))
                 && aberturas.jaOuviu(session.npcId, nodeId)) { // já ouviu esta: mesma conversa, outra primeira fala
-            String abertura = aberturas.proxima(session.npcId);
+            abertura = aberturas.proxima(session.npcId);
             if (abertura != null) {
-                text = abertura;
+                text = abertura.text();
                 session.abrindo = false;
             }
         }
@@ -628,15 +633,8 @@ public final class Story {
         atualizarFalante(session);
         session.text = text;
         if (!text.isBlank()) session.history.add(new DialogueView.Line(session.speakerName, text));
-        session.choices.clear();
-        session.choiceIndex.clear();
-        for (int i = 0; i < node.choices().size(); i++) {
-            DialogueDef.Choice c = node.choices().get(i);
-            if (test(c.when(), session.npcId)) {
-                session.choices.add(new DialogueView.Choice(c.text(), c.tag()));
-                session.choiceIndex.add(i);
-            }
-        }
+        session.resposta = abertura != null && abertura.reply() != null ? abertura : null;
+        listarEscolhas(session, node);
         session.canContinue = session.choices.isEmpty();
         if (session.cena) { // a cena segue sozinha: no tempo da fala ou no prazo da escolha (sem escolher, o ramo padrão)
             long tick = world.clock.tick();
@@ -648,6 +646,57 @@ public final class Story {
                 session.autoAt = tick + Math.round(segundos * GameClock.TICKS_PER_SECOND) + session.extraTicks;
             }
         }
+    }
+
+    /**
+     * As escolhas visíveis do nó. Se a fala foi uma abertura, a resposta própria dela entra no lugar da despedida
+     * de sempre; as outras alternam entre as redações ({@code alts}) conforme a conversa.
+     */
+    private void listarEscolhas(DialogueSession session, DialogueDef.Node node) {
+        session.choices.clear();
+        session.choiceIndex.clear();
+        int vez = aberturas.conversas(session.npcId);
+        for (int i = 0; i < node.choices().size(); i++) {
+            DialogueDef.Choice c = node.choices().get(i);
+            if (session.resposta != null && c.despedida()) continue;
+            if (!test(c.when(), session.npcId) || !vendeAgora(c)) continue;
+            session.choices.add(new DialogueView.Choice(c.redacao(vez), c.tag()));
+            session.choiceIndex.add(i);
+        }
+        if (session.resposta != null && node.next() == null) {
+            session.choices.add(new DialogueView.Choice(session.resposta.reply(), null));
+            session.choiceIndex.add(DialogueSession.RESPOSTA);
+        }
+    }
+
+    /** Escolha que abre o comércio só aparece com o comerciante no ponto de venda. */
+    private boolean vendeAgora(DialogueDef.Choice c) {
+        for (Effect e : c.effects()) {
+            if (e instanceof Effect.StartTrade t) {
+                var m = content.merchants().get(t.id());
+                if (m != null && !economy.noPonto(m)) return false;
+            }
+        }
+        return true;
+    }
+
+    /** O jogador respondeu à abertura: o NPC pode retrucar, e a conversa segue; sem réplica, acaba ali. */
+    private void responder(DialogueSession s, DialogueDef.Node node, List<SimEvent> events) {
+        etrava.sim.content.OpeningsDef.Line fala = s.resposta;
+        s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), fala.reply()));
+        s.resposta = null;
+        if (fala.back() == null) {
+            close(events);
+            return;
+        }
+        s.text = fala.back();
+        s.history.add(new DialogueView.Line(s.speakerName, s.text));
+        listarEscolhas(s, node);
+        if (s.choices.size() <= 1) { // só sobrou a despedida: a réplica encerra
+            s.choices.clear();
+            s.choiceIndex.clear();
+        }
+        s.canContinue = s.choices.isEmpty();
     }
 
     // ---------------------------------------------------------------- cenas de grupo (F4-06)
@@ -780,9 +829,13 @@ public final class Story {
         DialogueSession s = world.dialogue;
         DialogueDef.Node node = s == null ? null : currentNode();
         if (node == null || index < 0 || index >= s.choiceIndex.size()) return;
-        DialogueDef.Choice choice = node.choices().get(s.choiceIndex.get(index));
         s.abrindo = false;
-        s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), choice.text()));
+        if (s.choiceIndex.get(index) == DialogueSession.RESPOSTA) {
+            responder(s, node, events);
+            return;
+        }
+        DialogueDef.Choice choice = node.choices().get(s.choiceIndex.get(index));
+        s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
         applyAll(choice.effects(), s.npcId, "npc:" + s.npcId, events);
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)
         if (choice.target() == null) close(events);

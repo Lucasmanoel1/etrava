@@ -8,8 +8,8 @@ nodes:
   forno:
     text: "Você vai ficar? Quanto tempo? Onde dorme?"
     choices:
-      - {text: "Quem é aquele cão?", goto: cao}
-      - {text: "O que você faz aqui?", goto: faz}
+      - {text: "Quem é aquele cão?", alts: ["E o cão, tem nome?", "Aquele bicho é seu?"], goto: cao}
+      - {text: "O que você faz aqui?", alts: ["Trabalha no forno também?", "Qual é o seu serviço?"], goto: faz}
       - {text: "Até mais."}
   cao:
     text: "Caolho. Tem um olho só e não gosta de ninguém. Só do Tavo."

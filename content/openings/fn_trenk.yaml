@@ -2,61 +2,61 @@
 # Oficina das sete às três, assembleia às quartas. Nas falas comuns não fala de edital, voto nem greve.
 npc: fn_trenk
 act1:
-  - "Contei os parafusos da bancada. Duzentos e doze. Contei de novo, duzentos e onze, e alguém vai me explicar."
-  - "Oficina às sete. Cheguei às seis e cinquenta, e a porta também estava fechada às seis e cinquenta."
-  - "Remendei a manga de novo. A manga tem mais linha que pano."
-  - "Na assembleia falo cinco minutos. Na oficina, nenhum. A garganta divide o dia."
-  - "Uma mulher me parou no mercado para reclamar do vizinho. Anotei. Não sei de quem é a culpa, mas anotei."
-  - "Uso lápis na oficina e caneta na assembleia. Lápis apaga."
-  - "Meu sapato tem um furo do tamanho de uma ficha. Quando sobrar uma ficha, eu tapo."
-  - "Dormi cinco horas. É uma a mais que ontem."
-  - "O mestre da oficina me chama de senhora quando quer coisa. Hoje me chamou duas vezes."
-  - "Me perguntaram se eu não me canso. Canso, sim. Às três e às nove."
-  - "Tem cadeira sobrando no salão. Gente é que falta."
-  - "Comprei um caderno novo. O velho tem o mesmo número de páginas, só que todas cheias."
-  - "Bati o dedo no torno. O torno nem percebeu."
-  - "Na quarta tem sopa no salão, quando alguém traz. Na última, trouxeram água quente com boa vontade."
-  - "Fale comigo andando. Parada eu durmo."
-  - "Minha mãe lavava roupa para o Alto. Nunca subi, e sei como é por dentro pelas manchas."
-  - "Votamos para pintar a porta do salão. Ganhou o cinza de novo, por falta de outra tinta."
-  - "Deixaram um banco quebrado na porta da oficina. Consertei antes de perguntar de quem era, e agora é meu."
-  - "O apito das três é o meu preferido. É o único que me deixa sair."
-  - "Ninguém me deve nada hoje. Conferi. É raro."
-  - "Gasto mais vela lendo ata do que lendo carta. Carta ninguém me manda."
+  - {text: "Contei os parafusos da bancada. Duzentos e doze. Contei de novo, duzentos e onze, e alguém vai me explicar.", reply: "Olha embaixo da bancada.", back: "Olhei. Achei um que não é nosso."}
+  - {text: "Oficina às sete. Cheguei às seis e cinquenta, e a porta também estava fechada às seis e cinquenta.", reply: "Dez minutos de graça para eles."}
+  - {text: "Remendei a manga de novo. A manga tem mais linha que pano.", reply: "Então é a linha que veste a senhora."}
+  - {text: "Na assembleia falo cinco minutos. Na oficina, nenhum. A garganta divide o dia.", reply: "Hoje eu faço a pergunta e a senhora descansa."}
+  - {text: "Uma mulher me parou no mercado para reclamar do vizinho. Anotei. Não sei de quem é a culpa, mas anotei.", reply: "E o vizinho?", back: "Vem amanhã reclamar dela. Já deixei a linha."}
+  - {text: "Uso lápis na oficina e caneta na assembleia. Lápis apaga.", reply: "E o que se escreve a caneta?", back: "Nome."}
+  - {text: "Meu sapato tem um furo do tamanho de uma ficha. Quando sobrar uma ficha, eu tapo.", reply: "Pago a ficha.", back: "Não. Aí ficava seu, o sapato."}
+  - {text: "Dormi cinco horas. É uma a mais que ontem.", reply: "Uma de cada vez, chega às oito."}
+  - {text: "O mestre da oficina me chama de senhora quando quer coisa. Hoje me chamou duas vezes.", reply: "Duas? Era coisa grande.", back: "Era uma porta emperrada. E pedir desculpa."}
+  - {text: "Me perguntaram se eu não me canso. Canso, sim. Às três e às nove.", reply: "Então passo às quatro."}
+  - {text: "Tem cadeira sobrando no salão. Gente é que falta.", reply: "Eu ocupo uma.", back: "Ocupe. E traga outro."}
+  - {text: "Comprei um caderno novo. O velho tem o mesmo número de páginas, só que todas cheias.", reply: "O que tinha no velho?", back: "Promessa. Dos outros."}
+  - {text: "Bati o dedo no torno. O torno nem percebeu.", reply: "O torno não pede licença."}
+  - {text: "Na quarta tem sopa no salão, quando alguém traz. Na última, trouxeram água quente com boa vontade.", reply: "Levo uma cebola na próxima.", back: "Então já é sopa."}
+  - {text: "Fale comigo andando. Parada eu durmo.", reply: "Andando, então. Para que lado?", back: "Para o do salão. É sempre para lá."}
+  - {text: "Minha mãe lavava roupa para o Alto. Nunca subi, e sei como é por dentro pelas manchas.", reply: "E como é?", back: "Vinho, tinta e nenhuma graxa."}
+  - {text: "Votamos para pintar a porta do salão. Ganhou o cinza de novo, por falta de outra tinta.", reply: "Perdeu para quem?", back: "Para o cinza velho. Foi por dois votos."}
+  - {text: "Deixaram um banco quebrado na porta da oficina. Consertei antes de perguntar de quem era, e agora é meu.", reply: "Banco bom é o que alguém consertou."}
+  - {text: "O apito das três é o meu preferido. É o único que me deixa sair.", reply: "O meu preferido é o que não toca."}
+  - {text: "Ninguém me deve nada hoje. Conferi. É raro.", reply: "Então eu fico devendo um bom-dia.", back: "Bom dia. Pronto, quites."}
+  - {text: "Gasto mais vela lendo ata do que lendo carta. Carta ninguém me manda.", reply: "Escrevo uma, se me disser o que pôr.", back: "Ponha que virá na quarta."}
 act2:
-  - "Pão com banha no almoço. Na sexta, banha com pão."
-  - "A oficina cortou uma hora e manteve a mesma peça. Fiz a conta, e a hora saiu do nosso lado."
-  - "Remendei a manga que eu tinha remendado. Agora é uma manga de remendo."
-  - "Fui à feira com três fichas e voltei com duas cebolas. A feira acha que fez bom negócio."
-  - "Tem menos gente no salão às quartas. As cadeiras não reclamam."
-  - "Me ofereceram o turno da noite. Recusei. Já trabalho de noite, só que sem paga."
-  - "O frio entra na oficina às seis. Às sete já é colega."
-  - "Escrevo a ata com letra menor, para economizar papel. Os olhos pagam."
-  - "Achei uma ficha no chão do mercado. Esperei meia hora pelo dono, e ninguém veio."
-  - "Tapei o furo do sapato. Gastei o cinto, e a calça agora conta comigo."
-  - "Dormi seis horas. Não vou dizer que gostei, porque vai acabar."
-  - "O mestre parou de me chamar de senhora. Não pede mais coisa, ou pede para outra."
-  - "A vela subiu. Tenho catorze, então vou ler menos ata."
-  - "Uma criança me segue até o salão para pegar o toco de lápis. Dei. Ela conta melhor que alguns."
-  - "Me deram uma lima nova na oficina. Foi a primeira coisa nova do mês, e não é minha."
-  - "Comi sentada hoje. Não aconteceu nada, e eu fiquei desconfiada."
-  - "As mãos racharam e a lima pega na rachadura. Passo banha, a mesma do pão."
-  - "O caderno chegou na última página. Agora escrevo na capa, por dentro."
-  - "Quarta passada fiquei rouca. Falei com as mãos, e entenderam melhor."
-  - "Me perguntam as horas como se eu soubesse de tudo. As horas, às vezes, eu sei."
-  - "O torno da oficina ganhou apelido. Eu não uso, porque ele não respondeu a nenhum."
+  - {text: "Pão com banha no almoço. Na sexta, banha com pão.", reply: "E no sábado?", back: "No sábado se lembra."}
+  - {text: "A oficina cortou uma hora e manteve a mesma peça. Fiz a conta, e a hora saiu do nosso lado.", reply: "Eles cortam sempre do mesmo lado."}
+  - {text: "Remendei a manga que eu tinha remendado. Agora é uma manga de remendo.", reply: "Já dá para votar qual é o original."}
+  - {text: "Fui à feira com três fichas e voltei com duas cebolas. A feira acha que fez bom negócio.", reply: "E ela não contou das cebolas passadas."}
+  - {text: "Tem menos gente no salão às quartas. As cadeiras não reclamam.", reply: "Gente cansada também não reclama. É esse o perigo.", back: "É. Anotei."}
+  - {text: "Me ofereceram o turno da noite. Recusei. Já trabalho de noite, só que sem paga.", reply: "Pede hora dobrada da ata."}
+  - {text: "O frio entra na oficina às seis. Às sete já é colega.", reply: "Frio devia pagar cota também."}
+  - {text: "Escrevo a ata com letra menor, para economizar papel. Os olhos pagam.", reply: "Leio para a senhora, um dia.", back: "A minha letra? Boa sorte."}
+  - {text: "Achei uma ficha no chão do mercado. Esperei meia hora pelo dono, e ninguém veio.", reply: "Eu diria que era minha.", back: "E eu diria: descreva."}
+  - {text: "Tapei o furo do sapato. Gastei o cinto, e a calça agora conta comigo.", reply: "Uma coisa tapa e outra cai."}
+  - {text: "Dormi seis horas. Não vou dizer que gostei, porque vai acabar.", reply: "Não conto a ninguém. Sete amanhã."}
+  - {text: "O mestre parou de me chamar de senhora. Não pede mais coisa, ou pede para outra.", reply: "A outra pode ser pior.", back: "Tomara. Coitada."}
+  - {text: "A vela subiu. Tenho catorze, então vou ler menos ata.", reply: "Cabe tudo em catorze?", back: "Cabe, se ninguém discursar."}
+  - {text: "Uma criança me segue até o salão para pegar o toco de lápis. Dei. Ela conta melhor que alguns.", reply: "Daqui a dez anos ela faz a ata."}
+  - {text: "Me deram uma lima nova na oficina. Foi a primeira coisa nova do mês, e não é minha.", reply: "Usa como se fosse.", back: "Lima não é de quem usa. Ainda."}
+  - {text: "Comi sentada hoje. Não aconteceu nada, e eu fiquei desconfiada.", reply: "Come sentada amanhã também, para acostumar."}
+  - {text: "As mãos racharam e a lima pega na rachadura. Passo banha, a mesma do pão.", reply: "Fecha a mão perto da estufa.", back: "Fecho perto da lima. É o que há."}
+  - {text: "O caderno chegou na última página. Agora escrevo na capa, por dentro.", reply: "Passo na Nena e trago um.", back: "Traga pautado. Eu pago."}
+  - {text: "Quarta passada fiquei rouca. Falei com as mãos, e entenderam melhor.", reply: "O que elas disseram?", back: "Que não. Não se confunde."}
+  - {text: "Me perguntam as horas como se eu soubesse de tudo. As horas, às vezes, eu sei.", reply: "E que horas são?", back: "Hora de parar de perguntar."}
+  - {text: "O torno da oficina ganhou apelido. Eu não uso, porque ele não respondeu a nenhum.", reply: "Ele é tímido."}
 any:
-  - {when: {weather: fumaca}, text: "Fumaça baixa, e todo mundo tossindo no mesmo compasso. Dá quase para votar."}
-  - {when: {weather: chuva_fina}, text: "A chuva fina entra pela telha do salão. Ponho o balde na terceira fila, que lá ninguém senta mesmo."}
-  - {when: {opinion: {npc: npc, min: 25}}, text: "Você aparece e não pede nada. Anoto isso também, do lado bom."}
-  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale curto. Hoje eu já ouvi gente demais."}
-  - {when: {flag: operario_de_fornal}, text: "Conheço a sua cara da fila do pagamento. Nesse dia é a cara de todo mundo."}
-  - {when: {flag: aprendiz_de_avel}, text: "Na sua terra tem assembleia? Ou um decide e os outros comem?"}
-  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Seis da manhã no portão, e eu cheguei às cinco e meia. O frio chegou antes."}
-  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Contei quem veio hoje. Contei de novo, para não ter de acreditar."}
-  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Trouxeram pão de casa, cortado fino para dar para todos. Deu, por pouco."}
-  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Não sento. Quem senta aqui, a guarda anota como cansaço."}
-  - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, text: "Durmo mais agora. Não recomendo o motivo."}
-  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Estou cansada de outro jeito. Do jeito que dá para dormir."}
-  - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, text: "Cumprimento todo mundo do mesmo jeito, os que voltaram e os que não. Deu trabalho aprender."}
-  - {when: {arc: {id: c3_tracado, stage: sem_greve}}, text: "A assembleia de quarta foi curta. Tem quarta que é melhor ser curta."}
+  - {when: {weather: fumaca}, text: "Fumaça baixa, e todo mundo tossindo no mesmo compasso. Dá quase para votar.", reply: "A favor de quê?", back: "De vento."}
+  - {when: {weather: chuva_fina}, text: "A chuva fina entra pela telha do salão. Ponho o balde na terceira fila, que lá ninguém senta mesmo.", reply: "Sento na quarta, então."}
+  - {when: {opinion: {npc: npc, min: 25}}, text: "Você aparece e não pede nada. Anoto isso também, do lado bom.", reply: "E do lado ruim, tem o quê?", back: "Ainda nada. Conserve."}
+  - {when: {opinion: {npc: npc, max: -15}}, text: "Fale curto. Hoje eu já ouvi gente demais.", reply: "Curto: força."}
+  - {when: {flag: operario_de_fornal}, text: "Conheço a sua cara da fila do pagamento. Nesse dia é a cara de todo mundo.", reply: "Nesse dia eu evito espelho."}
+  - {when: {flag: aprendiz_de_avel}, text: "Na sua terra tem assembleia? Ou um decide e os outros comem?", reply: "Um decide, dizem. E o resto conta outra história.", back: "Então é igual. Só falta a ata."}
+  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Seis da manhã no portão, e eu cheguei às cinco e meia. O frio chegou antes.", reply: "Amanhã eu chego antes dos dois."}
+  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Contei quem veio hoje. Contei de novo, para não ter de acreditar.", reply: "Conta comigo dessa vez.", back: "Já estava contado."}
+  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Trouxeram pão de casa, cortado fino para dar para todos. Deu, por pouco.", reply: "Trago o meu amanhã."}
+  - {when: {arc: {id: c3_tracado, stage: greve_de_pe}}, only: true, text: "Não sento. Quem senta aqui, a guarda anota como cansaço.", reply: "Fico de pé do lado."}
+  - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, text: "Durmo mais agora. Não recomendo o motivo.", reply: "A senhora fez o que dava.", back: "Fiz. É isso que não deixa dormir direito."}
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Estou cansada de outro jeito. Do jeito que dá para dormir.", reply: "Dorme. A gente guarda o salão."}
+  - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, text: "Cumprimento todo mundo do mesmo jeito, os que voltaram e os que não. Deu trabalho aprender.", reply: "Vi. E aprendi também."}
+  - {when: {arc: {id: c3_tracado, stage: sem_greve}}, text: "A assembleia de quarta foi curta. Tem quarta que é melhor ser curta.", reply: "Curta e com todo mundo inteiro."}

@@ -16,6 +16,7 @@ nodes:
     text: "O eixo de ontem ainda está torto. Não vai se endireitar sozinho."
     choices:
       - text: "Termino o eixo agora."
+        alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
       - text: "Tem um homem de fora perguntando por gente de Mir."
@@ -39,7 +40,7 @@ nodes:
   noite:
     text: "Apaga a vela quando deitar. Vela não cresce em árvore."
     choices:
-      - {text: "Boa noite.", goto: boa_noite}
+      - {text: "Boa noite.", alts: ["Vou indo. Boa noite.", "Até amanhã, tio."], goto: boa_noite}
       - text: "Tem um homem de fora perguntando por gente de Mir."
         when: {all: [{knows: {who: player, fact: forasteiro_pergunta}}, {not: {flag: avel_negou}}]}
         goto: nega
@@ -128,6 +129,7 @@ nodes:
     text: "O torno ainda puxa para a esquerda. Isso eu não inventei."
     choices:
       - text: "Termino o eixo agora."
+        alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
       - {text: "Até mais."}
@@ -137,6 +139,7 @@ nodes:
     choices:
       - {text: "O que ele queria?", goto: queria}
       - text: "Termino o eixo agora."
+        alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
       - {text: "Até mais."}
@@ -151,6 +154,7 @@ nodes:
       - {learn: {who: player, fact: avel_contou_quatro_vezes, certainty: claim}}
     choices:
       - text: "Termino o eixo agora."
+        alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
       - {text: "Até mais."}
@@ -160,12 +164,12 @@ nodes:
     text: "Não é hora de conversa."
     effects: [{learn: {who: player, fact: avel_guardado_no_vau, certainty: witnessed}}]
     choices:
-      - {text: "Você está bem?", goto: guardado_bem}
+      - {text: "Você está bem?", alts: ["Como está hoje?", "E você, tio?"], goto: guardado_bem}
       - {text: "Foi por causa de Mir?", goto: guardado_mir}
       - text: "E as crianças, as da carroça?"
         when: {knows: {who: player, fact: eram_quatro}}
         goto: guardado_criancas
-      - {text: "Posso trazer alguma coisa?", goto: guardado_lima}
+      - {text: "Posso trazer alguma coisa?", alts: ["Precisa de alguma coisa?", "O que eu trago para você?"], goto: guardado_lima}
       - {text: "Até mais."}
   guardado_bem:
     text: "Come e dorme. O homem ali anota tudo, até isso."

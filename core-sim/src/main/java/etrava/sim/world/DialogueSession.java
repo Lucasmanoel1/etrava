@@ -23,6 +23,11 @@ public final class DialogueSession implements DialogueView {
     public boolean canContinue;
     public final List<Line> history = new ArrayList<>();
 
+    /** Em {@link #choiceIndex}: a resposta própria da abertura, que não é escolha do nó. */
+    public static final int RESPOSTA = -1;
+    /** A abertura que espera a resposta do jogador, ou null. */
+    public etrava.sim.content.OpeningsDef.Line resposta;
+
     /** O NPC ainda não disse a fala que recebe o jogador: o nó de início já ouvido troca o texto por uma abertura. */
     public boolean abrindo;
 

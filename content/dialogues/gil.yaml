@@ -16,7 +16,7 @@ nodes:
   oi:
     text: "Pode passar, mas pela minha terra, não pela do Bento. Lá dá azar."
     choices:
-      - {text: "Que história é essa da divisa?", goto: divisa}
+      - {text: "Que história é essa da divisa?", alts: ["E a divisa, Gil?", "Me conta o seu lado da divisa."], goto: divisa}
       - text: "As estacas deram a faixa para você."
         when: {arc: {id: h2_divisa, stage: demarcada}}
         goto: deram

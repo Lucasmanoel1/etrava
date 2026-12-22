@@ -34,7 +34,7 @@ class RoteiroTest {
             new Condition.Arc("a1_nalia", List.of("impasse"), null), new Condition.Prop("arvore", "morta"),
             new Condition.Remembers("npc", "visita", "player"), new Condition.Chance(0.25),
             new Condition.Has("sopa", 2, 5), new Condition.Skill("labia", 3.0, null),
-            new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"),
+            new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"), new Condition.Selling("taverna"),
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),
             new Condition.Location(null, "pedra_mansa"), new Condition.KnowsPlace("posto_encruzilhada"),
             new Condition.Caravan("caravana_do_sal", "viajando", "posto_encruzilhada"), new Condition.Companion("avel"),

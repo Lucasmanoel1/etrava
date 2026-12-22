@@ -21,9 +21,11 @@ public record OpeningsDef(String npc, boolean passing, List<Line> act1, List<Lin
 
     /**
      * @param when só entra no baralho enquanto passa (chuva, hora, doença, opinião)
+     * @param reply o que o jogador pode responder a esta fala; toma o lugar da despedida do diálogo
+     * @param back  a réplica do NPC a essa resposta; null = a conversa acaba na resposta
      * @param only enquanto passa, só as falas marcadas assim valem (quem está de cama não fala do quintal)
      */
-    public record Line(String text, Condition when, boolean only) {
+    public record Line(String text, Condition when, boolean only, String reply, String back) {
         public boolean free() { return Condition.ALWAYS.equals(when); }
         /** Como o save lembra que esta fala já saiu; mexer no texto faz dela uma fala nova. */
         public String key() { return Integer.toHexString(text.hashCode()); }
@@ -46,13 +48,18 @@ public record OpeningsDef(String npc, boolean passing, List<Line> act1, List<Lin
                 lines(root.path("act2"), npc), lines(root.path("any"), npc));
     }
 
+    private static String opcional(JsonNode n, String campo) {
+        String v = n.path(campo).asText("");
+        return v.isBlank() ? null : v;
+    }
+
     private static List<Line> lines(JsonNode array, String npc) {
         List<Line> l = new ArrayList<>();
         for (JsonNode n : array) {
             String text = n.isTextual() ? n.asText() : n.path("text").asText("");
             if (text.isBlank()) throw new IllegalArgumentException("abertura sem texto em " + npc);
             l.add(new Line(text, n.isTextual() ? Condition.ALWAYS : Rules.condition(n.get("when")),
-                    n.path("only").asBoolean(false)));
+                    n.path("only").asBoolean(false), opcional(n, "reply"), opcional(n, "back")));
         }
         return List.copyOf(l);
     }

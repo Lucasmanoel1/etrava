@@ -9,6 +9,7 @@ nodes:
     text: "Entro às duas, quando a caldeira já está quente e todo mundo já gritou o que tinha para gritar. Dá para trabalhar em paz."
     choices:
       - text: "Tem gente sua em Fornal?"
+        alts: ["Você tem família aqui?", "Alguém te espera em casa?"]
         when: {not: {flag: jonas_falou_irmao}}
         goto: irmao
       - {text: "Bom turno."}

@@ -20,8 +20,10 @@ nodes:
     text: "O edital foi afixado conforme o regulamento. Se foi arrancado, afixa-se outro. Não é tarefa que eu escolha."
     choices:
       - text: "As casas do traçado, como ficam?"
+        alts: ["E quem mora no traçado?", "E as casas, senhor?"]
         goto: casas
       - text: "A assinatura no pé do edital, de quem é?"
+        alts: ["Quem assinou o edital?", "Esse nome no fim, de quem é?"]
         when: {has: {item: edital_tracado}}
         goto: assinatura
       - {text: "Não o detenho."}

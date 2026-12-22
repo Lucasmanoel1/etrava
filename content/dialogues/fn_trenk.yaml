@@ -24,9 +24,11 @@ nodes:
         when: {all: [{not: {has: {item: edital_tracado}}}, {not: {flag: trenk_deu_edital}}]}
         goto: copia
       - text: "Por que o traçado passa pelo Fundo?"
+        alts: ["E por que logo pelo Fundo?", "Não tinha outro lado para passar?"]
         when: {not: {flag: trenk_falou_norte}}
         goto: norte
       - text: "Posso ouvir a assembleia?"
+        alts: ["Tem lugar para quem só escuta?", "Posso entrar na assembleia?"]
         when:
           all:
             - {weekday: [qua]}
@@ -59,6 +61,7 @@ nodes:
       - text: "E a conta das casas, quem paga?"
         goto: casas
       - text: "Posso ouvir a assembleia?"
+        alts: ["Tem lugar para quem só escuta?", "Posso entrar na assembleia?"]
         when:
           all:
             - {weekday: [qua]}
@@ -84,6 +87,7 @@ nodes:
         when: {not: {flag: furou_greve}}
         goto: furar
       - text: "Posso ouvir a assembleia?"
+        alts: ["Tem lugar para quem só escuta?", "Posso entrar na assembleia?"]
         when:
           all:
             - {weekday: [qua]}

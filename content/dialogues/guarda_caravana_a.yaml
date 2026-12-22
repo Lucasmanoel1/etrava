@@ -6,8 +6,8 @@ nodes:
   vigia:
     text: "Parado é quando eu trabalho. Andando, só acompanho."
     choices:
-      - {text: "Muito perigo na estrada?", goto: perigo}
-      - {text: "Quem manda aqui?", goto: chefe}
+      - {text: "Muito perigo na estrada?", alts: ["Viu alguma coisa hoje?", "A estrada está segura?"], goto: perigo}
+      - {text: "Quem manda aqui?", alts: ["Quem é que dá as ordens?", "Falo com quem, aqui?"], goto: chefe}
       - {text: "Até."}
   perigo:
     text: "O de sempre. Quem faz barulho, quem não faz, e quem faz de conta."
