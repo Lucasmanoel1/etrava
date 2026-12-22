@@ -14,6 +14,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. NÃ£o edite Ã
 | `bicho.ovelha` | spritesheet | arte/bichos/ovelha.png<br>arte/bichos/ovelha.json | Blender (tools/blender/bichos/ovelha.yaml) + pixelizador | proprio | ok |
 | `bicho.pintinho` | spritesheet | arte/bichos/pintinho.png<br>arte/bichos/pintinho.json | Blender (tools/blender/bichos/pintinho.yaml) + pixelizador | proprio | ok |
 | `bicho.pombo` | spritesheet | arte/bichos/pombo.png<br>arte/bichos/pombo.json | Blender (tools/blender/bichos/pombo.yaml) + pixelizador | proprio | ok |
+| `bicho.rato` | spritesheet | arte/bichos/rato.png<br>arte/bichos/rato.json | Blender (tools/blender/bichos/rato.yaml) + pixelizador | proprio | ok |
 | `deco.amora` | sprite | arte/natureza/amora_a.png<br>arte/natureza/amora_b.png<br>arte/natureza/amora_a.json | Blender (tools/blender/natureza/arbustos.yaml) + pixelizador | proprio | ok |
 | `deco.arbusto` | sprite | arte/natureza/sabugueiro_a.png<br>arte/natureza/arbusto_b.png<br>arte/natureza/zimbro_a.png<br>arte/natureza/zimbro_b.png<br>arte/natureza/sabugueiro_a.json | Blender (tools/blender/natureza/arbustos.yaml) + pixelizador | proprio | ok |
 | `deco.capim` | sprite | arte/decoracao/capim_1.png<br>arte/decoracao/capim_2.png<br>arte/decoracao/capim_1.json | Blender (tools/blender/decoracao/miudos.yaml) + pixelizador | proprio | ok |

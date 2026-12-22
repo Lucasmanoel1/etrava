@@ -382,6 +382,37 @@
   set: "comum"
   source: "Blender (tools/blender/bichos/pombo.yaml) + pixelizador"
   license: "proprio"
+- id: "bicho.rato"
+  type: "spritesheet"
+  file: "arte/bichos/rato.png"
+  meta: "arte/bichos/rato.json"
+  frame:
+  - 48
+  - 25
+  anchor:
+  - 24.0
+  - 15.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 6.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 12.0
+      stride: 0.46
+    correr:
+      start: 16
+      frames: 8
+      fps: 16.0
+      stride: 0.69
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/rato.yaml) + pixelizador"
+  license: "proprio"
 - id: "deco.amora"
   type: "sprite"
   file: "arte/natureza/amora_a.png"
@@ -7243,6 +7274,8 @@
   anchor:
   - 56.0
   - 82.0
+  frames: 8
+  fps: 6.0
   meta: "arte/objetos/fn_varal.json"
   scale: 2
   set: "caldris"

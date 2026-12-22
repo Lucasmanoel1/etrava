@@ -1644,3 +1644,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Decisão:** cada trabalho soa no quadro em que a ferramenta bate (`app/Oficios.java`, `assets/config/oficios.yaml`): martelo, enxada, fardo, água, louça, papel, moedas. Volume pela distância; o ferreiro bate em séries com pausa. Sons CC0 dos pacotes já usados.
 - **Alternativa descartada:** pôr o martelo no som de fundo da vila (tocaria à noite e longe da forja).
+
+## D-219 — Varal ao vento e ratos em Fornal
+- **Data:** 2026-12-22.
+- **Decisão:** o varal ganhou pano de malha com 8 quadros de vento e lençol de linho claro (`tools/blender/caldris/varal.py`, tarefa `objetos_ao_vento`); mesma pegada e mesmo ID. À noite (20h30 às 5h) saem ratos perto dos postes da fila da sopa e do mercado e no cais; correm de quem chega (`bicho.rato`, `fauna.yaml`).
+- **Motivo do módulo à parte:** o cache do render é por script; mexer em `moveis.py` refaria os outros 31 objetos de Caldris sem mudar nenhum. A forma `varal` de `moveis.py` ficou sem uso e sai quando aquele arquivo mudar por outro motivo.
+- **Alternativa descartada:** balançar o varal com o `Vento.java` (moveria os postes junto).

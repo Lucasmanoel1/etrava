@@ -450,3 +450,42 @@ grupos:
     parado: [ciscar, ciscar, parado]
     passo: 0.45
     sombra: 0.32
+
+  # Ratos: de noite, onde sobrou sopa
+  - area: fornal_fundo
+    especies: [bicho.rato]
+    quantos: 3
+    em: [53, 46.6]   # na luz do poste, entre os bancos e o cais
+    raio: 2.4
+    de: 20.5
+    ate: 5
+    foge: 2.6
+    parado: [parado]
+    passo: 0.9
+    sombra: 0.2
+
+  # Ratos do cais
+  - area: fornal_fundo
+    especies: [bicho.rato]
+    quantos: 2
+    ponto: roda_cais
+    raio: 2.4
+    de: 20.5
+    ate: 5
+    foge: 2.6
+    parado: [parado]
+    passo: 0.9
+    sombra: 0.2
+
+  # Ratos do mercado fechado
+  - area: fornal_meio
+    especies: [bicho.rato]
+    quantos: 3
+    em: [27.5, 37]   # poste ao lado das bancas
+    raio: 2.6
+    de: 20.5
+    ate: 5
+    foge: 2.6
+    parado: [parado]
+    passo: 0.9
+    sombra: 0.2

@@ -5,8 +5,8 @@
   "animations" : {
     "parado" : {
       "start" : 0,
-      "frames" : 1,
-      "fps" : 8.0
+      "frames" : 8,
+      "fps" : 6.0
     }
   },
   "points" : { }

@@ -1,0 +1,15 @@
+# Rato de Fornal (D-219): sai à noite, encostado nas paredes, e some quando alguém chega.
+tipo: bicho
+especie: rato
+id: rato
+manifesto: {id: bicho.rato, papel: camada}
+pixelorama: true
+quadro: [64, 48]
+ancora: [32, 30]
+direcoes: 8
+tamanho: 1.15
+rampas: {pelo: pelo_lobo, pele: tijolo}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 6}
+  - {nome: andar, quadros: 8, fps: 12, passada: 0.4}
+  - {nome: correr, quadros: 8, fps: 16, passada: 0.6}

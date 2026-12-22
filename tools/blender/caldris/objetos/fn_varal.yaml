@@ -1,11 +1,11 @@
 # D-211: Varal com roupa. Pegada 3 x 0.6 m, altura 2.1 m.
-# Formas em caldris/moveis.py; pegada em content/props/caldris.yaml.
-tipo: objetos_caldris
+# D-219: o pano mexe; forma em caldris/varal.py; pegada em content/props/caldris.yaml.
+tipo: objetos_ao_vento
 id: fn_varal
 quadro: [246, 206]
 ancora: [123, 137]
 manifesto:
   - {id: prop.fn_varal, folhas: [fn_varal]}
 elementos:
-  - {nome: fn_varal, forma: varal}
+  - {nome: fn_varal, forma: varal, quadros: 8, fps: 6}
 pixelizador: {ambiente: 0.30, difusa: 0.52}

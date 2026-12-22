@@ -276,9 +276,69 @@ QUAD = {"parado": _quad(lobo.parado), "andar": _quad(lobo.andar), "correr": _qua
         "deitado": _quad(lobo.deitado), "sentado": quad_sentado, "pastar": quad_pastar}
 
 
+# ------------------------------------------------------------------ rato
+
+def montar_rato(p):
+    """Pequeno demais para um esqueleto de verdade: corpo, cabeça, rabo comprido e quatro patinhas."""
+    c = Ave(p)
+    k = c.k
+    rp = p.get("rampas", {})
+    pelo = materiais.material("pelo_rato", rp.get("pelo", "tecido_marrom"), k=0.35, ruido=60.0, oa=0.7, luz_min=0.10)
+    pele = materiais.material("pele_rato", rp.get("pele", "tijolo"), k=0.0, oa=0.4, luz_min=0.25)
+    r = _j(c, "raiz", camera.raiz(), (0, 0, 0))
+    corpo = _j(c, "corpo", r, (0, 0, 0.085))
+    cab = _j(c, "cabeca", corpo, (0.13, 0, 0.015))
+    r1 = _j(c, "rabo1", corpo, (-0.15, 0, -0.015))
+    r2 = _j(c, "rabo2", r1, (-0.14, 0, 0))
+    _bola("tronco", 0.105 * k, pelo, corpo, centro=(-0.03 * k, 0, 0), escala=(1.45, 0.86, 0.80), sub=1)
+    _bola("cranio", 0.064 * k, pelo, cab, centro=(0.015 * k, 0, 0), escala=(1.25, 0.9, 0.9), sub=1)
+    _bola("focinho", 0.034 * k, pele, cab, centro=(0.088 * k, 0, -0.012 * k), sub=0, segs=8)
+    for lado, s_ in (("e", 1), ("d", -1)):
+        _bola("orelha_" + lado, 0.036 * k, pele, cab, centro=(-0.015 * k, s_ * 0.048 * k, 0.050 * k), escala=(0.5, 1, 1), sub=0, segs=8)
+        ponto("olho_" + lado, cab, (0.055 * k, s_ * 0.040 * k, 0.020 * k), frente=(1, s_ * 0.8, 0))
+        for par, x in (("f", 0.075), ("t", -0.095)):
+            pe = _j(c, "pata_%s_%s" % (par, lado), corpo, (x, s_ * 0.055, -0.035))
+            _bola("pe_%s_%s" % (par, lado), 0.026 * k, pele, pe, centro=(0.012 * k, 0, -0.036 * k), escala=(1.4, 0.9, 0.7), sub=0, segs=8)
+    for i_, j_ in enumerate((r1, r2)):
+        ob = _tubo("rabo_%d" % i_, 0.15 * k, 0.020 * k - 0.006 * k * i_, 0.013 * k - 0.005 * k * i_, pele, j_, sub=0, segmentos=6)
+        ob.rotation_euler.y = math.pi / 2
+    return c
+
+
+def _rato_base(c):
+    for v in c.j.values():
+        v.rotation_euler = (0.0, 0.0, 0.0)
+    c.j["corpo"].location = (0.0, 0.0, 0.085 * c.k)
+
+
+def rato_parado(c, t, p):
+    """Fareja: a cabeça sobe e treme, o rabo desenha no chão."""
+    _rato_base(c)
+    f = 2 * math.pi * t
+    c.j["cabeca"].rotation_euler.y = -0.25 - 0.15 * math.sin(2 * f)
+    c.j["cabeca"].rotation_euler.z = 0.4 * math.sin(f)
+    c.j["rabo1"].rotation_euler.z = 0.35 + 0.15 * math.sin(f)
+    c.j["rabo2"].rotation_euler.z = 0.5 + 0.2 * math.sin(f)
+
+
+def rato_andar(c, t, p):
+    _rato_base(c)
+    f = 2 * math.pi * t
+    c.j["corpo"].location.z += 0.012 * c.k * abs(math.sin(f))
+    for par, fase in (("f_e", 0), ("t_d", 0), ("f_d", 0.5), ("t_e", 0.5)):
+        c.j["pata_" + par].rotation_euler.y = 0.75 * math.sin(f + 2 * math.pi * fase)
+    c.j["rabo1"].rotation_euler.z = 0.30 * math.sin(f)
+    c.j["rabo2"].rotation_euler.z = -0.40 * math.sin(f)
+
+
+RATO = {"parado": rato_parado, "andar": rato_andar, "correr": rato_andar}
+
+
 def montar(p):
+    if p["especie"] == "rato":
+        return montar_rato(p)
     return montar_ave(p) if p["especie"] == "ave" else montar_quadrupede(p)
 
 
 def ciclos(p):
-    return AVE if p["especie"] == "ave" else QUAD
+    return {"ave": AVE, "rato": RATO}.get(p["especie"], QUAD)

@@ -22,6 +22,8 @@
 
 **Depois (D-217, D-218):** árvores e mato balançam com o vento (`docs/capturas/vida/vento.gif`); o trabalho se ouve (martelo em séries, enxada, fardo, água, louça, papel).
 
+**Fornal (D-219):** a roupa do varal balança (`docs/capturas/vida/varal.gif`) e há ratos à noite perto dos postes.
+
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação

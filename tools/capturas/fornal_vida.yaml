@@ -1,0 +1,7 @@
+# D-219: varal ao vento e ratos de Fornal.
+padrao: {semente: 5, tamanho: [1920, 1080], quadros: 120}
+
+cenas:
+  - {nome: fn_varal, area: fornal_fundo, cmds: ["hora 12", "area fornal_fundo", "tp 22 50.5", "zoom 2"], quadros: 260, sequencia: {inicio: 150, passo: 10, quadros: 8}}
+  - {nome: fn_ratos, area: fornal_fundo, cmds: ["hora 23", "area fornal_fundo", "tp 56 50", "zoom 1"], quadros: 420}
+  - {nome: fn_ratos_mercado, area: fornal_meio, cmds: ["hora 23", "area fornal_meio", "tp 31 39", "zoom 1"], quadros: 420}
