@@ -24,7 +24,7 @@
 
 **Fornal (D-219):** a roupa do varal balança (`docs/capturas/vida/varal.gif`) e há ratos à noite perto dos postes.
 
-**Gente e chuva (D-220):** quem está à toa vira para quem chega; a chuva bate no chão em anéis.
+**Gente e chuva (D-220):** quem está à toa vira para quem chega; a chuva bate no chão em anéis e tem som, abafado dentro de casa (D-221; ouvir `assets/audio/livre/ambiente/chuva*.ogg`).
 
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 

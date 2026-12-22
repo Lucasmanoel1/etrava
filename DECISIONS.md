@@ -1655,3 +1655,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Decisão:** NPC ou figurante parado à toa vira para o jogador que chega a 2,3 m, perde o interesse em 5 a 9 s e volta ao que olhava; quem trabalha, dorme, senta ou luta não vira (`app/Olhares.java`). Só desenho: a direção na simulação não muda. Na chuva, gotas abrem anéis no chão (`render/Respingos.java`) e somem borboletas, mariposas, vaga-lumes e bandos no céu.
 - **Alternativa descartada:** balão ou cumprimento em texto ao passar (repete e cansa).
+
+## D-221 — A chuva tem som
+- **Data:** 2026-12-22.
+- **Decisão:** a chuva, que era muda, ganhou uma camada de som por cima do ambiente do lugar: cheia fora, abafada dentro de casa, nenhuma embaixo da terra. Volume pela força da chuva, no canal Ambiente. Gravação CC0 de Ylmir (opengameart.org/content/rain-loopable), montada em laço por `tools/scripts/audio_livre.py --id=amb.chuva`.
+- **Alternativa descartada:** ruído sintetizado (soa a chiado).

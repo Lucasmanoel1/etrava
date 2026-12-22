@@ -597,9 +597,11 @@ public final class EtravaGame extends ApplicationAdapter {
      * ({@code SceneRenderer.climaLuz}). Depois da cena ({@link #desenharClima}): só os traços de chuva.
      */
     private void atualizarClima(WorldView v) {
-        if (!ctx.areaDeFora) {
-            ctx.scene.climaLuz = null;
-            ctx.scene.chuva = 0;
+        ctx.scene.climaLuz = null;
+        ctx.scene.chuva = 0;
+        var entrada = ctx.content.areaEntry(v.areaId());
+        if (entrada != null && entrada.dark()) {   // embaixo da terra não se ouve chuva
+            ctx.audio.rain(0, true);
             return;
         }
         int dia = v.clock().day();
@@ -607,8 +609,11 @@ public final class EtravaGame extends ApplicationAdapter {
         String ontem = ctx.climaForcado != null ? hoje
                 : etrava.client.render.ClimaTela.tempoDe(ctx.content, v.areaId(), v.seed(), dia - 1, null);
         ctx.clima.definir(hoje, ontem, v.clock().minuteOfDay());
+        float chuva = Math.min(1f, ctx.clima.chuva + 0.35f * ctx.clima.fina);
+        ctx.audio.rain((float) Math.sqrt(chuva), !ctx.areaDeFora);   // a fina ainda se ouve
+        if (!ctx.areaDeFora) return;
         ctx.scene.climaLuz = ctx.clima.luz();
-        ctx.scene.chuva = Math.min(1f, ctx.clima.chuva + 0.35f * ctx.clima.fina);
+        ctx.scene.chuva = chuva;
     }
 
     private void desenharClima(float dt) {

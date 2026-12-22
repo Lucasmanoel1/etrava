@@ -41,7 +41,8 @@ public final class AudioPlayer implements Disposable {
     private final Map<String, List<Sound>> sounds = new HashMap<>();
     private final Set<String> warned = new HashSet<>();
     private final Random rnd = new Random();
-    private final Loop music = new Loop(Channel.MUSICA), ambience = new Loop(Channel.AMBIENTE);
+    private final Loop music = new Loop(Channel.MUSICA), ambience = new Loop(Channel.AMBIENTE),
+            rain = new Loop(Channel.AMBIENTE);
     private final boolean enabled;
 
     public AudioPlayer(Path assetsDir, AssetManifest manifest, Settings settings) {
@@ -64,6 +65,12 @@ public final class AudioPlayer implements Disposable {
         ambience.request(manifest.has(specific) ? specific : id);
     }
 
+    /** D-221: a chuva por cima do ambiente; {@code forca} 0..1 (0 = não chove); {@code dentro}: abafada pelo telhado. */
+    public void rain(float forca, boolean dentro) {
+        rain.request(forca < 0.05f ? null : dentro ? "amb.chuva.dentro" : "amb.chuva");
+        if (forca >= 0.05f) rain.ganho = forca;
+    }
+
     public void sfx(String id) { play(id, Channel.EFEITOS, 1f, 1f); }
 
     public void sfx(String id, float volume, float pitch) { play(id, Channel.EFEITOS, volume, pitch); }
@@ -74,6 +81,7 @@ public final class AudioPlayer implements Disposable {
     public void update(float dt) {
         music.update(dt);
         ambience.update(dt);
+        rain.update(dt);
     }
 
     public float volume(Channel c) {
@@ -186,6 +194,7 @@ public final class AudioPlayer implements Disposable {
         private float in = 0f, out = 0f;
         /** Segundos de silêncio que faltam até a próxima faixa da lista; negativo = não está esperando. */
         private float espera = -1f;
+        private float ganho = 1f;
 
         Loop(Channel channel) { this.channel = channel; }
 
@@ -231,7 +240,7 @@ public final class AudioPlayer implements Disposable {
         void update(float dt) {
             in = Math.min(1f, in + dt / FADE);
             out = Math.max(0f, out - dt / FADE);
-            float vol = volume(channel);
+            float vol = volume(channel) * ganho;
             if (cur != null) {
                 cur.setVolume(in * vol);
                 if (espera < 0f && !cur.isLooping() && !cur.isPlaying()) {

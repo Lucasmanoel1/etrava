@@ -73,6 +73,7 @@ PACOTES = {
     "oga_cat": ("cat_softmew.wav", OGA + "cat_softmew.wav", "Kerzoven", "CC0", "opengameart.org/content/cat-purr-meow"),
     "oga_dog": ("dog.7z", OGA + "dog.7z", "pauliuw", "CC0", "opengameart.org/content/dog-sounds"),
     "oga_crow": ("crow_caw.wav", OGA + "crow_caw.wav", "zeroisnotnull", "CC0", "opengameart.org/content/crow-caw"),
+    "ylmir_rain": ("rain_ogg.zip", OGA + "Rain%20OGG.zip", "Ylmir", "CC0", "opengameart.org/content/rain-loopable"),   # D-221
     "oga_crows": ("Crows.ogg", OGA + "Crows.ogg", "IgnasD", "CC0", "opengameart.org/content/crows-singing"),
     "oga_wings": ("wings_flap_large.zip", OGA + "wings_flap_large.zip", "AntumDeluge / michaelvanham", "CC0",
                   "opengameart.org/content/large-wings-flap"),
@@ -458,6 +459,20 @@ def fazer_ambientes(entradas):
     x = espalhar(ronco + f + vapor(len(ronco) / SR, -34), martelo, 30, (0.10, 0.30))
     feitos["amb.fabrica"] = (laco(x, 5), credito("commons_wind", "pagdev_fire", "tinysized"))
 
+    gravar_ambientes(feitos, entradas)
+    fazer_chuva(entradas)
+
+
+def fazer_chuva(entradas):
+    """D-221: a chuva, por cima do ambiente do lugar; `dentro` é a mesma, abafada pelo telhado."""
+    fora = [ler(fonte("ylmir_rain/%d.ogg" % i)) for i in (3, 4)]
+    n = min(map(len, fora))
+    x = nivelar(fora[0][:n], -27) * 0.75 + nivelar(fora[1][:n], -27) * 0.75
+    gravar_ambientes({"amb.chuva": (laco(x, 3), credito("ylmir_rain")),
+                      "amb.chuva.dentro": (laco(nivelar(filtro(x, grave=650), -33), 3), credito("ylmir_rain"))}, entradas)
+
+
+def gravar_ambientes(feitos, entradas):
     for aid, (x, cred) in feitos.items():
         rel = "audio/livre/ambiente/" + aid.replace("amb.", "").replace(".", "_") + ".ogg"
         kb = gravar(os.path.join(RAIZ, "assets", rel), np.clip(x, -0.9, 0.9), 0.7) // 1024
@@ -516,14 +531,15 @@ def main():
     global PREFIXO_SFX
     PREFIXO_SFX = next((a[5:] for a in sys.argv[1:] if a.startswith("--id=")), "sfx.")
     if PREFIXO_SFX != "sfx.":
-        so = "efeitos"
+        so = "chuva" if PREFIXO_SFX.startswith("amb.chuva") else "efeitos"
     if "--baixar" in sys.argv:
         baixar_tudo()
-    familias = {"musica": ("musica.", fazer_musicas), "efeitos": (PREFIXO_SFX, fazer_efeitos), "ambiente": ("amb.", fazer_ambientes)}
+    familias = {"musica": ("musica.", fazer_musicas), "efeitos": (PREFIXO_SFX, fazer_efeitos), "ambiente": ("amb.", fazer_ambientes),
+                "chuva": ("amb.chuva", fazer_chuva)}
     entradas = []
     prefixos = []
     for nome, (prefixo, fazer) in familias.items():
-        if so and so != nome:
+        if so and so != nome or not so and nome == "chuva":   # a chuva já sai com os ambientes
             continue
         print(nome + ":")
         fazer(entradas)

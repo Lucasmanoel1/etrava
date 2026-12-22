@@ -308,3 +308,15 @@
   files: [audio/livre/efeitos/oficio_papel_1.ogg, audio/livre/efeitos/oficio_papel_2.ogg]
   source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
   license: CC0
+
+- id: amb.chuva
+  type: music
+  file: audio/livre/ambiente/chuva.ogg
+  source: "Ylmir (opengameart.org/content/rain-loopable, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.chuva.dentro
+  type: music
+  file: audio/livre/ambiente/chuva_dentro.ogg
+  source: "Ylmir (opengameart.org/content/rain-loopable, CC0). Montado em laço"
+  license: CC0
