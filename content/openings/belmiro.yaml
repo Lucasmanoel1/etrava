@@ -46,6 +46,8 @@ act2:
   - {text: "Se quiser conversa, paga um chá. Se quiser conselho, paga dois.", reply: "Um chá. O conselho eu já sei qual é.", back: "Dois chás, então. Estou com sede."}
   - {text: "Quiseram que eu arrancasse um dente bom por engano. Arranquei o certo, e ele ainda reclamou.", reply: "O certo doeu menos?", back: "O certo gritou por ele."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.armario_belmiro}, text: "O frasco do \"não\" você não abriu. Reparei. Obrigado.", reply: "O que tem nele?", back: "Não. Está escrito."}
   - {when: {weather: chuva}, text: "Chuva, e eu com joelho de velho. A cidade molha, eu estalo.", reply: "E eu trago a música."}
   - {when: {weather: sol}, text: "Sol desses é queimadura na certa. Vou deixar o unguento à vista.", reply: "Vou andar pela sombra.", back: "Que pena. Digo: que juízo."}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Ainda não tomei nada quente. Se for sangrar, sangra devagar.", reply: "Hoje estou inteiro.", back: "Então faz o chá, já que está inteiro."}

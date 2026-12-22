@@ -46,6 +46,8 @@ act2:
   - {text: "Fiz as contas do inverno três vezes. Na terceira parei de somar e fui lavrar.", reply: "Lavrar é uma conta também."}
   - {text: "O milho saiu baixo e teimoso este ano. Puxou a mim.", reply: "Então vai dar trabalho para arrancar."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.ferramentas_gil}, text: "Você viu a pá do Gil. Meu nome ainda está no cabo?", reply: "Raspado. Mas dá para ler.", back: "Ele nunca soube raspar direito. Fui eu que ensinei errado."}
   - {when: {weather: chuva}, text: "Mais água. Meu campo já não sabe onde guardar.", reply: "Manda um pouco para o poço."}
   - {when: {weather: chuva}, text: "Chove igual para todo mundo, mas na minha ponta chove dobrado. Sempre foi assim.", reply: "A nuvem conhece o seu nome."}
   - {when: {weather: sol}, text: "Sol desses racha a terra e a minha nuca. A terra reclama menos.", reply: "Lenço molhado na nuca ajuda.", back: "A Odila diz isso. Não dou razão."}

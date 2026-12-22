@@ -46,6 +46,8 @@ act2:
   - {text: "A gente se acostuma com tudo. Até com se acostumar.", reply: "Até com o Firmino medindo?", back: "Até. Quase."}
   - {text: "Na minha idade, dia sem dor é dia que eu esqueci de prestar atenção.", reply: "Então hoje não repare."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.batente_casa_vazia}, text: "Vi você medindo os riscos da casa vazia. Eu lembro de quando ainda eram três.", reply: "E quem riscava?", back: "Quem tinha canivete e tempo. Hoje ninguém tem os dois."}
   # ---- o arco D1 (o nó de cobre): perde o sono e não sabe por quê
   - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Ouvi o galo começar a cantar. Fui eu que acordei ele. Que vergonha para o galo.", reply: "Pede desculpa a ele cedinho.", back: "Já pedi. Ele não me olhou."}
   - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "A noite é comprida quando a gente fica olhando para ela.", reply: "Conta alguma coisa boa nela.", back: "Contei. Sobrou noite."}

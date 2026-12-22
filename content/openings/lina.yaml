@@ -46,6 +46,9 @@ act2:
   - {text: "Já guardei pão para a viagem três vezes. Comi os três.", reply: "Então falta pouco: só a fome acabar."}
   - {text: "Aqui ninguém muda de lugar. Nem as cadeiras. Eu arrasto uma de vez em quando, só para ver.", reply: "Põe aquela perto da janela.", back: "Já pus ontem. Ela pôs de volta."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: carta_praca_levada}, text: "Sumiu um papel meu da praça. Não estou perguntando. Estou dizendo que sumiu.", reply: "O vento.", back: "O vento sabe ler, agora."}
+  - {now: true, when: {all: [{flag: carta_praca_lida}, {not: {flag: carta_praca_levada}}]}, text: "A pedra da praça mudou de lugar. Dois dedos. Eu conheço aquela pedra.", reply: "Não li até o fim.", back: "Tinha quatro linhas. Todo mundo lê até o fim."}
   # ---- o arco D1 (o nó de cobre): perde o sono e não sabe por quê
   - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Passei a noite ouvindo a mãe roncar. Antes eu só ouvia o fim.", reply: "E agora?", back: "Agora eu sei a música inteira."}
   - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Fechei o olho para piscar e quase não abri.", reply: "Senta um minuto. Eu grito se ela vier.", back: "Um minuto. Conta alto."}

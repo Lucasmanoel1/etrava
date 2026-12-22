@@ -46,6 +46,8 @@ act2:
   - {text: "Fiz um banco para a porta de casa. Cabe um só, que é para ninguém ficar.", reply: "Eu falo em pé.", back: "É para isso que serve."}
   - {text: "Bom dia, ou boa tarde. Já não sei, que hoje começou cedo demais.", reply: "Bom o que for.", back: "Isso. Assim não erra."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.marco_norte.fundo}, text: "Andou de joelho junto da minha pedra. Perdeu alguma coisa?", reply: "O musgo está do lado errado.", back: "Musgo cresce onde quer. Você devia fazer igual e ir crescer longe."}
   - {when: {weather: chuva}, text: "Chuva lava o azar. Por isso eu fico um pouco debaixo dela.", reply: "Posso ficar também?", back: "Um pouco para lá. O meu azar é grande."}
   - {when: {weather: nublado}, text: "Céu fechado assim eu não semeio. Meu pai dizia que a semente fica triste.", reply: "Então conta uma piada para ela."}
   - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Fim de tarde é a hora de falar dos outros. Começo por quem?", reply: "Pela direção ou pelo nome?", back: "Pela direção, claro."}

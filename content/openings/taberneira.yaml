@@ -44,6 +44,8 @@ act2:
   - {text: "Consertaram a mesa do fundo com prego torto. Combina com a mesa.", reply: "Mesa torta não derruba caneca de quem bebe depressa."}
   - {text: "Quer um conselho? Nunca case com quem promete lavar a panela depois.", reply: "E prometer lavar depois de comer, vale?", back: "É a mesma promessa, com a barriga cheia."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.porta_taverna.0}, text: "Te vi olhando o barril. O balde é para lavar o chão.", reply: "Chão de cerveja.", back: "Chão que não reclama. Aprende com ele."}
   - {when: {weather: chuva}, text: "Chove, e de repente todo mundo gosta da minha sopa.", reply: "Com chuva ou sem chuva, eu gosto."}
   - {when: {weather: chuva}, text: "A goteira mudou de lugar. Eu mudei o balde.", reply: "Podia pôr o balde debaixo do Bento."}
   - {when: {weather: chuva}, text: "Com essa chuva, até quem me deve aparece.", reply: "Então reza para chover a semana toda."}

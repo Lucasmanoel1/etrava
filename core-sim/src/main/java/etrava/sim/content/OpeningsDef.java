@@ -24,8 +24,9 @@ public record OpeningsDef(String npc, boolean passing, List<Line> act1, List<Lin
      * @param reply o que o jogador pode responder a esta fala; toma o lugar da despedida do diálogo
      * @param back  a réplica do NPC a essa resposta; null = a conversa acaba na resposta
      * @param only enquanto passa, só as falas marcadas assim valem (quem está de cama não fala do quintal)
+     * @param now  dita antes de qualquer outra, uma vez só: a reação a algo que o jogador fez (D-228)
      */
-    public record Line(String text, Condition when, boolean only, String reply, String back) {
+    public record Line(String text, Condition when, boolean only, String reply, String back, boolean now) {
         public boolean free() { return Condition.ALWAYS.equals(when); }
         /** Como o save lembra que esta fala já saiu; mexer no texto faz dela uma fala nova. */
         public String key() { return Integer.toHexString(text.hashCode()); }
@@ -59,7 +60,7 @@ public record OpeningsDef(String npc, boolean passing, List<Line> act1, List<Lin
             String text = n.isTextual() ? n.asText() : n.path("text").asText("");
             if (text.isBlank()) throw new IllegalArgumentException("abertura sem texto em " + npc);
             l.add(new Line(text, n.isTextual() ? Condition.ALWAYS : Rules.condition(n.get("when")),
-                    n.path("only").asBoolean(false), opcional(n, "reply"), opcional(n, "back")));
+                    n.path("only").asBoolean(false), opcional(n, "reply"), opcional(n, "back"), n.path("now").asBoolean(false)));
         }
         return List.copyOf(l);
     }

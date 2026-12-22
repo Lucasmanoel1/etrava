@@ -44,6 +44,8 @@ act2:
   - {text: "Quem anda com sorte tem de tomar cuidado com o ciúme dos outros. Eu ando com os dois.", reply: "O ciúme leva mais tempo para passar."}
   - {text: "Dormi no feno e acordei com uma galinha no peito. Pelo menos alguém confia em mim.", reply: "Ela não joga. Por isso."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.mesa_dados.fundo}, text: "Andou passando o dedo na mesa, do meu lado. Farpa ali é funda.", reply: "Não era farpa. Era chumbo.", back: "Então lava a mão antes de comer. E antes de falar."}
   # ---- H3: o que ficou depois da briga
   - {when: {arc: {id: h3_apostas, stage: briga}}, text: "O Ciro anda batendo prego como se o prego tivesse culpa. Eu não fiz nada com o prego.", reply: "Vai lá e pede desculpa.", back: "Ao prego? ...Um dia desses."}
   - {when: {arc: {id: h3_apostas, stage: lauro_barrado}}, text: "A Marta me olha como quem conta colher. Eu nem gosto de colher.", reply: "Falta alguma?", back: "Uma. Mas foi para mexer um caldo."}

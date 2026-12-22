@@ -29,6 +29,8 @@ act2:
   - {text: "Sal caro, vela cara, papel caro. Só a lembrança continua de graça, e pesa igual.", reply: "Eu ajudo a carregar uma.", back: "Então escuta, um dia desses. É assim que se carrega."}
   - {text: "Hoje ninguém se machucou. Escrevi isso também; é a linha de que eu mais gosto.", reply: "É uma linha bonita.", back: "É a mais curta também."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.velas_sete.fundo}, text: "Você ficou de cócoras diante do sete, olhando a cera. Achou o que queria?", reply: "São da mesma mão. Uma vida inteira.", back: "Tem mão que não aprende a parar. Deixa ela."}
   - {when: {weather: chuva}, text: "Chuva no pátio lava a escória. Por um dia o chão fica da cor de antes.", reply: "Que cor era?", back: "Vermelho de tijolo novo. Olha ali."}
   - {when: {weather: nublado}, text: "Dia cinza. Escrevo perto da janela, que a vela eu guardo para a noite.", reply: "Fico de lado, para não tapar a luz."}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, o forno ainda está morno. É a hora de olhar sem queimar o rosto.", reply: "O que se vê?", back: "Os tijolos de dentro. São mais claros."}

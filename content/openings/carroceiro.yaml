@@ -46,6 +46,10 @@ act2:
   - {text: "Ensinei a mula a parar com assobio. Agora ela para quando qualquer um assobia.", reply: "E quem assobia mais?", back: "Um passarinho. Já me atrasou meio dia."}
   - {text: "Faz tempo que não levo carga que não seja sal. Já sonho com saco.", reply: "E o que o saco faz?", back: "Fica. É um sonho parado."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: pos_pedra_na_estrada}, text: "Tem pedra nova na pilha. Foi você, que carroceiro põe do outro lado.", reply: "Tem lado?", back: "Tem. O de quem volta. Você acertou sem querer."}
+  - {now: true, when: {flag: amarrou_fita}, text: "Vi a sua tira na vara do vau. Agora o rio sabe o seu pano.", reply: "E isso é bom?", back: "É melhor do que ele não saber."}
+  - {now: true, when: {flag: roda_cravos}, text: "A roda da beira da estrada perdeu os cravos. Era do meu cunhado.", reply: "Ele quer de volta?", back: "Ele, não. Ele já não quer nada. Usa bem."}
   - {when: {weather: chuva}, text: "Chuva entra no eixo e a roda muda de voz. Hoje ela canta rouca.", reply: "Dá um gole de graxa."}
   - {when: {weather: sol}, text: "Sol forte seca a madeira. A roda reclama de sede.", reply: "Molha ela um pouco.", back: "Aí incha e reclama de aperto."}
   - {when: {here: estrada}, text: "No Posto a mula descansa e eu remendo. Um dia eu descanso e ela remenda.", reply: "E quem segura o martelo?", back: "Ela morde melhor que eu bato."}

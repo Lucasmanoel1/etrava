@@ -46,6 +46,8 @@ act2:
   - {text: "Hoje faltaram dois. Um com febre, o outro com motivo. Escrevi os dois como febre.", reply: "O senhor escreveu certo.", back: "Escrevi. Não espalhe."}
   - {text: "O vapor anda mais quente este mês. Ou eu é que esfriei, também pode ser.", reply: "É ela. O senhor continua morno."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.casa_hask_det}, text: "Você ficou parado diante da minha porta. Se é recado, é na caldeiraria.", reply: "Tinha uma carta fechada.", back: "Tem. Fechada ela ainda pode ser outra coisa."}
   - {when: {weather: fumaca}, text: "Com essa fumaça eu leio a lousa de perto. De longe ela diz o que quiser.", reply: "E o que ela diz a meu respeito?", back: "De longe, que está tudo certo."}
   - {when: {weather: chuva_fina}, text: "Goteira em cima da fornalha quatro. Chia o turno inteiro, e ninguém consegue cochilar em pé.", reply: "Põe um balde com a cota escrita."}
   - {when: {time: {hourFrom: 5.5, hourTo: 6.5}}, text: "Cedo assim, só eu e a caldeira acordados. Ela pelo menos não reclama de mim.", reply: "Eu também não reclamo. Hoje."}

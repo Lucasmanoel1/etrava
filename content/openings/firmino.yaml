@@ -46,6 +46,9 @@ act2:
   - {text: "Um gato dormiu em cima da cova da ponta. Deixei, que companhia ali faz falta.", reply: "Bom gato.", back: "Já tem nome. Fica entre nós três."}
   - {text: "Você anda diferente de quando te vi a primeira vez. Mais firme ou mais cansado; de longe é igual.", reply: "Põe os dois.", back: "Então é adulto."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: devolveu_o_cavalo}, text: "Vi o que você pôs na pedra pequena. Calcei a roda, que ele estava caindo.", reply: "Quem é que está ali?", back: "Alguém que ia gostar. O resto está no livro, e o livro não está aberto."}
+  - {now: true, when: {all: [{flag: pegou_o_cavalo}, {not: {flag: devolveu_o_cavalo}}]}, text: "Isso na sua mão é brinquedo. Você não tem idade nem filho.", reply: "Achei no mato.", back: "No mato ele ficou esse tempo todo. Não era do mato."}
   - {when: {weather: chuva}, text: "Chuva assim desce pelas covas sem pedir licença. Vou ter que ajeitar a terra de todo mundo.", reply: "Eu ajudo com um lado.", back: "O lado de cá. São mais leves."}
   - {when: {weather: nublado}, text: "Dia cinzento. Os de lá dentro gostam; ninguém reclama do sol.", reply: "Vamos deixar eles aproveitarem."}
   - {when: {time: {hourFrom: 5, hourTo: 8}}, text: "Cedo assim a terra está mole. Cavo antes que ela endureça e mude de ideia.", reply: "Então não atraso o senhor."}

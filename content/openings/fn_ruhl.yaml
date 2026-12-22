@@ -46,6 +46,8 @@ act2:
   - {text: "Tem gente pagando com botão. Botão bom eu aceito; já tenho um casaco quase inteiro.", reply: "O meu casaco está ficando sem.", back: "Então beba devagar."}
   - {text: "Ninguém pergunta como eu vou. Por isso continuo abrindo.", reply: "E como você vai?", back: "Aberto."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.balcao_ruhl}, text: "Olhou embaixo do balcão. Viu o porrete ou viu a linha de costura?", reply: "A linha.", back: "Então bebe sossegado. Quem só vê o porrete, eu sirvo de pé."}
   - {when: {weather: fumaca}, text: "Fecha a porta, que a fumaça entra sem pagar.", reply: "Fechada. Ela que pague do outro lado."}
   - {when: {weather: chuva_fina}, text: "Chuva fina é bom para o bar. Ninguém quer molhar a cabeça; prefere molhar por dentro.", reply: "Então vim ao lugar certo."}
   - {when: {time: {hourFrom: 0, hourTo: 2}}, text: "Quase duas. Tudo o que você disser agora eu já esqueci.", reply: "Então vou dizer uma verdade: a cerveja é boa.", back: "Já esqueci."}

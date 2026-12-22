@@ -46,6 +46,9 @@ act2:
   - {text: "Não é dia de feira em lugar nenhum, e mesmo assim eu abro.", reply: "Abrir já é meia venda."}
   - {text: "Achei uma moeda de Caldris no fundo da gaveta. Não sei quem pagou com ela, mas pagou mal.", reply: "Guarda. Um dia alguém pergunta.", back: "Alguém já perguntou. Foi por isso que guardei."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: roubou_trouxa}, text: "Quatro moedas com linha vermelha grudada. Moeda conta de onde veio, se a pessoa não limpa.", reply: "Achei na estrada.", back: "Todo mundo acha. Alguns acham antes de o dono perder."}
+  - {now: true, when: {flag: visto.placa_encruzilhada}, text: "Você ficou parado na placa do jeito que param os que querem o norte. Não tem norte.", reply: "A tábua foi arrancada.", back: "Serviu de lenha. Foi um inverno comprido."}
   - {when: {weather: chuva}, text: "Com chuva o freguês entra e não compra. Mas entra, que já é um começo.", reply: "Só vim me secar.", back: "Está vendo? É um começo."}
   - {when: {weather: chuva}, text: "Lona encharcada, sal coberto. Se pingar no sal, eu choro em moeda.", reply: "Eu seguro uma ponta da lona.", back: "Segura. Isso vale um biscoito velho."}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Acabei de abrir. O primeiro preço do dia é o mais caro, é tradição.", reply: "Então eu volto no segundo.", back: "O segundo é igual, mas sem tradição."}

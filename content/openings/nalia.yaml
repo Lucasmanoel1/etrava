@@ -44,6 +44,8 @@ act2:
   - {text: "Vi a lua de dia. Ninguém mais quis olhar.", reply: "Eu olho. Ainda está lá."}
   - {text: "Achei um fio branco no meu cabelo. Era linha mesmo.", reply: "Linha branca também é sinal de trabalho."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.arvore_nalia_det.fundo}, text: "Você achou o lugar liso. É ali que dá para escutar.", reply: "Escutar o quê?", back: "Encosta. Ou não encosta. Você não ia dormir depois."}
   # ---- o arco A1
   - {when: {arc: {id: a1_nalia, stage: restauracao}}, text: "Nasceram mais duas folhas. Uma é torta, gosto mais dela.", reply: "Gosto das tortas também."}
   - {when: {arc: {id: a1_nalia, stage: restauracao}}, text: "Vem devagar. Tem um passarinho escolhendo galho.", reply: "Fico parado. Qual ele quer?", back: "O mais fino. Ele não pensa."}

@@ -45,6 +45,8 @@ act2:
   - {text: "Juro pelo cheiro de carvão que o mês vai melhorar. O mês passado também jurei.", reply: "E esse jurou de volta?", back: "Esse mês não é de palavra."}
   - {text: "Por minha mãe, que me ensinou a jurar: ninguém regateia como gente com fome. Eu também regateio.", reply: "Então empatamos com fome.", back: "Juro que é a melhor maneira de empatar."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.botas_cobre.fundo}, text: "Você chegou olhando para o pé de todo mundo. Viu as botas da estrada do cobre, então. Com escória na sola.", reply: "Você sabe quem?", back: "Sei contar os que faltam. Não sei escolher qual."}
   - {when: {weather: chuva}, text: "Juro que papel encerado não molha. Mesmo assim, vou cobrir a banca.", reply: "É só para o mapa não ter frio."}
   - {when: {weather: sol}, text: "Pelo sol que está fazendo, a tinta seca antes de eu terminar a letra.", reply: "Então faz letra menor.", back: "Menor ninguém lê, e aí ninguém reclama. Gênio!"}
   - {when: {weather: nublado}, text: "Juro pelo céu fechado que ele abre de tarde. Você trouxe chapéu?", reply: "Não trouxe. O seu apareceu?", back: "Não. Mas ainda juro por ele."}

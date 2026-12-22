@@ -48,6 +48,8 @@ act2:
   - {text: "Senta. Hoje eu não pergunto nada, nem o nome; estou cansada demais.", reply: "Senta você. Eu sirvo.", back: "Você derrama. ...A concha está ali."}
   - {text: "Uma moça deixou um lenço bordado em vez de pagar. Uso no cabelo, e ela continua devendo.", reply: "Ficou bem.", back: "Ela também achava. Por isso deixou."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.garrafas_brasa}, text: "Leu o bilhete da garrafa. \"Devo duas.\" Já são cinco, mas ele não sabe que eu conto.", reply: "E por que guarda?", back: "Porque o resto deve e não escreve."}
   - {when: {weather: chuva}, text: "Chuva lá fora e goteira no quarto dois. Aqui dentro é só um pouco melhor.", reply: "Um pouco já é bastante."}
   - {when: {weather: chuva}, text: "Molhado não senta no banco forrado. Senta no de madeira, que seca.", reply: "Fico no de madeira.", back: "E levanta de vez em quando, para ele respirar."}
   - {when: {weather: sol}, text: "Sol bom para estender lençol. Se vir pano no quintal, desvia.", reply: "Desvio. E se eu esbarrar?", back: "Aí você lava."}

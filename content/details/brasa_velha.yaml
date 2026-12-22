@@ -63,7 +63,7 @@
   name: Tigela com nome
   prop: vest_tigela
   see:
-    - {text: "\"CAOLHO\", em letra de menino. Por baixo, mais antigo e bem cortado, outro nome: \"do Tavo\"."}
+    - {text: "\"CAOLHO\", em letra de criança. Por baixo, mais antigo e bem cortado, outro nome: \"do Tavo\"."}
 - id: roda_brasa
   area: brasa_velha
   at: [45.4, 31.0]

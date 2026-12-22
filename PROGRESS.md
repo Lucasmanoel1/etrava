@@ -14,9 +14,11 @@
 - **25 objetos novos** no cenário, em 46 lugares: altar de bonés, amarelinha, quadros de avisos, velas no forno sete, botas na beira do canal.
 - Vinte têm uma segunda camada para quem tem Observação. Algumas se ligam entre si, sem aviso.
 
+**Depois (D-228):** 46 reações de 37 pessoas ao que o jogador examinou ou mexeu, a partir da segunda conversa. Exemplo: ler ou levar a carta da praça e falar com Lina duas vezes.
+
 **Como ver:** andar pela praça de Pedra-Mansa e segurar Alt. Console: `examinar poco_vila`, `nomes`. Capturas em `docs/capturas/detalhes/` (`-Proteiro=detalhes`). Formato em `CONTENT.md`, "Detalhes".
 
-**Testes:** 543 verdes; `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 336/0; VT-03 176/0; AT-16 ok; `testeDaDemo` 120 partidas, 0 falha. Fumaça, VT-01, VT-03 e AT-16 rodaram antes de mudar de lugar o cavalete da praça e o altar de Fornal; o resto foi repetido depois.
+**Testes (com a D-228):** 545 verdes; `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 408/0; VT-03 176/0; AT-16 ok; `testeDaDemo` 120 partidas, 0 falha. Tempo: 6 min 32 s, com `fumacaSemente1`, `2`, `3` e VT-01 + AT-16 em quatro processos, e depois testes e VT-03 em dois.
 
 **Não resolvido:** os robôs não julgam texto; as 211 descrições precisam da leitura do diretor. As trocas de texto por etapa de história foram validadas, mas não vistas uma a uma no jogo.
 

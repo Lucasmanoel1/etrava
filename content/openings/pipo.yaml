@@ -46,6 +46,8 @@ act2:
   - {text: "A dona Marta me deu um pedaço de bolo. Disse que era o último. Ela sempre diz.", reply: "O meu também era o último.", back: "Eu sabia!"}
   - {text: "Eu tenho um segredo. Não é sobre você, nem sobre ninguém. Esquece.", reply: "Já esqueci. Que segredo?", back: "Nenhum! ...Era grande."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {all: [{flag: visto.feno_pomar.0}, {arc: {id: h1_frutas, stage: [sumindo]}}]}, text: "Atrás do feno não tem nada. Eu ia dizer isso mesmo se tivesse.", reply: "E o nada come maçã?", back: "Come. O nada tem fome."}
   # ---- H1: atrás do feno, no fim da tarde, com o cachorro (nó `pego`); enquanto durar, só estas
   - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Shh! Fala baixinho, ele está comendo.", reply: "O que ele come?", back: "O que eu como. Metade. Quase tudo."}
   - {when: {all: [{arc: {id: h1_frutas, stage: sumindo}}, {time: {hourFrom: 17.5, hourTo: 19}}]}, only: true, text: "Agacha! Ele foge se você ficar em pé.", reply: "Agachei. E agora?", back: "Agora respira pouquinho."}

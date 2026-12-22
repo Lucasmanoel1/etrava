@@ -44,6 +44,8 @@ act2:
   - {text: "Fui deitar cedo para não ir à taverna. Acordei à meia-noite e fui.", reply: "Pelo menos dormiu um pouco.", back: "É. Um começo ruim, mas é."}
   - {text: "Bati o martelo no dedo e não falei palavrão. Estou mudando. Devagar.", reply: "Devagar vale. Dedo cresce."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {all: [{flag: visto.garrafas_taverna}, {arc: {id: h3_apostas, stage: [briga]}}]}, text: "As garrafas quebradas lá fora não fui eu. Fui eu, mas não foi por raiva.", reply: "Foi por quê?", back: "Mira. Perdi até para a pedra."}
   # ---- a briga (H3): o nó é `emburrado`, consertando a porta; enquanto durar, só estas
   - {when: {arc: {id: h3_apostas, stage: briga}}, only: true, text: "Estou ocupado. A porta precisa de mais uns pregos.", reply: "Quer que eu segure a tábua?", back: "Segura. Sem falar de nada."}
   - {when: {arc: {id: h3_apostas, stage: briga}}, only: true, text: "Não quero conversa de dado. Nem de mesa. Nem daquele lá.", reply: "Falo da porta, então. Está firme.", back: "Está, não é?"}

@@ -49,6 +49,8 @@ act2:
   - {text: "Ganhei um lenço de uma vizinha. Uso no pescoço, que é onde a fuligem mais gruda.", reply: "Ficou bem.", back: "Fica preto amanhã. Hoje eu aproveito."}
   - {text: "Fiquei mais velha este mês. Não foi o mês, foi o turno.", reply: "O turno envelhece por dois."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: roubou_altar}, text: "Um daqueles bonés era do meu turno. Hoje você almoça do outro lado do pátio.", reply: "Eu devolvo.", back: "Devolve, sim. Só que o pátio continua com dois lados."}
   - {when: {weather: fumaca}, text: "Fumaça baixa. Respira pelo nariz e reclama pela boca, que é para isso que ela serve.", reply: "Respiro mal pelos dois."}
   - {when: {weather: chuva_fina}, text: "Com essa chuva o caminho do portão vira sabão. Já escorreguei duas vezes, uma de raiva.", reply: "E a outra de quê?", back: "De pressa. Que é raiva sem dono."}
   - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Acabei de sair. Me dá cinco minutos para virar gente.", reply: "Cinco minutos. Eu conto.", back: "Devagar."}

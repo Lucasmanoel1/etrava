@@ -43,6 +43,8 @@ act2:
   - {text: "Comprei tinta para o corredor. Cinza, que é a cor que ele ia ficar.", reply: "Economizou anos de fuligem."}
   - {text: "Quem arrasta cadeira depois das onze acorda o prédio. Quem acorda o prédio fala comigo.", reply: "A minha eu levanto do chão."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.vasos_cortico}, text: "Você olha muito para os tomates. Luz é do prédio, o prédio é da casa, e a casa cobra.", reply: "E a chuva?", back: "A chuva ainda não. Me deu uma ideia."}
   - {when: {weather: chuva_fina}, text: "Essa chuva não molha, suja. Passe pela beirada.", reply: "Pela beirada. Obrigado."}
   - {when: {weather: chuva_fina}, text: "Três baldes no último andar, e já me perguntaram se balde paga aluguel.", reply: "E paga?", back: "Só quando enche."}
   - {when: {weather: fumaca}, text: "A fumaça desceu hoje. Quem lavou lençol, lavou à toa.", reply: "O meu lençol já era cinza."}

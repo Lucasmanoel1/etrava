@@ -46,6 +46,8 @@ act2:
   - {text: "Fiz a ronda inteira sem pisar em poça. Choveu menos, ou eu aprendi.", reply: "Foi a bota que aprendeu."}
   - {text: "As crianças do Fundo me imitam andando. Fazem os joelhos melhor que eu.", reply: "Mostra como elas fazem.", back: "Em serviço, não."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.carvao_catado}, text: "Andou reparando na minha ronda. Eu passo sempre pelo lado de cá.", reply: "As crianças pegam do outro.", back: "Que crianças? Eu passo sempre pelo lado de cá."}
   - {when: {weather: fumaca}, text: "Na fumaça eu faço a ronda pelo som dos passos. Os meus eu reconheço; os outros eu escuto.", reply: "E o meu, já conhece?", back: "Arrasta o esquerdo. Um pouco."}
   - {when: {weather: chuva_fina}, text: "Chuva fina não lava, só espalha. A farda fica com cara de mapa.", reply: "Mapa de onde?", back: "De onde eu já pisei."}
   - {when: {time: {hourFrom: 8, hourTo: 9}}, text: "Primeira ronda do dia. Ainda estou acordando a perna direita.", reply: "Bom dia para a esquerda."}

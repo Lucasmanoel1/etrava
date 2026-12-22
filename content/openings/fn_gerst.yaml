@@ -49,6 +49,8 @@ act2:
   - {text: "Contei os dentes que me sobram. Dá para o pão de hoje.", reply: "Então amanhã eu trago mingau."}
   - {text: "Rangido, chiado, batida. Quem escuta, ouve a máquina contar o dia inteiro dela.", reply: "Estou tentando ouvir. Só ouço barulho.", back: "É assim que começa."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.engrenagem_fundo.fundo}, text: "Mexeu no lixo da caldeiraria. Engrenagem partida é comum. Acontece.", reply: "Com o carimbo limado?", back: "Acontece menos. Fala mais baixo."}
   - {when: {weather: fumaca}, text: "Dia de fumaça a caldeira puxa mal. Ela também respira esse ar.", reply: "Tossimos juntos, eu e ela."}
   - {when: {weather: chuva_fina}, text: "Chuva fina enferruja o que a gente esquece fora. Eu me recolho cedo.", reply: "Boa ideia. Eu também recolho."}
   - {when: {weather: nublado}, text: "Céu pesado, joelho pesado. Um avisa o outro.", reply: "O meu ainda não aprendeu a falar."}

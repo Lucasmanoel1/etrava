@@ -46,6 +46,8 @@ act2:
   - {text: "Durmo atrás do balcão. É a parede mais firme que eu tenho.", reply: "E ela conta alguma coisa?", back: "O vento. De ouvido."}
   - {text: "Dizem que o pão vai subir de novo. Já reservei uma coluna para isso.", reply: "E a coluna já tem número?", back: "Tem. A lápis, por esperança."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.cofre_rota.fundo}, text: "Quem olha atrás do cofre dos outros costuma ter o próprio cofre vazio.", reply: "Só vi um prego.", back: "Então viu tudo. É um prego. Pendura nele a sua curiosidade."}
   - {when: {weather: chuva}, text: "Chuva no portão. Conto as poças, já que gente não passa.", reply: "E deu quantas?", back: "Dezenove. Vinte, você pisou numa."}
   - {when: {weather: nublado}, text: "Dia nublado é bom de contar. Ninguém passa correndo, e quem não corre é fácil de anotar.", reply: "Eu também vim devagar.", back: "Reparei. Letra bonita, a sua linha."}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Primeira página do dia, ainda limpa. Não me suje a primeira linha.", reply: "Eu fico do lado de fora da linha."}

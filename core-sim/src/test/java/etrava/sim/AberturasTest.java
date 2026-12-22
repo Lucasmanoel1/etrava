@@ -52,6 +52,47 @@ class AberturasTest {
         assertNotNull(sim.view().dialogue(), npc);
     }
 
+    /** D-228: a reação ao que o jogador fez sai na conversa seguinte, uma vez só, e não na primeira de todas. */
+    @Test
+    void aReacaoPassaNaFrenteUmaVezSo() {
+        Simulation sim = Simulation.newGame(DB, 5, null);
+        sim.stateWorld().dialogue = null;
+        sim.stateWorld().flags.put("devolveu_o_cavalo", true);
+        String reacao = DB.openings().get("firmino").any().stream().filter(OpeningsDef.Line::now).findFirst().orElseThrow().text();
+        assertNotEquals(reacao, conversar(sim, "firmino"), "a primeira conversa é a de se apresentar");
+        assertEquals(reacao, conversar(sim, "firmino"));
+        for (int i = 0; i < 70; i++) assertNotEquals(reacao, conversar(sim, "firmino")); // dá a volta no baralho
+    }
+
+    /** Toda reação espera uma marca que existe: se alguém renomear o detalhe, a fala não morre calada. */
+    @Test
+    void asReacoesEsperamMarcasQueExistem() throws Exception {
+        Path raiz = Path.of(System.getProperty("etrava.content", "../content"));
+        String postas = "";
+        try (var arquivos = java.nio.file.Files.walk(raiz.resolve("details"))) {
+            for (Path p : arquivos.filter(java.nio.file.Files::isRegularFile).toList()) postas += java.nio.file.Files.readString(p);
+        }
+        Set<String> marcas = new HashSet<>();
+        var posta = java.util.regex.Pattern.compile("setFlag: ([\\w.]+)").matcher(postas);
+        while (posta.find()) marcas.add(posta.group(1));
+        for (var d : DB.details().values()) {
+            marcas.add(d.marca());
+            for (int i = 0; i < d.see().size(); i++) marcas.add(d.marca() + "." + i);
+            if (d.deep() != null) marcas.add(d.marca() + ".fundo");
+        }
+        int n = 0;
+        try (var arquivos = java.nio.file.Files.list(raiz.resolve("openings"))) {
+            for (Path p : arquivos.toList()) for (String linha : java.nio.file.Files.readAllLines(p)) {
+                if (!linha.contains("now: true")) continue;
+                n++;
+                var usa = java.util.regex.Pattern.compile("flag: ([\\w.]+)").matcher(linha);
+                assertTrue(usa.find(), linha);
+                do assertTrue(marcas.contains(usa.group(1)), p.getFileName() + ": marca sem dono " + usa.group(1)); while (usa.find());
+            }
+        }
+        assertTrue(n >= 40, "reações: " + n);
+    }
+
     @Test
     void vinteConversasSemRepetirAPrimeiraFala() {
         assertFalse(DB.openings().isEmpty());

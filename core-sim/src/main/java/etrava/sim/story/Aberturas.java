@@ -40,8 +40,15 @@ final class Aberturas {
         List<Line> valem = def.lines(World.CAPITULO_INICIAL.equals(world.chapter) ? 1 : 2).stream()
                 .filter(l -> story.test(l.when(), npcId)).toList();
         if (valem.stream().anyMatch(Line::only)) valem = valem.stream().filter(Line::only).toList();
-        if (valem.isEmpty()) return null;
         Set<String> ditas = ditas(npcId);
+        // D-228: o que a pessoa tem a dizer sobre algo que o jogador fez passa na frente, e só uma vez
+        Line agora = valem.stream().filter(l -> l.now() && !ditas.contains(l.key())).findFirst().orElse(null);
+        if (agora != null) {
+            ditas.add(agora.key());
+            return agora;
+        }
+        valem = valem.stream().filter(l -> !l.now()).toList();
+        if (valem.isEmpty()) return null;
         List<Line> restam = valem.stream().filter(l -> !ditas.contains(l.key())).toList();
         if (restam.isEmpty()) { // baralho no fim: embaralha de novo, sem repetir a última
             String ultima = null;

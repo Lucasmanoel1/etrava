@@ -44,6 +44,8 @@ act2:
   - {text: "Passei por um carro de feno tombado. Três homens olhando, um empurrando.", reply: "E você, foi qual?", back: "O que contou."}
   - {text: "Lavei o rosto no rio. A água saiu mais suja que eu, o que é um alívio.", reply: "O rio também precisa trabalhar."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.botas_cobre}, text: "Você também viu as botas no trecho do cobre. Ninguém fala delas, já reparou?", reply: "De quem são?", back: "De quem perguntou menos do que devia. Ou mais. Eu não peguei, e olha que serviam."}
   - {when: {weather: chuva}, text: "Chuva na estrada vira barro, e barro vira bota. Estou duas botas mais pesado.", reply: "Tira na porta, senão a Marta mede."}
   - {when: {weather: chuva}, text: "Molhou até o que estava no bolso. Era só farelo, mas era meu.", reply: "Farelo molhado é quase sopa."}
   - {when: {weather: sol}, text: "Sol de estrada seca a boca antes da camisa.", reply: "Toma um gole do meu.", back: "Um só. Dois é amizade."}

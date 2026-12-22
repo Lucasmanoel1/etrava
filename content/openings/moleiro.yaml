@@ -46,6 +46,8 @@ act2:
   - {text: "Nem lembro da última vez que comprei roupa. A roupa lembra.", reply: "A roupa tem boa memória."}
   - {text: "A farinha de agora sai mais grossa. Igual a mim.", reply: "Grossa alimenta mais."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.cama_nalia_det}, text: "Você esteve perto da cama da menina. O que tem lá é dela.", reply: "Só olhei.", back: "Eu também só olho. Faz mês que só olho."}
   # ---- o momento
   - {when: {weather: chuva}, text: "Chuva molha o trigo e o meu humor. O trigo seca.", reply: "E o humor?", back: "Leva dois dias."}
   - {when: {weather: nublado}, text: "Céu parado, pá parada. Pelo menos não sou só eu.", reply: "Estamos todos parados. Eu só passei."}

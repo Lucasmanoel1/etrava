@@ -46,6 +46,8 @@ act2:
   - {text: "Não cabe mais saco no barracão. Estou empilhando do lado de fora e pedindo para não chover.", reply: "Eu peço junto.", back: "Obrigado. Você pede com jeito."}
   - {text: "Tem menino de estrada que quer medir força comigo. Eu sempre perco, é mais rápido.", reply: "E eles contam para todos.", back: "Contam. Já fui vencido por uma aldeia."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.feno_posto.fundo}, text: "Você mexeu no meu livro. Eu estava na página doze.", reply: "Quer ajuda com a treze?", back: "Quero. Mas não conta para o Ibbo que eu já cheguei na doze."}
   - {when: {weather: chuva}, text: "Sal e chuva não se gostam. Eu fico no meio, apartando.", reply: "E a quem você dá razão?", back: "À lona."}
   - {when: {weather: sol}, text: "Com esse sol, o saco esquenta no ombro. Parece que carrego pão.", reply: "Então põe na mesa que eu trago queijo."}
   - {when: {time: {hourFrom: 5, hourTo: 7}}, text: "Bom dia. Já carreguei metade do dia, e o dia nem acordou.", reply: "Bom dia. Vou acordar ele devagar."}

@@ -46,6 +46,8 @@ act2:
   - {text: "Ferreiro sua o sal que come. Com o sal desse preço, não sobra nada.", reply: "Lambe o braço, que é de graça."}
   - {text: "Afiei foice o mês inteiro. A colheita passou, e as foices voltaram cegas.", reply: "Então o ano que vem já tem serviço."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.ferro_forja.fundo}, text: "Virou a cabeça para ler embaixo da minha bigorna. Tem gente que lê carta dos outros por menos.", reply: "São duas marcas.", back: "Eram dois homens. Um pagou, o outro guardou. Está lido."}
   # ---- o momento
   - {when: {weather: chuva}, text: "Chuva faz o carvão chorar. Fecha essa porta.", reply: "Fechei."}
   - {when: {weather: sol}, text: "Sol lá fora e fogo aqui dentro. Não sei de qual dos dois eu fujo.", reply: "Fica na porta. É o meio."}

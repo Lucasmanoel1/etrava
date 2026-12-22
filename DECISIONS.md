@@ -1697,3 +1697,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Leitor de regras mais rígido:** `time` com campo desconhecido agora é erro. Antes virava uma condição sempre verdadeira.
 - **Sem mudança no formato do save:** só marcas (`visto.*`).
 - **Descartado:** brilho ou ícone sobre as coisas (cara de caça ao tesouro); contador de detalhes vistos.
+
+## D-228 — As pessoas reparam no que você mexeu
+- **Data:** 2026-12-22. Continuação da D-227: o mapa passou a falar, mas ninguém reagia.
+- **Decisão:** 46 reações de 37 pessoas a detalhes examinados ou mexidos (a carta da praça, o cavalo devolvido, o altar roubado, a gaveta de Trenk). Moram nas aberturas, com `now: true`: passam na frente das outras, uma vez só, e nunca na primeira conversa. Uma por conversa, para ninguém despejar três assuntos.
+- **Limite:** são só fala. A consequência em opinião ou grupo já vem do próprio detalhe. Nenhuma confirma mistério: quem sabe, desconversa.
+- **Descartado:** reação na hora, em balão (pareceria que a vila inteira vigia o jogador).

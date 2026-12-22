@@ -45,6 +45,8 @@ act2:
   - {text: "Desisti de deixar o pomar bonito. Deixo ele com maçã, que é o que ele sabe fazer.", reply: "É o que ele faz melhor."}
   - {text: "Usei o vestido bom num dia comum. Ninguém perguntou por quê, e foi bom.", reply: "Combinou com o dia.", back: "Combinou com nada. Foi por isso."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.cesto_celi.comeu}, text: "Noventa e três. De manhã eram noventa e quatro. Estava boa?", reply: "Um lado era azedo.", back: "É o lado de quem não paga. Fica por essa."}
   # ---- o arco D1 (o nó de cobre)
   - {when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}, text: "Hoje eu estou de bom humor. Não pergunta, que estraga.", reply: "Não pergunto. Fico só do lado."}
   - {when: {arc: {id: d1_no, stage: [sintomas, suspeita]}}, text: "Andam me olhando diferente no poço. Deve ser a cor boa.", reply: "A cor está boa mesmo.", back: "Está, não é? Dormi feito pedra."}

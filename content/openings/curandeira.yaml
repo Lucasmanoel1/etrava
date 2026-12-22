@@ -46,6 +46,8 @@ act2:
   - {text: "Dormi de janela aberta e acordei com uma lesma no travesseiro. Pelo menos ela estava com saúde.", reply: "Consulta de graça, para ela."}
   - {text: "Quem me procura agora chega com fome e chama de cansaço. Eu sei a diferença.", reply: "E o que a senhora dá?", back: "Sopa. Digo que é remédio, para aceitarem."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.vasos_odila.fundo}, text: "Você olhou meu terceiro vaso com cara de quem entendeu. Desentenda.", reply: "É tempero.", back: "Aprende depressa. Bom."}
   # ---- o momento
   - {when: {weather: chuva}, text: "Chuva boa para a horta e ruim para os ossos de todo mundo. Amanhã eu tenho fila.", reply: "Então hoje a senhora descansa.", back: "Hoje eu colho para amanhã."}
   - {when: {weather: sol}, text: "Sol assim seca a erva no varal e o juízo na cabeça. Põe um chapéu.", reply: "Ponho. E a senhora, cadê o seu?", back: "Emprestei. Vá, anda."}

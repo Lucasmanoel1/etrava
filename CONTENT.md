@@ -128,6 +128,8 @@ any:                             # dos dois atos; as do momento têm metade da c
 ```
 
 - `only: true`: enquanto a condição passa, só valem as falas marcadas assim (gente de cama).
+- `now: true` (com `when`): a reação a algo que o jogador fez ou examinou (D-228). Passa na frente de todas, uma vez só,
+  a partir da segunda conversa com a pessoa. Se várias valem, sai uma por conversa, na ordem do arquivo.
 - `weather`: `sol`, `nublado`, `chuva` na Ferrugem; `fumaca`, `nublado`, `chuva_fina` em Caldris.
 - `keep: true` num nó de início do diálogo: ele repete sempre o próprio texto (informação de que o jogador precisa).
 - `reply` (obrigatório): o que o jogador responde a **esta** fala; entra no lugar da despedida do nó. `back`

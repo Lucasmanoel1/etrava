@@ -47,6 +47,9 @@ act2:
   - {text: "Endireitei uma fivela de criança hoje. Foi o melhor serviço da semana.", reply: "E de quem era?", back: "De um que já perdeu o sapato."}
   - {text: "Pus telha nova no canto da oficina. A velha ainda está melhor que a nova.", reply: "Telha aprende com o tempo também."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.pregos_oficina.fundo}, text: "Contou os pregos da parede. Você contava com o dedo, agora conta com o olho.", reply: "São quatro, os baixos.", back: "Prego se compra de punhado. Passa a lima."}
+  - {now: true, when: {flag: devolveu_o_cavalo}, text: "Firmino passou aqui e me contou do cavalo. Falou de você sem dizer o nome, que é como ele elogia.", reply: "Estava jogado no mato.", back: "Muita coisa está. Pouca gente abaixa."}
   # ---- o momento
   - {when: {weather: chuva}, text: "Chuva enferruja tudo o que eu deixei lá fora. Inclusive a vontade.", reply: "Eu recolho o que ficou.", back: "Deixa a vontade por último."}
   - {when: {all: [{weather: sol}, {time: {hourFrom: 13, hourTo: 17}}]}, text: "Sol bom para trabalhar na rua. Os curiosos também acham.", reply: "Vou espantar os curiosos.", back: "Se um trouxer panela, deixa."}

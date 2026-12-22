@@ -44,6 +44,8 @@ act2:
   - {text: "Molhei a bota até o tornozelo na travessia. Agora tenho uma bota de cada margem.", reply: "Qual ficou mais longe?", back: "A esquerda. É da outra comarca."}
   - {text: "Faço conta de cabeça antes de dormir. Ontem sobrou um passo e eu não sei de onde.", reply: "Deve ser de quem mora em cima da linha.", back: "Não fala isso à noite."}
 any:
+  # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
+  - {now: true, when: {flag: visto.banca_sena.fundo}, text: "O canto do mapa está marcado de polegar, e o polegar não é meu.", reply: "O papel está fino ali.", back: "Papel cansa. Eu ainda não. Foi só isso que você viu, está bem?"}
   - {when: {weather: chuva}, text: "Corda molhada, mão dura, estaca escorregando. Volta mais tarde, que eu também volto.", reply: "Então abriga a corda e você."}
   - {when: {weather: sol}, text: "Com sol a linha fica bonita no chão. Dura até a primeira cabra.", reply: "Põe um aviso para as cabras.", back: "Elas passam por cima do aviso."}
   - {when: {weather: fumaca}, text: "Fuligem no caderno de novo. Aqui até os números ficam pretos.", reply: "O meu lenço também desistiu."}
