@@ -138,6 +138,12 @@ public final class ComandosDeConsole {
                 ctx.ui.showEpilogue(lines, ctx.sim.stateWorld().origin);
                 return v.epilogue().isEmpty() ? "prévia: o capítulo ainda não terminou" : "";
             }
+            case "fimdemo": { // etapa 7 da demo: a página do fim da demo (prévia, se ainda não saiu)
+                List<String> lines = ctx.sim.previewFimDaDemo();
+                if (lines.isEmpty()) return "sem fim da demo no conteúdo";
+                ctx.ui.showFimDaDemo(lines, ctx.sim.stateWorld().origin);
+                return "";
+            }
             case "sabe": {
                 if (p.length < 2) return "use: sabe NPC";
                 StringBuilder sb = new StringBuilder("opinião " + v.opinion(p[1]) + " · " + v.npcStatus(p[1]) + "\n");

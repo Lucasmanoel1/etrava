@@ -79,6 +79,7 @@ public final class ContentDb {
     private final Map<String, EpilogueDef> epilogues = new LinkedHashMap<>();
     /** R6-02: o texto do balanço da estação, por capítulo; arquivo ausente = sem entrada. */
     private final Map<String, EpilogueDef> balancos = new LinkedHashMap<>();
+    private final Map<String, EpilogueDef> fimDaDemo = new LinkedHashMap<>();
     private final Map<String, ItemDef> items = new LinkedHashMap<>();
     private final Map<String, MerchantDef> merchants = new LinkedHashMap<>();
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
@@ -241,6 +242,15 @@ public final class ContentDb {
                     } catch (Exception e) {
                         problem(cap.arquivoDoBalanco(), "não foi possível ler: " + e.getMessage());
                     }
+                }
+            }
+            if (cap.fimDaDemoDia() > 0) { // etapa 7 da demo
+                Path fimFile = contentDir.resolve(cap.arquivoDoFimDaDemo());
+                if (!Files.exists(fimFile)) problem("chapters.yaml", "capítulo '" + cap.id() + "': fim da demo não encontrado: " + cap.arquivoDoFimDaDemo());
+                else try {
+                    fimDaDemo.put(cap.id(), EpilogueDef.parse(YAML.readTree(fimFile.toFile())));
+                } catch (Exception e) {
+                    problem(cap.arquivoDoFimDaDemo(), "não foi possível ler: " + e.getMessage());
                 }
             }
             if (cap.epilogue() == null) continue;
@@ -415,6 +425,8 @@ public final class ContentDb {
     /** Epílogo do Capítulo I, ou null se o conteúdo não tiver um. */
     /** O balanço da estação do capítulo (R6-02), ou nulo se o arquivo não existe. */
     public EpilogueDef balanco(String capId) { return balancos.get(capId); }
+    /** Etapa 7 da demo: o epílogo do fim da demo do capítulo, ou null. */
+    public EpilogueDef fimDaDemo(String capId) { return fimDaDemo.get(capId); }
 
     public EpilogueDef epilogue() { return epilogue(ChapterDef.CAP1); }
     /** Arquivo do epílogo de um capítulo (para mensagens do validador); "chapters.yaml" se não declarar. */

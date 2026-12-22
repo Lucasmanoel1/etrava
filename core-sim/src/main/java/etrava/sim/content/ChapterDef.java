@@ -9,9 +9,10 @@ import com.fasterxml.jackson.databind.JsonNode;
  * @param endsAfterDay último dia do capítulo do mundo (× ritmo); nulo = o capítulo não fecha por dia
  * @param season       balanço periódico a partir deste capítulo ({@code everyDays}); nulo = nenhum
  * @param epilogue     arquivo do epílogo, relativo a {@code content/}; nulo = sem epílogo
+ * @param demoEnd      fim da demo neste capítulo ({@code afterDay}, {@code epilogue}); nulo = a demo não acaba aqui
  */
 public record ChapterDef(String id, String name, JsonNode layers, Integer endsAfterDay, JsonNode season,
-        String epilogue) {
+        String epilogue, JsonNode demoEnd) {
 
     /** O primeiro capítulo. */
     public static final String CAP1 = "cap1";
@@ -30,5 +31,15 @@ public record ChapterDef(String id, String name, JsonNode layers, Integer endsAf
     /** O arquivo do balanço, relativo a {@code content/}: {@code season.file} ou {@code epilogues/balanco_<id>.yaml}. */
     public String arquivoDoBalanco() {
         return season != null && season.hasNonNull("file") ? season.get("file").asText() : "epilogues/balanco_" + id + ".yaml";
+    }
+
+    /** Etapa 7 da demo: o último dia da demo neste capítulo (sem ritmo); 0 = a demo não acaba neste capítulo. */
+    public int fimDaDemoDia() {
+        return demoEnd == null ? 0 : Math.max(0, demoEnd.path("afterDay").asInt(0));
+    }
+
+    /** O arquivo do epílogo do fim da demo, relativo a {@code content/}: {@code demoEnd.epilogue} ou {@code epilogues/fim_demo.yaml}. */
+    public String arquivoDoFimDaDemo() {
+        return demoEnd != null && demoEnd.hasNonNull("epilogue") ? demoEnd.get("epilogue").asText() : "epilogues/fim_demo.yaml";
     }
 }

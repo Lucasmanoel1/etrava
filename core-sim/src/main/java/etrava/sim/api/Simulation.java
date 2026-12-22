@@ -357,6 +357,15 @@ public final class Simulation {
         return story.composeEpilogue();
     }
 
+    /** Etapa 7 da demo: o fim da demo que saiu, ou a prévia montada com o mundo de agora; vazio se não houver. */
+    public List<String> previewFimDaDemo() {
+        List<String> saiu = world.epilogues.get(etrava.sim.story.Balanco.FIM_DA_DEMO);
+        if (saiu != null) return saiu;
+        for (etrava.sim.content.ChapterDef cap : content.chapters().values())
+            if (content.fimDaDemo(cap.id()) != null) return story.compor(content.fimDaDemo(cap.id()), false);
+        return List.of();
+    }
+
     /** Desfecho de um arco encerrado, ou null se ele ainda corre. */
     public String arcOutcome(String arcId) {
         return arcs.outcome(arcId);

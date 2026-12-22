@@ -261,6 +261,9 @@ final class NarrativeValidator {
         // R6: o balanço da estação de cada capítulo também cobre arco maior (os do Cap. II fecham nele)
         for (etrava.sim.content.ChapterDef cap : db.chapters().values())
             if (db.balanco(cap.id()) != null) epilogue(db.balanco(cap.id()), cap.arquivoDoBalanco(), covered, false);
+        // etapa 7 da demo: o fim da demo também cobre arco maior
+        for (etrava.sim.content.ChapterDef cap : db.chapters().values())
+            if (db.fimDaDemo(cap.id()) != null) epilogue(db.fimDaDemo(cap.id()), cap.arquivoDoFimDaDemo(), covered, false);
         for (ArcDef a : db.arcs().values()) {
             if (a.major() && !covered.contains(a.id()))
                 errors.add(db.arcFile(a.id()) + ": arco maior '" + a.id()

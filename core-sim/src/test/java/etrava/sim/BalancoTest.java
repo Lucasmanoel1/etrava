@@ -52,6 +52,9 @@ class BalancoTest {
                 }
             }
         }
+        // o fim da demo (etapa 7) toma o lugar do balanço do dia 60; aqui o assunto é só o balanço (FimDaDemoTest)
+        Path caps = copia.resolve("chapters.yaml");
+        Files.writeString(caps, Files.readString(caps).replaceAll("(?m)^\\s*demoEnd:.*$", ""));
         // sem o arquivo de verdade (que existe desde a junção do R6): `real` é o mundo "sem balanço"
         Files.deleteIfExists(copia.resolve("epilogues/balanco_cap2.yaml"));
         real = ContentDb.load(copia);

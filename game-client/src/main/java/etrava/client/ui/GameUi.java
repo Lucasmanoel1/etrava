@@ -262,13 +262,32 @@ public final class GameUi implements Disposable {
                 List.of(fechar("pagina.continuar")), null, List.of(), false);
     }
 
+    /**
+     * Etapa 7 da demo: o epílogo do Ato II na página do epílogo, com as saídas do fim da demo. "Seguir
+     * jogando" fecha e o mundo continua; "Créditos" volta a esta mesma página; "Sair" fecha o jogo (o
+     * autosave já foi feito quando a página abriu).
+     */
+    public void showFimDaDemo(List<String> lines, String origem) {
+        boolean aprendiz = origem == null || origem.equals(etrava.sim.content.OriginDef.PADRAO);
+        abrirPagina(texts.get("fim_demo.titulo"), lines, texts.get("fim_demo.dica"),
+                List.of(fechar("fim_demo.seguir"),
+                        new TelaPagina.Opcao(texts.get("menu.creditos"), () -> abrirCreditos(() -> showFimDaDemo(lines, origem))),
+                        new TelaPagina.Opcao(texts.get("fim_demo.sair"), com.badlogic.gdx.Gdx.app::exit)),
+                null, aprendiz ? List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore") : List.of(), false);
+    }
+
     /** Créditos por cima do epílogo; "Voltar" (ou Esc) refaz o epílogo, não volta ao jogo. */
     public void abrirCreditos(List<String> epilogo) {
+        abrirCreditos(() -> showEpilogue(epilogo));
+    }
+
+    /** Créditos por cima de uma página; "Voltar" (ou Esc) refaz a página de onde veio. */
+    private void abrirCreditos(Runnable deOnde) {
         pagina.esconder();
         Runnable voltar = () -> {
             refazerCreditos = null;
             Ui.esconder(creditosRoot);
-            showEpilogue(epilogo);
+            deOnde.run();
         };
         refazerCreditos = () -> {
             creditosRoot.clearChildren();

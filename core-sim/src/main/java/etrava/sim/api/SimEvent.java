@@ -91,6 +91,9 @@ public sealed interface SimEvent {
         public ChapterEnded(java.util.List<String> epilogue) { this(epilogue, false); }
     }
 
+    /** Etapa 7 da demo: o dia 60 acabou; a apresentação mostra o epílogo do Ato II e a tela do fim da demo. */
+    record DemoEnded(java.util.List<String> epilogue) implements SimEvent {}
+
     /** Abriu um comércio ou um contêiner; o relógio fica parado até fechar (RF-324). */
     record TradeOpened(String partnerId, boolean container) implements SimEvent {}
 

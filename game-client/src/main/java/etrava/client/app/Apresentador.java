@@ -251,6 +251,10 @@ public final class Apresentador {
                     else ctx.ui.showEpilogue(c.epilogue(), ctx.sim.stateWorld().origin);
                     acoes.autosave();
                 }
+                case SimEvent.DemoEnded d -> { // etapa 7 da demo
+                    ctx.ui.showFimDaDemo(d.epilogue(), ctx.sim.stateWorld().origin);
+                    acoes.autosave();
+                }
                 default -> { /* nada a fazer na apresentação */ }
             }
         }

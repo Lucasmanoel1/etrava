@@ -1,0 +1,248 @@
+# Fim da demo (etapa 7 do plano da demo, D-208): o epílogo do Ato II.
+# Sai ao fim do dia `demoEndsAfterDay` do cap2 (60, × ritmo), em lugar do balanço da estação daquele dia,
+# e sempre em tela (o fim da demo não vira carta). Depois dele o jogo continua, se o jogador quiser.
+#
+# Mesmo formato de epilogues/cap1.yaml: `slots` dá a ordem; em cada espaço entra UM fragmento, o de maior
+# `priority` cuja condição passa (empate = o primeiro do arquivo). Espaço de arco (`arc`) precisa de um
+# fragmento sem condição. Espaço sem fragmento válido fica de fora.
+#
+# Tom: o que ficou depois de duas estações, contado de perto e sem moral. Nenhum V2 confirmado.
+
+slots:
+  - abertura
+  - casa
+  - segunda
+  - {id: b1_rota, arc: b1_rota}
+  - {id: b3_sal, arc: b3_sal}
+  - {id: b2_carroca, arc: b2_carroca}
+  - {id: p1_taxa, arc: p1_taxa}
+  - {id: v1_vessa, arc: v1_vessa}
+  - {id: d1_no, arc: d1_no}
+  - praticas
+  - fecho
+
+fragments:
+  # ---- abertura: quem chega ao dia 60
+  - slot: abertura
+    text: "Sessenta dias. Duas estações viraram, e ninguém marcou a data."
+  - slot: abertura
+    priority: 1
+    when: {flag: aprendiz_de_avel}
+    text: "Sessenta dias desde aquela manhã na oficina. O serviço que ficou por terminar terminou, e veio outro, e outro."
+  - slot: abertura
+    priority: 1
+    when: {flag: operario_de_fornal}
+    text: "Sessenta dias de Fornal. O apito tocou cento e vinte vezes, e você aprendeu a acordar um pouco antes dele."
+
+  # ---- casa: o que a origem deixou para trás
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a2_avel, stage: confessa}}]}
+    text: "Avel continua na oficina. Agora, quando erra a medida, xinga em voz baixa uma língua que ninguém da vila fala, e não esconde mais."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a2_avel, stage: encontrado}}]}
+    text: "Avel foi embora com o homem de fora e não escreveu. As ferramentas dele ainda estão penduradas na ordem dele."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a2_avel, stage: partiu}}]}
+    text: "O bilhete de Avel ficou dobrado no avental, gasto nas dobras. A oficina abre de manhã porque alguém tem de abrir."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a2_avel, stage: averiguacao}}]}
+    text: "De Avel, nenhuma notícia de Caldris. Doran passa pela oficina toda semana e pergunta se precisa de alguma coisa. Nunca precisa."
+  - slot: casa
+    priority: 1
+    when: {flag: aprendiz_de_avel}
+    text: "Avel segue na oficina, calado do jeito de sempre. Às vezes olha a estrada mais do que olhava."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c3_tracado, stage: greve_acordo}}]}
+    text: "A vala do traçado já corta o Fundo. As famílias do lado leste moram no Meio, apertadas e com o aluguel pago pela Companhia, por enquanto."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c3_tracado, stage: greve_perdida}}]}
+    text: "O turno ainda paga a multa da greve, um tanto por semana. Ninguém fala dos três dias, e todo mundo se lembra."
+  - slot: casa
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c3_tracado, stage: [sem_greve, greve_rachou]}}]}
+    text: "Onde era o lado leste do Fundo agora é vala e barro. Quem voltou à fornalha naquela manhã e quem não voltou dividem o turno sem dividir a mesa."
+  - slot: casa
+    priority: 1
+    when: {flag: operario_de_fornal}
+    text: "O Fundo continua onde estava, por enquanto. As estacas do traçado ficaram, e as crianças brincam de pular de uma a outra."
+
+  # ---- segunda: a outra história de casa
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a1_nalia, stage: custo_dividido}}]}
+    text: "A árvore do moinho deu folha nova. Nalia e os três que repartem o peso com ela se cumprimentam na rua como quem guarda o mesmo segredo."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a1_nalia, stage: [arvore_morre, pai_corta_arvore]}}]}
+    text: "No lugar da árvore do moinho ficou um toco. Nalia senta nele no fim da tarde, e o moleiro deixa."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a1_nalia, stage: estabilizada}}]}
+    text: "A árvore do moinho vive, e Nalia dorme pouco. O estudioso deixou um caderno com ela e não voltou para buscar."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: aprendiz_de_avel}, {arc: {id: a1_nalia, stage: nalia_piora}}]}
+    text: "A janela de Nalia continua fechada. A árvore do moinho está mais bonita do que nunca."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c2_irmao, stage: carta_de_jonas}}]}
+    text: "Emil Kell guarda a carta do irmão dentro do chapéu. Diz que já não lê, e o papel está mole de tanto abrir."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c2_irmao, stage: emil_desiste}}]}
+    text: "Emil Kell vende no mercado e não pergunta por ninguém. Quando alguém diz o nome do irmão, ele muda de banca."
+  - slot: segunda
+    priority: 2
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c2_irmao, stage: emil_some}}]}
+    text: "A banca de Emil Kell foi alugada a outro na segunda semana. A guarda do portão diz que não levou ninguém."
+  - slot: segunda
+    priority: 1
+    when: {all: [{flag: operario_de_fornal}, {arc: {id: c1_prensa, stage: conserto_direito}}]}
+    text: "A prensa não parou mais. Hask conta a cota na lousa como se fosse mérito dele, e o turno deixa."
+
+  # ---- B1: a rota de Torek
+  - slot: b1_rota
+    text: "Na estrada do cobre ainda se paga a quem aparece com mais gente. Brasa-Velha não decidiu nada, e decidir também custa."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: pacto}}
+    text: "A Rota guarda a estrada do cobre e cobra por isso. As caravanas chegam inteiras, e um pouco mais caras."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: guarda_propria}}
+    text: "Brasa-Velha vigia o próprio trecho, com turno de vigia como turno de forno. A Rota cobra no vau e espera."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: recusa}}
+    text: "A Rota deixou Brasa-Velha. Na estrada voltou a passar quem tem coragem, e a voltar quem tem sorte."
+  - slot: b1_rota
+    priority: 1
+    when: {arc: {id: b1_rota, stage: tomada}}
+    text: "O portão de Brasa-Velha tem dono. Juna Calder trabalha no forno de todos e não fala de mesa nenhuma."
+
+  # ---- B3: o sal
+  - slot: b3_sal
+    text: "O sal continua chegando aos poucos, e Belmiro continua contando as pitadas."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: caravana_chega}}
+    text: "Dalva voltou ao forno. A cicatriz do braço ficou do formato de uma folha, e ela mostra a quem não pediu."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: sal_de_fora}}
+    text: "O sal sem selo curou quem precisava. O crédito dos Saran não voltou, e o preço de tudo subiu um pouco."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: racionado}}
+    text: "Racionaram o sal até a caravana. A mãe do menino da casa doze não cumprimenta mais ninguém do conselho."
+  - slot: b3_sal
+    priority: 1
+    when: {arc: {id: b3_sal, stage: braco_perdido}}
+    text: "Dalva varre a frente do forno com uma mão só. Diz que não dói. Diz isso muitas vezes."
+
+  # ---- B2: os quatro da carroça
+  - slot: b2_carroca
+    text: "Mina segue no turno da manhã. Tem gente que a olha um pouco mais do que devia, e ela já percebeu."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: reconhecem_se}}
+    text: "Mina sabe de onde veio, e não ficou mais pesada por isso. O Caolho anda atrás dela pelo pátio como se sempre tivesse sido assim."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: oren_leva_resposta}}
+    text: "O homem de fora levou a resposta que veio buscar. Mina nunca soube que a pergunta era ela."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: mina_some}}
+    text: "A vara de ferro de Mina ficou encostada no forno de todos. Ninguém pegou para usar."
+  - slot: b2_carroca
+    priority: 1
+    when: {arc: {id: b2_carroca, stage: averiguada}}
+    text: "Ninguém em Brasa-Velha diz o nome de Mina em voz alta. O Nonô diz, de propósito, toda manhã."
+
+  # ---- P1: a taxa em Pedra-Mansa
+  - slot: p1_taxa
+    text: "Em Pedra-Mansa ainda se discute a taxa da estrada, e cada um jura que pagou mais que o vizinho."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: paga_grao}}
+    text: "Pedra-Mansa pagou em grão e vai comer menos pão no inverno. Ninguém fala disso na taberna, só em casa."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: paga_resmungando}}
+    text: "Pedra-Mansa pagou a taxa e ainda reclama dela. Reclamar ficou de graça."
+  - slot: p1_taxa
+    priority: 1
+    when: {arc: {id: p1_taxa, stage: manda_embora}}
+    text: "Pedra-Mansa mandou o cobrador embora. Desde então, Doran dorme com o machado perto da porta."
+
+  # ---- V1: Vessa
+  - slot: v1_vessa
+    text: "Vessa não ficou em lugar nenhum tempo suficiente para alguém dizer que a conhece."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: volta_ao_posto}}
+    text: "Vessa voltou ao Posto e à conta dela. Quando a caravana passa, ela conta os homens antes das carroças."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: fica_na_guarda}}
+    text: "Vessa vigia o portão de Brasa-Velha. Garran aprendeu a não cumprimentá-la primeiro."
+  - slot: v1_vessa
+    priority: 1
+    when: {arc: {id: v1_vessa, stage: segue_com_jogador}}
+    text: "Vessa anda com você. Ainda não disse por quê, e você ainda não perguntou direito."
+
+  # ---- D1: o nó de cobre
+  - slot: d1_no
+    text: "Celi dorme bem, e a vizinhança dela não. Em Pedra-Mansa, ninguém ligou uma coisa à outra, ainda."
+  - slot: d1_no
+    priority: 1
+    when: {arc: {id: d1_no, stage: devolvido}}
+    text: "O nó de cobre voltou ao saco do vendedor. Celi dorme mal, como antes, e acha que é justo."
+  - slot: d1_no
+    priority: 1
+    when: {arc: {id: d1_no, stage: quebrado}}
+    text: "Os pedaços do nó de cobre seguem na pedra do poço. Ninguém tira, e ninguém senta ali."
+  - slot: d1_no
+    priority: 1
+    when: {arc: {id: d1_no, stage: expulsa}}
+    text: "O pomar de Celi ficou para os passarinhos. A casa dela, fechada, ainda é chamada de casa da Celi."
+  - slot: d1_no
+    priority: 1
+    when: {arc: {id: d1_no, stage: celi_carrega}}
+    text: "Celi não levanta. Odila diz que o peso é dela agora, e não diz mais nada."
+  - slot: d1_no
+    priority: 2
+    when: {all: [{arc: {id: d1_no, stage: levado}}, {not: {has: {item: no_de_cobre}}}]}
+    text: "O nó de cobre que Celi lhe entregou já não está com você. Às vezes, à noite, você se pergunta quem dorme com ele."
+  - slot: d1_no
+    priority: 3
+    when: {has: {item: no_de_cobre}}
+    text: "O nó de cobre está no fundo da sua bolsa. Você dorme bem. Você reparou que dorme bem."
+
+  # ---- práticas: o que você aprendeu a fazer
+  - slot: praticas
+    when: {any: [{knowsPractice: fechar_corte}, {knowsPractice: achar_perdido}]}
+    text: "Você aprendeu uma coisa que não se ensina na frente dos outros. Ainda sente o custo dela, no corpo, quando usa."
+  - slot: praticas
+    priority: 1
+    when: {knowsPractice: nao_queimar}
+    text: "Você segura a mão no lampião um pouco mais do que devia, só para ver. Depois fica um tempo quieto."
+  - slot: praticas
+    priority: 2
+    when: {knowsPractice: fazer_brotar}
+    text: "Na sua janela tem um broto que não devia estar ali nesta estação. Você não conta a ninguém de onde veio."
+  - slot: praticas
+    priority: 3
+    when: {all: [{knowsPractice: fechar_corte}, {knowsPractice: fazer_brotar}, {knowsPractice: achar_perdido}, {knowsPractice: nao_queimar}]}
+    text: "Você sabe quatro coisas que a maioria das pessoas jura que não existem. Cada uma cobrou o seu preço, e você pagou."
+
+  # ---- fecho
+  - slot: fecho
+    text: "A estrada do cobre segue para o leste, até onde ninguém daqui foi. Amanhã alguém vai passar por ela."

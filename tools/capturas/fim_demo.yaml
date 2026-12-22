@@ -1,0 +1,8 @@
+# Etapa 7 da demo — a página do fim da demo. gradlew :game-client:captures -Proteiro=fim_demo -Psaida=docs/capturas/fim_demo
+# "fimdemo" mostra a página com o mundo de agora (prévia); os comandos "arco" escolhem os desfechos.
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 90}
+
+cenas:
+  - {nome: fim_aprendiz, tela: epilogo, area: vila, cmds: ["arco a2_avel confessa", "arco a1_nalia custo_dividido", "arco b1_rota guarda_propria", "arco b3_sal caravana_chega", "arco d1_no quebrado", "hora 10", "fimdemo"]}
+  - {nome: fim_operario, tela: epilogo, area: vila, cmds: ["origem fornal", "arco c3_tracado greve_perdida", "arco c2_irmao carta_de_jonas", "arco b2_carroca mina_some", "arco p1_taxa manda_embora", "hora 10", "fimdemo"]}
+  - {nome: fim_sem_nada, tela: epilogo, area: vila, tamanhos: [[1920, 1080]], cmds: ["hora 10", "fimdemo"]}

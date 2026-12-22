@@ -3,6 +3,7 @@
 #   endsAfterDay: último dia do capítulo do mundo; no ritmo contemplativo, o dobro (RF-145)
 #   season:       balanço periódico (everyDays) a partir deste capítulo
 #   epilogue:     arquivo do epílogo, relativo a content/
+#   demoEnd:      fim da demo (afterDay, epilogue): epílogo em tela e jogo livre depois
 #
 # Fonte única do fim do Capítulo I: `endsAfterDay` (o epílogo não traz mais `endDay`).
 
@@ -16,6 +17,8 @@
   name: As fronteiras dos homens
   layers: {max: V1, v1: verified, v2: hint}
   season: {everyDays: 30}
+  # etapa 7 da demo (D-208): no fim do dia 60 (× ritmo) sai o epílogo do Ato II em lugar do balanço daquele dia
+  demoEnd: {afterDay: 60, epilogue: epilogues/fim_demo.yaml}
 
 # F1-04: capítulo I da origem do operário de Fornal. F6-06: epílogo próprio (Story.composeEpilogue usa o do
 # capítulo de quem joga; fecha no mesmo dia 30 do mundo).
