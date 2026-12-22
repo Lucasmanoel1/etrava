@@ -8,6 +8,19 @@
 #   parado:   animações entre um passeio e outro, sorteadas (repetir = mais chance)
 #   passo:    m/s; sombra: tamanho (1 = gente); alto: altura fixa (telhado)
 #   quando:   {arco, estagio: [...]} só aparece com a história nesse ponto
+#   carinho:  gato ou cao: aceita clique do jogador (textos em bicho.carinho.* na interface); manca: anda aos solavancos
+#
+# vozes: por espécie, o som e de quanto em quanto tempo (s, em média) cada bicho o solta; manha: idem, das 5 às 8
+
+vozes:
+  bicho.galinha: {som: sfx.bicho.galinha, cada: 70, manha: 45}
+  bicho.galinha_branca: {som: sfx.bicho.galinha, cada: 70, manha: 45}
+  bicho.galo: {som: sfx.bicho.galo, cada: 200, manha: 35}
+  bicho.ovelha: {som: sfx.bicho.ovelha, cada: 90}
+  bicho.corvo: {som: sfx.bicho.corvo, cada: 60, manha: 40}
+  bicho.gato_cinza: {som: sfx.bicho.gato, cada: 110}
+  bicho.gato_ruivo: {som: sfx.bicho.gato, cada: 110}
+  bicho.cao_vira_lata: {som: sfx.bicho.cao, cada: 80}
 
 grupos:
   # Galinheiro solto entre a casa de Celi e a praça
@@ -136,6 +149,7 @@ grupos:
     passo: 0.8
     sombra: 0.5
     manso: true
+    carinho: gato
 
   # h1_frutas: o cachorro manco escondido no fundo do pomar, antes que alguém saiba dele (ou se o segredo ficou)
   - area: vila
@@ -151,6 +165,7 @@ grupos:
     passo: 0.9
     sombra: 0.7
     quando: {arco: h1_frutas, estagio: [sumindo, segredo_guardado]}
+    manca: true
 
   # h1_frutas: depois de achado, mora na porta de Celi
   - area: vila
@@ -166,19 +181,22 @@ grupos:
     passo: 0.9
     sombra: 0.7
     quando: {arco: h1_frutas, estagio: [celi_descobre, contado]}
+    manca: true
+    carinho: cao
 
   # O gato da taverna dorme perto da lareira
   - area: taverna
     especies: [bicho.gato_ruivo]
     quantos: 1
-    ponto: lareira
-    raio: 1
+    em: [5.4, 2.6]
+    raio: 0.8
     de: 17
     ate: 23
     dorme: true
     parado: [deitado, sentado]
     passo: 0.7
     sombra: 0.5
+    carinho: gato
 
   # Corvos na encruzilhada
   - area: estrada
@@ -318,6 +336,7 @@ grupos:
     parado: [sentado, sentado, parado, deitado]
     passo: 0.8
     sombra: 0.5
+    carinho: gato
 
   # Corvos do portão
   - area: brasa_velha
@@ -401,6 +420,7 @@ grupos:
     passo: 0.8
     sombra: 0.5
     quando: {arco: m_gato, estagio: [gato_do_bar]}
+    carinho: gato
 
   # m_gato: anda com Nena, que vende na primeira banca
   - area: fornal_meio
@@ -415,6 +435,7 @@ grupos:
     sombra: 0.5
     manso: true
     quando: {arco: m_gato, estagio: [gato_da_nena]}
+    carinho: gato
 
   # Pombos do mercado
   - area: fornal_meio

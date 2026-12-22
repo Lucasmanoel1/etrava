@@ -90,12 +90,14 @@ public final class Entrada extends InputAdapter {
     public void updateHover(WorldView v) {
         hoverNpc = null;
         hoverFigurante = null;
+        hoverBicho = null;
         hoverContainer = null;
         hoverCaixa = null;
         hoverEnemy = null;
         hoverExit = null;
         hoverBancada = null;
         seguirBancada(v);
+        seguirBicho(v);
         if (v.dead() || ctx.ui.epilogueOpen()) return;
         if (conversaModal(v) || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()
                 || (ctx.console != null && ctx.console.isOpen())) return;
@@ -104,7 +106,11 @@ public final class Entrada extends InputAdapter {
         double light = ctx.sim.combat().lightRadius();
         for (ActorDraw d : atores.draws) {
             if (d == atores.draws.get(0)) continue; // o próprio jogador
-            if (Fauna.ehBicho(d.id)) continue; // D-215: bicho não conversa
+            if (Fauna.ehBicho(d.id)) { // D-215: bicho não conversa; os mansos aceitam carinho
+                float bx = IsoProjection.sx(d.x, d.y), by = IsoProjection.sy(d.x, d.y, 0);
+                if (Math.abs(px[0] - bx) <= 34 && px[1] >= by - 12 && px[1] <= by + 52 && atores.fauna.carinho(d.id) != null) hoverBicho = d.id;
+                continue;
+            }
             if (Atores.ehFigurante(d.id)) { // figurante: só fala genérica; o da frente
                 float gx = IsoProjection.sx(d.x, d.y), gy = IsoProjection.sy(d.x, d.y, 0);
                 if (px[0] >= gx - 24 && px[0] <= gx + 24 && px[1] >= gy - 8 && px[1] <= gy + 100
@@ -131,7 +137,8 @@ public final class Entrada extends InputAdapter {
         }
         if (hoverEnemy != null) hoverNpc = null;
         if (hoverNpc != null || hoverEnemy != null) hoverFigurante = null;
-        if (hoverNpc != null || hoverEnemy != null) return;
+        if (hoverNpc != null || hoverEnemy != null || hoverFigurante != null) hoverBicho = null;
+        if (hoverNpc != null || hoverEnemy != null || hoverBicho != null) return;
         // sem NPC sob o cursor: algum contêiner perto do ponto do chão apontado?
         ctx.camera.screenToWorld(Gdx.input.getX(), Gdx.input.getY(), worldPoint);
         for (var c : ctx.content.containers().values()) {
@@ -272,6 +279,8 @@ public final class Entrada extends InputAdapter {
             ctx.sim.submit(ctrl ? new Command.Strike(hoverNpc) : new Command.Talk(hoverNpc));
         } else if (hoverFigurante != null) {
             falarFigurante(hoverFigurante);
+        } else if (hoverBicho != null) {
+            irAoBicho(hoverBicho);
         } else if (hoverContainer != null) ctx.sim.submit(new Command.OpenContainer(hoverContainer));
         else if (hoverCaixa != null) pagarAluguel();
         else if (hoverBancada != null) usarBancada();
@@ -339,6 +348,61 @@ public final class Entrada extends InputAdapter {
             semDestino = 0;
         } else if (++semDestino > 30) {
             bancadaPendente = null;
+        }
+    }
+
+    /** Bicho manso sob o cursor (D-215). */
+    public String hoverBicho;
+    private String bichoPendente;
+    private int bichoSemDestino, falaDeCarinho;
+    private static final double ALCANCE_CARINHO = 1.35;
+
+    /** Anda até o bicho, que senta e espera; perto, faz carinho. Só apresentação: nada muda na simulação além do passo. */
+    private void irAoBicho(String id) {
+        var v = ctx.sim.view();
+        ActorDraw d = atores.desenho(id);
+        if (d == null) return;
+        atores.fauna.esperar(id, v.playerX(), v.playerY());
+        double dist = Math.hypot(d.x - v.playerX(), d.y - v.playerY());
+        bichoPendente = id;
+        bichoSemDestino = 0;
+        if (dist > ALCANCE_CARINHO)
+            ctx.sim.submit(new Command.MoveTo(d.x + (v.playerX() - d.x) / dist * 0.9, d.y + (v.playerY() - d.y) / dist * 0.9));
+    }
+
+    /** O bicho manso visível mais perto (comando de console); false se não há. */
+    private boolean carinhoNoMaisPerto() {
+        var v = ctx.sim.view();
+        String perto = null;
+        double menor = 15;
+        for (ActorDraw d : atores.draws) {
+            double dist = Math.hypot(d.x - v.playerX(), d.y - v.playerY());
+            if (!Fauna.ehBicho(d.id) || dist >= menor || atores.fauna.carinho(d.id) == null) continue;
+            menor = dist;
+            perto = d.id;
+        }
+        if (perto != null) irAoBicho(perto);
+        return perto != null;
+    }
+
+    private void seguirBicho(WorldView v) {
+        if (ctx.procurarBicho > 0) ctx.procurarBicho = carinhoNoMaisPerto() ? 0 : ctx.procurarBicho - 1;
+        if (bichoPendente == null) return;
+        ActorDraw d = atores.desenho(bichoPendente);
+        String tipo = atores.fauna.carinho(bichoPendente);
+        if (d == null || tipo == null) {
+            bichoPendente = null;
+        } else if (Math.hypot(d.x - v.playerX(), d.y - v.playerY()) <= ALCANCE_CARINHO) {
+            atores.fauna.acariciar(bichoPendente, v.playerX(), v.playerY());
+            bichoPendente = null;
+            String texto = ctx.texts.get("bicho.carinho." + tipo + "." + (1 + falaDeCarinho++ % 4));
+            ctx.balloons.removeIf(b -> b[0].equals("jogador"));
+            ctx.balloons.add(new Object[] {"jogador", texto, 2.4f});
+        } else if (v.hasDestination()) {
+            bichoSemDestino = 0;
+            atores.fauna.esperar(bichoPendente, v.playerX(), v.playerY());
+        } else if (++bichoSemDestino > 30) {
+            bichoPendente = null;
         }
     }
 

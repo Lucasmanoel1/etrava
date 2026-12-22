@@ -421,3 +421,15 @@
     - [casa_3_porta, rua, forno_turno_3]
   paradas:
     - {ponto: cadinho_porta, quantos: 2, jeito: roda, faz: conversar}
+
+# ---------------------------------------------------------------- a estrada (D-215): pouca gente, só de dia
+
+- area: estrada
+  de: 7
+  ate: 18
+  quantos: 3
+  aparencias: [personagem.fig_brasa_3, personagem.fig_brasa_2, personagem.fig_brasa_1]
+  rotas:
+    - [entrada, beira_estrada, encruzilhada, saida_leste]
+    - [estrada_norte, encruzilhada, estrada_sul]
+    - [estrada_sul, posto_porta, saida_leste]

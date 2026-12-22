@@ -1,7 +1,7 @@
 """Áudio gravado de licença livre (D-139): baixa as fontes, nivela, monta os ambientes em laço e
 escreve assets/audio/livre/ e assets/manifest/audio_livre.yaml.
 
-Uso:  python tools/scripts/audio_livre.py [--baixar] [--so=musica|efeitos|ambiente]
+Uso:  python tools/scripts/audio_livre.py [--baixar] [--so=musica|efeitos|ambiente] [--id=sfx.bicho]
 Pede: pip install soundfile numpy py7zr   (a libsndfile lê MP3 e escreve Vorbis; não precisa de ffmpeg)
 
 As fontes ficam em arte-bruta/audio/ (fora do git, como o resto de arte-bruta). --baixar busca o que
@@ -60,8 +60,25 @@ PACOTES = {
                            "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b5/Restaurant_ambience.ogg/Restaurant_ambience.ogg.mp3",
                            "stephan (PDSounds)", "Domínio público",
                            "commons.wikimedia.org/wiki/File:Restaurant_ambience.ogg"),
+    # D-215: bichos
+    "alys_hens": ("Hens_leaving_coop.mp3", "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/00/Hens_leaving_coop.ogg/Hens_leaving_coop.ogg.mp3", "alys (PDSounds)", "Domínio público",
+                  "commons.wikimedia.org/wiki/File:Hens_leaving_coop.ogg"),
+    "alys_hen": ("Hen_announcing_shes_lain_an_egg.mp3", "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/44/Hen_announcing_shes_lain_an_egg.ogg/Hen_announcing_shes_lain_an_egg.ogg.mp3", "alys (PDSounds)",
+                 "Domínio público", "commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg"),
+    "alys_rooster": ("Medium_rooster_crowing.mp3", "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0d/Medium_rooster_crowing.ogg/Medium_rooster_crowing.ogg.mp3", "alys (PDSounds)", "Domínio público",
+                     "commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg"),
+    "alys_rooster2": ("Small_rooster_crowing.mp3", "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c5/Small_rooster_crowing.ogg/Small_rooster_crowing.ogg.mp3", "alys (PDSounds)", "Domínio público",
+                      "commons.wikimedia.org/wiki/File:Small_rooster_crowing.ogg"),
+    "oga_sheep": ("sheep_baa.flac", OGA + "sheep_baa.flac", "AntumDeluge / mikewest", "CC0", "opengameart.org/content/sheep-baa"),
+    "oga_cat": ("cat_softmew.wav", OGA + "cat_softmew.wav", "Kerzoven", "CC0", "opengameart.org/content/cat-purr-meow"),
+    "oga_dog": ("dog.7z", OGA + "dog.7z", "pauliuw", "CC0", "opengameart.org/content/dog-sounds"),
+    "oga_crow": ("crow_caw.wav", OGA + "crow_caw.wav", "zeroisnotnull", "CC0", "opengameart.org/content/crow-caw"),
+    "oga_crows": ("Crows.ogg", OGA + "Crows.ogg", "IgnasD", "CC0", "opengameart.org/content/crows-singing"),
+    "oga_wings": ("wings_flap_large.zip", OGA + "wings_flap_large.zip", "AntumDeluge / michaelvanham", "CC0",
+                  "opengameart.org/content/large-wings-flap"),
 }
-EXTRAS = {"oga_hurt": [("hurt_0%d.mp3" % i, OGA + "hurt_0%d.mp3" % i) for i in range(2, 7)]}
+EXTRAS = {"oga_hurt": [("hurt_0%d.mp3" % i, OGA + "hurt_0%d.mp3" % i) for i in range(2, 7)],
+          "oga_cat": [(n, OGA + n) for n in ("cat_mewfood.wav", "cat_purractive_loop.wav")]}
 
 K = "kenney_rpg/OGG/"
 A = "artisticdude_rpg/RPG Sound Pack/"
@@ -114,6 +131,23 @@ EFEITOS = {
                          (A + "NPC/gutteral beast/mnstr4.wav", {}), (A + "NPC/gutteral beast/mnstr7.wav", {})],
     "sfx.combate.vulto": [(A + "NPC/shade/shade%d.wav" % i, {"pico": 0.6}) for i in (2, 6, 8, 11, 13)],
     "sfx.combate.uivo": [("commons_wolf/Wolf_howls.ogg", {"inicio": 0.0, "max": 7.5, "sumir": 2.0, "pico": 0.6})],
+    # D-215: bichos (o volume por distância é do jogo, app/Fauna.java)
+    "sfx.bicho.galinha": [("alys_hens/Hens_leaving_coop.mp3", {"inicio": 1.0, "max": 1.3, "pico": 0.5, "sumir": 0.2}),
+                          ("alys_hens/Hens_leaving_coop.mp3", {"inicio": 4.0, "max": 1.0, "pico": 0.5, "sumir": 0.2}),
+                          ("alys_hen/Hen_announcing_shes_lain_an_egg.mp3", {"inicio": 2.0, "max": 0.75, "pico": 0.45, "sumir": 0.15}),
+                          ("alys_hen/Hen_announcing_shes_lain_an_egg.mp3", {"inicio": 4.0, "max": 1.15, "pico": 0.45, "sumir": 0.15})],
+    "sfx.bicho.galo": [("alys_rooster/Medium_rooster_crowing.mp3", {"inicio": 2.9, "max": 2.6, "pico": 0.55, "sumir": 0.3}),
+                       ("alys_rooster2/Small_rooster_crowing.mp3", {"inicio": 2.6, "max": 2.6, "pico": 0.55, "sumir": 0.3})],
+    "sfx.bicho.ovelha": [("oga_sheep/sheep_baa.flac", {"pico": 0.5, "sumir": 0.12})],
+    "sfx.bicho.gato": [("oga_cat/cat_softmew.wav", {"inicio": 0.3, "max": 0.9, "pico": 0.45}),
+                       ("oga_cat/cat_mewfood.wav", {"inicio": 0.3, "max": 0.7, "pico": 0.45})],
+    "sfx.bicho.ronrom": [("oga_cat/cat_purractive_loop.wav", {"inicio": 0.3, "max": 3.2, "pico": 0.5, "sumir": 0.9})],
+    "sfx.bicho.cao": [("oga_dog/Dog/Dog Bark 1.wav", {"pico": 0.5}), ("oga_dog/Dog/Dog Bark 2.wav", {"pico": 0.5}),
+                      ("oga_dog/Dog/Dog Bark.wav", {"pico": 0.5})],
+    "sfx.bicho.corvo": [("oga_crow/crow_caw.wav", {"pico": 0.5, "sumir": 0.12}),
+                        ("oga_crows/Crows.ogg", {"inicio": 5.2, "max": 1.0, "pico": 0.45, "sumir": 0.2})],
+    "sfx.bicho.asas": [("oga_wings/wings_flap_large.flac", {"max": 0.7, "pico": 0.5, "agudo": 300}),
+                       ("oga_wings/wings_flap_large.flac", {"inicio": 0.95, "max": 0.7, "pico": 0.5, "agudo": 300})],
 }
 FONTE_DO_PACOTE = {k: v for k, v in PACOTES.items()}
 
@@ -293,8 +327,13 @@ def fazer_musicas(entradas):
                          "CC-BY-4.0"))
 
 
+PREFIXO_SFX = "sfx."   # --id=sfx.bicho refaz só esses efeitos
+
+
 def fazer_efeitos(entradas):
     for sid, itens in EFEITOS.items():
+        if not sid.startswith(PREFIXO_SFX):
+            continue
         arquivos, autores = [], []
         n = 0
         for rel, op in itens:
@@ -313,6 +352,8 @@ def fazer_efeitos(entradas):
                 p = aparar(p)
                 if op.get("grave"):
                     p = filtro(p, grave=op["grave"])
+                if op.get("agudo"):
+                    p = filtro(p, agudo=op["agudo"])
                 if op.get("depois"):
                     p = np.concatenate([p, np.zeros((int(0.06 * SR), 1), "float32"), aparar(ler(fonte(op["depois"]), mono=True))])
                 p = bordas(pico(p, op.get("pico", 0.7)), 0.003, op.get("sumir", 0.04))
@@ -457,9 +498,13 @@ def ler_manifesto():
 
 def main():
     so = next((a[5:] for a in sys.argv[1:] if a.startswith("--so=")), None)
+    global PREFIXO_SFX
+    PREFIXO_SFX = next((a[5:] for a in sys.argv[1:] if a.startswith("--id=")), "sfx.")
+    if PREFIXO_SFX != "sfx.":
+        so = "efeitos"
     if "--baixar" in sys.argv:
         baixar_tudo()
-    familias = {"musica": ("musica.", fazer_musicas), "efeitos": ("sfx.", fazer_efeitos), "ambiente": ("amb.", fazer_ambientes)}
+    familias = {"musica": ("musica.", fazer_musicas), "efeitos": (PREFIXO_SFX, fazer_efeitos), "ambiente": ("amb.", fazer_ambientes)}
     entradas = []
     prefixos = []
     for nome, (prefixo, fazer) in familias.items():

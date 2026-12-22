@@ -12,3 +12,6 @@ cenas:
   - {nome: fn_sopa, area: fornal_fundo, cmds: ["hora 12", "area fornal_fundo", "tp 61 53", "zoom 1"]}
   - {nome: fn_telhado, area: fornal_fundo, cmds: ["hora 12", "area fornal_fundo", "arco m_gato no_telhado", "tp 25.5 15", "zoom 1"]}
   - {nome: fn_mercado, area: fornal_meio, cmds: ["hora 11", "area fornal_meio", "tp 34 31", "zoom 1"]}
+  - {nome: vila_cachorro, area: vila, cmds: ["hora 10", "arco h1_frutas celi_descobre", "tp 28.5 42", "zoom 2", "carinho"], quadros: 125}
+  - {nome: taverna_gato, area: taverna, cmds: ["hora 19", "tp 5 5", "zoom 2"]}
+  - {nome: estrada_dia, area: estrada, cmds: ["hora 11", "tp 54 23.5", "zoom 1"]}

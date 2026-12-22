@@ -7,6 +7,7 @@ import etrava.client.render.SceneRenderer.ActorDraw;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
@@ -32,11 +33,18 @@ public final class Fauna {
     /** Uma linha do arquivo. {@code estagios} vazio = sempre; {@code parado}: o que faz entre um passeio e outro. */
     record Grupo(String area, List<String> especies, int quantos, String ponto, double[] em, double raio, double de,
             double ate, boolean dorme, double foge, boolean voa, boolean manso, boolean ninhada, List<String> parado,
-            double passo, float sombra, double alto, String arco, List<String> estagios) {
+            double passo, float sombra, double alto, String carinho, boolean manca,
+            String arco, List<String> estagios) {
         boolean ativo(double hora) {
             return de <= ate ? hora >= de && hora < ate : hora >= de || hora < ate;
         }
     }
+
+    /** A voz de uma espécie: o som e de quanto em quanto tempo (s, em média) cada bicho a solta; de manhã cedo pode ser mais. */
+    record Voz(String som, double cada, double manha) {}
+
+    /** Um som pedido neste quadro, já com o volume da distância. */
+    public record Som(String id, float volume, float tom) {}
 
     private enum Estado { PARADO, ANDANDO, FUGINDO, VOANDO, LONGE }
 
@@ -48,6 +56,7 @@ public final class Fauna {
         float espera;
         Estado estado = Estado.PARADO;
         String anim = "parado";
+        double voz;
 
         Bicho(Grupo g, Bicho lider) {
             this.g = g;
@@ -63,6 +72,12 @@ public final class Fauna {
     private final List<Grupo> grupos;
     private final List<Bicho> bichos = new ArrayList<>();
     private Random rnd = new Random(1);
+    /** Os sons têm sorteio próprio: não mudam por onde o bicho anda. */
+    private final Random rndSom = new Random();
+    final Map<String, Voz> vozes = new HashMap<>();
+    private final List<Som> sons = new ArrayList<>();
+    private final Map<String, Double> descanso = new HashMap<>();
+    private double agora;
     private String area;
 
     Fauna(List<Grupo> grupos) {
@@ -71,16 +86,22 @@ public final class Fauna {
 
     public static Fauna carregar(Path assetsDir) {
         List<Grupo> l = new ArrayList<>();
+        Map<String, Voz> vozes = new HashMap<>();
         Path f = assetsDir.resolve("config/fauna.yaml");
         if (Files.exists(f)) {
             try {
-                for (JsonNode n : new ObjectMapper(new YAMLFactory()).readTree(f.toFile()).path("grupos")) l.add(ler(n));
+                JsonNode raiz = new ObjectMapper(new YAMLFactory()).readTree(f.toFile());
+                for (JsonNode n : raiz.path("grupos")) l.add(ler(n));
+                raiz.path("vozes").properties().forEach(e -> vozes.put(e.getKey(), new Voz(e.getValue().path("som").asText(),
+                        e.getValue().path("cada").asDouble(60), e.getValue().path("manha").asDouble(e.getValue().path("cada").asDouble(60)))));
             } catch (Exception e) {
                 LOG.warn("fauna.yaml ilegível ({}): sem bichos", e.getMessage());
                 l.clear();
             }
         }
-        return new Fauna(l);
+        Fauna fauna = new Fauna(l);
+        fauna.vozes.putAll(vozes);
+        return fauna;
     }
 
     private static Grupo ler(JsonNode n) {
@@ -92,7 +113,8 @@ public final class Fauna {
                 n.path("dorme").asBoolean(false), n.path("foge").asDouble(0), n.path("voa").asBoolean(false),
                 n.path("manso").asBoolean(false), n.path("ninhada").asBoolean(false),
                 parado.isEmpty() ? List.of("parado") : parado, n.path("passo").asDouble(0.6),
-                (float) n.path("sombra").asDouble(0.5), n.path("alto").asDouble(0), q.path("arco").asText(null), textos(q.path("estagio")));
+                (float) n.path("sombra").asDouble(0.5), n.path("alto").asDouble(0), n.path("carinho").asText(null),
+                n.path("manca").asBoolean(false), q.path("arco").asText(null), textos(q.path("estagio")));
     }
 
     private static List<String> textos(JsonNode n) {
@@ -161,9 +183,14 @@ public final class Fauna {
     void atualizar(String areaId, double dt, double hora, double jx, double jy, Map<String, String> estagios,
             Function<String, double[]> pontos, BiPredicate<Double, Double> livre) {
         if (!areaId.equals(area)) entrar(areaId, hora, pontos, livre);
+        agora += dt;
         for (Bicho b : bichos) {
-            if (dt > 0) passo(b, dt, hora, jx, jy, livre);
             boolean dia = b.g.ativo(hora);
+            if (dt > 0) {
+                boolean voava = b.voando(), corria = b.fugindo();
+                passo(b, dt, hora, jx, jy, livre);
+                if (dia && b.visivel() && naHistoria(b.g, estagios)) falar(b, dt, hora, jx, jy, voava, corria);
+            }
             ActorDraw d = b.d;
             d.oculto = !b.visivel() || !naHistoria(b.g, estagios) || !dia && !b.g.dorme() && !b.g.voa();
             d.x = b.x;
@@ -246,6 +273,7 @@ public final class Fauna {
                     return;
                 }
                 double v = (b.estado == Estado.FUGINDO ? CORRIDA : g.passo()) * dt;
+                if (g.manca()) v *= 0.45 + 0.55 * Math.abs(Math.sin(b.andou * Math.PI / 0.42));   // uma pata não firma
                 double falta = Math.hypot(b.alvoX - b.x, b.alvoY - b.y);
                 double nx = falta <= v ? b.alvoX : b.x + (b.alvoX - b.x) / falta * v;
                 double ny = falta <= v ? b.alvoY : b.y + (b.alvoY - b.y) / falta * v;
@@ -259,6 +287,63 @@ public final class Fauna {
                 if (falta <= v) parar(b);
             }
         }
+    }
+
+    /** Voz de tempos em tempos, susto ao correr, asas ao levantar voo. */
+    private void falar(Bicho b, double dt, double hora, double jx, double jy, boolean voava, boolean corria) {
+        double dist = Math.hypot(b.x - jx, b.y - jy);
+        Voz v = vozes.get(b.d.sprite);
+        if (b.voando() && !voava) pedir("sfx.bicho.asas", dist, 1.7f);
+        if (v == null) return;
+        if (b.fugindo() && !corria && rndSom.nextInt(3) > 0) pedir(v.som(), dist, 1.1f);
+        double cada = hora >= 5 && hora < 8 ? v.manha() : v.cada();
+        if (b.voz <= 0) b.voz = cada * (0.3 + 1.2 * rndSom.nextDouble());   // a primeira vez também espera
+        b.voz -= dt;
+        if (b.voz <= 0) pedir(v.som(), dist, 1f);
+    }
+
+    /** Ouve-se até 14 m; o mesmo som não se empilha (um bando que levanta voo são duas ou três batidas, não sete). */
+    private void pedir(String som, double dist, float tom) {
+        float vol = 0.5f * (float) Math.pow(Math.max(0, 1 - dist / 14), 1.4);
+        if (vol < 0.02f || agora - descanso.getOrDefault(som, -9.0) < 0.22) return;
+        descanso.put(som, agora);
+        sons.add(new Som(som, vol, tom));
+    }
+
+    /** Os sons pedidos desde a última chamada. */
+    public List<Som> colherSons() {
+        List<Som> l = List.copyOf(sons);
+        sons.clear();
+        return l;
+    }
+
+    private Bicho achar(String id) {
+        for (Bicho b : bichos) if (b.d.id.equals(id)) return b;
+        return null;
+    }
+
+    /** O tipo de carinho que este bicho aceita ({@code gato}, {@code cao}), ou null. */
+    public String carinho(String id) {
+        Bicho b = achar(id);
+        return b == null || b.d.oculto ? null : b.g.carinho();
+    }
+
+    /** Alguém vem vindo por causa dele: senta e espera olhando. */
+    public void esperar(String id, double jx, double jy) {
+        Bicho b = achar(id);
+        if (b == null) return;
+        parar(b);
+        b.espera = 6;
+        b.anim = "sentado";
+        b.dir = Math.atan2(jy - b.y, jx - b.x);
+    }
+
+    /** Recebe o carinho: senta e responde no jeito dele. */
+    public void acariciar(String id, double jx, double jy) {
+        Bicho b = achar(id);
+        if (b == null) return;
+        esperar(id, jx, jy);
+        sons.add(new Som("gato".equals(b.g.carinho()) ? "sfx.bicho.ronrom" : "sfx.bicho.cao", 0.5f, 1f));
     }
 
     private void parar(Bicho b) {

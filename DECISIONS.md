@@ -1626,3 +1626,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** no VT-05, `sentado` de `bicho.*` tem 8 quadros; a tabela de 4 descreve gente na cadeira.
 - **Motivo:** pedido do diretor (dar mais vida ao mapa); no chão só havia gente.
 - **Alternativa descartada:** bichos como NPCs do `core-sim` (entrariam em save, agenda e memória sem servir a nenhuma regra); figurantes em Pedra-Mansa (lá todo mundo tem nome).
+
+## D-216 — Som, carinho e estrada com gente
+- **Data:** 2026-12-22.
+- **Decisão:** os bichos têm voz (`vozes:` em `assets/config/fauna.yaml`), ouvida até 14 m e só de dia; sons CC0 ou em domínio público, gerados por `tools/scripts/audio_livre.py --id=sfx.bicho`. Pombo só faz som de asa: não achei arrulho de licença livre.
+- **Decisão:** clicar num bicho manso (gatos e o cachorro que Celi adota) leva o jogador até ele; o bicho senta, espera e responde, e o jogador murmura uma de quatro frases. Não muda nada na simulação além do passo, não dá recompensa e não vira missão.
+- **Decisão:** a estrada ganha até três viajantes, só de dia; os trechos da Estrada do Cobre continuam vazios de propósito (lá se luta).
+- **Correção:** o desenho de figuras, figurantes e bichos podia ser reaproveitado para um NPC quando chegava mais gente na área; jogador, NPCs e inimigos têm agora uma reserva própria (`Atores.gente`).
+- **Alternativa descartada:** carinho como comando da simulação com efeito em humor ou reputação (mexeria no save e no equilíbrio por um enfeite).

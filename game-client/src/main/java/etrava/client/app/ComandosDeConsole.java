@@ -43,7 +43,7 @@ public final class ComandosDeConsole {
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "praticar ID [NPC|player] [no] | aflicao NPC|player ID N (0.4)\n"
-                        + "aviso TEXTO | balao ID TEXTO | pele [ferrugem|caldris|nenhuma] (U1) | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
+                        + "carinho (vai até o bicho manso mais perto) | aviso TEXTO | balao ID TEXTO | pele [ferrugem|caldris|nenhuma] (U1) | cursor (V7: HUD e mouse) | grupo teste [NPC] | grupo cair | grupo levantar\n"
                         + "grupo ID N (reputação do grupo) | aluguel atrasar N (negativo: faltam N dias) | turno faltar (F4-07)";
             case "pos":
                 return String.format(Locale.ROOT, "(%.2f, %.2f) em %s", v.playerX(), v.playerY(), v.areaId());
@@ -565,6 +565,9 @@ public final class ComandosDeConsole {
                 ctx.apres.figuras.add(d);
                 return "figura " + p[1] + " em " + d.x + ", " + d.y;
             }
+            case "carinho": // D-215: vai até o bicho manso mais perto (capturas e teste à mão)
+                ctx.procurarBicho = 60;
+                return "procurando um bicho manso por perto";
             case "multidao": { // depuração (F3-04, bench e capturas): multidao N força N figurantes na área; -1 volta ao normal
                 if (p.length < 2) return "use: multidao N (N = -1 volta à faixa da hora)";
                 int n = (int) num(p, 1);

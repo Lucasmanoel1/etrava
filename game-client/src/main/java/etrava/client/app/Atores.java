@@ -82,6 +82,18 @@ public final class Atores {
         }
     }
 
+    /**
+     * Os desenhos do jogador, dos NPCs e dos inimigos, reaproveitados pela posição. Ficam fora de {@link #draws} para
+     * nunca pegar o desenho de outro dono (figura, figurante, bicho, corpo), que entra na lista depois deles (D-215).
+     */
+    private final java.util.List<ActorDraw> gente = new java.util.ArrayList<>();
+
+    /** O desenho deste id no quadro atual, ou null. */
+    ActorDraw desenho(String id) {
+        for (ActorDraw d : draws) if (id.equals(d.id)) return d;
+        return null;
+    }
+
     /** D-215: bichos (assets/config/fauna.yaml). */
     public Fauna fauna;
     private double relogioBichos;
@@ -100,6 +112,7 @@ public final class Atores {
             var p = nome == null ? null : pontos.get(nome);
             return p == null ? null : new double[] {p.x(), p.y()};
         }, (x, y) -> !nav.isBlockedAt(x, y));
+        for (var s : fauna.colherSons()) ctx.audio.sfx(s.id(), s.volume(), s.tom());
         float[] b = ctx.camera.visibleBounds();
         for (var bicho : fauna.bichos()) {
             ActorDraw d = bicho.d;
@@ -117,8 +130,9 @@ public final class Atores {
 
     public void buildDraws(WorldView v, float alpha) {
         int n = 1 + v.actors().size() + v.enemies().size();
-        while (draws.size() < n) draws.add(new ActorDraw());
-        while (draws.size() > n) draws.remove(draws.size() - 1);
+        while (gente.size() < n) gente.add(new ActorDraw());
+        draws.clear();
+        for (int i = 0; i < n; i++) draws.add(gente.get(i));
         fill(draws.get(0), v.player(), alpha);
         ActorDraw jogador = draws.get(0);
         // F2-07: as folhas de roupa e as camadas de mão (config/jogador.yaml) são do aprendiz; outra origem

@@ -18,7 +18,9 @@
 
 **Testes:** 508 testes verdes (6 novos, `FaunaTest`); `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 388/0; VT-03 176/0; AT-16 ok; capturas em `docs/capturas/vida/`, 0 problema de limites. A ordem de desenho de cada ator agora fica guardada enquanto ele não se move: a vila com bichos deu ~400 FPS contra ~340 sem eles antes da mudança (medidas fora de tela cheia, só comparáveis entre si).
 
-**Ideias que ficaram de fora:** sons dos bichos; fazer carinho no gato e no cachorro; o cachorro mancar.
+**Depois (D-216):** voz dos bichos (galinha, galo de manhã cedo, ovelha, gato, cachorro, corvo, asas do bando); clicar no gato ou no cachorro de Celi faz carinho; o cachorro manca; viajantes na estrada de dia; corrigido um NPC que podia aparecer com o desenho de um bicho.
+
+**Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg`, 17 arquivos.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação
 **Feito (D-213):**

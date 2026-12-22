@@ -218,3 +218,51 @@
   file: audio/livre/ambiente/fabrica.ogg
   source: "Wikimedia Commons (commons.wikimedia.org/wiki/File:Howling_wind.ogg, CC0); PagDev (opengameart.org/content/fireplace-sound-loop, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Montado em laço"
   license: CC0
+
+- id: sfx.bicho.galinha
+  type: sound
+  files: [audio/livre/efeitos/bicho_galinha_1.ogg, audio/livre/efeitos/bicho_galinha_2.ogg, audio/livre/efeitos/bicho_galinha_3.ogg, audio/livre/efeitos/bicho_galinha_4.ogg]
+  source: "alys (PDSounds) (commons.wikimedia.org/wiki/File:Hens_leaving_coop.ogg, Domínio público); alys (PDSounds) (commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg, Domínio público). Recortado e nivelado"
+  license: dominio-publico
+
+- id: sfx.bicho.galo
+  type: sound
+  files: [audio/livre/efeitos/bicho_galo_1.ogg, audio/livre/efeitos/bicho_galo_2.ogg]
+  source: "alys (PDSounds) (commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg, Domínio público); alys (PDSounds) (commons.wikimedia.org/wiki/File:Small_rooster_crowing.ogg, Domínio público). Recortado e nivelado"
+  license: dominio-publico
+
+- id: sfx.bicho.ovelha
+  type: sound
+  file: audio/livre/efeitos/bicho_ovelha_1.ogg
+  source: "AntumDeluge / mikewest (opengameart.org/content/sheep-baa, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.bicho.gato
+  type: sound
+  files: [audio/livre/efeitos/bicho_gato_1.ogg, audio/livre/efeitos/bicho_gato_2.ogg]
+  source: "Kerzoven (opengameart.org/content/cat-purr-meow, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.bicho.ronrom
+  type: sound
+  file: audio/livre/efeitos/bicho_ronrom_1.ogg
+  source: "Kerzoven (opengameart.org/content/cat-purr-meow, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.bicho.cao
+  type: sound
+  files: [audio/livre/efeitos/bicho_cao_1.ogg, audio/livre/efeitos/bicho_cao_2.ogg, audio/livre/efeitos/bicho_cao_3.ogg]
+  source: "pauliuw (opengameart.org/content/dog-sounds, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.bicho.corvo
+  type: sound
+  files: [audio/livre/efeitos/bicho_corvo_1.ogg, audio/livre/efeitos/bicho_corvo_2.ogg]
+  source: "zeroisnotnull (opengameart.org/content/crow-caw, CC0); IgnasD (opengameart.org/content/crows-singing, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.bicho.asas
+  type: sound
+  files: [audio/livre/efeitos/bicho_asas_1.ogg, audio/livre/efeitos/bicho_asas_2.ogg]
+  source: "AntumDeluge / michaelvanham (opengameart.org/content/large-wings-flap, CC0). Recortado e nivelado"
+  license: CC0

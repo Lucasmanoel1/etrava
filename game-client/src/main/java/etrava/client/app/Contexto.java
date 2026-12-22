@@ -47,6 +47,8 @@ public final class Contexto {
     public final InputMultiplexer menuInput = new InputMultiplexer();
     public Texts texts;
     /** Legendas sobre quem fala: {NPC, texto, segundos restantes}. */
+    /** D-215 (console `carinho`): quadros que ainda valem para achar um bicho manso por perto. */
+    public int procurarBicho;
     public final List<Object[]> balloons = new ArrayList<>();
     /** V7: o HUD no tema novo e o cursor do mouse. */
     public Hud hud;

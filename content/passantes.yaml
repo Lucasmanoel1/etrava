@@ -176,3 +176,17 @@
     - "Uma caneca e cama. Talvez duas."
     - "Fala baixo, que o turno de madrugada está dormindo."
     - "Se escutar o apito, já é tarde para correr."
+
+# ---------------------------------------------------------------- a estrada (D-215)
+
+- id: estrada_dia
+  areas: [estrada]
+  falas:
+    - "Se for para o norte, leva água."
+    - "Meu pé conhece essa estrada melhor que eu."
+    - "Não paro depois do posto. Nem o cavalo para."
+    - "Vi corvo demais hoje."
+    - "Falta muito? Sempre falta."
+    - "Vendi tudo menos o que pesa."
+    - "Anda pelo meio, que a beira afunda."
+    - "Boa viagem. Volta de dia."

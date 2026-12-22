@@ -836,6 +836,12 @@ public final class EtravaGame extends ApplicationAdapter {
             prop.y = pos[1];
             if (headAnchor(prop)) ctx.hud.rotulo(px[0], px[1], ctx.texts.get("bancada.titulo"), 1f);
         }
+        if (entrada.hoverBicho != null && drawOf(entrada.hoverBicho) != null) {   // D-215
+            ActorDraw d = drawOf(entrada.hoverBicho);
+            String tipo = atores.fauna.carinho(d.id);
+            ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + 58, px);
+            if (tipo != null) ctx.hud.rotulo(px[0], px[1], ctx.texts.get("bicho.nome." + tipo), 1f);
+        }
         if (entrada.hoverNpc != null && drawOf(entrada.hoverNpc) != null && ctx.balloons.stream().noneMatch(b -> b[0].equals(entrada.hoverNpc))) {
             var def = ctx.content.npcs().get(entrada.hoverNpc);
             if (headAnchor(drawOf(entrada.hoverNpc))) {
