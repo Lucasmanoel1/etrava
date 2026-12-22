@@ -813,6 +813,7 @@ public final class SceneRenderer implements Disposable {
                     else if (mask) batch.setColor(lit, lit, lit, 1f);
                     else if (a.flash > 0) batch.setColor(1f, 1f - a.flash * 0.55f, 1f - a.flash * 0.6f, 1f);
                     else if (a.tom != null) batch.setColor(a.tom[0], a.tom[1], a.tom[2], 1f); // S3: aflição à vista
+                    else batch.setColor(1f, 1f, 1f, 1f); // senão herda o escuro ou a transparência do objeto anterior (D-224)
                     drawActor(a, animTime, mask);
                     if (!glow) batch.setColor(1f, 1f, 1f, 1f);
                     if (a == player) playerDrawn = true;

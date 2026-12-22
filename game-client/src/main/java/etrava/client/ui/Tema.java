@@ -647,6 +647,12 @@ public final class Tema implements Disposable {
 
     // ---------------------------------------------------------------- cursores
 
+    /** A menor potência de 2 que comporta {@code n}. */
+    static int potenciaDe2(int n) {
+        int p = Integer.highestOneBit(n = Math.max(1, n));
+        return p == n ? p : p * 2;
+    }
+
     /**
      * O cursor com a imagem do tema ({@code apontar, falar, entrar, pegar, atacar, esperar}), ampliado
      * por {@code k} sem filtro; null se a imagem (ou o sistema de janelas) não existir: quem chama
@@ -662,9 +668,11 @@ public final class Tema implements Disposable {
         if (arquivo != null && Files.exists(arquivo)) {
             try {
                 Pixmap origem = new Pixmap(Gdx.files.absolute(arquivo.toString()));
-                Pixmap grande = new Pixmap(origem.getWidth() * k, origem.getHeight() * k, Pixmap.Format.RGBA8888);
+                int lw = origem.getWidth() * k, lh = origem.getHeight() * k;
+                // a libGDX só aceita lado em potência de 2: em escala 3 (96 px) sobra margem transparente (D-224)
+                Pixmap grande = new Pixmap(potenciaDe2(lw), potenciaDe2(lh), Pixmap.Format.RGBA8888);
                 grande.setFilter(Pixmap.Filter.NearestNeighbour);
-                grande.drawPixmap(origem, 0, 0, origem.getWidth(), origem.getHeight(), 0, 0, grande.getWidth(), grande.getHeight());
+                grande.drawPixmap(origem, 0, 0, origem.getWidth(), origem.getHeight(), 0, 0, lw, lh);
                 int[] p = pontos.getOrDefault(id, new int[] {0, 0});
                 if (Gdx.graphics != null) c = Gdx.graphics.newCursor(grande, p[0] * k, p[1] * k);
                 origem.dispose();

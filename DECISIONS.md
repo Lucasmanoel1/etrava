@@ -1668,3 +1668,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 ## D-223 — Sons presos a lugares
 - **Data:** 2026-12-22.
 - **Decisão:** a forja, as lareiras e os fogões crepitam e o eixo do moinho range, com volume pela distância (`lugares` em `assets/config/oficios.yaml`; laços feitos por `audio_livre.py --id=amb.lugar`). A taverna fica de fora porque o som de fundo dela já traz o fogo.
+
+## D-224 — Dois defeitos de desenho corrigidos
+- **Data:** 2026-12-22.
+- **Gente e bicho pretos:** o ator sem efeito herdava a cor do objeto desenhado antes dele. Depois de uma árvore escurecida da borda saía preto; depois de um objeto translúcido, translúcido. Agora o branco é definido sempre (`SceneRenderer.drawSorted`).
+- **Cursor do tema em escala 3:** a imagem de 96 px era recusada (a libGDX pede potência de 2) e ficava a seta do sistema. O quadro agora cresce até 128 com margem transparente (`Tema.cursor`).

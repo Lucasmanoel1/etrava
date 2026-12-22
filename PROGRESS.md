@@ -28,6 +28,8 @@
 
 **Bichos na chuva e sons de lugar (D-222, D-223):** pombos vão embora e galinhas se encolhem na chuva forte; forja e lareiras crepitam, o moinho range (ouvir `ambiente/lugar_*.ogg`).
 
+**Corrigido (D-224):** gente e bicho que saíam pretos ou translúcidos perto da borda escura do mapa; cursor do tema em escala 3.
+
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação
