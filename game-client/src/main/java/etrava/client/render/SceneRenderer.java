@@ -79,6 +79,9 @@ public final class SceneRenderer implements Disposable {
         private Object ordemDe, ordemAssento;
         private double ordemX, ordemY;
         private int ordem;
+        /** A animação e o quadro dela no último desenho (D-218: o som do trabalho sai no quadro da pancada). */
+        public String animAgora;
+        public int quadroAgora;
         /** D-215 (bichos): a animação de quem está parado, sem passar por animacoes.yaml; null = a da agenda. */
         public String animFixa;
         /** D-215: altura do voo (m), tamanho da sombra (1 = gente) e se não aparece agora. */
@@ -104,7 +107,13 @@ public final class SceneRenderer implements Disposable {
 
     /** @param stateKey chave do prop com variantes (null = sempre o mesmo sprite); {@code def} é a definição dele */
     private record Static(Assets.Sprite sprite, double x, double y, double x0, double y0, double x1, double y1,
-            double key, String stateKey, PropDef def, float shade, float phase) {}
+            double key, String stateKey, PropDef def, float shade, float phase, Vento.Planta vento) {
+        /** O que não balança. */
+        Static(Assets.Sprite sprite, double x, double y, double x0, double y0, double x1, double y1, double key,
+                String stateKey, PropDef def, float shade, float phase) {
+            this(sprite, x, y, x0, y0, x1, y1, key, stateKey, def, shade, phase, null);
+        }
+    }
 
     /** Variante do sprite pela posição (SPEC-visual §7.1): o mapa não muda, a vila fica variada. */
     private Assets.Sprite pick(String id, double x, double y) {
@@ -127,6 +136,8 @@ public final class SceneRenderer implements Disposable {
     private final Assets assets;
     /** V4: qual espécie de árvore vai em cada lugar (área, vizinhança, posição). */
     private final Especies especies;
+    /** D-217: o que balança com o vento. */
+    private final Vento vento;
     private final DayNight dayNight;
     private final List<TileDraw> tiles = new ArrayList<>();
     private final List<Static> statics = new ArrayList<>();
@@ -220,6 +231,7 @@ public final class SceneRenderer implements Disposable {
         this.dayNight = dayNight;
         this.luzViva = LuzViva.carregar(assets.root());
         this.feixe = new FeixeJanela(luzViva.feixe());
+        this.vento = Vento.carregar(assets.root());
         this.especies = outdoor ? Especies.carregar(assets.root(), area.id(), area.props(), assets::temEntrada)
                 : Especies.vazia();
         this.casca = outdoor ? null : CascaInterior.carregar(assets.root(), area, assets::temEntrada);
@@ -242,10 +254,11 @@ public final class SceneRenderer implements Disposable {
                 // mato na faixa de fora: mais fechado quanto mais longe, e nunca em cima da estrada
                 if (out > 1 && "grama".equals(terrain) && Math.floorMod(hash >> 4, 100) < 2 + out * 2) {
                     double x = tx + 0.5, y = ty + 0.5;
-                    Assets.Sprite tree = pick(Math.floorMod(hash >> 11, 2) == 0 ? "prop.arvore" : "prop.arvore_b", x, y);
+                    String especie = Math.floorMod(hash >> 11, 2) == 0 ? "prop.arvore" : "prop.arvore_b";
+                    Assets.Sprite tree = pick(especie, x, y);
                     if (out < 5) pontosArvore.add(new Ambiente.Ponto(x, y, 4.0));
                     statics.add(new Static(tree, x, y, x - 0.3, y - 0.3, x + 0.3, y + 0.3, x + y, null, null, shade,
-                            phaseOf(x, y)));
+                            phaseOf(x, y), vento.de(especie)));
                 }
                 // V4: sub-bosque além da borda — arbustos, samambaia, capim e troncos caídos
                 if (out >= 1 && "grama".equals(terrain)) {
@@ -259,7 +272,7 @@ public final class SceneRenderer implements Disposable {
                         for (int i = 0; i < n; i++) {
                             double x = tx + 0.1 + r.nextDouble() * 0.8, y = ty + 0.1 + r.nextDouble() * 0.8;
                             statics.add(new Static(pick(b.sprite(), x, y), x, y, x - 0.05, y - 0.05, x + 0.05, y + 0.05,
-                                    x + y, null, null, shade, phaseOf(x, y)));
+                                    x + y, null, null, shade, phaseOf(x, y), vento.de(b.sprite())));
                         }
                     }
                 }
@@ -276,7 +289,7 @@ public final class SceneRenderer implements Disposable {
                     : variants ? def.spriteFor(def.initialState()) : def.spriteId();
             Assets.Sprite sprite = pick(casca != null ? casca.sprite(spriteId) : spriteId, p.x(), p.y());
             statics.add(new Static(sprite, p.x(), p.y(), p.x() - hw, p.y() - hd, p.x() + hw, p.y() + hd, p.x() + p.y(),
-                    variants ? p.key() : null, def, 1f, phaseOf(p.x(), p.y())));
+                    variants ? p.key() : null, def, 1f, phaseOf(p.x(), p.y()), vento.de(spriteId)));
             if (def == null) continue;
             feixe.registrar(def.id(), p.x(), p.y());
             if ("vegetacao".equals(def.category())) pontosArvore.add(new Ambiente.Ponto(p.x(), p.y(), 4.0));
@@ -323,7 +336,7 @@ public final class SceneRenderer implements Disposable {
                 Assets.Sprite sp = pick(d.sprite(), d.x(), d.y());
                 if (d.sprite().startsWith("deco.flor")) pontosFlor.add(new Ambiente.Ponto(d.x(), d.y(), 0));
                 Static st = new Static(sp, d.x(), d.y(), d.x() - 0.05, d.y() - 0.05, d.x() + 0.05, d.y() + 0.05,
-                        d.x() + d.y(), null, null, 1f, phaseOf(d.x(), d.y()));
+                        d.x() + d.y(), null, null, 1f, phaseOf(d.x(), d.y()), vento.de(d.sprite()));
                 if (d.flat()) flats.add(st);
                 else statics.add(st);
             }
@@ -439,14 +452,15 @@ public final class SceneRenderer implements Disposable {
         }
         batch.setColor(1f, 1f, 1f, 1f);
         drawPropShadows(bounds, animTime);   // P2-07: sombra dos objetos no chão, antes de qualquer personagem
+        vento.tempo = animTime;
+        vento.agora = ambiente != null && ambienteLigado ? Vento.rajada(animTime) : 0;
         drawSorted(actors, player, bounds, animTime, SCENE);
         usarShader(null, 0, false);
         particulas.atualizar(Gdx.graphics.getDeltaTime());
         particulas.desenhar(batch, branco, bounds);
         if (ambiente != null && ambienteLigado) {
             // vento global: rajadas lentas por soma de senos (o mesmo para a cena toda)
-            double vento = 0.5 + 0.3 * Math.sin(animTime * 0.21) + 0.2 * Math.sin(animTime * 0.53 + 1.3);
-            ambiente.atualizar(Gdx.graphics.getDeltaTime(), darkArea ? 1 : light.night(), Math.max(0, vento), bounds);
+            ambiente.atualizar(Gdx.graphics.getDeltaTime(), darkArea ? 1 : light.night(), Vento.rajada(animTime), bounds);
             ambiente.desenhar(batch, branco, bounds, animTime);
         }
         batch.end();
@@ -818,13 +832,15 @@ public final class SceneRenderer implements Disposable {
                     alpha = marcoAlto ? OCCLUDED_ALPHA_MARCO_ALTO : OCCLUDED_ALPHA;
                 }
             }
+            // o prop com estados só balança no estado inicial (a árvore de Nalia viva, não a morta)
+            Vento.Planta planta = s.stateKey() == null || sp == s.sprite() ? s.vento() : null;
             usarShader(region, px, mask);
             if (mask) { // o que está na frente tapa o personagem (translúcido tapa em parte)
                 batch.setColor(0f, 0f, 0f, alpha);
-                batch.draw(region, left, bottom, w, h);
+                vento.desenhar(batch, region, left, bottom, w, h, px, planta, s.x(), s.y(), s.phase());
             } else if (glow) {
                 batch.setColor(0f, 0f, 0f, alpha);
-                batch.draw(region, left, bottom, w, h);
+                vento.desenhar(batch, region, left, bottom, w, h, px, planta, s.x(), s.y(), s.phase());
                 if (sp.glow() != null) {
                     usarShader(sp.glow()[f], px, false);
                     batch.setColor(1f, 1f, 1f, alpha);
@@ -832,7 +848,7 @@ public final class SceneRenderer implements Disposable {
                 }
             } else {
                 batch.setColor(s.shade(), s.shade(), s.shade(), alpha);
-                batch.draw(region, left, bottom, w, h);
+                vento.desenhar(batch, region, left, bottom, w, h, px, planta, s.x(), s.y(), s.phase());
             }
         }
         batch.setColor(1f, 1f, 1f, 1f);
@@ -1004,6 +1020,8 @@ public final class SceneRenderer implements Disposable {
                 frame = anim.start() + Math.floorMod((int) Math.floor(a.travel / anim.stride() * n), n);
             // fase própria: o bando não respira (nem martela) junto
             else frame = anim.start() + Math.floorMod((int) (animTime * anim.fps() + fase * n), n);
+            a.animAgora = name;
+            a.quadroAgora = frame - anim.start();
         } else {
             boolean striking = a.attack >= 0 && sheet.animations().containsKey("attack");
             var anim = sheet.anim(striking ? "attack" : a.moving ? "walk" : "idle");

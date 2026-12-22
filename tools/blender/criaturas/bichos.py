@@ -197,13 +197,21 @@ def montar_quadrupede(p):
                                           (0.05, 0.08, -0.03, 0.17), (0.05, -0.08, -0.03, 0.17), (0.28, 0.10, -0.05, 0.18),
                                           (0.28, -0.10, -0.05, 0.18), (0.50, 0.08, -0.04, 0.17), (0.50, -0.08, -0.04, 0.17))):
             _bola("la%d" % i, r * k, la, c.j["tronco"], centro=(x * k, y * k, z * k), sub=1)
-        _bola("la_nuca", 0.105 * k, la, c.j["cabeca"], centro=(-0.05 * k, 0, 0.055 * k), sub=1)
-        _bola("la_pesc", 0.165 * k, la, c.j["pescoco"], centro=(0.05 * k, 0, 0.03 * k), escala=(1.15, 1, 1), sub=1)
+        _bola("la_nuca", 0.078 * k, la, c.j["cabeca"], centro=(-0.02 * k, 0, 0.075 * k), sub=1)
+        # de costas é só lã: as orelhas escuras para os lados e o rabo é que dizem que é ovelha
+        escura = materiais.material("orelha_la", rp.get("pelo", "tecido_marrom"), k=0.2, oa=0.5)
+        for s_ in (1, -1):
+            ob = _bola("orelhao%d" % s_, 0.085 * k, escura, c.j["cabeca"], centro=(-0.01 * k, s_ * 0.135 * k, 0.045 * k),
+                       escala=(0.55, 1.25, 0.42), sub=1)
+            ob.rotation_euler.x = -0.25 * s_
+        _bola("rabicho", 0.075 * k, la, c.j["tronco"], centro=(-0.215 * k, 0, -0.03 * k), escala=(0.8, 0.8, 1.5), sub=1)
+        _escalar(("cranio", "bochecha"), 1.25)
+        _bola("la_pesc", 0.150 * k, la, c.j["pescoco"], centro=(0.05 * k, 0, 0.03 * k), escala=(1.15, 1, 1), sub=1)
         _escalar(("colar",), 0.6)
         _escalar(("focinho", "nariz", "mandibula"), (0.78, 1.15, 1.15))
         _escalar(("cauda1",), 0.75)
         _escalar(("cauda2",), 0.001)
-        _escalar(("orelha_",), (1.0, 1.0, 0.45))
+        _escalar(("orelha_e", "orelha_d"), 0.001)
     return c
 
 

@@ -1,0 +1,30 @@
+# O trabalho que se ouve (D-218, app/Oficios.java). Só apresentação.
+#
+# animacoes: por animação, o som e
+#   quadro   em que quadro da animação ele sai (o da pancada; contado de 0)
+#   chance   0..1, a cada volta da animação
+#   volume   de perto; cai com a distância até sumir em `alcance` metros
+#   serie, pausa   segundos batendo e segundos calado: ninguém martela sem parar
+# atividades: o que muda conforme a atividade da agenda (o resto vem da animação)
+
+animacoes:
+  trabalhar_martelo: {som: sfx.oficio.martelo, quadro: 6, chance: 0.85, volume: 0.42, alcance: 24, serie: 9, pausa: 13}
+  trabalhar_chao: {som: sfx.oficio.terra, quadro: 2, chance: 0.6, volume: 0.32, alcance: 12}
+  trabalhar_bancada: {som: sfx.oficio.madeira, quadro: 0, chance: 0.14, volume: 0.28, alcance: 12}
+  sentado: {quadro: 0, chance: 0.05, volume: 0.16, alcance: 7}
+
+atividades:
+  carregar: {som: sfx.oficio.fardo, chance: 0.4}
+  ajudar: {som: sfx.oficio.fardo, chance: 0.3}
+  cuidar: {som: sfx.oficio.fardo, chance: 0.2}
+  medir: {som: sfx.oficio.papel, chance: 0.06}
+  lavar: {som: sfx.oficio.agua, chance: 0.35}
+  servir: {som: sfx.oficio.louca, chance: 0.16}
+  preparar: {som: sfx.oficio.louca, chance: 0.16}
+  escrever: {som: sfx.oficio.papel, chance: 0.06}
+  registrar: {som: sfx.oficio.papel, chance: 0.06}
+  estudar: {som: sfx.oficio.papel, chance: 0.06}
+  contar: {som: sfx.moedas, chance: 0.05, volume: 0.14}
+  comer: {som: sfx.oficio.louca}
+  jantar: {som: sfx.oficio.louca}
+  beber: {som: sfx.oficio.louca, chance: 0.03}

@@ -266,3 +266,45 @@
   files: [audio/livre/efeitos/bicho_asas_1.ogg, audio/livre/efeitos/bicho_asas_2.ogg]
   source: "AntumDeluge / michaelvanham (opengameart.org/content/large-wings-flap, CC0). Recortado e nivelado"
   license: CC0
+
+- id: sfx.oficio.martelo
+  type: sound
+  files: [audio/livre/efeitos/oficio_martelo_1.ogg, audio/livre/efeitos/oficio_martelo_2.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.terra
+  type: sound
+  files: [audio/livre/efeitos/oficio_terra_1.ogg, audio/livre/efeitos/oficio_terra_2.ogg, audio/livre/efeitos/oficio_terra_3.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.fardo
+  type: sound
+  files: [audio/livre/efeitos/oficio_fardo_1.ogg, audio/livre/efeitos/oficio_fardo_2.ogg, audio/livre/efeitos/oficio_fardo_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.madeira
+  type: sound
+  files: [audio/livre/efeitos/oficio_madeira_1.ogg, audio/livre/efeitos/oficio_madeira_2.ogg, audio/livre/efeitos/oficio_madeira_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.agua
+  type: sound
+  files: [audio/livre/efeitos/oficio_agua_1.ogg, audio/livre/efeitos/oficio_agua_2.ogg, audio/livre/efeitos/oficio_agua_3.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.louca
+  type: sound
+  files: [audio/livre/efeitos/oficio_louca_1.ogg, audio/livre/efeitos/oficio_louca_2.ogg, audio/livre/efeitos/oficio_louca_3.ogg, audio/livre/efeitos/oficio_louca_4.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0); Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.oficio.papel
+  type: sound
+  files: [audio/livre/efeitos/oficio_papel_1.ogg, audio/livre/efeitos/oficio_papel_2.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0

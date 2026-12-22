@@ -1634,3 +1634,13 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** a estrada ganha até três viajantes, só de dia; os trechos da Estrada do Cobre continuam vazios de propósito (lá se luta).
 - **Correção:** o desenho de figuras, figurantes e bichos podia ser reaproveitado para um NPC quando chegava mais gente na área; jogador, NPCs e inimigos têm agora uma reserva própria (`Atores.gente`).
 - **Alternativa descartada:** carinho como comando da simulação com efeito em humor ou reputação (mexeria no save e no equilíbrio por um enfeite).
+
+## D-217 — Copas e mato balançam com o vento
+- **Data:** 2026-12-22.
+- **Decisão:** árvores, arbustos, capim e flores cedem com a rajada que já movia folhas e fumaça (`render/Vento.java`, `assets/config/vento.yaml`). O sprite é desenhado em faixas horizontais deslocadas um número inteiro de pixels de arte: o pé fica firme e nada borra. Para junto com o jogo e com a opção de detalhes do ambiente. Custo medido na vila em tela cheia: ~365 FPS com, ~400 sem.
+- **Alternativa descartada:** renderizar quadros de balanço no Blender (dezenas de folhas a mais no atlas); deformar no shader (borra o pixel ou exige outro lote).
+
+## D-218 — O trabalho se ouve
+- **Data:** 2026-12-22.
+- **Decisão:** cada trabalho soa no quadro em que a ferramenta bate (`app/Oficios.java`, `assets/config/oficios.yaml`): martelo, enxada, fardo, água, louça, papel, moedas. Volume pela distância; o ferreiro bate em séries com pausa. Sons CC0 dos pacotes já usados.
+- **Alternativa descartada:** pôr o martelo no som de fundo da vila (tocaria à noite e longe da forja).

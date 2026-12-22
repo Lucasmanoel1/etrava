@@ -89,6 +89,8 @@ public final class EtravaGame extends ApplicationAdapter {
     };
     private final etrava.client.app.Apresentador apres = new etrava.client.app.Apresentador(ctx, acoes);
     private final etrava.client.app.Atores atores = new etrava.client.app.Atores(ctx, apres);
+    /** D-218: o som do trabalho de quem está na tela. */
+    private etrava.client.app.Oficios oficios;
     private final etrava.client.app.Entrada entrada = new etrava.client.app.Entrada(ctx, acoes, atores);
     private final etrava.client.app.Som som = new etrava.client.app.Som(ctx);
     private final etrava.client.app.ComandosDeConsole comandos = new etrava.client.app.ComandosDeConsole(ctx, acoes);
@@ -145,6 +147,7 @@ public final class EtravaGame extends ApplicationAdapter {
         atores.vestimenta = etrava.client.render.Vestimenta.carregar(options.assetsDir());
         atores.animacoesCfg = etrava.client.render.Animacoes.carregar(options.assetsDir());
         atores.fauna = etrava.client.app.Fauna.carregar(options.assetsDir());
+        oficios = etrava.client.app.Oficios.carregar(options.assetsDir());
         String conjuntoInicial = conjuntoDaArea(options.area());   // F3-01: comum + a arte da região de onde se começa
         assets.preloadSprites(conjuntoInicial != null ? conjuntoInicial : "ferrugem");
         settings = Settings.load();
@@ -495,6 +498,7 @@ public final class EtravaGame extends ApplicationAdapter {
 
         if (ctx.showCollision) drawCollisionOverlay();
         som.updateAudio(v, hour, dt);
+        for (var t : oficios.passo(atores.draws, v.playerX(), v.playerY(), dt)) ctx.audio.sfx(t.som(), t.volume(), t.tom());   // D-218
         entrada.updateHover(v);
         entrada.updateCursor(dt);
         drawBalloons(v, dt);

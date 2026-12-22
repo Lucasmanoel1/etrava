@@ -1,0 +1,6 @@
+# Balanço das plantas (D-217): a mesma cena em sequência, para comparar quadros e montar GIF.
+padrao: {semente: 5, tamanho: [1920, 1080], quadros: 120}
+
+cenas:
+  - {nome: vento_vila, area: vila, cmds: ["hora 12", "tp 26 47", "zoom 2"], quadros: 420, sequencia: {inicio: 150, passo: 12, quadros: 20}}
+  - {nome: vento_estrada, area: estrada, cmds: ["hora 12", "tp 34 23", "zoom 1"]}

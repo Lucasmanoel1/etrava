@@ -20,7 +20,9 @@
 
 **Depois (D-216):** voz dos bichos (galinha, galo de manhã cedo, ovelha, gato, cachorro, corvo, asas do bando); clicar no gato ou no cachorro de Celi faz carinho; o cachorro manca; viajantes na estrada de dia; corrigido um NPC que podia aparecer com o desenho de um bicho.
 
-**Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg`, 17 arquivos.
+**Depois (D-217, D-218):** árvores e mato balançam com o vento (`docs/capturas/vida/vento.gif`); o trabalho se ouve (martelo em séries, enxada, fardo, água, louça, papel).
+
+**Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação
 **Feito (D-213):**

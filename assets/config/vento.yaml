@@ -1,0 +1,21 @@
+# O que balança com o vento (D-217, render/Vento.java). Por ID de sprite (o que o mapa ou a decoração pede, antes da
+# escolha da espécie):
+#   forca  quanto o topo cede na rajada mais forte, em pixels de arte
+#   firme  fração de baixo que não se mexe (o tronco)
+# Árvore morta, tronco caído e cogumelo ficam parados.
+plantas:
+  prop.arvore: {forca: 2.6, firme: 0.35}
+  prop.arvore_b: {forca: 2.6, firme: 0.35}
+  prop.arvore_fruto: {forca: 1.9, firme: 0.35}
+  prop.arvore_fruto_b: {forca: 1.9, firme: 0.35}
+  prop.arvore_nalia_viva: {forca: 1.6, firme: 0.4}
+  deco.arbusto: {forca: 1.1, firme: 0.25}
+  deco.amora: {forca: 1.1, firme: 0.25}
+  deco.samambaia: {forca: 1.3, firme: 0.2}
+  deco.capim: {forca: 2.0, firme: 0.1}
+  deco.capim_seco: {forca: 2.2, firme: 0.1}
+  deco.junco: {forca: 2.4, firme: 0.1}
+  deco.tufo: {forca: 1.2, firme: 0.2}
+  deco.tufo_seco: {forca: 1.3, firme: 0.2}
+  deco.flor: {forca: 1.1, firme: 0.2}
+  deco.flor_campo: {forca: 1.3, firme: 0.2}
