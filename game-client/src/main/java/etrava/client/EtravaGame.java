@@ -599,6 +599,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private void atualizarClima(WorldView v) {
         if (!ctx.areaDeFora) {
             ctx.scene.climaLuz = null;
+            ctx.scene.chuva = 0;
             return;
         }
         int dia = v.clock().day();
@@ -607,6 +608,7 @@ public final class EtravaGame extends ApplicationAdapter {
                 : etrava.client.render.ClimaTela.tempoDe(ctx.content, v.areaId(), v.seed(), dia - 1, null);
         ctx.clima.definir(hoje, ontem, v.clock().minuteOfDay());
         ctx.scene.climaLuz = ctx.clima.luz();
+        ctx.scene.chuva = Math.min(1f, ctx.clima.chuva + 0.35f * ctx.clima.fina);
     }
 
     private void desenharClima(float dt) {

@@ -94,6 +94,8 @@ public final class Atores {
         return null;
     }
 
+    private final Olhares olhares = new Olhares();
+
     /** D-215: bichos (assets/config/fauna.yaml). */
     public Fauna fauna;
     private double relogioBichos;
@@ -180,7 +182,10 @@ public final class Atores {
             copia.facing = d.facing;
         }
         draws.addAll(apres.figuras);
+        int antes = draws.size();
         figurantes(v, alpha);
+        olhares.passo(draws.subList(1, base), jogador.x, jogador.y, Gdx.graphics.getDeltaTime());          // D-220: NPCs
+        olhares.passo(draws.subList(antes, draws.size()), jogador.x, jogador.y, Gdx.graphics.getDeltaTime());   // e figurantes
         bichos(v, alpha, jogador);
         // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
         float dt = Gdx.graphics.getDeltaTime();

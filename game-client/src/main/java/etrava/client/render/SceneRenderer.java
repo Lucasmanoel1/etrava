@@ -165,6 +165,9 @@ public final class SceneRenderer implements Disposable {
     private final Ambiente ambiente;
     /** F8: multiplicador da luz ambiente pelo tempo do dia (null = sem clima); só em área de fora. */
     public float[] climaLuz;
+    /** D-220: 0..1, a chuva que bate no chão da cena. */
+    public float chuva;
+    private final Respingos respingos = new Respingos();
     private static final float[] SEM_CLIMA = {1f, 1f, 1f};
     /** Opção "Detalhes do ambiente": baixo desliga a vida ambiente. */
     public boolean ambienteLigado = true;
@@ -441,6 +444,11 @@ public final class SceneRenderer implements Disposable {
         batch.begin();
         drawGround(bounds);
         drawFlats(bounds, animTime);
+        if (ambienteLigado) {
+            usarShader(null, 0, false);
+            respingos.atualizar(Gdx.graphics.getDeltaTime(), chuva, bounds);
+            respingos.desenhar(batch, branco, (x, y) -> x >= 0 && y >= 0 && x < area.width() && y < area.height());
+        }
         if (hasDestination) {
             batch.setColor(0f, 0f, 0f, 0.45f);
             batch.draw(shadowTexture, sx(destX, destY) - 16, sy(destX, destY, 0) - 8, 32, 16);
@@ -460,6 +468,7 @@ public final class SceneRenderer implements Disposable {
         particulas.desenhar(batch, branco, bounds);
         if (ambiente != null && ambienteLigado) {
             // vento global: rajadas lentas por soma de senos (o mesmo para a cena toda)
+            ambiente.chuva = chuva;
             ambiente.atualizar(Gdx.graphics.getDeltaTime(), darkArea ? 1 : light.night(), Vento.rajada(animTime), bounds);
             ambiente.desenhar(batch, branco, bounds, animTime);
         }

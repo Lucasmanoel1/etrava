@@ -1650,3 +1650,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** o varal ganhou pano de malha com 8 quadros de vento e lençol de linho claro (`tools/blender/caldris/varal.py`, tarefa `objetos_ao_vento`); mesma pegada e mesmo ID. À noite (20h30 às 5h) saem ratos perto dos postes da fila da sopa e do mercado e no cais; correm de quem chega (`bicho.rato`, `fauna.yaml`).
 - **Motivo do módulo à parte:** o cache do render é por script; mexer em `moveis.py` refaria os outros 31 objetos de Caldris sem mudar nenhum. A forma `varal` de `moveis.py` ficou sem uso e sai quando aquele arquivo mudar por outro motivo.
 - **Alternativa descartada:** balançar o varal com o `Vento.java` (moveria os postes junto).
+
+## D-220 — Olhares e chuva no chão
+- **Data:** 2026-12-22.
+- **Decisão:** NPC ou figurante parado à toa vira para o jogador que chega a 2,3 m, perde o interesse em 5 a 9 s e volta ao que olhava; quem trabalha, dorme, senta ou luta não vira (`app/Olhares.java`). Só desenho: a direção na simulação não muda. Na chuva, gotas abrem anéis no chão (`render/Respingos.java`) e somem borboletas, mariposas, vaga-lumes e bandos no céu.
+- **Alternativa descartada:** balão ou cumprimento em texto ao passar (repete e cansa).

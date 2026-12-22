@@ -1,0 +1,7 @@
+# D-220: gente que olha para quem chega e gotas no chão.
+padrao: {semente: 5, tamanho: [1920, 1080], quadros: 120}
+
+cenas:
+  - {nome: chuva_vila, area: vila, cmds: ["clima chuva", "hora 12", "tp 30 34", "zoom 2"]}
+  - {nome: chuva_estrada, area: estrada, cmds: ["clima chuva", "hora 12", "tp 34 23", "zoom 1"]}
+  - {nome: olhar_mercado, area: fornal_meio, cmds: ["hora 11", "area fornal_meio", "tp 30 36.4", "zoom 2"], quadros: 520, sequencia: {inicio: 20, passo: 40, quadros: 12}}

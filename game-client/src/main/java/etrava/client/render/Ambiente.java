@@ -45,6 +45,8 @@ final class Ambiente {
     private final List<P> vivas = new ArrayList<>();
     private final Random rnd = new Random(11);
     private float acum;
+    /** 0..1: na chuva não há borboleta, mariposa, vaga-lume nem bando no céu (D-220). */
+    float chuva;
     private boolean aquecido;
 
     Ambiente(List<Ponto> arvores, List<Ponto> flores, List<Ponto> lampioes, List<Ponto> chamines) {
@@ -95,6 +97,7 @@ final class Ambiente {
             if (outras >= TETO) break;
             double dia = 1 - noite;
             if (rnd.nextDouble() < 0.10 + 0.35 * vento) folha(b);
+            if (chuva > 0.2f) continue;
             if (dia > 0.6 && rnd.nextDouble() < 0.004) bando(b);
             if (dia > 0.7 && rnd.nextDouble() < 0.05) borboleta(b);
             if (noite > 0.6 && rnd.nextDouble() < 0.35) vagalume(b);
