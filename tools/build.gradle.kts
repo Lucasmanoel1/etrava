@@ -352,3 +352,20 @@ tasks.register<JavaExec>("generateFornalInteriores") {
     jvmArgs("-Dstdout.encoding=UTF-8")
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
+
+// Etapa 9 da demo: 60 dias × duas origens × N sementes × três jeitos de jogar, sem janela
+tasks.register<JavaExec>("testeDaDemo") {
+    group = "verification"
+    description = "Teste geral da demo, em build/relatorio/demo.md: gradlew :tools:testeDaDemo [-Psementes=20] [-Pthreads=4] [-Ppolitica=curioso]"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.TesteDaDemo")
+    workingDir = rootDir
+    args(
+        "--sementes", (project.findProperty("sementes") ?: "20").toString(),
+        "--threads", (project.findProperty("threads") ?: "4").toString(),
+        "--politica", (project.findProperty("politica") ?: "").toString(),
+        "--saida", rootProject.file("build/relatorio/demo.md").absolutePath
+    )
+    jvmArgs("-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8", "-Xmx900m")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
