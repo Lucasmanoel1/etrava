@@ -65,6 +65,18 @@ public final class AudioPlayer implements Disposable {
         ambience.request(manifest.has(specific) ? specific : id);
     }
 
+    private final Map<String, Loop> places = new HashMap<>();
+
+    /** D-223: laços presos a lugares: id → volume 0..1 pela distância. Quem não vier na lista some aos poucos. */
+    public void places(Map<String, Float> volumes) {
+        for (String id : volumes.keySet()) places.computeIfAbsent(id, k -> new Loop(Channel.AMBIENTE));
+        places.forEach((id, l) -> {
+            Float v = volumes.get(id);
+            l.request(v == null ? null : id);
+            if (v != null) l.ganho = v;
+        });
+    }
+
     /** D-221: a chuva por cima do ambiente; {@code forca} 0..1 (0 = não chove); {@code dentro}: abafada pelo telhado. */
     public void rain(float forca, boolean dentro) {
         rain.request(forca < 0.05f ? null : dentro ? "amb.chuva.dentro" : "amb.chuva");
@@ -82,6 +94,7 @@ public final class AudioPlayer implements Disposable {
         music.update(dt);
         ambience.update(dt);
         rain.update(dt);
+        for (Loop l : places.values()) l.update(dt);
     }
 
     public float volume(Channel c) {

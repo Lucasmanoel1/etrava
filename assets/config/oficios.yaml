@@ -28,3 +28,9 @@ atividades:
   comer: {som: sfx.oficio.louca}
   jantar: {som: sfx.oficio.louca}
   beber: {som: sfx.oficio.louca, chance: 0.03}
+
+# Laços presos a objetos do mapa (D-223): volume pelo objeto mais perto; menos: áreas cujo som de fundo já o tem
+lugares:
+  - {props: [forja], som: amb.lugar.fogo, volume: 0.9, alcance: 10}
+  - {props: [lareira, fn_fogao], som: amb.lugar.fogo, volume: 0.6, alcance: 7, menos: [taverna]}
+  - {props: [casa_moinho], som: amb.lugar.moinho, volume: 0.6, alcance: 13}

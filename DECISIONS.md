@@ -1664,3 +1664,7 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 ## D-222 — Bicho sente a chuva
 - **Data:** 2026-12-22.
 - **Decisão:** na chuva forte, pombos e corvos vão embora e voltam quando ela passa; galinhas, ovelhas e cachorro se deitam; gatos de rua somem (`chuva: some` em `fauna.yaml`). Na chuva fina de Fornal nada muda, porque lá ela é o tempo normal.
+
+## D-223 — Sons presos a lugares
+- **Data:** 2026-12-22.
+- **Decisão:** a forja, as lareiras e os fogões crepitam e o eixo do moinho range, com volume pela distância (`lugares` em `assets/config/oficios.yaml`; laços feitos por `audio_livre.py --id=amb.lugar`). A taverna fica de fora porque o som de fundo dela já traz o fogo.

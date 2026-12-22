@@ -498,6 +498,7 @@ public final class EtravaGame extends ApplicationAdapter {
 
         if (ctx.showCollision) drawCollisionOverlay();
         som.updateAudio(v, hour, dt);
+        ctx.audio.places(oficios.lugares(v.areaId(), ctx.sim.area().props(), v.playerX(), v.playerY()));   // D-223
         for (var t : oficios.passo(atores.draws, v.playerX(), v.playerY(), dt)) ctx.audio.sfx(t.som(), t.volume(), t.tom());   // D-218
         entrada.updateHover(v);
         entrada.updateCursor(dt);

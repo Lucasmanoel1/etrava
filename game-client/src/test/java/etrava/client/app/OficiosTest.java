@@ -62,6 +62,16 @@ class OficiosTest {
     }
 
     @Test
+    void lugarSoaPeloObjetoMaisPerto() throws Exception {
+        Oficios o = Oficios.de("lugares: [{props: [forja], som: amb.f, volume: 1, alcance: 10, menos: [taverna]}]");
+        var props = List.of(new etrava.sim.content.PropPlacement("forja", "a", 0, 0, 0), new etrava.sim.content.PropPlacement("forja", "b", 30, 0, 0));
+        assertEquals(1f, o.lugares("vila", props, 30, 0).get("amb.f"), 1e-6);
+        assertTrue(o.lugares("vila", props, 5, 0).get("amb.f") < 0.5f);
+        assertTrue(o.lugares("vila", props, 15, 0).isEmpty());
+        assertTrue(o.lugares("taverna", props, 0, 0).isEmpty());
+    }
+
+    @Test
     void arquivoDoJogoUsaSonsQueExistem() {
         Path raiz = Path.of("").toAbsolutePath();
         while (!Files.exists(raiz.resolve("CLAUDE.md"))) raiz = raiz.getParent();
@@ -69,5 +79,11 @@ class OficiosTest {
         Oficios o = Oficios.carregar(raiz.resolve("assets"));
         assertTrue(o.sons().size() > 5);
         for (String s : o.sons()) assertTrue(m.has(s), s);
+        var props = etrava.sim.content.ContentDb.load(raiz.resolve("content")).props();
+        assertFalse(o.regrasDeLugar().isEmpty());
+        for (var l : o.regrasDeLugar()) {
+            assertTrue(m.has(l.som()), l.som());
+            for (String p : l.props()) assertTrue(props.containsKey(p), p);
+        }
     }
 }

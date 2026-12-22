@@ -461,6 +461,27 @@ def fazer_ambientes(entradas):
 
     gravar_ambientes(feitos, entradas)
     fazer_chuva(entradas)
+    fazer_lugares(entradas)
+
+
+def fazer_lugares(entradas):
+    """D-223: laços presos a um objeto do mapa (oficios.yaml, `lugares`); o jogo dá o volume pela distância."""
+    fogo = laco(nivelar(repetir(ler(fonte("pagdev_fire/fire.wav")), 24), -26), 2)
+    # o eixo do moinho: madeira que range devagar e grave, a cada passagem de pá
+    rangidos = [aparar(ler(fonte(K + "creak%d.ogg" % i))) for i in (1, 2, 3)]
+    n = 24 * SR
+    x = np.zeros((n, 2), dtype="float32")
+    for k in range(10):
+        r = rangidos[RNG.integers(3)]
+        passo = RNG.uniform(0.50, 0.66)                       # mais lento = mais grave
+        i = np.arange(0, len(r) - 1, passo)
+        r = np.stack([np.interp(i, np.arange(len(r)), r[:, c]) for c in range(r.shape[1])], axis=1).astype("float32")
+        if r.shape[1] == 1:
+            r = np.repeat(r, 2, axis=1)
+        r = pico(bordas(filtro(r, grave=1800), 0.05, 0.2), RNG.uniform(0.18, 0.45))
+        a = int((k * 2.4 + RNG.uniform(0, 0.5)) * SR)
+        x[a: a + len(r)] += r[: n - a]
+    gravar_ambientes({"amb.lugar.fogo": (fogo, credito("pagdev_fire")), "amb.lugar.moinho": (x, credito("kenney_rpg"))}, entradas)
 
 
 def fazer_chuva(entradas):
@@ -531,15 +552,15 @@ def main():
     global PREFIXO_SFX
     PREFIXO_SFX = next((a[5:] for a in sys.argv[1:] if a.startswith("--id=")), "sfx.")
     if PREFIXO_SFX != "sfx.":
-        so = "chuva" if PREFIXO_SFX.startswith("amb.chuva") else "efeitos"
+        so = {"amb.chuva": "chuva", "amb.lugar": "lugares"}.get(PREFIXO_SFX, "efeitos")
     if "--baixar" in sys.argv:
         baixar_tudo()
     familias = {"musica": ("musica.", fazer_musicas), "efeitos": (PREFIXO_SFX, fazer_efeitos), "ambiente": ("amb.", fazer_ambientes),
-                "chuva": ("amb.chuva", fazer_chuva)}
+                "chuva": ("amb.chuva", fazer_chuva), "lugares": ("amb.lugar", fazer_lugares)}
     entradas = []
     prefixos = []
     for nome, (prefixo, fazer) in familias.items():
-        if so and so != nome or not so and nome == "chuva":   # a chuva já sai com os ambientes
+        if so and so != nome or not so and nome in ("chuva", "lugares"):   # já saem com os ambientes
             continue
         print(nome + ":")
         fazer(entradas)

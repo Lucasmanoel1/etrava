@@ -320,3 +320,15 @@
   file: audio/livre/ambiente/chuva_dentro.ogg
   source: "Ylmir (opengameart.org/content/rain-loopable, CC0). Montado em laço"
   license: CC0
+
+- id: amb.lugar.fogo
+  type: music
+  file: audio/livre/ambiente/lugar_fogo.ogg
+  source: "PagDev (opengameart.org/content/fireplace-sound-loop, CC0). Montado em laço"
+  license: CC0
+
+- id: amb.lugar.moinho
+  type: music
+  file: audio/livre/ambiente/lugar_moinho.ogg
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço"
+  license: CC0

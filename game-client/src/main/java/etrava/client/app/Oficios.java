@@ -22,6 +22,11 @@ public final class Oficios {
      *  {@code serie} e {@code pausa}: segundos batendo e calado (0 = sem pausa) */
     record Regra(String som, int quadro, double chance, float volume, double alcance, double serie, double pausa) {}
 
+    /** Laço preso a objetos do mapa: o fogo da forja, o eixo do moinho. */
+    record Lugar(java.util.Set<String> props, String som, float volume, double alcance, java.util.Set<String> menos) {}
+
+    private final List<Lugar> lugares = new ArrayList<>();
+
     /** Um som pedido neste quadro. */
     public record Toque(String som, float volume, float tom) {}
 
@@ -42,6 +47,7 @@ public final class Oficios {
         } catch (Exception e) {
             LoggerFactory.getLogger(Oficios.class).warn("oficios.yaml ilegível ({}): trabalho sem som", e.getMessage());
             o.porAnimacao.clear();
+            o.lugares.clear();
         }
         return o;
     }
@@ -55,7 +61,31 @@ public final class Oficios {
     private void ler(JsonNode raiz) {
         raiz.path("animacoes").properties().forEach(e -> porAnimacao.put(e.getKey(), junta(e.getValue(), new Regra(null, 0, 1, 0.3f, 14, 0, 0))));
         raiz.path("atividades").properties().forEach(e -> porAtividade.put(e.getKey(), e.getValue()));
+        raiz.path("lugares").forEach(n -> lugares.add(new Lugar(textos(n.path("props")), n.path("som").asText(),
+                (float) n.path("volume").asDouble(0.5), n.path("alcance").asDouble(8), textos(n.path("menos")))));
     }
+
+    /** Os laços que se ouvem daqui: som → volume do objeto mais perto. */
+    public Map<String, Float> lugares(String area, List<etrava.sim.content.PropPlacement> props, double jx, double jy) {
+        Map<String, Float> sai = new HashMap<>();
+        for (Lugar l : lugares) {
+            if (l.menos().contains(area)) continue;
+            for (var p : props) {
+                if (!l.props().contains(p.propId())) continue;
+                float v = l.volume() * (float) Math.pow(Math.max(0, 1 - Math.hypot(p.x() - jx, p.y() - jy) / l.alcance()), 1.4);
+                if (v > 0.01f) sai.merge(l.som(), v, Math::max);
+            }
+        }
+        return sai;
+    }
+
+    private static java.util.Set<String> textos(JsonNode n) {
+        java.util.Set<String> s = new java.util.HashSet<>();
+        n.forEach(x -> s.add(x.asText()));
+        return s;
+    }
+
+    List<Lugar> regrasDeLugar() { return lugares; }
 
     private static Regra junta(JsonNode n, Regra base) {
         return new Regra(n.path("som").asText(base.som()), n.path("quadro").asInt(base.quadro()), n.path("chance").asDouble(base.chance()),

@@ -26,6 +26,8 @@
 
 **Gente e chuva (D-220):** quem está à toa vira para quem chega; a chuva bate no chão em anéis e tem som, abafado dentro de casa (D-221; ouvir `assets/audio/livre/ambiente/chuva*.ogg`).
 
+**Bichos na chuva e sons de lugar (D-222, D-223):** pombos vão embora e galinhas se encolhem na chuva forte; forja e lareiras crepitam, o moinho range (ouvir `ambiente/lugar_*.ogg`).
+
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação
