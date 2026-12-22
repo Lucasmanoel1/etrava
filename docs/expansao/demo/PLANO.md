@@ -22,7 +22,7 @@
 7. **Fim da demo:** epílogo do Ato II no dia 60, conforme o que você fez, tela de encerramento e opção de seguir jogando. **Aprovada** (D-208).
 8. **Começo e acabamento:** primeiros 20 minutos mais claros, retratos que faltam em Fornal, falha do VT-03 e pendências visuais. **Aprovada** (D-209 a D-211).
 9. **Teste geral:** 60 dias nas duas origens em 20 sementes, desempenho, você e mais alguém jogando, e correções. **Em andamento** (D-212, `TESTE.md`).
-10. **Entrega:** versão 0.4.0 "Demo", pacote para Windows testado em outro PC, capturas e texto de apresentação.
+10. **Entrega:** versão 0.4.0 "Demo", pacote para Windows testado em outro PC, capturas e texto de apresentação. **Pacote pronto, falta o outro PC** (D-213, `OUTRO-PC.md`, `APRESENTACAO.md`).
 
 ## Decidido (D-201, 2026-12-21)
 - Ato é capítulo, com 20 aberturas por personagem em cada um.

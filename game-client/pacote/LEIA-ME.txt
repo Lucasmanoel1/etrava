@@ -1,0 +1,43 @@
+﻿ETRAVA - Demo (versão @VERSAO@)
+Um RPG de fantasia sombria, visto de cima, em português do Brasil.
+
+COMO ABRIR
+1. Extraia o arquivo .zip inteiro para uma pasta. Não abra o jogo de dentro do zip.
+2. Abra Etrava.exe. Não precisa instalar nada, nem Java.
+
+O Windows pode mostrar "O Windows protegeu o computador", porque o jogo não tem
+assinatura digital paga. Clique em "Mais informações" e em "Executar assim mesmo"
+só se você recebeu o arquivo de quem fez o jogo.
+
+O QUE HÁ NA DEMO
+Duas origens: o aprendiz de Pedra-Mansa e o operário de Fornal.
+Sessenta dias de jogo. No fim deles sai o encerramento, e dá para seguir jogando.
+Não há marcador de missão: ouça as pessoas e olhe o caderno.
+
+CONTROLES
+WASD ou clique no chão   andar
+Clique numa pessoa       conversar
+Clique num objeto        abrir, usar ou entrar
+1 a 9                    escolher uma resposta
+J                        caderno (o que você sabe)
+I                        mochila
+C                        ficha do personagem
+M                        mapa
+T                        esperar uma hora
+Espaço                   pausar o tempo
+Roda do mouse            aproximar e afastar
+F5 e F9                  salvar e carregar rápido
+F12                      captura da tela
+Esc                      menu: salvar, carregar e opções
+Em luta: clique ataca, Q golpe pesado, E empurrão, Shift esquiva, R rende-se.
+
+ONDE FICAM OS SEUS JOGOS SALVOS
+Aperte Windows + R, escreva %APPDATA%\Etrava e dê Enter.
+Para remover o jogo, apague a pasta dele e, se quiser, essa também.
+
+SE ALGO DER ERRADO
+Mande para quem lhe passou o jogo: o que você fazia, uma captura da tela e os
+arquivos da pasta %APPDATA%\Etrava\logs.
+
+Músicas de Kevin MacLeod (incompetech.com), CC BY 4.0. A lista completa está em
+"Créditos", no menu, e em LICENCAS.md.

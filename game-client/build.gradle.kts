@@ -1,4 +1,6 @@
 // Cliente do jogo: libGDX (LWJGL3). Só lê o estado da simulação e envia comandos.
+import org.gradle.kotlin.dsl.support.serviceOf
+
 plugins { application }
 
 val gdxVersion = "1.14.2"
@@ -80,6 +82,9 @@ tasks.register<Exec>("packageWin") {
         "--type", "app-image",
         "--name", "Etrava",
         "--app-version", project.version.toString(),
+        "--icon", file("pacote/etrava.ico").absolutePath,
+        "--vendor", "ETRAVA",
+        "--description", "ETRAVA",
         "--input", packageInput.get().asFile.absolutePath,
         "--main-jar", jarName,
         "--main-class", mainClassName,
@@ -95,8 +100,51 @@ tasks.register<Zip>("distWin") {
     description = "Compacta a pasta do jogo em build/package/Etrava-<versão>-win.zip."
     dependsOn("packageWin")
     from(packageOut)
+    // etapa 10 da demo: o que a pessoa lê antes de abrir o jogo, ao lado do Etrava.exe
+    from("pacote/LEIA-ME.txt") {
+        into("Etrava")
+        filteringCharset = "UTF-8"
+        val versao = project.version.toString()
+        filter { it.replace("@VERSAO@", versao) }
+    }
+    from(rootProject.file("ASSETS_LICENSES.md")) { into("Etrava"); rename { "LICENCAS.md" } }
     archiveFileName.set("Etrava-${project.version}-win.zip")
     destinationDirectory.set(layout.buildDirectory.dir("package"))
+}
+
+// ---- etapa 10 da demo: o zip aberto como num PC sem Java nem o projeto ----
+// gradlew :game-client:testePacote: extrai o zip numa pasta com espaço e acento, limpa JAVA_HOME e o PATH, dá um
+// APPDATA vazio com acento no nome e deixa o jogador automático jogar 40 s pelo Etrava.exe, com a janela oculta.
+tasks.register<Exec>("testePacote") {
+    group = "verification"
+    description = "Extrai o zip da distribuição e joga 40 s pelo Etrava.exe, sem Java no ambiente."
+    dependsOn("distWin")
+    val zip = layout.buildDirectory.file("package/Etrava-${project.version}-win.zip").get().asFile
+    val raiz = layout.buildDirectory.dir("teste-pacote").get().asFile
+    val jogo = File(raiz, "Área de Trabalho")
+    val perfil = File(raiz, "João da Silva")
+    val windows = System.getenv("SystemRoot") ?: "C:\\Windows"
+    val arquivos = project.serviceOf<ArchiveOperations>()
+    val copia = project.serviceOf<FileSystemOperations>()
+    doFirst {
+        raiz.walkBottomUp().forEach { it.setWritable(true); it.delete() }
+        copia.copy { from(arquivos.zipTree(zip)); into(jogo) }
+        File(perfil, "Etrava/opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
+        for (f in listOf("Etrava.exe", "LEIA-ME.txt", "LICENCAS.md"))
+            check(File(jogo, "Etrava/$f").isFile) { "falta $f no zip" }
+        workingDir = perfil
+    }
+    environment = mapOf("SystemRoot" to windows, "PATH" to "$windows\\System32;$windows",
+        "APPDATA" to perfil.absolutePath, "TEMP" to System.getenv("TEMP"), "TMP" to System.getenv("TEMP"))
+    commandLine(File(jogo, "Etrava/Etrava.exe").absolutePath, "--hidden", "--bot=40", "--vel=3", "--seed=10")
+    doLast {
+        val linhas = File(perfil, "Etrava/logs/etrava.log").readLines()
+        val ruins = linhas.filter { it.contains("ERROR") || it.contains("placeholder") || it.contains("fonte embutida") }
+        linhas.filter { it.contains("ETRAVA iniciando") || it.contains("Atlas '") || it.contains("BOT terminou") }.forEach { println(it) }
+        check(ruins.isEmpty()) { "problema no pacote: " + ruins.first() }
+        check(linhas.any { it.contains("BOT terminou") }) { "o jogo do pacote não chegou ao fim da sessão" }
+        println("PACOTE ok: ${zip.name}, ${zip.length() / 1_048_576} MB")
+    }
 }
 
 // ---- AT-16: o jogo roda sem 10 assets, com placeholders e avisos no log ----

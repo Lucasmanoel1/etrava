@@ -26,6 +26,7 @@ public final class Lwjgl3Launcher {
 
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
         config.setTitle("ETRAVA");
+        config.setWindowIcon("etrava/icone_128.png", "etrava/icone_48.png", "etrava/icone_32.png", "etrava/icone_16.png");
         config.setWindowedMode(1280, 720);
         config.useVsync(true);
         config.setForegroundFPS(60);

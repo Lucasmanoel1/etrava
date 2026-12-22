@@ -1,0 +1,11 @@
+# Etapa 10 da demo — capturas de apresentação. gradlew :game-client:captures -Proteiro=demo10 -Psaida=docs/capturas/demo10
+padrao: {semente: 5, tamanho: [1920, 1080], quadros: 120}
+
+cenas:
+  - {nome: menu, tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: vila_tarde, area: vila, cmds: ["hora 17.5", "tp 31 33", "zoom 1"]}
+  - {nome: conversa, tela: conversa, area: taverna, cmds: ["hora 12", "zoom 2", "conversa taberneira"]}
+  - {nome: vila_noite, area: vila, cmds: ["hora 21", "tp 31 33", "zoom 1"]}
+  - {nome: brasa_velha_noite, area: brasa_velha, cmds: ["hora 21", "tp 60 17", "zoom 1"]}
+  - {nome: fornal_fundo, area: fornal_fundo, cmds: ["hora 18", "area fornal_fundo", "tp 61 53", "zoom 1"]}
+  - {nome: fornal_meio, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 63 24", "zoom 1"]}
