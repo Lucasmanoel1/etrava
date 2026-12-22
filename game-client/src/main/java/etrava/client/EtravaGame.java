@@ -413,6 +413,8 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.hud.ui().cursor(etrava.client.ui.Ui.Tipo.APONTAR);
         audio.music("musica.menu");
         audio.ambience(null, false);
+        audio.rain(0, true);                 // D-225: quem saiu na chuva ou perto da forja não leva o som para o menu
+        audio.places(java.util.Map.of());
         audio.update(dt);
         ctx.menu.render(dt);
         frame++;

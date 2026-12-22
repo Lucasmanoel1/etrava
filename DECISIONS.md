@@ -1673,3 +1673,7 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Gente e bicho pretos:** o ator sem efeito herdava a cor do objeto desenhado antes dele. Depois de uma árvore escurecida da borda saía preto; depois de um objeto translúcido, translúcido. Agora o branco é definido sempre (`SceneRenderer.drawSorted`).
 - **Cursor do tema em escala 3:** a imagem de 96 px era recusada (a libGDX pede potência de 2) e ficava a seta do sistema. O quadro agora cresce até 128 com margem transparente (`Tema.cursor`).
+
+## D-225 — Som do mapa não segue para o menu
+- **Data:** 2026-12-22.
+- **Correção:** a chuva (D-221) e os sons de lugar (D-223) continuavam tocando no menu principal depois de sair do jogo. O menu agora pede silêncio aos dois, como já fazia com o ambiente.

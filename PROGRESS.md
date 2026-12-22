@@ -30,6 +30,10 @@
 
 **Corrigido (D-224):** gente e bicho que saíam pretos ou translúcidos perto da borda escura do mapa; cursor do tema em escala 3.
 
+**Corrigido (D-225):** a chuva e os sons da forja e do moinho não seguem mais para o menu principal.
+
+**Pacote refeito em 2026-12-22, 18h47**, com tudo até a D-225 (o anterior era das 16h48, sem D-216 a D-224): `gradlew verificar` verde em 13 min 28 s (fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 433/0; VT-03 176/0; AT-16 ok; `validateContent` 0 aviso) e `testePacote` ok, 183 MB. O silêncio no menu não tem teste próprio: conferir de ouvido.
+
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 
 ## Parada da etapa 10 da demo (entrega) — aprovação
