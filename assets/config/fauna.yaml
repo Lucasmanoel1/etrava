@@ -8,6 +8,7 @@
 #   parado:   animações entre um passeio e outro, sorteadas (repetir = mais chance)
 #   passo:    m/s; sombra: tamanho (1 = gente); alto: altura fixa (telhado)
 #   quando:   {arco, estagio: [...]} só aparece com a história nesse ponto
+#   chuva:    na chuva forte, quem voa vai embora e quem dorme se deita; some = entra em casa
 #   carinho:  gato ou cao: aceita clique do jogador (textos em bicho.carinho.* na interface); manca: anda aos solavancos
 #
 # vozes: por espécie, o som e de quanto em quanto tempo (s, em média) cada bicho o solta; manha: idem, das 5 às 8
@@ -141,6 +142,7 @@ grupos:
     especies: [bicho.gato_ruivo]
     quantos: 1
     ponto: taverna_fora
+    chuva: some
     raio: 3
     de: 6
     ate: 23
@@ -385,6 +387,7 @@ grupos:
     especies: [bicho.gato_ruivo]
     quantos: 1
     ponto: varal_1
+    chuva: some
     raio: 2.4
     de: 6
     ate: 23

@@ -20,7 +20,7 @@ class FaunaTest {
 
     private static Fauna.Grupo grupo(double foge, boolean voa, boolean manso) {
         return new Fauna.Grupo("a", List.of("bicho.x"), 1, null, new double[] {10, 10}, 1, 6, 18, !voa, foge, voa, manso,
-                false, List.of("parado"), 0.6, 0.5f, 0, "gato", false, null, List.of());
+                false, List.of("parado"), 0.6, 0.5f, 0, "gato", false, null, List.of(), false);
     }
 
     private static Fauna rodar(Fauna f, double seg, double hora, double jx, double jy) {
@@ -61,6 +61,19 @@ class FaunaTest {
         var b = f.bichos().get(0);
         rodar(f, 3, 12, b.x + 0.5, b.y);
         assertTrue(Math.hypot(b.x - 10, b.y - 10) > 1.2 || b.fugindo(), "ficou parada");
+    }
+
+    @Test
+    void naChuvaPomboVaiEmboraEGalinhaSeEncolhe() {
+        Fauna pombo = rodar(new Fauna(List.of(grupo(2, true, false))), 0.1, 12, 50, 50);
+        Fauna galinha = rodar(new Fauna(List.of(grupo(1.5, false, false))), 0.1, 12, 50, 50);
+        pombo.chove = galinha.chove = true;
+        assertTrue(rodar(pombo, 8, 12, 50, 50).bichos().get(0).d.oculto);
+        var g = rodar(galinha, 8, 12, 50, 50).bichos().get(0);
+        assertEquals("deitado", g.d.animFixa);
+        assertFalse(g.d.oculto);
+        pombo.chove = false;
+        assertFalse(rodar(pombo, 60, 12, 50, 50).bichos().get(0).d.oculto);
     }
 
     @Test

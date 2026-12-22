@@ -1660,3 +1660,7 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Decisão:** a chuva, que era muda, ganhou uma camada de som por cima do ambiente do lugar: cheia fora, abafada dentro de casa, nenhuma embaixo da terra. Volume pela força da chuva, no canal Ambiente. Gravação CC0 de Ylmir (opengameart.org/content/rain-loopable), montada em laço por `tools/scripts/audio_livre.py --id=amb.chuva`.
 - **Alternativa descartada:** ruído sintetizado (soa a chiado).
+
+## D-222 — Bicho sente a chuva
+- **Data:** 2026-12-22.
+- **Decisão:** na chuva forte, pombos e corvos vão embora e voltam quando ela passa; galinhas, ovelhas e cachorro se deitam; gatos de rua somem (`chuva: some` em `fauna.yaml`). Na chuva fina de Fornal nada muda, porque lá ela é o tempo normal.

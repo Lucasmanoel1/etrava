@@ -34,7 +34,7 @@ public final class Fauna {
     record Grupo(String area, List<String> especies, int quantos, String ponto, double[] em, double raio, double de,
             double ate, boolean dorme, double foge, boolean voa, boolean manso, boolean ninhada, List<String> parado,
             double passo, float sombra, double alto, String carinho, boolean manca,
-            String arco, List<String> estagios) {
+            String arco, List<String> estagios, boolean chuvaSome) {
         boolean ativo(double hora) {
             return de <= ate ? hora >= de && hora < ate : hora >= de || hora < ate;
         }
@@ -114,13 +114,20 @@ public final class Fauna {
                 n.path("manso").asBoolean(false), n.path("ninhada").asBoolean(false),
                 parado.isEmpty() ? List.of("parado") : parado, n.path("passo").asDouble(0.6),
                 (float) n.path("sombra").asDouble(0.5), n.path("alto").asDouble(0), n.path("carinho").asText(null),
-                n.path("manca").asBoolean(false), q.path("arco").asText(null), textos(q.path("estagio")));
+                n.path("manca").asBoolean(false), q.path("arco").asText(null), textos(q.path("estagio")), "some".equals(n.path("chuva").asText()));
     }
 
     private static List<String> textos(JsonNode n) {
         List<String> l = new ArrayList<>();
         n.forEach(e -> l.add(e.asText()));
         return l;
+    }
+
+    /** D-222: chove forte na área: quem voa vai para o poleiro, quem tem onde se deitar se encolhe. */
+    boolean chove;
+
+    private boolean acordado(Grupo g, double hora) {
+        return g.ativo(hora) && !(chove && (g.voa() || g.dorme()));
     }
 
     List<Grupo> grupos() { return grupos; }
@@ -152,7 +159,7 @@ public final class Fauna {
                 b.espera = rnd.nextFloat() * 5;
                 b.anim = g.parado().get(rnd.nextInt(g.parado().size()));
                 b.alt = g.alto();
-                if (g.voa() && !g.ativo(hora)) b.estado = Estado.LONGE;
+                if (g.voa() && !acordado(g, hora)) b.estado = Estado.LONGE;
                 b.d.id = PREFIXO + bichos.size();
                 b.d.sprite = g.especies().get(i % g.especies().size());
                 b.d.sombra = g.sombra();
@@ -185,14 +192,14 @@ public final class Fauna {
         if (!areaId.equals(area)) entrar(areaId, hora, pontos, livre);
         agora += dt;
         for (Bicho b : bichos) {
-            boolean dia = b.g.ativo(hora);
+            boolean dia = acordado(b.g, hora);
             if (dt > 0) {
                 boolean voava = b.voando(), corria = b.fugindo();
                 passo(b, dt, hora, jx, jy, livre);
                 if (dia && b.visivel() && naHistoria(b.g, estagios)) falar(b, dt, hora, jx, jy, voava, corria);
             }
             ActorDraw d = b.d;
-            d.oculto = !b.visivel() || !naHistoria(b.g, estagios) || !dia && !b.g.dorme() && !b.g.voa();
+            d.oculto = chove && b.g.chuvaSome() || !b.visivel() || !naHistoria(b.g, estagios) || !dia && !b.g.dorme() && !b.g.voa();
             d.x = b.x;
             d.y = b.y;
             d.facing = b.dir;
@@ -210,7 +217,7 @@ public final class Fauna {
         b.espera -= (float) dt;
         switch (b.estado) {
             case LONGE -> {      // foi embora voando: volta quando o lugar sossega
-                if (b.espera > 0 || !g.ativo(hora) || Math.hypot(b.casaX - jx, b.casaY - jy) < g.foge() + g.raio() + 2) return;
+                if (b.espera > 0 || !acordado(g, hora) || Math.hypot(b.casaX - jx, b.casaY - jy) < g.foge() + g.raio() + 2) return;
                 double[] p = sortear(b.casaX, b.casaY, g.raio(), livre);
                 if (p == null) return;
                 b.alvoX = p[0];
@@ -247,7 +254,7 @@ public final class Fauna {
                 }
             }
             case PARADO, ANDANDO, FUGINDO -> {
-                if (!g.ativo(hora) && g.voa()) {   // anoiteceu: vai embora para o poleiro
+                if (!acordado(g, hora) && g.voa()) {   // anoiteceu: vai embora para o poleiro
                     fugir(b, b.x + rnd.nextDouble() - 0.5, b.y + rnd.nextDouble() - 0.5, livre);
                     return;
                 }
@@ -255,7 +262,7 @@ public final class Fauna {
                     if (b.espera <= 0) parar(b);
                     return;
                 }
-                if (!g.ativo(hora)) {        // dormindo: só acorda de dia
+                if (!acordado(g, hora)) {        // dormindo: só acorda de dia
                     b.estado = Estado.PARADO;
                     return;
                 }

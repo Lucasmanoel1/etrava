@@ -110,6 +110,7 @@ public final class Atores {
         v.arcs().forEach((id, a) -> estagios.put(id, a.stage()));
         var nav = ctx.sim.nav();
         var pontos = ctx.sim.area().spots();
+        fauna.chove = ctx.scene.chuva > 0.5f;
         fauna.atualizar(v.areaId(), dt, v.clock().minuteOfDay() / 60.0, jogador.x, jogador.y, estagios, nome -> {
             var p = nome == null ? null : pontos.get(nome);
             return p == null ? null : new double[] {p.x(), p.y()};
