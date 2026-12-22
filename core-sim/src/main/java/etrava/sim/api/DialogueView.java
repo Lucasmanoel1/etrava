@@ -30,4 +30,8 @@ public interface DialogueView {
     default double speakerY() { return 0; }
     /** Segundos que faltam para a cena seguir sozinha (fala, pausa ou prazo da escolha); 0 = espera o jogador. */
     default double segundosRestantes() { return 0; }
+    /** A mesa de dados aberta nesta conversa (D-226), ou null. */
+    default GameView jogo() { return null; }
+    /** Imprevisto do trabalho: quem conta é o narrador, e não há o que perguntar a ele. */
+    default boolean narrada() { return false; }
 }

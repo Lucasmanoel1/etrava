@@ -95,21 +95,28 @@ public final class TelaConversa {
         texto.top().left();
         texto.defaults().left().growX();
         List<DialogueView.Line> historia = d.history();
-        for (int i = Math.max(0, historia.size() - 3); i < historia.size() - 1; i++) {
+        var jogo = d.jogo(); // D-226: a mesa de dados
+        if (jogo != null && !jogo.mine().isEmpty()) texto.add(mesa(d, jogo)).padBottom(5).row();
+        for (int i = jogo != null ? historia.size() : Math.max(0, historia.size() - 3); i < historia.size() - 1; i++) {
             Label antiga = new Label(historia.get(i).speaker() + ": " + historia.get(i).text(), tema.tintaSuave);
             antiga.setWrap(true);
             texto.add(antiga).padBottom(3).row();
         }
         Label fala = new Label(d.text(), tema.tinta);
         fala.setWrap(true);
-        texto.add(fala).padTop(2).padBottom(8).row();
+        texto.add(fala).padTop(2).padBottom(jogo != null && jogo.gesture() != null ? 2 : 8).row();
+        if (jogo != null && jogo.gesture() != null) { // o que se vê na cara dele
+            Label gesto = new Label(jogo.gesture(), tema.ferrugem);
+            gesto.setWrap(true);
+            texto.add(gesto).padBottom(6).row();
+        }
 
         perguntas.clear();
         List<String> rotulos = new ArrayList<>();
         for (DialogueView.Choice o : d.choices()) rotulos.add((o.tag() != null ? "[" + o.tag() + "] " : "") + o.text());
         if (d.choices().isEmpty()) {
             rotulos.add(c.texts.get("dialogo.continuar"));
-        } else {
+        } else if (jogo == null && !d.narrada()) {
             for (String factId : view.markedFacts()) {
                 FactDef fato = c.content.facts().get(factId);
                 if (fato == null || perguntas.size() >= MAX_PERGUNTAS) continue;
@@ -120,11 +127,23 @@ public final class TelaConversa {
             }
         }
         float larguraNumero = new GlyphLayout(tema.fonte, rotulos.size() >= 10 ? "00" : "0").width;
-        for (int i = 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).padBottom(1).row();
+        int apostas = 0;
+        if (jogo != null) while (apostas < jogo.bids().size() && jogo.bids().get(apostas) != null) apostas++;
+        if (apostas > 0) {
+            Table fileira = new Table();
+            fileira.left();
+            for (int i = 0; i < apostas; i++) fileira.add(aposta(i, rotulos.get(i), jogo.bids().get(i), foco)).padRight(4);
+            texto.add(fileira).left().padLeft(12).padBottom(3).row();
+            Table resto = new Table(); // duvidar, trapacear e largar, lado a lado: a vez inteira cabe sem rolar
+            resto.left();
+            for (int i = apostas; i < rotulos.size(); i++) resto.add(aposta(i, rotulos.get(i), null, foco)).padRight(8);
+            texto.add(resto).left().padLeft(12).row();
+        }
+        for (int i = apostas > 0 ? rotulos.size() : 0; i < rotulos.size(); i++) texto.add(opcao(i, rotulos.get(i), larguraNumero, foco)).padBottom(1).row();
         foco.restaurar(0); // U5: a primeira já vem escolhida, como na referência
 
         float altura = c.stage.getHeight();
-        float maxTexto = Math.max(5 * tema.fonte.getLineHeight(), altura * 0.3f);
+        float maxTexto = Math.max(5 * tema.fonte.getLineHeight(), altura * (jogo != null ? 0.44f : 0.3f)); // a mesa cabe sem rolar
         ScrollPane rolagem = c.ui.rolagem(texto);
 
         // U1b: o painel de metal com o nome numa placa sobre a borda; o retrato sobrepõe a borda esquerda
@@ -139,7 +158,7 @@ public final class TelaConversa {
             caixa.add(estado).left().padBottom(3).row();
         }
         caixa.add(rolagem).growX().maxHeight(maxTexto).minHeight(Math.min(maxTexto, 3 * tema.fonte.getLineHeight())).row();
-        caixa.add(c.ui.teclas(c.texts.get("dialogo.dica"))).right().padTop(4).row();
+        caixa.add(c.ui.teclas(c.texts.get(jogo != null ? "jogo.dica" : "dialogo.dica"))).right().padTop(4).row();
 
         float largura = c.ui.largura(c.stage, 0.96f, 52);
         Table corpo = new Table();
@@ -149,6 +168,69 @@ public final class TelaConversa {
         moldura.toFront(); // desenha por cima da borda do painel
         raiz.add(corpo).width(largura);
         corpo.addActor(foco);
+    }
+
+    /** A mesa de Mentira (D-226): os seus dados, a aposta de pé no meio e os dados do outro, cobertos até alguém duvidar. */
+    private Table mesa(DialogueView d, etrava.sim.api.GameView jogo) {
+        Table m = new Table();
+        m.setBackground(c.tema.peca("ui.mesa_jogo"));
+        m.pad(4, 10, 5, 10);
+        m.add(mao(c.texts.get("jogo.voce"), jogo.mine(), jogo, Align.left)).expandX().left();
+        Table meio = new Table();
+        if (jogo.bidCount() > 0) {
+            meio.add(new Label(c.texts.get(jogo.bidMine() ? "jogo.sua_aposta" : "jogo.aposta_dele", jogo.stake()), c.tema.tintaSuave)).row();
+            Table lance = new Table();
+            lance.add(new Label(jogo.bidCount() + " ×", c.tema.titulo)).padRight(5);
+            lance.add(dado(jogo.bidFace()));
+            meio.add(lance);
+        } else {
+            meio.add(new Label(c.texts.get("jogo.sem_aposta", jogo.stake()), c.tema.tintaSuave));
+        }
+        m.add(meio).center();
+        m.add(mao(d.npcId() == null ? d.speakerName() : c.content.npcs().get(d.npcId()).displayName(), jogo.theirs(), jogo, Align.right)).expandX().right();
+        return m;
+    }
+
+    private Table mao(String nome, List<Integer> dados, etrava.sim.api.GameView jogo, int lado) {
+        Table t = new Table();
+        t.add(new Label(nome, c.tema.tintaSuave)).align(lado).padBottom(2).row();
+        Table fila = new Table();
+        boolean aberta = !jogo.theirs().contains(0);
+        for (int f : dados) {
+            Image i = dado(f);
+            if (aberta && f != jogo.bidFace()) i.getColor().a = 0.45f; // copos para cima: sobra aceso o que conta
+            fila.add(i).padRight(3);
+        }
+        t.add(fila).align(lado);
+        return t;
+    }
+
+    private Image dado(int face) {
+        Image i = new Image(c.tema.peca(face == 0 ? "ui.dado_coberto" : "ui.dado_" + face));
+        i.setScaling(com.badlogic.gdx.utils.Scaling.none);
+        return i;
+    }
+
+    /** Um botão da fileira: a tecla e, na aposta, a quantidade e a face; nas outras jogadas ({@code a} nulo), o texto. */
+    private Table aposta(int indice, String rotulo, int[] a, Foco foco) {
+        Label texto = new Label(a == null ? rotulo : a[0] + " ×", c.tema.tinta);
+        Table barra = new Table();
+        barra.pad(2, 4, 2, 5);
+        Table numero = new Table();
+        numero.setBackground(c.tema.peca("ui.caixa_numero"));
+        Label n = new Label(String.valueOf(indice + 1), c.tema.tintaClara);
+        n.setFontScale(n.getStyle().font.getScaleX() * 0.85f);
+        n.setAlignment(Align.center);
+        numero.add(n).center().width(n.getPrefHeight() - 5);
+        barra.add(numero).padRight(4);
+        barra.add(texto).padRight(3);
+        if (a != null) barra.add(dado(a[1]));
+        Table botao = new LinhaOpcao(c.tema, foco, foco.quantos(), texto, new Image(), barra);
+        botao.add(barra);
+        Runnable escolher = () -> aoEscolher.accept(indice);
+        c.clicavel(botao, escolher);
+        foco.adicionar(botao, escolher);
+        return botao;
     }
 
     /** A escolha numa cena de grupo: caixa estreita no pé da tela, sem retrato, com o prazo correndo. */

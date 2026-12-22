@@ -1,0 +1,30 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_luva
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Há uma luva presa na prensa. Vazia, felizmente. Mas a prensa desce de novo daqui a pouco, e a luva prende a guia: quem estiver na próxima peça vai perder mais do que couro."
+    choices:
+      - {text: "(tirar entre uma descida e outra)", goto: tirar}
+      - {text: "(calçar a prensa com um lingote)", goto: calcar}
+      - {text: "(avisar Ilka e esperar a parada)", goto: avisar}
+  tirar:
+    branch: [{when: {roll: {skill: observacao, base: 0.45}}, goto: tirou}, {goto: quase}]
+  tirou:
+    text: "Você conta o ritmo dela: desce, pensa, sobe. No pensa, você entra e sai. A luva era de alguém do turno da noite. Dentro, no dedo, há um nome bordado."
+    effects: [{group: {id: turno, add: 4}}, {setVar: {name: trabalho.paga, value: 1.3}}]
+  quase:
+    text: "Ela pensa menos do que parecia. Leva a ponta da sua manga e um botão. O botão sai do outro lado do tamanho de uma ficha, e muito mais fino."
+    effects: [{train: {skill: observacao, amount: 1.5}}]
+  calcar:
+    branch: [{when: {roll: {skill: oficio, base: 0.4}}, goto: segurou}, {goto: estourou}]
+  segurou:
+    text: "A prensa morde o lingote, treme e desiste. Dá tempo de tirar a luva e até de limpar a guia. Hask nota que a máquina está melhor e anota o mérito para a Companhia."
+    effects: [{group: {id: turno, add: 3}}, {group: {id: companhia, add: 3}}, {train: {skill: oficio, amount: 1}}]
+  estourou:
+    text: "O lingote sai voando e atravessa o vidro do escritório. Dentro, um homem de gravata levanta devagar, com a xícara intacta."
+    effects: [{group: {id: companhia, add: -4}}, {group: {id: turno, add: 4}}, {setVar: {name: trabalho.paga, value: 0.3}}]
+  avisar:
+    speaker: fn_colega
+    text: "Ninguém encosta! Ninguém. Está bem. Vai levar uma hora e uma bronca, e todo mundo vai para casa com dez."
+    effects: [{opinion: {npc: fn_colega, add: 2}}, {setVar: {name: trabalho.paga, value: 0.8}}]

@@ -8,6 +8,21 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
+## Mais jogo, sem infantilizar (D-226) — PARADA, para o diretor jogar
+**Feito (pedido de 2026-12-22):**
+- **Mentira**, jogo de dados de blefe, com seis pessoas: Lauro e Ciro na taverna, Ilka e Emil no bar de Fornal, Quirino e Teodoro no Cadinho. Vale dinheiro; cada um tem um gesto quando blefa; dá para trapacear e ser pego.
+- **28 imprevistos** no meio dos trabalhos, com risco em palavras e consequência. O primeiro serviço da partida sempre tem um.
+
+**Como ver:** novo jogo, trabalhar para Avel de manhã; depois das 19 h, taverna, falar com Ciro ou Lauro, "Joga uma de Mentira?". Console: `mentira ciro 2`, `imprevisto inc_barril`. Capturas em `docs/capturas/jogo/` (`-Proteiro=jogo`).
+
+**Testes:** 537 verdes; `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 365/0; VT-03 176/0; AT-16 ok; `testeDaDemo` 120 partidas, 0 falha. Um jogador sensato que não lê gestos ganha 45 % de Lauro e 58 a 68 % dos outros.
+
+**De ouvido:** `assets/audio/livre/efeitos/dados_1.ogg` a `dados_3.ogg` e `copo_1.ogg`.
+
+**Não resolvido:** se ficou divertido, só jogando. O combate não mudou, e o dinheiro ainda sobra no fim (trabalhador: ~985 cobres no dia 60).
+
+**Tempo da verificação:** em três processos ao mesmo tempo (fumaça; VT-01 + AT-16; testes + `testeDaDemo`) e VT-03 sozinho no fim: 10 min, contra 13 e meio em série.
+
 ## Vida no mapa (D-215) — para o diretor olhar
 **Feito (pedido de 2026-12-22, enquanto não dá para testar com gente):**
 - Dez bichos em dez áreas (`assets/config/fauna.yaml`): galinhas ciscam e correm do jogador, a choca anda com quatro pintinhos no moinho, pombos e corvos levantam voo e voltam, ovelhas pastam, gatos sentam e dormem. À noite dormem ou vão embora.
@@ -32,7 +47,7 @@
 
 **Corrigido (D-225):** a chuva e os sons da forja e do moinho não seguem mais para o menu principal.
 
-**Pacote refeito em 2026-12-22, 18h47**, com tudo até a D-225 (o anterior era das 16h48, sem D-216 a D-224): `gradlew verificar` verde em 13 min 28 s (fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 433/0; VT-03 176/0; AT-16 ok; `validateContent` 0 aviso) e `testePacote` ok, 183 MB. O silêncio no menu não tem teste próprio: conferir de ouvido.
+**Pacote refeito em 2026-12-22, 19h50, com a D-226** (`testePacote` ok, 183 MB). Antes: 18h47, com tudo até a D-225 (o anterior era das 16h48, sem D-216 a D-224): `gradlew verificar` verde em 13 min 28 s (fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 433/0; VT-03 176/0; AT-16 ok; `validateContent` 0 aviso) e `testePacote` ok, 183 MB. O silêncio no menu não tem teste próprio: conferir de ouvido.
 
 **Para conferir de ouvido** (não escuto): `assets/audio/livre/efeitos/bicho_*.ogg` (17) e `oficio_*.ogg` (20). Volumes em `assets/config/fauna.yaml` e `oficios.yaml`.
 

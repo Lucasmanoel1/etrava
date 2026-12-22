@@ -1,0 +1,24 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_cobra
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A pá levanta um torrão, e o torrão se desenrola. A cobra é curta, grossa e está entre você e a saída da vala. Bento, lá em cima, disse uma palavra que não se diz perto do campo."
+    choices:
+      - {text: "(acertar com a pá)", goto: pa}
+      - {text: "(ficar imóvel e deixar passar)", goto: quieto}
+      - {text: "(pedir a mão de Bento e subir pelo barro)", goto: subir}
+  pa:
+    branch: [{when: {roll: {skill: luta, base: 0.5}}, goto: matou}, {goto: errou}]
+  matou:
+    text: "Uma vez só. Bento pendura a cobra na cerca, para as outras verem, e corta para você um pedaço do queijo dele."
+    effects: [{give: {item: queijo, qty: 1}}, {opinion: {npc: bento, add: 3}}]
+  errou:
+    text: "A pá bate na pedra e volta. A cobra também volta, mas só acha o couro da bota. O susto cava mais uma hora de vala no dia."
+    effects: [{setVar: {name: trabalho.paga, value: 0.8}}]
+  quieto:
+    text: "Ela passa por cima da sua bota, sem pressa, como quem atravessa a própria sala. Bento fica calado até o fim e depois ri sozinho, de alívio."
+    effects: [{opinion: {npc: bento, add: 2}}, {train: {skill: observacao, amount: 1}}]
+  subir:
+    text: "Você sai da vala com barro até a orelha. A cobra fica com ela até o fim da tarde, e Bento paga pela metade que é de vocês."
+    effects: [{setVar: {name: trabalho.paga, value: 0.7}}]

@@ -1,0 +1,23 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_galho
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "As melhores maçãs estão no alto, no galho que ninguém tirou no ano passado. De baixo dá para ver por quê: ele está mais cinza do que os outros. Celi olha para cima e não pede nada."
+    choices:
+      - {text: "(subir)", goto: subir}
+      - {text: "(sacudir o tronco e deixar cair)", goto: sacudir}
+      - {text: "(deixar as maçãs para os pássaros)", goto: deixar}
+  subir:
+    branch: [{when: {roll: {skill: vigor, base: 0.4}}, goto: pegou}, {goto: caiu}]
+  pegou:
+    text: "O galho reclama, mas espera. Lá de cima dá para ver a vila inteira, e quem está onde não devia. Você desce com a camisa cheia."
+    effects: [{give: {item: maca, qty: 4}}, {setVar: {name: trabalho.paga, value: 1.4}}, {train: {skill: observacao, amount: 1}}]
+  caiu:
+    text: "Ele não quebra de uma vez, o que dá tempo de pensar. Você cai com o galho, as maçãs e a dignidade. Celi confere primeiro você, depois as maçãs. Anote-se: nessa ordem."
+    effects: [{opinion: {npc: aldea, add: 4}}, {setFlag: trabalho.largou}]
+  sacudir:
+    text: "Chove maçã batida. Serve para doce, diz Celi, no tom de quem não gosta de doce."
+    effects: [{give: {item: maca, qty: 1}}, {setVar: {name: trabalho.paga, value: 0.9}}]
+  deixar:
+    text: "Os pássaros agradecem fazendo barulho. O galho fica para o ano que vem, e para outra pessoa."

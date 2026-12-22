@@ -89,6 +89,7 @@ class TurnoTest {
             var job = db.jobs().get(s[1]);
             Simulation sim = fornal();
             World w = sim.stateWorld();
+            for (String i : db.incidents().keySet()) w.flags.put(etrava.sim.economy.Economy.IMPREVISTO + i, true); // D-226
             sim.fastForward(w.clock.ticksPerDay() * 13 / 24 - w.clock.tick()); // 13 h do primeiro dia
             String[] onde = job.at().split("/");
             sim.submit(new etrava.sim.api.Command.EnterArea(onde[0], null));

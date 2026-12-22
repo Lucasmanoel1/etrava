@@ -332,3 +332,15 @@
   file: audio/livre/ambiente/lugar_moinho.ogg
   source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço"
   license: CC0
+
+- id: sfx.dados
+  type: sound
+  files: [audio/livre/efeitos/dados_1.ogg, audio/livre/efeitos/dados_2.ogg, audio/livre/efeitos/dados_3.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.copo
+  type: sound
+  file: audio/livre/efeitos/copo_1.ogg
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0

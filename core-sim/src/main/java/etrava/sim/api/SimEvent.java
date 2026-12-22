@@ -202,4 +202,13 @@ public sealed interface SimEvent {
 
     /** Um custo de prática caiu em alguém (S1-04); {@code from} é a prática. A vítima não sabe de quem veio. */
     record CostLanded(String owner, String id, double qty, String from) implements SimEvent {}
+
+    /** Mentira (D-226): os copos sacodem e batem na mesa. */
+    record DiceRolled() implements SimEvent {}
+
+    /** Mentira: os copos subiram; {@code won}: o outro perde o dado. */
+    record DiceShown(boolean won) implements SimEvent {}
+
+    /** Mentira: a partida acabou e o dinheiro trocou de mão. */
+    record GameSettled(String npc, int money) implements SimEvent {}
 }

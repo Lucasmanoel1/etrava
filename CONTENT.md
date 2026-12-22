@@ -91,7 +91,7 @@ Campos de uma escolha: `text`, `when`, `tag` (rótulo entre colchetes, ex.: `Lá
   rodada:
     effects: [{take: {money: 2}}]
     branch:
-      - {when: {chance: 0.38}, goto: ganhou}
+      - {when: {chance: 0.38}, goto: ganhou}   # ou {roll: ...}
       - {goto: perdeu}            # sem `when`: sempre
 ```
 
@@ -308,6 +308,27 @@ Abre-se o comércio pela conversa: uma escolha com `effects: [{startTrade: taver
 
 Na conversa: escolha com `when: {job: oficina}` (só aparece se o trabalho pode começar agora) e `effects: [{startJob: oficina}]`.
 
+## Imprevistos do trabalho — `content/incidents.yaml` + `content/dialogues/inc_*.yaml`
+
+```yaml
+- {id: inc_galho, jobs: [colheita], when: {...}}   # `id` é o do diálogo; `when` é opcional
+```
+
+No meio do serviço o tempo para e abre o diálogo; ao fechar, o serviço segue. Cada um acontece uma vez por partida. Nó sem `speaker` é do narrador (a placa mostra o nome do trabalho). O que o imprevisto muda no serviço: `{setVar: {name: trabalho.paga, value: 1.5}}` multiplica a paga; `{setFlag: trabalho.largou}` acaba o serviço ali. **A última escolha de cada nó é a sem risco.** Ver um na hora: console, `imprevisto inc_galho`.
+
+Teste de habilidade: um nó de desvio cujo primeiro ramo é `roll`. A escolha que leva a ele ganha sozinha o rótulo do risco.
+
+```yaml
+  subir:
+    branch: [{when: {roll: {skill: vigor, base: 0.4}}, goto: pegou}, {goto: caiu}]
+```
+
+Chance = `base` + habilidade × 0,007, entre 5 % e 95 %.
+
+## Quem joga Mentira — `content/games.yaml`
+
+Os campos estão explicados no topo do arquivo. O convite entra sozinho no primeiro nó da conversa quando `when` passa. Todo momento de `lines` precisa de ao menos uma fala. Variáveis que as falas podem ler: `jogo.saldo.<npc>` (quanto o jogador já levou dele). Console: `mentira lauro 2`.
+
 ## Contêineres — `content/containers.yaml`
 
 ```yaml
@@ -411,6 +432,7 @@ Outros campos: `name` e `place` (o lugar nomeado: entrar a primeira vez anota no
 | cenário | `{prop: {key: arvore_nalia, state: viva}}` |
 | lembrança | `{remembers: {npc: nalia, type: ajuda, subject: player}}` |
 | sorte | `{chance: 0.3}` |
+| teste de habilidade (treina) | `{roll: {skill: vigor, base: 0.4}}` |
 | jogador tem | `{has: {item: pao, qty: 2}}` · `{has: {money: 20}}` |
 | habilidade | `{skill: {name: labia, min: 30}}` |
 | reputação | `{reputation: {faction: pedra_mansa, min: -25}}` |

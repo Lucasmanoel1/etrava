@@ -1,0 +1,28 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_barril
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Os carregadores do Posto fizeram uma roda. O barril cheio, da porta até a balança, sem encostar no chão. Cinco moedas para quem chegar. Três de quem não chegar. Eles olham para você como se olha um barril menor."
+    choices:
+      - {text: "(levantar o barril)", when: {has: {money: 3}}, goto: levantar}
+      - {text: "\"Aposto no barril.\"", when: {has: {money: 3}}, goto: contra}
+      - {text: "(continuar carregando as sacas)", goto: sair}
+  levantar:
+    branch: [{when: {roll: {skill: vigor, base: 0.3}}, goto: chegou}, {goto: largou}]
+  chegou:
+    text: "Os últimos dois passos são de outra pessoa, alguém que você vai sentir amanhã nas costas. O barril chega. Ninguém diz nada, e alguém lhe serve cerveja."
+    effects: [{give: {money: 5}}, {give: {item: cerveja, qty: 1}}]
+  largou:
+    text: "Faltava um passo. Depois todos vão dizer que faltavam três."
+    effects: [{take: {money: 3}}]
+  contra:
+    branch: [{when: {roll: {skill: observacao, base: 0.5}}, goto: acertou}, {goto: errou}]
+  acertou:
+    text: "O grandão é forte, mas pisa torto do pé esquerdo desde manhã. No meio do caminho o pé lembra disso. Você recolhe três moedas e um olhar feio."
+    effects: [{give: {money: 3}}]
+  errou:
+    text: "O grandão chega, volta e chega de novo, só para você ver."
+    effects: [{take: {money: 3}}]
+  sair:
+    text: "As sacas não riem de ninguém. Atrás de você, a roda grita, geme e grita de novo."

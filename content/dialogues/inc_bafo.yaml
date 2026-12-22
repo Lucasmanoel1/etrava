@@ -1,0 +1,26 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_bafo
+start: [{goto: cena}]
+nodes:
+  cena:
+    speaker: fn_supervisor
+    text: "O da ponta está bêbado. Eu vejo daqui, mas preciso que alguém me diga. Diga, e a ficha dele de hoje é sua."
+    choices:
+      - {text: "\"Está bêbado.\"", goto: delatar}
+      - {text: "\"Está com febre. Eu cubro a máquina dele.\"", goto: cobrir}
+      - {text: "\"Daqui eu não vejo nada.\"", goto: nada}
+  delatar:
+    text: "Tiram o homem pelo braço. Era o aniversário da filha, alguém comenta, e alguém comenta mais baixo quem foi que falou. A ficha está na sua mão antes do almoço."
+    effects: [{give: {money: 1}}, {group: {id: turno, add: -8}}, {group: {id: companhia, add: 5}}, {opinion: {npc: fn_supervisor, add: 5}}, {opinion: {npc: fn_colega, add: -5}}]
+  cobrir:
+    branch: [{when: {roll: {skill: oficio, base: 0.35}}, goto: cobriu}, {goto: falhou}]
+  cobriu:
+    text: "Duas máquinas, dois braços. No fim do turno as peças dele saem mais retas do que ele jamais fez, o que quase estraga a história. Hask olha as peças, olha você e não acha o que escrever."
+    effects: [{group: {id: turno, add: 7}}, {opinion: {npc: fn_colega, add: 4}}, {train: {skill: oficio, amount: 1.5}}]
+  falhou:
+    text: "Lá pelas dez as duas máquinas estão mastigando chapa. Hask multa os dois. O homem, já meio sóbrio, passa a tarde pedindo desculpa ao seu cotovelo."
+    effects: [{group: {id: turno, add: 4}}, {setVar: {name: trabalho.paga, value: 0.4}}]
+  nada:
+    speaker: fn_supervisor
+    text: "Ninguém nunca vê nada nesta casa. É um milagre que saia peça."
+    effects: [{opinion: {npc: fn_supervisor, add: -2}}]

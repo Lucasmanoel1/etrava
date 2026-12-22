@@ -1,0 +1,30 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_saca
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Uma saca de farinha rasga no seu ombro. Cai farinha, e no meio dela um embrulho de couro costurado, pesado para o tamanho. Ibbo está atendendo gente. A marca da saca é de um freguês que nunca aparece."
+    choices:
+      - {text: "(guardar o embrulho na camisa)", goto: guardar}
+      - {text: "(costurar tudo de volta)", goto: costurar}
+      - {text: "(levar o embrulho a Ibbo)", goto: levar}
+  guardar:
+    branch: [{when: {roll: {skill: observacao, base: 0.45}}, goto: limpo}, {goto: visto}]
+  limpo:
+    text: "Ninguém. Mais tarde, atrás do estábulo, você corta a costura: sal fino, do que não paga selo. Vale mais do que o dia inteiro de carga. Alguém vai sentir falta e não vai poder reclamar em voz alta."
+    effects: [{give: {item: sal_medicinal, qty: 2}}, {setFlag: tirou_sal_do_posto}]
+  visto:
+    text: "Um dos carregadores estava olhando. Não diz nada na hora. No fim do dia encosta em você e estende a mão aberta, e fica assim até ela encher."
+    effects: [{take: {money: 6}}, {give: {item: sal_medicinal, qty: 1}}]
+  costurar:
+    branch: [{when: {roll: {skill: oficio, base: 0.5}}, goto: costurou}, {goto: torto}]
+  costurou:
+    text: "O ponto fica melhor que o original. Dois dias depois Ibbo comenta, para o ar, que certos fregueses gostam de quem não pergunta. Há três moedas a mais na sua mão."
+    effects: [{give: {money: 3}}, {opinion: {npc: comerciante_posto, add: 3}}]
+  torto:
+    text: "Fica torto. Quem procurar vai saber que alguém abriu, só não vai saber quem. Ibbo desconta a farinha."
+    effects: [{setVar: {name: trabalho.paga, value: 0.8}}]
+  levar:
+    speaker: comerciante_posto
+    text: "Isto é fermento. Muito caro. Muito ilegível. Você não viu, eu não vi, e o cachorro é testemunha."
+    effects: [{opinion: {npc: comerciante_posto, add: 2}}, {give: {money: 1}}]

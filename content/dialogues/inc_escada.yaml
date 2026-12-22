@@ -1,0 +1,29 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_escada
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Escada do Meio, caixa de ferro, Emil embaixo e você em cima. No degrau do meio, a corda desfia. Dá para ver os fios se despedindo."
+    choices:
+      - {text: "(segurar o peso inteiro)", goto: segurar}
+      - {text: "(amarrar a ponta no corrimão)", goto: amarrar}
+      - {text: "\"Emil, sai debaixo!\"", goto: sair}
+  segurar:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: segurou}, {goto: soltou}]
+  segurou:
+    text: "Seus braços ficam mais compridos, ou parece. Emil sobe três degraus com a caixa no peito e chega roxo. \"Isso não se faz sozinho\", ele diz. E depois: \"Obrigado.\""
+    effects: [{opinion: {npc: fn_emil, add: 6}}, {setVar: {name: trabalho.paga, value: 1.5}}]
+  soltou:
+    text: "A caixa desce a escada como quem tem pressa. Emil pula. Uma vitrine de chapéus, não."
+    effects: [{setVar: {name: trabalho.paga, value: 0}}, {opinion: {npc: fn_emil, add: 1}}]
+  amarrar:
+    branch: [{when: {roll: {skill: oficio, base: 0.45}}, goto: no_bom}, {goto: no_ruim}]
+  no_bom:
+    text: "O nó morde o ferro. A caixa fica pendurada, girando, e as pessoas passam por baixo sem saber de nada. É assim que se segura uma cidade."
+    effects: [{setVar: {name: trabalho.paga, value: 1.3}}, {opinion: {npc: fn_emil, add: 3}}]
+  no_ruim:
+    text: "O nó segura. O corrimão, não. A Companhia cobra o corrimão."
+    effects: [{setVar: {name: trabalho.paga, value: 0.3}}]
+  sair:
+    text: "Emil sai, a caixa cai, a pedra lasca. Tudo inteiro, menos o ferro. Vocês recolhem parafuso até o fim da tarde, de quatro, lado a lado."
+    effects: [{setVar: {name: trabalho.paga, value: 0.6}}, {opinion: {npc: fn_emil, add: 3}}]

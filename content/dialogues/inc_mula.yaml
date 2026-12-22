@@ -1,0 +1,24 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_mula
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A mula parou no meio da estrada com a carga em cima. Atrás dela, duas carroças. Atrás das carroças, a paciência dos outros."
+    choices:
+      - {text: "(empurrar)", goto: empurrar}
+      - {text: "(oferecer uma maçã)", when: {has: {item: maca}}, effects: [{take: {item: maca}}], goto: maca}
+      - {text: "(descarregar tudo e levar nas costas)", goto: costas}
+  empurrar:
+    branch: [{when: {roll: {skill: vigor, base: 0.25}}, goto: andou}, {goto: coice}]
+  andou:
+    text: "Ninguém empurra uma mula. Você encosta o ombro, faz força, e ela resolve andar por outro motivo, só dela. Os carroceiros batem palmas para a pessoa errada."
+    effects: [{setVar: {name: trabalho.paga, value: 1.4}}]
+  coice:
+    text: "O coice pega de lado, e ainda bem. Você passa o resto do dia carregando com um braço só e aprendendo palavras novas com os carroceiros."
+    effects: [{setVar: {name: trabalho.paga, value: 0.6}}, {train: {skill: labia, amount: 1}}]
+  maca:
+    text: "Ela come a maçã, pensa e anda. Depois disso segue você o dia inteiro, de perto demais."
+    effects: [{setVar: {name: trabalho.paga, value: 1.3}}]
+  costas:
+    text: "Onze sacas. A mula acompanha, leve, com cara de quem ganhou uma discussão."
+    effects: [{train: {skill: vigor, amount: 1.5}}]

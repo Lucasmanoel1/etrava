@@ -1,0 +1,29 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_valvula
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "O ponteiro da caldeira passou do vermelho e bateu no pino. A válvula está emperrada. Do outro lado do galpão, Hask olha a lousa, e não o ponteiro. Parar a linha é multa para todo mundo."
+    choices:
+      - {text: "(soltar a válvula no martelo)", goto: martelo}
+      - {text: "(abrir a válvula com a mão)", goto: mao}
+      - {text: "(puxar a corda e parar a linha)", goto: parar}
+  martelo:
+    branch: [{when: {roll: {skill: oficio, base: 0.35}}, goto: soltou}, {goto: vazou}]
+  soltou:
+    text: "Uma pancada seca, no lugar certo. O vapor sai assobiando pela boca dele, e não pela da parede. Ninguém para. Gerst, lá longe, levanta o boné um dedo."
+    effects: [{group: {id: turno, add: 5}}, {opinion: {npc: fn_gerst, add: 5}}, {setVar: {name: trabalho.paga, value: 1.5}}]
+  vazou:
+    text: "O martelo leva a válvula inteira. O galpão some no branco. Quando volta, estão todos lá, molhados e vivos, e Hask escreve o seu nome com letra bonita."
+    effects: [{group: {id: companhia, add: -5}}, {setVar: {name: trabalho.paga, value: 0}}]
+  mao:
+    branch: [{when: {roll: {skill: vigor, base: 0.45}}, goto: abriu}, {goto: queimou}]
+  abriu:
+    text: "Cheira a couro, e é a luva. A válvula gira. O ponteiro desce devagar, com pena de ir embora."
+    effects: [{group: {id: turno, add: 4}}]
+  queimou:
+    text: "A luva fica na válvula, e um pouco de você na luva. Ilka chega com a chave e termina. Mandam você para casa pela metade do dia."
+    effects: [{group: {id: turno, add: 3}}, {opinion: {npc: fn_colega, add: 3}}, {setFlag: trabalho.largou}]
+  parar:
+    text: "A linha morre em ordem, uma máquina de cada vez. No silêncio, dá para ouvir a caldeira estalar. Todos ouvem. Hask também ouve, e multa assim mesmo."
+    effects: [{group: {id: turno, add: 3}}, {group: {id: companhia, add: -3}}, {setVar: {name: trabalho.paga, value: 0.5}}]

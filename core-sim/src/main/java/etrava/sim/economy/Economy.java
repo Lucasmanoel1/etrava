@@ -49,6 +49,11 @@ public final class Economy {
     public static final String THEFT_DEED = "roubo";
     public static final String COMMERCE = "comercio", OBSERVATION = "observacao", VIGOR = "vigor";
     private static final String SLEEPING = "dormir", PLAYER = "player";
+    /** Escritas por um imprevisto do trabalho (D-226): fator da paga e "largou o serviço ali mesmo". */
+    public static final String PAGA_DO_IMPREVISTO = "trabalho.paga", LARGOU = "trabalho.largou";
+    public static final String IMPREVISTO = "imprevisto.", IMPREVISTOS = "imprevistos.vistos";
+    /** Chance de um serviço ter imprevisto, enquanto houver algum que o jogador não viveu; no primeiro serviço é certo. */
+    public static final double CHANCE_DE_IMPREVISTO = 0.6;
 
     private final ContentDb content;
     private final World world;
@@ -580,6 +585,20 @@ public final class Economy {
         return story.test(job.condition(), job.giver());
     }
 
+    /** O imprevisto deste serviço, já marcado como vivido, ou null (D-226). */
+    public String imprevisto(JobDef job) {
+        List<String> cabem = new ArrayList<>();
+        for (etrava.sim.content.IncidentDef i : content.incidents().values())
+            if (i.jobList().contains(job.id()) && !world.flag(IMPREVISTO + i.id()) && story.test(i.condition(), job.giver())) cabem.add(i.id());
+        if (cabem.isEmpty()) return null;
+        var sorte = world.fluxos.de("imprevisto");
+        if (world.var(IMPREVISTOS) > 0 && !sorte.chance(CHANCE_DE_IMPREVISTO)) return null;
+        String id = cabem.get(sorte.nextInt(cabem.size()));
+        world.flags.put(IMPREVISTO + id, true);
+        world.vars.merge(IMPREVISTOS, 1.0, Double::sum);
+        return id;
+    }
+
     /**
      * Fim do trabalho: paga pelas horas trabalhadas, treina as habilidades, aplica os
      * efeitos do arquivo e, às vezes, quem deu o trabalho conta uma novidade — o
@@ -594,6 +613,8 @@ public final class Economy {
         double skillBonus = job.paySkill() == null ? 0 : skill(job.paySkill()) / 100 * PAY_SKILL_BONUS;
         int pay = (int) Math.round(job.pay() * fraction * (1 + skillBonus) * (hungry ? 0.5 : 1)
                 * story.afflictions().workFactor(PLAYER)); // S1-05: quem está exausto rende menos
+        Double extra = world.vars.remove(PAGA_DO_IMPREVISTO); // D-226: o que o jogador fez no meio do serviço
+        if (extra != null) pay = (int) Math.round(pay * Math.max(0, extra));
         Turno turnos = new Turno(content, world, story); // F4-02: o turno tem cota e multa
         etrava.sim.content.ShiftDef turno = turnos.doTrabalho(job.id());
         if (turno != null) pay = turnos.terminar(turno, hoursWorked, skill("oficio"), skill("vigor"), pay, events);

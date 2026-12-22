@@ -25,6 +25,12 @@ public final class DialogueSession implements DialogueView {
 
     /** Em {@link #choiceIndex}: a resposta própria da abertura, que não é escolha do nó. */
     public static final int RESPOSTA = -1;
+    /** Em {@link #choiceIndex}: o convite para jogar Mentira (D-226). */
+    public static final int CONVITE = -2;
+    /** A partida de Mentira em curso nesta conversa, ou null. */
+    public etrava.sim.jogo.Mesa jogo;
+    /** Imprevisto do trabalho: sem quem fale, o texto é do narrador. */
+    public boolean narrada;
     /** A abertura que espera a resposta do jogador, ou null. */
     public etrava.sim.content.OpeningsDef.Line resposta;
 
@@ -65,6 +71,8 @@ public final class DialogueSession implements DialogueView {
     @Override public boolean canContinue() { return canContinue; }
     @Override public List<Line> history() { return history; }
     @Override public boolean cena() { return cena; }
+    @Override public etrava.sim.api.GameView jogo() { return jogo; }
+    @Override public boolean narrada() { return narrada; }
     @Override public String speakerId() { return speakerId; }
     @Override public double speakerX() { return speakerX; }
     @Override public double speakerY() { return speakerY; }

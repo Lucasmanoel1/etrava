@@ -56,6 +56,7 @@ public final class Rules {
             case "remembers" -> new Condition.Remembers(v.path("npc").asText("npc"), text(v, "type"),
                     optional(v, "subject"));
             case "chance" -> new Condition.Chance(v.asDouble());
+            case "roll" -> new Condition.Roll(text(v, "skill"), v.path("base").asDouble(0.4));
             case "has" -> new Condition.Has(optional(v, "item"), v.path("qty").asInt(1), integer(v, "money"));
             case "skill" -> new Condition.Skill(text(v, "name"), number(v, "min"), number(v, "max"));
             case "reputation" -> new Condition.Reputation(text(v, "faction"), integer(v, "min"), integer(v, "max"));

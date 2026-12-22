@@ -133,6 +133,11 @@ public final class World implements WorldView {
     public String pendingContainer;
     /** Trabalho ou comércio pedido por um diálogo; começa quando a conversa acaba. Não vai para o save. */
     public String pendingJob, pendingTrade;
+    /** Trabalho parado por um imprevisto (D-226): segue assim que a conversa fechar. Não vai para o save. */
+    public TrabalhoParado trabalhoParado;
+
+    /** @param inicio tick em que o serviço começou; {@code faltam}: ticks que ainda faltam; {@code faminto}: começou faminto */
+    public record TrabalhoParado(String job, long inicio, long faltam, boolean faminto) {}
     /** Prática pedida por uma conversa (S1-04): começa quando ela fechar. Alvo nulo = o próprio jogador. */
     public String pendingPractice, pendingPracticeTarget;
     /** Comércio ou contêiner aberto; não vai para o save. */

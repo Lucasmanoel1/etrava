@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 1caeab6386960e9d2de46a3db0187c3f9bef766966bfd71a890fae6e6b433830
+hash: 043a2e7fc115ef8f2b90eb1ca2b0c8001bae189c947af3e9e7774440e1d4227d
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -65,7 +65,7 @@ cronica: d1 07:00 [arco] Os lugares da estrada: sabido [desfecho neutro]
 cronica: d1 10:00 [arco] A máquina que quebra: a prensa da caldeiraria parou no meio do turno, e o turno ficou olhando
 cronica: d1 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
 cronica: d1 10:00 [jogador.area] Foi para vila
-cronica: d1 14:00 [trabalho] Bater prego na forja: 4.0 h, 10 moedas
+cronica: d1 14:00 [trabalho] Bater prego na forja: 4.0 h, 8 moedas
 cronica: d1 14:00 [jogador.area] Foi para estrada
 cronica: d1 15:00 [jogador.area] Foi para vila
 cronica: d1 15:00 [jogador.area] Foi para estrada

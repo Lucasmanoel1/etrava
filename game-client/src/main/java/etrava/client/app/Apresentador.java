@@ -145,6 +145,11 @@ public final class Apresentador {
                     ctx.previous.clear();
                     acoes.capturePrevious(ctx.sim.view());
                 }
+                case SimEvent.DiceRolled d -> ctx.audio.sfx("sfx.dados");
+                case SimEvent.DiceShown d -> ctx.audio.sfx("sfx.copo");
+                case SimEvent.GameSettled g -> {
+                    if (g.money() != 0) ctx.audio.sfx("sfx.moedas", 0.8f, 1f);
+                }
                 case SimEvent.JobRefused r -> showNotice(ctx.texts.get("trabalho.recusado"));
                 case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
                 case SimEvent.Hit h -> {

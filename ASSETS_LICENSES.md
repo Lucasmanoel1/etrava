@@ -503,6 +503,8 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `amb.chuva.dentro` | music | audio/livre/ambiente/chuva_dentro.ogg | Ylmir (opengameart.org/content/rain-loopable, CC0). Montado em laço | CC0 | ok |
 | `amb.lugar.fogo` | music | audio/livre/ambiente/lugar_fogo.ogg | PagDev (opengameart.org/content/fireplace-sound-loop, CC0). Montado em laço | CC0 | ok |
 | `amb.lugar.moinho` | music | audio/livre/ambiente/lugar_moinho.ogg | Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Montado em laço | CC0 | ok |
+| `sfx.dados` | sound | audio/livre/efeitos/dados_1.ogg<br>audio/livre/efeitos/dados_2.ogg<br>audio/livre/efeitos/dados_3.ogg | Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado | CC0 | ok |
+| `sfx.copo` | sound | audio/livre/efeitos/copo_1.ogg | Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado | CC0 | ok |
 | `prop.vazio` | sprite | props/vazio.png | Imagem transparente de 1×1 | proprio | ok |
 | `fonte.texto` | font | fontes/Alegreya.ttf | Alegreya — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |
 | `fonte.titulo` | font | fontes/AlegreyaSC-Bold.ttf | Alegreya SC — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |

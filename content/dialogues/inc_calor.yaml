@@ -1,0 +1,23 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_calor
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "O homem ao seu lado no fole parou de suar. Isso não é bom sinal. Ele continua puxando, com os olhos abertos e sem ninguém dentro."
+    choices:
+      - {text: "(puxar pelos dois até o sino)", goto: dois}
+      - {text: "(arrastar o homem para a porta)", goto: porta}
+      - {text: "(chamar Dalva)", goto: chamar}
+  dois:
+    branch: [{when: {roll: {skill: vigor, base: 0.3}}, goto: aguentou}, {goto: nao}]
+  aguentou:
+    text: "Ele senta atrás de você, escondido, e volta a suar. Ninguém anota falta. No fim do turno ele lhe dá a ficha dele e não aceita de volta."
+    effects: [{give: {item: ficha_turno}}, {opinion: {npc: dalva, add: 3}}]
+  nao:
+    text: "O fogo cai, e todos olham para saber por quê. Acham o homem no chão. Descontam dele, e um pouco de você."
+    effects: [{setVar: {name: trabalho.paga, value: 0.7}}]
+  porta:
+    text: "O ar de fora bate nele feito água. Ele chora sem fazer cara de choro. O fole fica parado o tempo de dez pessoas repararem, e nenhuma ajudar."
+    effects: [{setVar: {name: trabalho.paga, value: 0.6}}, {opinion: {npc: dalva, add: 5}}]
+  chamar:
+    text: "Dalva joga um balde nele, sem aviso, e assume o fole. \"Amanhã você come antes\", ela diz. Ele responde que amanhã é o problema."

@@ -1,0 +1,32 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_caixote
+start: [{goto: cena}]
+nodes:
+  cena:
+    speaker: fn_emil
+    text: "Esse caixote aí eu não carrego. Está escrito \"peças\", e fez \"mé\"."
+    choices:
+      - {text: "(abrir o caixote)", goto: abrir}
+      - {text: "(carregar assim mesmo e assobiar por cima)", goto: assobiar}
+      - {text: "\"Deixa para quem vier buscar.\"", goto: deixar}
+  abrir:
+    text: "É um cabrito. No Meio, cabrito vivo paga taxa, e peça não paga. O bicho olha para Emil, e Emil olha para você, perdido de amor."
+    choices:
+      - {text: "\"Solta. Peça não anda.\"", goto: solta}
+      - {text: "(fechar com um pouco de palha e entregar)", goto: entregar}
+  solta:
+    text: "Durante uma hora o mercado do Meio inteiro corre atrás de uma peça. Ninguém pega. Ninguém paga vocês também, mas Emil ri até sentar no chão, e fazia tempo que não ria."
+    effects: [{setVar: {name: trabalho.paga, value: 0}}, {opinion: {npc: fn_emil, add: 9}}]
+  entregar:
+    text: "O açougueiro recebe a peça e dá uma ficha a mais por ela ter chegado quieta. Emil não fala nada na volta, e isso, em Emil, é barulho."
+    effects: [{give: {money: 1}}, {opinion: {npc: fn_emil, add: -3}}]
+  assobiar:
+    branch: [{when: {roll: {skill: labia, base: 0.45}}, goto: passou}, {goto: guarda}]
+  passou:
+    text: "O guarda pergunta que música é essa. \"É de onde eu venho\", você diz, e o caixote concorda. Duas fichas do dono, no fim, por discrição."
+    effects: [{give: {money: 2}}]
+  guarda:
+    text: "O guarda abre, olha o cabrito e cobra a taxa de quem está segurando. O cabrito come o recibo."
+    effects: [{take: {money: 2}}, {opinion: {npc: fn_emil, add: 2}}]
+  deixar:
+    text: "O caixote fica no canto e faz \"mé\" até a hora do almoço. Depois do almoço, não faz mais."

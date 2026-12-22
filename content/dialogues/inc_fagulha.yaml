@@ -1,0 +1,24 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_fagulha
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Uma fagulha sai pela porta, anda no vento e escolhe a palha do vizinho. Fumaça, ainda pouca. Doran está com a pinça ocupada e ferro branco na ponta."
+    choices:
+      - {text: "(apagar com as mãos e a camisa)", goto: maos}
+      - {text: "(gritar \"fogo\" para a praça)", goto: gritar}
+      - {text: "(correr com o balde da têmpera)", goto: balde}
+  maos:
+    branch: [{when: {roll: {skill: vigor, base: 0.45}}, goto: apagou}, {goto: queimou}]
+  apagou:
+    text: "Dói, mas acaba. Fica um cheiro de pão queimado que é você. Doran vê as suas mãos, larga o ferro na água e enche o pano de gordura ele mesmo."
+    effects: [{opinion: {npc: ferreiro, add: 7}}, {setVar: {name: trabalho.paga, value: 1.4}}]
+  queimou:
+    text: "A palha pega de um lado enquanto você apaga do outro. Doran chega com a pá e resolve. A sua camisa não tem mais mangas, e a tarde não tem mais serviço."
+    effects: [{opinion: {npc: ferreiro, add: 3}}, {setFlag: trabalho.largou}]
+  gritar:
+    text: "Vem a praça inteira, com três baldes e quarenta opiniões. O fogo morre. Durante uma semana vão contar que a vila quase acabou por causa da forja."
+    effects: [{opinion: {npc: ferreiro, add: -4}}]
+  balde:
+    text: "A água da têmpera apaga a palha. Também era a água das próximas seis peças, e Doran olha o balde vazio com carinho nenhum."
+    effects: [{setVar: {name: trabalho.paga, value: 0.8}}]

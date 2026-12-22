@@ -1,0 +1,34 @@
+# Imprevistos do trabalho (D-226). No meio do serviço o tempo para e abre o diálogo de mesmo id (dialogues/inc_*.yaml);
+# depois o serviço segue. Cada um acontece uma vez por partida; o primeiro serviço da partida sempre tem um.
+# O texto sem `speaker` é do narrador. O que o imprevisto muda no serviço:
+#   {setVar: {name: trabalho.paga, value: 1.5}}   a paga do dia vezes isto
+#   {setFlag: trabalho.largou}                    o serviço acaba ali (paga pelas horas feitas)
+# A última escolha de cada nó é a saída sem risco (o robô de teste usa ela).
+- {id: inc_manga, jobs: [oficina]}
+- {id: inc_caixa, jobs: [oficina]}
+- {id: inc_trinca, jobs: [oficina, forja]}
+- {id: inc_pechincha, jobs: [oficina]}
+- {id: inc_parede, jobs: [oficina], when: {var: {name: imprevistos.vistos, min: 1}}}
+- {id: inc_fagulha, jobs: [forja]}
+- {id: inc_bigorna, jobs: [forja]}
+- {id: inc_galho, jobs: [colheita]}
+- {id: inc_macas, jobs: [colheita]}
+- {id: inc_conta, jobs: [colheita]}
+- {id: inc_cobra, jobs: [vala_campo]}
+- {id: inc_saca, jobs: [carga_posto]}
+- {id: inc_mula, jobs: [carga_posto]}
+- {id: inc_barril, jobs: [carga_posto]}
+- {id: inc_fogueira, jobs: [vigia_posto]}
+- {id: inc_balanca, jobs: [carregar_entreposto]}
+- {id: inc_pilha, jobs: [carregar_entreposto]}
+- {id: inc_ritmo, jobs: [fole_forno]}
+- {id: inc_calor, jobs: [fole_forno]}
+- {id: inc_valvula, jobs: [turno_caldeiraria]}
+- {id: inc_bafo, jobs: [turno_caldeiraria]}
+- {id: inc_lousa, jobs: [turno_caldeiraria]}
+- {id: inc_luva, jobs: [turno_caldeiraria]}
+- {id: inc_caixote, jobs: [carga_mercado]}
+- {id: inc_escada, jobs: [carga_mercado]}
+- {id: inc_bolso, jobs: [roupa_cortico]}
+- {id: inc_torno, jobs: [torno_trenk]}
+- {id: inc_corda, jobs: [ponte_vau]}

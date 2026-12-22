@@ -234,6 +234,7 @@ final class AcoesDoJogador {
      */
     boolean startPending(List<SimEvent> events) {
         if (world.dialogue != null) return false;
+        if (world.trabalhoParado != null) return seguirTrabalho(events);
         if (world.pendingTrade != null) {
             String id = world.pendingTrade;
             world.pendingTrade = null;
@@ -252,8 +253,8 @@ final class AcoesDoJogador {
     }
 
     /**
-     * Trabalhar (RF-264): uma ação temporizada, sem minijogo (PRD 7.2). O tempo salta
-     * como numa espera — o mundo segue — e pode ser interrompido por um evento.
+     * Trabalhar (RF-264): uma ação temporizada. O tempo salta como numa espera — o mundo
+     * segue — e pode ser interrompido por um evento, ou parar no meio num imprevisto (D-226).
      */
     private boolean runJob(String jobId, List<SimEvent> events) {
         JobDef job = content.jobs().get(jobId);
@@ -271,13 +272,39 @@ final class AcoesDoJogador {
         }
         long from = world.clock.tick();
         boolean hungry = economy.starving();
-        boolean interrupted = motor.skipTime(Math.round(job.hours() * world.clock.ticksPerHour()), true);
+        long total = Math.round(job.hours() * world.clock.ticksPerHour());
+        String imprevisto = economy.imprevisto(job);
+        if (imprevisto != null) {
+            boolean parou = motor.skipTime(total / 2, true);
+            motor.react(events, false);
+            if (!parou && !combat.inCombat() && story.abrirImprevisto(imprevisto, job, events)) {
+                world.trabalhoParado = new World.TrabalhoParado(jobId, from, total - total / 2, hungry);
+                events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, false));
+                return true;
+            }
+            terminarTrabalho(job, from, hungry, parou || motor.skipTime(total - total / 2, true), from, events);
+            return true;
+        }
+        terminarTrabalho(job, from, hungry, motor.skipTime(total, true), from, events);
+        return true;
+    }
+
+    /** A conversa do imprevisto fechou: o serviço segue até o fim, ou acaba ali. */
+    private boolean seguirTrabalho(List<SimEvent> events) {
+        World.TrabalhoParado t = world.trabalhoParado;
+        world.trabalhoParado = null;
+        boolean largou = Boolean.TRUE.equals(world.flags.remove(Economy.LARGOU)) || combat.inCombat();
+        long daqui = world.clock.tick();
+        terminarTrabalho(content.jobs().get(t.job()), t.inicio(), t.faminto(), largou || motor.skipTime(t.faltam(), true), daqui, events);
+        return true;
+    }
+
+    private void terminarTrabalho(JobDef job, long from, boolean hungry, boolean interrupted, long salto, List<SimEvent> events) {
         double worked = (world.clock.tick() - from) / (double) world.clock.ticksPerHour();
         events.add(economy.finishJob(job, worked, hungry, interrupted, events));
         economy.desgaste().trabalho(worked, events); // F4-04: a ferramenta na mão gasta por hora
         motor.react(events, false);
-        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
-        return true;
+        events.add(new SimEvent.TimeSkipped(salto, world.clock.tick(), false, interrupted));
     }
 
     /**

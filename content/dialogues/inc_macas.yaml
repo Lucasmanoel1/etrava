@@ -1,0 +1,18 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_macas
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Atrás do muro há alguém magro enchendo o avental de maçã verde. Verde: não é gula. A pessoa vê você e para, com uma na boca. Celi está de costas, contando."
+    choices:
+      - {text: "(jogar uma madura por cima do muro)", goto: dar}
+      - {text: "(chamar Celi)", goto: chamar}
+      - {text: "(tossir alto e olhar para o outro lado)", goto: tossir}
+  dar:
+    text: "A maçã some no ar. À noite Celi conta três vezes e desconta uma da sua paga, sem acusar ninguém. Ela viu o muro. Ela também já teve fome."
+    effects: [{setVar: {name: trabalho.paga, value: 0.8}}, {opinion: {npc: aldea, add: 4}}]
+  chamar:
+    text: "Celi vira, e não há mais ninguém, só o avental no chão. Ela recolhe as maçãs verdes uma por uma e as põe na cesta. São duras. Não servem para nada."
+    effects: [{setVar: {name: trabalho.paga, value: 1.2}}, {opinion: {npc: aldea, add: -2}}]
+  tossir:
+    text: "Quando você olha de novo, o muro está vazio. No chão ficou uma maçã mordida, com o cuidado de quem ia voltar."

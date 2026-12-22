@@ -588,6 +588,84 @@ def desenho(linhas):
     return im
 
 
+# ------------------------------------------------------------------ Mentira, o jogo de dados (D-226)
+
+OSSO = [(236, 220, 184, 255), (206, 182, 138, 255), (150, 118, 80, 255)]   # luz, corpo, lado na sombra
+PONTOS = {1: [(1, 1)], 2: [(0, 0), (2, 2)], 3: [(0, 0), (1, 1), (2, 2)], 4: [(0, 0), (2, 0), (0, 2), (2, 2)],
+          5: [(0, 0), (2, 0), (1, 1), (0, 2), (2, 2)], 6: [(0, 0), (0, 1), (0, 2), (2, 0), (2, 1), (2, 2)]}
+
+
+def dado(face):
+    """17x19: dado de osso visto de cima, com o lado da frente na sombra; pontos queimados a ferro."""
+    w, h, topo = 17, 19, 15
+    luz, corpo, lado = (na_paleta(c) for c in OSSO)
+    im = nova(w, h)
+    for y in range(h):
+        for x in range(w):
+            canto = (x in (0, w - 1)) and (y in (0, h - 1))
+            if canto:
+                continue
+            if x in (0, w - 1) or y in (0, h - 1):
+                px(im, x, y, O)
+            elif y > topo:
+                px(im, x, y, lado)
+            else:
+                px(im, x, y, luz if (x == 1 or y == 1) else corpo)
+    for x in (1, w - 2):            # quinas gastas
+        px(im, x, 1, corpo)
+        px(im, x, topo, lado)
+    for x, y in ((5, 12), (11, 4), (13, 9)):   # veios do osso
+        px(im, x, y, luz)
+    for cx, cy in PONTOS[face]:
+        x0, y0 = 3 + cx * 4, 3 + cy * 4
+        for dx in range(3):
+            for dy in range(3):
+                quina = (dx, dy) in ((0, 0), (2, 0), (0, 2), (2, 2))   # meio-tom: o ponto fica redondo
+                px(im, x0 + dx, y0 + dy, na_paleta((92, 62, 38, 255)) if quina else O)
+    return im
+
+
+def dado_coberto():
+    """17x19: a sombra do dado embaixo do couro; não se vê a face."""
+    im = nova(17, 19)
+    c = [na_paleta(x) for x in ((74, 46, 28, 255), (104, 68, 40, 255), (138, 94, 56, 255))]
+    for y in range(19):
+        for x in range(17):
+            if (x in (0, 16)) and (y in (0, 18)):
+                continue
+            if x in (0, 16) or y in (0, 18):
+                px(im, x, y, O)
+            else:
+                px(im, x, y, c[2] if (y == 1 or x == 1) else c[0] if (y > 14 or x == 15) else c[1])
+    for i in range(3, 14, 2):       # costura
+        px(im, i, 4, c[2])
+        px(im, i, 12, c[0])
+    for x, y in ((8, 7), (7, 8), (9, 8), (8, 9), (8, 8)):
+        px(im, x, y, c[0])
+    return im
+
+
+def mesa_jogo():
+    """9-patch 24x24, split 6: o tampo de couro escuro da mesa, com o fio de bronze gasto na borda."""
+    s = 24
+    couro = [na_paleta(c) for c in ((38, 24, 18, 255), (46, 30, 22, 255))]
+    im = nova(s, s)
+    for y in range(s):
+        for x in range(s):
+            b = min(x, y, s - 1 - x, s - 1 - y)
+            if (x in (0, s - 1)) and (y in (0, s - 1)):
+                continue
+            if b == 0:
+                px(im, x, y, O)
+            elif b == 1:
+                px(im, x, y, B2 if (y == 1 or x == 1) else B1)
+            elif b == 2:
+                px(im, x, y, O)
+            else:
+                px(im, x, y, couro[0])
+    return im
+
+
 def main():
     os.makedirs(SAIDA, exist_ok=True)
     pecas = {
@@ -620,6 +698,9 @@ def main():
         "ceu_chamines": chamines(),
         "encaixe_acao": encaixe(28),
         "encaixe_peq": encaixe(20),
+        **{"dado_%d" % f: dado(f) for f in range(1, 7)},
+        "dado_coberto": dado_coberto(),
+        "mesa_jogo": mesa_jogo(),
         **{"custo_" + k: desenho(v) for k, v in CUSTOS.items()},
     }
     for nome, im in pecas.items():

@@ -701,6 +701,7 @@ public final class Tema implements Disposable {
             case "ui.caixa_numero" -> Ornado.simples(this, "caixa_numero", 4, 3, 3, 1, 2);
             case "ui.opcao_sel" -> Ornado.simples(this, "opcao_sel", 5, 6, 6, 2, 2);
             case "ui.opcao_sobre" -> Ornado.simples(this, "opcao_sobre", 5, 6, 6, 2, 2);
+            case "ui.mesa_jogo" -> nove("mesa_jogo", 6, 6, 6, 6);
             case "ui.divisoria" -> nove("divisoria", 6, 6, 0, 0);
             case "ui.tecla" -> nove("tecla", 4, 4, 4, 4);
             case "ui.divisoria_v" -> nove("divisoria_v", 0, 0, 6, 6);
@@ -710,6 +711,7 @@ public final class Tema implements Disposable {
                 yield t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable(new TextureRegion(t));
             }
             case "ui.seta", "ui.setas", "ui.aviso", "ui.losango_ponta", "ui.divisoria_ornada", "ui.deslizante_pino", "ui.medalhao",
+                    "ui.dado_1", "ui.dado_2", "ui.dado_3", "ui.dado_4", "ui.dado_5", "ui.dado_6", "ui.dado_coberto",
                     "ui.encaixe_acao", "ui.encaixe_peq", "ui.ic_golpe", "ui.ic_pesado", "ui.ic_empurrao", "ui.ic_esquiva", "ui.ic_render" -> {
                 Texture t = ornado(id.substring(3));
                 yield t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable(new TextureRegion(t));

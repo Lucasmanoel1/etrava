@@ -1,0 +1,30 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_ritmo
+start: [{goto: cena}]
+nodes:
+  cena:
+    speaker: dalva
+    text: "O forno está com preguiça. Se chegar no branco antes do sino, a corrida sai hoje, e a gente divide. Se passar do ponto, a gente divide também, só que o prejuízo."
+    choices:
+      - {text: "\"Então eu puxo até o branco.\"", goto: forca}
+      - {text: "\"Você canta o ponto, eu sigo.\"", goto: ouvir}
+      - {text: "\"Devagar. Forno não foge.\"", goto: devagar}
+  forca:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: branco}, {goto: passou}]
+  branco:
+    text: "O ferro sai cor de lua. Por um momento o galpão inteiro tem sombra, e a sua é a maior. Dalva grita uma coisa que o fogo não deixa ouvir."
+    effects: [{setVar: {name: trabalho.paga, value: 1.7}}, {opinion: {npc: dalva, add: 4}}]
+  passou:
+    text: "Passa do ponto. O ferro borbulha, e Dalva fecha a boca do forno com o pé. Fica todo mundo olhando a crosta."
+    effects: [{setVar: {name: trabalho.paga, value: 0.4}}]
+  ouvir:
+    branch: [{when: {roll: {skill: observacao, base: 0.45}}, goto: junto}, {goto: atraso}]
+  junto:
+    text: "Ela canta mal e certo. Lá pela terceira volta, o fole, a voz e o fogo respiram juntos. A corrida sai no sino, e alguém que passava parou para ouvir."
+    effects: [{setVar: {name: trabalho.paga, value: 1.5}}, {opinion: {npc: dalva, add: 5}}]
+  atraso:
+    text: "Você entra sempre meio passo depois. Dalva ri tanto que perde a conta. A corrida fica para amanhã."
+    effects: [{opinion: {npc: dalva, add: 2}}, {setVar: {name: trabalho.paga, value: 0.9}}]
+  devagar:
+    speaker: dalva
+    text: "Foge, sim. Foge para o turno dos outros. Mas está certo, hoje ninguém se queima."

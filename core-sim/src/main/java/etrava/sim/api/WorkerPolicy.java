@@ -68,6 +68,7 @@ public final class WorkerPolicy {
             if (sim.economy().canWork(job)) {
                 sim.submit(new Command.Work(job.id()));
                 sim.step();
+                resolverImprevisto(sim);
                 return;
             }
         }
@@ -85,6 +86,15 @@ public final class WorkerPolicy {
             sim.submit(new Command.Wait(1));
         }
         sim.step();
+    }
+
+    /** D-226: um imprevisto parou o serviço; o robô escolhe a última saída de cada nó (a mais segura) e volta a trabalhar. */
+    public static void resolverImprevisto(Simulation sim) {
+        for (int i = 0; i < 20 && sim.view().dialogue() != null && sim.view().dialogue().narrada(); i++) {
+            int n = sim.view().dialogue().choices().size();
+            sim.submit(n == 0 ? new Command.Advance() : new Command.Choose(n - 1));
+            sim.step();
+        }
     }
 
     /** Come o que sacia menos, até a fome baixar. Comer não gasta tempo. */

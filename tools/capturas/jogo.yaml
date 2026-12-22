@@ -1,0 +1,12 @@
+# Mentira e imprevistos do trabalho (D-226). gradlew :game-client:captures -Proteiro=jogo -Psaida=build/jogo/jogo
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: convite, tela: conversa, area: taverna, cmds: ["hora 20", "conversa ciro"]}
+  - {nome: valor, tela: conversa, area: taverna, cmds: ["hora 20", "mentira ciro 0"]}
+  - {nome: mesa, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: taverna, cmds: ["hora 20", "mentira ciro 2"]}
+  - {nome: mesa_lauro, tela: conversa, area: taverna, cmds: ["hora 20", "mentira lauro 3"]}
+  - {nome: copos, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: taverna, cmds: ["hora 20", "mentira ciro 2 duvidar"]}
+  - {nome: imprevisto, tamanhos: [[1280, 720], [1920, 1080]], tela: conversa, area: vila, cmds: ["hora 10", "imprevisto inc_barril"]}
+  - {nome: imprevisto_fornal, tela: conversa, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "hora 10", "imprevisto inc_valvula"]}
+  - {nome: trabalho_para, tela: conversa, area: oficina, cmds: ["trabalhar oficina"]}

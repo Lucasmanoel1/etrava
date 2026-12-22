@@ -184,6 +184,32 @@ public final class ComandosDeConsole {
                 fecharTudo();
                 ctx.sim.submit(new Command.OpenTrade(p[1]));
                 return "abrindo " + p[1];
+            case "mentira": { // D-226 (depuração, capturas): senta à mesa com NPC e joga JOGADAS vezes; "duvidar" no fim abre os copos
+                if (p.length < 2 || !ctx.content.games().containsKey(p[1])) return "jogadores: " + String.join(", ", ctx.content.games().keySet());
+                fecharTudo();
+                var quem = ctx.sim.stateWorld().npcs.get(p[1]);
+                if (!v.areaId().equals(quem.areaId)) return p[1] + " está em " + quem.areaId;
+                irPerto(quem.x, quem.y, 1);
+                ctx.sim.submit(new Command.Talk(p[1]));
+                ctx.sim.step();
+                for (int i = 0; i < 6 && ctx.sim.view().dialogue() != null && !escolherQue("Joga uma"); i++) {
+                    ctx.sim.submit(ctx.sim.view().dialogue().choices().isEmpty() ? new Command.Advance() : new Command.Choose(0));
+                    ctx.sim.step();
+                }
+                int jogadas = p.length > 2 ? (int) num(p, 2) : 1;
+                for (int i = 0; i < jogadas; i++) {
+                    ctx.sim.submit(new Command.Choose(0));
+                    ctx.sim.step();
+                }
+                if (p.length > 3) escolherQue("Mentira");
+                return "";
+            }
+            case "imprevisto": { // D-226 (depuração, capturas): abre um imprevisto do trabalho agora
+                var inc = p.length < 2 ? null : ctx.content.incidents().get(p[1]);
+                if (inc == null) return "imprevistos: " + String.join(", ", ctx.content.incidents().keySet());
+                fecharTudo();
+                return ctx.sim.abrirImprevisto(p[1], inc.jobList().get(0), new ArrayList<>()) ? "" : "não abriu";
+            }
             case "conteiner": { // como "abrir", mas põe o jogador ao lado (depuração, capturas)
                 if (p.length < 2 || !ctx.content.containers().containsKey(p[1]))
                     return "contêineres: " + String.join(", ", ctx.content.containers().keySet());
@@ -800,6 +826,18 @@ public final class ComandosDeConsole {
             if (ctx.sim.view().dialogue() != null) ctx.sim.submit(new Command.LeaveDialogue());
         }
         if (ctx.menu.isOpen() && ctx.menu.inGame()) ctx.menu.close();
+    }
+
+    /** Escolhe a opção que começa com {@code texto}; false se não há. */
+    private boolean escolherQue(String texto) {
+        var d = ctx.sim.view().dialogue();
+        for (int i = 0; d != null && i < d.choices().size(); i++) {
+            if (!d.choices().get(i).text().startsWith(texto)) continue;
+            ctx.sim.submit(new Command.Choose(i));
+            ctx.sim.step();
+            return true;
+        }
+        return false;
     }
 
     /** Põe o jogador num ponto livre perto de (x, y), a {@code raio} de distância se possível (depuração). */

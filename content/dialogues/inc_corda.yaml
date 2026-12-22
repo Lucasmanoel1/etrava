@@ -1,0 +1,29 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_corda
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A viga entra no rio e o rio não gosta. A corda corre na mão de todo mundo ao mesmo tempo. Sena grita um número, e ninguém entende se é medida ou aviso."
+    choices:
+      - {text: "(enrolar a corda no próprio corpo e fincar o pé)", goto: corpo}
+      - {text: "(ouvir o número e soltar na conta dela)", goto: numero}
+      - {text: "(largar a corda)", goto: largar}
+  corpo:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: segurou}, {goto: agua}]
+  segurou:
+    text: "O rio puxa, você puxa, e por um tempo não se sabe quem está pescando quem. A viga assenta. Fica uma marca de corda na sua cintura para contar a história por você."
+    effects: [{setVar: {name: trabalho.paga, value: 1.6}}, {opinion: {npc: agrimensora, add: 4}}]
+  agua:
+    text: "Você vai junto com a viga. A água é mais fria do que qualquer opinião. Pescam os dois, primeiro a viga."
+    effects: [{setFlag: trabalho.largou}, {opinion: {npc: agrimensora, add: 2}}]
+  numero:
+    branch: [{when: {roll: {skill: observacao, base: 0.5}}, goto: contou}, {goto: perdeu}]
+  contou:
+    text: "Eram palmos. Você solta sete, segura, solta mais dois. A viga pousa como quem senta. Sena desenha alguma coisa no caderno, e é a sua mão na corda."
+    effects: [{setVar: {name: trabalho.paga, value: 1.4}}, {opinion: {npc: agrimensora, add: 6}}]
+  perdeu:
+    text: "Você solta nove e eram sete. A viga atravessa e fica atravessada até amanhã. Sena refaz a conta em silêncio, por educação."
+    effects: [{setVar: {name: trabalho.paga, value: 0.7}}]
+  largar:
+    text: "Alguém larga depois de você, e depois outro. A viga desce o rio sozinha, com dignidade. Vão ter de cortar outra."
+    effects: [{setVar: {name: trabalho.paga, value: 0.5}}]

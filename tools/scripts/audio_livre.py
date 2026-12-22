@@ -119,6 +119,9 @@ EFEITOS = {
                    (A + "inventory/coin2.wav", {}), (T + "coins-shake-01.wav", {})],
     "sfx.comer": [(T + "wood-bowl-spoon-01.wav", {}), (T + "wood-bowl-spoon-02.wav", {}),
                   (T + "wood-bowl-spoon-03.wav", {}), (T + "wood-bowl-spoon-04.wav", {})],
+    # D-226: três dados de osso sacudidos num copo e o copo batendo na mesa ("chocalho": tantas batidinhas curtas)
+    "sfx.dados": [(T + "wood-bowl-spoon-0%d.wav" % i, {"chocalho": 9, "pico": 0.45, "agudo": 300}) for i in (1, 2, 3)],
+    "sfx.copo": [(K + "chop.ogg", {"max": 0.3, "pico": 0.5, "sumir": 0.1})],
     "sfx.item": [(K + "cloth1.ogg", {}), (K + "cloth3.ogg", {}), (K + "handleSmallLeather.ogg", {}),
                  (K + "handleSmallLeather2.ogg", {}), (K + "dropLeather.ogg", {})],
     "sfx.trabalho": [(T + "metal-hammer-hit-01.wav", {"max": 1.2}), (T + "metal-hammer-hit-02.wav", {"max": 1.2}),
@@ -346,6 +349,25 @@ def fazer_musicas(entradas):
 PREFIXO_SFX = "sfx."   # --id=sfx.bicho refaz só esses efeitos
 
 
+def chocalho(x, batidas, semente):
+    """Batidas curtas tiradas do ataque de `x`, em tons e tempos irregulares, e uma última mais cheia (o copo na mesa)."""
+    r = np.random.default_rng(226 + semente)
+    som = np.zeros((int(1.1 * SR), 1), "float32")
+    toque = x[: int(0.05 * SR)]
+    t = 0.0
+    for i in range(batidas + 1):
+        fim = i == batidas
+        tom = 0.75 if fim else r.uniform(1.25, 1.9)
+        base = x[: int(0.12 * SR)] if fim else toque
+        ix = np.arange(0, len(base) - 1, tom)
+        p = np.interp(ix, np.arange(len(base)), base[:, 0]) * np.linspace(1, 0, len(ix)) ** 1.5 * (1.0 if fim else r.uniform(0.3, 0.65))
+        a = int((t + (0.1 if fim else 0)) * SR)
+        p = p[: len(som) - a]
+        som[a: a + len(p), 0] += p
+        t += r.uniform(0.035, 0.085)
+    return aparar(som)
+
+
 def fazer_efeitos(entradas):
     for sid, itens in EFEITOS.items():
         if not sid.startswith(PREFIXO_SFX):
@@ -366,6 +388,8 @@ def fazer_efeitos(entradas):
                 pedacos = [x[cortes[i]: min(cortes[i + 1], cortes[i] + int(0.35 * SR))] for i in range(len(cortes) - 1)]
             for p in pedacos:
                 p = aparar(p)
+                if op.get("chocalho"):
+                    p = chocalho(p, op["chocalho"], n)
                 if op.get("grave"):
                     p = filtro(p, grave=op["grave"])
                 if op.get("agudo"):

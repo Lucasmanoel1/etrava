@@ -1,0 +1,26 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_conta
+start: [{goto: cena}]
+nodes:
+  cena:
+    speaker: aldea
+    text: "Duzentas e doze. De manhã eram duzentas e quinze no galho. Eu não estou acusando. Eu estou contando em voz alta."
+    choices:
+      - {text: "\"Comi três. Estavam boas.\"", goto: verdade}
+      - {text: "\"Foi passarinho.\"", goto: mentira}
+      - {text: "\"Conto de novo com a senhora.\"", goto: recontar}
+  verdade:
+    speaker: aldea
+    text: "Duas. A terceira fui eu. Queria ver se alguém nesta vila ainda dizia a verdade por causa de fruta."
+    effects: [{opinion: {npc: aldea, add: 6}}]
+  mentira:
+    branch: [{when: {roll: {skill: labia, base: 0.35}}, goto: engoliu}, {goto: nao_engoliu}]
+  engoliu:
+    text: "Celi olha o céu, à procura de um passarinho desse tamanho. Risca o número e escreve outro."
+  nao_engoliu:
+    speaker: aldea
+    text: "Passarinho deixa o caroço no chão. Gente deixa no bolso. Está fazendo volume no seu."
+    effects: [{opinion: {npc: aldea, add: -5}}, {setVar: {name: trabalho.paga, value: 0.7}}]
+  recontar:
+    text: "Vocês contam até o sol mudar de lado. Duzentas e treze. Celi anota as duas contas, uma embaixo da outra, e parece contente com a companhia."
+    effects: [{opinion: {npc: aldea, add: 2}}]

@@ -1,0 +1,25 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_balanca
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A balança do entreposto marca sempre um pouco a mais para quem compra. Um pouco: dois dedos de sal por saca. Quem compra hoje é uma mulher com três crianças e um pano para levar o sal."
+    choices:
+      - {text: "(pôr o dedo do outro lado da balança)", goto: dedo}
+      - {text: "\"Rede, a balança cansou. Pesa demais.\"", goto: dizer}
+      - {text: "(carregar e não olhar)", goto: nada}
+  dedo:
+    branch: [{when: {roll: {skill: oficio, base: 0.45}}, goto: passou}, {goto: viu}]
+  passou:
+    text: "O prato desce o que devia descer. A mulher não sabe de nada, só acha a trouxa pesada e fica contente com isso."
+    effects: [{train: {skill: observacao, amount: 1}}]
+  viu:
+    speaker: rede
+    text: "Seu dedo pesa quatro moedas. Descontei. O dela eu desconto há anos, e ela sabe. Agora também sabe que você ficou com pena."
+    effects: [{setVar: {name: trabalho.paga, value: 0}}, {opinion: {npc: rede, add: -3}}]
+  dizer:
+    speaker: rede
+    text: "Está cansada desde o meu avô. Fala baixo. Hoje ela descansa."
+    effects: [{opinion: {npc: rede, add: 2}}]
+  nada:
+    text: "As sacas vão e vêm. A mulher agradece a todo mundo, inclusive a você."

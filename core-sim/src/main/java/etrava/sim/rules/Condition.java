@@ -66,6 +66,14 @@ public sealed interface Condition {
     /** Verdadeira com a probabilidade dada; usa o gerador da simulação. */
     record Chance(double probability) implements Condition {}
 
+    /**
+     * Um teste de habilidade (D-226): passa com a chance {@link #chance}. Testar treina. A escolha que leva a um desvio
+     * que começa por um teste mostra a habilidade e o tamanho do risco.
+     */
+    record Roll(String skill, double base) implements Condition {
+        public double chance(double valor) { return Math.max(0.05, Math.min(0.95, base + valor / 100 * 0.7)); }
+    }
+
     /** O jogador tem o item (na mochila ou no corpo), na quantidade dada, e/ou ao menos este dinheiro. */
     record Has(String item, int qty, Integer money) implements Condition {}
 

@@ -7,37 +7,13 @@ nodes:
   oi:
     text: "De dia eu carrego feno. De noite eu fico rico. Volta de noite."
   mesa:
-    text: "Duas moedas e um pouco de coragem. Sentou, jogou."
+    text: "Três dados, um copo e um pouco de coragem. Sentou, jogou."
     choices:
-      - text: "Uma rodada."
-        alts: ["Joga uma comigo.", "Tira o dado."]
-        when: {has: {money: 2}}
-        goto: rodada
       - text: "Esse dado cai sempre no seis."
         tag: Observação
         when: {all: [{skill: {name: observacao, min: 16}}, {not: {flag: viu_dado_viciado}}]}
         goto: vicio
       - {text: "Hoje não."}
-  rodada:
-    effects: [{take: {money: 2}}]
-    branch:
-      - {when: {chance: 0.38}, goto: ganhou}
-      - {goto: perdeu}
-  ganhou:
-    text: "Olha a sorte de quem não sabe jogar. Quatro moedas, e não se acostuma."
-    effects: [{give: {money: 4}}]
-    choices:
-      - text: "Outra."
-        when: {has: {money: 2}}
-        goto: rodada
-      - {text: "Chega."}
-  perdeu:
-    text: "O dado gosta de mim. Não leva para o lado pessoal."
-    choices:
-      - text: "Outra."
-        when: {has: {money: 2}}
-        goto: rodada
-      - {text: "Chega."}
   vicio:
     text: "Dado é assim, gosta de um número. Feito gente. Fica quieto, que eu te pago a próxima."
     effects: [{setFlag: viu_dado_viciado}, {learn: {who: player, fact: dado_viciado, certainty: witnessed}}]

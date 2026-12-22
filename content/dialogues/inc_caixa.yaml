@@ -1,0 +1,32 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_caixa
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Um tropeiro deixou uma caixa para trocar a dobradiça e foi beber. Quando o pino sai, a tampa abre. Dentro há um gorro de criança, e dentro do gorro, moedas. Avel está lá atrás, no carvão."
+    choices:
+      - {text: "(pegar quatro moedas e fechar)", goto: pegar}
+      - {text: "(contar as moedas na frente de Avel)", goto: contar}
+      - {text: "(fechar a caixa e trocar a dobradiça)", goto: fechar}
+  pegar:
+    effects: [{give: {money: 4}}]
+    onLeave: [{take: {money: 4}}, {opinion: {npc: avel, add: -12}}]   # virar as costas não livra
+    text: "O tropeiro volta com hálito de cerveja, abre a caixa e pesa o gorro na mão. Pesa de novo. Depois olha para você."
+    choices:
+      - {text: "\"A dobradiça ficou melhor que a caixa.\"", goto: labia}
+      - {text: "\"Caiu isto aqui. Ia lhe devolver.\"", effects: [{take: {money: 4}}], goto: devolveu}
+  labia:
+    branch: [{when: {roll: {skill: labia, base: 0.4}}, goto: passou}, {goto: pego}]
+  passou:
+    text: "Ele ri, porque a piada era para rir, e vai embora fazendo conta na cabeça. A conta não vai fechar, e ele vai culpar a cerveja. O gorro era pequeno."
+    effects: [{setFlag: roubou_o_tropeiro}]
+  pego:
+    text: "\"Era para o enterro\", ele diz, sem levantar a voz. Avel ouve do carvão. Põe as quatro moedas na mão do homem, do bolso dele, e mais duas."
+    effects: [{take: {money: 4}}, {opinion: {npc: avel, add: -12}}, {setVar: {name: trabalho.paga, value: 0}}]
+  devolveu:
+    text: "Ele olha as moedas, olha você e guarda tudo no gorro. Não agradece. Também não conta a Avel, que é o jeito dele de agradecer."
+  contar:
+    text: "Avel conta com você, em voz alta, e escreve o número na tampa com carvão. O tropeiro volta, confere e deixa uma moeda na bancada."
+    effects: [{give: {money: 1}}, {opinion: {npc: avel, add: 3}}]
+  fechar:
+    text: "O pino entra, a tampa fecha. O tropeiro leva a caixa debaixo do braço, com o cuidado de quem carrega uma coisa viva."

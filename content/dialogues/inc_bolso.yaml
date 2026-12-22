@@ -1,0 +1,19 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_bolso
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "No bolso de uma calça, no meio da trouxa, há um papel dobrado em oito. É uma carta de amor para alguém do terceiro andar, e a calça é do marido do segundo. A tinta vai sair na primeira água."
+    choices:
+      - {text: "(pôr a carta embaixo da porta do terceiro)", goto: entregar}
+      - {text: "\"Dona Hedda, a senhora devia ver isto.\"", goto: hedda}
+      - {text: "(devolver ao bolso e lavar)", goto: lavar}
+  entregar:
+    text: "No dia seguinte há flores no terceiro andar, briga no segundo e, na sua trouxa, uma ficha embrulhada num pedaço de papel dobrado em oito."
+    effects: [{give: {money: 1}}, {chronicle: {type: fornal, ref: carta, text: "Uma carta achada na roupa mudou dois andares do cortiço"}}]
+  hedda:
+    speaker: fn_lom
+    text: "Eu sei disso desde a primavera. Os dois pagam em dia. Enquanto pagarem, é poesia."
+    effects: [{opinion: {npc: fn_lom, add: 4}}]
+  lavar:
+    text: "A água fica azul por um instante. O papel sai limpo e mole, pronto para qualquer outra coisa."

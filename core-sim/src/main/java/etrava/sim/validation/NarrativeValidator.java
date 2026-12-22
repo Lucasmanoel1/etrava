@@ -556,6 +556,7 @@ final class NarrativeValidator {
                     errors.add(file + ": " + where + ": nenhuma aflição tem o estágio '" + a.tag() + "'");
             }
             case Condition.KnowsPractice k -> pratica(file, where, k.id());
+            case Condition.Roll r -> skill(file, where, r.skill());
             case Condition.Here h -> {
                 if (db.area(h.area()) == null) errors.add(file + ": " + where + ": área inexistente '" + h.area() + "'");
             }
@@ -828,6 +829,23 @@ final class NarrativeValidator {
             for (String s : j.trainMap().keySet()) skill("jobs.yaml", where, s);
             condition("jobs.yaml", where, j.condition());
             effects("jobs.yaml", where, j.finishEffects(), "trabalho:" + j.id());
+        }
+        for (etrava.sim.content.IncidentDef i : db.incidents().values()) { // D-226
+            String where = "imprevisto '" + i.id() + "'";
+            if (!db.dialogues().containsKey(i.id())) errors.add("incidents.yaml: " + where + ": falta o diálogo '" + i.id() + "'");
+            if (i.jobList().isEmpty()) errors.add("incidents.yaml: " + where + ": sem 'jobs'");
+            for (String j : i.jobList())
+                if (!db.jobs().containsKey(j)) errors.add("incidents.yaml: " + where + ": trabalho inexistente '" + j + "'");
+                else if (db.jobs().get(j).porTrecho()) errors.add("incidents.yaml: " + where + ": '" + j + "' é trabalho de viagem");
+            condition("incidents.yaml", where, i.condition());
+        }
+        for (etrava.sim.content.GameDef g : db.games().values()) { // D-226
+            String where = "jogador '" + g.npc() + "'";
+            npc("games.yaml", where, g.npc());
+            condition("games.yaml", where, g.condition());
+            if (g.stakeList().isEmpty() || g.purse() <= 0 || g.tell() == null) errors.add("games.yaml: " + where + ": precisa de stakes, purse e tell");
+            for (String m : etrava.sim.content.GameDef.MOMENTOS)
+                if (g.lines(m).isEmpty()) errors.add("games.yaml: " + where + ": sem fala para '" + m + "'");
         }
         for (etrava.sim.content.ShiftDef s : db.shifts().values()) { // F4-02
             String where = "turno '" + s.id() + "'";

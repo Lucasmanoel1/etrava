@@ -1,0 +1,24 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_torno
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A encomenda é um parafuso de passo fino, com um desenho carimbado pela Companhia. O desenho está errado. Feito assim, ele entra bonito e solta em um mês. Trenk observa se você reparou."
+    choices:
+      - {text: "(fazer certo, contra o desenho)", goto: certo}
+      - {text: "\"Isto solta em um mês. Quem assinou?\"", goto: dizer}
+      - {text: "(fazer como está no papel)", goto: papel}
+  certo:
+    branch: [{when: {roll: {skill: oficio, base: 0.3}}, goto: acertou}, {goto: refugo}]
+  acertou:
+    text: "Trenk rosqueia a peça, para, volta e rosqueia de novo, só pelo gosto. \"Não anotei nada\", ela diz. \"E você não me contou como se faz.\""
+    effects: [{setVar: {name: trabalho.paga, value: 1.6}}, {opinion: {npc: fn_trenk, add: 5}}, {train: {skill: oficio, amount: 1.5}}]
+  refugo:
+    text: "Certo na cabeça, torto no ferro. A peça vai para a caixa de refugo, em cima de outras com a mesma ideia."
+    effects: [{setVar: {name: trabalho.paga, value: 0.5}}, {opinion: {npc: fn_trenk, add: 2}}]
+  dizer:
+    speaker: fn_trenk
+    text: "Um engenheiro que nunca viu um torno. Guardo os desenhos dele numa gaveta. Na próxima assembleia eu abro a gaveta."
+    effects: [{opinion: {npc: fn_trenk, add: 4}}, {group: {id: sindicato, add: 3}}]
+  papel:
+    text: "Sai igual ao papel. Trenk conta as fichas na sua mão, uma por uma. \"Em um mês eles encomendam de novo\", ela diz. \"É assim que o Meio come.\""

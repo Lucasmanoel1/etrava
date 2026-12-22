@@ -1,0 +1,23 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_pilha
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A pilha do fundo inclina. Embaixo dela, um menino do pátio dorme em cima das sacas vazias, onde ninguém devia dormir."
+    choices:
+      - {text: "(segurar a pilha com as costas)", goto: segurar}
+      - {text: "(correr e tirar o menino)", goto: correr}
+      - {text: "(gritar para ele acordar)", goto: gritar}
+  segurar:
+    branch: [{when: {roll: {skill: vigor, base: 0.4}}, goto: segurou}, {goto: cedeu}]
+  segurou:
+    text: "Você vira parede. O menino acorda, olha a parede e sai andando, ainda com sono. Rede vê do balcão. À noite há mais moedas do que o combinado, e nenhuma explicação."
+    effects: [{setVar: {name: trabalho.paga, value: 2}}, {opinion: {npc: rede, add: 5}}]
+  cedeu:
+    text: "A pilha é mais teimosa. Você ganha o tempo de o menino rolar para fora, e as sacas ganham você. Nada quebrado. Sal até nos dentes."
+    effects: [{opinion: {npc: rede, add: 4}}, {setFlag: trabalho.largou}]
+  correr:
+    text: "Você passa, agarra, sai. A pilha cai onde ele estava. São onze sacas rasgadas, e Rede faz a conta olhando o menino. \"Barato\", ela diz, mas desconta."
+    effects: [{setVar: {name: trabalho.paga, value: 0.5}}, {opinion: {npc: rede, add: 3}}]
+  gritar:
+    text: "Ele acorda, vê, rola. Uma saca pega o pé. Passa a semana mancando e contando que foi briga."

@@ -1,0 +1,23 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_fogueira
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Tarde da noite, um vulto para na beira da luz. Mãos vazias, bem à mostra. Treme. Diz que só quer o fogo, e que ninguém vem atrás. Ninguém perguntou se vinha alguém atrás."
+    choices:
+      - {text: "\"Senta. E conta quem é que não vem.\"", goto: sentar}
+      - {text: "(erguer a arma e mandar seguir)", goto: seguir}
+      - {text: "(ficar de pé, sem responder)", goto: esperar}
+  sentar:
+    branch: [{when: {roll: {skill: labia, base: 0.45}}, goto: contou}, {goto: calou}]
+  contou:
+    text: "Saiu de um bando porque não quis fazer uma coisa numa casa. Conta onde eles dormem, quantos são e que o mais novo chora. Antes do sol, some. Deixa a faca no seu banco, com o cabo virado para você."
+    effects: [{give: {item: faca, qty: 1}}, {opinion: {npc: vessa, add: 4}}, {setFlag: desertor_falou}]
+  calou:
+    text: "Fica até o fogo baixar, agradece e vai. De manhã falta um pão, e o sal está no lugar."
+    effects: [{take: {item: pao, qty: 1}}]
+  seguir:
+    text: "O vulto recua devagar para o escuro. Muito depois, longe, um cachorro late para alguma coisa e para."
+    effects: [{opinion: {npc: comerciante_posto, add: 2}}]
+  esperar:
+    text: "Vocês passam a noite assim, um de cada lado do fogo. É o turno mais longo do ano. Quando clareia, há uma marca no chão onde alguém esteve de cócoras."

@@ -1,0 +1,22 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_parede
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "Avel parou no meio de uma frase. Está há um bom tempo olhando a parede, com a lima na mão, e a lima treme."
+    choices:
+      - {text: "\"Quem é que está na parede?\"", goto: perguntar}
+      - {text: "(tirar a lima da mão dele e terminar a peça)", goto: terminar}
+      - {text: "(bater o martelo mais alto)", goto: bater}
+  perguntar:
+    speaker: avel
+    text: "Gente que não come nem paga. Trabalha."
+    effects: [{opinion: {npc: avel, add: -3}}, {train: {skill: observacao, amount: 1}}]
+    goto: depois
+  depois:
+    text: "Mais tarde, sem que ninguém pergunte, ele diz: \"Era uma casa. Tinha uma parede dessas.\" E é tudo."
+  terminar:
+    text: "Ele deixa. Senta no banco baixo, o das visitas, e olha você trabalhar. Quando a peça fica pronta, passa o dedo na borda e guarda sem dizer que está boa. Ele só guarda as boas."
+    effects: [{opinion: {npc: avel, add: 5}}, {train: {skill: oficio, amount: 1.5}}]
+  bater:
+    text: "O barulho traz Avel de volta. Ele termina a frase de onde parou, como se ninguém tivesse visto."

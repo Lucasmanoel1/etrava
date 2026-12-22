@@ -2,6 +2,7 @@
 id: ciro
 start:
   - {when: {arc: {id: h3_apostas, stage: briga}}, goto: emburrado}
+  - {when: {all: [{here: taverna}, {var: {name: jogo.saldo.ciro, min: 10}}, {not: {flag: ciro_ofereceu_faca}}]}, goto: faca}
   - {when: {here: taverna}, goto: mesa}
   - {goto: oi}
 nodes:
@@ -25,3 +26,24 @@ nodes:
     text: "Porque um dia ele fica honesto."
   emburrado:
     text: "Não estou emburrado. Estou consertando a porta. Com força."
+  # D-226: perdeu demais para o jogador
+  faca:
+    keep: true
+    text: "Espera. Não tenho mais moeda, mas tenho isto. Era do meu pai. Corta que é uma beleza. Vale seis, eu faço por quatro, e aí eu recupero tudo."
+    effects: [{setFlag: ciro_ofereceu_faca}]
+    choices:
+      - text: "Quatro moedas. Feito."
+        when: {has: {money: 4}}
+        effects: [{take: {money: 4}}, {give: {item: faca}}, {opinion: {npc: npc, add: -6}}, {setFlag: comprou_faca_de_ciro}]
+        goto: vendeu
+      - text: "Guarda a faca. Toma, cinco do que eu ganhei."
+        when: {has: {money: 5}}
+        effects: [{take: {money: 5}}, {opinion: {npc: npc, add: 14}}, {opinion: {npc: lina, add: 5}}, {setFlag: devolveu_a_ciro}]
+        goto: devolveu
+      - {text: "Vai dormir, Ciro.", goto: dormir}
+  vendeu:
+    text: "Boa compra. Boa compra. Não conta para a Marta."
+  devolveu:
+    text: "Não faz isso. Assim eu não tenho nem de quem ter raiva."
+  dormir:
+    text: "É o que ele dizia também."

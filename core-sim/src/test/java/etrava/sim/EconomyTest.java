@@ -70,6 +70,11 @@ class EconomyTest {
         return -1;
     }
 
+    /** O serviço corre inteiro, sem imprevisto (D-226; o que eles fazem está em ImprevistoTest). */
+    private static void semImprevistos(Simulation sim) {
+        for (String id : content.incidents().keySet()) sim.stateWorld().flags.put(Economy.IMPREVISTO + id, true);
+    }
+
     private static void give(Simulation sim, String item, int qty, int money) {
         sim.applyNow(List.of(new Effect.Give(item, qty, money)));
     }
@@ -261,6 +266,7 @@ class EconomyTest {
     @Test
     void trabalharPagaGastaTempoTreinaEUmaVezPorDia() {
         Simulation sim = newSim(6);
+        semImprevistos(sim);
         double oficio = sim.view().skills().get("oficio");
         List<SimEvent> events = step(sim, new Command.Work("oficina"));
         SimEvent.JobFinished done = events.stream().filter(e -> e instanceof SimEvent.JobFinished)
@@ -288,6 +294,7 @@ class EconomyTest {
     @Test
     void famintoRendeMetade() {
         Simulation sim = newSim(7);
+        semImprevistos(sim);
         sim.stateWorld().hunger = 95;
         assertTrue(sim.economy().starving());
         List<SimEvent> events = step(sim, new Command.Work("oficina"));
@@ -301,6 +308,7 @@ class EconomyTest {
     @Test
     void trabalhoPelaConversaComOFerreiro() {
         Simulation sim = newSim(8);
+        semImprevistos(sim);
         goTo(sim, "ferreiro");
         step(sim, new Command.Talk("ferreiro"));
         step(sim, new Command.Choose(choiceIndex(sim, "Precisa de mão")));

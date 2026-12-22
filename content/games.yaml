@@ -1,0 +1,129 @@
+# Quem joga Mentira, o jogo de dados de blefe (D-226). Três dados para cada um, embaixo do copo. Aposta-se que há, na mesa
+# inteira, pelo menos N dados com uma face; o outro sobe ou chama de mentira. Quem erra perde um dado.
+#   npc      quem joga; o convite entra sozinho no primeiro nó da conversa, quando `when` passa
+#   stakes   o que aceita valer, na moeda do lugar;  purse: quanto aceita perder por dia
+#   bluff    0..1, com que frequência aposta no que não tem;  doubt: 0..1, quanto desconfia de você
+#   loaded   um dos dados dele cai mais no seis
+#   tell     o gesto de quando blefa;  clarity: com que frequência ele escapa;  habits: gestos que não querem dizer nada
+#   lines    falas por momento (todas obrigatórias)
+
+- npc: lauro
+  when: {here: taverna}
+  stakes: [2, 5, 10]
+  purse: 20
+  bluff: 0.30
+  doubt: 0.55
+  loaded: true
+  clarity: 0.55
+  tell: "Lauro para de sorrir por um instante."
+  habits: ["Lauro gira uma moeda nos dedos.", "Lauro sopra dentro do copo.", "Lauro pisca para Ciro."]
+  lines:
+    abre: ["Mentira é jogo de gente honesta. Quanto?", "Senta. Quanto pesa a sua coragem hoje?"]
+    aposta: ["Eu gosto do seis. O seis gosta de mim.", "Vai, me contraria.", "Barato, não acha?"]
+    duvida: ["Não, não. Isso aí eu não compro.", "Essa eu quero ver.", "Você é ruim nisso. Copo para cima."]
+    ganha_dado: ["Dói menos na segunda.", "Obrigado pela visita."]
+    perde_dado: ["Um dado a menos, uma história a mais.", "Está vendo, Ciro? Eu também perco."]
+    ganhou: ["Não leva para o lado pessoal. Leva para casa, que é mais perto.", "Volta amanhã. Eu guardo o seu lugar e o seu dinheiro."]
+    perdeu: ["Olha só. Conta para os outros, que me traz freguês.", "Leva. Dinheiro meu sempre volta com companhia."]
+    quebrado: ["Por hoje chega. Se eu perder mais, vão achar que é honesto."]
+    flagrou: ["Dedo no dado? Comigo? Deixa a aposta e aprende a fazer direito."]
+
+- npc: ciro
+  when: {here: taverna}
+  stakes: [2, 5]
+  purse: 12
+  bluff: 0.60
+  doubt: 0.70
+  clarity: 0.85
+  tell: "Ciro coça a orelha."
+  habits: ["Ciro bebe um gole.", "Ciro olha o próprio dado pela terceira vez."]
+  lines:
+    abre: ["Hoje eu recupero. Quanto?", "Com você eu tenho chance. Sem ofensa. Quanto?"]
+    aposta: ["Pode acreditar.", "Desta vez é verdade.", "E eu não estou nervoso."]
+    duvida: ["Mentira! É mentira, não é?", "Ninguém tem isso. Ninguém nunca tem isso."]
+    ganha_dado: ["Isso! Isso. Calma.", "Viu? Eu sei jogar. Eu sempre soube."]
+    perde_dado: ["Claro. Claro que sim.", "Eu ia dizer outra coisa. Juro que ia."]
+    ganhou: ["Ganhei. Ganhei? Ganhei. Marta, uma cerveja!", "É assim que começa a sorte de um homem."]
+    perdeu: ["Era o dinheiro do prego da porta. Não faz mal. A porta espera.", "Amanhã. Amanhã eu recupero."]
+    quebrado: ["Não tenho mais. Tenho, mas não é meu."]
+    flagrou: ["Você também? Até você? Sai daqui. E deixa o dinheiro."]
+
+- npc: fn_colega
+  when: {here: fornal_bar}
+  stakes: [1, 2, 4]
+  purse: 8
+  bluff: 0.25
+  doubt: 0.35
+  clarity: 0.60
+  tell: "Ilka levanta o queixo."
+  habits: ["Ilka bate a unha no copo.", "Ilka olha a porta."]
+  lines:
+    abre: ["Depois do turno eu não tenho pena. Quanto?", "Joga rápido, que eu durmo cedo. Quanto?"]
+    aposta: ["Anda.", "Sua vez, e sem teatro.", "Está contando nos dedos?"]
+    duvida: ["Não tem. Levanta.", "Você olhou para baixo. Mentira."]
+    ganha_dado: ["Menos um.", "Você pensa alto demais."]
+    perde_dado: ["Certo. Uma.", "Tinha. Tudo bem, tinha."]
+    ganhou: ["Paga e não reclama. Eu também pago o meu.", "Volta quando receber."]
+    perdeu: ["Ganhou limpo. Eu olhei.", "Leva. Mas amanhã você carrega a ponta pesada."]
+    quebrado: ["Acabou a minha noite. O resto é do aluguel."]
+    flagrou: ["Eu vivo de vigiar prensa. Achou que eu não ia ver um dado? Deixa a ficha aí."]
+
+- npc: fn_emil
+  when: {all: [{here: fornal_bar}, {not: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe]}}}]}
+  stakes: [1, 2]
+  purse: 6
+  bluff: 0.15
+  doubt: 0.80
+  clarity: 0.90
+  tell: "Emil fala mais baixo do que de costume."
+  habits: ["Emil ri antes da hora.", "Emil ajeita o banco, que range."]
+  lines:
+    abre: ["Eu não sei mentir. Por isso eu jogo pouco. Quanto?"]
+    aposta: ["Eu digo o que eu vejo.", "É isso. É isso mesmo."]
+    duvida: ["Ah, não. Aí não. Mostra!", "Isso é muito dado para pouca mesa!"]
+    ganha_dado: ["Rá! Desculpa. Rá!", "Peguei, não peguei?"]
+    perde_dado: ["Bem feito para mim.", "O Jonas diz que a minha cara é uma janela."]
+    ganhou: ["Eu ganhei? Eu pago a cerveja, então. Não, espera, você paga."]
+    perdeu: ["Toma. Você ganhou, é seu, acabou.", "Duas caixas de ferro eu carreguei por isso aí."]
+    quebrado: ["Chega, que amanhã eu como."]
+    flagrou: ["Não faz isso. Eu gosto de você, não faz isso. Agora deixa a ficha e vai."]
+
+- npc: quirino
+  when: {here: bv_cadinho}
+  stakes: [2, 5, 10]
+  purse: 25
+  bluff: 0.55
+  doubt: 0.45
+  clarity: 0.65
+  tell: "Quirino jura pela mãe."
+  habits: ["Quirino jura pela outra mãe.", "Quirino pergunta se você já comeu.", "Quirino alisa a mesa com a mão aberta."]
+  lines:
+    abre: ["Eu nunca menti na vida, e hoje é um bom dia para começar. Quanto?", "Jogo só para ajudar os outros. Quanto?"]
+    aposta: ["Preço de amigo.", "Leva, que está acabando.", "Palavra de vendedor."]
+    duvida: ["Meu amigo. Meu amigo. Não.", "Eu vendo mapa falso, eu conheço o cheiro."]
+    ganha_dado: ["Isso não estava no mapa, estava?", "Fico até triste. Passou."]
+    perde_dado: ["Um acidente. Acontece com os honestos.", "Você tem futuro no comércio."]
+    ganhou: ["Se quiser, eu lhe vendo um mapa de como saiu isso.", "Foi um prazer, e o prazer foi pago."]
+    perdeu: ["Eu devia comprar mapa de você.", "Leva. Depois eu lhe vendo alguma coisa e fica tudo em família."]
+    quebrado: ["A banca fechou. A sopa, não. Já comeu?"]
+    flagrou: ["Que feio. Que mal feito, principalmente. Deixa a moeda e estuda."]
+
+- npc: teodoro
+  when: {all: [{here: bv_cadinho}, {not: {flag: j1_noite_da_despedida}}]}
+  stakes: [2, 5]
+  purse: 15
+  bluff: 0.40
+  doubt: 0.30
+  clarity: 0.50
+  tell: "Teodoro fecha os olhos, como quem reza."
+  habits: ["Teodoro tira o chapéu e põe de novo.", "Teodoro anota alguma coisa num papel."]
+  lines:
+    abre: ["O jogo é uma forma lenta de despedida. Quanto o senhor oferece?", "Sente-se. Falemos baixo, por respeito às moedas. Quanto?"]
+    aposta: ["Com todo o pesar.", "Que descanse a sua dúvida.", "Aceite, como todos aceitam."]
+    duvida: ["Meus pêsames. Mostre.", "Isso não tem corpo, meu caro. Copos."]
+    ganha_dado: ["Era tão jovem, esse dado.", "Fica a lembrança."]
+    perde_dado: ["Foi em paz.", "Todos vamos. Ele foi primeiro."]
+    ganhou: ["Aceito flores e aceito moedas. Hoje, moedas.", "Uma cerimônia bonita. Obrigado por comparecer."]
+    perdeu: ["Enterre bem esse dinheiro.", "Devo a dois homens e agora ao senhor. O senhor, eu paguei."]
+    quebrado: ["Por hoje, luto. A mesa está de luto."]
+    flagrou: ["Profanação. Na frente de um profissional. Deixe a moeda e retire-se com dignidade."]

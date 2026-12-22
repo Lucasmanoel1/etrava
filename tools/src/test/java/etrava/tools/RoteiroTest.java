@@ -24,7 +24,7 @@ class RoteiroTest {
 
     private static final List<Condition> CONDICOES = List.of(
             new Condition.All(List.of(new Condition.Flag("a", true), new Condition.Flag("b", false))),
-            new Condition.Any(List.of(new Condition.Flag("a", true), new Condition.Chance(0.5))),
+            new Condition.Any(List.of(new Condition.Flag("a", true), new Condition.Chance(0.5), new Condition.Roll("vigor", 0.4))),
             new Condition.Not(new Condition.Flag("a", true)),
             new Condition.Flag("a", true), new Condition.Var("v", 1.0, null),
             new Condition.VarDay("pago_ate", 0),
@@ -32,7 +32,7 @@ class RoteiroTest {
             new Condition.Opinion("npc", 10, null), new Condition.Time(2, null, 19.5, 6.0),
             new Condition.NpcIn("avel", "vila"), new Condition.NpcStatus("avel", "dead"),
             new Condition.Arc("a1_nalia", List.of("impasse"), null), new Condition.Prop("arvore", "morta"),
-            new Condition.Remembers("npc", "visita", "player"), new Condition.Chance(0.25),
+            new Condition.Remembers("npc", "visita", "player"), new Condition.Chance(0.25), new Condition.Roll("vigor", 0.4),
             new Condition.Has("sopa", 2, 5), new Condition.Skill("labia", 3.0, null),
             new Condition.Reputation("pedra_mansa", null, -26), new Condition.Job("oficina"), new Condition.Selling("taverna"),
             new Condition.Here("estrada"), new Condition.Location("pedra_mansa", null),

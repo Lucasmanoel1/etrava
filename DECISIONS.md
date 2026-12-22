@@ -1677,3 +1677,12 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 ## D-225 — Som do mapa não segue para o menu
 - **Data:** 2026-12-22.
 - **Correção:** a chuva (D-221) e os sons de lugar (D-223) continuavam tocando no menu principal depois de sair do jogo. O menu agora pede silêncio aos dois, como já fazia com o ambiente.
+
+## D-226 — O dia precisa de aposta e de susto: Mentira e imprevistos do trabalho
+- **Data:** 2026-12-22. **Pedido do diretor:** "o jogo tá muito chato, deixa mais divertido, porém divertido não é igual a infantil".
+- **Diagnóstico:** trabalhar era só pular quatro horas; o jogo de dados que a taverna inteira comenta era um sorteio de 38 % contado em texto; o dinheiro sobrava (perto de 990 cobres no dia 60) e não havia onde arriscar.
+- **Decisão 1, Mentira:** jogo de blefe com três dados para cada um, dentro da conversa. Seis pessoas jogam (Lauro, Ciro, Ilka, Emil, Quirino, Teodoro), cada uma com ousadia, desconfiança e um gesto próprio quando blefa. Observação faz reconhecer o gesto mais cedo; Ofício permite virar um dado e ser pego. O dado de Lauro é mesmo viciado. Cada um tem um limite de perda por dia. Quem depena Ciro ouve dele a oferta da faca do pai.
+- **Decisão 2, imprevistos:** 28 cenas curtas no meio dos trabalhos, cada uma uma vez por partida, com risco dito em palavras ("Vigor, arriscado") e consequência em paga, opinião, grupo ou item. A última escolha é sempre a sem risco. O primeiro serviço da partida sempre tem um; depois, 60 %.
+- **Tom:** nada de pontos, conquista, contagem ou festa na tela. O que se ganha é dinheiro, opinião e vergonha.
+- **Sem mudança no save:** só marcas e variáveis. Não se salva no meio da partida nem do serviço.
+- **Descartado:** minijogo de martelo no ritmo (repetitivo e com cara de jogo de celular); mostrar a porcentagem exata; carta e xadrez (regras longas).

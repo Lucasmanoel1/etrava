@@ -1,0 +1,30 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_bigorna
+start: [{goto: cena}]
+nodes:
+  cena:
+    speaker: ferreiro
+    text: "Três fregueses parados aí na porta, sem comprar nada. Quer fazer uma coisa inútil? Quem segurar a marreta pelo cabo, braço esticado, mais tempo que eu, leva cinco moedas. Quem perder paga três."
+    choices:
+      - {text: "\"Põe as cinco na bigorna.\"", when: {has: {money: 3}}, goto: forca}
+      - {text: "\"Eu seguro. Mas quem conta sou eu.\"", when: {has: {money: 3}}, goto: conta}
+      - {text: "\"Eu vim bater prego.\"", goto: nao}
+  forca:
+    branch: [{when: {roll: {skill: vigor, base: 0.25}}, goto: ganhou}, {goto: perdeu}]
+  ganhou:
+    text: "Aos cem, o braço de Doran desce um dedo. O seu desce dois, mas depois. Os três da porta batem palmas e continuam sem comprar nada."
+    effects: [{give: {money: 5}}, {opinion: {npc: ferreiro, add: 5}}]
+  perdeu:
+    text: "Doran boceja aos oitenta. É um bocejo falso, e muito bem feito. A sua marreta já está no chão, perto demais do pé."
+    effects: [{take: {money: 3}}, {opinion: {npc: ferreiro, add: 2}}]
+  conta:
+    branch: [{when: {roll: {skill: labia, base: 0.35}}, goto: enrolou}, {goto: percebeu}]
+  enrolou:
+    text: "Você conta devagar, conta uma história no meio, perde o número e volta dez. Doran larga a marreta de tanto rir. Paga."
+    effects: [{give: {money: 5}}, {opinion: {npc: ferreiro, add: 3}}]
+  percebeu:
+    text: "\"Depois de quarenta e nove vem cinquenta\", diz Doran, com o braço reto feito viga. \"Eu ensinei Avel a contar.\""
+    effects: [{take: {money: 3}}]
+  nao:
+    speaker: ferreiro
+    text: "Prego, então. Prego não aplaude."

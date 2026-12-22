@@ -1,0 +1,28 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_pechincha
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "O freguês vira a tranca pronta de um lado para o outro, como quem procura um defeito que combine com o bolso. \"Metade\", ele diz. Avel larga o martelo, e não de um jeito bom."
+    choices:
+      - {text: "\"Metade compra a metade de cima.\"", goto: labia}
+      - {text: "(trancar a tranca no cinto dele e guardar a chave)", goto: tranca}
+      - {text: "(deixar com Avel)", goto: avel}
+  labia:
+    branch: [{when: {roll: {skill: labia, base: 0.45}}, goto: pagou}, {goto: saiu}]
+  pagou:
+    text: "O homem abre a boca, fecha, e ri contra a vontade. Paga inteiro, e ainda leva pregos."
+    effects: [{setVar: {name: trabalho.paga, value: 1.5}}, {opinion: {npc: avel, add: 2}}]
+  saiu:
+    text: "Ele larga a tranca na bancada e sai sem ela. Avel olha a tranca, que agora não é de ninguém."
+    effects: [{setVar: {name: trabalho.paga, value: 0.6}}]
+  tranca:
+    branch: [{when: {roll: {skill: oficio, base: 0.35}}, goto: preso}, {goto: beliscou}]
+  preso:
+    text: "O clique é limpo. O homem puxa, torce, xinga, e quanto mais puxa, melhor a propaganda. Paga o preço todo para sair dali com as calças no lugar. Avel vai para os fundos rir onde ninguém veja."
+    effects: [{setVar: {name: trabalho.paga, value: 1.8}}, {opinion: {npc: avel, add: 5}}]
+  beliscou:
+    text: "Pega a pele junto. O homem grita, Avel pede desculpa, e a tranca sai de graça."
+    effects: [{setVar: {name: trabalho.paga, value: 0.2}}, {opinion: {npc: avel, add: -2}}]
+  avel:
+    text: "Avel não discute. Põe a tranca de volta na prateleira e espera. O homem paga três quartos, e os dois saem achando que perderam."

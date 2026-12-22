@@ -1,0 +1,37 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_manga
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "O eixo gira solto e pega a manga de Avel. Puxa o pano, depois o braço. Ele não grita. Só diz o seu nome."
+    choices:
+      - {text: "(agarrar Avel e puxar)", goto: puxar}
+      - {text: "(travar a roda com a barra de ferro)", goto: travar}
+      - {text: "(soltar o fole e gritar)", goto: gritar}
+  puxar:
+    branch: [{when: {roll: {skill: vigor, base: 0.5}}, goto: puxou}, {goto: puxou_mal}]
+  puxou:
+    text: "O pano rasga antes do osso. Avel cai sentado, olha o braço, conta os dedos e chega a cinco. Fica um tempo sem falar, e é um silêncio diferente dos outros."
+    effects: [{opinion: {npc: avel, add: 6}}]
+  puxou_mal:
+    text: "Vocês dois caem, e o eixo cai junto. O braço está inteiro. O eixo, não: o dia todo vai embora consertando o conserto."
+    effects: [{opinion: {npc: avel, add: 3}}, {setVar: {name: trabalho.paga, value: 0.5}}]
+  travar:
+    branch: [{when: {roll: {skill: oficio, base: 0.4}}, goto: travou}, {goto: travou_mal}]
+  travou:
+    text: "A barra entra no raio certo, e a roda para com um tranco. Avel solta a manga sem pressa."
+    effects: [{opinion: {npc: avel, add: 4}}, {setVar: {name: trabalho.paga, value: 1.5}}]
+    goto: elogio
+  elogio:
+    speaker: avel
+    text: "Quem lhe ensinou esse raio fui eu. Hoje eu cobro menos por isso."
+  travou_mal:
+    text: "A barra escapa e quebra dois dentes da roda. O tranco basta para Avel se soltar, com o pulso roxo."
+    effects: [{setVar: {name: trabalho.paga, value: 0.4}}]
+    goto: bronca
+  bronca:
+    speaker: avel
+    text: "Dente de roda se faz. O outro, não. Pega a lima."
+  gritar:
+    text: "O fole morre, a roda perde força, e Avel se solta sozinho. Ele amarra o braço com um trapo e não olha para você."
+    effects: [{opinion: {npc: avel, add: -2}}]

@@ -215,6 +215,8 @@ public final class Simulation {
     public void save(Path file, String savedAt, long playedSeconds) throws SaveGame.SaveException {
         if (world.dialogue != null)
             throw new SaveGame.SaveException("Não dá para salvar no meio de uma conversa.");
+        if (world.trabalhoParado != null)
+            throw new SaveGame.SaveException("Não dá para salvar no meio do serviço.");
         if (world.trade != null)
             throw new SaveGame.SaveException("Não dá para salvar com o comércio aberto.");
         if (world.dead)
@@ -350,6 +352,15 @@ public final class Simulation {
     /** Depuração (F4-07): falta ao(s) turno(s) de hoje, como o passo de dia faria. Devolve quantos turnos faltaram. */
     public int faltarAoTurnoHoje() {
         return new etrava.sim.economy.Turno(content, world, story).faltarHoje(buffered);
+    }
+
+    /** Depuração (D-226): abre um imprevisto agora, como se o serviço {@code job} tivesse parado nele. */
+    public boolean abrirImprevisto(String id, String job, List<SimEvent> events) {
+        etrava.sim.content.JobDef def = content.jobs().get(job);
+        if (def == null || !story.abrirImprevisto(id, def, events)) return false;
+        if (world.trabalhoParado == null)
+            world.trabalhoParado = new World.TrabalhoParado(job, world.clock.tick(), Math.round(def.hours() * world.clock.ticksPerHour() / 2), false);
+        return true;
     }
 
     /** O epílogo como sairia agora, sem encerrar o capítulo (depuração). */

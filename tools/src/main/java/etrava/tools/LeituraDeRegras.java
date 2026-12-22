@@ -164,6 +164,7 @@ public final class LeituraDeRegras {
             case Condition.Remembers x -> quem(x.npc(), db) + " guarda na memória \"" + x.type() + "\""
                     + (x.subject() != null ? " (sobre " + alvo(x.subject(), db) + ")" : "");
             case Condition.Chance x -> "com " + num(x.probability() * 100) + "% de chance";
+            case Condition.Roll x -> "passando num teste de \"" + x.skill() + "\" (base " + num(x.base() * 100) + "%)";
             case Condition.Has x -> {
                 List<String> p = new ArrayList<>();
                 if (x.item() != null) p.add(itens(x.item(), x.qty(), 0, db));

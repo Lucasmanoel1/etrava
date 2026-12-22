@@ -1,0 +1,26 @@
+# Imprevisto do trabalho (D-226; ver incidents.yaml).
+id: inc_trinca
+start: [{goto: cena}]
+nodes:
+  cena:
+    text: "A peça sai do fogo com uma trinca fina, do tamanho de um fio de cabelo. Quem não procurar não acha. É a relha de um arado, e o dono vem buscar hoje."
+    choices:
+      - {text: "(voltar a peça ao fogo e tentar fechar a trinca)", goto: fechar}
+      - {text: "(esconder a trinca com a lima e óleo)", goto: esconder}
+      - {text: "(mostrar a trinca)", goto: mostrar}
+  fechar:
+    branch: [{when: {roll: {skill: oficio, base: 0.35}}, goto: fechou}, {goto: partiu}]
+  fechou:
+    text: "O ferro clareia, amolece e se junta. A trinca some por dentro, que é onde ela morava. Ninguém vai saber, e desta vez isso é uma coisa boa."
+    effects: [{setVar: {name: trabalho.paga, value: 1.6}}, {opinion: {npc: npc, add: 3}}]
+  partiu:
+    text: "Na terceira pancada a relha vira duas. O barulho é pequeno para o tamanho do prejuízo."
+    effects: [{setVar: {name: trabalho.paga, value: 0.4}}]
+  esconder:
+    text: "Fica bonita. O dono passa o polegar no fio, satisfeito, e paga. Em algum dia de chuva, com o boi puxando, ela vai abrir."
+    effects:
+      - {setVar: {name: trabalho.paga, value: 1.3}}
+      - {schedule: {hours: 96, effects: [{opinion: {npc: bento, add: -10}}, {opinion: {npc: npc, add: -6}}, {chronicle: {type: oficio, ref: trinca, text: "Uma relha remendada abriu no campo de Bento; o boi se cortou"}}]}}
+  mostrar:
+    text: "Mais uma hora no fogo e outro pedaço de ferro. Ninguém lhe dá parabéns, porque era o certo. O dono espera sentado na porta, comendo uma maçã."
+    effects: [{opinion: {npc: npc, add: 2}}]

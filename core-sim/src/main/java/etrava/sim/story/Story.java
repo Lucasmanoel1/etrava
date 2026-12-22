@@ -182,6 +182,11 @@ public final class Story {
                 yield found;
             }
             case Condition.Chance ch -> world.fluxos.de("dialogo").chance(ch.probability());
+            case Condition.Roll r -> {
+                boolean passou = world.fluxos.de("teste").chance(r.chance(economy.skill(r.skill())));
+                economy.train(r.skill(), passou ? SKILL_CHOICE_GAIN * 0.5 : SKILL_CHOICE_GAIN); // errar ensina mais
+                yield passou;
+            }
             case Condition.Has h -> (h.item() == null || economy.count(h.item()) >= h.qty())
                     && (h.money() == null || world.dinheiro() >= h.money());
             case Condition.Skill sk -> {
@@ -433,7 +438,7 @@ public final class Story {
 
     // ---------------------------------------------------------------- opinião, memória, atos
 
-    private void addOpinion(String npcId, int delta) {
+    public void addOpinion(String npcId, int delta) {
         world.opinions.put(npcId, Math.max(-100, Math.min(100, world.opinion(npcId) + delta)));
     }
 
@@ -628,7 +633,7 @@ public final class Story {
             applyAll(node.stage(), session.npcId, "npc:" + speaker, events);
         }
         NpcDef speakerDef = speaker == null ? null : content.npcs().get(speaker);
-        session.speakerName = speakerDef != null ? speakerDef.displayName() : session.npcName;
+        session.speakerName = speakerDef != null && !(session.narrada && node.speaker() == null) ? speakerDef.displayName() : session.npcName;
         session.speakerId = speaker;
         atualizarFalante(session);
         session.text = text;
@@ -660,8 +665,12 @@ public final class Story {
             DialogueDef.Choice c = node.choices().get(i);
             if (session.resposta != null && c.despedida()) continue;
             if (!test(c.when(), session.npcId) || !vendeAgora(c)) continue;
-            session.choices.add(new DialogueView.Choice(c.redacao(vez), c.tag()));
+            session.choices.add(new DialogueView.Choice(c.redacao(vez), rotulo(c, session)));
             session.choiceIndex.add(i);
+        }
+        if (!session.choices.isEmpty() && mesaCom(session, node) != null) { // antes da despedida
+            session.choices.add(session.choices.size() - 1, new DialogueView.Choice(content.text("jogo.convite", "Joga uma de Mentira?"), null));
+            session.choiceIndex.add(session.choiceIndex.size() - 1, DialogueSession.CONVITE);
         }
         if (session.resposta != null && node.next() == null) {
             session.choices.add(new DialogueView.Choice(session.resposta.reply(), null));
@@ -830,6 +839,17 @@ public final class Story {
         DialogueDef.Node node = s == null ? null : currentNode();
         if (node == null || index < 0 || index >= s.choiceIndex.size()) return;
         s.abrindo = false;
+        if (s.jogo != null) { // D-226: a mesa manda na conversa até alguém levantar
+            if (s.jogo.escolher(index, events)) close(events);
+            return;
+        }
+        if (s.choiceIndex.get(index) == DialogueSession.CONVITE) {
+            s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
+            s.resposta = null;
+            s.jogo = new etrava.sim.jogo.Mesa(world, content, economy, this, s, content.games().get(s.npcId));
+            s.jogo.abrir(events);
+            return;
+        }
         if (s.choiceIndex.get(index) == DialogueSession.RESPOSTA) {
             responder(s, node, events);
             return;
@@ -840,6 +860,49 @@ public final class Story {
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)
         if (choice.target() == null) close(events);
         else enter(s, content.dialogues().get(s.dialogueId), choice.target(), events);
+    }
+
+    /** "Vigor, arriscado": a habilidade testada e o tamanho do risco, em palavras. */
+    public String risco(Condition.Roll r) {
+        double p = r.chance(economy.skill(r.skill()));
+        String grau = p < 0.35 ? "dificil" : p < 0.55 ? "arriscado" : p < 0.75 ? "provavel" : "quase_certo";
+        var hab = content.skills().skill(r.skill());
+        return (hab == null ? r.skill() : hab.name()) + ", " + content.text("risco." + grau, grau.replace('_', ' '));
+    }
+
+    /** O rótulo de uma escolha: o do arquivo ou, se ela leva a um teste, o risco dele (D-226). */
+    private String rotulo(DialogueDef.Choice c, DialogueSession s) {
+        if (c.tag() != null || c.target() == null) return c.tag();
+        DialogueDef.Node destino = content.dialogues().get(s.dialogueId).nodes().get(c.target());
+        return destino != null && !destino.branch().isEmpty() && destino.branch().get(0).when() instanceof Condition.Roll r ? risco(r) : null;
+    }
+
+    /** Quem joga Mentira, disposto a jogar agora, ou null. */
+    private etrava.sim.content.GameDef mesaCom(DialogueSession s, DialogueDef.Node node) {
+        etrava.sim.content.GameDef g = s.cena || s.narrada || s.npcId == null ? null : content.games().get(s.npcId);
+        if (g == null || !test(g.condition(), s.npcId)) return null;
+        DialogueDef d = content.dialogues().get(s.dialogueId);
+        return d.start().stream().anyMatch(x -> x.target().equals(node.id())) ? g : null;
+    }
+
+    /**
+     * Um imprevisto no meio do trabalho (D-226): o diálogo {@code id}, contado pelo narrador, com quem deu o serviço
+     * por perto. Devolve false se não há o que abrir.
+     */
+    public boolean abrirImprevisto(String id, etrava.sim.content.JobDef job, List<SimEvent> events) {
+        DialogueDef dialogue = content.dialogues().get(id);
+        NpcDef def = content.npcs().get(job.giver());
+        if (dialogue == null || def == null || world.dialogue != null) return false;
+        for (DialogueDef.Start st : dialogue.start()) {
+            if (!test(st.when(), def.id())) continue;
+            DialogueSession session = new DialogueSession(id, def.id(), job.displayName(), def.portraitId());
+            session.narrada = true;
+            world.dialogue = session;
+            events.add(new SimEvent.DialogueOpened(def.id()));
+            enter(session, dialogue, st.target(), events);
+            return world.dialogue != null;
+        }
+        return false;
     }
 
     /** Treina cada habilidade exigida pela condição de uma escolha. */
@@ -864,6 +927,11 @@ public final class Story {
     public void leave(List<SimEvent> events) {
         DialogueSession s = world.dialogue;
         if (s == null) return;
+        if (s.jogo != null) {
+            s.jogo.abandonar(events);
+            close(events);
+            return;
+        }
         DialogueDef.Node node = currentNode();
         if (node != null) applyAll(node.onLeave(), s.npcId, "npc:" + s.npcId, events);
         if (s.cena && node != null && node.next() != null) { // a cena não espera por ele: o resto roda sem tela
@@ -879,7 +947,7 @@ public final class Story {
     public void askAbout(String factId, List<SimEvent> events) {
         DialogueSession s = world.dialogue;
         FactDef fact = content.facts().get(factId);
-        if (s == null || fact == null || !world.knows(factId)) return;
+        if (s == null || fact == null || s.jogo != null || s.narrada || !world.knows(factId)) return;
         String mine = world.playerKnowledge.stream().filter(k -> k.fact().equals(factId)).findFirst()
                 .map(KnowledgeEntry::version).orElse(fact.defaultVersion());
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"),

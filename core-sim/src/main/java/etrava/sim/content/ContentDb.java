@@ -85,6 +85,8 @@ public final class ContentDb {
     private final Map<String, JobDef> jobs = new LinkedHashMap<>();
     private final Map<String, RecipeDef> recipes = new LinkedHashMap<>();
     private final Map<String, PracticeDef> practices = new LinkedHashMap<>();
+    private final Map<String, GameDef> games = new LinkedHashMap<>();
+    private final Map<String, IncidentDef> incidents = new LinkedHashMap<>();
     private final Map<String, AfflictionDef> afflictions = new LinkedHashMap<>();
     private final Map<String, ContainerDef> containers = new LinkedHashMap<>();
     private final Map<String, EnemyDef> enemies = new LinkedHashMap<>();
@@ -305,6 +307,8 @@ public final class ContentDb {
         list(contentDir, "shifts", new TypeReference<List<ShiftDef>>() {}, ShiftDef::id, shifts, "turno");
         list(contentDir, "recipes", new TypeReference<List<RecipeDef>>() {}, RecipeDef::id, recipes, "receita");
         list(contentDir, "practices", new TypeReference<List<PracticeDef>>() {}, PracticeDef::id, practices, "prática");
+        list(contentDir, "games", new TypeReference<List<GameDef>>() {}, GameDef::npc, games, "jogador de dados");
+        list(contentDir, "incidents", new TypeReference<List<IncidentDef>>() {}, IncidentDef::id, incidents, "imprevisto");
         list(contentDir, "afflictions", new TypeReference<List<AfflictionDef>>() {}, AfflictionDef::id, afflictions,
                 "aflição");
         list(contentDir, "containers", new TypeReference<List<ContainerDef>>() {}, ContainerDef::id, containers,
@@ -457,6 +461,12 @@ public final class ContentDb {
 
     /** Práticas do sobrenatural (content/practices.yaml, S1-01). */
     public Map<String, PracticeDef> practices() { return practices; }
+
+    /** Quem joga Mentira, por NPC (content/games.yaml, D-226). */
+    public Map<String, GameDef> games() { return games; }
+
+    /** Imprevistos do trabalho (content/incidents.yaml, D-226). */
+    public Map<String, IncidentDef> incidents() { return incidents; }
 
     /** Aflições (content/afflictions.yaml, S1-01). */
     public Map<String, AfflictionDef> afflictions() { return afflictions; }
