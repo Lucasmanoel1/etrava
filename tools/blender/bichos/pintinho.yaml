@@ -1,0 +1,21 @@
+# Pintinho (D-215): pequeno demais para detalhe; é uma bola amarela que corre.
+tipo: bicho
+especie: ave
+id: pintinho
+manifesto: {id: bicho.pintinho, papel: camada}
+pixelorama: true
+quadro: [48, 40]
+ancora: [24, 28]
+direcoes: 8
+tamanho: 0.62
+cauda: nada
+gordo: 1.1
+cabeca: 1.35
+pescoco: 0.09
+rampas: {pena: palha, gola: palha}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 3}
+  - {nome: ciscar, quadros: 8, fps: 7}
+  - {nome: andar, quadros: 8, fps: 9, passada: 0.36}
+  - {nome: correr, quadros: 8, fps: 14, passada: 0.58}
+  - {nome: deitado, quadros: 4, fps: 2}

@@ -144,6 +144,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.assets = assets;
         atores.vestimenta = etrava.client.render.Vestimenta.carregar(options.assetsDir());
         atores.animacoesCfg = etrava.client.render.Animacoes.carregar(options.assetsDir());
+        atores.fauna = etrava.client.app.Fauna.carregar(options.assetsDir());
         String conjuntoInicial = conjuntoDaArea(options.area());   // F3-01: comum + a arte da região de onde se começa
         assets.preloadSprites(conjuntoInicial != null ? conjuntoInicial : "ferrugem");
         settings = Settings.load();

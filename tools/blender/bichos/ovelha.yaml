@@ -1,0 +1,19 @@
+# Ovelha (D-215): lã crua, cara e pernas escuras.
+tipo: bicho
+especie: ovelha
+id: ovelha
+manifesto: {id: bicho.ovelha, papel: camada}
+pixelorama: true
+quadro: [112, 96]
+ancora: [56, 68]
+direcoes: 8
+tamanho: 0.92
+pernas: 0.8
+volume: 1.1
+rampas: {pelo: tecido_marrom, claro: tecido_marrom, dorso: linho, la: linho}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 4}
+  - {nome: pastar, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 9, passada: 1.1}
+  - {nome: correr, quadros: 8, fps: 13, passada: 2.1}
+  - {nome: deitado, quadros: 4, fps: 2}

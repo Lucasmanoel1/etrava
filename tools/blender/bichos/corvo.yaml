@@ -1,0 +1,19 @@
+# Corvo (D-215): preto, bico forte; cemitério, campos e telhados de escória.
+tipo: bicho
+especie: ave
+id: corvo
+manifesto: {id: bicho.corvo, papel: camada}
+pixelorama: true
+quadro: [88, 72]
+ancora: [44, 52]
+direcoes: 8
+tamanho: 1.2
+cauda: reta
+pescoco: 0.11
+bico: 1.3
+rampas: {pena: ferro, gola: ferro, asa: quase_preto, rabo: quase_preto, bico: quase_preto, perna: quase_preto}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 3}
+  - {nome: ciscar, quadros: 8, fps: 7}
+  - {nome: andar, quadros: 8, fps: 9, passada: 0.4}
+  - {nome: voar, quadros: 6, fps: 14}

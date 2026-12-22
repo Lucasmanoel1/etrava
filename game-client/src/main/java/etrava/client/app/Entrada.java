@@ -104,6 +104,7 @@ public final class Entrada extends InputAdapter {
         double light = ctx.sim.combat().lightRadius();
         for (ActorDraw d : atores.draws) {
             if (d == atores.draws.get(0)) continue; // o próprio jogador
+            if (Fauna.ehBicho(d.id)) continue; // D-215: bicho não conversa
             if (Atores.ehFigurante(d.id)) { // figurante: só fala genérica; o da frente
                 float gx = IsoProjection.sx(d.x, d.y), gy = IsoProjection.sy(d.x, d.y, 0);
                 if (px[0] >= gx - 24 && px[0] <= gx + 24 && px[1] >= gy - 8 && px[1] <= gy + 100

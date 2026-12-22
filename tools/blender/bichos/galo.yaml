@@ -1,0 +1,20 @@
+# O galo do terreiro (D-215): maior, foice escura na cauda, crista alta.
+tipo: bicho
+especie: ave
+id: galo
+manifesto: {id: bicho.galo, papel: camada}
+pixelorama: true
+quadro: [80, 72]
+ancora: [40, 52]
+direcoes: 8
+tamanho: 1.35
+crista: 1.35
+pescoco: 0.19
+cauda: galo
+rampas: {pena: ferrugem, gola: palha, asa: tecido_vermelho, rabo: folha_conifera}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 3}
+  - {nome: ciscar, quadros: 8, fps: 7}
+  - {nome: andar, quadros: 8, fps: 9, passada: 0.44}
+  - {nome: correr, quadros: 8, fps: 14, passada: 0.7}
+  - {nome: deitado, quadros: 4, fps: 2}

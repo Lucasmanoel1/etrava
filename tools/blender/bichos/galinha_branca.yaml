@@ -1,0 +1,18 @@
+# Galinha branca (D-215).
+tipo: bicho
+especie: ave
+id: galinha_branca
+manifesto: {id: bicho.galinha_branca, papel: camada}
+pixelorama: true
+quadro: [64, 56]
+ancora: [32, 40]
+direcoes: 8
+tamanho: 1.12
+crista: 0.8
+rampas: {pena: linho, gola: linho, rabo: la_crua}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 3}
+  - {nome: ciscar, quadros: 8, fps: 7}
+  - {nome: andar, quadros: 8, fps: 9, passada: 0.42}
+  - {nome: correr, quadros: 8, fps: 14, passada: 0.67}
+  - {nome: deitado, quadros: 4, fps: 2}

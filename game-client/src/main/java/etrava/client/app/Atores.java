@@ -82,6 +82,33 @@ public final class Atores {
         }
     }
 
+    /** D-215: bichos (assets/config/fauna.yaml). */
+    public Fauna fauna;
+    private double relogioBichos;
+    private final java.util.Map<String, String> estagios = new java.util.HashMap<>();
+
+    /** Os bichos andam pelo relógio do jogo: param na pausa, e um salto de horas conta como um décimo de segundo. */
+    private void bichos(WorldView v, float alpha, ActorDraw jogador) {
+        if (fauna == null || ctx.scene == null || !ctx.scene.ambienteLigado) return;
+        double agora = (v.clock().tick() + alpha) * Simulation.DT, dt = Math.max(0, Math.min(0.1, agora - relogioBichos));
+        relogioBichos = agora;
+        estagios.clear();
+        v.arcs().forEach((id, a) -> estagios.put(id, a.stage()));
+        var nav = ctx.sim.nav();
+        var pontos = ctx.sim.area().spots();
+        fauna.atualizar(v.areaId(), dt, v.clock().minuteOfDay() / 60.0, jogador.x, jogador.y, estagios, nome -> {
+            var p = nome == null ? null : pontos.get(nome);
+            return p == null ? null : new double[] {p.x(), p.y()};
+        }, (x, y) -> !nav.isBlockedAt(x, y));
+        float[] b = ctx.camera.visibleBounds();
+        for (var bicho : fauna.bichos()) {
+            ActorDraw d = bicho.d;
+            if (d.oculto) continue;
+            float sx = etrava.client.render.IsoProjection.sx(d.x, d.y), sy = etrava.client.render.IsoProjection.sy(d.x, d.y, d.altura);
+            if (sx > b[0] - 120 && sx < b[2] + 120 && sy > b[1] - 120 && sy < b[3] + 120) draws.add(d);   // só o que se vê
+        }
+    }
+
     private void store(ActorView a) {
         double[] slot = ctx.previous.computeIfAbsent(a.id(), id -> new double[2]);
         slot[0] = a.x();
@@ -140,6 +167,7 @@ public final class Atores {
         }
         draws.addAll(apres.figuras);
         figurantes(v, alpha);
+        bichos(v, alpha, jogador);
         // os apres.corpos no chão vão no fim da lista, ordenados com o resto pela profundidade
         float dt = Gdx.graphics.getDeltaTime();
         apres.corpos.removeIf(c -> (float) c[1] > (float) c[2]);

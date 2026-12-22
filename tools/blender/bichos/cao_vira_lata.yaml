@@ -1,0 +1,20 @@
+# O cachorro manco do pomar, que Celi adota (h1_frutas); cor de palha suja (D-215).
+tipo: bicho
+especie: cao
+id: cao_vira_lata
+manifesto: {id: bicho.cao_vira_lata, papel: camada}
+pixelorama: true
+quadro: [96, 80]
+ancora: [48, 58]
+direcoes: 8
+tamanho: 0.74
+pernas: 0.85
+volume: 1.0
+orelha_rasgada: d
+rampas: {pelo: colmo, claro: palha, dorso: terra}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 4}
+  - {nome: sentado, quadros: 8, fps: 4}
+  - {nome: andar, quadros: 8, fps: 9, passada: 1.1}
+  - {nome: correr, quadros: 8, fps: 13, passada: 2.1}
+  - {nome: deitado, quadros: 4, fps: 2}

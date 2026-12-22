@@ -1,0 +1,19 @@
+# Pombo de praça (D-215): cinza de ardósia, cauda reta; voa quando alguém chega.
+tipo: bicho
+especie: ave
+id: pombo
+manifesto: {id: bicho.pombo, papel: camada}
+pixelorama: true
+quadro: [80, 64]
+ancora: [40, 46]
+direcoes: 8
+tamanho: 0.95
+cauda: reta
+pescoco: 0.12
+bico: 0.7
+rampas: {pena: ardosia, gola: tecido_azul, asa: pedra_clara, rabo: ardosia, perna: tijolo}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 3}
+  - {nome: ciscar, quadros: 8, fps: 7}
+  - {nome: andar, quadros: 8, fps: 9, passada: 0.36}
+  - {nome: voar, quadros: 6, fps: 14}

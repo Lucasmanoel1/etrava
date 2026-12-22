@@ -1,0 +1,26 @@
+# fig_brasa_3 (D-215): figurante de Brasa-Velha. Couro, ferrugem e lã; nada do paletó escuro de Fornal.
+tipo: personagem
+id: fig_brasa_3
+manifesto: {id: personagem.fig_brasa_3, papel: comum}
+ficha:
+  idade: 52
+  oficio: carroceiro de passagem
+  traco: chapéu de aba + colete + barba grisalha
+  postura: passo de quem conhece a rua
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.70, corpo: medio, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa}
+  - {peca: colete, rampa: tecido_marrom}
+  - {peca: calca, rampa: tecido_oliva}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: curto}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: bigode}
+  - {peca: chapeu_aba, rampa: palha}
+  - {peca: cinto, rampa: couro}

@@ -4,6 +4,16 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 
 | ID | Tipo | Arquivo(s) | Origem | Licença | Situação |
 |---|---|---|---|---|---|
+| `bicho.cao_vira_lata` | spritesheet | arte/bichos/cao_vira_lata.png<br>arte/bichos/cao_vira_lata.json | Blender (tools/blender/bichos/cao_vira_lata.yaml) + pixelizador | proprio | ok |
+| `bicho.corvo` | spritesheet | arte/bichos/corvo.png<br>arte/bichos/corvo.json | Blender (tools/blender/bichos/corvo.yaml) + pixelizador | proprio | ok |
+| `bicho.galinha` | spritesheet | arte/bichos/galinha.png<br>arte/bichos/galinha.json | Blender (tools/blender/bichos/galinha.yaml) + pixelizador | proprio | ok |
+| `bicho.galinha_branca` | spritesheet | arte/bichos/galinha_branca.png<br>arte/bichos/galinha_branca.json | Blender (tools/blender/bichos/galinha_branca.yaml) + pixelizador | proprio | ok |
+| `bicho.galo` | spritesheet | arte/bichos/galo.png<br>arte/bichos/galo.json | Blender (tools/blender/bichos/galo.yaml) + pixelizador | proprio | ok |
+| `bicho.gato_cinza` | spritesheet | arte/bichos/gato_cinza.png<br>arte/bichos/gato_cinza.json | Blender (tools/blender/bichos/gato_cinza.yaml) + pixelizador | proprio | ok |
+| `bicho.gato_ruivo` | spritesheet | arte/bichos/gato_ruivo.png<br>arte/bichos/gato_ruivo.json | Blender (tools/blender/bichos/gato_ruivo.yaml) + pixelizador | proprio | ok |
+| `bicho.ovelha` | spritesheet | arte/bichos/ovelha.png<br>arte/bichos/ovelha.json | Blender (tools/blender/bichos/ovelha.yaml) + pixelizador | proprio | ok |
+| `bicho.pintinho` | spritesheet | arte/bichos/pintinho.png<br>arte/bichos/pintinho.json | Blender (tools/blender/bichos/pintinho.yaml) + pixelizador | proprio | ok |
+| `bicho.pombo` | spritesheet | arte/bichos/pombo.png<br>arte/bichos/pombo.json | Blender (tools/blender/bichos/pombo.yaml) + pixelizador | proprio | ok |
 | `deco.amora` | sprite | arte/natureza/amora_a.png<br>arte/natureza/amora_b.png<br>arte/natureza/amora_a.json | Blender (tools/blender/natureza/arbustos.yaml) + pixelizador | proprio | ok |
 | `deco.arbusto` | sprite | arte/natureza/sabugueiro_a.png<br>arte/natureza/arbusto_b.png<br>arte/natureza/zimbro_a.png<br>arte/natureza/zimbro_b.png<br>arte/natureza/sabugueiro_a.json | Blender (tools/blender/natureza/arbustos.yaml) + pixelizador | proprio | ok |
 | `deco.capim` | sprite | arte/decoracao/capim_1.png<br>arte/decoracao/capim_2.png<br>arte/decoracao/capim_1.json | Blender (tools/blender/decoracao/miudos.yaml) + pixelizador | proprio | ok |
@@ -131,6 +141,11 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.estranho` | spritesheet | arte/personagens/estranho.png<br>arte/personagens/estranho.json | Blender (tools/blender/personagens/estranho.yaml) + pixelizador | proprio | ok |
 | `personagem.estudioso` | spritesheet | arte/personagens/estudioso.png<br>arte/personagens/estudioso.json | Blender (tools/blender/personagens/estudioso.yaml) + pixelizador | proprio | ok |
 | `personagem.ferreiro` | spritesheet | arte/personagens/ferreiro.png<br>arte/personagens/ferreiro.json | Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_brasa_1` | spritesheet | arte/personagens/fig_brasa_1.png<br>arte/personagens/fig_brasa_1.json | Blender (tools/blender/personagens/fig_brasa_1.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_brasa_2` | spritesheet | arte/personagens/fig_brasa_2.png<br>arte/personagens/fig_brasa_2.json | Blender (tools/blender/personagens/fig_brasa_2.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_brasa_3` | spritesheet | arte/personagens/fig_brasa_3.png<br>arte/personagens/fig_brasa_3.json | Blender (tools/blender/personagens/fig_brasa_3.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_brasa_4` | spritesheet | arte/personagens/fig_brasa_4.png<br>arte/personagens/fig_brasa_4.json | Blender (tools/blender/personagens/fig_brasa_4.yaml) + pixelizador | proprio | ok |
+| `personagem.fig_brasa_5` | spritesheet | arte/personagens/fig_brasa_5.png<br>arte/personagens/fig_brasa_5.json | Blender (tools/blender/personagens/fig_brasa_5.yaml) + pixelizador | proprio | ok |
 | `personagem.fig_fornal_1` | spritesheet | arte/personagens/fig_fornal_1.png<br>arte/personagens/fig_fornal_1.json | Blender (tools/blender/personagens/fig_fornal_1.yaml) + pixelizador | proprio | ok |
 | `personagem.fig_fornal_2` | spritesheet | arte/personagens/fig_fornal_2.png<br>arte/personagens/fig_fornal_2.json | Blender (tools/blender/personagens/fig_fornal_2.yaml) + pixelizador | proprio | ok |
 | `personagem.fig_fornal_3` | spritesheet | arte/personagens/fig_fornal_3.png<br>arte/personagens/fig_fornal_3.json | Blender (tools/blender/personagens/fig_fornal_3.yaml) + pixelizador | proprio | ok |

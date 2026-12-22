@@ -1,0 +1,24 @@
+# fig_brasa_1 (D-215): figurante de Brasa-Velha. Couro, ferrugem e lã; nada do paletó escuro de Fornal.
+tipo: personagem
+id: fig_brasa_1
+manifesto: {id: personagem.fig_brasa_1, papel: comum}
+ficha:
+  idade: 34
+  oficio: forneiro
+  traco: avental de couro + camisa ferrugem de manga arregaçada + faixa na testa
+  postura: passo de quem conhece a rua
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.74, corpo: largo, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: ferrugem, manga: arregacada}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: faixa_testa, rampa: la_crua}
+  - {peca: avental, rampa: couro, comprimento: longo}

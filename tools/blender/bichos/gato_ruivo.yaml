@@ -1,0 +1,19 @@
+# Gato ruivo da taverna (D-215).
+tipo: bicho
+especie: gato
+id: gato_ruivo
+manifesto: {id: bicho.gato_ruivo, papel: camada}
+pixelorama: true
+quadro: [80, 72]
+ancora: [40, 50]
+direcoes: 8
+tamanho: 0.64
+pernas: 0.85
+volume: 1.3
+rampas: {pelo: ferrugem, claro: linho, dorso: cabelo_ruivo}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 4}
+  - {nome: sentado, quadros: 8, fps: 4}
+  - {nome: andar, quadros: 8, fps: 9, passada: 1.1}
+  - {nome: correr, quadros: 8, fps: 13, passada: 2.1}
+  - {nome: deitado, quadros: 4, fps: 2}

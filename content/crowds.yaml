@@ -355,3 +355,69 @@
     - {ponto: torno_4, quantos: 1, jeito: roda, faz: trabalhar}
     - {ponto: bancada, quantos: 1, jeito: roda, faz: trabalhar}
 
+# ---------------------------------------------------------------- Brasa-Velha (D-215): vila de forno, menos gente que Fornal
+
+- area: brasa_velha   # troca de turno do forno
+  de: 5
+  ate: 8
+  quantos: 9
+  aparencias: [personagem.fig_brasa_1, personagem.fig_brasa_2, personagem.fig_brasa_3, personagem.fig_brasa_4, personagem.fig_brasa_5]
+  rotas:
+    - [portao, rota_porta, patio_banca_1]
+    - [casa_13_porta, patio_banca_2, rua]
+    - [casa_3_porta, rua, forno_turno_3]
+    - [casa_6_porta, casa_4_porta, rua]
+    - [casa_10_porta, casa_9_porta, casa_5_porta]
+    - [patio_banca_4, rua, entreposto_porta]
+  paradas:
+    - {ponto: velha_pe, quantos: 2, jeito: roda, faz: conversar}
+    - {ponto: portao_guarda, quantos: 1, jeito: roda, faz: esperar, aparencias: [personagem.fig_brasa_3]}
+
+- area: brasa_velha   # dia
+  de: 8
+  ate: 17
+  quantos: 8
+  aparencias: [personagem.fig_brasa_1, personagem.fig_brasa_2, personagem.fig_brasa_3, personagem.fig_brasa_4, personagem.fig_brasa_5]
+  rotas:
+    - [portao, rota_porta, patio_banca_1]
+    - [casa_13_porta, patio_banca_2, rua]
+    - [casa_3_porta, rua, forno_turno_3]
+    - [casa_6_porta, casa_4_porta, rua]
+    - [casa_10_porta, casa_9_porta, casa_5_porta]
+    - [patio_banca_4, rua, entreposto_porta]
+    - [casa_12_porta, casa_11_porta, patio_banca_1]
+    - [cadinho_porta, rua, casa_7_porta]
+  paradas:
+    - {ponto: patio_banca_1, quantos: 2, jeito: roda, faz: conversar}
+    - {ponto: patio_banca_3, quantos: 2, jeito: fileira, faz: esperar, olhar: patio_banca_2}
+    - {ponto: patio_banca_4, quantos: 1, jeito: roda, faz: carregar, aparencias: [personagem.fig_brasa_1, personagem.fig_brasa_4]}
+    - {ponto: casa_4_porta, quantos: 2, jeito: roda, faz: conversar, aparencias: [personagem.fig_brasa_2, personagem.fig_brasa_5]}
+
+- area: brasa_velha   # fim de tarde
+  de: 17
+  ate: 21
+  quantos: 9
+  aparencias: [personagem.fig_brasa_1, personagem.fig_brasa_2, personagem.fig_brasa_3, personagem.fig_brasa_4, personagem.fig_brasa_5]
+  rotas:
+    - [portao, rota_porta, patio_banca_1]
+    - [casa_13_porta, patio_banca_2, rua]
+    - [casa_3_porta, rua, forno_turno_3]
+    - [casa_6_porta, casa_4_porta, rua]
+    - [casa_10_porta, casa_9_porta, casa_5_porta]
+    - [patio_banca_4, rua, entreposto_porta]
+    - [casa_12_porta, casa_11_porta, patio_banca_1]
+    - [cadinho_porta, rua, casa_7_porta]
+  paradas:
+    - {ponto: cadinho_porta, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: casa_6_porta, quantos: 2, jeito: roda, faz: conversar}
+
+- area: brasa_velha   # noite
+  de: 21
+  ate: 5
+  quantos: 2
+  aparencias: [personagem.fig_brasa_1, personagem.fig_brasa_2, personagem.fig_brasa_3, personagem.fig_brasa_4, personagem.fig_brasa_5]
+  rotas:
+    - [cadinho_porta, rua, casa_7_porta]
+    - [casa_3_porta, rua, forno_turno_3]
+  paradas:
+    - {ponto: cadinho_porta, quantos: 2, jeito: roda, faz: conversar}

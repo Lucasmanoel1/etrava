@@ -2,6 +2,386 @@
 # Arte da Fase V: Blender (tools/blender) + pixelizador, densidade dobrada (D-086):
 # 1 px de arte = 2×2 px de mundo (scale: 2).
 
+- id: "bicho.cao_vira_lata"
+  type: "spritesheet"
+  file: "arte/bichos/cao_vira_lata.png"
+  meta: "arte/bichos/cao_vira_lata.json"
+  frame:
+  - 58
+  - 43
+  anchor:
+  - 29.0
+  - 31.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 4.0
+    sentado:
+      start: 8
+      frames: 8
+      fps: 4.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.814
+    correr:
+      start: 24
+      frames: 8
+      fps: 13.0
+      stride: 1.554
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/cao_vira_lata.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.corvo"
+  type: "spritesheet"
+  file: "arte/bichos/corvo.png"
+  meta: "arte/bichos/corvo.json"
+  frame:
+  - 46
+  - 34
+  anchor:
+  - 23.0
+  - 29.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.48
+    voar:
+      start: 24
+      frames: 6
+      fps: 14.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/corvo.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.galinha"
+  type: "spritesheet"
+  file: "arte/bichos/galinha.png"
+  meta: "arte/bichos/galinha.json"
+  frame:
+  - 42
+  - 31
+  anchor:
+  - 21.0
+  - 25.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.483
+    correr:
+      start: 24
+      frames: 8
+      fps: 14.0
+      stride: 0.7705
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/galinha.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.galinha_branca"
+  type: "spritesheet"
+  file: "arte/bichos/galinha_branca.png"
+  meta: "arte/bichos/galinha_branca.json"
+  frame:
+  - 42
+  - 30
+  anchor:
+  - 21.0
+  - 24.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.4704
+    correr:
+      start: 24
+      frames: 8
+      fps: 14.0
+      stride: 0.7504
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/galinha_branca.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.galo"
+  type: "spritesheet"
+  file: "arte/bichos/galo.png"
+  meta: "arte/bichos/galo.json"
+  frame:
+  - 58
+  - 41
+  anchor:
+  - 29.0
+  - 32.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.594
+    correr:
+      start: 24
+      frames: 8
+      fps: 14.0
+      stride: 0.945
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/galo.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.gato_cinza"
+  type: "spritesheet"
+  file: "arte/bichos/gato_cinza.png"
+  meta: "arte/bichos/gato_cinza.json"
+  frame:
+  - 48
+  - 41
+  anchor:
+  - 24.0
+  - 29.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 4.0
+    sentado:
+      start: 8
+      frames: 8
+      fps: 4.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.704
+    correr:
+      start: 24
+      frames: 8
+      fps: 13.0
+      stride: 1.344
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/gato_cinza.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.gato_ruivo"
+  type: "spritesheet"
+  file: "arte/bichos/gato_ruivo.png"
+  meta: "arte/bichos/gato_ruivo.json"
+  frame:
+  - 48
+  - 41
+  anchor:
+  - 24.0
+  - 29.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 4.0
+    sentado:
+      start: 8
+      frames: 8
+      fps: 4.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.704
+    correr:
+      start: 24
+      frames: 8
+      fps: 13.0
+      stride: 1.344
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/gato_ruivo.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.ovelha"
+  type: "spritesheet"
+  file: "arte/bichos/ovelha.png"
+  meta: "arte/bichos/ovelha.json"
+  frame:
+  - 62
+  - 47
+  anchor:
+  - 31.0
+  - 33.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 4.0
+    pastar:
+      start: 8
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 1.012
+    correr:
+      start: 24
+      frames: 8
+      fps: 13.0
+      stride: 1.932
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/ovelha.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.pintinho"
+  type: "spritesheet"
+  file: "arte/bichos/pintinho.png"
+  meta: "arte/bichos/pintinho.json"
+  frame:
+  - 20
+  - 16
+  anchor:
+  - 10.0
+  - 13.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.2232
+    correr:
+      start: 24
+      frames: 8
+      fps: 14.0
+      stride: 0.3596
+    deitado:
+      start: 32
+      frames: 4
+      fps: 2.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/pintinho.yaml) + pixelizador"
+  license: "proprio"
+- id: "bicho.pombo"
+  type: "spritesheet"
+  file: "arte/bichos/pombo.png"
+  meta: "arte/bichos/pombo.json"
+  frame:
+  - 36
+  - 27
+  anchor:
+  - 18.0
+  - 23.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 3.0
+    ciscar:
+      start: 8
+      frames: 8
+      fps: 7.0
+    andar:
+      start: 16
+      frames: 8
+      fps: 9.0
+      stride: 0.342
+    voar:
+      start: 24
+      frames: 6
+      fps: 14.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/bichos/pombo.yaml) + pixelizador"
+  license: "proprio"
 - id: "deco.amora"
   type: "sprite"
   file: "arte/natureza/amora_a.png"
@@ -2984,6 +3364,216 @@
   source: "Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "personagem.fig_brasa_1"
+  type: "spritesheet"
+  file: "arte/personagens/fig_brasa_1.png"
+  meta: "arte/personagens/fig_brasa_1.json"
+  frame:
+  - 60
+  - 65
+  anchor:
+  - 30.0
+  - 62.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0235
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_brasa_1.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_brasa_2"
+  type: "spritesheet"
+  file: "arte/personagens/fig_brasa_2.png"
+  meta: "arte/personagens/fig_brasa_2.json"
+  frame:
+  - 55
+  - 64
+  anchor:
+  - 27.0
+  - 58.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9412
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_brasa_2.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_brasa_3"
+  type: "spritesheet"
+  file: "arte/personagens/fig_brasa_3.png"
+  meta: "arte/personagens/fig_brasa_3.json"
+  frame:
+  - 58
+  - 65
+  anchor:
+  - 29.0
+  - 62.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_brasa_3.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_brasa_4"
+  type: "spritesheet"
+  file: "arte/personagens/fig_brasa_4.png"
+  meta: "arte/personagens/fig_brasa_4.json"
+  frame:
+  - 52
+  - 58
+  anchor:
+  - 26.0
+  - 56.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.8824
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_brasa_4.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_brasa_5"
+  type: "spritesheet"
+  file: "arte/personagens/fig_brasa_5.png"
+  meta: "arte/personagens/fig_brasa_5.json"
+  frame:
+  - 54
+  - 63
+  anchor:
+  - 27.0
+  - 57.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9235
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_brasa_5.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.fig_fornal_1"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_1.png"

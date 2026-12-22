@@ -1,0 +1,14 @@
+# Vida no mapa (D-215): bichos e figurantes de Brasa-Velha.
+padrao: {semente: 5, tamanho: [1920, 1080], quadros: 120}
+cenas:
+  - {nome: vila_galinhas, area: vila, cmds: ["hora 9", "tp 31.5 38.5", "zoom 1"]}
+  - {nome: vila_poco, area: vila, cmds: ["hora 12", "tp 30 31", "zoom 1"]}
+  - {nome: vila_rebanho, area: vila, cmds: ["hora 15", "tp 44.5 48.5", "zoom 1"]}
+  - {nome: vila_pomar, area: vila, cmds: ["hora 10", "tp 25.5 51.5", "zoom 1"]}
+  - {nome: vila_cemiterio, area: vila, cmds: ["hora 16", "tp 14 15", "zoom 1"]}
+  - {nome: vila_noite, area: vila, cmds: ["hora 21", "tp 31.5 38.5", "zoom 1"]}
+  - {nome: bv_patio, area: brasa_velha, cmds: ["hora 11", "tp 28 41", "zoom 1"]}
+  - {nome: bv_rua, area: brasa_velha, cmds: ["hora 18", "tp 57 27", "zoom 1"]}
+  - {nome: fn_sopa, area: fornal_fundo, cmds: ["hora 12", "area fornal_fundo", "tp 61 53", "zoom 1"]}
+  - {nome: fn_telhado, area: fornal_fundo, cmds: ["hora 12", "area fornal_fundo", "arco m_gato no_telhado", "tp 25.5 15", "zoom 1"]}
+  - {nome: fn_mercado, area: fornal_meio, cmds: ["hora 11", "area fornal_meio", "tp 34 31", "zoom 1"]}

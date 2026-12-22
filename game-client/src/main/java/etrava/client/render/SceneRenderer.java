@@ -76,6 +76,15 @@ public final class SceneRenderer implements Disposable {
         public String unica;
         public float unicaT;
         public String fim;
+        private Object ordemDe, ordemAssento;
+        private double ordemX, ordemY;
+        private int ordem;
+        /** D-215 (bichos): a animação de quem está parado, sem passar por animacoes.yaml; null = a da agenda. */
+        public String animFixa;
+        /** D-215: altura do voo (m), tamanho da sombra (1 = gente) e se não aparece agora. */
+        public double altura;
+        public float sombra = 1f;
+        public boolean oculto;
         /** Altura do desenho (m): quem dorme na cama fica sobre o colchão. Posta a cada quadro. */
         double z;
         /** Banco ou cama em que está (desenhado por cima dele, não atrás). */
@@ -424,7 +433,10 @@ public final class SceneRenderer implements Disposable {
             batch.draw(shadowTexture, sx(destX, destY) - 16, sy(destX, destY, 0) - 8, 32, 16);
         }
         batch.setColor(1f, 1f, 1f, 0.55f);
-        for (ActorDraw a : actors) batch.draw(shadowTexture, sx(a.x, a.y) - 26, sy(a.x, a.y, 0) - 13, 52, 26);
+        for (ActorDraw a : actors) {
+            float l = 52 * a.sombra * (float) Math.max(0.3, 1 - a.altura / 7);
+            batch.draw(shadowTexture, sx(a.x, a.y) - l / 2, sy(a.x, a.y, 0) - l / 4, l, l / 2);
+        }
         batch.setColor(1f, 1f, 1f, 1f);
         drawPropShadows(bounds, animTime);   // P2-07: sombra dos objetos no chão, antes de qualquer personagem
         drawSorted(actors, player, bounds, animTime, SCENE);
@@ -735,22 +747,36 @@ public final class SceneRenderer implements Disposable {
      * estiver a leste ou ao sul da base dele; é desenhado logo antes do primeiro
      * objeto que o encobre. Com {@code glow}, tudo sai em preto, menos as camadas de brilho.
      */
+    /**
+     * O primeiro objeto do cenário que fica na frente do ator. Percorre todos, e o quadro tem três ou quatro passadas:
+     * o resultado vale enquanto o ator não sai do lugar e o cenário é o mesmo (D-215).
+     */
+    private int ordem(ActorDraw a) {
+        if (a.ordemDe == this && a.ordemX == a.x && a.ordemY == a.y && a.ordemAssento == a.assento) return a.ordem;
+        int index = statics.size();
+        for (int i = 0; i < statics.size(); i++) {
+            Static s = statics.get(i);
+            if (s == a.assento) continue;
+            if (a.x < s.x1() && a.y < s.y1() && s.key() > a.x + a.y - 12) {
+                index = i;
+                break;
+            }
+        }
+        a.ordemDe = this;
+        a.ordemX = a.x;
+        a.ordemY = a.y;
+        a.ordemAssento = a.assento;
+        a.ordem = index;
+        return index;
+    }
+
     private void drawSorted(List<ActorDraw> actors, ActorDraw player, float[] b, float animTime, int mode) {
         boolean glow = mode == GLOW, mask = mode == MASK_ALL || mode == MASK_PLAYER || mode == MASK_SOLO;
         ShaderProgram base = mask ? silhouetteShader : null;
         shaderAtual = base;
         for (List<ActorDraw> bucket : buckets) bucket.clear();
         for (ActorDraw a : actors) {
-            int index = statics.size();
-            for (int i = 0; i < statics.size(); i++) {
-                Static s = statics.get(i);
-                if (s == a.assento) continue;
-                if (a.x < s.x1() && a.y < s.y1() && s.key() > a.x + a.y - 12) {
-                    index = i;
-                    break;
-                }
-            }
-            buckets.get(index).add(a);
+            buckets.get(ordem(a)).add(a);
         }
         boolean playerDrawn = false;
         for (int i = 0; i <= statics.size(); i++) {
@@ -878,6 +904,11 @@ public final class SceneRenderer implements Disposable {
         a.z = 0;
         a.assento = null;
         a.animParada = null;
+        if (a.animFixa != null) {
+            a.z = a.altura;
+            a.animParada = a.animFixa;
+            return;
+        }
         if (a.moving || a.attack >= 0 || a.unica != null || a.sprite == null) return;
         Assets.Sheet sheet = assets.sheet(a.sprite);
         if (sheet == null || !sheet.has("parado")) return;

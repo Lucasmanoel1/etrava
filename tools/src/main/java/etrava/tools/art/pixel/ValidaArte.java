@@ -81,7 +81,8 @@ public final class ValidaArte {
                     if (e.animations() == null || !e.animations().containsKey(a)) erros.add(e.id() + ": falta a animação " + a + " (VT-05)");
                 if (e.animations() != null)
                     e.animations().forEach((nome, an) -> {
-                        Integer q = QUADROS.get(nome);
+                        // D-215: gato e cão sentados são outra pose (a tabela descreve gente na cadeira): 8 quadros, o rabo se mexe
+                        Integer q = e.id().startsWith("bicho.") && "sentado".equals(nome) ? Integer.valueOf(8) : QUADROS.get(nome);
                         if (q != null && an.frames() != q)
                             erros.add(e.id() + ": " + nome + " com " + an.frames() + " quadros, a tabela pede " + q + " (VT-05)");
                     });

@@ -110,6 +110,7 @@ final class Montagem {
         String tipo = desc.path("tipo").asText();
         String sub = switch (tipo) {
             case "personagem", "lobo", "vulto" -> "personagens";
+            case "bicho" -> "bichos";   // D-215: galinha, gato, ovelha... (tools/blender/bichos)
             case "chao", "pisos" -> "chao";   // V6: pisos de interior (tarefas/pisos.py)
             case "decoracao" -> "decoracao";
             case "casa", "predio", "predio_caldris" -> "construcoes";   // R2-02: o prédio de Brasa-Velha (ferrugem_cidade/); F2-02: o de Caldris
@@ -219,7 +220,7 @@ final class Montagem {
             anims = animsPorFolha.get(folhas.get(0));
             // V6: uma entrada com `tile: true` vira terreno mesmo fora da ficha de chão (estrutura)
             switch (e.path("tile").asBoolean(false) ? "chao" : tipo) {
-                case "personagem", "lobo", "vulto" -> {
+                case "personagem", "lobo", "vulto", "bicho" -> {
                     m.put("type", "spritesheet");
                     m.put("file", primeira);
                     m.put("meta", primeira.replace(".png", ".json"));
@@ -272,7 +273,7 @@ final class Montagem {
         return switch (pasta) {
             case "caldris" -> "caldris";
             case "ferrugem_cidade", "natureza", "construcoes", "chao", "decoracao" -> "ferrugem";
-            case "personagens", "criaturas", "itens", "objetos", "anim", "kit_humano", "interiores" -> "comum";   // interiores: as paredes aparecem em Fornal e em Pedra-Mansa (F3-02)
+            case "personagens", "criaturas", "bichos", "itens", "objetos", "anim", "kit_humano", "interiores" -> "comum";   // interiores: as paredes aparecem em Fornal e em Pedra-Mansa (F3-02)
             default -> {
                 System.out.printf("  AVISO %s: pasta de ficha desconhecida '%s': conjunto comum%n", id, pasta);
                 yield "comum";
@@ -315,7 +316,7 @@ final class Montagem {
     }
 
     /** Folhas de quem anda (gente e criaturas): o pixel solto, sem vizinho, pisca no jogo (VT-15). */
-    static final java.util.Set<String> GENTE = java.util.Set.of("personagem", "lobo", "vulto");
+    static final java.util.Set<String> GENTE = java.util.Set.of("personagem", "lobo", "vulto", "bicho");
 
     /**
      * Apaga o pixel opaco sem nenhum vizinho opaco nas 8 direções (sobra do pontilhado da fumaça,

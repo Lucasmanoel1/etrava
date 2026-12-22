@@ -1,0 +1,23 @@
+# fig_brasa_5 (D-215): figurante de Brasa-Velha. Couro, ferrugem e lã; nada do paletó escuro de Fornal.
+tipo: personagem
+id: fig_brasa_5
+manifesto: {id: personagem.fig_brasa_5, papel: comum}
+ficha:
+  idade: 66
+  oficio: viúva do forno
+  traco: xale vermelho + saia escura + cabelo branco
+  postura: passo de quem conhece a rua
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.57, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: saia, rampa: tecido_marrom, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.14}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: xale, rampa: tecido_vermelho}

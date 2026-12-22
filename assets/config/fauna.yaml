@@ -1,0 +1,431 @@
+# Bichos de terreiro, de rua e de pasto (D-215). Só apresentação: fora do save e da simulação (app/Fauna.java).
+#
+#   area, especies (sprites, em rodízio), quantos
+#   ponto: ponto do mapa, ou em: [x, y]; raio: até onde passeiam (m)
+#   de, ate:  horas em que estão acordados; fora delas dormem (dorme: true), voam embora (voa: true) ou somem
+#   foge:     distância (m) em que correm do jogador; voa: true = levanta voo e volta quando o lugar sossega
+#   manso:    chega perto de quem para por ali; ninhada: os demais seguem o primeiro
+#   parado:   animações entre um passeio e outro, sorteadas (repetir = mais chance)
+#   passo:    m/s; sombra: tamanho (1 = gente); alto: altura fixa (telhado)
+#   quando:   {arco, estagio: [...]} só aparece com a história nesse ponto
+
+grupos:
+  # Galinheiro solto entre a casa de Celi e a praça
+  - area: vila
+    especies: [bicho.galinha, bicho.galinha_branca, bicho.galinha]
+    quantos: 5
+    em: [29.6, 41.6]
+    raio: 2.6
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.5
+    parado: [ciscar, ciscar, parado]
+    passo: 0.55
+    sombra: 0.42
+
+  # O galo de Celi
+  - area: vila
+    especies: [bicho.galo]
+    quantos: 1
+    em: [29.6, 41.6]
+    raio: 3
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 0
+    parado: [parado, parado, ciscar]
+    passo: 0.55
+    sombra: 0.5
+
+  # Choca com a ninhada, no quintal do moinho
+  - area: vila
+    especies: [bicho.galinha_branca, bicho.pintinho, bicho.pintinho, bicho.pintinho, bicho.pintinho]
+    quantos: 5
+    ponto: quintal_moinho
+    raio: 2.2
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.2
+    ninhada: true
+    parado: [ciscar, parado]
+    passo: 0.75
+    sombra: 0.26
+
+  # Terreiro de Bento
+  - area: vila
+    especies: [bicho.galinha, bicho.galinha_branca]
+    quantos: 3
+    ponto: casa_bento
+    raio: 2.6
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.5
+    parado: [ciscar, ciscar, parado]
+    passo: 0.55
+    sombra: 0.42
+
+  # Pombos em volta do poço
+  - area: vila
+    especies: [bicho.pombo]
+    quantos: 6
+    ponto: poco
+    raio: 2.6
+    de: 6
+    ate: 18
+    foge: 2.2
+    voa: true
+    parado: [ciscar, ciscar, parado]
+    passo: 0.45
+    sombra: 0.32
+
+  # Corvos do cemitério
+  - area: vila
+    especies: [bicho.corvo]
+    quantos: 3
+    ponto: cemiterio_dentro
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Corvos no campo ralo de Gil
+  - area: vila
+    especies: [bicho.corvo]
+    quantos: 2
+    ponto: campo_gil
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # O rebanho de Bento, no pasto entre o moinho e a lavoura
+  - area: vila
+    especies: [bicho.ovelha]
+    quantos: 4
+    em: [36.5, 46]
+    raio: 2.6
+    de: 5.5
+    ate: 19.5
+    dorme: true
+    foge: 1.1
+    parado: [pastar, pastar, pastar, parado]
+    passo: 0.45
+    sombra: 0.95
+
+  # Gata da rua da taverna
+  - area: vila
+    especies: [bicho.gato_ruivo]
+    quantos: 1
+    ponto: taverna_fora
+    raio: 3
+    de: 6
+    ate: 23
+    dorme: true
+    parado: [sentado, sentado, parado, deitado]
+    passo: 0.8
+    sombra: 0.5
+    manso: true
+
+  # h1_frutas: o cachorro manco escondido no fundo do pomar, antes que alguém saiba dele (ou se o segredo ficou)
+  - area: vila
+    especies: [bicho.cao_vira_lata]
+    quantos: 1
+    ponto: pomar_fundo
+    raio: 1.6
+    de: 6
+    ate: 20
+    dorme: true
+    foge: 2.4
+    parado: [deitado, sentado, parado]
+    passo: 0.9
+    sombra: 0.7
+    quando: {arco: h1_frutas, estagio: [sumindo, segredo_guardado]}
+
+  # h1_frutas: depois de achado, mora na porta de Celi
+  - area: vila
+    especies: [bicho.cao_vira_lata]
+    quantos: 1
+    ponto: casa_celi
+    raio: 2
+    de: 6
+    ate: 20
+    dorme: true
+    manso: true
+    parado: [sentado, deitado, parado]
+    passo: 0.9
+    sombra: 0.7
+    quando: {arco: h1_frutas, estagio: [celi_descobre, contado]}
+
+  # O gato da taverna dorme perto da lareira
+  - area: taverna
+    especies: [bicho.gato_ruivo]
+    quantos: 1
+    ponto: lareira
+    raio: 1
+    de: 17
+    ate: 23
+    dorme: true
+    parado: [deitado, sentado]
+    passo: 0.7
+    sombra: 0.5
+
+  # Corvos na encruzilhada
+  - area: estrada
+    especies: [bicho.corvo]
+    quantos: 3
+    ponto: encruzilhada
+    raio: 3.5
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Corvo na beira da estrada
+  - area: estrada
+    especies: [bicho.corvo]
+    quantos: 2
+    ponto: beira_estrada
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Galinhas do posto
+  - area: estrada
+    especies: [bicho.galinha, bicho.galinha_branca]
+    quantos: 3
+    ponto: posto_carga
+    raio: 2
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.5
+    parado: [ciscar, ciscar, parado]
+    passo: 0.55
+    sombra: 0.42
+
+  # Corvos da Estrada do Cobre
+  - area: cobre_trecho_a
+    especies: [bicho.corvo]
+    quantos: 3
+    ponto: beira_estrada
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Corvos do trilho
+  - area: cobre_trecho_b
+    especies: [bicho.corvo]
+    quantos: 2
+    ponto: trilho
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Corvos do vau
+  - area: cobre_vau
+    especies: [bicho.corvo]
+    quantos: 2
+    ponto: passagem
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Pombos das bancas do pátio
+  - area: brasa_velha
+    especies: [bicho.pombo]
+    quantos: 6
+    ponto: patio_banca_2
+    raio: 3.2
+    de: 6
+    ate: 18
+    foge: 2.2
+    voa: true
+    parado: [ciscar, ciscar, parado]
+    passo: 0.45
+    sombra: 0.32
+
+  # Galinhas entre as casas do sul
+  - area: brasa_velha
+    especies: [bicho.galinha, bicho.galinha_branca]
+    quantos: 4
+    ponto: casa_13_porta
+    raio: 2.6
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.5
+    parado: [ciscar, ciscar, parado]
+    passo: 0.55
+    sombra: 0.42
+
+  # Galo e galinhas atrás da rua do forno
+  - area: brasa_velha
+    especies: [bicho.galo, bicho.galinha, bicho.galinha]
+    quantos: 3
+    ponto: casa_4_porta
+    raio: 2.4
+    de: 5.5
+    ate: 19
+    dorme: true
+    foge: 1.5
+    parado: [ciscar, ciscar, parado]
+    passo: 0.55
+    sombra: 0.42
+
+  # Gato do entreposto: rato não falta
+  - area: brasa_velha
+    especies: [bicho.gato_cinza]
+    quantos: 1
+    ponto: entreposto_porta
+    raio: 2.6
+    de: 6
+    ate: 23
+    dorme: true
+    parado: [sentado, sentado, parado, deitado]
+    passo: 0.8
+    sombra: 0.5
+
+  # Corvos do portão
+  - area: brasa_velha
+    especies: [bicho.corvo]
+    quantos: 3
+    ponto: portao
+    raio: 3
+    de: 5.5
+    ate: 19
+    foge: 3.2
+    voa: true
+    parado: [parado, parado, ciscar]
+    passo: 0.4
+    sombra: 0.42
+
+  # Pombos da fila da sopa
+  - area: fornal_fundo
+    especies: [bicho.pombo]
+    quantos: 6
+    ponto: sopa
+    raio: 3
+    de: 6
+    ate: 18
+    foge: 2.2
+    voa: true
+    parado: [ciscar, ciscar, parado]
+    passo: 0.45
+    sombra: 0.32
+
+  # Pombos do cais
+  - area: fornal_fundo
+    especies: [bicho.pombo]
+    quantos: 4
+    ponto: roda_cais
+    raio: 2.6
+    de: 6
+    ate: 18
+    foge: 2.2
+    voa: true
+    parado: [ciscar, ciscar, parado]
+    passo: 0.45
+    sombra: 0.32
+
+  # Gato dos varais
+  - area: fornal_fundo
+    especies: [bicho.gato_ruivo]
+    quantos: 1
+    ponto: varal_1
+    raio: 2.4
+    de: 6
+    ate: 23
+    dorme: true
+    parado: [sentado, sentado, parado, deitado]
+    passo: 0.8
+    sombra: 0.5
+    foge: 1.3
+
+  # m_gato: no telhado da caldeira, onde o ferro esquenta
+  - area: fornal_fundo
+    especies: [bicho.gato_cinza]
+    quantos: 1
+    em: [25.5, 12.2]
+    raio: 0
+    alto: 10.7
+    de: 0
+    ate: 24
+    parado: [deitado, deitado, sentado]
+    sombra: 0
+    quando: {arco: m_gato, estagio: [no_telhado]}
+
+  # m_gato: desceu para o bar de Ruhl
+  - area: fornal_bar
+    especies: [bicho.gato_cinza]
+    quantos: 1
+    ponto: pe_do_balcao
+    raio: 2
+    de: 8
+    ate: 24
+    dorme: true
+    parado: [sentado, deitado, parado]
+    passo: 0.8
+    sombra: 0.5
+    quando: {arco: m_gato, estagio: [gato_do_bar]}
+
+  # m_gato: anda com Nena, que vende na primeira banca
+  - area: fornal_meio
+    especies: [bicho.gato_cinza]
+    quantos: 1
+    ponto: banca_1
+    raio: 1.4
+    de: 10
+    ate: 17
+    parado: [sentado, deitado]
+    passo: 0.8
+    sombra: 0.5
+    manso: true
+    quando: {arco: m_gato, estagio: [gato_da_nena]}
+
+  # Pombos do mercado
+  - area: fornal_meio
+    especies: [bicho.pombo]
+    quantos: 7
+    ponto: mercado
+    raio: 3.4
+    de: 6
+    ate: 18
+    foge: 2.2
+    voa: true
+    parado: [ciscar, ciscar, parado]
+    passo: 0.45
+    sombra: 0.32

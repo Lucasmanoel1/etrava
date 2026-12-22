@@ -1618,3 +1618,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Decisão:** a conversão de retratos ganha três tons entre o cobre e o laranja de fogo (`PELE_ILUMINADA` em `PixelArt`), e os 43 retratos com original foram reimportados (39 mudaram). Some a mancha laranja da boca da Marta. Antes e depois em `docs/capturas/demo10/retratos_antes_depois.png`. A paleta dos sprites não muda.
 - **Alternativa descartada:** retocar o PNG da Marta à mão (regra da Fase V); trocar a medida de cor por OKLab (não resolvia: faltava o tom na paleta).
+
+## D-215 — Vida no mapa: bichos e moradores de Brasa-Velha
+- **Data:** 2026-12-22.
+- **Decisão:** dez bichos (galinhas, galo, pintinho, pombo, corvo, gatos, ovelha, vira-lata) feitos no Blender por script (`tools/blender/criaturas/bichos.py`, fichas em `tools/blender/bichos/`) e distribuídos por `assets/config/fauna.yaml`. São só apresentação (`app/Fauna.java`): não entram no save nem na simulação, param com o jogo pausado e seguem a opção de detalhes do ambiente. Quem tem `quando:` só aparece com a história naquele ponto: o cachorro do pomar (`h1_frutas`) e o gato do telhado da caldeira (`m_gato`) passam a existir na tela.
+- **Decisão:** Brasa-Velha ganha figurantes de passagem (cinco aparências `fig_brasa_*`, quatro faixas em `content/crowds.yaml`) e 24 falas curtas de passante.
+- **Decisão:** no VT-05, `sentado` de `bicho.*` tem 8 quadros; a tabela de 4 descreve gente na cadeira.
+- **Motivo:** pedido do diretor (dar mais vida ao mapa); no chão só havia gente.
+- **Alternativa descartada:** bichos como NPCs do `core-sim` (entrariam em save, agenda e memória sem servir a nenhuma regra); figurantes em Pedra-Mansa (lá todo mundo tem nome).

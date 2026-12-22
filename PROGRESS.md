@@ -8,6 +8,18 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
+## Vida no mapa (D-215) — para o diretor olhar
+**Feito (pedido de 2026-12-22, enquanto não dá para testar com gente):**
+- Dez bichos em dez áreas (`assets/config/fauna.yaml`): galinhas ciscam e correm do jogador, a choca anda com quatro pintinhos no moinho, pombos e corvos levantam voo e voltam, ovelhas pastam, gatos sentam e dormem. À noite dormem ou vão embora.
+- O cachorro do pomar (`h1_frutas`) e o gato do telhado da caldeira (`m_gato`) aparecem onde a história os deixou.
+- Brasa-Velha com moradores de passagem (cinco aparências, quatro faixas do dia) e 24 falas novas.
+
+**Como ver:** `gradlew :game-client:captures -Proteiro=vida` ou jogar; os bichos somem com a opção de detalhes do ambiente desligada.
+
+**Testes:** 508 testes verdes (6 novos, `FaunaTest`); `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 388/0; VT-03 176/0; AT-16 ok; capturas em `docs/capturas/vida/`, 0 problema de limites. A ordem de desenho de cada ator agora fica guardada enquanto ele não se move: a vila com bichos deu ~400 FPS contra ~340 sem eles antes da mudança (medidas fora de tela cheia, só comparáveis entre si).
+
+**Ideias que ficaram de fora:** sons dos bichos; fazer carinho no gato e no cachorro; o cachorro mancar.
+
 ## Parada da etapa 10 da demo (entrega) — aprovação
 **Feito (D-213):**
 - Versão **0.4.0**; `game-client/build/package/Etrava-0.4.0-win.zip` (~180 MB), com ícone, `LEIA-ME.txt` e `LICENCAS.md`.

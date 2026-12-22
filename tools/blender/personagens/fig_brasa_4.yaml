@@ -1,0 +1,24 @@
+# fig_brasa_4 (D-215): figurante de Brasa-Velha. Couro, ferrugem e lã; nada do paletó escuro de Fornal.
+tipo: personagem
+id: fig_brasa_4
+manifesto: {id: personagem.fig_brasa_4, papel: comum}
+ficha:
+  idade: 15
+  oficio: ajudante de forno
+  traco: boné ferrugem + bolsa + calça curta de fuligem
+  postura: passo de quem conhece a rua
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [64, 80]
+ancora: [32, 72]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.50, corpo: magro, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_oliva, manga: arregacada}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_ruivo, estilo: baguncado}
+  - {peca: bone, rampa: tecido_marrom, pala: 1.4}
+  - {peca: bolsa_oficio, rampa: couro}
