@@ -31,6 +31,14 @@ public final class PixelArt {
             0x9C2A2A,                                                   // sangue, estandarte
     };
 
+    /**
+     * Só para retratos e ilustrações (D-214): tons entre o cobre (C47A48) e o laranja de fogo (F09A3C). Sem eles, a luz na pele
+     * virava mancha laranja, como a da boca da Marta.
+     */
+    private static final int[] PELE_ILUMINADA = {0xB8663C, 0xD08654, 0xDE9C68};
+    private static final int[] PALETA_RETRATO = java.util.stream.IntStream
+            .concat(java.util.Arrays.stream(PALETTE), java.util.Arrays.stream(PELE_ILUMINADA)).toArray();
+
     private PixelArt() {}
 
     /**
@@ -98,7 +106,7 @@ public final class PixelArt {
                     }
                 }
                 if (wsum <= 0) wsum = 1;
-                out[y * targetW + x] = 0xFF000000 | nearest(r / wsum, g / wsum, b / wsum);
+                out[y * targetW + x] = 0xFF000000 | nearest(r / wsum, g / wsum, b / wsum, PALETA_RETRATO);
             }
         }
         BufferedImage img = new BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_ARGB);
@@ -125,9 +133,13 @@ public final class PixelArt {
 
     /** Cor da paleta mais próxima, com pesos que imitam a sensibilidade do olho. */
     static int nearest(double r, double g, double b) {
-        int best = PALETTE[0];
+        return nearest(r, g, b, PALETTE);
+    }
+
+    private static int nearest(double r, double g, double b, int[] paleta) {
+        int best = paleta[0];
         double bestD = Double.MAX_VALUE;
-        for (int c : PALETTE) {
+        for (int c : paleta) {
             double pr = (c >> 16) & 0xFF, pg = (c >> 8) & 0xFF, pb = c & 0xFF;
             double mean = (r + pr) / 2, dr = r - pr, dg = g - pg, db = b - pb;
             double d = (2 + mean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - mean) / 256) * db * db;

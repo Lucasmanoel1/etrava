@@ -1613,3 +1613,8 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Data:** 2026-12-22.
 - **Decisão:** (1) A etapa 10 começa antes de as duas pessoas jogarem (etapa 9), porque o pacote é o que elas vão usar. A etiqueta `v0.4.0` só sai depois do teste com gente e do outro PC. (2) Ícone na janela e no `Etrava.exe`: o E do logotipo, por script (`tools/art/icone_jogo.py`). (3) O zip leva `LEIA-ME.txt` (como abrir, aviso do Windows, controles, onde ficam os saves e os logs) e `LICENCAS.md`. (4) O menu dizia "Capítulo I · As coisas pequenas"; agora diz "Demo · Os primeiros sessenta dias". (5) `gradlew :game-client:testePacote` extrai o zip numa pasta com espaço e acento, sem Java no ambiente e com perfil vazio, e joga 40 s pelo `Etrava.exe`.
 - **Alternativa descartada:** assinatura digital (certificado pago) para tirar o aviso do Windows; instalador (D-014).
+
+## D-214 — Tons de pele iluminada no conversor de retratos
+- **Data:** 2026-12-22.
+- **Decisão:** a conversão de retratos ganha três tons entre o cobre e o laranja de fogo (`PELE_ILUMINADA` em `PixelArt`), e os 43 retratos com original foram reimportados (39 mudaram). Some a mancha laranja da boca da Marta. Antes e depois em `docs/capturas/demo10/retratos_antes_depois.png`. A paleta dos sprites não muda.
+- **Alternativa descartada:** retocar o PNG da Marta à mão (regra da Fase V); trocar a medida de cor por OKLab (não resolvia: faltava o tom na paleta).

@@ -17,6 +17,10 @@
 
 **Testes:** 502 testes verdes; `validateContent` ok; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 343/0; VT-03 176/0; AT-16 ok. Tempo: a fumaça pode rodar junto com VT-01 + AT-16 (sobraram 5 GB de memória); o VT-03 roda sozinho.
 
+**Depois da parada (D-214):** retratos reimportados com tons de pele iluminada (a mancha da Marta sumiu); pacote e capturas refeitos, 502 testes verdes e `testePacote` ok.
+
+**Antes de publicar para qualquer um:** 62 entradas do manifesto (retratos e ilustrações da Dreamina) dizem "conferir termos de uso comercial"; é a pendência L1.
+
 **Falta (só com gente):** as duas pessoas jogando (`TESTE.md`), o pacote noutro PC (`OUTRO-PC.md`), as correções do que aparecer e, por último, a etiqueta `v0.4.0`.
 
 ## Etapa 9 da demo (teste geral) — esperando as duas pessoas jogarem
