@@ -1,0 +1,24 @@
+# Retrato de busto de fn_varn (etapa 8 da demo, D-209): a Dreamina ficou sem créditos depois de 2 imagens.
+# Gerado a partir da ficha do corpo (tools/blender/personagens/fn_varn.yaml); `gradlew :tools:renderRetrato -Pnpc=fn_varn`.
+# roupa_extra: no busto a camisa ficava por cima do paletó; aqui ela toma a cor da peça de cima.
+id: fn_varn
+personagem: fn_varn
+roupa_extra:
+- {peca: camisa, rampa: tecido_azul, manga: longa}
+rosto:
+  idade: 40
+  sobrancelha: {rampa: cabelo_preto, inclinacao: 0.1}
+  olho: {abertura: 1.0, olhar: 0.35}
+  bigode: {rampa: cabelo_preto, largura: 0.9}
+  costeleta: true
+corpo_extra: {cabeca: 1.32}
+pele: {luz_min: 0.08, oa: 1.0}
+pose: {giro: 30, cabeca_giro: -12, cabeca_inclina: 3, queixo: 4}
+camera: {distancia: 6.0, centro_z: 1.63, altura_visivel: 0.92, subida: 6, lente_ajuda: 1.0}
+luz:
+  direcao: [0.3, -0.8, 0.52]
+render: {ss: 6, amostras_oa: 24, distancia_oa: 0.1}
+pixelizador: {ambiente: 0.15, difusa: 0.85, limiar_profundidade_m: 0.06, limpar: true}
+cena:
+  fundo: [2A2428, 3A3634]
+  tom_luz: [0.9, 1.0, 0.94]

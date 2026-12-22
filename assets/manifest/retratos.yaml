@@ -97,57 +97,57 @@
 - id: retrato.fn_adal
   type: portrait
   file: retratos/fn_adal.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_adal.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_ambulante
   type: portrait
   file: retratos/fn_ambulante.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_ambulante.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_colega
   type: portrait
   file: retratos/fn_colega.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_colega.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_emil
   type: portrait
   file: retratos/fn_emil.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_emil.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_gerst
   type: portrait
   file: retratos/fn_gerst.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_gerst.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_jonas
   type: portrait
   file: retratos/fn_jonas.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_jonas.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_lom
   type: portrait
   file: retratos/fn_lom.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
+  source: "Gerado por IA externa (prompt em docs/arte/retratos-prompts.md) e convertido para a paleta do jogo"
+  license: "conferir termos de uso comercial da ferramenta antes do release"
 - id: retrato.fn_ruhl
   type: portrait
   file: retratos/fn_ruhl.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_ruhl.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_supervisor
   type: portrait
   file: retratos/fn_supervisor.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_supervisor.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_trenk
   type: portrait
   file: retratos/fn_trenk.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_trenk.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.fn_varn
   type: portrait
   file: retratos/fn_varn.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
+  source: "Blender (tools/blender/retratos/fn_varn.yaml) + pixelizador"
   license: "proprio"
 - id: retrato.garran
   type: portrait
@@ -212,8 +212,8 @@
 - id: retrato.operario
   type: portrait
   file: retratos/operario.png
-  source: "Vazio: aguardando a imagem do diretor (D-183)"
-  license: "proprio"
+  source: "Gerado por IA externa (prompt em docs/arte/retratos-prompts.md) e convertido para a paleta do jogo"
+  license: "conferir termos de uso comercial da ferramenta antes do release"
 - id: retrato.pipo
   type: portrait
   file: retratos/pipo.png

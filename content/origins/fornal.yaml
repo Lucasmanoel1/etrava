@@ -26,3 +26,8 @@ opinions: {}
 flags: [operario_de_fornal, visitou.local.fornal]
 # F8: quem escreve a carta do fim do Cap. I se o operário estiver longe (a colega de turno; senão a senhoria)
 letterFrom: [fn_colega, fn_lom]
+# Etapa 8 da demo (D-209): a página antes do primeiro passo. Aponta o começo pelo mundo, sem marcador.
+opening:
+  - "O apito das seis já tocou. No quarto alugado do Fundo ainda se ouve a caldeira do vizinho de baixo."
+  - "A caldeiraria fica na própria rua do Fundo. Quem passa da porta depois das seis e meia paga duas fichas, e o supervisor não esquece."
+  - "Ilka espera no turno. Hedda Lom cobra o aluguel na porta. O que você ouvir fica no caderno."

@@ -1,0 +1,6 @@
+# Etapa 8 da demo — a página de abertura das duas origens. gradlew :game-client:captures -Proteiro=demo8 -Psaida=docs/capturas/demo8
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 60}
+cenas:
+  - {nome: abertura_aprendiz, area: oficina, cmds: ["abertura"]}
+  - {nome: abertura_operario, area: vila, cmds: ["origem fornal", "area fornal_quarto jogador", "abertura"]}
+  - {nome: abertura_operario_1080, area: vila, tamanho: [1920, 1080], cmds: ["origem fornal", "area fornal_quarto jogador", "abertura"]}

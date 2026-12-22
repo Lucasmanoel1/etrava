@@ -30,3 +30,8 @@ opinions:
   ferreiro: 10
   taberneira: 5
 flags: [aprendiz_de_avel]
+# Etapa 8 da demo (D-209): a página antes do primeiro passo. Aponta o começo pelo mundo, sem marcador.
+opening:
+  - "Pedra-Mansa acorda antes do sol. Lá fora alguém já tira água do poço, e o fogo da oficina estala."
+  - "Avel está na bancada desde cedo. O eixo de ontem ainda está torto, e ele não vai pedir duas vezes."
+  - "Na praça há a taverna de Marta, a forja de Doran e gente que fala demais. O que você ouvir fica no caderno."

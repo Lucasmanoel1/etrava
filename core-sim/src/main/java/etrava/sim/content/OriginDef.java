@@ -26,7 +26,7 @@ import java.util.Map;
 public record OriginDef(String id, String name, String description, int money, List<ItemDef.Stack> items,
         Map<String, String> equipment, Map<String, Double> skills, String start, List<String> knows,
         Map<String, Integer> opinions, List<String> flags, String sprite, String portrait, String chapter,
-        String comarca, Boolean available, List<String> letterFrom) {
+        String comarca, Boolean available, List<String> letterFrom, List<String> opening) {
 
     /** A origem padrão: o aprendiz de Pedra-Mansa. */
     public static final String PADRAO = "pedra_mansa";
@@ -34,7 +34,10 @@ public record OriginDef(String id, String name, String description, int money, L
 
     public static final OriginDef EMPTY = new OriginDef("vazia", null, null, 0, List.of(), Map.of(), Map.of(), null,
             List.of(), Map.of(), List.of(),
-            null, null, null, null, null, null);
+            null, null, null, null, null, null, null);
+
+    /** Etapa 8 da demo: a página de abertura do novo jogo (um parágrafo por linha); vazia = sem página. */
+    public List<String> aberturaOuVazia() { return opening == null ? List.of() : opening; }
 
     public String spriteOuPadrao() { return sprite != null ? sprite : SPRITE_PADRAO; }
     public String chapterOuPadrao() { return chapter != null ? chapter : ChapterDef.CAP1; }

@@ -241,6 +241,10 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.ui.onChoice(this::chooseDialogue);
         ctx.ui.onToggleMark(f -> ctx.sim.submit(new Command.MarkFact(f, !ctx.sim.view().markedFacts().contains(f))));
         ctx.ui.onCommand(c -> ctx.sim.submit(c));
+        ctx.ui.onMenuPrincipal(() -> { // etapa 8 da demo: do fim da demo ao menu principal
+            ctx.menu.showMain(!sessao.saveSlots(false).isEmpty());
+            Gdx.input.setInputProcessor(ctx.menuInput);
+        });
         ctx.ui.onLoad(name -> {
             String result = sessao.loadGame(name);
             showNotice(result);
@@ -295,6 +299,13 @@ public final class EtravaGame extends ApplicationAdapter {
     // ---------------------------------------------------------------- menus
 
 
+    /** Etapa 8 da demo: a página de abertura da origem de quem joga (content/origins/*.yaml, {@code opening}). */
+    void mostrarAbertura() {
+        if (ctx.sim == null) return;
+        var origem = ctx.content.origin(ctx.sim.stateWorld().origin);
+        ctx.ui.showAbertura(origem.name() != null ? origem.name() : "", origem.aberturaOuVazia());
+    }
+
     private void openPause() {
         sessao.captureThumb();
         ctx.menu.showPause();
@@ -306,6 +317,7 @@ public final class EtravaGame extends ApplicationAdapter {
                     originId != null ? originId : etrava.sim.world.World.ORIGEM_PADRAO);
             s.stateWorld().playerName = name == null ? "" : name;
             sessao.startGame(s);
+            mostrarAbertura(); // etapa 8 da demo
             LOG.info("Novo jogo: semente={}, nome='{}', ritmo={}", s.view().seed(), name,
                     pace == Simulation.PACE_EXPLORADOR ? "explorador" : pace > Simulation.PACE_NORMAL ? "contemplativo" : "normal");
         }
@@ -548,6 +560,10 @@ public final class EtravaGame extends ApplicationAdapter {
             Pixmap m = ctx.scene.playerMask;
             ctx.scene.playerMask = null;
             return m;
+        }
+
+        @Override public int playerSoloPixels() {
+            return ctx.scene == null ? -1 : ctx.scene.playerSoloPixels;
         }
 
         @Override public Pixmap grabScreen() {

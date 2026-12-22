@@ -138,6 +138,12 @@ public final class ComandosDeConsole {
                 ctx.ui.showEpilogue(lines, ctx.sim.stateWorld().origin);
                 return v.epilogue().isEmpty() ? "prévia: o capítulo ainda não terminou" : "";
             }
+            case "abertura": { // etapa 8 da demo: a página antes do primeiro passo, da origem de quem joga
+                var origem = ctx.content.origin(ctx.sim.stateWorld().origin);
+                if (origem.aberturaOuVazia().isEmpty()) return "a origem não tem abertura";
+                ctx.ui.showAbertura(origem.name(), origem.aberturaOuVazia());
+                return "";
+            }
             case "fimdemo": { // etapa 7 da demo: a página do fim da demo (prévia, se ainda não saiu)
                 List<String> lines = ctx.sim.previewFimDaDemo();
                 if (lines.isEmpty()) return "sem fim da demo no conteúdo";

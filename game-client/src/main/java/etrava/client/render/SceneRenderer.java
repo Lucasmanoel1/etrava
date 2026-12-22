@@ -163,7 +163,7 @@ public final class SceneRenderer implements Disposable {
     private static final double[] SEM_LIFT = {0, 0, 0};
 
     /** Modos de {@link #drawSorted}: cena, brilho, máscara de todos os personagens, máscara só do jogador. */
-    private static final int SCENE = 0, GLOW = 1, MASK_ALL = 2, MASK_PLAYER = 3;
+    private static final int SCENE = 0, GLOW = 1, MASK_ALL = 2, MASK_PLAYER = 3, MASK_SOLO = 4;
     /** Teto da luz de presença (D-090): o reforço nunca deixa o personagem mais claro que isto. */
     private static final float PRESENCE_CAP = 0.88f;
     /** Reforço da luz de presença dentro de casa, sobre a penumbra fixa do interior. */
@@ -176,6 +176,8 @@ public final class SceneRenderer implements Disposable {
     public boolean capturePlayerMask;
     /** Máscara do jogador do último pedido: branco onde ele aparece na tela; linhas de baixo para cima. */
     public Pixmap playerMask;
+    /** Etapa 8 (VT-03): pixels do jogador sem os outros personagens na frente (só o cenário tapa); -1 = não medido. */
+    public int playerSoloPixels = -1;
     private int width, height;
     private final List<List<ActorDraw>> buckets = new ArrayList<>();
 
@@ -566,6 +568,15 @@ public final class SceneRenderer implements Disposable {
             if (playerMask != null) playerMask.dispose();
             playerMask = Pixmap.createFromFrameBuffer(0, 0, width, height);
             maskFbo.end();
+            renderMask(camera, actors, player, bounds, animTime, MASK_SOLO);
+            maskFbo.begin();
+            Pixmap solo = Pixmap.createFromFrameBuffer(0, 0, width, height);
+            maskFbo.end();
+            int n = 0;
+            for (int y = 0; y < solo.getHeight(); y++)
+                for (int x = 0; x < solo.getWidth(); x++) if (((solo.getPixel(x, y) >>> 24) & 0xFF) >= 128) n++;
+            solo.dispose();
+            playerSoloPixels = n;
         }
     }
 
@@ -579,10 +590,14 @@ public final class SceneRenderer implements Disposable {
                 : light.ambient();
         double k = interior ? INTERIOR_PRESENCE : light.actorLift();
         if (k <= 1.001) return null;
+        // etapa 8 (D-209): de dia o ambiente já passa de 0,88 e o piso não agia; o teto sobe até 1 quando a noite
+        // acaba (contínuo entre night 0,3 e 0), para os personagens se destacarem um pouco do chão claro
+        double noite = interior ? 1 : light.night();
+        float teto = (float) (PRESENCE_CAP + (1 - PRESENCE_CAP) * Math.max(0, 1 - noite / 0.3));
         float[] f = new float[3];
         boolean raises = false;
         for (int i = 0; i < 3; i++) {
-            f[i] = (float) Math.min(PRESENCE_CAP, base[i] * k);
+            f[i] = (float) Math.min(teto, base[i] * k);
             raises |= f[i] > base[i] + 0.01;
         }
         return raises ? f : null;
@@ -721,7 +736,7 @@ public final class SceneRenderer implements Disposable {
      * objeto que o encobre. Com {@code glow}, tudo sai em preto, menos as camadas de brilho.
      */
     private void drawSorted(List<ActorDraw> actors, ActorDraw player, float[] b, float animTime, int mode) {
-        boolean glow = mode == GLOW, mask = mode == MASK_ALL || mode == MASK_PLAYER;
+        boolean glow = mode == GLOW, mask = mode == MASK_ALL || mode == MASK_PLAYER || mode == MASK_SOLO;
         ShaderProgram base = mask ? silhouetteShader : null;
         shaderAtual = base;
         for (List<ActorDraw> bucket : buckets) bucket.clear();
@@ -743,6 +758,7 @@ public final class SceneRenderer implements Disposable {
             if (!bucket.isEmpty()) {
                 bucket.sort(Comparator.comparingDouble(a -> a.x + a.y));
                 for (ActorDraw a : bucket) {
+                    if (mode == MASK_SOLO && a != player) continue; // VT-03: quanto do jogador o cenário deixa ver
                     float lit = mode == MASK_ALL || a == player ? 1f : 0f;
                     if (glow) batch.setColor(0f, 0f, 0f, 1f);
                     else if (mask) batch.setColor(lit, lit, lit, 1f);

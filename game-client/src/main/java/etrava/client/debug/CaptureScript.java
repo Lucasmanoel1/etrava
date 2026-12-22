@@ -51,6 +51,9 @@ public final class CaptureScript {
         void requestPlayerMask();
         /** A máscara pedida (linhas de baixo para cima), ou null. */
         Pixmap playerMask();
+
+        /** Pixels do jogador sem gente na frente (só o cenário tapa), do mesmo quadro da máscara; -1 = sem medida. */
+        default int playerSoloPixels() { return -1; }
         /** A tela do quadro atual, já com tudo desenhado (linhas de baixo para cima). */
         Pixmap grabScreen();
         /** Os Stages de interface que estão na tela agora (nome → Stage), para a checagem de limites. */
@@ -241,6 +244,9 @@ public final class CaptureScript {
     }
 
     /** Luminância média do jogador × a de uma moldura de 12 px de arte em volta dele (VT-03). */
+    /** Abaixo desta fração do jogador à vista (gente na frente), a cena fica "coberto", sem contar como falha. */
+    static final double MIN_VISIVEL = 0.70;
+
     private String measure(Shot s, Pixmap screen) {
         Pixmap mask = host.playerMask();
         int zoom = host.pixelScale();
@@ -269,6 +275,12 @@ public final class CaptureScript {
         if (count < 20) {
             mask.dispose();
             return head + ";;;oculto";
+        }
+        // etapa 8: gente parada na frente do jogador não é falta de contraste com o chão (o assunto do VT-03)
+        int solo = host.playerSoloPixels();
+        if (solo > 0 && count < solo * MIN_VISIVEL) {
+            mask.dispose();
+            return head + String.format(Locale.ROOT, ";;%.2f;coberto", count / (double) solo);
         }
         int r = 12 * zoom;
         double sumR = 0;

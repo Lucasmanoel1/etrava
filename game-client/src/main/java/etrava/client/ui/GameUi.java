@@ -210,6 +210,11 @@ public final class GameUi implements Disposable {
     /** Alguma página cheia (epílogo, derrota, morte) está na tela. */
     public boolean pageOpen() { return pagina.aberta(); }
 
+    private Runnable onMenuPrincipal = () -> com.badlogic.gdx.Gdx.app.exit();
+
+    /** Etapa 8 da demo: quem leva ao menu principal (a página do fim da demo); sem ninguém, fecha o jogo. */
+    public void onMenuPrincipal(Runnable handler) { this.onMenuPrincipal = handler; }
+
     /** Quem trata o pedido de carregar um save da tela de morte (recebe o nome do save). */
     public void onLoad(Consumer<String> handler) { this.onLoad = handler; }
 
@@ -225,6 +230,14 @@ public final class GameUi implements Disposable {
     public void closeDeath() {
         deathOpen = false;
         closeEpilogue();
+    }
+
+    /** Etapa 8 da demo: a página antes do primeiro passo de um jogo novo, com as teclas no rodapé. */
+    public void showAbertura(String titulo, List<String> linhas) {
+        if (linhas == null || linhas.isEmpty()) return;
+        List<String> todas = new java.util.ArrayList<>(linhas);
+        todas.add(texts.get("abertura.como"));
+        abrirPagina(titulo, todas, texts.get("abertura.teclas"), List.of(fechar("abertura.comecar")), null, List.of(), false);
     }
 
     /** Um documento aberto para ler (RF-124): carta, registro, bilhete. */
@@ -264,15 +277,18 @@ public final class GameUi implements Disposable {
 
     /**
      * Etapa 7 da demo: o epílogo do Ato II na página do epílogo, com as saídas do fim da demo. "Seguir
-     * jogando" fecha e o mundo continua; "Créditos" volta a esta mesma página; "Sair" fecha o jogo (o
-     * autosave já foi feito quando a página abriu).
+     * jogando" fecha e o mundo continua; "Créditos" volta a esta mesma página; "Menu principal" (etapa 8)
+     * leva ao menu, de onde se continua ou sai (o autosave já foi feito quando a página abriu).
      */
     public void showFimDaDemo(List<String> lines, String origem) {
         boolean aprendiz = origem == null || origem.equals(etrava.sim.content.OriginDef.PADRAO);
         abrirPagina(texts.get("fim_demo.titulo"), lines, texts.get("fim_demo.dica"),
                 List.of(fechar("fim_demo.seguir"),
                         new TelaPagina.Opcao(texts.get("menu.creditos"), () -> abrirCreditos(() -> showFimDaDemo(lines, origem))),
-                        new TelaPagina.Opcao(texts.get("fim_demo.sair"), com.badlogic.gdx.Gdx.app::exit)),
+                        new TelaPagina.Opcao(texts.get("fim_demo.menu"), () -> {
+                            closeEpilogue();
+                            onMenuPrincipal.run();
+                        })),
                 null, aprendiz ? List.of("ilustracao.epilogo_vila", "ilustracao.epilogo_arvore") : List.of(), false);
     }
 

@@ -1,0 +1,10 @@
+# Etapa 8 da demo (D-209): presença dos personagens de dia. Antes × depois do piso de luz diurno.
+# gradlew :game-client:captures -Proteiro=demo8_luz -Psaida=build/demo8_luz_<antes|depois>
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: vila_9h, area: vila, cmds: ["tp 30 33", "hora 9", "zoom 2"]}
+  - {nome: vila_7h, area: vila, cmds: ["tp 30 33", "hora 7", "zoom 2"]}
+  - {nome: grama_12h, area: vila, cmds: ["tp 24 42", "hora 12", "zoom 3"]}
+  - {nome: brasa_12h, area: brasa_velha, cmds: ["tp 31 17", "hora 12", "zoom 2"]}
+  - {nome: fundo_10h, area: fornal_fundo, cmds: ["tp 25.5 28.5", "hora 10", "zoom 2"]}
+  - {nome: vila_noite, area: vila, cmds: ["tp 30 33", "hora 21", "zoom 2"]}

@@ -19,8 +19,8 @@
 4. **Falas de Pedra-Mansa, do Posto e dos forasteiros:** 21 personagens (o aprendiz não conversa). **Aprovada** (D-206).
 5. **Falas de Brasa-Velha, da Rota e das caravanas:** 19 personagens (os 2 novos já tinham). **Aprovada** (D-207).
 6. **Falas de Fornal:** 10 personagens (Hedda Lom já tinha), mais frases soltas para os figurantes da rua. **Aprovada** (D-207).
-7. **Fim da demo:** epílogo do Ato II no dia 60, conforme o que você fez, tela de encerramento e opção de seguir jogando. **Feita** (D-208).
-8. **Começo e acabamento:** primeiros 20 minutos mais claros, retratos que faltam em Fornal, falha do VT-03 e pendências visuais.
+7. **Fim da demo:** epílogo do Ato II no dia 60, conforme o que você fez, tela de encerramento e opção de seguir jogando. **Aprovada** (D-208).
+8. **Começo e acabamento:** primeiros 20 minutos mais claros, retratos que faltam em Fornal, falha do VT-03 e pendências visuais. **Feita** (D-209).
 9. **Teste geral:** 60 dias nas duas origens em 20 sementes, desempenho, você e mais alguém jogando, e correções.
 10. **Entrega:** versão 0.4.0 "Demo", pacote para Windows testado em outro PC, capturas e texto de apresentação.
 
