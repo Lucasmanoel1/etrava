@@ -295,6 +295,7 @@ public final class Simulation {
             }
             acoes.approachTalk(events);
             acoes.approachContainer(events);
+            acoes.approachDetail(events);
             acoes.approachStrike(events);
             troca.takeExit(events);
             if (!world.conversaParaMundo() && world.trade == null) {

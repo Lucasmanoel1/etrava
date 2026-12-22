@@ -8,7 +8,19 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Mais jogo, sem infantilizar (D-226) — PARADA, para o diretor jogar
+## O mapa se examina (D-227) — PARADA, para o diretor jogar
+**Feito (pedido de 2026-12-22):**
+- **124 coisas para examinar** nas áreas do jogo, com 211 textos que mudam com a hora, o tempo e a história. Clique para ler; **Alt** mostra o nome das que estão por perto.
+- **25 objetos novos** no cenário, em 46 lugares: altar de bonés, amarelinha, quadros de avisos, velas no forno sete, botas na beira do canal.
+- Vinte têm uma segunda camada para quem tem Observação. Algumas se ligam entre si, sem aviso.
+
+**Como ver:** andar pela praça de Pedra-Mansa e segurar Alt. Console: `examinar poco_vila`, `nomes`. Capturas em `docs/capturas/detalhes/` (`-Proteiro=detalhes`). Formato em `CONTENT.md`, "Detalhes".
+
+**Testes:** 543 verdes; `validateContent` 0 aviso; fumaça 27 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 336/0; VT-03 176/0; AT-16 ok; `testeDaDemo` 120 partidas, 0 falha. Fumaça, VT-01, VT-03 e AT-16 rodaram antes de mudar de lugar o cavalete da praça e o altar de Fornal; o resto foi repetido depois.
+
+**Não resolvido:** os robôs não julgam texto; as 211 descrições precisam da leitura do diretor. As trocas de texto por etapa de história foram validadas, mas não vistas uma a uma no jogo.
+
+## Mais jogo, sem infantilizar (D-226)
 **Feito (pedido de 2026-12-22):**
 - **Mentira**, jogo de dados de blefe, com seis pessoas: Lauro e Ciro na taverna, Ilka e Emil no bar de Fornal, Quirino e Teodoro no Cadinho. Vale dinheiro; cada um tem um gesto quando blefa; dá para trapacear e ser pego.
 - **28 imprevistos** no meio dos trabalhos, com risco em palavras e consequência. O primeiro serviço da partida sempre tem um.

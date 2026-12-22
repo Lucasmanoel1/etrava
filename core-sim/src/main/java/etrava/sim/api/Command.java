@@ -57,6 +57,9 @@ public sealed interface Command {
     /** Ir até um contêiner e abri-lo. */
     record OpenContainer(String containerId) implements Command {}
 
+    /** Ir até um detalhe do mapa e examiná-lo (D-227). */
+    record Examine(String detailId) implements Command {}
+
     /** Com o comércio aberto: comprar uma unidade. */
     record Buy(String itemId) implements Command {}
 

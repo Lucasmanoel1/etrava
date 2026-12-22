@@ -108,6 +108,8 @@ public final class ContentDb {
     private final Map<String, NewsDef> news = new LinkedHashMap<>();
     private final Map<String, CrowdDef> crowds = new LinkedHashMap<>();
     private final Map<String, PassanteDef> passantes = new LinkedHashMap<>();
+    private final Map<String, DetailDef> details = new LinkedHashMap<>();
+    private final Map<String, List<DetailDef>> detailsByArea = new LinkedHashMap<>();
     private EconomyDef economy = EconomyDef.PADRAO;
     private TravelDef travel = TravelDef.PADRAO;
     private final List<String> problems = new ArrayList<>();
@@ -144,6 +146,7 @@ public final class ContentDb {
         db.loadWorld(contentDir);
         db.loadMap(contentDir);
         db.loadEconomy(contentDir);
+        db.loadDetails(contentDir);
         db.list(contentDir, "enemies", new TypeReference<List<EnemyDef>>() {}, EnemyDef::id, db.enemies, "inimigo");
         db.list(contentDir, "allies", new TypeReference<List<AllyDef>>() {}, AllyDef::id, db.allies, "aliado");
         db.list(contentDir, "encounters", new TypeReference<List<EncounterDef>>() {}, EncounterDef::id,
@@ -299,6 +302,35 @@ public final class ContentDb {
     }
 
     /** Itens, comerciantes, trabalhos, contêineres, habilidades e a origem (M5). Arquivo ausente = lista vazia. */
+    /** O que se examina no mapa (D-227): cada um vira um diálogo narrado e, se traz um objeto, um prop a mais na área. */
+    private void loadDetails(Path contentDir) {
+        list(contentDir, "details", new TypeReference<List<DetailDef>>() {}, DetailDef::id, details, "detalhe");
+        String pista = text("detalhe.pista", "Há mais alguma coisa aqui. Você olha e não acha o quê.");
+        Map<String, List<PropPlacement>> aMais = new LinkedHashMap<>();
+        for (DetailDef d : details.values()) {
+            AreaDef area = areas.get(d.area());
+            double[] p = d.ponto(area);
+            if (p == null) {
+                problem("details", "detalhe '" + d.id() + "': área ou ponto inexistente: " + d.area() + " " + d.at());
+                continue;
+            }
+            if (d.prop() != null) aMais.computeIfAbsent(d.area(), k -> new ArrayList<>()).add(new PropPlacement(d.prop(), null, p[0], p[1], 0));
+            if (!d.examinavel()) continue;
+            try {
+                dialogues.put(d.dialogo(), d.conversa(pista));
+                detailsByArea.computeIfAbsent(d.area(), k -> new ArrayList<>()).add(d);
+            } catch (Exception e) {
+                problem("details", "detalhe '" + d.id() + "': " + e.getMessage());
+            }
+        }
+        aMais.forEach((id, novos) -> {
+            AreaDef a = areas.get(id);
+            List<PropPlacement> todos = new ArrayList<>(a.props());
+            todos.addAll(novos);
+            areas.put(id, new AreaDef(a.id(), a.width(), a.height(), a.terrain(), a.collision(), List.copyOf(todos), a.spots(), a.spawns()));
+        });
+    }
+
     private void loadEconomy(Path contentDir) {
         list(contentDir, "items", new TypeReference<List<ItemDef>>() {}, ItemDef::id, items, "item");
         list(contentDir, "merchants", new TypeReference<List<MerchantDef>>() {}, MerchantDef::id, merchants,
@@ -501,6 +533,9 @@ public final class ContentDb {
     /** Grupos com reputação guardada (content/world/groups, F4-01). */
     public Map<String, GroupDef> groups() { return groups; }
     /** Moedas do mundo (content/world/currencies). */
+    public Map<String, DetailDef> details() { return details; }
+    /** O que se examina numa área, na ordem dos arquivos. */
+    public List<DetailDef> details(String area) { return detailsByArea.getOrDefault(area, List.of()); }
     public Map<String, CurrencyDef> currencies() { return currencies; }
     /** Lugares nomeados (content/world/locations). */
     public Map<String, LocationDef> locations() { return locations; }

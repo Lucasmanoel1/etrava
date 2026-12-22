@@ -204,6 +204,19 @@ public final class ComandosDeConsole {
                 if (p.length > 3) escolherQue("Mentira");
                 return "";
             }
+            case "nomes": // D-227 (capturas): como se Alt estivesse apertado
+                ctx.mostrarNomes = p.length < 2 || !p[1].equals("nao");
+                return "";
+            case "examinar": { // D-227 (depuração, capturas): leva até a coisa e olha
+                var det = p.length < 2 ? null : ctx.content.details().get(p[1]);
+                if (det == null) return "detalhes: " + String.join(", ", ctx.content.details().keySet());
+                double[] onde = det.area().equals(v.areaId()) ? det.ponto(ctx.sim.area()) : null;
+                if (onde == null) return "esse detalhe fica em " + det.area();
+                fecharTudo();
+                irPerto(onde[0], onde[1], 0);
+                ctx.sim.submit(new Command.Examine(det.id()));
+                return "";
+            }
             case "imprevisto": { // D-226 (depuração, capturas): abre um imprevisto do trabalho agora
                 var inc = p.length < 2 ? null : ctx.content.incidents().get(p[1]);
                 if (inc == null) return "imprevistos: " + String.join(", ", ctx.content.incidents().keySet());

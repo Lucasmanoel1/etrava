@@ -1686,3 +1686,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Tom:** nada de pontos, conquista, contagem ou festa na tela. O que se ganha é dinheiro, opinião e vergonha.
 - **Sem mudança no save:** só marcas e variáveis. Não se salva no meio da partida nem do serviço.
 - **Descartado:** minijogo de martelo no ritmo (repetitivo e com cara de jogo de celular); mostrar a porcentagem exata; carta e xadrez (regras longas).
+
+## D-227 — O mapa se examina
+- **Data:** 2026-12-22. **Pedido do diretor:** "tem que dar mais detalhes ao jogo, os detalhes que são importantes, a riqueza do mapa".
+- **Diagnóstico:** o PRD pede objetos que se inspecionam (RF-009) e uma camada a mais para quem observa bem (RF-184). Nenhum dos dois existia: o cenário era bonito e mudo.
+- **Decisão:** 124 detalhes em `content/details/*.yaml`, cada um lido como diálogo narrado, sem retrato. O texto muda com hora, tempo, arco e o que o jogador fez. Vinte têm uma segunda camada por Observação; sem ela, fica só a pista de que há mais. Alguns ensinam um fato (fonte "olhos"), poucos têm escolha.
+- **Objetos novos:** 25 vestígios feitos no Blender por script (`construcoes/vestigios.py`), postos 46 vezes. O `ContentDb` os soma à área na carga; os mapas e seus geradores não mudaram.
+- **Alt mostra os nomes** do que há por perto; o que já se viu fica apagado. Não é marcador de missão: mostra tudo por igual, importe ou não.
+- **Fios sem aviso:** alguns detalhes se ligam entre si (o cavalo riscado no batente, no mato e na pedra pequena), e nada no jogo diz que há um fio.
+- **Leitor de regras mais rígido:** `time` com campo desconhecido agora é erro. Antes virava uma condição sempre verdadeira.
+- **Sem mudança no formato do save:** só marcas (`visto.*`).
+- **Descartado:** brilho ou ícone sobre as coisas (cara de caça ao tesouro); contador de detalhes vistos.

@@ -131,6 +131,8 @@ public final class World implements WorldView {
     public final Map<String, Integer> containerRestock = new TreeMap<>();
     /** Contêiner até o qual o jogador está indo (null = nenhum). */
     public String pendingContainer;
+    /** Detalhe do mapa que o jogador vai examinar ao chegar perto (D-227). Não vai para o save. */
+    public String pendingDetail;
     /** Trabalho ou comércio pedido por um diálogo; começa quando a conversa acaba. Não vai para o save. */
     public String pendingJob, pendingTrade;
     /** Trabalho parado por um imprevisto (D-226): segue assim que a conversa fechar. Não vai para o save. */

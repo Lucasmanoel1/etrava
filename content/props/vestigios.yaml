@@ -1,0 +1,130 @@
+# Vestígios (D-227): coisas pequenas que se examinam. Quem os põe no mapa é content/details/*.yaml.
+- id: vest_flores
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_cavalinho
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_botas
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_balde
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_velas
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+  lights:
+    - {offset: [0.0, 0.1, 0.4], radius: 2.0, color: [1.0, 0.66, 0.34]}
+- id: vest_roda
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_fogueira_fria
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_pilha_pedras
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_trouxa
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_ferramentas
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_cesto_macas
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_cacos
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_mural
+  category: vestigio
+  footprint: [1.4, 0.3]
+  height: 1.6
+  blocks: true
+- id: vest_altar
+  category: vestigio
+  footprint: [0.9, 0.6]
+  height: 0.6
+  blocks: true
+  lights:
+    - {offset: [0.0, 0.1, 0.4], radius: 2.0, color: [1.0, 0.66, 0.34]}
+- id: vest_pesca
+  category: vestigio
+  footprint: [0.4, 0.4]
+  height: 1.0
+  blocks: false
+- id: vest_engrenagem
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_ossada
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_tigela
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_carta
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_fitas
+  category: vestigio
+  footprint: [0.2, 0.2]
+  height: 1.35
+  blocks: false
+- id: vest_garrafas
+  category: vestigio
+  footprint: [0.5, 0.5]
+  height: 0.4
+  blocks: false
+- id: vest_cavalete
+  category: vestigio
+  footprint: [1.2, 0.5]
+  height: 0.65
+  blocks: true
+- id: vest_vasos
+  category: vestigio
+  footprint: [0.8, 0.4]
+  height: 0.5
+  blocks: false
+- id: vest_lenha
+  category: vestigio
+  footprint: [0.8, 0.6]
+  height: 0.5
+  blocks: true
+- id: vest_amarelinha
+  category: vestigio
+  footprint: [3.4, 1.0]
+  height: 0.01
+  blocks: false

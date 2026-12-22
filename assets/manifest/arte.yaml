@@ -8554,6 +8554,287 @@
   source: "Blender (tools/blender/natureza/toco.yaml) + pixelizador"
   license: "proprio"
   set: "ferrugem"
+- id: "prop.vest_altar"
+  type: "sprite"
+  file: "arte/natureza/vest_altar.png"
+  anchor:
+  - 57.0
+  - 58.0
+  frames: 6
+  fps: 7.0
+  emissive: "arte/natureza/vest_altar_brilho.png"
+  meta: "arte/natureza/vest_altar.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_amarelinha"
+  type: "sprite"
+  file: "arte/natureza/vest_amarelinha.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_amarelinha.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_balde"
+  type: "sprite"
+  file: "arte/natureza/vest_balde.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_balde.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_botas"
+  type: "sprite"
+  file: "arte/natureza/vest_botas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_botas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_cacos"
+  type: "sprite"
+  file: "arte/natureza/vest_cacos.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_cacos.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_carta"
+  type: "sprite"
+  file: "arte/natureza/vest_carta.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_carta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_cavalete"
+  type: "sprite"
+  file: "arte/natureza/vest_cavalete.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_cavalete.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_cavalinho"
+  type: "sprite"
+  file: "arte/natureza/vest_cavalinho.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_cavalinho.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_cesto_macas"
+  type: "sprite"
+  file: "arte/natureza/vest_cesto_macas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_cesto_macas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_engrenagem"
+  type: "sprite"
+  file: "arte/natureza/vest_engrenagem.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_engrenagem.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_ferramentas"
+  type: "sprite"
+  file: "arte/natureza/vest_ferramentas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_ferramentas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_fitas"
+  type: "sprite"
+  file: "arte/natureza/vest_fitas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_fitas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_flores"
+  type: "sprite"
+  file: "arte/natureza/vest_flores.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_flores.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_fogueira_fria"
+  type: "sprite"
+  file: "arte/natureza/vest_fogueira_fria.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_fogueira_fria.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_garrafas"
+  type: "sprite"
+  file: "arte/natureza/vest_garrafas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_garrafas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_lenha"
+  type: "sprite"
+  file: "arte/natureza/vest_lenha.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_lenha.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_mural"
+  type: "sprite"
+  file: "arte/natureza/vest_mural.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_mural.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_ossada"
+  type: "sprite"
+  file: "arte/natureza/vest_ossada.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_ossada.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_pesca"
+  type: "sprite"
+  file: "arte/natureza/vest_pesca.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_pesca.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_pilha_pedras"
+  type: "sprite"
+  file: "arte/natureza/vest_pilha_pedras.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_pilha_pedras.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_roda"
+  type: "sprite"
+  file: "arte/natureza/vest_roda.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_roda.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_tigela"
+  type: "sprite"
+  file: "arte/natureza/vest_tigela.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_tigela.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_trouxa"
+  type: "sprite"
+  file: "arte/natureza/vest_trouxa.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_trouxa.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_vasos"
+  type: "sprite"
+  file: "arte/natureza/vest_vasos.png"
+  anchor:
+  - 57.0
+  - 58.0
+  meta: "arte/natureza/vest_vasos.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vest_velas"
+  type: "sprite"
+  file: "arte/natureza/vest_velas.png"
+  anchor:
+  - 57.0
+  - 58.0
+  frames: 6
+  fps: 7.0
+  emissive: "arte/natureza/vest_velas_brilho.png"
+  meta: "arte/natureza/vest_velas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
 - id: "tile.agua"
   type: "tile"
   file: "arte/chao/agua.png"

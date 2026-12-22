@@ -839,6 +839,14 @@ final class NarrativeValidator {
                 else if (db.jobs().get(j).porTrecho()) errors.add("incidents.yaml: " + where + ": '" + j + "' é trabalho de viagem");
             condition("incidents.yaml", where, i.condition());
         }
+        for (etrava.sim.content.DetailDef d : db.details().values()) { // D-227
+            String where = "detalhe '" + d.id() + "'";
+            if (d.prop() != null && !db.props().containsKey(d.prop())) errors.add("details: " + where + ": prop inexistente '" + d.prop() + "'");
+            if (d.prop() == null && !d.examinavel()) errors.add("details: " + where + ": sem 'see' e sem 'prop' não é nada");
+            if (!d.examinavel()) continue;
+            if (d.name() == null || d.name().isBlank()) errors.add("details: " + where + ": sem 'name'");
+            if (d.see().get(d.see().size() - 1).has("when")) errors.add("details: " + where + ": o último 'see' não pode ter 'when' (sempre há o que ver)");
+        }
         for (etrava.sim.content.GameDef g : db.games().values()) { // D-226
             String where = "jogador '" + g.npc() + "'";
             npc("games.yaml", where, g.npc());

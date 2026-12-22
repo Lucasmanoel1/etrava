@@ -1,0 +1,58 @@
+# D-227: vestígios pequenos, para examinar. Formas em construcoes/vestigios.py; pegadas em content/props/vestigios.yaml.
+tipo: vestigios
+id: vestigios
+quadro: [250, 170]
+ancora: [118, 118]
+manifesto:
+  - {id: prop.vest_flores, folhas: [vest_flores]}
+  - {id: prop.vest_cavalinho, folhas: [vest_cavalinho]}
+  - {id: prop.vest_botas, folhas: [vest_botas]}
+  - {id: prop.vest_balde, folhas: [vest_balde]}
+  - {id: prop.vest_velas, folhas: [vest_velas]}
+  - {id: prop.vest_roda, folhas: [vest_roda]}
+  - {id: prop.vest_fogueira_fria, folhas: [vest_fogueira_fria]}
+  - {id: prop.vest_pilha_pedras, folhas: [vest_pilha_pedras]}
+  - {id: prop.vest_trouxa, folhas: [vest_trouxa]}
+  - {id: prop.vest_ferramentas, folhas: [vest_ferramentas]}
+  - {id: prop.vest_cesto_macas, folhas: [vest_cesto_macas]}
+  - {id: prop.vest_cacos, folhas: [vest_cacos]}
+  - {id: prop.vest_mural, folhas: [vest_mural]}
+  - {id: prop.vest_altar, folhas: [vest_altar]}
+  - {id: prop.vest_pesca, folhas: [vest_pesca]}
+  - {id: prop.vest_engrenagem, folhas: [vest_engrenagem]}
+  - {id: prop.vest_ossada, folhas: [vest_ossada]}
+  - {id: prop.vest_tigela, folhas: [vest_tigela]}
+  - {id: prop.vest_carta, folhas: [vest_carta]}
+  - {id: prop.vest_fitas, folhas: [vest_fitas]}
+  - {id: prop.vest_garrafas, folhas: [vest_garrafas]}
+  - {id: prop.vest_cavalete, folhas: [vest_cavalete]}
+  - {id: prop.vest_vasos, folhas: [vest_vasos]}
+  - {id: prop.vest_lenha, folhas: [vest_lenha]}
+  - {id: prop.vest_amarelinha, folhas: [vest_amarelinha]}
+elementos:
+  - {nome: vest_flores, forma: flores}
+  - {nome: vest_cavalinho, forma: cavalinho}
+  - {nome: vest_botas, forma: botas}
+  - {nome: vest_balde, forma: balde}
+  - {nome: vest_velas, forma: velas, quadros: 6, fps: 7}
+  - {nome: vest_roda, forma: roda}
+  - {nome: vest_fogueira_fria, forma: fogueira_fria}
+  - {nome: vest_pilha_pedras, forma: pilha_pedras}
+  - {nome: vest_trouxa, forma: trouxa}
+  - {nome: vest_ferramentas, forma: ferramentas}
+  - {nome: vest_cesto_macas, forma: cesto_macas}
+  - {nome: vest_cacos, forma: cacos}
+  - {nome: vest_mural, forma: mural}
+  - {nome: vest_altar, forma: altar, quadros: 6, fps: 7}
+  - {nome: vest_pesca, forma: pesca}
+  - {nome: vest_engrenagem, forma: engrenagem}
+  - {nome: vest_ossada, forma: ossada}
+  - {nome: vest_tigela, forma: tigela}
+  - {nome: vest_carta, forma: carta}
+  - {nome: vest_fitas, forma: fitas}
+  - {nome: vest_garrafas, forma: garrafas}
+  - {nome: vest_cavalete, forma: cavalete}
+  - {nome: vest_vasos, forma: vasos}
+  - {nome: vest_lenha, forma: lenha}
+  - {nome: vest_amarelinha, forma: amarelinha}
+pixelizador: {ambiente: 0.32, difusa: 0.54}

@@ -875,6 +875,15 @@ public final class EtravaGame extends ApplicationAdapter {
             boolean leaving = entry != null && entry.interior() || to != null && !to.interior() && !"estrutura".equals(entrada.hoverExit.to());
             if (headAnchor(spot)) ctx.hud.rotulo(px[0], px[1], ctx.texts.get(leaving ? "porta.ir" : "porta.entrar", where), 1f);
         }
+        // D-227: com Alt, o nome do que há em volta para examinar; sem Alt, só o do que está sob o cursor. O já visto fica apagado
+        boolean alt = ctx.mostrarNomes || Gdx.input.isKeyPressed(Input.Keys.ALT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.ALT_RIGHT);
+        if (v.dialogue() == null && v.trade() == null) for (var d : ctx.content.details(v.areaId())) {
+            boolean aponta = d == entrada.hoverDetalhe;
+            double[] p = d.ponto(ctx.sim.area());
+            if (!aponta && (!alt || Math.hypot(p[0] - v.playerX(), p[1] - v.playerY()) > 11)) continue;
+            ctx.camera.worldPxToScreen(IsoProjection.sx(p[0], p[1]), IsoProjection.sy(p[0], p[1], 0) + 58, px);
+            ctx.hud.rotulo(px[0], px[1], d.name(), aponta ? 1f : ctx.sim.stateWorld().flags.getOrDefault(d.marca(), false) ? 0.45f : 0.9f);
+        }
         if (entrada.hoverContainer != null) {
             var c = ctx.content.containers().get(entrada.hoverContainer);
             double[] p = ctx.sim.economy().containerPoint(c);

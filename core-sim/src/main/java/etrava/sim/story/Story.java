@@ -592,8 +592,8 @@ public final class Story {
         session.extraTicks = 0; // F4-06: o efeito esperar do nó soma aqui
         session.autoAt = -1;
         if (!node.branch().isEmpty()) { // desvio: a sorte ou o estado do mundo decidem o próximo nó
-            applyAll(node.effects(), session.npcId, "npc:" + session.npcId, events);
-            applyAll(node.stage(), session.npcId, "npc:" + session.npcId, events);
+            applyAll(node.effects(), session.npcId, fonte(session), events);
+            applyAll(node.stage(), session.npcId, fonte(session), events);
             for (DialogueDef.Start b : node.branch()) {
                 if (test(b.when(), session.npcId)) {
                     enter(session, dialogue, b.target(), events);
@@ -614,7 +614,7 @@ public final class Story {
                 return;
             }
             text = (text.isBlank() ? "" : text + " ") + content.facts().get(news.fact()).text(news.version());
-            learn(PLAYER, news.fact(), news.version(), "claim", "npc:" + session.npcId, events);
+            learn(PLAYER, news.fact(), news.version(), "claim", fonte(session), events);
         }
         etrava.sim.content.OpeningsDef.Line abertura = null;
         if (session.abrindo && node.gossip() == null && node.speaker() == null && !node.keep()
@@ -629,8 +629,8 @@ public final class Story {
         session.nodeId = nodeId;
         String speaker = node.speaker() != null ? node.speaker() : session.npcId;
         if (node.branch().isEmpty()) {
-            applyAll(node.effects(), session.npcId, "npc:" + speaker, events);
-            applyAll(node.stage(), session.npcId, "npc:" + speaker, events);
+            applyAll(node.effects(), session.npcId, speaker == null ? fonte(session) : "npc:" + speaker, events);
+            applyAll(node.stage(), session.npcId, speaker == null ? fonte(session) : "npc:" + speaker, events);
         }
         NpcDef speakerDef = speaker == null ? null : content.npcs().get(speaker);
         session.speakerName = speakerDef != null && !(session.narrada && node.speaker() == null) ? speakerDef.displayName() : session.npcName;
@@ -660,7 +660,7 @@ public final class Story {
     private void listarEscolhas(DialogueSession session, DialogueDef.Node node) {
         session.choices.clear();
         session.choiceIndex.clear();
-        int vez = aberturas.conversas(session.npcId);
+        int vez = session.npcId == null ? 0 : aberturas.conversas(session.npcId);
         for (int i = 0; i < node.choices().size(); i++) {
             DialogueDef.Choice c = node.choices().get(i);
             if (session.resposta != null && c.despedida()) continue;
@@ -856,7 +856,7 @@ public final class Story {
         }
         DialogueDef.Choice choice = node.choices().get(s.choiceIndex.get(index));
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
-        applyAll(choice.effects(), s.npcId, "npc:" + s.npcId, events);
+        applyAll(choice.effects(), s.npcId, fonte(s), events);
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)
         if (choice.target() == null) close(events);
         else enter(s, content.dialogues().get(s.dialogueId), choice.target(), events);
@@ -893,17 +893,30 @@ public final class Story {
         DialogueDef dialogue = content.dialogues().get(id);
         NpcDef def = content.npcs().get(job.giver());
         if (dialogue == null || def == null || world.dialogue != null) return false;
+        return narrar(dialogue, def.id(), job.displayName(), def.portraitId(), events);
+    }
+
+    /** Examina uma coisa do mapa (D-227): ninguém fala, só se lê o que está ali. */
+    public boolean examinar(etrava.sim.content.DetailDef def, List<SimEvent> events) {
+        DialogueDef dialogue = content.dialogues().get(def.dialogo());
+        return dialogue != null && world.dialogue == null && narrar(dialogue, null, def.name(), null, events);
+    }
+
+    private boolean narrar(DialogueDef dialogue, String npcId, String nome, String retrato, List<SimEvent> events) {
         for (DialogueDef.Start st : dialogue.start()) {
-            if (!test(st.when(), def.id())) continue;
-            DialogueSession session = new DialogueSession(id, def.id(), job.displayName(), def.portraitId());
+            if (!test(st.when(), npcId)) continue;
+            DialogueSession session = new DialogueSession(dialogue.id(), npcId, nome, retrato);
             session.narrada = true;
             world.dialogue = session;
-            events.add(new SimEvent.DialogueOpened(def.id()));
+            events.add(new SimEvent.DialogueOpened(npcId));
             enter(session, dialogue, st.target(), events);
             return world.dialogue != null;
         }
         return false;
     }
+
+    /** De onde veio o que se soube nesta conversa: da pessoa ou, examinando, dos próprios olhos. */
+    private static String fonte(DialogueSession s) { return s.npcId == null ? "olhos" : "npc:" + s.npcId; }
 
     /** Treina cada habilidade exigida pela condição de uma escolha. */
     private void trainBy(Condition c) {
@@ -933,7 +946,7 @@ public final class Story {
             return;
         }
         DialogueDef.Node node = currentNode();
-        if (node != null) applyAll(node.onLeave(), s.npcId, "npc:" + s.npcId, events);
+        if (node != null) applyAll(node.onLeave(), s.npcId, fonte(s), events);
         if (s.cena && node != null && node.next() != null) { // a cena não espera por ele: o resto roda sem tela
             rodarSemJogador(content.dialogues().get(s.dialogueId), node.next(), events);
         }
@@ -958,10 +971,10 @@ public final class Story {
             answer = content.text("dialogo.nao_sei", "Disso eu não sei nada.");
         } else if (theirs.version().equals(mine)) {
             answer = content.text("dialogo.ouvi_igual", "Foi o que chegou aqui também.");
-            learn(PLAYER, factId, theirs.version(), "claim", "npc:" + s.npcId, events);
+            learn(PLAYER, factId, theirs.version(), "claim", fonte(s), events);
         } else {
             answer = fact.text(theirs.version());
-            learn(PLAYER, factId, theirs.version(), "claim", "npc:" + s.npcId, events);
+            learn(PLAYER, factId, theirs.version(), "claim", fonte(s), events);
         }
         s.speakerName = s.npcName;
         s.text = answer;
@@ -985,7 +998,7 @@ public final class Story {
             registrarCena(fechada.dialogueId, true);
             return;
         }
-        grupo.aoFecharConversa(npcId, events);
+        if (npcId != null) grupo.aoFecharConversa(npcId, events);
     }
 
     // ---------------------------------------------------------------- conversas ambientes

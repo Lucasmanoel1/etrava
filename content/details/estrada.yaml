@@ -1,0 +1,202 @@
+# O que se examina na estrada, no Posto, na estrada do cobre, no vau e no buraco do campo (D-227).
+- id: placa_encruzilhada
+  area: estrada
+  at: [56.8, 20.0]
+  name: A placa
+  see:
+    - {when: {arc: {id: b1_rota, stage: [anuncio, cobranca, primeira_safra]}}, text: "Pregaram um papel novo por cima da distância. Quem lê sabe quanto custa ir, e não sabe mais quanto falta."}
+    - {text: "Brasa-Velha a leste, os Cantões ao sul. A tábua do norte foi arrancada, e ninguém no Posto diz o que estava escrito."}
+- id: pilha_viajantes
+  area: estrada
+  at: [44.5, 18.4]
+  name: Pilha de pedras
+  prop: vest_pilha_pedras
+  see:
+    - when: {flag: pos_pedra_na_estrada}
+      text: "A sua pedra ainda está em cima. Puseram outra por cima dela."
+    - text: "Cada um que passa põe uma pedra. Uns, para voltar. Outros, porque o de antes pôs."
+      choices:
+        - {text: "(pôr uma pedra)", effects: [{setFlag: pos_pedra_na_estrada}], goto: pos}
+        - {text: "(seguir)"}
+  nodes:
+    pos: {text: "A pilha treme e decide ficar. Não muda nada. Você anda os próximos vinte passos um pouco mais leve."}
+- id: fogueira_curva
+  area: estrada
+  at: [29.9, 22.7]
+  name: Fogueira apagada
+  prop: vest_fogueira_fria
+  see:
+    - when: {arc: {id: h4_posto, stage: [rastros, ataque]}}
+      text: "A cinza está morna embaixo. Rastro de quatro ou cinco, bota boa, e nenhuma pegada saindo para a estrada."
+      effects: [{learn: {who: player, fact: rastros_na_curva, certainty: witnessed}}]
+    - {when: {arc: {id: h4_posto, stage: [defendido, roubado]}}, text: "Fria, e ninguém voltou. Deixaram uma colher e um pão mordido: saíram com pressa ou com medo."}
+    - {text: "Fogueira de viajante, velha. As pedras foram postas em círculo por quem tinha tempo."}
+  deep: {min: 26, text: "Um deles dormiu longe dos outros, de costas para o fogo. Deixou a forma do corpo no capim, e ela é pequena. É quase um menino."}
+- id: ossada_mula
+  area: estrada
+  at: [19.4, 22.6]
+  name: Ossos
+  prop: vest_ossada
+  see:
+    - {text: "Uma mula. O arreio foi tirado com cuidado, e o dono andou o resto do caminho com a carga nas costas: vê-se pelo lugar onde ele sentou para chorar ou para descansar."}
+- id: roda_partida
+  area: estrada
+  at: [48.6, 24.8]
+  name: Roda partida
+  prop: vest_roda
+  see:
+    - text: "Roda de carroça de sal, com um raio partido. O ferro do aro ainda presta."
+      choices:
+        - {text: "(arrancar os cravos que prestam)", when: {not: {flag: roda_cravos}}, goto: tenta}
+        - {text: "(deixar)"}
+  nodes:
+    tenta:
+      branch: [{when: {roll: {skill: oficio, base: 0.45}}, goto: tirou}, {goto: quebrou}]
+    tirou: {effects: [{setFlag: roda_cravos}, {give: {item: pregos, qty: 3}}], text: "Saem três, retos. O quarto era o que segurava o resto, e agora são só paus no chão."}
+    quebrou: {effects: [{setFlag: roda_cravos}], text: "O cravo parte rente, e a madeira também. Fica um corte no polegar, para lembrar de quem era a carroça."}
+- id: trouxa_estrada
+  area: estrada
+  at: [24.4, 21.0]
+  name: Trouxa
+  prop: vest_trouxa
+  see:
+    - {when: {flag: trouxa_mexida}, text: "O pano está aberto, e a chuva já entrou. Ninguém voltou por ela."}
+    - text: "Uma trouxa azul, amarrada num pau, encostada como se o dono tivesse entrado no mato por um instante. O orvalho em cima dela é de mais de uma noite."
+      choices:
+        - {text: "(abrir)", effects: [{setFlag: trouxa_mexida}], goto: abriu}
+        - {text: "(chamar para o mato)", goto: chamou}
+        - {text: "(deixar)"}
+  nodes:
+    abriu:
+      text: "Uma camisa passada, um pão duro e quatro moedas costuradas na barra. É tudo que alguém tinha escolhido levar."
+      choices:
+        - {text: "(levar as moedas)", effects: [{give: {money: 4}}, {setFlag: roubou_trouxa}], goto: levou}
+        - {text: "(amarrar de novo e pôr no galho, à vista)", goto: amarrou}
+    levou: {text: "A linha da costura era vermelha. Quem costurou contava com você, ou com alguém como você."}
+    amarrou: {text: "O pano azul se vê de longe. É o máximo que se pode fazer por quem não responde."}
+    chamou: {text: "O mato escuta, com educação. Um pássaro começa e desiste."}
+- id: banca_ibbo
+  area: estrada
+  at: [61.0, 26.4]
+  name: A banca do Posto
+  see:
+    - {when: {arc: {id: e2_sal, stage: [subiu]}}, text: "O preço do sal foi raspado e refeito três vezes na mesma tábua. O número de agora é o mais fundo."}
+    - {text: "Cada coisa tem etiqueta em duas línguas. Na dos Cantões, os preços são outros."}
+- id: feno_posto
+  area: estrada
+  at: [68.4, 29.6]
+  name: O feno do Posto
+  see:
+    - {text: "Alguém dorme aqui algumas noites por semana. Tem cobertor dobrado, vela e um livro sem capa, aberto na mesma página há dias."}
+  deep: {min: 22, text: "O livro é de contas dos Cantões, para quem está aprendendo. Tobias levanta dois fardos de uma vez e lê com o dedo."}
+- id: marco_cobre_a
+  area: cobre_trecho_a
+  at: [24.6, 18.4]
+  name: Marco da estrada
+  see:
+    - {text: "Meio dia de cada lado. Quem cortou a pedra escreveu \"falta\" e nunca voltou para pôr o número."}
+- id: botas_cobre
+  area: cobre_trecho_a
+  at: [29.4, 13.6]
+  name: Um par de botas
+  prop: vest_botas
+  see:
+    - {when: {flag: olhou_botas_cobre}, text: "Continuam aqui, lado a lado. Já há capim entre as duas."}
+    - {effects: [{setFlag: olhou_botas_cobre}], text: "Botas boas, lado a lado, com os cordões dobrados para dentro. Não há mais nada em volta. Ninguém larga botas assim com pressa, e ninguém segue descalço por gosto."}
+  deep: {min: 30, text: "Na sola, um pó cinza que não é desta terra. É escória moída. Vieram de Brasa-Velha e estavam indo embora."}
+- id: fogueira_cobre
+  area: cobre_trecho_a
+  at: [36.6, 14.0]
+  name: Pouso
+  prop: vest_fogueira_fria
+  see:
+    - {text: "Pouso de caravana. Três fogueiras velhas, uma dentro da outra. Os carroceiros dizem que dá azar mudar de lugar, e assim nasce uma cidade."}
+- id: trilho_mato
+  area: cobre_trecho_b
+  at: [20.8, 26.0]
+  name: Trilhos soltos
+  see:
+    - text: "Trilho de Caldris, sem dormente, deitado no mato. Está limpo por baixo: veio há pouco. Ninguém traz tanto ferro tão longe só para medir."
+      effects: [{learn: {who: player, fact: trilhos_caldris, certainty: witnessed}}]
+- id: carroca_tombada
+  area: cobre_trecho_b
+  at: [31.0, 22.4]
+  name: Carroça vazia
+  reach: 2.2
+  see:
+    - {when: {arc: {id: b1_rota, stage: [cobranca, primeira_safra, incidente_carroceiro, incidente_desertores, incidente_conta]}}, text: "O taipal foi baixado com chave, e não com pé de cabra. O recibo da Rota ainda está pregado na boleia: \"passou inteira\"."}
+    - {text: "Vazia e inteira. O caixote ao lado foi aberto por quem sabia qual abrir."}
+- id: pilha_cobre
+  area: cobre_trecho_b
+  at: [16.8, 17.2]
+  name: Pilha de pedras
+  prop: vest_pilha_pedras
+  see:
+    - {text: "Mais baixa do que a da outra ponta. Deste lado, menos gente quer voltar."}
+- id: ponte_caida
+  area: cobre_vau
+  at: [28.0, 19.5]
+  name: A ponte caída
+  reach: 3.6
+  see:
+    - {when: {arc: {id: j3_ponte, stage: [obra]}}, text: "Vigas novas ao lado das velhas. Há três marcas de medida em cada uma, e nenhuma concorda."}
+    - {when: {arc: {id: j3_ponte, stage: [entendem_se, noite_da_ponte]}}, text: "Está de pé. Alguém pregou no meio um pedaço da corda de nós, para o próximo que quiser discutir palmo."}
+    - text: "Não caiu de velha. As vigas do meio têm corte de serra até dois terços, e o rio fez o resto."
+      effects: [{learn: {who: player, fact: vau_ponte_caida, certainty: witnessed}}]
+- id: fitas_vau
+  area: cobre_vau
+  at: [25.6, 25.0]
+  name: Vara com fitas
+  prop: vest_fitas
+  see:
+    - {when: {flag: amarrou_fita}, text: "A sua tira já desbotou e está igual às outras. Era essa a ideia."}
+    - text: "Tiras de pano amarradas numa vara, uma por travessia. Há de camisa, de avental, de farda e uma de cueiro."
+      choices:
+        - {text: "(rasgar uma tira da manga e amarrar)", effects: [{setFlag: amarrou_fita}], goto: amarrou}
+        - {text: "(deixar)"}
+  nodes:
+    amarrou: {text: "O nó sai torto. Do outro lado do vau, um carroceiro que você não conhece levanta dois dedos do chapéu."}
+- id: mesa_vau
+  area: cobre_vau
+  at: [16.0, 18.9]
+  name: A barreira
+  reach: 2.2
+  see:
+    - {when: {arc: {id: b1_rota, stage: [guarda_propria, recusa]}}, text: "A tábua da barreira virou banco. Ainda se lê, embaixo, a tabela por cabeça."}
+    - text: "Riscos de carvão no mourão: carroças de um lado, gente do outro. Há mais riscos do lado da gente."
+      effects: [{learn: {who: player, fact: rota_cobra_por_cabeca, certainty: witnessed}}]
+- id: banca_sena
+  area: cobre_vau
+  at: [43.5, 26.0]
+  name: A mesa da agrimensora
+  see:
+    - {text: "Um mapa preso com quatro pedras. O rio está desenhado duas vezes: onde está e onde Caldris precisa que esteja."}
+  deep: {min: 26, text: "No canto do mapa há um nome escrito a lápis e apagado muitas vezes. O papel ficou fino ali: Mir.", effects: [{learn: {who: player, fact: agrimensores_perguntam_mir, certainty: read}}]}
+- id: pesca_vau
+  area: cobre_vau
+  at: [34.5, 28.5]
+  name: Vara de pesca
+  prop: vest_pesca
+  see:
+    - {text: "Vara fincada, linha na água, ninguém por perto. O pescador do vau pesca assim: volta à noite e pergunta ao rio."}
+
+# ---------- a estrutura: nada se explica
+- id: fibra_escada
+  area: estrutura
+  at: [10.6, 5.3]
+  name: Fibras na parede
+  see:
+    - {text: "Parecem raízes. São mornas de um lado só. Quando você afasta a mão, a marca dos dedos demora a sumir."}
+- id: entulho_corredor
+  area: estrutura
+  at: [16.4, 8.6]
+  name: Entulho
+  see:
+    - {text: "O teto cedeu aqui há muito tempo. Entre as pedras há uma sola de sapato, pequena, de um feitio que ninguém mais usa."}
+- id: chao_camara
+  area: estrutura
+  at: [19.4, 20.0]
+  name: O chão da câmara
+  see:
+    - {text: "O pó está assentado em ondas, em volta de um ponto onde não há nada. Você anda pela borda sem ter decidido isso."}
+  deep: {min: 30, text: "As ondas são nove. A última está mais nova do que as outras."}

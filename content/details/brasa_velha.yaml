@@ -1,0 +1,176 @@
+# O que se examina em Brasa-Velha (D-227).
+- id: velas_sete
+  area: brasa_velha
+  at: [66.0, 39.4]
+  name: Velas na boca do sete
+  prop: vest_velas
+  reach: 2.0
+  see:
+    - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Alguém acende toda noite e nunca é visto. Do forno morto vem um calor pouco, de bicho dormindo."}
+    - text: "Tocos de vela diante do forno morto. Cera de muitos anos, uma por cima da outra. Ninguém varre."
+      effects: [{learn: {who: player, fact: no_sete_nao_se_cava, certainty: witnessed}}]
+  deep: {min: 26, text: "Na cera mais antiga há marcas de dedo, de quando estava mole. São todas da mesma mão, e a mão foi envelhecendo."}
+- id: flores_sete
+  area: brasa_velha
+  at: [69.6, 39.8]
+  name: Flores secas
+  prop: vest_flores
+  see:
+    - {text: "Flor não dá em Brasa-Velha. Alguém paga ao carroceiro para trazer e paga mais para ele não contar."}
+- id: quadro_turnos
+  area: brasa_velha
+  at: [12.7, 13.6]
+  name: O quadro dos turnos
+  see:
+    - {when: {arc: {id: b3_sal, stage: [queimado, sem_sal]}}, text: "Um nome do segundo turno foi coberto com carvão, e não apagado. Quando se apaga, é porque não volta."}
+    - {text: "Nomes em giz e nomes em tinta. Em tinta, quem nasceu aqui. Uns quantos em giz já têm vinte anos de casa."}
+- id: tina_tempera
+  area: brasa_velha
+  at: [17.0, 15.8]
+  name: A tina da têmpera
+  see:
+    - {text: "Água preta e, no fundo, brilho. Cada fundidor novo joga aqui uma moeda, e cada velho sabe quantas há."}
+- id: bigorna_praca
+  area: brasa_velha
+  at: [24.4, 15.2]
+  name: A bigorna da rua
+  see:
+    - {text: "Fica na rua para quem precisar. Está presa com corrente, que também é boa, e o cadeado é do vizinho que não precisou."}
+- id: mural_brasa
+  area: brasa_velha
+  at: [28.4, 32.6]
+  name: Quadro do pátio
+  prop: vest_mural
+  reach: 2.0
+  see:
+    - when: {arc: {id: b1_rota, stage: [assembleia]}}
+      text: "\"Pátio, ao cair do sol. Os três mestres. Tragam banco.\" Alguém acrescentou: \"e vergonha\"."
+      effects: [{learn: {who: player, fact: assembleia_marcada, certainty: read}}]
+    - {when: {arc: {id: b1_rota, stage: [tomada]}}, text: "Só há um papel, e é da Rota. Os outros foram arrancados com os pregos."}
+    - {when: {arc: {id: j1_funeral, stage: [convites]}}, text: "Um convite de enterro com data para depois de amanhã. A morta assina embaixo e pede que levem apetite."}
+    - {text: "Troco carvão por aula de leitura. Troco aula de leitura por carvão. As duas letras são iguais: ninguém respondeu, e a pessoa insistiu."}
+- id: amarelinha_brasa
+  area: brasa_velha
+  at: [30.6, 30.6]
+  name: Riscos no chão
+  prop: vest_amarelinha
+  reach: 2.4
+  see:
+    - {text: "Amarelinha riscada com escória. As casas têm nome de forno. Na sétima todos pulam por cima, e as marcas de pé provam."}
+- id: tigela_caolho
+  area: brasa_velha
+  at: [74.0, 14.8]
+  name: Tigela com nome
+  prop: vest_tigela
+  see:
+    - {text: "\"CAOLHO\", em letra de menino. Por baixo, mais antigo e bem cortado, outro nome: \"do Tavo\"."}
+- id: roda_brasa
+  area: brasa_velha
+  at: [45.4, 31.0]
+  name: Roda de carroça
+  prop: vest_roda
+  see:
+    - {text: "Uma roda velha, encostada onde era a cocheira. Ninguém usa, ninguém queima. No aro, a marca do carpinteiro é de muito longe daqui."}
+- id: lenha_brasa
+  area: brasa_velha
+  at: [33.0, 30.4]
+  name: Lenha
+  prop: vest_lenha
+  reach: 1.9
+  see:
+    - {text: "Lenha, numa cidade de carvão. É para o pão, e só para o pão. Quem pega para outra coisa ouve de todo mundo."}
+- id: ferramentas_escoria
+  area: brasa_velha
+  at: [79.4, 37.0]
+  name: Pás largadas
+  prop: vest_ferramentas
+  see:
+    - {text: "Largadas no fim de um risco de cal, a dez passos do forno sete. Cavaram até aqui e pararam todos no mesmo golpe."}
+- id: escoria_monte
+  area: brasa_velha
+  at: [75.2, 21.8]
+  name: Monte de escória
+  reach: 2.6
+  see:
+    - {text: "Escória ainda serve para calçar rua, encher parede e quebrar dente de quem cai. Anda sumindo. Ninguém rouba o que não vale, então vale."}
+- id: trouxa_portao
+  area: brasa_velha
+  at: [13.8, 66.6]
+  name: Trouxa junto ao portão
+  prop: vest_trouxa
+  see:
+    - {when: {arc: {id: b2_carroca, stage: [mina_some]}}, text: "Não está mais ninguém para levar a trouxa. O nó é de fundidor: dois giros e um aperto. Ela fez a mala e foi sem a mala."}
+    - {text: "Pronta há tempo: o pó assentou no nó. Em Brasa-Velha muita gente tem uma trouxa junto ao portão. Poucos passam dele."}
+- id: portao_brasa
+  area: brasa_velha
+  at: [10.0, 69.2]
+  name: O portão
+  reach: 2.4
+  see:
+    - {when: {flag: portao_segurou}, text: "Três cortes de machado na folha da direita, pelo lado de fora. Já passaram óleo neles, como se fossem medalha."}
+    - {text: "A tranca fica do lado de dentro, como em toda parte. A novidade é o banco, também do lado de dentro, virado para a tranca."}
+- id: botas_oficina_brasa
+  area: brasa_velha
+  at: [47.4, 27.4]
+  name: Botas na soleira
+  prop: vest_botas
+  see:
+    - {text: "Quem vem do forno tira as botas antes de entrar. Estas não entram há um mês. A viúva engraxa aos domingos."}
+- id: garrafas_brasa
+  area: brasa_velha
+  at: [2.4, 11.4]
+  name: Garrafas do Cadinho
+  prop: vest_garrafas
+  see:
+    - {text: "Ilda lava e enche de novo. Uma delas tem dentro um bilhete enrolado: \"devo duas\". Está ali como quem paga."}
+- id: mesa_cadinho
+  area: bv_cadinho
+  at: [4.0, 5.4]
+  name: Uma mesa do Cadinho
+  see:
+    - {text: "O tampo é porta de forno. Na madeira da borda, dezenas de queimaduras em meia-lua: aqui se pousa a caneca sem olhar."}
+- id: escada_cadinho
+  area: bv_cadinho
+  at: [2.4, 3.4]
+  name: A escada
+  see:
+    - {when: {arc: {id: b2_carroca, stage: [oren_chega, pressao]}}, text: "O quarto do alto está pago por mais uma semana. O hóspede desce de meias, para ouvir melhor."}
+    - {text: "O terceiro degrau range. Ilda nunca mandou consertar. É assim que ela sabe quem sobe e a que horas."}
+- id: mesa_mestres
+  area: bv_casa_fornos
+  at: [6.5, 5.4]
+  name: A mesa dos três mestres
+  reach: 2.0
+  see:
+    - {when: {knows: {who: abdon, fact: juna_deixou_mesa}}, text: "Três lugares gastos e uma cadeira empurrada até a parede. Ninguém a puxou de volta."}
+    - {text: "Oito cadeiras e três lugares gastos. O sino no meio serve para calar. A corda dele está mais curta do lado de Abdon."}
+- id: balanca_sal
+  area: bv_entreposto
+  at: [11.0, 3.2]
+  name: A balança do sal
+  see:
+    - {when: {arc: {id: b3_sal, stage: [sem_sal, queimado, racionado]}}, text: "Vazia e desequilibrada. Sem nada em cima, pende para o lado da casa."}
+    - {text: "O peso maior é oco. Está no livro como \"peso da casa\", e portanto não é mentira."}
+- id: armario_belmiro
+  area: bv_pratico
+  at: [7.2, 1.4]
+  name: O armário dos frascos
+  see:
+    - when: {arc: {id: b3_sal, stage: [pote_baixo, queimado, sem_sal]}}
+      text: "O pote do sal está virado de boca para baixo sobre um pano. Alguém bateu no fundo dele até o último grão."
+      effects: [{learn: {who: player, fact: pote_baixo, certainty: witnessed}}]
+    - {text: "Frascos com rótulo, frascos sem rótulo e um com a palavra \"não\". É o mais vazio de todos."}
+- id: catre_belmiro
+  area: bv_pratico
+  at: [8.4, 6.9]
+  name: O catre
+  see:
+    - {when: {flag: braco_perdido}, text: "Trocaram a palha. A correia ficou, e tem marcas novas de dente."}
+    - {text: "Uma correia de couro na cabeceira, marcada de dentes. São de muitas bocas. Belmiro diz que é a parte mais usada do consultório."}
+- id: cofre_rota
+  area: bv_rota
+  at: [9.8, 1.6]
+  name: O cofre da Rota
+  see:
+    - {text: "Ferro grosso, três fechaduras. O chão em volta está gasto de um lado só: quem abre, abre sozinho."}
+  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, fora de qualquer livro.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: witnessed}}]}

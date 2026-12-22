@@ -148,7 +148,7 @@ public final class TelaConversa {
 
         // U1b: o painel de metal com o nome numa placa sobre a borda; o retrato sobrepõe a borda esquerda
         Table caixa = c.ui.painel(d.speakerName());
-        var sinal = etrava.client.ui.Sinal.de(c.content, view, d.npcId());
+        var sinal = d.npcId() == null ? null : etrava.client.ui.Sinal.de(c.content, view, d.npcId()); // D-227: examinando, não há ninguém
         if (sinal != null) { // S3: o que se vê de quem está mal
             Table estado = new Table();
             Image icone = new Image(tema.peca(sinal.icone()));
@@ -162,10 +162,15 @@ public final class TelaConversa {
 
         float largura = c.ui.largura(c.stage, 0.96f, 52);
         Table corpo = new Table();
-        Table moldura = retrato(d, altura, sinal);
-        corpo.add(moldura).bottom().padRight(-SOBREPOE);
-        corpo.add(caixa).growX().fillY().padTop(6); // U5: o painel tem a altura do retrato
-        moldura.toFront(); // desenha por cima da borda do painel
+        if (d.portrait() == null) { // D-227: examinando uma coisa, não há rosto; o painel fica mais estreito e só com o texto
+            largura *= 0.8f;
+            corpo.add(caixa).growX();
+        } else {
+            Table moldura = retrato(d, altura, sinal);
+            corpo.add(moldura).bottom().padRight(-SOBREPOE);
+            corpo.add(caixa).growX().fillY().padTop(6); // U5: o painel tem a altura do retrato
+            moldura.toFront(); // desenha por cima da borda do painel
+        }
         raiz.add(corpo).width(largura);
         corpo.addActor(foco);
     }

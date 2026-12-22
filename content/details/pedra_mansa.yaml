@@ -1,0 +1,379 @@
+# O que se examina em Pedra-Mansa (D-227). Formato no CONTENT.md, "Detalhes".
+
+# ---------- a praça
+- id: poco_vila
+  area: vila
+  at: [34.5, 33.5]
+  name: O poço
+  reach: 2.2
+  see:
+    - {when: {arc: {id: d1_no, stage: [quebrado]}}, text: "Na borda, uma lasca nova na pedra e pó de cobre. Alguém bateu aqui com força, muitas vezes, e mais por raiva do que por ofício."}
+    - {when: {time: {hourFrom: 21, hourTo: 5}}, text: "De noite o poço parece mais fundo. A água demora a devolver a lua."}
+    - {text: "A corda gastou a pedra em três lugares. O do meio é o mais fundo: é a mão de quem chega cedo."}
+  deep: {min: 22, text: "Por dentro, na terceira fiada, há um nome raspado de criança e um risco por cima, de quem mandou parar.", effects: [{train: {skill: observacao, amount: 0.5}}]}
+- id: banco_praca
+  area: vila
+  at: [28.0, 34.6]
+  name: O banco da praça
+  see:
+    - {when: {arc: {id: h5_festa, stage: [festa]}}, text: "Subiram no banco para dançar. Vão jurar que foi outro."}
+    - {when: {weather: [chuva, chuva_fina]}, text: "Molhado, menos num pedaço. Anselmo levantou agora há pouco."}
+    - {text: "A tábua afundou de um lado só. Anselmo senta sempre no mesmo lugar e deixa o outro vago, como se fosse chegar alguém."}
+- id: carta_praca
+  area: vila
+  at: [31.6, 36.7]
+  name: Papel debaixo da pedra
+  prop: vest_carta
+  see:
+    - {when: {flag: carta_praca_levada}, text: "Só a pedra. Embaixo, o chão ficou mais claro, do tamanho de uma folha."}
+    - {when: {flag: carta_praca_lida}, text: "O papel continua aqui, dobrado de outro jeito. Alguém leu depois de você. Ou respondeu."}
+    - text: "Um papel dobrado, com uma pedra em cima para o vento não levar. Está virado para a taverna."
+      choices:
+        - {text: "(ler)", goto: ler}
+        - {text: "(deixar como está)"}
+  nodes:
+    ler:
+      text: "\"A caravana sai no dia que você disser. Eu carrego o seu saco. Não precisa falar comigo no caminho.\" A letra é de quem aprendeu a escrever em fatura de sal."
+      effects: [{setFlag: carta_praca_lida}]
+      choices:
+        - {text: "(pôr de volta debaixo da pedra)", goto: volta}
+        - {text: "(levar)", effects: [{setFlag: carta_praca_levada}, {opinion: {npc: lina, add: -4}}], goto: levou}
+    volta: {text: "Você põe a pedra um pouco mais para o lado, para parecer que foi o vento. Não parece."}
+    levou: {text: "Cabe no bolso. À tarde, Lina passa pelo banco duas vezes, olhando para o chão."}
+- id: lampiao_praca
+  area: vila
+  at: [35.6, 36.0]
+  name: O lampião
+  see:
+    - {when: {time: {hourFrom: 18.5, hourTo: 5.5}}, text: "Aceso. As mariposas batem no vidro com o mesmo som de dedos."}
+    - {text: "Apagado, com o pavio cortado reto. Alguém nesta vila cuida do que ninguém agradece."}
+
+# ---------- a oficina, a forja, a taverna por fora
+- id: tranca_oficina
+  area: vila
+  at: [18.6, 25.3]
+  name: O barril de água da oficina
+  see:
+    - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, text: "Verde por cima. Ninguém troca esta água desde que Avel se foi."}
+    - {text: "Avel lava as mãos aqui antes de entrar em casa. A água nunca fica limpa, e ele nunca deixa de lavar."}
+- id: ferro_forja
+  area: vila
+  at: [15.4, 27.6]
+  name: A bigorna de Doran
+  reach: 2.0
+  see:
+    - {when: {time: {hourFrom: 8, hourTo: 17}}, text: "Quente a um palmo. O brilho no meio dela é do tamanho exato de uma ferradura."}
+    - {text: "Fria. Doran deixa o martelo sempre atravessado, virado para o norte. Se alguém mexer, ele sabe."}
+  deep: {min: 20, text: "Embaixo, gravadas a punção, duas marcas: a de Doran e outra, menor, com data de vinte e dois anos atrás. Foi um pagamento.", effects: [{learn: {who: player, fact: doran_avel_amigos, certainty: witnessed}}]}
+- id: cavalete_oficina
+  area: vila
+  at: [25.0, 29.4]
+  name: Cavalete
+  prop: vest_cavalete
+  reach: 1.9
+  see:
+    - {text: "Uma tábua serrada até a metade. O serviço parou no meio de um risco reto, e o pó já endureceu com o sereno."}
+- id: porta_taverna
+  area: vila
+  at: [48.0, 28.0]
+  name: Os barris da taverna
+  see:
+    - when: {weekday: [qui]}
+      text: "Um dos barris está com a tampa solta e o balde do poço ao lado. O balde está molhado, e hoje é quinta."
+      effects: [{learn: {who: player, fact: marta_agua_na_cerveja, certainty: witnessed}}]
+    - {text: "Barris vazios, à espera da carroça. O cheiro é de cerveja velha e de promessa velha, que é quase o mesmo cheiro."}
+- id: garrafas_taverna
+  area: vila
+  at: [49.8, 30.6]
+  name: Garrafas
+  prop: vest_garrafas
+  see:
+    - {when: {arc: {id: h3_apostas, stage: [briga]}}, text: "Quatro garrafas quebradas de propósito, contra a mesma pedra. Ciro mira bem quando perde."}
+    - {text: "Duas vazias e uma pela metade. Quem deixou a metade saiu depressa ou saiu carregado."}
+- id: lenha_taverna
+  area: vila
+  at: [37.4, 26.6]
+  name: Lenha empilhada
+  prop: vest_lenha
+  reach: 1.9
+  see:
+    - {text: "Lenha de freixo, rachada fina, como Marta gosta. Entre os paus há uma meia de criança e um ninho de rato, um dentro do outro."}
+
+# ---------- casas
+- id: vasos_odila
+  area: vila
+  at: [10.4, 42.2]
+  name: Vasos da curandeira
+  prop: vest_vasos
+  see:
+    - {when: {knows: {who: curandeira, fact: horta_rachou}}, text: "Dois vasos secaram do lado que dá para a horta. O terceiro, do outro lado, está florido. Odila ainda não os tirou daí. Talvez queira olhar."}
+    - {text: "Arruda, losna e uma terceira que ela não vende. Se perguntar, Odila diz que é tempero."}
+  deep: {min: 25, text: "A terceira planta tem folhas arrancadas só de um lado, sempre no mesmo ponto do mês. É para dor que não se conta ao marido."}
+- id: batente_casa_vazia
+  area: vila
+  at: [10.4, 52.8]
+  name: O batente da casa vazia
+  see:
+    - {text: "Riscos de canivete na madeira, um acima do outro. São sete alturas de criança. Os riscos param no peito de um adulto, e a casa parou junto."}
+  deep: {min: 18, text: "Ao lado do último risco há outro desenho, pequeno: um cavalo. Falta uma perna, ou uma roda.", effects: [{setFlag: viu_o_cavalo_riscado}]}
+- id: cavalinho
+  area: vila
+  at: [62.4, 49.2]
+  name: Brinquedo no mato
+  prop: vest_cavalinho
+  see:
+    - {when: {flag: devolveu_o_cavalo}, text: "O mato já está fechando sobre a marca. No lugar do cavalo ficou um besouro."}
+    - {when: {flag: pegou_o_cavalo}, text: "A marca no capim ainda tem a forma dele."}
+    - when: {flag: viu_o_cavalo_riscado}
+      text: "Um cavalo de madeira, no mato ao lado do celeiro, com uma roda a menos. É o do batente da casa vazia. Alguém o jogou longe, com força, e depois não teve coragem de vir buscar."
+      choices:
+        - {text: "(levar)", effects: [{setFlag: pegou_o_cavalo}], goto: levou}
+        - {text: "(deixar)"}
+    - {text: "Um cavalo de madeira, com uma roda a menos. Está aqui há mais anos do que uma criança dura."}
+  nodes:
+    levou: {text: "Pesa quase nada. A sela já foi vermelha, e a barriga está lisa de tanto colo."}
+- id: tigela_gato
+  area: vila
+  at: [40.8, 28.9]
+  name: Tigela no chão
+  prop: vest_tigela
+  see:
+    - {when: {arc: {id: h1_frutas, stage: [contado, segredo_guardado]}}, text: "Um resto de sopa e um caroço de maçã. Cachorro nenhum come maçã por gosto. Este aprendeu."}
+    - {text: "Resto de sopa. Marta diz que não dá comida a gato. O gato não foi avisado."}
+
+# ---------- pomar, campos
+- id: cesto_celi
+  area: vila
+  at: [32.2, 46.6]
+  name: Cesto de maçãs
+  prop: vest_cesto_macas
+  see:
+    - {when: {arc: {id: d1_no, stage: [expulsa]}}, text: "As maçãs murcharam no cesto. Ninguém comprou, e ninguém teve coragem de levar."}
+    - text: "O cesto da colheita, cheio. Há um risco de carvão na alça para cada dúzia. Celi vai saber."
+      choices:
+        - {text: "(pegar uma)", effects: [{give: {item: maca, qty: 1}}, {setFlag: visto.cesto_celi.comeu}, {opinion: {npc: aldea, add: -2}}], goto: pegou, when: {not: {flag: visto.cesto_celi.comeu}}}
+        - {text: "(contar os riscos)", goto: contou}
+        - {text: "(sair de perto)"}
+  nodes:
+    pegou: {text: "Doce, com um lado azedo. Atrás da cerca, Celi para de cantar no meio de um verso."}
+    contou: {text: "Oito riscos e noventa e quatro maçãs. Duas a menos. Alguém passou antes de você, e tem a mão pequena."}
+- id: feno_pomar
+  area: vila
+  at: [27.2, 53.2]
+  name: Atrás do feno
+  see:
+    - when: {arc: {id: h1_frutas, stage: [sumindo]}}
+      text: "O feno está amassado em forma de bicho, e há sementes de maçã por toda parte. Um pedaço de corda foi roído com paciência."
+      effects: [{learn: {who: player, fact: cachorro_escondido, certainty: witnessed}}]
+    - {text: "O feno ainda guarda a forma de um cachorro. Vai guardar até a próxima chuva."}
+- id: espantalho_bento
+  area: vila
+  at: [42.5, 56.5]
+  name: O espantalho de Bento
+  see:
+    - {text: "Está com um casaco melhor do que o de Bento. Era do irmão, que foi trabalhar em Caldris e escreveu uma vez."}
+- id: espantalho_gil
+  area: vila
+  at: [56.5, 55.0]
+  name: O espantalho de Gil
+  see:
+    - {when: {arc: {id: h2_divisa, stage: [acordo]}}, text: "Alguém virou o espantalho de volta para o próprio campo. Uma paz começa por qualquer lado."}
+    - {text: "Gil o virou de frente para o campo de Bento. Botou nele um chapéu igual ao de Bento."}
+- id: marco_norte
+  area: vila
+  at: [49.5, 50.3]
+  name: Pedra de divisa
+  see:
+    - {when: {arc: {id: h2_divisa, stage: [demarcada, piorou]}}, text: "A estaca com fita vermelha foi fincada a três passos da pedra. A pedra estava aqui antes dos dois homens, da fita e de Caldris."}
+    - {text: "Pedra de divisa, das velhas. O musgo só cresce do lado de Gil."}
+  deep: {min: 24, text: "O musgo não mente: a pedra foi virada. E embaixo da terra remexida há lascas de tábua de caixão, muito velhas. Por aqui passava gente carregada.", effects: [{learn: {who: player, fact: divisa_era_caminho, certainty: witnessed}}]}
+- id: ferramentas_gil
+  area: vila
+  at: [59.4, 57.4]
+  name: Enxada e pá
+  prop: vest_ferramentas
+  see:
+    - {text: "Largadas em cruz no fim do rego. O cabo da pá tem dois nomes queimados: um é o de Gil, o outro foi raspado e ainda se lê Bento."}
+- id: buraco_bento
+  area: vila
+  at: [40.5, 56.0]
+  name: O campo de Bento
+  reach: 2.4
+  see:
+    - {when: {arc: {id: a3_estrutura, stage: [desabamento, registrado, mostrado]}}, text: "O trigo da beira pende para dentro. Sobe dali um ar que não é frio nem quente. Os pássaros dão a volta."}
+    - {when: {arc: {id: a3_estrutura, stage: [tapado]}}, text: "Bento plantou por cima. O que nasceu, nasceu antes do resto, e ele diz que é a terra revirada."}
+    - {text: "Aqui o trigo cresce mais baixo, num círculo quase perfeito. Bento diz que é praga."}
+
+# ---------- moinho e a árvore
+- id: arvore_nalia_det
+  area: vila
+  at: [48.4, 46.4]
+  name: A árvore do quintal
+  reach: 2.6
+  see:
+    - {when: {prop: {key: arvore_nalia, state: cortada}}, text: "Contando os anéis, passa de cento e dez. O último é largo demais: cresceu num mês o que devia crescer em anos."}
+    - {when: {all: [{prop: {key: arvore_nalia, state: viva}}, {time: {hourFrom: 21, hourTo: 5}}]}, text: "Não há vento, e as folhas mexem. Na janela do moinho a luz está acesa."}
+    - {when: {prop: {key: arvore_nalia, state: viva}}, text: "Folha nova em galho morto. É bonito, e por algum motivo você não encosta."}
+    - {when: {arc: {id: a1_nalia, stage: [arvore_morre]}}, text: "Secou de um dia para o outro. As folhas não caíram: ficaram, marrons, como se ainda esperassem ordem."}
+    - {text: "Seca há mais tempo do que Nalia tem de vida. A terra em volta está regada."}
+  deep: {min: 26, text: "Na casca, à altura de uma menina, a madeira está lisa e escura. É onde ela encosta a testa.", effects: [{opinion: {npc: nalia, add: 1}}]}
+- id: balde_nalia
+  area: vila
+  at: [45.8, 48.0]
+  name: Balde
+  prop: vest_balde
+  see:
+    - {when: {arc: {id: a1_nalia, stage: [pai_corta_arvore]}}, text: "O balde está virado. A menina não vem mais, e o moleiro não o tira daí."}
+    - {when: {arc: {id: a1_nalia, stage: [antes]}}, text: "Três viagens por dia até o poço, para regar uma árvore morta. Ninguém teve coragem de dizer nada a Nalia."}
+    - {text: "Cheio até a borda. Nalia rega de madrugada, agora. Dá para ver as marcas dos pés, sempre descalços, sempre no mesmo caminho."}
+- id: sacos_mo
+  area: vila
+  at: [46.8, 42.6]
+  name: Sacos de trigo
+  see:
+    - text: "Trigo de três famílias, à espera da mó. Os nós foram refeitos: alguém veio conferir se o seu ainda era seu."
+      effects: [{learn: {who: player, fact: mo_parada, certainty: witnessed}}]
+
+# ---------- cemitério
+- id: lapide_velha
+  area: vila
+  at: [9.4, 6.5]
+  name: A lápide mais antiga
+  see:
+    - {text: "O nome sumiu. Ficou a palavra \"ainda\". Firmino corta a grama em volta dela com faca, para não machucar a pedra."}
+- id: lapide_tres
+  area: vila
+  at: [15.4, 10.5]
+  name: Três nomes na mesma pedra
+  see:
+    - {text: "Três nomes e um dia só. Pergunte a qualquer um na vila, e vão falar do tempo que fazia."}
+  deep: {min: 28, text: "O terceiro nome foi cortado por outra mão, anos depois. Quem fez isso não era pedreiro e chorava ou bebia: a linha desce."}
+- id: lapide_crianca
+  area: vila
+  at: [17.5, 8.5]
+  name: Uma pedra pequena
+  see:
+    - {when: {flag: devolveu_o_cavalo}, text: "O cavalo está encostado na pedra, de pé, apoiado numa lasca no lugar da roda. A lasca não foi você que pôs. Firmino, talvez."}
+    - when: {flag: pegou_o_cavalo}
+      text: "Sem nome. Um cavalo riscado a prego, com uma roda a menos. Alguém deixou aqui uma casa inteira e foi embora."
+      choices:
+        - text: "(encostar o cavalo de madeira na pedra)"
+          effects: [{setFlag: devolveu_o_cavalo}, {opinion: {npc: firmino, add: 10}}, {remember: {npc: firmino, type: cuidou_dos_mortos, subject: player}}, {chronicle: {type: detalhe, ref: cavalinho, text: "Um cavalo de madeira voltou para quem brincava com ele"}}]
+          goto: devolveu
+        - {text: "(guardar o cavalo)"}
+    - {text: "Sem nome. Um cavalo riscado a prego, com uma roda a menos. A terra é funda para uma cova tão curta."}
+  nodes:
+    devolveu: {text: "Não acontece nada. Do portão, Firmino para de varrer e fica um tempo com o chapéu na mão."}
+- id: flores_cemiterio
+  area: vila
+  at: [13.4, 7.9]
+  name: Flores
+  prop: vest_flores
+  see:
+    - {when: {arc: {id: h5_festa, stage: [acabou]}}, text: "Flores da festa, trazidas depois. Anselmo é o único que lembra de repartir festa com os mortos."}
+    - {text: "Colhidas hoje. O laço é um pedaço de avental. São de Celi, para Damião, e estão viradas para o pomar."}
+- id: estacas_cemiterio_det
+  area: vila
+  at: [12.2, 9.3]
+  name: Entre as lápides
+  see:
+    - when: {prop: {key: estacas_cemiterio, state: fincada}}
+      text: "Quatro estacas em linha reta, com fita vermelha. A segunda foi fincada exatamente em cima de alguém."
+      effects: [{learn: {who: player, fact: estacas_no_cemiterio, certainty: witnessed}}]
+    - {text: "O caminho entre as pedras tem a largura de quatro homens e um caixão. Está gasto no meio."}
+
+# ---------- oficina
+- id: pregos_oficina
+  area: oficina
+  at: [4.6, 1.4]
+  name: Pregos na parede
+  see:
+    - {text: "Pregos para os casacos, à altura de um homem. Mais embaixo, na altura de uma criança, há outros. São mais do que um. Só um deles tem marca de casaco."}
+  deep: {min: 25, text: "Você conta os pregos baixos. São quatro. Os outros três nunca foram usados, e mesmo assim ninguém os arrancou."}
+- id: bancada_avel
+  area: oficina
+  at: [9.0, 1.6]
+  name: As ferramentas de Avel
+  see:
+    - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, text: "Limpa. Ele deixou cada ferramenta no contorno dela, e o seu avental por cima, dobrado."}
+    - {text: "Limas por ordem de tamanho e uma peça pequena, enrolada em pano, que não é encomenda de ninguém. Avel diz que é para passar o tempo. São nove dentes, muito finos."}
+- id: cama_avel_det
+  area: oficina
+  at: [9.6, 8.2]
+  name: A cama de Avel
+  see:
+    - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, text: "Fria e feita. O travesseiro foi, a manta ficou. A manta era a sua, de pequeno."}
+    - {text: "Dorme do lado da parede, de roupa e com a bota ao alcance da mão. Vinte e quatro anos na mesma casa, e ainda dorme como quem vai sair."}
+- id: mesa_oficina
+  area: oficina
+  at: [5.5, 5.6]
+  name: A mesa
+  see:
+    - {when: {time: {hourFrom: 19, hourTo: 23}}, text: "Dois pratos. O seu está coberto com outro, para não esfriar."}
+    - {text: "Uma faca de pão, sal, e um palmo de tábua queimada, onde uma vez você quis ajudar."}
+
+# ---------- moinho, curandeira, taverna por dentro
+- id: mo_det
+  area: moinho
+  at: [5.6, 5.2]
+  name: A mó
+  reach: 2.0
+  see:
+    - {when: {arc: {id: a1_nalia, stage: [estabilizada, pai_corta_arvore]}}, text: "Voltou a rodar. O som enche a casa e tapa as conversas, e talvez seja para isso."}
+    - text: "Parada. Tomé passou o dia limpando o que já estava limpo. A farinha no sulco virou pedra."
+      effects: [{learn: {who: player, fact: mo_parada, certainty: witnessed}}]
+- id: cama_nalia_det
+  area: moinho
+  at: [2.4, 8.2]
+  name: A cama de Nalia
+  see:
+    - {when: {arc: {id: a1_nalia, stage: [insonia, vozes, impasse, nalia_piora]}}, text: "Arrumada de quem não deitou. Debaixo dela, uma fileira de folhas secas, uma por noite."}
+    - {text: "Uma manta curta e uma boneca de sabugo com o vestido da cor da parede. A boneca está virada para a janela."}
+- id: mesa_moinho
+  area: moinho
+  at: [2.6, 4.2]
+  name: A mesa do moleiro
+  see:
+    - {text: "Três cadeiras já couberam aqui. A marca da terceira ainda está no chão, e o banco foi posto por cima."}
+- id: ervas_det
+  area: curandeira
+  at: [4.2, 4.0]
+  name: A mesa de Odila
+  see:
+    - {text: "Um almofariz, uma tigela de ovos e uma lista de nomes com riscos ao lado. Uns pagaram em ovo. Outros não pagaram, e o risco é igual."}
+  deep: {min: 24, text: "Um nome tem riscos demais para uma doença só: Tomé, do moinho. São sempre os mesmos pós de dormir, e não são para a menina."}
+- id: cama_curandeira
+  area: curandeira
+  at: [2.4, 6.2]
+  name: A cama dos doentes
+  see:
+    - {when: {knows: {who: aldea, fact: gente_adoecendo_em_pedra_mansa}}, text: "O lençol é de hoje e já está usado. No chão há três canecas, de três pessoas que não vieram juntas."}
+    - {text: "Quem deita aqui olha para a viga. Alguém, com muito tempo e uma faca, escreveu nela: \"é só o começo que dói\"."}
+- id: lareira_taverna
+  area: taverna
+  at: [2.4, 1.6]
+  name: A lareira
+  see:
+    - {text: "Sobre a lareira há uma espada boa demais para uma taverna. Marta usa para abrir caixote e diz que veio de brinde com o marido."}
+- id: mesa_dados
+  area: taverna
+  at: [8.0, 5.6]
+  name: A mesa do jogo
+  reach: 2.0
+  see:
+    - {when: {arc: {id: h3_apostas, stage: [briga]}}, text: "Uma perna nova, de madeira mais clara. Ciro ofereceu pagar. Marta ofereceu não aceitar."}
+    - {text: "A madeira está marcada de copo. Do lado de Lauro, as marcas são fundas. Do lado de Ciro, há marcas de unha."}
+  deep: {min: 20, text: "Numa fresta do lado de Lauro há pó cinza e pesado. É limalha de chumbo.", effects: [{learn: {who: player, fact: dado_viciado, certainty: witnessed}}]}
+- id: balcao_taverna
+  area: taverna
+  at: [10.5, 2.6]
+  name: O balcão
+  see:
+    - {text: "Contas a giz, por nome. A de Lauro está sempre paga, a de Ciro nunca, e a de Doran diz só \"depois\", faz uns vinte anos."}
+- id: mesa_canto_det
+  area: taverna
+  at: [10.5, 8.6]
+  name: A mesa do canto
+  see:
+    - {when: {arc: {id: a2_avel, stage: [estranho_chega, comitiva]}}, text: "Alguém passou horas aqui, com um papel aberto: ficou o contorno limpo na poeira. Pediu água e pagou como se fosse vinho."}
+    - {text: "Daqui se veem a porta e a escada, e não se é visto. Os forasteiros a escolhem sem combinar."}

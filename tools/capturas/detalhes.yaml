@@ -1,0 +1,27 @@
+# O mapa que se examina (D-227). gradlew :game-client:captures -Proteiro=detalhes -Psaida=build/detalhes/detalhes
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120, tela: jogo}
+
+cenas:
+  - {nome: praca, tamanhos: [[1280, 720], [1920, 1080]], area: vila, cmds: ["hora 10", "tp 31 36", "nomes"]}
+  - {nome: praca_limpa, area: vila, cmds: ["nomes nao", "hora 10", "tp 31 36"]}
+  - {nome: taverna_fora, area: vila, cmds: ["hora 10", "tp 46 30", "nomes"]}
+  - {nome: cemiterio, area: vila, cmds: ["hora 10", "tp 14 10", "nomes"]}
+  - {nome: quintal, area: vila, cmds: ["hora 10", "tp 47 47", "nomes"]}
+  - {nome: celeiro, area: vila, cmds: ["hora 10", "tp 60 50", "nomes"]}
+  - {nome: curva, area: estrada, cmds: ["hora 10", "tp 30 27", "nomes"]}
+  - {nome: encruzilhada, area: estrada, cmds: ["nomes nao", "hora 10", "tp 47 21"]}
+  - {nome: vau, area: cobre_vau, cmds: ["hora 10", "tp 28 25", "nomes"]}
+  - {nome: fundo, area: fornal_fundo, cmds: ["hora 10", "tp 30 31", "nomes"]}
+  - {nome: fundo_noite, area: fornal_fundo, cmds: ["nomes nao", "hora 21", "tp 38 32"]}
+  - {nome: caldeira, area: fornal_fundo, cmds: ["hora 10", "tp 27 14", "nomes"]}
+  - {nome: meio, area: fornal_meio, cmds: ["hora 10", "tp 47 29", "nomes"]}
+  - {nome: patio, area: brasa_velha, cmds: ["hora 10", "tp 31 31", "nomes"]}
+  - {nome: sete, area: brasa_velha, cmds: ["nomes nao", "hora 21", "tp 68 40"]}
+  - {nome: portao, area: brasa_velha, cmds: ["hora 10", "tp 11 66", "nomes"]}
+  - {nome: ler_poco, area: vila, cmds: ["nomes nao", "hora 10", "examinar poco_vila"]}
+  - {nome: ler_altar, tamanhos: [[1280, 720], [1920, 1080]], area: fornal_fundo, cmds: ["nomes nao", "hora 10", "examinar altar_bones"]}
+  - {nome: forno_morto, area: brasa_velha, cmds: ["hora 10", "tp 79 38", "nomes"]}
+  - {nome: casa_nove, area: brasa_velha, cmds: ["hora 10", "tp 74 17", "nomes"]}
+  - {nome: cadinho, area: brasa_velha, cmds: ["hora 10", "tp 6 16", "nomes"]}
+  - {nome: ler_quarto, area: fornal_quarto, cmds: ["hora 10", "examinar cama_quarto"]}
+  - {nome: oficina, area: oficina, cmds: ["hora 10", "nomes"]}

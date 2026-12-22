@@ -224,7 +224,7 @@ public final class Automatico {
                 }
                 return;
             }
-            switch (rnd.nextInt(ctx.console != null ? 9 : 8)) {
+            switch (rnd.nextInt(ctx.console != null ? 10 : 9)) {
                 case 0 -> ctx.ui.toggleNotebook();
                 case 1 -> ctx.ui.toggleInventory();
                 case 2 -> ctx.ui.toggleCharacter();
@@ -239,6 +239,7 @@ public final class Automatico {
                     if (!near.isEmpty()) ctx.sim.submit(new Command.OpenContainer(near.get(rnd.nextInt(near.size()))));
                     else ctx.sim.submit(new Command.MoveTo(v.playerX() + rnd.nextInt(21) - 10, v.playerY() + rnd.nextInt(21) - 10));
                 }
+                case 8 -> examinar(rnd);
                 case 7 -> ctx.sim.submit(new Command.MoveTo(v.playerX() + rnd.nextInt(21) - 10, v.playerY() + rnd.nextInt(21) - 10));
                 default -> ctx.console.toggle();
             }
@@ -333,6 +334,7 @@ public final class Automatico {
                 var spot = ctx.sim.area().spots().get(exit.spot());
                 ctx.sim.submit(new Command.MoveTo(spot.x(), spot.y()));
             } else if (r < 62) {
+                if (rnd.nextBoolean()) examinar(rnd);
                 List<String> near = new ArrayList<>();
                 for (var c : ctx.content.containers().values()) if (ctx.sim.economy().containerPoint(c) != null) near.add(c.id());
                 if (!near.isEmpty()) ctx.sim.submit(new Command.OpenContainer(near.get(rnd.nextInt(near.size()))));
@@ -368,5 +370,10 @@ public final class Automatico {
                 ctx.camera.zoomBy(rnd.nextBoolean() ? 1 : -1);
             }
         }
+    }
+
+    private void examinar(java.util.Random rnd) {
+        var ds = ctx.content.details(ctx.sim.view().areaId());
+        if (!ds.isEmpty()) ctx.sim.submit(new Command.Examine(ds.get(rnd.nextInt(ds.size())).id()));
     }
 }

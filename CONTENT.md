@@ -473,3 +473,25 @@ Graus de certeza: `rumor` (ouvi dizer), `claim` (me afirmaram), `witnessed` (vi)
 ## Pedágio — só dado, sem código
 
 Pedágio e furar o pedágio usam o que já existe; o modelo completo (testado) está em `core-sim/src/test/resources/pedagio/`. A conversa do cobrador cobra e grava até que dia o pedágio vale: `{take: {money: 5}}` e `{setVarDay: {name: pedagio_pago_ate_dia, plusDays: 3}}` (grava o dia de hoje + 3). A saída de viagem confere com `when: {varDay: {name: pedagio_pago_ate_dia}}`, verdadeira enquanto a variável for ≥ dia de hoje (`offset` opcional soma ao dia; variável ausente nunca passa): pago no dia N, passa de N a N+3 e no N+4 a cancela recusa. Furar é uma segunda saída de viagem, ao lado da carga e perto dos cobradores, aberta só de noite (`when: {time: {hourFrom: 20, hourTo: 5}}`), que leva ao mesmo destino por uma rota com `danger` em cada trecho, e traz `effects: [{deed: furou_pedagio}]`. Os `effects` de uma saída valem quando o jogador a usa (numa saída de viagem, ao partir, não ao só oferecer nem ao retomar): quem estiver por perto e acordado vê, muda de opinião e conta; sem ninguém perto, o ato não deixa opinião nem fato. `deeds.yaml` liga o ato a um fato `spread: local`, e os cobradores que viram contam aos outros como rumor. O validador confere os `effects` das saídas como os de qualquer outro efeito (ato, fato ou ID inexistente é erro). O pedágio de verdade entra no R6.
+
+## Detalhes: o mapa que se examina (`content/details/*.yaml`, D-227)
+
+Coisas que o jogador examina com um clique (Alt mostra o nome das que estão por perto). Cada uma vira um diálogo narrado `det_<id>`.
+
+```yaml
+- id: poco_vila
+  area: vila
+  at: [34.5, 33.5]        # metros, ou o nome de um ponto do mapa
+  name: O poço
+  prop: vest_balde        # opcional: põe um objeto ali (content/props/vestigios.yaml); sem ele, descreve o que o mapa já tem
+  reach: 2.2              # opcional: de quão perto se examina (padrão 1,7 m)
+  see:                    # vale o primeiro cujo `when` passa; o último não tem `when`
+    - {when: {time: {hourFrom: 21, hourTo: 5}}, text: "..."}
+    - {text: "...", effects: [...]}   # efeitos só na primeira vez; aceita também `choices` e `goto`
+  deep: {min: 22, text: "...", effects: [...]}   # segunda camada, para Observação >= min (RF-184)
+  nodes: {ler: {text: "..."}}         # nós extras, no formato dos diálogos
+```
+
+- Quem não tem Observação bastante lê uma pista de que há mais. Olhar pela primeira vez treina Observação.
+- Um `see` com `choices` ou `goto` não mostra a segunda camada. Marcas: `visto.<id>`, `visto.<id>.<n>`, `visto.<id>.fundo`.
+- Sem `see`, é só enfeite. Texto curto (duas ou três frases), concreto, sem explicar o mistério e sem apontar missão.

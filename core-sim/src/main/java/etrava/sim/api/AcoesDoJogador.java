@@ -2,6 +2,7 @@ package etrava.sim.api;
 
 import etrava.sim.combat.Combat;
 import etrava.sim.content.ContainerDef;
+import etrava.sim.content.DetailDef;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.ItemDef;
 import etrava.sim.content.JobDef;
@@ -54,16 +55,17 @@ final class AcoesDoJogador {
         if (!anytime && !talkCommand && !tradeCommand) {
             if (!(c instanceof Command.Talk)) world.pendingTalk = null;
             if (!(c instanceof Command.OpenContainer)) world.pendingContainer = null;
+            if (!(c instanceof Command.Examine)) world.pendingDetail = null;
         }
         boolean needsPeace = c instanceof Command.Talk || c instanceof Command.Wait || c instanceof Command.Sleep
-                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.Craft || c instanceof Command.Practice || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer;
+                || c instanceof Command.Work || c instanceof Command.Repair || c instanceof Command.Craft || c instanceof Command.Practice || c instanceof Command.OpenTrade || c instanceof Command.OpenContainer || c instanceof Command.Examine;
         if (cenaAberta && (needsPeace || c instanceof Command.Travel)) return false; // durante a cena, nada de espera, trabalho ou comércio
         if (needsPeace && combat.inCombat()) {
             events.add(new SimEvent.Refused("combate.agora_nao"));
             return false;
         }
         if (c instanceof Command.MoveTo || (c instanceof Command.MoveDir && !isStop(c)) || c instanceof Command.Talk
-                || c instanceof Command.OpenContainer || c instanceof Command.Teleport) {
+                || c instanceof Command.OpenContainer || c instanceof Command.Examine || c instanceof Command.Teleport) {
             world.attackTarget = null; // andar para outro lugar é parar de atacar
         }
         if (!(c instanceof Command.Strike)) world.pendingStrike = null;
@@ -185,6 +187,21 @@ final class AcoesDoJogador {
             case Command.Cambiar c2 -> economy.cambiar(c2.de(), c2.quantia());
             case Command.TakeItem t -> economy.takeFromContainer(t.itemId(), events);
             case Command.CloseTrade x -> economy.closeTrade(events);
+            case Command.Examine x -> {
+                DetailDef def = content.details().get(x.detailId());
+                double[] p = def == null || !def.examinavel() || !def.area().equals(motor.area().id()) ? null : def.ponto(motor.area());
+                if (p == null) return false;
+                world.pendingDetail = def.id();
+                if (Math.hypot(p[0] - player.x, p[1] - player.y) > def.alcance()) {
+                    world.dirX = world.dirY = 0;
+                    world.hasDestination = false;
+                    player.path.clear();
+                    player.path.addAll(Pathfinder.findPath(motor.nav(), player.x, player.y, p[0], p[1]));
+                    if (player.path.isEmpty()) world.pendingDetail = null;
+                } else {
+                    approachDetail(events);
+                }
+            }
             case Command.OpenContainer o -> {
                 ContainerDef def = content.containers().get(o.containerId());
                 double[] p = def == null ? null : economy.containerPoint(def);
@@ -419,6 +436,22 @@ final class AcoesDoJogador {
             economy.openContainer(def.id(), events);
         } else if (world.player.path.isEmpty()) {
             world.pendingContainer = null; // chegou o mais perto que dava e não alcançou
+        }
+    }
+
+    /** O jogador está indo examinar algo: ao chegar perto, olha. */
+    void approachDetail(List<SimEvent> events) {
+        if (world.pendingDetail == null) return;
+        DetailDef def = content.details().get(world.pendingDetail);
+        double[] p = def == null || !def.area().equals(motor.area().id()) ? null : def.ponto(motor.area());
+        if (p == null) {
+            world.pendingDetail = null;
+        } else if (Math.hypot(p[0] - world.player.x, p[1] - world.player.y) <= def.alcance()) {
+            world.pendingDetail = null;
+            motor.stopPlayer();
+            story.examinar(def, events);
+        } else if (world.player.path.isEmpty()) {
+            world.pendingDetail = null;
         }
     }
 

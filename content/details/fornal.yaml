@@ -1,0 +1,306 @@
+# O que se examina em Fornal (D-227).
+# ---------- o Fundo
+- id: altar_bones
+  area: fornal_fundo
+  at: [39.9, 34.2]
+  name: Bonés num caixote
+  prop: vest_altar
+  reach: 2.0
+  see:
+    - {when: {flag: roubou_altar}, text: "Alguém pôs outras fichas no lugar das que sumiram. Ninguém olha para você. É de propósito."}
+    - {when: {flag: deixou_ficha_altar}, text: "A sua ficha ainda está aqui, embaixo do boné do meio. As velas são novas."}
+    - text: "Três bonés de turno sobre um caixote, dois tocos de vela e fichas espalhadas. Não há nome. No Fundo ninguém pergunta de quem são: olham o tamanho e sabem."
+      choices:
+        - {text: "(deixar uma ficha)", when: {has: {money: 1}}, effects: [{take: {money: 1}}, {setFlag: deixou_ficha_altar}, {group: {id: turno, add: 3}}], goto: deixou}
+        - {text: "(pegar as fichas)", effects: [{give: {money: 3}}, {setFlag: roubou_altar}, {group: {id: turno, add: -8}}], goto: pegou}
+        - {text: "(tirar o chapéu e seguir)"}
+  nodes:
+    deixou: {text: "Uma mulher que passava com um cesto diminui o passo, só isso. No Fundo é quase um abraço."}
+    pegou: {text: "Três fichas. São mais pesadas do que as outras, ou são os olhos. Do outro lado do canal um menino para de brincar e entra em casa para contar."}
+- id: amarelinha_fundo
+  area: fornal_fundo
+  at: [23.4, 30.6]
+  name: Riscos de giz
+  prop: vest_amarelinha
+  reach: 2.4
+  see:
+    - {when: {weather: [chuva, chuva_fina]}, text: "A chuva está levando a amarelinha pela borda. Amanhã eles riscam outra. O giz é da lousa da caldeiraria."}
+    - {text: "Uma amarelinha de oito casas. No lugar de \"céu\" escreveram \"Meio\"."}
+- id: mural_fundo
+  area: fornal_fundo
+  at: [44.6, 28.2]
+  name: Quadro de avisos
+  prop: vest_mural
+  reach: 2.0
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um aviso da Companhia, com multa em número. Por cima, a mão, um só verbo: \"Parem\". A Companhia arranca de manhã, e de noite ele volta."}
+    - when: {arc: {id: c3_tracado, stage: [edital, votada]}}
+      text: "\"Traçado leste: moradores serão informados.\" Embaixo alguém escreveu, com letra de criança: \"quando?\"."
+      effects: [{learn: {who: player, fact: casas_do_fundo, certainty: read}}]
+    - when: {arc: {id: m_rifa, stage: [aberta]}}
+      text: "A rifa do turno, aluga-se cama por turno, perdeu-se um gato. O do gato oferece mais do que o da cama."
+      effects: [{learn: {who: player, fact: fm_rifa_aberta, certainty: read}}]
+    - {text: "Aluga-se cama por turno: quem sai de manhã, quem entra de noite. Vende-se berço, sem uso."}
+- id: vasos_cortico
+  area: fornal_fundo
+  at: [11.6, 24.6]
+  name: Vasos na porta
+  prop: vest_vasos
+  see:
+    - {text: "Tomateiros em lata de óleo. Hedda Lom cobra aluguel deles também: meia ficha, por \"uso da luz\". Pagam."}
+- id: tigela_caldeira
+  area: fornal_fundo
+  at: [23.6, 14.6]
+  name: Lata de sobra
+  prop: vest_tigela
+  see:
+    - {when: {arc: {id: m_gato, stage: [gato_some]}}, text: "A sobra secou na lata. Continuam trocando mesmo assim, às terças."}
+    - {when: {arc: {id: m_gato, stage: [gato_do_bar, gato_da_nena]}}, text: "Vazia e lavada. O gato mudou de emprego."}
+    - text: "Sobra de marmita, separada com cuidado: o que é carne, de um lado. Lá em cima, no telhado quente, dois olhos conferem."
+      effects: [{learn: {who: player, fact: fm_gato_telhado, certainty: witnessed}}]
+- id: engrenagem_fundo
+  area: fornal_fundo
+  at: [28.4, 12.6]
+  name: Engrenagem no lixo
+  prop: vest_engrenagem
+  see:
+    - {when: {arc: {id: c1_prensa, stage: [conserto_direito]}}, text: "A engrenagem velha da prensa, jogada fora por quem entende. Falta um dente e sobra rebarba."}
+    - text: "Engrenagem quase nova, com um dente partido na raiz. O ferro por dentro é cinza e cheio de bolha."
+      effects: [{learn: {who: player, fact: peca_com_rebarba, certainty: witnessed}}]
+  deep: {min: 24, text: "O carimbo do lote foi limado, mas mal. Ainda se lê a letra do almoxarifado da Companhia.", effects: [{learn: {who: player, fact: peca_barata, certainty: witnessed}}]}
+- id: pesca_canal
+  area: fornal_fundo
+  at: [40.8, 44.6]
+  name: Vara de pesca no canal
+  prop: vest_pesca
+  see:
+    - {when: {flag: pescou_no_canal}, text: "A linha está de novo na água. O dono não tem ilusão nenhuma, só tem a noite."}
+    - text: "O canal sai morno da fábrica. Dizem que os peixes já vêm cozidos, e que é por isso que ninguém come."
+      choices:
+        - {text: "(puxar a linha)", effects: [{setFlag: pescou_no_canal}], goto: puxa}
+        - {text: "(deixar)"}
+  nodes:
+    puxa:
+      branch: [{when: {roll: {skill: observacao, base: 0.4}}, goto: pegou}, {goto: nada}]
+    pegou: {effects: [{give: {item: sucata, qty: 1}}], text: "Vem pesado e não se debate. É um pedaço de ferro com um anzol de outra pessoa preso nele. No Fundo isso conta como peixe."}
+    nada: {text: "Vem o anzol, limpo e quente."}
+- id: parapeito_riscos
+  area: fornal_fundo
+  at: [50.0, 35.8]
+  name: Riscos no parapeito
+  see:
+    - {when: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe, na_assembleia, emil_desiste]}}, text: "Riscos no ferro, de cinco em cinco: dias. Os últimos são recentes e de outra mão, mais larga. Emil para aqui na volta do mercado."}
+    - {text: "Riscos no ferro, de cinco em cinco: dias. A conta para no meio de uma semana."}
+- id: ponte_cordao
+  area: fornal_fundo
+  at: [64.0, 35.5]
+  name: A ponte de ferro
+  reach: 2.4
+  see:
+    - {when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada, carregador_cai]}}, text: "O cordão é novo, e a ferrugem não. Amarraram a ponte por segurança e não apertaram nenhum parafuso."}
+    - {text: "Os rebites têm a data da fundição e as iniciais de quem os bateu. Um deles bateu as iniciais de outra pessoa, dentro de um coração torto."}
+- id: botas_canal
+  area: fornal_fundo
+  at: [73.6, 44.6]
+  name: Botas na beira do canal
+  prop: vest_botas
+  see:
+    - {text: "Botas de turno, viradas para a água. O guarda anotou \"achado\". Alguém pôs uma flor de papel dentro da esquerda."}
+- id: carvao_catado
+  area: fornal_fundo
+  at: [33.5, 48.0]
+  name: A pilha de carvão
+  reach: 2.4
+  see:
+    - {when: {time: {hourFrom: 20, hourTo: 5}}, text: "De noite a pilha diminui de um lado só, o das crianças. Cabo Varn faz a ronda pelo outro."}
+    - {text: "Marcas de mão pequena no pó, até a altura de um menino em cima de outro."}
+- id: sopa_fundo
+  area: fornal_fundo
+  at: [57.0, 48.5]
+  name: A banca da sopa
+  see:
+    - {text: "\"Quem não tem, diz que esqueceu.\" Está escrito na tábua há tanto tempo que virou o nome da sopa."}
+- id: garrafas_bar
+  area: fornal_fundo
+  at: [37.0, 24.6]
+  name: Garrafas atrás do bar
+  prop: vest_garrafas
+  see:
+    - {text: "Ruhl paga um quarto de ficha por garrafa devolvida, e os meninos vendem a ele as que ele mesmo jogou fora."}
+- id: roda_carrinho
+  area: fornal_fundo
+  at: [84.0, 30.6]
+  name: Roda de carrinho
+  prop: vest_roda
+  see:
+    - {text: "O carrinho foi penhorado, e a roda ficou. Uma roda sozinha não vale penhora. O dono vem olhar de vez em quando."}
+# ---------- o Meio
+- id: mural_meio
+  area: fornal_meio
+  at: [44.0, 27.3]
+  name: A lousa dos avisos
+  see:
+    - when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}
+      text: "O traçado, em giz bem desenhado: uma linha reta que atravessa o Fundo. Do lado de cima do desenho escreveram \"vazio\"."
+      effects: [{learn: {who: player, fact: tracado_por_cima_do_fundo, certainty: read}}]
+    - {text: "Cotação do carvão, hora do concerto, falecimentos. Os três têm o mesmo tamanho de letra."}
+- id: vista_parapeito
+  area: fornal_meio
+  at: [24.0, 10.6]
+  name: A vista do parapeito
+  reach: 2.0
+  see:
+    - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Lá em cima o Alto está aceso, janela por janela. Lá embaixo o Fundo também, mas é o ferro."}
+    - {when: {weather: [fumaca]}, text: "A fumaça do Fundo sobe até aqui e para, por educação. O Alto fica limpo por cima dela."}
+    - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Há bancos virados para cá e nenhum virado para lá."}
+- id: banco_apaixonados
+  area: fornal_meio
+  at: [57.0, 29.5]
+  name: Banco riscado
+  see:
+    - {text: "Dois nomes e uma data. Depois um nome só, e a mesma data, do ano seguinte."}
+- id: carta_meio
+  area: fornal_meio
+  at: [39.4, 28.6]
+  name: Papéis sob uma pedra
+  prop: vest_carta
+  see:
+    - {text: "Formulários de transferência, em branco, já carimbados. Alguém os deixou cair, e alguém os pôs aqui para que fossem vistos."}
+  deep: {min: 27, text: "Há dois carimbos em cada folha. O da Companhia você conhece. O outro é redondo e não tem nome nenhum.", effects: [{learn: {who: player, fact: papel_com_dois_carimbos, certainty: read}}]}
+- id: casa_hask_det
+  area: fornal_meio
+  at: [33.4, 22.6]
+  name: A porta de Hask
+  see:
+    - {text: "Porta limpa, capacho gasto, três pares de sapatos de criança. Na caixa do correio, um envelope da Companhia, fechado há dias. Até ele recebe multa."}
+- id: vasos_meio
+  area: fornal_meio
+  at: [70.8, 20.8]
+  name: Vasos de flor
+  prop: vest_vasos
+  see:
+    - {text: "Flor de verdade. No Meio se rega de manhã, para que vejam."}
+- id: cavalete_assembleia
+  area: fornal_meio
+  at: [52.8, 27.6]
+  name: Tábuas serradas
+  prop: vest_cavalete
+  reach: 1.9
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Cabos de cartaz, todos do mesmo tamanho. Quem serrou deixou uma ponta quadrada em cada um, boa de segurar com as duas mãos."}
+    - {text: "Estão fazendo bancos para a assembleia. São compridos. Trenk conta com muita gente, ou com gente que senta junto."}
+- id: fogareiro_mercado
+  area: fornal_meio
+  at: [28.6, 36.6]
+  name: Cesto caído
+  prop: vest_cesto_macas
+  see:
+    - {when: {flag: pegou_maca_meio}, text: "Maçãs contadas. A vendedora agora deixa o cesto do outro lado."}
+    - text: "Maçãs do interior. Aqui custam o que lá custa um dia. A vendedora está de costas, brigando com um troco."
+      choices:
+        - {text: "(pegar uma)", effects: [{give: {item: maca, qty: 1}}, {setFlag: pegou_maca_meio}], goto: pegou}
+        - {text: "(pôr de volta a que caiu)", goto: devolveu}
+        - {text: "(seguir)"}
+  nodes:
+    pegou: {text: "Tem gosto de casa, se a sua casa tinha pomar. Se não tinha, tem gosto de maçã batida."}
+    devolveu: {text: "Ela se vira, vê a sua mão no cesto e grita \"ladrão\". A rua inteira olha. A maçã estava no lugar."}
+# ---------- por dentro
+- id: cama_quarto
+  area: fornal_quarto
+  at: [1.5, 2.0]
+  name: A cama de ferro
+  see:
+    - {text: "A de antes de você também dormia encolhida: o colchão lembra. Na cabeceira, a unha, contas de aluguel que não fecham."}
+- id: janela_quarto
+  area: fornal_quarto
+  at: [6.0, 3.5]
+  name: A mesa do quarto
+  see:
+    - {text: "Uma perna calçada com papel dobrado. Se desdobrar, é o contrato. Se tirar, a mesa cai."}
+- id: prensa_det
+  area: fornal_caldeiraria
+  at: [14.5, 8.0]
+  name: A prensa
+  reach: 2.4
+  see:
+    - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, text: "Faz um som a mais entre o descer e o subir, como quem engole. Todo mundo trabalha olhando para ela de lado."}
+    - {when: {arc: {id: c1_prensa, stage: [peca_ruim]}}, text: "Lavaram bem. Só o rejunte do chão, embaixo dela, ainda tem outra cor."}
+    - {text: "A chapa de aviso diz \"mantenha as mãos afastadas\". Alguém escreveu embaixo: \"de quê?\"."}
+- id: lousa_cota
+  area: fornal_caldeiraria
+  at: [14.5, 1.4]
+  name: A lousa da cota
+  see:
+    - text: "A cota da semana, o que falta e os nomes. O número da cota é o único que não é de giz: é pintado."
+      effects: [{learn: {who: player, fact: cota_nao_para, certainty: read}}]
+- id: relogio_ponto
+  area: fornal_caldeiraria
+  at: [10.5, 1.4]
+  name: O relógio de ponto
+  see:
+    - {text: "Adianta de manhã e atrasa à tarde. Já reclamaram. O técnico veio, olhou e disse que está funcionando como foi pedido."}
+- id: catre_vago
+  area: fornal_dormitorio
+  at: [11.5, 2.0]
+  name: Um beliche sem colchão
+  see:
+    - {when: {arc: {id: c2_irmao, stage: [antes, assinou]}}, text: "Vago desde o inverno. Guardam o lugar até alguém perguntar."}
+    - {text: "Vago. Na tábua, um J feito a canivete, e embaixo um traço por mês. São onze. No décimo segundo ele não estava mais."}
+- id: varal_dormitorio
+  area: fornal_dormitorio
+  at: [5.5, 8.5]
+  name: O varal
+  see:
+    - {text: "Meias, todas remendadas pela mesma mão. Quem sabe costurar no dormitório não paga cerveja."}
+- id: estante_armazem
+  area: fornal_armazem
+  at: [5.2, 5.0]
+  name: Caixas de peças
+  see:
+    - {text: "Duas pilhas de peças iguais. Uma tem etiqueta \"uso\", e a outra, \"uso interno\". A segunda é a boa."}
+  deep: {min: 22, text: "A pilha ruim é a que sai para a caldeiraria. Está na folha de saída, com assinatura e tudo.", effects: [{learn: {who: player, fact: peca_barata, certainty: read}}]}
+- id: varal_lavanderia
+  area: fornal_lavanderia
+  at: [10.5, 6.5]
+  name: Roupa estendida
+  see:
+    - {text: "Aqui se sabe tudo de todos. A camisa do supervisor tem o colarinho virado do avesso, para durar mais um ano."}
+- id: tanque_lavanderia
+  area: fornal_lavanderia
+  at: [2.5, 4.0]
+  name: O tanque
+  see:
+    - {text: "A água sai cinza, depois rosa, depois limpa. As mulheres não olham para o rosa. Dizem o nome da máquina."}
+- id: tribuna_det
+  area: fornal_assembleia
+  at: [13.5, 2.0]
+  name: A tribuna
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [greve_perdida, greve_rachou]}}, text: "Alguém deixou aqui um molho de cartões de sindicato, devolvidos. Trenk ainda não teve coragem de contar."}
+    - {text: "A borda está gasta onde as mãos seguram. Quem fala aqui pela primeira vez aperta mais forte: dá para ver onde."}
+- id: cartazes_assembleia
+  area: fornal_assembleia
+  at: [6.5, 1.5]
+  name: Cartazes velhos
+  see:
+    - {text: "Greve de nove anos atrás, de quinze, de vinte e dois. O punho desenhado é sempre o mesmo. As exigências também."}
+- id: desenhos_trenk
+  area: fornal_tornearia
+  at: [6.8, 6.5]
+  name: A gaveta de desenhos
+  see:
+    - {text: "Desenhos da Companhia, corrigidos a lápis vermelho. Em cada um, Trenk anotou o número de dedos que o erro custaria."}
+- id: carteado_bar
+  area: fornal_bar
+  at: [14.4, 8.6]
+  name: A mesinha do canto
+  see:
+    - {when: {arc: {id: m_banda, stage: [ensaios, toca_na_quarta]}}, text: "Partitura copiada no verso de um aviso de multa. O tambor é uma tampa de caldeira, e o buraco dela dá um dó."}
+    - {text: "Um baralho com cinquenta e uma cartas. Todo mundo sabe qual falta, e ninguém joga nela."}
+- id: balcao_ruhl
+  area: fornal_bar
+  at: [4.5, 2.5]
+  name: O balcão de Ruhl
+  reach: 2.2
+  see:
+    - {text: "Embaixo do balcão há um porrete e uma caixa de costura. Ruhl usa a caixa muito mais."}

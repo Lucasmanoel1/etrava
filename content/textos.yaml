@@ -10,6 +10,8 @@
 "cena.com_jogador": "A cena aconteceu diante do jogador."
 "cena.sem_jogador": "A cena aconteceu sem o jogador."
 "carta.cronica.carta_cap1_fornal": "Chegou uma carta de Fornal."
+# Examinar (D-227): há uma segunda camada e a Observação ainda não chega
+"detalhe.pista": "Há mais alguma coisa aqui. Você olha e não acha o quê."
 # Mentira, o jogo de dados (D-226)
 "jogo.convite": "Joga uma de Mentira?"
 "jogo.nao": "Hoje não."

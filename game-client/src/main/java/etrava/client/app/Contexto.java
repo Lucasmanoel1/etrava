@@ -22,6 +22,8 @@ import java.util.Map;
  * Os campos mutáveis (a {@link Simulation} troca a cada novo jogo) ficam aqui, nunca copiados.
  */
 public final class Contexto {
+    /** Depuração e capturas: como se Alt estivesse apertado (D-227). */
+    public boolean mostrarNomes;
     public LaunchOptions options;
     public ContentDb content;
     public Simulation sim;

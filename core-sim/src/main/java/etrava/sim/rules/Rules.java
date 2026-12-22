@@ -45,8 +45,7 @@ public final class Rules {
             case "varDay" -> new Condition.VarDay(text(v, "name"), v.path("offset").asInt(0));
             case "knows" -> new Condition.Knows(v.path("who").asText("player"), text(v, "fact"));
             case "opinion" -> new Condition.Opinion(v.path("npc").asText("npc"), integer(v, "min"), integer(v, "max"));
-            case "time" -> new Condition.Time(integer(v, "dayMin"), integer(v, "dayMax"),
-                    number(v, "hourFrom"), number(v, "hourTo"));
+            case "time" -> time(v);
             case "weather" -> new Condition.Weather(v.isTextual() ? List.of(v.asText()) : strings(v));
             case "weekday" -> new Condition.Weekday(strings(v));
             case "npc" -> v.has("status") ? new Condition.NpcStatus(text(v, "id"), text(v, "status"))
@@ -72,6 +71,13 @@ public final class Rules {
             case "knowsPractice" -> new Condition.KnowsPractice(v.isTextual() ? v.asText() : text(v, "id"));
             default -> throw new IllegalArgumentException("condição desconhecida: '" + key + "'");
         };
+    }
+
+    /** Campo trocado (from em vez de hourFrom) daria uma condição sempre verdadeira, sem ninguém perceber (D-227). */
+    private static Condition time(JsonNode v) {
+        for (String campo : (Iterable<String>) v::fieldNames)
+            if (!List.of("dayMin", "dayMax", "hourFrom", "hourTo").contains(campo)) throw new IllegalArgumentException("time: campo desconhecido '" + campo + "'");
+        return new Condition.Time(integer(v, "dayMin"), integer(v, "dayMax"), number(v, "hourFrom"), number(v, "hourTo"));
     }
 
     /** {@code {location: pedra_mansa}}, {@code {location: {id: …}}} ou {@code {location: {comarca: …}}}. */

@@ -88,11 +88,13 @@ class ChaosTest {
         List<String> areas = new ArrayList<>(content.areas().keySet());
         List<String> jobs = new ArrayList<>(content.jobs().keySet());
         List<String> shops = new ArrayList<>(content.merchants().keySet());
+        List<String> detalhes = new ArrayList<>(content.details().keySet());
         List<String> boxes = new ArrayList<>(content.containers().keySet());
         List<String> facts = new ArrayList<>(content.facts().keySet());
         String enemy = v.enemies().isEmpty() ? "ninguem" : v.enemies().get(rnd.nextInt(v.enemies().size())).id;
-        return switch (rnd.nextInt(24)) {
+        return switch (rnd.nextInt(25)) {
             case 0, 1, 2, 3 -> new Command.MoveTo(v.playerX() + rnd.nextInt(41) - 20, v.playerY() + rnd.nextInt(41) - 20);
+            case 24 -> new Command.Examine(detalhes.get(rnd.nextInt(detalhes.size())));
             case 4 -> new Command.MoveDir(rnd.nextInt(3) - 1, rnd.nextInt(3) - 1);
             case 5, 6, 7 -> new Command.Talk(npcs.get(rnd.nextInt(npcs.size())));
             case 8 -> new Command.Wait(1 + rnd.nextInt(4));
