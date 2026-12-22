@@ -19,7 +19,7 @@
 
 **Depois da parada (D-214):** retratos reimportados com tons de pele iluminada (a mancha da Marta sumiu); pacote e capturas refeitos, 502 testes verdes e `testePacote` ok.
 
-**Antes de publicar para qualquer um:** 62 entradas do manifesto (retratos e ilustrações da Dreamina) dizem "conferir termos de uso comercial"; é a pendência L1.
+**Antes de publicar para qualquer um:** 62 entradas do manifesto (retratos e ilustrações da Dreamina) dizem "conferir termos de uso comercial"; é a pendência L1. Lido em 2026-12-22 (termos de 22/01/2026, https://dreamina.capcut.com/clause/dreamina-terms-of-service?lang=en): a seção 8 diz que as imagens geradas são de quem as gerou, mas as seções 1 e 7 falam em uso não comercial do serviço e do conteúdo dele. Fica ambíguo para vender; a parte do Brasil não foi lida na íntegra. Decisão do diretor.
 
 **Falta (só com gente):** as duas pessoas jogando (`TESTE.md`), o pacote noutro PC (`OUTRO-PC.md`), as correções do que aparecer e, por último, a etiqueta `v0.4.0`.
 
