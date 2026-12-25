@@ -42,7 +42,7 @@ public final class Mesa implements GameView {
     private Fase fase;
     private Mentira jogo;
     private int valor;
-    private boolean trapaceou, comecaEle;
+    private boolean trapaceou, comecaEle, perdiEu;
     private String gesto;
     /** O gesto da aposta na mesa é o que ele faz quando blefa? */
     private boolean gestoDeBlefe;
@@ -97,10 +97,13 @@ public final class Mesa implements GameView {
         return fechar;
     }
 
-    /** O jogador virou as costas: no meio da partida, a aposta fica na mesa. */
+    /** O jogador virou as costas: no meio da partida, a aposta fica na mesa; com o último dado dele já perdido, é do jogador. */
     public void abandonar(List<SimEvent> events) {
         this.events = events;
-        if (fase == Fase.VEZ || fase == Fase.MOSTRADA) acertar(false);
+        if (fase == Fase.MOSTRADA) {
+            jogo.tirarDado(perdiEu);
+            acertar(jogo.dele.length == 0, jogo.meus.length > 0 && jogo.dele.length > 0);
+        } else if (fase == Fase.VEZ) acertar(false, true);
     }
 
     private void escolherValor(String texto) {
@@ -182,7 +185,7 @@ public final class Mesa implements GameView {
                     () -> virar(virada, teste));
         }
         opcao(content.text("jogo.largar", "(largar a mesa)"), null, null, () -> {
-            acertar(false);
+            acertar(false, true);
             fechar = true;
         });
         dizer(texto);
@@ -216,7 +219,8 @@ public final class Mesa implements GameView {
     /** Alguém chamou de mentira: os copos sobem, e quem errou perde um dado. */
     private void mostrar(boolean euChamei, String antes) {
         Aposta a = jogo.aposta;
-        boolean mentira = jogo.eraMentira(), perdiEu = mentira == jogo.apostaMinha;
+        boolean mentira = jogo.eraMentira();
+        perdiEu = mentira == jogo.apostaMinha;
         int havia = jogo.verdade();
         fase = Fase.MOSTRADA;
         if (euChamei && mentira) {
@@ -233,10 +237,10 @@ public final class Mesa implements GameView {
             jogo.tirarDado(perdiEu);
             comecaEle = !perdiEu;
             if (jogo.meus.length == 0) {
-                acertar(false);
+                acertar(false, false);
                 fim(fala("ganhou"), true);
             } else if (jogo.dele.length == 0) {
-                acertar(true);
+                acertar(true, false);
                 fim(fala("perdeu"), true);
             } else {
                 jogo.rolar();
@@ -247,15 +251,19 @@ public final class Mesa implements GameView {
         dizer((antes.isEmpty() ? "" : antes + " ") + conta + dele);
     }
 
-    private void acertar(boolean ganhei) {
+    /** Acerta a aposta. A companhia só conta na primeira partida do dia com cada um, e nunca para quem larga a mesa (D-230). */
+    private void acertar(boolean ganhei, boolean largou) {
+        boolean primeira = (int) world.var(DIA + def.npc()) != world.clock.day();
         int muda = ganhei ? valor : -Math.min(valor, world.dinheiro());
         int antes = levouHoje();
         world.somar(muda);
         world.vars.put(DIA + def.npc(), (double) world.clock.day());
         world.vars.put(LEVOU + def.npc(), (double) (antes + muda));
         world.vars.merge(SALDO + def.npc(), (double) muda, Double::sum);
-        story.addOpinion(def.npc(), ganhei ? -1 : 1);
-        economy.train("labia", ganhei ? 0.6 : 0.3);
+        if (primeira && !largou) {
+            story.addOpinion(def.npc(), ganhei ? -1 : 1);
+            economy.train("labia", ganhei ? 0.6 : 0.3);
+        }
         registrar((ganhei ? "Ganhou " : "Perdeu ") + Math.abs(muda) + " nos dados com " + s.npcName);
         events.add(new SimEvent.GameSettled(def.npc(), muda));
     }

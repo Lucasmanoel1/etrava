@@ -143,23 +143,36 @@ public final class Entrada extends InputAdapter {
         if (hoverEnemy != null) hoverNpc = null;
         if (hoverNpc != null || hoverEnemy != null) hoverFigurante = null;
         if (hoverNpc != null || hoverEnemy != null || hoverFigurante != null) hoverBicho = null;
-        if (hoverNpc != null || hoverEnemy != null || hoverBicho != null) return;
+        if (hoverNpc != null || hoverEnemy != null) return;
+        // portas: o ponto fica no chão, diante da porta; vale apontar para a porta desenhada, logo acima.
+        // Ganham do bicho deitado na soleira e do detalhe pendurado ao lado (D-230)
+        for (var exit : ctx.sim.openExits()) {
+            var p = ctx.sim.area().spots().get(exit.spot());
+            float fx = IsoProjection.sx(p.x(), p.y()), fy = IsoProjection.sy(p.x(), p.y(), 0);
+            if (px[0] > fx - 34 && px[0] < fx + 34 && px[1] > fy - 14 && px[1] < fy + 120) hoverExit = exit;
+        }
+        if (hoverExit != null) hoverBicho = null;
+        if (hoverBicho != null) return;
         // sem NPC sob o cursor: algum contêiner perto do ponto do chão apontado?
         ctx.camera.screenToWorld(Gdx.input.getX(), Gdx.input.getY(), worldPoint);
         for (var c : ctx.content.containers().values()) {
             double[] p = ctx.sim.economy().containerPoint(c);
             if (p != null && Math.hypot(p[0] - worldPoint[0], p[1] - worldPoint[1]) <= 0.9) hoverContainer = c.id();
         }
-        if (hoverContainer != null) return;
         achaCaixaDeAluguel();
-        if (hoverCaixa != null) return;
+        if (hoverContainer != null) hoverCaixa = null;
         for (var pr : ctx.sim.area().props()) { // F4-08: a bancada (o id contém "bancada", como no core-sim)
             if (pr.propId().contains("bancada") && Math.hypot(pr.x() - worldPoint[0], pr.y() - worldPoint[1]) <= 1.3) {
                 hoverBancada = pr.propId();
                 bancadaPos = new double[] {pr.x(), pr.y()};
             }
         }
-        if (hoverBancada != null) return;
+        if (hoverContainer != null || hoverCaixa != null || hoverBancada != null) { // o que está na mão vence a porta ao fundo
+            if (hoverContainer != null || hoverCaixa != null) hoverBancada = null;
+            hoverExit = null;
+            return;
+        }
+        if (hoverExit != null) return;
         double perto = Double.MAX_VALUE; // D-227: vale apontar para o chão ou para a coisa desenhada, logo acima
         for (var d : ctx.content.details(v.areaId())) {
             double[] p = d.ponto(ctx.sim.area());
@@ -170,13 +183,6 @@ public final class Entrada extends InputAdapter {
                 perto = longe;
                 hoverDetalhe = d;
             }
-        }
-        if (hoverDetalhe != null) return;
-        // portas: o ponto fica no chão, diante da porta; vale apontar para a porta desenhada, logo acima
-        for (var exit : ctx.sim.openExits()) {
-            var p = ctx.sim.area().spots().get(exit.spot());
-            float fx = IsoProjection.sx(p.x(), p.y()), fy = IsoProjection.sy(p.x(), p.y(), 0);
-            if (px[0] > fx - 34 && px[0] < fx + 34 && px[1] > fy - 14 && px[1] < fy + 120) hoverExit = exit;
         }
     }
 
@@ -283,6 +289,7 @@ public final class Entrada extends InputAdapter {
         if (conversaModal(ctx.sim.view()) || ctx.sim.view().trade() != null || ctx.ui.notebookOpen() || ctx.ui.epilogueOpen()
                 || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()) return true;
         foiExaminar = false;
+        bichoPendente = null; // outra ordem desfaz a anterior
         if (hoverEnemy != null) {
             EnemyState e = ctx.sim.combat().enemy(hoverEnemy);
             if (e != null && EnemyState.SURRENDERED.equals(e.state)) {
@@ -375,7 +382,7 @@ public final class Entrada extends InputAdapter {
 
     /** Bicho manso sob o cursor (D-215). */
     public String hoverBicho;
-    private String bichoPendente;
+    private String bichoPendente, areaDoBicho;
     private int bichoSemDestino, falaDeCarinho;
     private static final double ALCANCE_CARINHO = 1.35;
 
@@ -387,6 +394,7 @@ public final class Entrada extends InputAdapter {
         atores.fauna.esperar(id, v.playerX(), v.playerY());
         double dist = Math.hypot(d.x - v.playerX(), d.y - v.playerY());
         bichoPendente = id;
+        areaDoBicho = v.areaId();
         bichoSemDestino = 0;
         if (dist > ALCANCE_CARINHO)
             ctx.sim.submit(new Command.MoveTo(d.x + (v.playerX() - d.x) / dist * 0.9, d.y + (v.playerY() - d.y) / dist * 0.9));
@@ -409,6 +417,7 @@ public final class Entrada extends InputAdapter {
 
     private void seguirBicho(WorldView v) {
         if (ctx.procurarBicho > 0) ctx.procurarBicho = carinhoNoMaisPerto() ? 0 : ctx.procurarBicho - 1;
+        if (bichoPendente != null && !v.areaId().equals(areaDoBicho)) bichoPendente = null; // os ids se repetem entre áreas
         if (bichoPendente == null) return;
         ActorDraw d = atores.desenho(bichoPendente);
         String tipo = atores.fauna.carinho(bichoPendente);

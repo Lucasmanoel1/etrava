@@ -585,7 +585,7 @@ public final class Economy {
         return story.test(job.condition(), job.giver());
     }
 
-    /** O imprevisto deste serviço, já marcado como vivido, ou null (D-226). */
+    /** O imprevisto sorteado para este serviço, ou null (D-226). Só vale como vivido depois de {@link #viveuImprevisto}. */
     public String imprevisto(JobDef job) {
         List<String> cabem = new ArrayList<>();
         for (etrava.sim.content.IncidentDef i : content.incidents().values())
@@ -594,9 +594,13 @@ public final class Economy {
         var sorte = world.fluxos.de("imprevisto");
         if (world.var(IMPREVISTOS) > 0 && !sorte.chance(CHANCE_DE_IMPREVISTO)) return null;
         String id = cabem.get(sorte.nextInt(cabem.size()));
+        return id;
+    }
+
+    /** A cena do imprevisto abriu: não volta nesta partida. */
+    public void viveuImprevisto(String id) {
         world.flags.put(IMPREVISTO + id, true);
         world.vars.merge(IMPREVISTOS, 1.0, Double::sum);
-        return id;
     }
 
     /**

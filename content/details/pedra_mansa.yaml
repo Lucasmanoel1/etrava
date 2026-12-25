@@ -196,7 +196,7 @@
     - {text: "Largadas em cruz no fim do rego. O cabo da pá tem dois nomes queimados: um é o de Gil, o outro foi raspado e ainda se lê Bento."}
 - id: buraco_bento
   area: vila
-  at: [40.5, 56.0]
+  at: [41.7, 54.8]
   name: O campo de Bento
   reach: 2.4
   see:
@@ -285,7 +285,7 @@
 # ---------- oficina
 - id: pregos_oficina
   area: oficina
-  at: [4.6, 1.4]
+  at: [5.9, 1.4]
   name: Pregos na parede
   see:
     - {text: "Pregos para os casacos, à altura de um homem. Mais embaixo, na altura de uma criança, há outros. São mais do que um. Só um deles tem marca de casaco."}

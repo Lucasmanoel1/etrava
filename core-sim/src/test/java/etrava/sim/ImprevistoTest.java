@@ -91,10 +91,33 @@ class ImprevistoTest {
         List<String> vistos = new ArrayList<>();
         for (int i = 0; i < 200; i++) {
             String id = sim.economy().imprevisto(oficina);
-            if (id != null) vistos.add(id);
+            if (id == null) continue;
+            vistos.add(id);
+            sim.economy().viveuImprevisto(id);
         }
         assertEquals(vistos.size(), vistos.stream().distinct().count());
         assertEquals(content.incidents().values().stream().filter(x -> x.jobList().contains("oficina")).count(), vistos.size());
+    }
+
+    /** D-230: Esc na primeira tela vale a última escolha, com o preço dela. */
+    @Test
+    void escValeAEscolhaSemRisco() {
+        for (IncidentDef inc : content.incidents().values()) {
+            int[] paga = new int[2];
+            for (int jeito = 0; jeito < 2; jeito++) {
+                Simulation sim = Simulation.newGame(content, 5, null);
+                sim.stateWorld().somar(20);
+                sim.applyNow(List.of(new etrava.sim.rules.Effect.Give("maca", 1, 0)));
+                assertTrue(abrir(sim, inc.id(), content.jobs().get(inc.jobList().get(0)), new ArrayList<>()), inc.id());
+                for (int i = 0; i < 20 && sim.view().dialogue() != null; i++) {
+                    int n = sim.view().dialogue().choices().size();
+                    passo(sim, n == 0 ? new Command.Advance() : jeito == 0 ? new Command.Choose(n - 1) : new Command.LeaveDialogue());
+                }
+                assertNull(sim.view().dialogue(), inc.id());
+                paga[jeito] = sim.view().money();
+            }
+            assertEquals(paga[0], paga[1], inc.id());
+        }
     }
 
     /** Pegar as moedas do tropeiro e virar as costas não sai de graça. */

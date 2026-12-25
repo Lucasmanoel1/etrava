@@ -295,6 +295,7 @@ final class AcoesDoJogador {
             boolean parou = motor.skipTime(total / 2, true);
             motor.react(events, false);
             if (!parou && !combat.inCombat() && story.abrirImprevisto(imprevisto, job, events)) {
+                economy.viveuImprevisto(imprevisto);
                 world.trabalhoParado = new World.TrabalhoParado(jobId, from, total - total / 2, hungry);
                 events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, false));
                 return true;

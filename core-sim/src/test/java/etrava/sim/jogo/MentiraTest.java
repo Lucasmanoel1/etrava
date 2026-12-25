@@ -11,6 +11,7 @@ import etrava.sim.jogo.Mentira.Aposta;
 import etrava.sim.rng.SplitMix64;
 import etrava.sim.save.SaveGame;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.BeforeAll;
@@ -112,8 +113,12 @@ class MentiraTest {
     /** Puxa conversa e convida; a abertura do dia, se houver, vem antes. */
     private static void convidar(Simulation sim) {
         passo(sim, new Command.Talk("lauro"));
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 12; i++) {
             var d = sim.view().dialogue();
+            if (d == null) { // a primeira escolha encerrou a conversa: puxa outra
+                passo(sim, new Command.Talk("lauro"));
+                continue;
+            }
             if (d.choices().stream().anyMatch(c -> c.text().startsWith("Joga uma"))) break;
             passo(sim, d.choices().isEmpty() ? new Command.Advance() : new Command.Choose(0));
         }
@@ -164,6 +169,49 @@ class MentiraTest {
         passo(sim, new Command.LeaveDialogue());
         assertNull(sim.view().dialogue());
         assertEquals(antes - 10, sim.view().money());
+    }
+
+    /** D-230: com o último dado do outro já perdido, fechar a conversa antes do "(seguir)" não tira o que se ganhou. */
+    @Test
+    void quemGanhouEViraAsCostasLevaAAposta() {
+        int vistos = 0;
+        for (int s = 1; s <= 200 && vistos < 3; s++) {
+            Random r = new Random(s);
+            Simulation sim = naMesa(s);
+            int antes = sim.view().money();
+            escolher(sim, "5 ");
+            for (int i = 0; i < 300 && sim.view().dialogue() != null; i++) {
+                var d = sim.view().dialogue();
+                if (d.choices().get(0).text().equals("(seguir)") && d.jogo().theirs().size() == 1 && !d.text().contains("Você perde um dado")) {
+                    passo(sim, new Command.LeaveDialogue());
+                    assertEquals(antes + 5, sim.view().money(), "semente " + s);
+                    vistos++;
+                    break;
+                }
+                if (d.choices().stream().anyMatch(c -> c.text().equals("(levantar da mesa)"))) break;
+                List<Integer> joga = new ArrayList<>();
+                for (int k = 0; k < d.choices().size(); k++)
+                    if (!d.choices().get(k).text().startsWith("(") || d.choices().get(k).text().equals("(seguir)")) joga.add(k);
+                int chama = d.choices().stream().map(DialogueView.Choice::text).toList().indexOf("Mentira.");
+                passo(sim, new Command.Choose(chama >= 0 && r.nextBoolean() ? chama : joga.get(r.nextInt(joga.size()))));
+            }
+        }
+        assertEquals(3, vistos);
+    }
+
+    /** D-230: largar a mesa várias vezes não compra a amizade de ninguém. */
+    @Test
+    void largarAMesaNaoRendeOpiniao() {
+        Simulation sim = naMesa(8);
+        int antes = sim.stateWorld().opinion("lauro");
+        double labia = sim.view().skills().get("labia");
+        for (int i = 0; i < 4; i++) {
+            escolher(sim, "2 ");
+            passo(sim, new Command.LeaveDialogue());
+            convidar(sim);
+        }
+        assertEquals(antes, sim.stateWorld().opinion("lauro"));
+        assertEquals(labia, sim.view().skills().get("labia"), 1e-9);
     }
 
     /** A bolsa do dia acaba: quem ganha de Lauro não o esvazia toda noite. */

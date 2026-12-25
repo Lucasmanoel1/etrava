@@ -946,6 +946,11 @@ public final class Story {
             return;
         }
         DialogueDef.Node node = currentNode();
+        // D-230: no imprevisto do trabalho, virar as costas é a última escolha, a sem risco, e não um jeito de escapar dela
+        if (s.narrada && s.npcId != null && !s.choices.isEmpty() && node != null && (node.onLeave() == null || node.onLeave().isEmpty())) {
+            choose(s.choices.size() - 1, events);
+            return;
+        }
         if (node != null) applyAll(node.onLeave(), s.npcId, fonte(s), events);
         if (s.cena && node != null && node.next() != null) { // a cena não espera por ele: o resto roda sem tela
             rodarSemJogador(content.dialogues().get(s.dialogueId), node.next(), events);
