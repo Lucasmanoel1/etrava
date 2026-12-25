@@ -21,7 +21,7 @@ nodes:
     text: "Ele ri, porque a piada era para rir, e vai embora fazendo conta na cabeça. A conta não vai fechar, e ele vai culpar a cerveja. O gorro era pequeno."
     effects: [{setFlag: roubou_o_tropeiro}]
   pego:
-    text: "\"Era para o enterro\", ele diz, sem levantar a voz. Avel ouve do carvão. Põe as quatro moedas na mão do homem, do bolso dele, e mais duas."
+    text: "\"Era para o enterro\", ele diz, sem levantar a voz. Avel ouve do carvão. Põe as quatro moedas na mão do homem, e mais duas do próprio bolso."
     effects: [{take: {money: 4}}, {opinion: {npc: avel, add: -12}}, {setVar: {name: trabalho.paga, value: 0}}]
   devolveu:
     text: "Ele olha as moedas, olha você e guarda tudo no gorro. Não agradece. Também não conta a Avel, que é o jeito dele de agradecer."

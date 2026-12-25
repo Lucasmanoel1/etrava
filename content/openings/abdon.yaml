@@ -30,7 +30,7 @@ act2:
   - {text: "Cobrei um homem pelo banco que ele usou. Ele cobrou por ter esquentado o banco. Empatamos.", reply: "Então os dois ficaram quentes."}
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
-  - {now: true, when: {flag: visto.mesa_mestres}, text: "Andou medindo a corda do sino. Está curta do meu lado porque eu puxo mais.", reply: "E alguém se cala?", back: "No dia em que eu descobrir, corto a corda."}
+  - {now: true, when: {flag: visto.mesa_mestres.1}, text: "Andou medindo a corda do sino. Está curta do meu lado porque eu puxo mais.", reply: "E alguém se cala?", back: "No dia em que eu descobrir, corto a corda."}
   - {when: {weather: chuva}, text: "Lenha molhada pesa mais e queima menos. Pago pelo peso, perco no fogo.", reply: "Paga depois de seco.", back: "Depois de seco ele some."}
   - {when: {weather: sol}, text: "Sol forte seca a tinta depressa. Um dia sem borrão no livro.", reply: "E o que se faz sem borrão?", back: "Desconfio."}
   - {when: {time: {hourFrom: 7, hourTo: 9}}, text: "Cedo. A conta de ontem ainda está esfriando.", reply: "Eu também estou."}
