@@ -75,6 +75,7 @@
   category: consumivel
   weight: 0.6
   value: 2
+  tags: [bebida]
   food: 5
 
 - id: cha_ervas
@@ -83,6 +84,7 @@
   category: consumivel
   weight: 0.2
   value: 2
+  tags: [bebida]
   food: 3
 
 - id: unguento_sal
@@ -127,6 +129,7 @@
   value: 8
 
 - id: sucata
+  icon: icone.escoria_vidrada   # emprestado até ter ícone próprio
   name: Sucata
   description: "Ferro torto, cabo quebrado, uma dobradiça. A bancada aproveita tudo."
   category: material

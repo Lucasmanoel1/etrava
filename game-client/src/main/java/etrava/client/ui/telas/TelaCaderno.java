@@ -58,6 +58,8 @@ public final class TelaCaderno {
     private Runnable aoFechar = () -> { };
 
     private int aba;
+    /** Acabou de abrir: se a aba estiver vazia, vai para a primeira com alguma coisa escrita. */
+    private boolean abrindo;
     /** As abas que aparecem, na ordem: grupos só para quem tem grupos (F4-07), práticas só para quem sabe alguma (S3). */
     private List<Integer> visiveis = List.of(0, 1, 2, 3, 4);
     /** Prática que espera a confirmação do custo: 1 = fica comigo, 2 = passa adiante, 0 = nenhuma. */
@@ -101,11 +103,13 @@ public final class TelaCaderno {
 
     /** Abre o caderno: o foco do teclado recomeça sem ninguém escolhido. */
     public void abrir() {
+        abrindo = true;
         pendente = true;
         modo = ModoFoco.NENHUM;
     }
 
     public void irParaAba(int tab) {
+        abrindo = false;
         aba = Math.floorMod(tab, ABAS);
         pendente = true;
         modo = ModoFoco.NENHUM;
@@ -126,6 +130,15 @@ public final class TelaCaderno {
         if (!view.practices().isEmpty()) mostra.add(6);
         visiveis = mostra;
         if (!visiveis.contains(aba)) aba = 0;
+        if (abrindo && itens(view).isEmpty()) {
+            int antes = aba;
+            for (int t : visiveis) {
+                aba = t;
+                if (!itens(view).isEmpty()) break;
+                aba = antes;
+            }
+        }
+        abrindo = false;
         String sig = view.knowledge().size() + "|" + view.markedFacts().size() + "|" + visiveis + "|" + view.grupos()
                 + (aba == 6 ? "|" + view.practices() + view.inventory() : "");
         if (pendente || !sig.equals(assinatura)) {

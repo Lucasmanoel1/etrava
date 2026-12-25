@@ -1,5 +1,6 @@
 # Peças comuns de oficina (F4-05): saem das receitas de content/recipes.yaml. Ícone: placeholder até o F8.
 - id: dobradica
+  icon: icone.lingote_ferro   # emprestado até ter ícone próprio
   name: Dobradiça
   description: "Duas abas e um pino. Porta que range é porta que ainda está no lugar."
   category: material
@@ -8,6 +9,7 @@
   value: 5
 
 - id: cabo_ferramenta
+  icon: icone.lenha   # emprestado até ter ícone próprio
   name: Cabo de ferramenta
   description: "Madeira lisa de tanta mão. Serve a martelo, enxada e picareta."
   category: material
@@ -16,6 +18,7 @@
   value: 3
 
 - id: rebite
+  icon: icone.pregos   # emprestado até ter ícone próprio
   name: Rebite
   description: "Um pino de ferro que só é útil depois de amassado."
   category: material
@@ -24,6 +27,7 @@
   value: 1
 
 - id: gancho
+  icon: icone.lingote_ferro   # emprestado até ter ícone próprio
   name: Gancho de ferro
   description: "Dobrado a frio num dia ruim. Segura mais do que parece."
   category: material
@@ -32,6 +36,7 @@
   value: 4
 
 - id: fivela
+  icon: icone.pregos   # emprestado até ter ícone próprio
   name: Fivela
   description: "Para cinto, para arreio, para o que precisar ficar apertado."
   category: material
@@ -40,6 +45,7 @@
   value: 4
 
 - id: corrente
+  icon: icone.lingote_ferro   # emprestado até ter ícone próprio
   name: Palmo de corrente
   description: "Elos desiguais, todos fechados. Falta o resto dela."
   category: material
@@ -48,6 +54,7 @@
   value: 7
 
 - id: ferradura
+  icon: icone.lingote_ferro   # emprestado até ter ícone próprio
   name: Ferradura
   description: "Para animal de carga. Quem tem animal de carga paga sem reclamar."
   category: material
@@ -56,6 +63,7 @@
   value: 5
 
 - id: grampo
+  icon: icone.pregos   # emprestado até ter ícone próprio
   name: Grampo
   description: "Um U de ferro para prender uma coisa em outra."
   category: material
@@ -64,6 +72,7 @@
   value: 2
 
 - id: cunha
+  icon: icone.lenha   # emprestado até ter ícone próprio
   name: Cunha de madeira
   description: "Entra a golpes, sai a golpes. Entre uma coisa e outra, segura."
   category: material
@@ -72,6 +81,7 @@
   value: 2
 
 - id: faca_simples
+  icon: icone.faca   # emprestado até ter ícone próprio
   name: Faca simples
   description: "Lâmina de sobra num cabo de madeira. Corta, e é só isso que promete."
   category: arma

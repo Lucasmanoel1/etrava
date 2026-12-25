@@ -36,6 +36,8 @@ public final class DialogueSession implements DialogueView {
 
     /** O NPC ainda não disse a fala que recebe o jogador: o nó de início já ouvido troca o texto por uma abertura. */
     public boolean abrindo;
+    /** A primeira fala não foi a do nó: as escolhas que respondem só a ela ({@code first}) somem (D-231). */
+    public boolean outraFala;
 
     // ---- cena de grupo (F4-06); nada disto vai para o save
     /** Aberta por um efeito {@code scene}: o mundo corre, o avanço é por tempo e a vez de falar é de quem a fala manda. */

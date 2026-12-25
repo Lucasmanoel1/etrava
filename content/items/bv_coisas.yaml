@@ -3,6 +3,7 @@
 
 # ---------- papéis (certeza de documento: read; só fatos V0 existentes)
 - id: tabela_turnos
+  icon: icone.lista_oren   # emprestado até ter ícone próprio
   name: Tabela dos turnos do forno
   description: "Tábua de lousa riscada a giz e copiada a tinta. Os três nomes do primeiro turno estão apagados de tanto dedo."
   category: documento
@@ -15,6 +16,7 @@
     - {setFlag: leu_tabela_turnos}
 
 - id: aviso_entreposto
+  icon: icone.edital_caldris   # emprestado até ter ícone próprio
   name: Aviso do entreposto
   description: "Folha grossa, letra de contador, pregada com cera na porta e arrancada por um canto."
   category: documento
@@ -27,6 +29,7 @@
     - {setFlag: leu_aviso_entreposto}
 
 - id: bilhete_quirino
+  icon: icone.recibo_rota   # emprestado até ter ícone próprio
   name: Bilhete de Quirino
   description: "Retalho de mapa velho virado do avesso, com letra apertada e três sublinhados."
   category: documento

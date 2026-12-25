@@ -210,8 +210,13 @@
 - id: cama_quarto
   area: fornal_quarto
   at: [1.5, 2.0]
-  name: A cama de ferro
+  name: A sua cama
   see:
+    - when: {time: {hourFrom: 19, hourTo: 5}}
+      text: "O colchão já aprendeu o seu lado. O apito das seis serve de despertador, queira ou não."
+      choices:
+        - {text: "(dormir até de manhã)", effects: [{sleep: true}]}
+        - {text: "(ainda não)"}
     - {text: "A de antes de você também dormia encolhida: o colchão lembra. Na cabeceira, à unha, contas de aluguel que não fecham."}
 - id: janela_quarto
   area: fornal_quarto
@@ -225,7 +230,7 @@
   name: A prensa
   reach: 2.4
   see:
-    - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, text: "Faz um som a mais entre o descer e o subir, como quem engole. Todo mundo trabalha olhando para ela de lado."}
+    - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada, denuncia_marcada, conserto_marcado]}}, text: "Faz um som a mais entre o descer e o subir, como quem engole. Todo mundo trabalha olhando para ela de lado."}
     - {when: {arc: {id: c1_prensa, stage: [peca_ruim]}}, text: "Lavaram bem. Só o rejunte do chão, embaixo dela, ainda tem outra cor."}
     - {text: "A chapa de aviso diz \"mantenha as mãos afastadas\". Alguém escreveu embaixo: \"de quê?\"."}
 - id: lousa_cota

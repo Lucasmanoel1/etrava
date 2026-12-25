@@ -181,6 +181,8 @@ public sealed interface SimEvent {
     record QuotaMissed(String shift, double produzido, int quota, int multa) implements SimEvent {}
 
     /** O jogador faltou ao turno do dia; a multa virou dívida na companhia (F4-02). */
+    /** A companhia descontou da paga a dívida de faltas (D-231). */
+    record DebtPaid(int valor) implements SimEvent {}
     record ShiftMissed(String shift, int dia, int multa) implements SimEvent {}
 
     // ---- grupo (0.2, R4-02)

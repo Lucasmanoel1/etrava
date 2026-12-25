@@ -2,14 +2,24 @@
 # parada (C1) entra a conversa da máquina e, depois do desfecho, uma fala do que ficou.
 id: fn_supervisor
 start:
+  # D-231: chegou depois da tolerância; a cobrança da falta só vale para quem faltou
+  - {when: {all: [{weekday: [seg, ter, qua, qui, sex, sab]}, {time: {hourFrom: 6.55, hourTo: 11.5}}, {not: {job: turno_caldeiraria}}]}, goto: atrasado}
   - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, goto: depois_mao}
   - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
   - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
   - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
-  - {when: {group: {id: companhia, max: -1}}, goto: falta}
+  - {when: {flag: faltou_ao_turno}, goto: falta}
   - {when: {group: {id: turno, max: 9}}, goto: cota_baixa}
   - {goto: cota}
 nodes:
+  atrasado:
+    keep: true   # a multa do atraso é a informação do nó
+    text: "Seis e meia eu fecho a lousa. O seu nome não estava, e as duas fichas saem da próxima paga."
+    choices:
+      - text: "A prensa parou de novo."
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}
+        goto: prensa
+      - {text: "Amanhã eu chego antes do apito."}
   cota:
     text: "Seis horas, a cota está na lousa. O que faltar sai da sua paga, não da minha."
     choices:
@@ -19,7 +29,7 @@ nodes:
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
         alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
-        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}
         goto: prensa
       - {text: "Já volto."}
   cota_baixa:
@@ -32,7 +42,7 @@ nodes:
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
         alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
-        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}
         goto: prensa
       - {text: "Já volto."}
   falta:
@@ -45,7 +55,7 @@ nodes:
         effects: [{startJob: turno_caldeiraria}]
       - text: "A prensa parou de novo."
         alts: ["A prensa está parada outra vez.", "Senhor, é a prensa."]
-        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}
+        when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}
         goto: prensa
       - {text: "Não vai se repetir."}
 

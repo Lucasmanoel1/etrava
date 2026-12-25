@@ -64,6 +64,8 @@ public sealed interface Effect {
 
     /** Começa um trabalho de content/jobs.yaml assim que a conversa acabar. */
     record StartJob(String id) implements Effect {}
+    /** Dormir até de manhã (D-231): começa quando a conversa ou o exame fechar. */
+    record Sleep() implements Effect {}
 
     /** Abre o comércio de content/merchants.yaml assim que a conversa acabar. */
     record StartTrade(String id) implements Effect {}

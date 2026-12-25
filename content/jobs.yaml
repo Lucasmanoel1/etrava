@@ -93,6 +93,7 @@
   train: {vigor: 0.9, comercio: 0.2}
   when: {opinion: {npc: npc, min: -20}}
   onFinish:
+    - {addVar: {name: servicos_no_posto, value: 1}}
     - {opinion: {npc: comerciante_posto, add: 1}}
     - {addVar: {name: dias_de_trabalho, value: 1}}
   gossip: 0.7
@@ -110,6 +111,7 @@
   train: {observacao: 0.5, luta: 0.2}
   when: {opinion: {npc: npc, min: -10}}
   onFinish:
+    - {addVar: {name: servicos_no_posto, value: 1}}
     - {opinion: {npc: comerciante_posto, add: 2}}
     - {opinion: {npc: vessa, add: 1}}
     - {addVar: {name: dias_de_trabalho, value: 1}}

@@ -25,4 +25,4 @@ nodes:
     text: "Oito. Faltaram três, e faltou meio dedo para a prensa levar um dedo inteiro. Ilka encosta na parede e ri de nervoso."
     effects: [{group: {id: turno, add: 1}}]
   voltar:
-    text: "Ninguém pega o giz. A cota fica onde estava, e os seis passam a tarde um pouco mais longe uns dos outros."
+    text: "Ninguém pega o giz. A cota fica onde estava, e os seis passam o resto do turno um pouco mais longe uns dos outros."

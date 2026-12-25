@@ -51,7 +51,7 @@ nodes:
         goto: noites
       - {text: "Bom dia para você também."}
   colheita:
-    text: "Três horas de escada e cesto. Seis moedas e duas maçãs, que é o que sobra depois do ladrão."
+    text: "Três horas de escada e cesto. Seis moedas e duas maçãs, das que caem no cesto certo."
     choices:
       - text: "Vamos."
         effects: [{startJob: colheita}]
@@ -81,6 +81,19 @@ nodes:
     text: "O nome dele é Toco. Come mais do que eu e dorme na minha porta. Pelo menos agora sei para onde vão as maçãs."
     effects: [{learn: {who: player, fact: cachorro_da_celi, certainty: claim}}]
     choices:
+      - {text: "E o pomar?", alts: ["Como vão as árvores?", "O pomar dá o que falar?"], goto: combina}
+      - text: "Alguma novidade?"
+        alts: ["O que há de novo?", "Ouviu alguma coisa boa?"]
+        when: {knows: {who: npc, fact: arvore_voltou}}
+        goto: novidade
+      - text: "Alguma novidade?"
+        alts: ["O que há de novo?", "Ouviu alguma coisa boa?"]
+        when: {not: {knows: {who: npc, fact: arvore_voltou}}}
+        goto: sem_novidade
+      - text: "Precisa de ajuda no pomar?"
+        alts: ["Quer mais dois braços aí?", "Tem maçã para colher?"]
+        when: {job: colheita}
+        goto: colheita
       - text: "Você anda dormindo bem."
         alts: ["Está com cara de quem dormiu.", "O sono lhe fez bem."]
         when: {arc: {id: d1_no, stage: [em_uso, sintomas, suspeita]}}

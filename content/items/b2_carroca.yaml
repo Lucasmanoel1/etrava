@@ -2,6 +2,7 @@
 # A de Mina traz a frase que só vale como indício (V2, hint); o texto não diz o que ela quer dizer.
 
 - id: livro_do_forno
+  icon: icone.livro_enterros   # emprestado até ter ícone próprio
   name: Livro do forno
   description: "Caderno de capa dura, com cheiro de carvão. Cada mestre escreveu num tempo, e ninguém corrigiu ninguém."
   category: documento

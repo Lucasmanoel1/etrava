@@ -19,7 +19,7 @@
   habits: ["Lauro gira uma moeda nos dedos.", "Lauro sopra dentro do copo.", "Lauro pisca para Ciro."]
   lines:
     abre: ["Mentira é jogo de gente honesta. Quanto?", "Senta. Quanto pesa a sua coragem hoje?"]
-    aposta: ["Eu gosto do seis. O seis gosta de mim.", "Vai, me contraria.", "Barato, não acha?"]
+    aposta: ["Eu gosto desse número. Ele gosta de mim.", "Vai, me contraria.", "Barato, não acha?"]
     duvida: ["Não, não. Isso aí eu não compro.", "Essa eu quero ver.", "Você é ruim nisso. Copo para cima."]
     ganha_dado: ["Dói menos na segunda.", "Obrigado pela visita."]
     perde_dado: ["Um dado a menos, uma história a mais.", "Está vendo, Ciro? Eu também perco."]

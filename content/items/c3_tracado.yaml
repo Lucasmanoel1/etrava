@@ -1,5 +1,6 @@
 # C3 (F6-05): o edital do traçado. Assinado por Mara Voss, que não aparece; é só a assinatura.
 - id: edital_tracado
+  icon: icone.edital_caldris   # emprestado até ter ícone próprio
   name: Edital do traçado
   description: "Folha impressa da Companhia, pregada e depois arrancada por alguém. A tinta do fim é a mais nova."
   category: documento

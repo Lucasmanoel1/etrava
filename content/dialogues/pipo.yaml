@@ -9,15 +9,15 @@ nodes:
   oi:
     text: "Eu não fiz nada."
     choices:
-      - {text: "Ninguém disse que fez.", goto: entao}
-      - {text: "Fez o quê?", goto: nada}
+      - {text: "Ninguém disse que fez.", goto: entao, first: true}
+      - {text: "Fez o quê?", goto: nada, first: true}
   entao:
     text: "Então tá."
   nada:
     text: "Nada! Já disse."
 
   pego:
-    text: "Shh! Ele tem medo de gente grande."
+    text: "Shh! Ele está debaixo do feno. Tem medo de gente grande."
     effects: [{learn: {who: player, fact: cachorro_escondido, certainty: witnessed}}]
     choices:
       - {text: "De onde saiu esse cachorro?", goto: estrada}
@@ -29,9 +29,10 @@ nodes:
     text: "Ela tem um monte! Ele não tem nenhuma."
     choices:
       - text: "Vou contar a ela."
+        when: {not: {flag: ameacou_pipo}}
         relevant: true
         channels: [npc, dialogue]
-        effects: [{setFlag: contou_celi_pipo}, {opinion: {npc: npc, add: -15}}]
+        effects: [{setFlag: ameacou_pipo}, {opinion: {npc: npc, add: -15}}]
         goto: conta
       - text: "Fica entre nós. Mas troca a maçã por pão. Toma."
         when: {has: {item: pao}}

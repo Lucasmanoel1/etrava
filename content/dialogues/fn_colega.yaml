@@ -5,21 +5,25 @@ start:
   - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
   - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
   - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
-  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, goto: sabotagem}
+  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}, goto: sabotagem}
+  - {when: {arc: {id: c1_prensa, stage: denuncia_marcada}}, goto: espera_quarta}
   - {goto: turno}
 nodes:
   turno:
     text: "Se for falar do turno, fala trabalhando. Eu falo assim."
     choices:
       - {text: "Passo depois."}
+  espera_quarta:
+    text: "Já assinei. Agora falta a quarta chegar, e a prensa não cair em cima de ninguém antes."
+    choices:
+      - {text: "Falta pouco."}
   sabotagem:
-    keep: true   # ensina prensa_sabotada e é a deixa de "E o Gerst diz que ela cansa."
     text: "Máquina não para toda semana por vontade. Alguém põe o dedo nela de noite. Eu sei quem sai por último."
     effects: [{learn: {who: player, fact: prensa_sabotada, certainty: claim}}]
     choices:
-      - {text: "E o Gerst diz que ela cansa.", goto: gerst}
+      - {text: "O Gerst diz que a prensa cansa.", goto: gerst}
       - text: "Olhei a peça trocada. Tem rebarba."
-        when: {flag: gerst_mostrou_peca}
+        when: {any: [{flag: gerst_mostrou_peca}, {knows: {who: player, fact: peca_com_rebarba}}]}
         goto: rebarba
       - text: "Levo a queixa da peça na assembleia, na quarta."
         when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}]}

@@ -4,12 +4,12 @@ start:
   - {goto: oi}
 nodes:
   oi:
-    text: "Se for pedir, pede rápido, que a mesa três está com sede."
+    text: "Fala rápido, que eu nunca paro no mesmo lugar. A mãe cuida disso."
     choices:
-      - {text: "Cansada?", alts: ["Dia comprido?", "Muito serviço?"], goto: cansada}
+      - {text: "Cansada?", alts: ["Já cansou disto aqui?"], goto: cansada}
       - {text: "O que andam dizendo?", alts: ["O que corre nas mesas?", "Ouviu alguma coisa boa?"], goto: novidades}
       - text: "Quem é a moça de Caldris?"
-        when: {npc: {id: agrimensora, status: present}}
+        when: {all: [{npc: {id: agrimensora, status: present}}, {not: {arc: {id: a2_avel, stage: [antes, estranho_chega]}}}]}
         goto: moca
       - text: "Alguma ideia de quem leva as maçãs da Celi?"
         when: {arc: {id: h1_frutas, stage: sumindo}}

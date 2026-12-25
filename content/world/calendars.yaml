@@ -5,7 +5,7 @@
 
 - id: ferrugem
   daysPerMonth: 30
-  months: [Gelo, Lama, Semente, Broto, Verde, Sol, Calor, Seca, Colheita, Ferrugem, Cinza, Escuro]
+  months: [Colheita, Ferrugem, Cinza, Escuro, Gelo, Lama, Semente, Broto, Verde, Sol, Calor, Seca]   # D-231: o jogo começa na colheita
 
 - id: caldris
   daysPerMonth: 30

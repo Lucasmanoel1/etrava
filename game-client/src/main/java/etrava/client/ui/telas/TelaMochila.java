@@ -462,7 +462,7 @@ public final class TelaMochila {
                 : c.texts.get("mochila.no_corpo", c.texts.get("encaixe." + escolha.substring(2)).toLowerCase()) + " " + peso);
         detalheTexto.setText(item.description() == null ? "" : item.description());
         if (naMochila) {
-            String verbo = item.usable() ? c.texts.get(item.food() > 0 ? "mochila.comer" : item.document() ? "mochila.ler" : "mochila.usar")
+            String verbo = item.usable() ? c.texts.get(item.tags() != null && item.tags().contains("bebida") ? "mochila.beber" : item.food() > 0 ? "mochila.comer" : item.document() ? "mochila.ler" : "mochila.usar")
                     : c.texts.get("mochila.usar");
             botaoUsar.setText(verbo);
             botaoUsar.setDisabled(!item.usable());

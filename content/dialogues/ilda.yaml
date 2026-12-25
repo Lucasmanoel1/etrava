@@ -4,6 +4,8 @@ start:
   - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, goto: despedida}
   - {goto: balcao}
 nodes:
+  cama:
+    text: "Em cima, segunda porta. Quem ronca paga café para o vizinho."
   balcao:
     text: "Senta. O nome vem com a sopa."
     choices:
@@ -26,6 +28,11 @@ nodes:
           - {opinion: {npc: quirino, add: 2}}
           - {opinion: {npc: teodoro, add: 2}}
         goto: rodada
+      - text: "Tem cama para uma noite? Três."
+        alts: ["Três por um canto para dormir?"]
+        when: {all: [{time: {hourFrom: 19, hourTo: 5}}, {has: {money: 3}}, {selling: cadinho}]}
+        effects: [{take: {money: 3}}, {sleep: true}]
+        goto: cama
       - {text: "Nada, obrigado."}
   rodada:
     text: "Paga e sobra uma concha, que é a sua. Hoje ninguém deve nada a ninguém aqui dentro. Aproveita, que isso não dura até a porta."

@@ -150,6 +150,9 @@ public final class Apresentador {
                 case SimEvent.GameSettled g -> {
                     if (g.money() != 0) ctx.audio.sfx("sfx.moedas", 0.8f, 1f);
                 }
+                case SimEvent.ShiftMissed s -> showNotice(ctx.texts.get("turno.faltou", ctx.ui.coins(s.multa())));
+                case SimEvent.DebtPaid d -> showNotice(ctx.texts.get("turno.descontou", ctx.ui.coins(d.valor())));
+                case SimEvent.QuotaMissed q -> showNotice(ctx.texts.get("turno.cota", ctx.ui.coins(q.multa())));
                 case SimEvent.JobRefused r -> showNotice(ctx.texts.get("trabalho.recusado"));
                 case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
                 case SimEvent.Hit h -> {

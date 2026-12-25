@@ -77,6 +77,8 @@ public final class TelaMapa {
     public void montar(WorldView view) {
         ultima = view;
         raiz.clearChildren();
+        boolean semMapa = semIlustracao(view); // D-231: região sem mapa desenhado (Caldris) mostra só a lista dos lugares
+        if (semMapa) aba = COMARCA;
         var tema = c.tema;
         Stage stage = c.stage;
         Texture arte = c.assets.texture("ilustracao.mapa");
@@ -91,16 +93,16 @@ public final class TelaMapa {
         float livreA = stage.getHeight() * 0.94f - pm[2] - pm[3] - pr[2] - pr[3] - (lh + 12) - (abaA + 4) - (lh + 8);
         float w = Math.max(80, Math.min(livreL, livreA * aspecto)), h = w / aspecto;
 
-        Group mapa = aba == REGIAO ? regiao(view, w, h) : comarca(view, arte, w, h);
+        Group mapa = semMapa ? lista(view, w, h) : aba == REGIAO ? regiao(view, w, h) : comarca(view, arte, w, h);
 
         foco = c.ui.foco();
-        Table painel = c.ui.painel(c.texts.get("mapa.titulo"));
+        Table painel = c.ui.painel(semMapa ? lugarAtual(view).displayName() : c.texts.get("mapa.titulo"));
         Table abas = new Table();
         abas.left().bottom();
         float textoMax = 0; // as abas com a mesma largura; a atual um pouco mais comprida e mais alta, como no caderno
         for (String n : NOMES) textoMax = Math.max(textoMax, new GlyphLayout(tema.fonte, c.texts.get("mapa.aba." + n)).width);
         float abaLarg = (float) Math.ceil(textoMax) + pa[0] + pa[1] + 2;
-        for (int i = 0; i < NOMES.length; i++) {
+        for (int i = 0; i < NOMES.length && !semMapa; i++) {
             final int destino = i;
             TextButton b = new TextButton(c.texts.get("mapa.aba." + NOMES[i]), tema.aba);
             b.setChecked(i == aba);
@@ -126,6 +128,48 @@ public final class TelaMapa {
         raiz.validate();
     }
 
+    private LocationDef lugarAtual(WorldView view) {
+        ContentDb.AreaEntry area = c.content.areaEntries().get(view.areaId());
+        return area == null || area.location() == null ? null : c.content.locations().get(area.location());
+    }
+
+    private String regiaoDe(ContentDb.AreaEntry e) {
+        LocationDef l = e.location() == null ? null : c.content.locations().get(e.location());
+        return l == null ? null : l.region();
+    }
+
+    private boolean semIlustracao(WorldView view) {
+        LocationDef l = lugarAtual(view);
+        var reg = l == null || l.region() == null ? null : c.content.regions().get(l.region());
+        return reg != null && reg.map() == null;
+    }
+
+    /** Sem mapa desenhado: a folha com os nomes de onde o jogador já passou, na ordem do conteúdo. */
+    private Group lista(WorldView view, float w, float h) {
+        var tema = c.tema;
+        Group folha = new Group();
+        folha.setSize(w, h);
+        Image papel = new Image(tema.peca("ui.pergaminho"));
+        papel.setSize(w, h);
+        papel.setTouchable(Touchable.disabled);
+        folha.addActor(papel);
+        String regiao = lugarAtual(view).region();
+        Table nomes = new Table();
+        nomes.setTouchable(Touchable.disabled);
+        int n = 0;
+        for (var e : c.content.areaEntries().values()) {
+            if (!view.flag("visitou." + e.id()) || !java.util.Objects.equals(regiao, regiaoDe(e))) continue;
+            boolean aqui = e.id().equals(view.areaId());
+            nomes.add(new Label(aqui ? c.texts.get("mapa.voce", e.displayName()) : e.displayName(), aqui ? tema.ferrugem : tema.tinta))
+                    .left().width(w / 2 - 24).padBottom(6);
+            if (++n % 2 == 0) nomes.row();
+        }
+        nomes.pack();
+        nomes.setPosition(20, Math.round(h - nomes.getHeight() - 18));
+        folha.addActor(nomes);
+        return folha;
+    }
+
     /** A aba Comarca: a ilustração e as áreas visitadas (o mapa de antes do R1-08). */
     private Group comarca(WorldView view, Texture arte, float w, float h) {
         Group mapa = new Group();
@@ -139,6 +183,8 @@ public final class TelaMapa {
         List<Marca> marcas = new ArrayList<>();
         for (var e : c.content.areaEntries().values()) {
             if (e.mapPos() == null || e.mapPos().size() < 2 || !view.flag("visitou." + e.id())) continue;
+            var reg = c.content.regions().get(regiaoDe(e));
+            if (reg != null && reg.map() == null) continue; // lugar de outra região
             marcas.add(new Marca(e.mapPos().get(0), e.mapPos().get(1), e.displayName(), e.id().equals(view.areaId())));
         }
         marcar(mapa, marcas, w, h);
@@ -185,6 +231,10 @@ public final class TelaMapa {
             nome.pack();
             nome.setPosition(10, Math.round(h - nome.getHeight() - 6));
             nome.setTouchable(Touchable.disabled);
+            Image faixa = new Image(tema.peca("ui.pergaminho")); // D-231: sobre as árvores o nome sumia
+            faixa.setBounds(4, nome.getY() - 3, nome.getWidth() + 12, nome.getHeight() + 6);
+            faixa.setTouchable(Touchable.disabled);
+            mapa.addActor(faixa);
             mapa.addActor(nome);
         }
 

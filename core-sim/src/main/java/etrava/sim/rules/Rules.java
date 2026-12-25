@@ -155,6 +155,7 @@ public final class Rules {
             case "take" -> new Effect.Take(optional(v, "item"), v.path("qty").asInt(1), v.path("money").asInt(0));
             case "priceMod" -> new Effect.PriceMod(text(v, "tag"), v.path("factor").asDouble(1));
             case "train" -> new Effect.Train(text(v, "skill"), v.path("amount").asDouble(1));
+            case "sleep" -> new Effect.Sleep();
             case "startJob" -> new Effect.StartJob(v.isTextual() ? v.asText() : text(v, "id"));
             case "startTrade" -> new Effect.StartTrade(v.isTextual() ? v.asText() : text(v, "id"));
             case "encounter" -> new Effect.Encounter(v.isTextual() ? v.asText() : text(v, "id"));
@@ -208,6 +209,7 @@ public final class Rules {
             case Effect.Take t -> root.putObject("take").put("item", t.item()).put("qty", t.qty()).put("money", t.money());
             case Effect.PriceMod p -> root.putObject("priceMod").put("tag", p.tag()).put("factor", p.factor());
             case Effect.Train t -> root.putObject("train").put("skill", t.skill()).put("amount", t.amount());
+            case Effect.Sleep sl -> root.put("sleep", true);
             case Effect.StartJob j -> root.putObject("startJob").put("id", j.id());
             case Effect.StartTrade t -> root.putObject("startTrade").put("id", t.id());
             case Effect.Encounter en -> root.putObject("encounter").put("id", en.id());

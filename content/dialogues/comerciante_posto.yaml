@@ -31,7 +31,7 @@ nodes:
         goto: vigia
       - text: "Pelo tanto que eu já carreguei aqui, merecia preço de amigo."
         tag: Lábia
-        when: {all: [{skill: {name: labia, min: 5}}, {var: {name: dias_de_trabalho, min: 1}}, {not: {flag: posto_preco_amigo}}]}
+        when: {all: [{skill: {name: labia, min: 5}}, {var: {name: servicos_no_posto, min: 2}}, {not: {flag: posto_preco_amigo}}]}
         effects: [{setFlag: posto_preco_amigo}, {opinion: {npc: npc, add: 12}}]
         goto: amigo
       - text: "Como anda a estrada?"

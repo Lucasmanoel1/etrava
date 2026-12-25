@@ -19,7 +19,7 @@
   chapter: cap2
   tags: [brasa_velha, estrada]
   versions:
-    - {id: base, text: "O viajante diz que Brasa-Velha tem portão, três fornos e uma cidade que não dorme cedo."}
+    - {id: base, text: "Brasa-Velha tem portão, três fornos e uma cidade que não dorme cedo."}
 
 - id: vau_ponte_caida
   layer: V0
@@ -37,7 +37,7 @@
   chapter: cap2
   tags: [vau, estrada]
   versions:
-    - {id: base, text: "O viajante diz que quem atravessa o vau molha a bota ou paga a quem sabe a passagem."}
+    - {id: base, text: "Quem atravessa o vau molha a bota ou paga a quem sabe a passagem."}
 
 - id: estrada_um_dia
   layer: V0

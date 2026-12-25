@@ -287,6 +287,7 @@ public final class Story {
             }
             case Effect.PriceMod p -> economy.priceMod(p.tag(), p.factor());
             case Effect.Train t -> economy.train(t.skill(), t.amount());
+            case Effect.Sleep sl -> world.pendingSleep = true;
             case Effect.StartJob j -> world.pendingJob = j.id();
             case Effect.StartTrade t -> world.pendingTrade = t.id();
             case Effect.Encounter en -> {
@@ -624,6 +625,7 @@ public final class Story {
             if (abertura != null) {
                 text = abertura.text();
                 session.abrindo = false;
+                session.outraFala = true;
             }
         }
         session.nodeId = nodeId;
@@ -665,6 +667,8 @@ public final class Story {
             DialogueDef.Choice c = node.choices().get(i);
             if (session.resposta != null && c.despedida()) continue;
             if (!test(c.when(), session.npcId) || !vendeAgora(c)) continue;
+            if (c.first() && session.outraFala) continue;
+            if (jaRespondeu(session, node, c)) continue;
             session.choices.add(new DialogueView.Choice(c.redacao(vez), rotulo(c, session)));
             session.choiceIndex.add(i);
         }
@@ -677,6 +681,29 @@ public final class Story {
             session.choiceIndex.add(DialogueSession.RESPOSTA);
         }
     }
+
+    /** Por quantos dias uma pergunta já respondida fica fora da conversa (D-231). */
+    private static final int DIAS_SEM_REPETIR = 12;
+
+    /**
+     * Pergunta de conversa cuja resposta o jogador ouviu há pouco: não volta, mudando ou não de redação. Só vale no nó
+     * em que a conversa abre, para escolha sem consequência, e só se ainda sobrar uma despedida.
+     */
+    private boolean jaRespondeu(DialogueSession s, DialogueDef.Node node, DialogueDef.Choice c) {
+        if (!perguntaSimples(s, node, c)) return false;
+        Double dia = world.vars.get(ouviu(s, c.target()));
+        return dia != null && world.clock.day() - dia < DIAS_SEM_REPETIR
+                && node.choices().stream().anyMatch(x -> x.target() == null && x.effects().isEmpty() && test(x.when(), s.npcId));
+    }
+
+    private boolean perguntaSimples(DialogueSession s, DialogueDef.Node node, DialogueDef.Choice c) {
+        if (s.npcId == null || s.cena || s.narrada || c.target() == null || c.relevant() || !c.effects().isEmpty()) return false;
+        DialogueDef d = content.dialogues().get(s.dialogueId);
+        DialogueDef.Node destino = d.nodes().get(c.target());
+        return destino != null && destino.soResposta() && d.start().stream().anyMatch(x -> x.target().equals(node.id()));
+    }
+
+    private static String ouviu(DialogueSession s, String no) { return "ouviu." + s.npcId + "." + no; }
 
     /** Escolha que abre o comércio só aparece com o comerciante no ponto de venda. */
     private boolean vendeAgora(DialogueDef.Choice c) {
@@ -736,9 +763,14 @@ public final class Story {
 
     /**
      * Efeito {@code scene}: com o jogador na área, abre a cena (o mundo corre, a conversa avança por tempo); sem
-     * ele, ou com outra conversa ou comércio aberto, a cena roda inteira agora, só com efeitos e crônica.
+     * ele, ou com outra cena ou comércio aberto (uma conversa comum só a adia), a cena roda inteira agora, só com efeitos e crônica.
      */
     private boolean abrirCena(String id, String areaId, List<SimEvent> events) {
+        if (world.dialogue != null && !world.dialogue.cena && areaId != null && areaId.equals(world.areaId)) {
+            world.pendingScene = id; // D-231: quem pediu para ver a cena vê, assim que a conversa fechar
+            world.pendingSceneArea = areaId;
+            return true;
+        }
         DialogueDef dialogue = content.dialogues().get(id);
         if (dialogue == null) {
             org.slf4j.LoggerFactory.getLogger(Story.class).warn("scene: diálogo '{}' não existe; efeito ignorado", id);
@@ -790,6 +822,14 @@ public final class Story {
         }
     }
 
+    /** Abre a cena que esperava a conversa fechar. */
+    public void abrirCenaPendente(List<SimEvent> events) {
+        if (world.pendingScene == null) return;
+        String id = world.pendingScene, onde = world.pendingSceneArea;
+        world.pendingScene = world.pendingSceneArea = null;
+        abrirCena(id, onde, events);
+    }
+
     private static final int MAX_NOS_CENA = 500;
 
     private void registrarCena(String id, boolean comJogador) {
@@ -818,7 +858,9 @@ public final class Story {
      */
     public KnowledgeEntry news(String npcId) {
         KnowledgeEntry newest = null;
+        NpcDef def = content.npcs().get(npcId);
         for (KnowledgeEntry k : world.npcKnowledge(npcId).values()) {
+            if (def != null && def.cala(k.fact())) continue;
             FactDef fact = content.facts().get(k.fact());
             if (fact != null && fact.spreads() && fact.layerIndex() <= 1 && !world.knows(k.fact())
                     && content.deedByFact(k.fact()) == null) {
@@ -856,6 +898,7 @@ public final class Story {
         }
         DialogueDef.Choice choice = node.choices().get(s.choiceIndex.get(index));
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
+        if (perguntaSimples(s, node, choice)) world.vars.put(ouviu(s, choice.target()), (double) world.clock.day());
         applyAll(choice.effects(), s.npcId, fonte(s), events);
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)
         if (choice.target() == null) close(events);

@@ -18,7 +18,8 @@ nodes:
         channels: [npc, dialogue]
         effects: [{setFlag: estranho_conversou_avel}]
         goto: avel
-      - {text: "Não conheço ninguém de Mir.", goto: ninguem}
+      - {text: "Não conheço ninguém de Mir.", when: {not: {flag: estranho_conversou_avel}}, goto: ninguem}
+      - {text: "Boa sorte na procura.", when: {flag: estranho_conversou_avel}}
   ninguem:
     text: "Ninguém conhece. É curioso como Mir não teve gente nenhuma."
   quem:

@@ -1,5 +1,6 @@
 # C2 (F6-03): o papel de transferência de Jonas Kell. O carimbo redondo é só pista (V1): ninguém diz de quem é.
 - id: papel_transferencia
+  icon: icone.recibo_rota   # emprestado até ter ícone próprio
   name: Papel de transferência
   description: "Folha da Companhia, dobrada em três e amassada de ser relida. O nome é J. Kell."
   category: documento

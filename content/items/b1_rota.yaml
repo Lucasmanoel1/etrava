@@ -1,6 +1,7 @@
 # B1 — A rota de Torek (R6-03): documentos.
 
 - id: papel_rota
+  icon: icone.recibo_rota   # emprestado até ter ícone próprio
   name: Papel da Rota
   description: "Folha pregada com quatro pregos; um deles já enferrujou."
   category: documento
@@ -26,6 +27,7 @@
     - {setFlag: leu_recibo_rota}
 
 - id: caderno_garran
+  icon: icone.livro_enterros   # emprestado até ter ícone próprio
   name: Caderno de Garran
   description: "Capa de couro rachado, cantos arredondados de tanto bolso."
   category: documento

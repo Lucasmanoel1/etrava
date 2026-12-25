@@ -19,6 +19,11 @@ nodes:
         alts: ["Tem torno parado aí?", "Precisa de mais uma mão no torno?"]
         when: {job: torno_trenk}
         effects: [{startJob: torno_trenk}]
+      - text: "A peça da prensa veio ruim. Isso se anota aqui?"
+        when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}, {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        goto: anotar
       - {text: "Boa tarde."}
 
   edital:
@@ -43,6 +48,11 @@ nodes:
         alts: ["Tem torno parado aí?", "Precisa de mais uma mão no torno?"]
         when: {job: torno_trenk}
         effects: [{startJob: torno_trenk}]
+      - text: "A peça da prensa veio ruim. Isso se anota aqui?"
+        when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}, {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        goto: anotar
       - {text: "Depois."}
   copia:
     text: "Leia e não perca. Tem a assinatura no pé, e é só o que a gente sabe de quem mandou."
@@ -76,6 +86,11 @@ nodes:
             - {here: fornal_assembleia}
             - {not: {flag: assembleia_greve_ouvida}}
         goto: ouvir_greve
+      - text: "A peça da prensa veio ruim. Isso se anota aqui?"
+        when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}, {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        goto: anotar
       - {text: "Passo depois."}
   casas:
     text: "Quem mora nelas. Ficha por casa, e a Companhia ainda não pagou nenhuma."
@@ -106,6 +121,11 @@ nodes:
       - text: "Tem caixa para quem perde o dia?"
         when: {not: {flag: caixa_da_greve}}
         goto: caixa
+      - text: "A peça da prensa veio ruim. Isso se anota aqui?"
+        when: {all: [{knows: {who: player, fact: peca_barata}}, {not: {flag: denunciou_peca}}, {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}]}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        goto: anotar
       - {text: "Vou pensar."}
   sustentar:
     text: "Seu nome vai na lista. Seis da manhã, no portão do Meio, e leve casaco."
@@ -120,6 +140,14 @@ nodes:
       - {group: {id: turno, add: -2}}
       - {opinion: {npc: npc, add: -6}}
 
+  anotar:
+    text: "Aqui se anota tudo. Peça, data, quem viu. Na quarta eu leio em voz alta, e quem assina embaixo não fica sozinho."
+    effects:
+      - {setFlag: denunciou_peca}
+      - {group: {id: sindicato, add: 8}}
+      - {group: {id: companhia, add: -6}}
+      - {group: {id: turno, add: 3}}
+      - {opinion: {npc: npc, add: 6}}
   caixa:
     text: "Uma lata, com nove fichas e um botão. Greve não acaba na guarda, acaba na panela. Com vinte e cinco a mais, a panela dura."
     choices:

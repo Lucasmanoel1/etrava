@@ -1,6 +1,7 @@
 # F8: a carta que fecha o Capítulo I do operário longe de Fornal (Avanco: "carta_" + capítulo da origem).
 # Sem `text`: o texto é o epílogo de cap1_fornal montado (os `letter:` dos fragmentos).
 - id: carta_cap1_fornal
+  icon: icone.carta_iria   # emprestado até ter ícone próprio
   name: Carta de Fornal
   description: "Papel pardo da Companhia, dobrado em quatro. O seu nome a lápis, letra apertada."
   category: documento

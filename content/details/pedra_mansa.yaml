@@ -298,6 +298,17 @@
   see:
     - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, text: "Limpa. Cada ferramenta está no contorno dela, e o seu avental por cima, dobrado."}
     - {text: "Limas por ordem de tamanho e uma peça pequena, enrolada em pano, que não é encomenda de ninguém. Avel diz que é para passar o tempo. São nove dentes, muito finos."}
+- id: cama_aprendiz
+  area: oficina
+  at: [3.0, 7.7]
+  name: A sua cama
+  see:
+    - when: {time: {hourFrom: 19, hourTo: 5}}
+      text: "O colchão é de palha nova. Avel trocou no outono e não disse nada."
+      choices:
+        - {text: "(dormir até de manhã)", effects: [{sleep: true}]}
+        - {text: "(ainda não)"}
+    - {text: "A sua cama, feita às pressas. Na parede, à altura do travesseiro, a fuligem guarda a forma da sua mão."}
 - id: cama_avel_det
   area: oficina
   at: [9.6, 8.2]

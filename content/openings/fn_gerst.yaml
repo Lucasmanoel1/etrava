@@ -3,6 +3,8 @@
 # estas falas valem antes e depois, para qualquer desfecho.
 npc: fn_gerst
 act1:
+  - {now: true, when: {arc: {id: c1_prensa, stage: para_dois}}, text: "Segunda vez. Na primeira ela avisou. Agora está insistindo.", reply: "E na terceira?", back: "Na terceira ela não avisa."}
+  - {now: true, when: {arc: {id: c1_prensa, stage: para_tres}}, text: "Três. A Ilka gritou comigo e eu gritei com a Ilka. A prensa foi a única que ficou calada.", reply: "Vocês dois têm razão em parte.", back: "Parte não conserta."}
   - {text: "Meu joelho range igual à porta do almoxarifado. Os dois precisam de óleo e ninguém dá.", reply: "Eu trago o óleo. Para qual primeiro?", back: "Para a porta. Ela reclama mais alto."}
   - {text: "Quarenta anos de caldeira. Ela ficou mais velha que eu, só que ninguém pergunta a idade dela.", reply: "E que idade ela tem?", back: "A minha, menos o que descansei."}
   - {text: "Sento nesta escada porque ela me conhece. Escada nova não sabe onde eu ponho a mão.", reply: "Então eu subo devagar, para ela me conhecer."}

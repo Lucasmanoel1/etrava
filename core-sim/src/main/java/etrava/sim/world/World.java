@@ -142,6 +142,9 @@ public final class World implements WorldView {
     public record TrabalhoParado(String job, long inicio, long faltam, boolean faminto) {}
     /** Prática pedida por uma conversa (S1-04): começa quando ela fechar. Alvo nulo = o próprio jogador. */
     public String pendingPractice, pendingPracticeTarget;
+    /** Cena pedida no meio de uma conversa (abre quando ela fechar) e sono pedido na cama (D-231). */
+    public String pendingScene, pendingSceneArea;
+    public boolean pendingSleep;
     /** Comércio ou contêiner aberto; não vai para o save. */
     public TradeSession trade;
 

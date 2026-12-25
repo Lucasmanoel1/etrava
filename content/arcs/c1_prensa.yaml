@@ -28,7 +28,7 @@
     antes:
       chronicle: a prensa da caldeiraria ainda anda, do jeito que velho anda
       transitions:
-        - {when: {flag: consertou_prensa}, to: conserto_direito}
+        - {when: {flag: consertou_prensa}, to: conserto_marcado}
       timeout: {after: {hours: 3, jitterHours: 2}, to: para_um}   # D-211: já no primeiro turno
 
     para_um:
@@ -42,9 +42,9 @@
         - {learn: {who: fn_gerst, fact: maquina_cansa, certainty: claim}}
         - {learn: {who: fn_gerst, fact: gerst_guardou_peca, certainty: witnessed}}
       transitions:
-        - {when: {flag: consertou_prensa}, to: conserto_direito}
-        - {when: {flag: denunciou_peca}, to: denunciada}
-        - {when: {flag: calou_peca}, to: peca_ruim}
+        - {when: {flag: consertou_prensa}, to: conserto_marcado}
+        - {when: {flag: denunciou_peca}, to: denuncia_marcada}
+        - {when: {flag: calou_peca}, to: calada}
       timeout: {after: {days: 7, jitterHours: 24}, to: para_dois}
 
     para_dois:
@@ -56,9 +56,9 @@
         - {learn: {who: fn_gerst, fact: peca_barata, version: gerst, certainty: claim}}
         - {learn: {who: fn_supervisor, fact: peca_barata, version: hask, certainty: claim}}
       transitions:
-        - {when: {flag: consertou_prensa}, to: conserto_direito}
-        - {when: {flag: denunciou_peca}, to: denunciada}
-        - {when: {flag: calou_peca}, to: peca_ruim}
+        - {when: {flag: consertou_prensa}, to: conserto_marcado}
+        - {when: {flag: denunciou_peca}, to: denuncia_marcada}
+        - {when: {flag: calou_peca}, to: calada}
       timeout: {after: {days: 7, jitterHours: 24}, to: para_tres}
 
     para_tres:
@@ -68,14 +68,34 @@
         - {learn: {who: fn_colega, fact: prensa_parou, certainty: witnessed}}
         - {learn: {who: fn_gerst, fact: prensa_parou, certainty: witnessed}}
       transitions:
-        - {when: {flag: consertou_prensa}, to: conserto_direito}
-        - {when: {flag: denunciou_peca}, to: denunciada}
-        - {when: {flag: calou_peca}, to: peca_ruim}
+        - {when: {flag: consertou_prensa}, to: conserto_marcado}
+        - {when: {flag: denunciou_peca}, to: denuncia_marcada}
+        - {when: {flag: calou_peca}, to: calada}
       timeout:
         after: {days: 5, jitterHours: 24}
         choose:
           - {weight: 3, to: peca_ruim}
           - {weight: 2, to: linha_parada}
+
+    # D-231: a escolha do jogador marca o dia; quem resolve é a manhã, a quarta ou o próximo turno da tarde
+    conserto_marcado:
+      chronicle: alguém do turno combinou de abrir a prensa antes de Hask chegar
+      transitions:
+        - {when: {time: {hourFrom: 5, hourTo: 6}}, to: conserto_direito}
+      timeout: {after: {days: 2}, to: conserto_direito}
+
+    denuncia_marcada:
+      chronicle: a queixa da peça ficou escrita, à espera da assembleia de quarta
+      transitions:
+        - {when: {all: [{weekday: [qua]}, {time: {hourFrom: 21, hourTo: 24}}]}, to: denunciada}
+      timeout: {after: {days: 8}, to: denunciada}
+
+    calada:
+      chronicle: a parada da prensa foi para o relatório como cansaço
+      transitions:
+        - {when: {flag: consertou_prensa}, to: conserto_marcado}
+        - {when: {flag: denunciou_peca}, to: denuncia_marcada}
+      timeout: {after: {days: 2, jitterHours: 24}, to: peca_ruim}
 
     conserto_direito:
       terminal: true

@@ -137,19 +137,7 @@ final class AcoesDoJogador {
                 if (motivo != null) events.add(new SimEvent.Refused(motivo));
             }
             case Command.Sleep s -> {
-                String recusa = new etrava.sim.economy.Aluguel(content, world, story).recusaDeSono(); // F4-03
-                if (recusa != null) {
-                    events.add(new SimEvent.Refused(recusa));
-                    return false;
-                }
-                long from = world.clock.tick(), day = world.clock.ticksPerDay();
-                long wake = day * SLEEP_UNTIL_HOUR / 24;
-                long delta = Math.floorMod(wake - from % day, day);
-                boolean interrupted = motor.skipTime(delta == 0 ? day : delta, true);
-                if (!interrupted) world.flags.remove(etrava.sim.travel.Viagem.EXAUSTO); // dormir tira o cansaço da estrada
-                motor.chronicle("jogador.dormiu", "", interrupted ? "Sono interrompido" : "Dormiu até de manhã");
-                events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), true, interrupted));
-                return true;
+                return dormir(events);
             }
             case Command.UseItem u -> {
                 ItemDef item = content.items().get(u.itemId());
@@ -245,6 +233,24 @@ final class AcoesDoJogador {
         }
     }
 
+    /** Dormir até de manhã, onde o jogador estiver. Devolve true se o tempo saltou. */
+    private boolean dormir(List<SimEvent> events) {
+        motor.stopPlayer();
+        String recusa = new etrava.sim.economy.Aluguel(content, world, story).recusaDeSono(); // F4-03
+        if (recusa != null) {
+            events.add(new SimEvent.Refused(recusa));
+            return false;
+        }
+        long from = world.clock.tick(), day = world.clock.ticksPerDay();
+        long wake = day * SLEEP_UNTIL_HOUR / 24;
+        long delta = Math.floorMod(wake - from % day, day);
+        boolean interrupted = motor.skipTime(delta == 0 ? day : delta, true);
+        if (!interrupted) world.flags.remove(etrava.sim.travel.Viagem.EXAUSTO); // dormir tira o cansaço da estrada
+        motor.chronicle("jogador.dormiu", "", interrupted ? "Sono interrompido" : "Dormiu até de manhã");
+        events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), true, interrupted));
+        return true;
+    }
+
     /**
      * Trabalho ou comércio pedido por uma conversa (efeitos {@code startJob}/{@code startTrade})
      * ou por comando: começa assim que não houver conversa aberta. Devolve true se o tempo saltou.
@@ -252,6 +258,15 @@ final class AcoesDoJogador {
     boolean startPending(List<SimEvent> events) {
         if (world.dialogue != null) return false;
         if (world.trabalhoParado != null) return seguirTrabalho(events);
+        if (world.pendingScene != null) {
+            story.abrirCenaPendente(events);
+            if (world.dialogue != null) return false;
+        }
+        if (world.pendingSleep) {
+            world.pendingSleep = false;
+            if (combat.inCombat()) events.add(new SimEvent.Refused("combate.agora_nao"));
+            else if (world.trade == null) return dormir(events);
+        }
         if (world.pendingTrade != null) {
             String id = world.pendingTrade;
             world.pendingTrade = null;

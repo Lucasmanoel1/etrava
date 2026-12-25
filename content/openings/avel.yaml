@@ -23,7 +23,7 @@ act1:
   - {text: "Fiz um apito para o Pipo. Me arrependi no primeiro assobio.", reply: "Ele diz que não sabe assobiar.", back: "Ele diz."}
   - {text: "A chaleira furou e eu soldei. Agora a água tem gosto de solda.", reply: "Fica bom com pão duro."}
   - {text: "Pouca conversa hoje. A cabeça ficou numa porca que não aperta.", reply: "Deixo você e a porca."}
-  - {text: "As costas avisam a hora de parar. Eu finjo que não entendo a língua delas.", reply: "Eu traduzo: ela disse agora.", back: "Ela tem parentes aqui, pelo jeito."}
+  - {text: "As costas avisam a hora de parar. Eu finjo que não entendo a língua delas.", reply: "Eu traduzo: elas disseram agora.", back: "Elas têm parentes aqui, pelo jeito."}
 act2:
   - {text: "Cada vez mais gente na estrada. Ninguém para, todo mundo olha a oficina.", reply: "Um dia um deles entra.", back: "Tomara que com uma roda quebrada."}
   - {text: "Pagaram o conserto em ovos. Três estavam bons.", reply: "E os outros?", back: "Um já piava."}

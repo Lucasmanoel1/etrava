@@ -51,7 +51,7 @@ any:
   # ---- o momento
   - {when: {weather: chuva}, text: "Chuva faz o carvão chorar. Fecha essa porta.", reply: "Fechei."}
   - {when: {weather: sol}, text: "Sol lá fora e fogo aqui dentro. Não sei de qual dos dois eu fujo.", reply: "Fica na porta. É o meio."}
-  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "Fim de dia. As mãos já não querem martelo, só caneca.", reply: "Então vamos à Marta.", back: "Vai na frente. Eu lavo a cara."}
+  - {when: {all: [{time: {hourFrom: 18, hourTo: 22}}, {not: {here: taverna}}]}, text: "Fim de dia. As mãos já não querem martelo, só caneca.", reply: "Então vamos à Marta.", back: "Vai na frente. Eu lavo a cara."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Pode encostar na bancada. Em você eu confio que não derruba nada.", reply: "Encosto devagar, por via das dúvidas."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Estou com ferro no fogo. Fala rápido.", reply: "Rápido: bom trabalho."}
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Olho vermelho de quem não dormiu. Fica longe do fogo, que fogo gosta de gente distraída.", reply: "Fico de longe. Só olhando."}

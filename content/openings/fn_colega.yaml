@@ -3,6 +3,8 @@
 # estas falas valem antes da prensa e depois que ela se resolve, para qualquer desfecho.
 npc: fn_colega
 act1:
+  - {now: true, when: {arc: {id: c1_prensa, stage: para_dois}}, text: "Duas vezes em duas semanas, e agora o Hask escreve o nome de quem estava perto. O meu está lá.", reply: "O meu também.", back: "Então estamos bem acompanhados."}
+  - {now: true, when: {arc: {id: c1_prensa, stage: para_tres}}, text: "Terceira. Quase bati no Gerst por causa de uma máquina. Olha a que ponto.", reply: "Ele já esqueceu.", back: "Ele, sim. Eu, não."}
   - {text: "Fala rápido. Tenho meia hora de sentar e já gastei dez.", reply: "Então eu sento junto e fico quieto."}
   - {text: "Lavei a mão três vezes. A fuligem ficou nas unhas por teimosia.", reply: "Na minha já é cor de pele."}
   - {text: "Comi pão em pé. Sentada eu durmo.", reply: "Eu durmo em pé também. Cuidado."}

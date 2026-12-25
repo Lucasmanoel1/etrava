@@ -457,8 +457,8 @@ public final class EtravaGame extends ApplicationAdapter {
         aplicarPeleDaArea(v.areaId());
         if (!ctx.menu.isOpen()) sessao.playedSeconds += dt;
 
-        if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen() || ctx.ui.bancadaOpen()) {
-            // mundo parado (pausa, epílogo, mochila, ficha): só os comandos de mochila valem, sem gastar tempo
+        if (ctx.paused || ctx.menu.isOpen() || ctx.ui.epilogueOpen() || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.mapOpen() || ctx.ui.bancadaOpen()) {
+            // mundo parado (pausa, epílogo, caderno, mochila, ficha): só os comandos de mochila valem, sem gastar tempo
             List<SimEvent> events = ctx.sim.stepPaused();
             if (!events.isEmpty()) handleEvents(events);
         } else {

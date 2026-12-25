@@ -18,7 +18,7 @@ nodes:
   oi:
     text: "Veio pela estrada do oeste. Sozinho. Sem carga. Anotado."
     choices:
-      - {text: "Anotado onde?", alts: ["E onde fica anotado?", "Você anota em quê?"], goto: onde}
+      - {text: "Onde você anota isso tudo?", alts: ["Você anota em quê?"], goto: onde}
       - {text: "Algum perigo por aqui?", alts: ["Viu alguma coisa estranha?", "Está tudo quieto?"], goto: perigo}
       - {text: "Até."}
   onde:

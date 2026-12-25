@@ -56,7 +56,7 @@ class RoteiroTest {
             new Effect.Group("turno", -2), new Effect.IrPara("avel", "porta"), new Effect.Olhar("avel", "player"),
             new Effect.Esperar(1.5), new Effect.Scene("prova_assembleia", "fornal_assembleia"),
             new Effect.Afflict("npc", "insonia", 2), new Effect.Sustain("npc", "insonia", 3), new Effect.Heal("chosen", 40),
-            new Effect.Practice("fechar_corte", "npc"), new Effect.LearnPractice("fechar_corte"));
+            new Effect.Practice("fechar_corte", "npc"), new Effect.LearnPractice("fechar_corte"), new Effect.Sleep());
 
     @Test
     void todoTipoDeCondicaoTemFrase() {

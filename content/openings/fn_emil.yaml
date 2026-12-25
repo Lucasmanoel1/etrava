@@ -52,7 +52,7 @@ any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {all: [{flag: visto.parapeito_riscos.0}, {not: {arc: {id: c2_irmao, stage: [assinou]}}}]}, text: "Você passou o dedo nos riscos do parapeito. Os últimos são meus.", reply: "Quantos faltam?", back: "É essa a conta. Eu só sei a de quantos foram."}
   - {now: true, when: {flag: pescou_no_canal}, text: "Puxaram a linha do velho, no canal. Ele jura que foi peixe. Deixa ele jurar.", reply: "Fui eu.", back: "Eu sei. Peixe não põe a vara no lugar."}
-  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "Guardei pão para o Jonas. Ele come de noite, frio, e diz que prefere assim. Mentira.", reply: "Ele me disse que come.", back: "Disse? Viu o prato? Então."}
+  - {when: {arc: {id: c2_irmao, stage: antes}}, text: "Guardei pão para o Jonas. Ele come de noite, frio, e diz que prefere assim. Mentira.", reply: "Vai ver ele prefere mesmo.", back: "Você já comeu pão frio? Então."}
   - {when: {arc: {id: c2_irmao, stage: antes}}, text: "O Jonas dorme até as dez. Dez! A essa hora eu já carreguei meio mercado.", reply: "Deixa ele. Alguém tem que descansar por vocês dois."}
   - {when: {arc: {id: c2_irmao, stage: assinou}}, text: "O Jonas anda calado no jantar. Calado ele é pior que falando.", reply: "Pergunta baixo. Baixo mesmo.", back: "Eu? Baixo? Vou tentar."}
   - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, only: true, text: "Ainda não aconteceu nada. Eu espero carregando, que parado eu estouro.", reply: "Se precisar de outro braço, me chama."}

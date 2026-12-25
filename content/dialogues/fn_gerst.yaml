@@ -5,19 +5,30 @@ start:
   - {when: {arc: {id: c1_prensa, stage: linha_parada}}, goto: depois_linha}
   - {when: {arc: {id: c1_prensa, stage: denunciada}}, goto: depois_denuncia}
   - {when: {arc: {id: c1_prensa, stage: conserto_direito}}, goto: depois_conserto}
-  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres]}}, goto: cansa}
+  - {when: {arc: {id: c1_prensa, stage: [para_um, para_dois, para_tres, calada]}}, goto: cansa}
+  - {when: {arc: {id: c1_prensa, stage: conserto_marcado}}, goto: espera_manha}
+  - {when: {arc: {id: c1_prensa, stage: denuncia_marcada}}, goto: espera_quarta}
   - {goto: antes}
 nodes:
   antes:
     text: "Ainda anda, a danada. Anda do jeito que velho anda."
     choices:
-      - {text: "Como vai, seu Gerst?"}
+      - {text: "Como vai, seu Gerst?", goto: vai}
+  vai:
+    text: "Vou inteiro. Faltam uns pedaços, mas nenhum que o turno use."
+  espera_manha:
+    text: "Amanhã cedo, antes do apito. Dorme, que mão cansada não acha rosca."
+    choices:
+      - {text: "Até amanhã, seu Gerst."}
+  espera_quarta:
+    text: "Soube que vai ter papel na quarta. Papel não aperta parafuso, mas às vezes assusta quem devia apertar."
+    choices:
+      - {text: "Alguém tem que escrever."}
   cansa:
-    keep: true   # ensina maquina_cansa e é a deixa de "Cansa por quê, se foi trocada?"
     text: "Ela cansa. Eu ouço no volante, uma semana antes. Máquina é como gente: pedem demais, e ela diz que não do jeito dela."
     effects: [{learn: {who: player, fact: maquina_cansa, certainty: claim}}]
     choices:
-      - text: "Cansa por quê, se foi trocada?"
+      - text: "Por que a prensa cansa, se a peça é nova?"
         when: {not: {flag: gerst_falou_troca}}
         goto: trocada
       - text: "Posso ver a peça trocada?"
@@ -53,7 +64,7 @@ nodes:
   rebarba:
     text: "Pois é. Não é cansaço, é ferro ruim. Mas cansaço é o nome que cabe no livro."
   peca:
-    text: "Guardei uma, de antes da troca. Está no baú da escada, embrulhada em pano. Se usar, usa direito."
+    text: "Toma. Guardei de antes da troca, e o pano é da minha camisa. Se usar, usa direito."
     effects:
       - {setFlag: gerst_deu_peca}
       - {give: {item: engrenagem_boa}}

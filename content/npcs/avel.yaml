@@ -9,6 +9,7 @@ opinion: 35
 faction: pedra_mansa
 about: "O tio. Faz ferramentas e mecanismos pequenos na oficina; fala pouco do que fazia antes."
 knows: [avel_trabalhou_em_mir]
+quiet: [forasteiro_pergunta, estranho_procura_tecnico, avel_nega_estranho, avel_chegou_com_crianca]   # D-231: não puxa o assunto que nega
 relations: [{npc: ferreiro, kind: amizade}, {npc: curandeira, kind: amizade}]
 schedule:
   # Capítulo II (R7-04): A2 em `averiguacao`, dia 31 em diante: sob guarda no acampamento do vau, com Aurel por perto

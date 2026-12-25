@@ -325,7 +325,7 @@ class EconomyTest {
     void labiaNaConversaTreinaEMudaAOpiniao() {
         Simulation sim = newSim(10);
         step(sim, new Command.EnterArea("estrada", null));
-        sim.applyNow(List.of(new Effect.SetVar("dias_de_trabalho", 1)));
+        sim.applyNow(List.of(new Effect.SetVar("servicos_no_posto", 2)));
         goTo(sim, "comerciante_posto");
         step(sim, new Command.Talk("comerciante_posto"));
         double labia = sim.view().skills().get("labia");

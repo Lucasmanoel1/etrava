@@ -14,6 +14,8 @@ public final class Turno {
     /** Grupo e chave de dívida de quem cobra a falta. */
     public static final String COMPANHIA = "companhia";
     public static final String FLUXO = "turno";
+    /** Marca de quem faltou e ainda não voltou ao turno (D-231): é o que o supervisor cobra. */
+    public static final String FALTOU = "faltou_ao_turno";
 
     private final ContentDb content;
     private final World world;
@@ -42,6 +44,18 @@ public final class Turno {
      * cumprida, grupo +1. Devolve a paga final.
      */
     public int terminar(ShiftDef s, double horas, double oficio, double vigor, int pagaBruta, List<SimEvent> events) {
+        int paga = conferirCota(s, horas, oficio, vigor, pagaBruta, events);
+        world.flags.remove(FALTOU);
+        int desconto = Math.min(world.dividas.getOrDefault(COMPANHIA, 0), paga);
+        if (desconto > 0) { // a multa da falta sai da primeira paga
+            world.dividas.merge(COMPANHIA, -desconto, Integer::sum);
+            if (world.dividas.get(COMPANHIA) <= 0) world.dividas.remove(COMPANHIA);
+            events.add(new SimEvent.DebtPaid(desconto));
+        }
+        return paga - desconto;
+    }
+
+    private int conferirCota(ShiftDef s, double horas, double oficio, double vigor, int pagaBruta, List<SimEvent> events) {
         double produzido = producao(horas, oficio, vigor);
         if (produzido >= s.quota()) {
             story.reputacaoDeGrupo(s.group(), 1, events);
@@ -77,6 +91,7 @@ public final class Turno {
     private void faltar(ShiftDef s, int d, List<SimEvent> events) {
         world.dividas.merge(COMPANHIA, s.fine(), Integer::sum);
         world.turno.merge(s.id(), 1, Integer::sum);
+        world.flags.put(FALTOU, true);
         story.reputacaoDeGrupo(COMPANHIA, -3, events);
         world.chronicle.add(new ChronicleEntry(world.clock.tick(), "turno", s.id(),
                 "Faltou ao turno do dia " + d + "; multa de " + s.fine() + " na dívida da companhia."));
