@@ -48,7 +48,7 @@ act2:
   - {text: "Quem vem da estrada chega com a mão mole. Em uma semana endurece ou vai embora.", reply: "E a minha?", back: "Endureceu. Sua sorte."}
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
-  - {now: true, when: {flag: visto.tigela_caolho}, text: "Você virou a tigela do Caolho para ler embaixo. Todo mundo só lê em cima.", reply: "Do Tavo.", back: "É. A letra de cima é minha. Eu tinha seis anos e ninguém me disse que já tinha dono."}
+  - {now: true, when: {flag: visto.tigela_caolho}, text: "Você virou a tigela do Caolho para ler embaixo. Todo mundo só lê em cima.", reply: "Do Tavo.", back: "É. A letra de cima é do Nonô. Ninguém disse a ele que a tigela já tinha dono."}
   - {when: {weather: chuva}, text: "Chuva no telhado do forno vira vapor. A gente trabalha dentro de uma nuvem.", reply: "Pelo menos a nuvem é quente."}
   - {when: {weather: sol}, text: "Sol lá fora e fogo aqui. Fico com o fogo, que nele eu mando.", reply: "E ele obedece?", back: "Quando eu peço direito."}
   - {when: {weather: nublado}, text: "Céu fechado. O forno fica mais claro que o dia.", reply: "E você fica mais fácil de achar."}

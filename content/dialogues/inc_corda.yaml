@@ -14,7 +14,7 @@ nodes:
     text: "O rio puxa, você puxa, e por um tempo não se sabe quem está pescando quem. A viga assenta. Fica uma marca de corda na sua cintura para contar a história por você."
     effects: [{setVar: {name: trabalho.paga, value: 1.6}}, {opinion: {npc: agrimensora, add: 4}}]
   agua:
-    text: "Você vai junto com a viga. A água é mais fria do que qualquer opinião. Pescam os dois, primeiro a viga."
+    text: "Você vai junto com a viga. A água está gelada. Pescam os dois, primeiro a viga."
     effects: [{setFlag: trabalho.largou}, {opinion: {npc: agrimensora, add: 2}}]
   numero:
     branch: [{when: {roll: {skill: observacao, base: 0.5}}, goto: contou}, {goto: perdeu}]

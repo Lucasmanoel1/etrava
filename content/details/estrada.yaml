@@ -4,7 +4,7 @@
   at: [56.8, 20.0]
   name: A placa
   see:
-    - {when: {arc: {id: b1_rota, stage: [anuncio, cobranca, primeira_safra]}}, text: "Pregaram um papel novo por cima da distância. Quem lê sabe quanto custa ir, e não sabe mais quanto falta."}
+    - {when: {arc: {id: b1_rota, stage: [anuncio, cobranca, primeira_safra, incidente_carroceiro, incidente_desertores, incidente_conta, assembleia, pacto, tomada]}}, text: "Pregaram um papel novo por cima da distância. Quem lê sabe quanto custa ir, e não sabe mais quanto falta."}
     - {text: "Brasa-Velha a leste, os Cantões ao sul. A tábua do norte foi arrancada, e ninguém no Posto diz o que estava escrito."}
 - id: pilha_viajantes
   area: estrada
@@ -31,14 +31,14 @@
       effects: [{learn: {who: player, fact: rastros_na_curva, certainty: witnessed}}]
     - {when: {arc: {id: h4_posto, stage: [defendido, roubado]}}, text: "Fria, e ninguém voltou. Deixaram uma colher e um pão mordido: saíram com pressa ou com medo."}
     - {text: "Fogueira de viajante, velha. As pedras foram postas em círculo por quem tinha tempo."}
-  deep: {min: 26, text: "Um deles dormiu longe dos outros, de costas para o fogo. Deixou a forma do corpo no capim, e ela é pequena. É quase um menino."}
+  deep: {min: 26, when: {arc: {id: h4_posto, stage: [rastros, ataque, defendido, roubado]}}, text: "Um deles dormiu longe dos outros, de costas para o fogo. Deixou a forma do corpo no capim, e ela é pequena. É quase um menino."}
 - id: ossada_mula
   area: estrada
   at: [19.4, 22.6]
   name: Ossos
   prop: vest_ossada
   see:
-    - {text: "Uma mula. O arreio foi tirado com cuidado, e o dono andou o resto do caminho com a carga nas costas: vê-se pelo lugar onde ele sentou para chorar ou para descansar."}
+    - {text: "Uma mula. O arreio foi tirado com cuidado. Vinte passos adiante há uma pedra puxada para a beira, onde alguém sentou com a carga nas costas."}
 - id: roda_partida
   area: estrada
   at: [48.6, 24.8]
@@ -60,8 +60,8 @@
   name: Trouxa
   prop: vest_trouxa
   see:
-    - {when: {flag: trouxa_mexida}, text: "O pano está aberto, e a chuva já entrou. Ninguém voltou por ela."}
-    - text: "Uma trouxa azul, amarrada num pau, encostada como se o dono tivesse entrado no mato por um instante. O orvalho em cima dela é de mais de uma noite."
+    - {when: {flag: trouxa_mexida}, text: "A trouxa continua onde você a deixou. Ninguém voltou por ela."}
+    - text: "Uma trouxa azul, amarrada num pau, encostada como se o dono tivesse entrado no mato por um instante. O pano está duro de sereno, de mais de uma noite."
       choices:
         - {text: "(abrir)", effects: [{setFlag: trouxa_mexida}], goto: abriu}
         - {text: "(chamar para o mato)", goto: chamou}
@@ -124,7 +124,7 @@
   name: Carroça vazia
   reach: 2.2
   see:
-    - {when: {arc: {id: b1_rota, stage: [cobranca, primeira_safra, incidente_carroceiro, incidente_desertores, incidente_conta]}}, text: "O taipal foi baixado com chave, e não com pé de cabra. O recibo da Rota ainda está pregado na boleia: \"passou inteira\"."}
+    - {when: {arc: {id: b1_rota, stage: [cobranca, primeira_safra, incidente_carroceiro, incidente_desertores, incidente_conta, assembleia, pacto, guarda_propria, recusa, tomada]}}, text: "O taipal foi baixado com chave, e não com pé de cabra. O recibo da Rota ainda está pregado na boleia: \"passou inteira\"."}
     - {text: "Vazia e inteira. O caixote ao lado foi aberto por quem sabia qual abrir."}
 - id: pilha_cobre
   area: cobre_trecho_b
@@ -155,7 +155,7 @@
         - {text: "(rasgar uma tira da manga e amarrar)", effects: [{setFlag: amarrou_fita}], goto: amarrou}
         - {text: "(deixar)"}
   nodes:
-    amarrou: {text: "O nó sai torto. Do outro lado do vau, um carroceiro que você não conhece levanta dois dedos do chapéu."}
+    amarrou: {text: "O nó sai torto. Do outro lado do vau, um carroceiro que você não conhece leva dois dedos ao chapéu."}
 - id: mesa_vau
   area: cobre_vau
   at: [16.0, 18.9]
@@ -163,6 +163,7 @@
   reach: 2.2
   see:
     - {when: {arc: {id: b1_rota, stage: [guarda_propria, recusa]}}, text: "A tábua da barreira virou banco. Ainda se lê, embaixo, a tabela por cabeça."}
+    - {when: {arc: {id: b1_rota, stage: [dormente, anuncio]}}, text: "A barreira já está armada, e a mesa ainda não veio. No mourão não há risco nenhum."}
     - text: "Riscos de carvão no mourão: carroças de um lado, gente do outro. Há mais riscos do lado da gente."
       effects: [{learn: {who: player, fact: rota_cobra_por_cabeca, certainty: witnessed}}]
 - id: banca_sena
@@ -199,4 +200,4 @@
   name: O chão da câmara
   see:
     - {text: "O pó está assentado em ondas, em volta de um ponto onde não há nada. Você anda pela borda sem ter decidido isso."}
-  deep: {min: 30, text: "As ondas são nove. A última está mais nova do que as outras."}
+  deep: {min: 30, text: "As ondas são nove. A última é mais recente do que as outras."}

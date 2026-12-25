@@ -19,11 +19,11 @@ nodes:
   amarrar:
     branch: [{when: {roll: {skill: oficio, base: 0.45}}, goto: no_bom}, {goto: no_ruim}]
   no_bom:
-    text: "O nó morde o ferro. A caixa fica pendurada, girando, e as pessoas passam por baixo sem saber de nada. É assim que se segura uma cidade."
+    text: "O nó morde o ferro. A caixa fica pendurada, girando, e as pessoas passam por baixo sem saber de nada."
     effects: [{setVar: {name: trabalho.paga, value: 1.3}}, {opinion: {npc: fn_emil, add: 3}}]
   no_ruim:
     text: "O nó segura. O corrimão, não. A Companhia cobra o corrimão."
     effects: [{setVar: {name: trabalho.paga, value: 0.3}}]
   sair:
-    text: "Emil sai, a caixa cai, a pedra lasca. Tudo inteiro, menos o ferro. Vocês recolhem parafuso até o fim da tarde, de quatro, lado a lado."
+    text: "Emil sai, a caixa cai, a pedra lasca. Vocês dois estão inteiros. A caixa, não. Recolhem parafuso até o fim da tarde, de quatro, lado a lado."
     effects: [{setVar: {name: trabalho.paga, value: 0.6}}, {opinion: {npc: fn_emil, add: 3}}]

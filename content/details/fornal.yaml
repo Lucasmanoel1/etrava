@@ -33,7 +33,7 @@
   prop: vest_mural
   reach: 2.0
   see:
-    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um aviso da Companhia, com multa em número. Por cima, a mão, um só verbo: \"Parem\". A Companhia arranca de manhã, e de noite ele volta."}
+    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um aviso da Companhia, com multa em número. Por cima, à mão, um só verbo: \"Parem\". A Companhia arranca de manhã, e de noite ele volta."}
     - when: {arc: {id: c3_tracado, stage: [edital, votada]}}
       text: "\"Traçado leste: moradores serão informados.\" Embaixo alguém escreveu, com letra de criança: \"quando?\"."
       effects: [{learn: {who: player, fact: casas_do_fundo, certainty: read}}]
@@ -56,8 +56,10 @@
   see:
     - {when: {arc: {id: m_gato, stage: [gato_some]}}, text: "A sobra secou na lata. Continuam trocando mesmo assim, às terças."}
     - {when: {arc: {id: m_gato, stage: [gato_do_bar, gato_da_nena]}}, text: "Vazia e lavada. O gato mudou de emprego."}
-    - text: "Sobra de marmita, separada com cuidado: o que é carne, de um lado. Lá em cima, no telhado quente, dois olhos conferem."
+    - when: {arc: {id: m_gato, stage: [no_telhado]}}
+      text: "Sobra de marmita, separada com cuidado: o que é carne, de um lado. Lá em cima, no telhado quente, dois olhos conferem."
       effects: [{learn: {who: player, fact: fm_gato_telhado, certainty: witnessed}}]
+    - {text: "Sobra de marmita numa lata de borda lixada, para não cortar língua de bicho. Está cheia. Ainda não veio ninguém comer."}
 - id: engrenagem_fundo
   area: fornal_fundo
   at: [28.4, 12.6]
@@ -89,7 +91,7 @@
   at: [50.0, 35.8]
   name: Riscos no parapeito
   see:
-    - {when: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe, na_assembleia, emil_desiste]}}, text: "Riscos no ferro, de cinco em cinco: dias. Os últimos são recentes e de outra mão, mais larga. Emil para aqui na volta do mercado."}
+    - {when: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe, na_assembleia, emil_desiste, carta_de_jonas]}}, text: "Riscos no ferro, de cinco em cinco: dias. Os últimos são recentes e de outra mão, mais larga. Emil para aqui na volta do mercado."}
     - {text: "Riscos no ferro, de cinco em cinco: dias. A conta para no meio de uma semana."}
 - id: ponte_cordao
   area: fornal_fundo
@@ -152,7 +154,7 @@
   see:
     - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Lá em cima o Alto está aceso, janela por janela. Lá embaixo o Fundo também, mas é o ferro."}
     - {when: {weather: [fumaca]}, text: "A fumaça do Fundo sobe até aqui e para, por educação. O Alto fica limpo por cima dela."}
-    - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Há bancos virados para cá e nenhum virado para lá."}
+    - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Os bancos estão todos de costas para lá."}
 - id: banco_apaixonados
   area: fornal_meio
   at: [57.0, 29.5]
@@ -172,7 +174,7 @@
   at: [33.4, 22.6]
   name: A porta de Hask
   see:
-    - {text: "Porta limpa, capacho gasto, três pares de sapatos de criança. Na caixa do correio, um envelope da Companhia, fechado há dias. Até ele recebe multa."}
+    - {text: "Porta limpa, capacho gasto, três pares de sapatos de criança. Na caixa do correio, um envelope da Companhia, fechado há dias."}
 - id: vasos_meio
   area: fornal_meio
   at: [70.8, 20.8]
@@ -210,7 +212,7 @@
   at: [1.5, 2.0]
   name: A cama de ferro
   see:
-    - {text: "A de antes de você também dormia encolhida: o colchão lembra. Na cabeceira, a unha, contas de aluguel que não fecham."}
+    - {text: "A de antes de você também dormia encolhida: o colchão lembra. Na cabeceira, à unha, contas de aluguel que não fecham."}
 - id: janela_quarto
   area: fornal_quarto
   at: [6.0, 3.5]
@@ -245,7 +247,7 @@
   name: Um beliche sem colchão
   see:
     - {when: {arc: {id: c2_irmao, stage: [antes, assinou]}}, text: "Vago desde o inverno. Guardam o lugar até alguém perguntar."}
-    - {text: "Vago. Na tábua, um J feito a canivete, e embaixo um traço por mês. São onze. No décimo segundo ele não estava mais."}
+    - {text: "Vago desde o inverno. Na tábua, um J feito a canivete, e embaixo um traço por mês. São onze."}
 - id: varal_dormitorio
   area: fornal_dormitorio
   at: [5.5, 8.5]

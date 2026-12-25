@@ -22,7 +22,7 @@
   at: [12.7, 13.6]
   name: O quadro dos turnos
   see:
-    - {when: {arc: {id: b3_sal, stage: [queimado, sem_sal]}}, text: "Um nome do segundo turno foi coberto com carvão, e não apagado. Quando se apaga, é porque não volta."}
+    - {when: {arc: {id: b3_sal, stage: [queimado, queimado_outro]}}, text: "Um nome do segundo turno foi coberto com carvão, e não apagado. Quando se apaga, é porque não volta."}
     - {text: "Nomes em giz e nomes em tinta. Em tinta, quem nasceu aqui. Uns quantos em giz já têm vinte anos de casa."}
 - id: tina_tempera
   area: brasa_velha
@@ -47,7 +47,7 @@
       text: "\"Pátio, ao cair do sol. Os três mestres. Tragam banco.\" Alguém acrescentou: \"e vergonha\"."
       effects: [{learn: {who: player, fact: assembleia_marcada, certainty: read}}]
     - {when: {arc: {id: b1_rota, stage: [tomada]}}, text: "Só há um papel, e é da Rota. Os outros foram arrancados com os pregos."}
-    - {when: {arc: {id: j1_funeral, stage: [convites]}}, text: "Um convite de enterro com data para depois de amanhã. A morta assina embaixo e pede que levem apetite."}
+    - {when: {arc: {id: j1_funeral, stage: [convites]}}, text: "Um convite de enterro com data marcada. A morta assina embaixo e pede que levem apetite."}
     - {text: "Troco carvão por aula de leitura. Troco aula de leitura por carvão. As duas letras são iguais: ninguém respondeu, e a pessoa insistiu."}
 - id: amarelinha_brasa
   area: brasa_velha
@@ -99,7 +99,7 @@
   name: Trouxa junto ao portão
   prop: vest_trouxa
   see:
-    - {when: {arc: {id: b2_carroca, stage: [mina_some]}}, text: "Não está mais ninguém para levar a trouxa. O nó é de fundidor: dois giros e um aperto. Ela fez a mala e foi sem a mala."}
+    - {when: {arc: {id: b2_carroca, stage: [mina_some]}}, text: "Não há mais quem leve a trouxa. O nó é de fundidor: dois giros e um aperto. Ela fez a trouxa e foi sem ela."}
     - {text: "Pronta há tempo: o pó assentou no nó. Em Brasa-Velha muita gente tem uma trouxa junto ao portão. Poucos passam dele."}
 - id: portao_brasa
   area: brasa_velha
@@ -107,7 +107,7 @@
   name: O portão
   reach: 2.4
   see:
-    - {when: {flag: portao_segurou}, text: "Três cortes de machado na folha da direita, pelo lado de fora. Já passaram óleo neles, como se fossem medalha."}
+    - {when: {flag: portao_segurou}, text: "Três talhos na folha da direita, pelo lado de fora. Já passaram óleo neles, como se fossem medalha."}
     - {text: "A tranca fica do lado de dentro, como em toda parte. A novidade é o banco, também do lado de dentro, virado para a tranca."}
 - id: botas_oficina_brasa
   area: brasa_velha
@@ -149,14 +149,14 @@
   at: [11.0, 3.2]
   name: A balança do sal
   see:
-    - {when: {arc: {id: b3_sal, stage: [sem_sal, queimado, racionado]}}, text: "Vazia e desequilibrada. Sem nada em cima, pende para o lado da casa."}
+    - {when: {arc: {id: b3_sal, stage: [sem_sal, racionado]}}, text: "Vazia e desequilibrada. Sem nada em cima, pende para o lado da casa."}
     - {text: "O peso maior é oco. Está no livro como \"peso da casa\", e portanto não é mentira."}
 - id: armario_belmiro
   area: bv_pratico
   at: [7.2, 1.4]
   name: O armário dos frascos
   see:
-    - when: {arc: {id: b3_sal, stage: [pote_baixo, queimado, sem_sal]}}
+    - when: {arc: {id: b3_sal, stage: [pote_baixo, queimado, queimado_outro, sem_sal]}}
       text: "O pote do sal está virado de boca para baixo sobre um pano. Alguém bateu no fundo dele até o último grão."
       effects: [{learn: {who: player, fact: pote_baixo, certainty: witnessed}}]
     - {text: "Frascos com rótulo, frascos sem rótulo e um com a palavra \"não\". É o mais vazio de todos."}
@@ -166,11 +166,11 @@
   name: O catre
   see:
     - {when: {flag: braco_perdido}, text: "Trocaram a palha. A correia ficou, e tem marcas novas de dente."}
-    - {text: "Uma correia de couro na cabeceira, marcada de dentes. São de muitas bocas. Belmiro diz que é a parte mais usada do consultório."}
+    - {text: "Uma correia de couro na cabeceira, marcada de dentes. São de muitas bocas. Belmiro diz que é a parte mais usada da casa."}
 - id: cofre_rota
   area: bv_rota
   at: [9.8, 1.6]
   name: O cofre da Rota
   see:
     - {text: "Ferro grosso, três fechaduras. O chão em volta está gasto de um lado só: quem abre, abre sozinho."}
-  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, fora de qualquer livro.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: witnessed}}]}
+  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, sem número e sem nome.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: witnessed}}]}
