@@ -40,9 +40,22 @@ nodes:
         alts: ["O que contam os viajantes?", "Ouviu algo de fora do Fundo?"]
         when: {any: [{knows: {who: fn_ruhl, fact: f7_nalia_moinho}}, {knows: {who: fn_ambulante, fact: f7_nalia_moinho}}]}
         goto: moinho_de_fora
+      # D-229: uma rodada a cada três noites
+      - text: "Uma rodada para o turno. Oito fichas."
+        alts: ["Serve o turno, eu pago. Oito.", "Oito fichas de cerveja, para quem saiu do turno."]
+        when: {all: [{selling: bar_ruhl}, {time: {hourFrom: 19, hourTo: 23}}, {has: {money: 8}}, {not: {varDay: {name: rodada_bar}}}]}
+        effects:
+          - {take: {money: 8}}
+          - {setVarDay: {name: rodada_bar, plusDays: 2}}
+          - {opinion: {npc: npc, add: 1}}
+          - {opinion: {npc: fn_colega, add: 2}}
+          - {group: {id: turno, add: 1}}
+        goto: rodada
       - {text: "Só olhando."}
   cerveja:
     text: "Uma ficha. Senta onde quiser, só não na cadeira do fundo. Aquela é do Gerst, mesmo quando ele não vem."
+  rodada:
+    text: "Oito. Vão brindar ao seu nome e errar o nome. Acontece com todo mundo que paga."
   rifa:
     text: "Uma ficha o bilhete. O pote é do turno, e sai quando o saco encher."
     choices:

@@ -15,6 +15,10 @@ nodes:
       - text: "Soube que o sal sem selo anda por aí."
         when: {all: [{not: {flag: denunciou_tisa}}, {arc: {id: b3_sal, stage: sem_sal}}]}
         goto: denuncia
+      # D-229: dinheiro adiantado traz o sal em dois dias, se a coisa ainda não tiver se resolvido (arco b3_sal)
+      - text: "E se o sal vier pago adiantado?"
+        when: {all: [{arc: {id: b3_sal, stage: [pote_baixo, queimado, queimado_outro, sem_sal]}}, {not: {flag: adiantou_sal}}, {not: {flag: jogador_trouxe_sal}}]}
+        goto: adiantar
       - text: "A estrada anda cara?"
         alts: ["E a estrada, pesa no preço?", "Está custando caro trazer?"]
         goto: estrada
@@ -24,6 +28,22 @@ nodes:
       - {text: "Só olhando."}
   sem_sal:
     text: "Pedi. Os Saran pedem sempre, o sal é que não vem sempre. A estrada tem humor próprio e eu não pago por ele."
+  adiantar:
+    text: "Aí muda. Tem sal nosso parado a dois dias daqui, esperando alguém correr o risco no lugar da família. Sessenta, e o risco é seu."
+    choices:
+      - text: "Sessenta. Manda buscar."
+        when: {has: {money: 60}}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects:
+          - {take: {money: 60}}
+          - {setFlag: adiantou_sal}
+          - {opinion: {npc: npc, add: 5}}
+          - {schedule: {hours: 48, effects: [{setFlag: sal_adiantado_chegou}]}}
+        goto: adiantado
+      - {text: "É muito para mim."}
+  adiantado:
+    text: "Recebido e anotado. Se o sal chegar tarde, chega do mesmo jeito, e o dinheiro não volta. Isso também está anotado."
   estrada:
     text: "A estrada cobra duas vezes e manda a nota para mim. Se a carga chega inteira, meu pai ainda diz que foi sorte."
   preco:

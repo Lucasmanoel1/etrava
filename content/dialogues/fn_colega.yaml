@@ -68,4 +68,17 @@ nodes:
   depois_mao:
     text: "Eu avisei que era a prensa. O rapaz tinha vinte anos e a mão direita. Sai da minha frente."
     choices:
+      # D-229: a coleta do turno, uma vez
+      - text: "Alguém está juntando para ele? Ponho dez."
+        when: {all: [{has: {money: 10}}, {not: {flag: coleta_do_rapaz}}]}
+        relevant: true
+        channels: [npc, dialogue]
+        effects:
+          - {take: {money: 10}}
+          - {setFlag: coleta_do_rapaz}
+          - {group: {id: turno, add: 3}}
+          - {opinion: {npc: npc, add: 6}}
+        goto: coleta
       - {text: "Sinto muito pelo rapaz."}
+  coleta:
+    text: "Eu. No boné dele. A mãe não queria aceitar, e agora aceita sem olhar para quem entrega."

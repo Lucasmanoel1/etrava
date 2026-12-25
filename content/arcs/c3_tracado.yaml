@@ -86,6 +86,7 @@
         choose:
           - {weight: 2, to: greve_perdida}
           - {weight: 1, to: greve_acordo}
+          - {when: {flag: caixa_da_greve}, weight: 4, to: greve_acordo}   # D-229: com a caixa cheia, o turno aguenta
 
     sem_greve:
       terminal: true

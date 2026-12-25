@@ -69,7 +69,23 @@ nodes:
       - text: "É sobre a menina do moinho. Repartir o peso entre três."
         when: {all: [{knows: {who: player, fact: custo_pode_ser_dividido}}, {arc: {id: a1_nalia, stage: impasse}}, {not: {flag: vol_taberneira}}]}
         goto: repartir
+      # D-229: dinheiro que vira conversa; uma rodada a cada três noites
+      - text: "Uma rodada para a casa. Doze."
+        alts: ["Serve todo mundo, eu pago. Doze.", "Enche as canecas da casa. Tenho doze aqui."]
+        when: {all: [{selling: taverna}, {time: {hourFrom: 19, hourTo: 23}}, {has: {money: 12}}, {not: {varDay: {name: rodada_taverna}}}, {reputation: {faction: pedra_mansa, min: -25}}]}
+        effects:
+          - {take: {money: 12}}
+          - {setVarDay: {name: rodada_taverna, plusDays: 2}}
+          - {opinion: {npc: npc, add: 1}}
+          - {opinion: {npc: lauro, add: 2}}
+          - {opinion: {npc: ciro, add: 3}}
+        goto: rodada
       - {text: "Nada, obrigado."}
+  rodada:
+    text: "Doze. Bebam devagar, que amanhã cada um paga a sua. E você, senta. Quem paga ouve primeiro."
+    choices:
+      - {text: "Então conta.", goto: novidades}
+      - {text: "Hoje eu só bebo."}
   fechado:
     text: "Para você a cozinha fechou. Anda falando muito de você por aqui."
   novidades:
@@ -95,10 +111,26 @@ nodes:
         when: {reputation: {faction: pedra_mansa, min: -25}}
         effects: [{give: {item: sopa}}]
         goto: tigela
+      - text: "E se a cerveja também fosse de graça? Vinte por um barril."
+        when: {all: [{has: {money: 20}}, {not: {flag: pagou_barril_da_festa}}, {reputation: {faction: pedra_mansa, min: -25}}]}
+        relevant: true
+        channels: [npc, dialogue]
+        effects:
+          - {take: {money: 20}}
+          - {setFlag: pagou_barril_da_festa}
+          - {opinion: {npc: npc, add: 5}}
+          - {opinion: {npc: lauro, add: 4}}
+          - {opinion: {npc: ciro, add: 5}}
+          - {opinion: {npc: bento, add: 5}}
+          - {opinion: {npc: ferreiro, add: 3}}
+          - {opinion: {npc: aldea, add: 3}}
+        goto: barril
       - {text: "O que andam dizendo?", alts: ["O que se ouviu no balcão?", "Alguma conversa nova?"], goto: novidades}
       - {text: "Boa festa, Marta."}
   tigela:
     text: "Essa é de graça. A segunda tem gosto de cobrança."
+  barril:
+    text: "Vinte. Vou dizer que foi você, e vou dizer agora, enquanto ainda tem gente em pé para ouvir."
   repartir:
     text: "Eu já durmo quatro horas. Tira de onde?"
     choices:

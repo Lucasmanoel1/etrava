@@ -15,7 +15,23 @@ nodes:
       - text: "Essa moeda não é daqui."
         when: {flag: j4_moeda_aparece}
         goto: moeda
+      # D-229: uma rodada a cada três noites
+      - text: "Sopa para o salão inteiro. Dezesseis paga?"
+        alts: ["Serve todo mundo por minha conta. Dezesseis.", "Dezesseis, e ninguém sai com fome."]
+        when: {all: [{selling: cadinho}, {time: {hourFrom: 19, hourTo: 23}}, {has: {money: 16}}, {not: {varDay: {name: rodada_cadinho}}}]}
+        effects:
+          - {take: {money: 16}}
+          - {setVarDay: {name: rodada_cadinho, plusDays: 2}}
+          - {opinion: {npc: npc, add: 2}}
+          - {opinion: {npc: quirino, add: 2}}
+          - {opinion: {npc: teodoro, add: 2}}
+        goto: rodada
       - {text: "Nada, obrigado."}
+  rodada:
+    text: "Paga e sobra uma concha, que é a sua. Hoje ninguém deve nada a ninguém aqui dentro. Aproveita, que isso não dura até a porta."
+    choices:
+      - {text: "E o que andam dizendo?", goto: novidades}
+      - {text: "Bom proveito a todos."}
   novidades:
     gossip: nada
     text: "Pelas mesas, dizem:"

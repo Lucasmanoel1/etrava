@@ -102,6 +102,10 @@ nodes:
             - {here: fornal_assembleia}
             - {not: {flag: assembleia_greve_ouvida}}
         goto: ouvir_greve
+      # D-229: a caixa da greve; de pé e com caixa, o acordo fica mais provável (arco c3_tracado)
+      - text: "Tem caixa para quem perde o dia?"
+        when: {not: {flag: caixa_da_greve}}
+        goto: caixa
       - {text: "Vou pensar."}
   sustentar:
     text: "Seu nome vai na lista. Seis da manhã, no portão do Meio, e leve casaco."
@@ -116,9 +120,29 @@ nodes:
       - {group: {id: turno, add: -2}}
       - {opinion: {npc: npc, add: -6}}
 
+  caixa:
+    text: "Uma lata, com nove fichas e um botão. Greve não acaba na guarda, acaba na panela. Com vinte e cinco a mais, a panela dura."
+    choices:
+      - text: "Vinte e cinco. Conta de novo."
+        when: {has: {money: 25}}
+        relevant: true
+        channels: [npc, dialogue, ambiente]
+        effects:
+          - {take: {money: 25}}
+          - {setFlag: caixa_da_greve}
+          - {group: {id: sindicato, add: 4}}
+          - {opinion: {npc: npc, add: 6}}
+        goto: caixa_cheia
+      - {text: "Não tenho isso para dar."}
+  caixa_cheia:
+    text: "Trinta e quatro. Contei duas vezes. O botão eu deixo, que veio de alguém."
   piquete:
     text: "Aqui o turno é pouco e o frio é muito. A guarda passa de hora em hora, só olhando."
     choices:
+      # D-229: a caixa da greve; de pé e com caixa, o acordo fica mais provável (arco c3_tracado)
+      - text: "Tem caixa para quem perde o dia?"
+        when: {not: {flag: caixa_da_greve}}
+        goto: caixa
       - {text: "Aguento."}
 
   depois_perdida:

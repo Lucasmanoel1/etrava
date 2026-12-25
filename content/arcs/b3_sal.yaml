@@ -6,7 +6,7 @@
 #
 # Limites: nada sobrenatural (Belmiro, no máximo, "faz coisa que deixa com sono", e isso é dele). Nenhum
 # estágio exige luta (ET-15). O jogador só ajuda levando sal (flag jogador_trouxe_sal, posta pelo diálogo de
-# Belmiro quando ele tem sal_medicinal) ou apresentando/denunciando Tisa (flags dos diálogos de Tisa/Rede).
+# Belmiro quando ele tem sal_medicinal), adiantando sessenta a Rede (sal_adiantado_chegou, 48 h depois; D-229) ou apresentando/denunciando Tisa (flags dos diálogos de Tisa/Rede).
 #
 # Desfechos:
 #   caravana_chega  leve     o sal de remédio chega com a caravana a tempo (peso 2; +1 rota protegida; +3 jogador de guarda), ou o jogador trouxe sal
@@ -36,7 +36,7 @@ stages:
       - {learn: {who: ilda, fact: pote_baixo, version: ilda, certainty: claim}}
       - {learn: {who: rede, fact: pote_baixo, version: rede, certainty: claim}}
     transitions:
-      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+      - {when: {any: [{flag: jogador_trouxe_sal}, {flag: sal_adiantado_chegou}]}, to: caravana_chega}
     timeout:
       after: {days: 5, jitterHours: 24}
       choose:
@@ -55,7 +55,7 @@ stages:
       - {learn: {who: juna, fact: dalva_queimou_braco, certainty: witnessed}}
       - {learn: {who: ilda, fact: dalva_queimou_braco, certainty: rumor}}
     transitions:
-      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+      - {when: {any: [{flag: jogador_trouxe_sal}, {flag: sal_adiantado_chegou}]}, to: caravana_chega}
     timeout: {after: {days: 3, jitterHours: 12}, to: sem_sal}
 
   queimado_outro:
@@ -66,7 +66,7 @@ stages:
       - {learn: {who: juna, fact: dalva_queimou_braco, version: outro, certainty: witnessed}}
       - {learn: {who: ilda, fact: dalva_queimou_braco, version: outro, certainty: rumor}}
     transitions:
-      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+      - {when: {any: [{flag: jogador_trouxe_sal}, {flag: sal_adiantado_chegou}]}, to: caravana_chega}
     timeout: {after: {days: 3, jitterHours: 12}, to: sem_sal}
 
   sem_sal:
@@ -81,7 +81,7 @@ stages:
       - {learn: {who: belmiro, fact: entreposto_sem_sal, certainty: claim}}
     transitions:
       # o sal que o jogador trouxe resolve na hora
-      - {when: {flag: jogador_trouxe_sal}, to: caravana_chega}
+      - {when: {any: [{flag: jogador_trouxe_sal}, {flag: sal_adiantado_chegou}]}, to: caravana_chega}
     timeout:
       after: {days: 6, jitterHours: 24}
       choose:
