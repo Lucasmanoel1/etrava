@@ -2,6 +2,7 @@ package etrava.sim.content;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import etrava.sim.rules.Condition;
+import etrava.sim.rules.Effect;
 import etrava.sim.rules.Rules;
 import java.util.List;
 
@@ -18,9 +19,10 @@ import java.util.List;
  * @param chance   chance a cada sorteio
  * @param cooldown horas de jogo até poder acontecer de novo
  * @param once     acontece no máximo uma vez por partida
+ * @param onWin    efeitos quando o último deles é abatido, foge ou se rende (não vale se foi o jogador quem se rendeu; D-230)
  */
 public record EncounterDef(String id, String area, List<String> at, List<Group> enemies, JsonNode when,
-        double chance, double cooldown, boolean once) {
+        double chance, double cooldown, boolean once, JsonNode onWin) {
 
     /** Um tipo de inimigo e quantos. */
     public record Group(String enemy, int qty) {
@@ -29,5 +31,6 @@ public record EncounterDef(String id, String area, List<String> at, List<Group> 
 
     public List<String> spots() { return at != null ? at : List.of(); }
     public List<Group> groups() { return enemies != null ? enemies : List.of(); }
+    public List<Effect> winEffects() { return Rules.effects(onWin); }
     public Condition condition() { return Rules.condition(when); }
 }

@@ -4,6 +4,7 @@
 id: moleiro
 start:
   - {when: {flag: moleiro_fechou}, goto: seco}
+  - {when: {arc: {id: a1_nalia, stage: [estabilizada, pai_corta_arvore]}}, goto: roda}
   - {goto: inicio}
 nodes:
   seco:
@@ -23,6 +24,12 @@ nodes:
         when: {all: [{knows: {who: player, fact: custo_pode_ser_dividido}}, {arc: {id: a1_nalia, stage: impasse}}, {not: {flag: vol_moleiro}}]}
         goto: repartir
       - {text: "Volto amanhã, então."}
+
+  roda:
+    text: "Se é farinha, leva hoje. A mó roda, e eu durmo com o barulho dela."
+    choices:
+      - {text: "E a menina, como vai?", alts: ["Como está a sua filha?", "E a Nália?"], goto: menina}
+      - {text: "Então bom trabalho."}
 
   mo:
     text: "Pedra também cansa."

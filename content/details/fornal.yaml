@@ -69,7 +69,7 @@
     - {when: {arc: {id: c1_prensa, stage: [conserto_direito]}}, text: "A engrenagem velha da prensa, jogada fora por quem entende. Falta um dente e sobra rebarba."}
     - text: "Engrenagem quase nova, com um dente partido na raiz. O ferro por dentro é cinza e cheio de bolha."
       effects: [{learn: {who: player, fact: peca_com_rebarba, certainty: witnessed}}]
-  deep: {min: 24, text: "O carimbo do lote foi limado, mas mal. Ainda se lê a letra do almoxarifado da Companhia.", effects: [{learn: {who: player, fact: peca_barata, certainty: witnessed}}]}
+  deep: {min: 24, text: "O carimbo do lote foi limado, mas mal. Ainda se lê a letra do almoxarifado da Companhia.", effects: [{learn: {who: player, fact: peca_barata, certainty: claim}}]}
 - id: pesca_canal
   area: fornal_fundo
   at: [40.8, 44.6]
@@ -260,7 +260,7 @@
   name: Caixas de peças
   see:
     - {text: "Duas pilhas de peças iguais. Uma tem etiqueta \"uso\", e a outra, \"uso interno\". A segunda é a boa."}
-  deep: {min: 22, text: "A pilha ruim é a que sai para a caldeiraria. Está na folha de saída, com assinatura e tudo.", effects: [{learn: {who: player, fact: peca_barata, certainty: read}}]}
+  deep: {min: 22, text: "A pilha ruim é a que sai para a caldeiraria. Está na folha de saída, com assinatura e tudo.", effects: [{learn: {who: player, fact: peca_barata, certainty: claim}}]}
 - id: varal_lavanderia
   area: fornal_lavanderia
   at: [10.5, 6.5]

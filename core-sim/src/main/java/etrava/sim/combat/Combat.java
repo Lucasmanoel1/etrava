@@ -585,10 +585,20 @@ public final class Combat {
                 chronicle("combate.fugiu", d.id(), d.displayName() + " fugiu");
                 events.add(new SimEvent.EnemyChanged(e.id, "fugiu", d.line("foge")));
             }
+            venceu(e, events);
         }
     }
 
+    /** O último do encontro acaba de parar de lutar por causa de um golpe: valem os efeitos de {@code onWin}. */
+    private void venceu(EnemyState ultimo, List<SimEvent> events) {
+        EncounterDef enc = ultimo.encounter == null ? null : content.encounters().get(ultimo.encounter);
+        if (enc == null || enc.onWin() == null) return;
+        for (EnemyState e : world.enemies) if (enc.id().equals(e.encounter) && e.hostile()) return;
+        story.applyAll(enc.winEffects(), null, "olhos", events);
+    }
+
     void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
+        boolean lutava = e.hostile();
         world.enemies.remove(e);
         if (e.id.equals(world.attackTarget)) world.attackTarget = null;
         world.vars.merge(KILLS_VAR + d.id(), 1.0, Double::sum);
@@ -596,6 +606,7 @@ public final class Combat {
         chronicle("combate.abateu", d.id(), d.displayName() + " (" + how + ")");
         events.add(new SimEvent.EnemyChanged(e.id, how, null));
         loot(e, d, events);
+        if (lutava) venceu(e, events);
     }
 
     private void loot(EnemyState e, EnemyDef d, List<SimEvent> events) {

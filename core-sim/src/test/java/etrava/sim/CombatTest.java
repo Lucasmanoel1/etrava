@@ -85,6 +85,31 @@ class CombatTest {
         fail("nenhum ponto livre perto do inimigo");
     }
 
+    /** D-230: segurar o portão conta; render-se a eles, não. */
+    @Test
+    void segurarOPortaoDeBrasaVelhaConta() {
+        for (boolean rendeSe : new boolean[] {false, true}) {
+            Simulation sim = Simulation.newGame(content, 4, "brasa_velha");
+            encounter(sim, "desertores_portao");
+            besides(sim, first(sim), 1.2);
+            if (rendeSe) {
+                step(sim, new Command.Surrender());
+            } else {
+                sim.stateWorld().skills.put("luta", 100.0);
+                for (int i = 0; i < 60 * 60 && !sim.stateWorld().flag("portao_segurou"); i++) {
+                    sim.stateWorld().health = 100;
+                    sim.stateWorld().stamina = 100;
+                    for (EnemyState e : sim.view().enemies()) if (e.hostile()) {
+                        if (i % 20 == 0) step(sim, new Command.Attack(e.id, true));
+                        break;
+                    }
+                    sim.step();
+                }
+            }
+            assertEquals(!rendeSe, sim.stateWorld().flag("portao_segurou"));
+        }
+    }
+
     // ---------------------------------------------------------------- conteúdo
 
     @Test

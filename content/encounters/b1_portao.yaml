@@ -10,3 +10,11 @@
   chance: 1
   cooldown: 0
   once: true
+  # D-230: quem os segurou tira a tomada da mesa (arco b1_rota) e muda o que Vicente conta
+  onWin:
+    - {setFlag: portao_segurou}
+    - {learn: {who: player, fact: portao_segurou, certainty: witnessed}}
+    - {learn: {who: vicente, fact: portao_segurou, certainty: witnessed}}
+    - {learn: {who: garran, fact: portao_segurou, certainty: witnessed}}
+    - {learn: {who: juna, fact: portao_segurou, certainty: claim}}
+    - {learn: {who: ilda, fact: portao_segurou, certainty: rumor}}

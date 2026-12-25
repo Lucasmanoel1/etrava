@@ -173,4 +173,4 @@
   name: O cofre da Rota
   see:
     - {text: "Ferro grosso, três fechaduras. O chão em volta está gasto de um lado só: quem abre, abre sozinho."}
-  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, sem número e sem nome.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: witnessed}}]}
+  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, sem número e sem nome.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: claim}}]}

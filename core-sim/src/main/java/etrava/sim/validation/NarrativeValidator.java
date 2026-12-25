@@ -950,6 +950,7 @@ final class NarrativeValidator {
             if (!enc.once() && enc.cooldown() <= 0)
                 errors.add("encounters.yaml: " + where + ": sem 'cooldown' e sem 'once': aconteceria a toda hora");
             condition("encounters.yaml", where, enc.condition());
+            effects("encounters.yaml", where, enc.winEffects(), "encontro:" + enc.id());
         }
         for (ContentDb.AreaEntry e : db.areaEntries().values()) {
             String where = "área '" + e.id() + "'";
