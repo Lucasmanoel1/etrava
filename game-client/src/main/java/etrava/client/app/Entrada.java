@@ -177,7 +177,8 @@ public final class Entrada extends InputAdapter {
         for (var d : ctx.content.details(v.areaId())) {
             double[] p = d.ponto(ctx.sim.area());
             float dx = px[0] - IsoProjection.sx(p[0], p[1]), dy = px[1] - IsoProjection.sy(p[0], p[1], 0);
-            if (Math.abs(dx) > 40 || dy < -20 || dy > 56) continue;
+            boolean emCima = d.wide() != null && Math.hypot(p[0] - worldPoint[0], p[1] - worldPoint[1]) <= d.wide();
+            if (!emCima && (Math.abs(dx) > 40 || dy < -20 || dy > 56)) continue;
             double longe = Math.abs(dx) + Math.abs(dy - 14);
             if (longe < perto) {
                 perto = longe;

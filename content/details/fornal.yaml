@@ -210,6 +210,8 @@
 - id: cama_quarto
   area: fornal_quarto
   at: [1.5, 2.0]
+  reach: 2.0
+  wide: 1.2
   name: A sua cama
   see:
     - when: {time: {hourFrom: 19, hourTo: 5}}

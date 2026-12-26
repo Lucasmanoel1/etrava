@@ -300,11 +300,13 @@
     - {text: "Limas por ordem de tamanho e uma peça pequena, enrolada em pano, que não é encomenda de ninguém. Avel diz que é para passar o tempo. São nove dentes, muito finos."}
 - id: cama_aprendiz
   area: oficina
-  at: [3.0, 7.7]
+  at: [2.4, 8.2]
+  reach: 2.0
+  wide: 1.2
   name: A sua cama
   see:
     - when: {time: {hourFrom: 19, hourTo: 5}}
-      text: "O colchão é de palha nova. Avel trocou no outono e não disse nada."
+      text: "O colchão é de palha nova. Avel trocou antes da colheita e não disse nada."
       choices:
         - {text: "(dormir até de manhã)", effects: [{sleep: true}]}
         - {text: "(ainda não)"}

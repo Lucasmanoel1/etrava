@@ -227,15 +227,13 @@ public final class TelaMapa {
         }
 
         if (reg != null) {
-            Label nome = new Label(reg.name() != null ? reg.name() : reg.id(), tema.tituloPapel);
-            nome.pack();
-            nome.setPosition(10, Math.round(h - nome.getHeight() - 6));
-            nome.setTouchable(Touchable.disabled);
-            Image faixa = new Image(tema.peca("ui.pergaminho")); // D-231: sobre as árvores o nome sumia
-            faixa.setBounds(4, nome.getY() - 3, nome.getWidth() + 12, nome.getHeight() + 6);
+            Table faixa = c.ui.fundo("ui.pergaminho_escuro"); // D-231: solto sobre as árvores, o nome sumia
+            faixa.pad(2, 8, 3, 8);
             faixa.setTouchable(Touchable.disabled);
+            faixa.add(new Label(reg.name() != null ? reg.name() : reg.id(), tema.tinta));
+            faixa.pack();
+            faixa.setPosition(6, Math.round(h - faixa.getHeight() - 6));
             mapa.addActor(faixa);
-            mapa.addActor(nome);
         }
 
         List<Marca> marcas = new ArrayList<>();

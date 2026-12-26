@@ -1,0 +1,13 @@
+# D-231: o que dois estreantes não acharam. gradlew :game-client:captures -Proteiro=estreantes
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120, tela: jogo}
+
+cenas:
+  - {nome: abertura, cmds: ["abertura"]}
+  - {nome: cama_aprendiz, area: oficina, cmds: ["hora 22", "examinar cama_aprendiz"]}
+  - {nome: nomes_oficina, area: oficina, cmds: ["hora 22", "nomes"]}
+  - {nome: regiao, area: vila, cmds: ["nomes nao", "hora 10", "mapa regiao"]}
+  - {nome: comarca, area: vila, cmds: ["hora 10", "mapa comarca"]}
+  - {nome: mochila, area: vila, cmds: ["hora 10", "dar sucata 1", "dar rebite 1", "dar faca_simples 1", "dar tabela_turnos 1", "dar cunha 1", "dar cerveja 1", "mochila"]}
+  - {nome: cama_quarto, area: fornal_quarto, cmds: ["hora 22", "examinar cama_quarto"]}
+  - {nome: mapa_fornal, tamanhos: [[1280, 720], [1920, 1080]], area: fornal_fundo, cmds: ["hora 10", "tp 30 31", "mapa"]}
+  - {nome: atrasado, tela: conversa, area: fornal_caldeiraria, cmds: ["hora 8", "conversa fn_supervisor"]}

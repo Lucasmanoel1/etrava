@@ -131,6 +131,9 @@ any:                             # dos dois atos; as do momento têm metade da c
 - `now: true` (com `when`): a reação a algo que o jogador fez ou examinou (D-228). Passa na frente de todas, uma vez só,
   a partir da segunda conversa com a pessoa. Se várias valem, sai uma por conversa, na ordem do arquivo.
 - `weather`: `sol`, `nublado`, `chuva` na Ferrugem; `fumaca`, `nublado`, `chuva_fina` em Caldris.
+- Pergunta de um nó de início que leva a uma resposta simples (sem escolhas, desvio nem efeito na escolha) some por 12 dias
+  depois de respondida (D-231). Não precisa de marca. Se a resposta precisa voltar sempre, ponha `keep: true` nela.
+- `first: true` numa escolha: ela só responde à fala do próprio nó, e some quando a conversa abre com outra fala.
 - `keep: true` num nó de início do diálogo: ele repete sempre o próprio texto (informação de que o jogador precisa).
 - `reply` (obrigatório): o que o jogador responde a **esta** fala; entra no lugar da despedida do nó. `back`
   (opcional): a réplica do NPC; com ela a conversa continua nas perguntas, sem ela a conversa acaba na resposta.
@@ -459,6 +462,7 @@ Outros campos: `name` e `place` (o lugar nomeado: entrar a primeira vez anota no
 | dar / tirar | `{give: {item: pao, qty: 2}}` · `{give: {money: 5}}` · `{take: {item: pao}}` |
 | preço | `{priceMod: {tag: sal, factor: 1.5}}` (multiplica o atual) |
 | treinar | `{train: {skill: vigor, amount: 2}}` |
+| dormir | `{sleep: true}`: dorme até de manhã quando a conversa ou o exame fechar (D-231) |
 | trabalho / comércio | `{startJob: oficina}` · `{startTrade: taverna}` (começam quando a conversa acabar) |
 | combate | `{encounter: saqueadores_estrada}` (inimigos aparecem, se o jogador estiver na área do encontro) |
 
@@ -497,3 +501,10 @@ Coisas que o jogador examina com um clique (Alt mostra o nome das que estão por
 - Quem não tem Observação bastante lê uma pista de que há mais. Olhar pela primeira vez treina Observação.
 - Um `see` com `choices` ou `goto` não mostra a segunda camada. Marcas: `visto.<id>`, `visto.<id>.<n>`, `visto.<id>.fundo`.
 - Sem `see`, é só enfeite. Texto curto (duas ou três frases), concreto, sem explicar o mistério e sem apontar missão.
+
+## Outros campos (D-230, D-231)
+- Encontro, `onWin`: efeitos quando o último inimigo cai, foge ou se rende.
+- NPC, `quiet: [fato]`: fatos que a pessoa conhece e nunca conta como novidade.
+- Efeito `scene` no meio de uma conversa: a cena abre quando a conversa fechar, se o jogador ainda estiver na área.
+- Detalhe, `wide: 1.2`: coisa grande; o clique vale até essa distância do ponto, em metros.
+- Item, `icon: icone.<outro>`: empresta o ícone de outro item. A marca `bebida` em `tags` troca "comer" por "beber".

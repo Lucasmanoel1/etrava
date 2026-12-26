@@ -1703,3 +1703,25 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** 46 reações de 37 pessoas a detalhes examinados ou mexidos (a carta da praça, o cavalo devolvido, o altar roubado, a gaveta de Trenk). Moram nas aberturas, com `now: true`: passam na frente das outras, uma vez só, e nunca na primeira conversa. Uma por conversa, para ninguém despejar três assuntos.
 - **Limite:** são só fala. A consequência em opinião ou grupo já vem do próprio detalhe. Nenhuma confirma mistério: quem sabe, desconversa.
 - **Descartado:** reação na hora, em balão (pareceria que a vila inteira vigia o jogador).
+
+## D-229 — Dinheiro com destino
+- **Data:** 2026-12-25. O trabalhador terminava o dia 60 com ~985 cobres e nada em que gastar.
+- **Decisão:** cinco gastos ligados a gente, não a loja: rodada para a casa (Marta 12, Ilda 16, Ruhl 8), barril da festa (20), sal adiantado a Rede (60, volta em 48 h ou muda o desfecho do sal), caixa da greve (25, pesa no acordo) e coleta do rapaz ferido (10).
+- **Descartado:** baixar os salários (pune quem está começando) e itens caros de vitrine.
+- **Limite:** o robô não conversa, então os testes não medem quanto um jogador gasta de fato.
+
+## D-230 — Correções da revisão de código e da leitura dos textos
+- **Data:** 2026-12-25. Um agente revisou o código recente e outro leu 666 textos.
+- **Decisão:** sete defeitos corrigidos (porta vence bicho e detalhe no clique; Esc na Mentira paga quem ganhou; Lábia da mesa só na primeira partida do dia; Esc no imprevisto vale a última escolha), 43 textos mudados e 28 condições acertadas. `onWin` nos encontros: segurar o portão de Brasa-Velha agora conta para a história.
+
+## D-231 — O que dois estreantes não conseguiram fazer
+- **Data:** 2026-12-25. Dois agentes jogaram os primeiros dias, um por origem, e deram 24 achados.
+- **Dormir:** não havia como, a não ser apertar T de hora em hora. A cama do jogador, nas duas origens, oferece "(dormir até de manhã)" das 19 às 5 h; no Cadinho, Ilda aluga cama por 3. Efeito novo `sleep`.
+- **Pergunta respondida some por 12 dias** quando a resposta não tem consequência, com qualquer redação. Trocar só a pergunta enganava: parecia nova e a resposta era a mesma. Descartado: escrever várias respostas para cada pergunta (são centenas, e o fato é um só).
+- **Assembleia:** a cena pedida no meio da conversa espera a conversa fechar; antes acontecia sem o jogador.
+- **Prensa:** a escolha marca o dia. A denúncia sai na quarta à noite, o conserto na manhã seguinte e o silêncio leva de 2 a 3 dias, com tempo de voltar atrás. Trenk também anota a queixa.
+- **Turno:** falta e multa aparecem na tela, e a multa sai da próxima paga. Hask só cobra falta de quem faltou.
+- **Calendário:** o ano das Terras de Ferrugem começa em Colheita; "Gelo" com maçã no pé não combinava.
+- **Mapa:** região sem mapa desenhado (Fornal) mostra a lista dos lugares visitados, em vez do vale de Pedra-Mansa.
+- **Outros:** Avel não conta como novidade o que nega (`quiet`); Celi continua dando serviço depois do cachorro; o caderno abre onde há algo escrito e para o relógio; 22 itens sem ícone usam um parecido até terem o seu.
+- **Referência:** as cinco crônicas do trabalhador foram regravadas. Só o hash mudou, por causa do silêncio de Avel e do contador de serviços no Posto; sem os dois, a antiga confere.

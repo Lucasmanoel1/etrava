@@ -16,11 +16,12 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  * @param at   um ponto do mapa ou [x, y] em metros
  * @param prop objeto posto ali (content/props), ou null se o mapa já o tem
  * @param reach de quão perto se examina, em metros
+ * @param wide coisa grande (cama): o clique vale até esta distância do ponto, em metros no chão (D-231)
  * @param see  o que se vê: vale o primeiro cujo {@code when} passa. Cada um: when, text, effects (só na primeira vez), choices, goto
  * @param deep a segunda camada: min (Observação), when, text, effects (só na primeira vez), choices, goto
  * @param nodes outros nós, no formato dos diálogos
  */
-public record DetailDef(String id, String area, JsonNode at, String name, String prop, Double reach,
+public record DetailDef(String id, String area, JsonNode at, String name, String prop, Double reach, Double wide,
         JsonNode see, JsonNode deep, JsonNode nodes) {
 
     /** Marca "já examinou" e prefixo do id do diálogo. */
