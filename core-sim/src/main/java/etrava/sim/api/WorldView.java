@@ -78,6 +78,10 @@ public interface WorldView {
     List<etrava.sim.world.EnemyState> enemies();
     /** Inimigo que o jogador está atacando, ou null. */
     String attackTarget();
+    /** Objetos de briga caídos no chão da área (D-250). */
+    List<Improviso> improvisos();
+    /** Um objeto de briga no chão: id próprio, item (categoria {@code improviso}) e lugar. */
+    record Improviso(String id, String item, double x, double y) {}
     /** O personagem morreu (RF-341). */
     boolean dead();
     /** Práticas que o jogador sabe (S1). */

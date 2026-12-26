@@ -149,6 +149,8 @@ final class AcoesDoJogador {
             case Command.Dodge d -> combat.dodge(d.dx(), d.dy(), events);
             case Command.Resolve r -> combat.resolve(r.enemyId(), r.action(), events);
             case Command.Surrender x -> combat.surrender(events);
+            case Command.DrawWeapon x -> combat.sacar(events);
+            case Command.Grab g -> combat.agarrar(g.improvisoId(), events);
             case Command.Strike st -> {
                 ActorState npc = world.npcs.get(st.npcId());
                 if (npc == null || npc.hidden || !npc.present() || !motor.area().id().equals(npc.areaId)) return false;

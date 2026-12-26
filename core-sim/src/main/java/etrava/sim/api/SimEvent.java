@@ -141,11 +141,17 @@ public sealed interface SimEvent {
     record EnemiesAppeared(String encounterId, int count) implements SimEvent {}
 
     /**
-     * Um inimigo mudou de situação: fugiu, rendeu, morreu, poupado, saqueado, executado, desistiu, foi_embora.
+     * Um inimigo mudou de situação: fugiu, rendeu, morreu, poupado, saqueado, executado, desistiu, foi_embora, caiu, levantou.
      *
      * @param line fala dele nesse momento, ou null
      */
     record EnemyChanged(String enemyId, String what, String line) implements SimEvent {}
+
+    /** D-250: começou uma briga (e não uma luta de vida ou morte). */
+    record BrawlStarted(String encounterId) implements SimEvent {}
+
+    /** D-250: o que o jogador tem na mão mudou no meio da briga: {@code arma} | {@code punho} | {@code agarrou} | {@code quebrou}. */
+    record HandChanged(String what, String itemId) implements SimEvent {}
 
     /** O jogador pegou o que um inimigo levava. */
     record Looted(String enemyId, java.util.List<String> items, int money) implements SimEvent {}

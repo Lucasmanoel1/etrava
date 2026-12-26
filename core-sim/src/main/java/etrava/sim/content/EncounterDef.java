@@ -20,9 +20,16 @@ import java.util.List;
  * @param cooldown horas de jogo até poder acontecer de novo
  * @param once     acontece no máximo uma vez por partida
  * @param onWin    efeitos quando o último deles é abatido, foge ou se rende (não vale se foi o jogador quem se rendeu; D-230)
+ * @param brawl    é briga e não guerra (D-250): o jogador luta de mão limpa até sacar a arma, e perder custa pouco
+ * @param onLose   efeitos quando o jogador cai ou pede para parar
+ * @param grab     o que dá para agarrar no chão enquanto a briga dura
  */
 public record EncounterDef(String id, String area, List<String> at, List<Group> enemies, JsonNode when,
-        double chance, double cooldown, boolean once, JsonNode onWin) {
+        double chance, double cooldown, boolean once, JsonNode onWin,
+        boolean brawl, JsonNode onLose, List<Grab> grab) {
+
+    /** Um objeto de briga (item de categoria {@code improviso}) num ponto do mapa. */
+    public record Grab(String item, String at) {}
 
     /** Um tipo de inimigo e quantos. */
     public record Group(String enemy, int qty) {
@@ -32,5 +39,7 @@ public record EncounterDef(String id, String area, List<String> at, List<Group> 
     public List<String> spots() { return at != null ? at : List.of(); }
     public List<Group> groups() { return enemies != null ? enemies : List.of(); }
     public List<Effect> winEffects() { return Rules.effects(onWin); }
+    public List<Effect> loseEffects() { return Rules.effects(onLose); }
+    public List<Grab> grabs() { return grab != null ? grab : List.of(); }
     public Condition condition() { return Rules.condition(when); }
 }

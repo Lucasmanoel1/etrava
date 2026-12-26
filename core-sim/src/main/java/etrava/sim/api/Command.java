@@ -100,6 +100,12 @@ public sealed interface Command {
     /** O jogador se rende aos saqueadores: levam o dinheiro e vão embora. */
     record Surrender() implements Command {}
 
+    /** Numa briga (D-250): saca a arma equipada, ou a guarda se já estiver na mão. */
+    record DrawWeapon() implements Command {}
+
+    /** Agarrar um objeto de briga do chão ({@link WorldView#improvisos()}), se estiver perto (D-250). */
+    record Grab(String improvisoId) implements Command {}
+
     /** Agredir um NPC (ato "agressao"): um empurrão, não uma luta. */
     record Strike(String npcId) implements Command {}
 

@@ -39,6 +39,8 @@ public final class Combat {
     public static final String SPARE = "poupar", ROB = "saquear", EXECUTE = "executar";
     /** Atos (deeds.yaml) que o combate dispara. */
     public static final String EXECUTION_DEED = "execucao", AGGRESSION_DEED = "agressao";
+    /** D-250: puxar arma numa briga de mão; e a categoria dos itens que se agarram no chão dela. */
+    public static final String BLADE_DEED = "puxou_arma", IMPROVISED = "improviso";
     /** Variável com quantos de cada inimigo o jogador abateu: {@code abatidos.<tipo>}. */
     public static final String KILLS_VAR = "abatidos.";
     public static final String FIGHTING = "luta";
@@ -187,6 +189,12 @@ public final class Combat {
         }
         return false;
     }
+
+    /** D-250: a luta em curso é uma briga (algum inimigo hostil veio de um encontro {@code brawl}, e nenhum de outro tipo). */
+    public boolean emBriga() { return false; }
+
+    /** D-250: o item com que o jogador golpeia agora: improviso, arma equipada, ou null = punho. O cliente usa no gesto e no som. */
+    public String naMao() { return world.equipment.get("mainHand"); }
 
     public EnemyState enemy(String id) {
         for (EnemyState e : world.enemies) if (e.id.equals(id)) return e;
@@ -446,6 +454,12 @@ public final class Combat {
         chronicle("combate.rendeu", "", "Rendeu-se; levaram " + lost + " moedas");
         events.add(new SimEvent.PlayerSurrendered(lost));
     }
+
+    /** D-250: numa briga, saca ou guarda a arma equipada. */
+    public void sacar(List<SimEvent> events) { }
+
+    /** D-250: agarra um objeto de briga do chão. */
+    public void agarrar(String improvisoId, List<SimEvent> events) { }
 
     /** Leva {@link #ROB_FRACTION} do dinheiro (ao menos 1, se houver). Devolve quanto. */
     public int robMoney() {

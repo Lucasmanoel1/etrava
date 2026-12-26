@@ -155,6 +155,13 @@ public final class World implements WorldView {
     public double health = 100, stamina = 100;
     /** Inimigos na área carregada, na ordem em que apareceram. */
     public final List<EnemyState> enemies = new ArrayList<>();
+    /** D-250: o que dá para agarrar no chão durante uma briga. */
+    public final List<Improviso> improvisos = new ArrayList<>();
+    /** D-250: numa briga, o jogador sacou a arma equipada. */
+    public boolean armaSacada;
+    /** D-250: objeto de briga na mão (id do item) e quantos golpes ele ainda aguenta. */
+    public String improvisoNaMao;
+    public int improvisoGolpes;
     public long nextEnemySeq;
     /** Encontro → tick em que aconteceu pela última vez. */
     public final Map<String, Long> encounterLast = new TreeMap<>();
@@ -328,6 +335,7 @@ public final class World implements WorldView {
     @Override public double health() { return health; }
     @Override public double stamina() { return stamina; }
     @Override public List<EnemyState> enemies() { return enemies; }
+    @Override public List<Improviso> improvisos() { return improvisos; }
     @Override public String attackTarget() { return attackTarget; }
     @Override public boolean dead() { return dead; }
     @Override public Set<String> knownLocations() { return lugares == null ? Set.of() : lugares.conhecidos(); }

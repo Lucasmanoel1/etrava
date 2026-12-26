@@ -13,7 +13,9 @@ import java.util.Deque;
 public final class EnemyState implements ActorView {
     /** O que o inimigo está fazendo. */
     public static final String IDLE = "parado", CHASE = "perseguindo", WINDUP = "golpeando", FLEE = "fugindo",
-            SURRENDERED = "rendido", RETURN = "voltando", LEAVING = "indo_embora";
+            SURRENDERED = "rendido", RETURN = "voltando", LEAVING = "indo_embora",
+            /** D-250: gente sem vida cai desacordada; não luta, não anda, e levanta depois ({@code fleeSince} = quando caiu). */
+            DOWN = "caido";
 
     public final String id;
     /** Tipo, em content/enemies.yaml. */
@@ -39,6 +41,8 @@ public final class EnemyState implements ActorView {
     public long fleeSince;
     /** Quem ele persegue: id de um aliado ou {@code jogador}; nulo = o jogador (R4-02, A5). */
     public String alvo;
+    /** D-250: o jogador já revistou este caído. */
+    public boolean revistado;
     public final Deque<Point> path = new ArrayDeque<>();
 
     public EnemyState(String id, String type, String sprite) {
@@ -47,9 +51,10 @@ public final class EnemyState implements ActorView {
         this.sprite = sprite;
     }
 
-    /** Ainda luta: não fugiu, não se rendeu, não está indo embora. */
+    /** Ainda luta: não fugiu, não se rendeu, não caiu, não está indo embora. */
     public boolean hostile() {
-        return !FLEE.equals(state) && !SURRENDERED.equals(state) && !LEAVING.equals(state);
+        return !FLEE.equals(state) && !SURRENDERED.equals(state) && !LEAVING.equals(state)
+                && !DOWN.equals(state);
     }
 
     @Override public String id() { return id; }
