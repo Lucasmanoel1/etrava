@@ -31,6 +31,11 @@ public final class Animacoes {
     /** Cada regra: as animações (uma ou várias, que se alternam), por NPC ou padrão. */
     private record Regra(List<String> padrao, Map<String, List<String>> porNpc) {}
 
+    /** D-250: o golpe de mão limpa; só as folhas de quem briga têm. */
+    public static final String SOCO = "golpe_soco";
+    /** Os golpes que uma folha pode ter, do preferido ao último: quem tem soco luta de punho. */
+    private static final List<String> GOLPES = List.of(SOCO, "golpe_corte", "bote", "golpe", "golpe_estocada", "golpe_pesado");
+
     private final Map<String, Regra> regras = new HashMap<>();
 
     /**
@@ -44,7 +49,7 @@ public final class Animacoes {
     private final Map<String, String> golpePorItem = new HashMap<>();
     private final Map<String, List<String>> variantes = new HashMap<>();
     private final Map<String, String> somPorItem = new HashMap<>(), somPorInimigo = new HashMap<>();
-    private String golpePadrao = "golpe_corte", golpePesado = "golpe_pesado";
+    private String golpePadrao = "golpe_corte", golpePesado = "golpe_pesado", golpePunho = SOCO;
     private double alternar = 7.0;
 
     public static Animacoes carregar(Path assetsDir) {
@@ -74,6 +79,7 @@ public final class Animacoes {
         JsonNode g = raiz.path("golpes");
         golpePadrao = g.path("padrao").asText(golpePadrao);
         golpePesado = g.path("pesado").asText(golpePesado);
+        golpePunho = g.path("punho").asText(golpePunho);
         g.path("som_por_item").fields().forEachRemaining(e -> somPorItem.put(e.getKey(), e.getValue().asText()));
         g.path("som_por_inimigo").fields().forEachRemaining(e -> somPorInimigo.put(e.getKey(), e.getValue().asText()));
         g.path("por_item").fields().forEachRemaining(e -> golpePorItem.put(e.getKey(), e.getValue().asText()));
@@ -138,10 +144,20 @@ public final class Animacoes {
         return "sfx.combate.impacto." + (tipo == null ? "corte" : somPorInimigo.getOrDefault(tipo, "punho"));
     }
 
-    /** O golpe do jogador pela arma na mão principal (null = punho) e pela força do golpe (V3). */
+    /** O golpe do jogador pelo que tem na mão (null = punho) e pela força do golpe (V3, D-250). */
     public String golpe(String arma, boolean pesado) {
         if (pesado) return golpePesado;
-        return arma == null ? golpePadrao : golpePorItem.getOrDefault(arma, golpePadrao);
+        return arma == null ? golpePunho : golpePorItem.getOrDefault(arma, golpePadrao);
+    }
+
+    /**
+     * O golpe que a folha toca: o pedido, se ela tiver; senão o primeiro que ela tem, ou null. Quem pediu golpe de arma
+     * só cai no soco se a folha não tiver nenhum outro (D-250).
+     */
+    public static String golpeDaFolha(String pedido, java.util.function.Predicate<String> tem) {
+        if (pedido != null && tem.test(pedido)) return pedido;
+        for (String g : GOLPES) if (tem.test(g) && (pedido == null || !SOCO.equals(g))) return g;
+        return tem.test(SOCO) ? SOCO : null;
     }
 
     /** O lugar que a animação exige, ou null se ela vale em qualquer lugar (parado, conversar). */

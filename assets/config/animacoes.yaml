@@ -22,17 +22,19 @@ lugares:
   dormir: {props: [cama, fn_cama_ferro, fn_beliche, bv_m_catre_ferro, bv_c_cama_tijolo, bv_c_caixao], alcance: 1.6}
 
 # Golpe do jogador pela arma na mão principal (V3): o item escolhe a animação; sem arma, o punho
-# (corte). O golpe forte (habilidade pesada) é sempre o pesado. Inimigos usam o golpe da folha
+# (soco). O golpe forte (habilidade pesada) é sempre o pesado. Inimigos usam o golpe da folha
 # deles (bote do lobo, golpe do vulto, corte do saqueador).
 golpes:
   padrao: golpe_corte
   pesado: golpe_pesado
+  punho: golpe_soco   # D-250: de mão vazia; a folha que não tem usa o padrão
   por_item: {faca: golpe_estocada, lanca_curta: golpe_estocada, machadinha: golpe_corte, martelo: golpe_pesado,
-             cajado: golpe_pesado}
+             cajado: golpe_pesado, garrafa: golpe_corte, banquinho: golpe_pesado}
   # D-249: o som do golpe que acerta, sfx.combate.impacto.<material>: punho | corte | pancada; e terra, no corpo do vulto
   som_por_item: {faca: corte, faca_simples: corte, lanca_curta: corte, machadinha: corte, martelo: pancada,
-                 cajado: pancada, pinca_forja: pancada}
-  som_por_inimigo: {lobo: corte, cao_guarda: corte, saqueador: corte, desertor: corte, cobrador: punho, vulto: pancada}
+                 cajado: pancada, pinca_forja: pancada, garrafa: pancada, banquinho: pancada}
+  som_por_inimigo: {lobo: corte, cao_guarda: corte, saqueador: corte, desertor: corte, cobrador: punho, brigao: punho,
+                    bebado: punho, vulto: pancada}
 
 # Variações de folha (V3): cada um do bando pega uma, pelo id, para não sair clonado.
 variantes:

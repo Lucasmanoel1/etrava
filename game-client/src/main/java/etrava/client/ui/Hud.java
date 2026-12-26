@@ -247,6 +247,64 @@ public final class Hud implements Disposable {
     /** 0 fora de luta, 1 em luta: anda em 0,2 s para os encaixes subirem e descerem. */
     private float luta;
 
+    /** D-250: na briga, o que está na mão e o que a tecla X faz; sem briga, o encaixe do golpe é o de sempre. */
+    private boolean naBriga;
+    private TextureRegion mao;
+    private String rotuloX;
+
+    /**
+     * D-250: o encaixe do golpe mostra a mão: {@code icone} do item, ou null = punho. {@code acaoX} é o que a tecla X faz
+     * agora ("sacar", "guardar"), ou null se não há arma. Fora da briga, {@code naBriga} falso.
+     */
+    public void mao(boolean naBriga, TextureRegion icone, String acaoX) {
+        this.naBriga = naBriga;
+        this.mao = icone;
+        this.rotuloX = naBriga ? acaoX : null;
+    }
+
+    /** O punho fechado, em pixels de arte: # contorno, o pele, + sombra. */
+    private static final String[] PUNHO = {
+        "................",
+        "...####.####....",
+        "..#oo#oo#oo###..",
+        "..#oo#oo#oo#oo#.",
+        "..#oo#oo#oo#oo#.",
+        "..#o+#o+#o+#o+#.",
+        ".##############.",
+        ".#oooooooo#ooo#.",
+        ".#ooooooo#oooo#.",
+        ".#+oooooo#ooo+#.",
+        "..#+oooooo##+#..",
+        "...#++oooo++#...",
+        "....#oooooo#....",
+        "....#oooooo#....",
+        "....#++++++#....",
+        "................"};
+
+    private void punho(float x, float y, float alfa) {
+        for (int l = 0; l < PUNHO.length; l++)
+            for (int c = 0; c < PUNHO[l].length(); c++) {
+                char p = PUNHO[l].charAt(c);
+                if (p == '.') continue;
+                if (p == '#') b.setColor(0.1f, 0.06f, 0.05f, alfa);
+                else if (p == 'o') b.setColor(0.8f, 0.58f, 0.43f, alfa);
+                else b.setColor(0.56f, 0.36f, 0.27f, alfa);
+                b.draw(tema.pixel(), x + c, y + PUNHO.length - 1 - l, 1, 1);
+            }
+        b.setColor(1, 1, 1, 1);
+    }
+
+    /** O encaixe pequeno da arma (X), à esquerda do frasco de vida: o que a tecla faz agora, escrito embaixo dela. */
+    private void encaixeDaArma(float xDireita, float y, float alfa) {
+        float w = largura("ui.encaixe_peq", 20), x = xDireita - w;
+        peca("ui.encaixe_peq", x, y, w, w, alfa);
+        peca("ui.ic_golpe", x + 2, y + 2, w - 4, w - 4, alfa);
+        tecla("X", x - 4, y - 4, alfa);
+        float s0 = pequena(claro, 0.75f);
+        centrado(claro, rotuloX, cClara, alfa, x + w / 2f, y + w + 4 + claro.getCapHeight());
+        claro.getData().setScale(s0);
+    }
+
     /**
      * O estado de um encaixe neste quadro: {@code recargaFrac} é a fração que falta (0 = pronto), {@code seg} os
      * segundos que faltam, {@code semFolego} se o fôlego não paga o {@code custo}. Voltar a ficar pronto acende o encaixe uma vez.
@@ -290,6 +348,7 @@ public final class Hud implements Disposable {
             float sx = Math.round((largura - slots) / 2f);
             for (int i = 0; i < ACOES; i++) encaixe(i, sx + i * (ew + GAP), 8 - desce, ew, e, dt);
             render(Math.round((largura + wLuta) / 2f) + 2, 9 - desce, e);
+            if (rotuloX != null) encaixeDaArma(Math.round((largura - wLuta) / 2f) - 2, 9 - desce, e);
         }
         frasco("ui.frasco_vida", x0, 3, fw, fh, vidaMax <= 0 ? 0 : vida / vidaMax, alfa);
         frasco("ui.frasco_folego", x0 + wBarra - fw, 3, fw, fh, folegoMax <= 0 ? 0 : folego / folegoMax, alfa);
@@ -321,7 +380,14 @@ public final class Hud implements Disposable {
         x += dx;
         peca("ui.encaixe_acao", x, y, ew, ew, alfa);
         float ic = largura(ICONES[i], 24), in = (ew - ic) / 2f;
-        peca(ICONES[i], x + in, y + in, ic, ic, alfa * (semFolego[i] ? 0.4f : 1f));
+        float a = alfa * (semFolego[i] ? 0.4f : 1f);
+        if (i != GOLPE || !naBriga) peca(ICONES[i], x + in, y + in, ic, ic, a);
+        else if (mao == null) punho(Math.round(x + (ew - 16) / 2f), Math.round(y + (ew - 16) / 2f), a);
+        else {
+            b.setColor(1, 1, 1, a);
+            b.draw(mao, x + in, y + in, ic, ic);
+            b.setColor(1, 1, 1, 1);
+        }
         Color brasa = tema.corViva("brasa");
         if (recarga[i] > 0f) {
             setor(x + in, y + in, ic, recarga[i], 0.68f * alfa);
@@ -550,6 +616,23 @@ public final class Hud implements Disposable {
         }
         b.setColor(1, 1, 1, 1);
         ocupados.add(new float[] {x, y, w, h});
+    }
+
+    /** D-250: com muitos inimigos juntos, só a barra de vida, fina e sem nome; os estados são os da {@link #barraInimigo}. */
+    public void barraFina(float sx, float sy, float frac, int estado) {
+        float w = 30, h = 4, x = Math.round(sx / k - w / 2f), y = Math.round(sy / k);
+        if (x < 0 || x + w > largura || y < 0 || y + h > altura) return;
+        if (estado == 1) {
+            b.setColor(0.9f, 0.16f, 0.1f, 0.6f + 0.4f * MathUtils.sin(relogioT * 12f));
+            moldura(x - 2, y - 2, w + 4, h + 4, 1);
+        }
+        b.setColor(0.055f, 0.03f, 0.027f, 1f);
+        b.draw(tema.pixel(), x - 1, y - 1, w + 2, h + 1);
+        float fw = Math.round(w * Math.max(0f, Math.min(1f, frac)));
+        if (estado == 2) b.setColor(0.27f, 0.45f, 0.22f, 1f);
+        else b.setColor(0.72f, 0.16f, 0.13f, 1f);
+        b.draw(tema.pixel(), x, y, fw, h - 1);
+        b.setColor(1, 1, 1, 1);
     }
 
     /**
