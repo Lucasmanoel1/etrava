@@ -162,6 +162,8 @@ public final class World implements WorldView {
     /** D-250: objeto de briga na mão (id do item) e quantos golpes ele ainda aguenta. */
     public String improvisoNaMao;
     public int improvisoGolpes;
+    /** D-250: nesta briga o jogador já acertou alguém com a arma sacada (o ato só vale uma vez por briga). */
+    public boolean puxouArma;
     public long nextEnemySeq;
     /** Encontro → tick em que aconteceu pela última vez. */
     public final Map<String, Long> encounterLast = new TreeMap<>();
