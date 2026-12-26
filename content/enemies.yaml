@@ -141,8 +141,8 @@
   name: Cobrador
   kind: humano
   sprite: personagem.saqueador
-  health: 24
-  damage: 8
+  health: 37
+  damage: 9
   protection: 0
   skill: 25
   speed: 3.6
@@ -171,8 +171,8 @@
   name: Brigão
   kind: humano
   sprite: personagem.brigao
-  health: 18
-  damage: 6
+  health: 32
+  damage: 9
   protection: 0
   skill: 18
   speed: 2.8
@@ -200,8 +200,8 @@
   name: Bêbado
   kind: humano
   sprite: personagem.bebado
-  health: 10
-  damage: 4
+  health: 17
+  damage: 6
   protection: 0
   skill: 5
   speed: 2.4

@@ -26,4 +26,4 @@ Regra da etapa: numa briga ninguém quer morrer nem matar. Matar gente passa a s
 - **Bêbado:** ri, erra, cai fácil, pede desculpa a quem não ofendeu. Foge cedo.
 - **Cobrador:** funcionário. Bater é serviço; apanhar não está no contrato.
 - **Depois:** quem estava na sala comenta uma vez, com opinião própria. Ninguém elogia o jogador como herói. Puxar arma pesa mais que perder.
-- **Medida:** de punho e com Luta 5, o jogador vence a `briga_bar` em 40 a 65 % das vezes; com garrafa ou banco, mais.
+- **Medida:** de punho e com Luta 5, o jogador vence a `briga_bar` em 40 a 65 % das vezes; com garrafa ou banco, mais. (Medido em 400 lutas do robô, que esquiva bem: 49,5 % e 99,3 %.)
