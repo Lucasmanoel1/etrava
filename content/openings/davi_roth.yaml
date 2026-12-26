@@ -1,0 +1,14 @@
+# Davi Roth (D-241, D-242).
+npc: davi_roth
+passing: true
+act1:
+  - {text: "Matei um sem querer. A plateia pediu outro.", reply: "E você?", back: "Pedi água."}
+  - {text: "Bater eu bato. O que cansa é escutar o osso.", reply: "Então hoje a gente só conversa."}
+  - {text: "Mulher acha bonito a cicatriz. Depois me vê acordar gritando.", reply: "Eu também acordo assim."}
+  - {text: "Quando eu era pequeno me batiam porque eu lia. Agora me pagam.", reply: "Para ler?", back: "Ainda não."}
+  - {text: "Enrolo a mão em jornal velho antes da faixa. Notícia ruim amortece bem.", reply: "Dessa nunca falta."}
+  - {text: "Quebrei este dedo quatro vezes. Ele já sabe o caminho.", reply: "Dá para fechar a mão?", back: "Abrir é que não dá."}
+  - {text: "Tem uma velha que vem toda noite e torce contra mim. Traz bolo.", reply: "E é bom?", back: "É por isso que eu perco às vezes."}
+  - {text: "O balde ali é para o sangue. O outro é para a sopa. Presta atenção na alça.", reply: "Fico com fome mesmo."}
+  - {text: "Um menino me pediu para ensinar a bater. Ensinei a correr.", reply: "E ele corre bem?", back: "Já me passou."}
+  - {text: "Leio no intervalo. A última página está faltando, então ninguém morreu ainda.", reply: "Deixa assim."}

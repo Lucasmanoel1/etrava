@@ -10,13 +10,7 @@ schedule:
   - {from: "17:00", to: "18:00", do: beber, at: fornal_coreto/balcao}
   - {from: "18:00", to: "01:00", do: atender, at: fornal_coreto/frente_do_palco}
   - {from: "01:00", to: "10:00", do: dormir, at: fornal_coreto/camarote, hidden: true}
-falas:
-  - {text: "Distinto público! Ah, é só você."}
-  - {text: "A cantora está rouca, o mágico está preso e o urso morreu. Mas a luta é de verdade."}
-  - {text: "Aqui o povo paga para vaiar. É o único voto que contam."}
-  - {text: "Já fiz piada de corno para uma plateia de cornos. Aplaudiram de pé, cada um olhando para o outro."}
-  - {text: "O segundo camarote é da Companhia. Quando eles riem, eu corto a piada seguinte."}
-  - {text: "Tenho talento, sífilis e contrato até maio."}
+dialogue: aurelio_fink
 recusas:
   - "O senhor é a pior coisa que já subiu neste teatro, e tivemos um urso."
   - "Fora! E não é cena."

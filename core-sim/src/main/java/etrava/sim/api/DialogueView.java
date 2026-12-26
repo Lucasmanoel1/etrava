@@ -32,6 +32,8 @@ public interface DialogueView {
     default double segundosRestantes() { return 0; }
     /** A mesa de dados aberta nesta conversa (D-226), ou null. */
     default GameView jogo() { return null; }
+    /** Quem atende está num balcão (penhor): só valem as opções dele, sem perguntas do caderno. */
+    default boolean balcao() { return false; }
     /** Imprevisto do trabalho: quem conta é o narrador, e não há o que perguntar a ele. */
     default boolean narrada() { return false; }
 }

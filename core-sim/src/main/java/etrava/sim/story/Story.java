@@ -289,6 +289,11 @@ public final class Story {
             case Effect.PriceMod p -> economy.priceMod(p.tag(), p.factor());
             case Effect.Train t -> economy.train(t.skill(), t.amount());
             case Effect.Sleep sl -> world.pendingSleep = true;
+            case Effect.Pass p -> world.pendingHours += p.hours();
+            case Effect.Pawn p -> {
+                DialogueSession s = world.dialogue;
+                if (s != null && !s.cena && s.npcId != null) s.penhor = new etrava.sim.economy.Penhor(world, content, economy, s);
+            }
             case Effect.StartJob j -> world.pendingJob = j.id();
             case Effect.StartTrade t -> world.pendingTrade = t.id();
             case Effect.Encounter en -> {
@@ -965,6 +970,10 @@ public final class Story {
             if (s.jogo.escolher(index, events)) close(events);
             return;
         }
+        if (s.penhor != null) {
+            if (s.penhor.escolher(index, events)) close(events);
+            return;
+        }
         if (s.choiceIndex.get(index) == DialogueSession.CONVITE) {
             s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
             s.resposta = null;
@@ -980,6 +989,11 @@ public final class Story {
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"), s.choices.get(index).text()));
         if (perguntaSimples(s, node, choice)) world.vars.put(ouviu(s, choice.target()), (double) world.clock.day());
         applyAll(choice.effects(), s.npcId, fonte(s), events);
+        if (s.penhor != null) { // o balcão toma a conversa até o jogador sair
+            s.resposta = null;
+            s.penhor.abrir();
+            return;
+        }
         trainBy(choice.when()); // usar a Lábia (ou outra habilidade) numa conversa treina a habilidade (RF-180)
         if (choice.target() == null) close(events);
         else enter(s, content.dialogues().get(s.dialogueId), choice.target(), events);
@@ -1068,6 +1082,10 @@ public final class Story {
             close(events);
             return;
         }
+        if (s.penhor != null) {
+            close(events);
+            return;
+        }
         DialogueDef.Node node = currentNode();
         // D-230: no imprevisto do trabalho, virar as costas é a última escolha, a sem risco, e não um jeito de escapar dela
         if (s.narrada && s.npcId != null && !s.choices.isEmpty() && node != null && (node.onLeave() == null || node.onLeave().isEmpty())) {
@@ -1088,7 +1106,7 @@ public final class Story {
     public void askAbout(String factId, List<SimEvent> events) {
         DialogueSession s = world.dialogue;
         FactDef fact = content.facts().get(factId);
-        if (s == null || fact == null || s.jogo != null || s.narrada || !world.knows(factId)) return;
+        if (s == null || fact == null || s.jogo != null || s.penhor != null || s.narrada || !world.knows(factId)) return;
         String mine = world.playerKnowledge.stream().filter(k -> k.fact().equals(factId)).findFirst()
                 .map(KnowledgeEntry::version).orElse(fact.defaultVersion());
         s.history.add(new DialogueView.Line(content.text("dialogo.voce", "Você"),

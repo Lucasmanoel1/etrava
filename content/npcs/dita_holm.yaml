@@ -11,14 +11,7 @@ schedule:
   - {from: "12:00", to: "17:00", do: dormir, at: fornal_pensao/cama}
   - {from: "17:00", to: "23:00", do: preparar, at: fornal_pensao/fogao}
   - {from: "23:00", to: "05:00", do: sentar, at: fornal_pensao/bilhetes}
-falas:
-  - {text: "Cama quente, uma ficha. Quem esquentou eu não digo."}
-  - {text: "Troco o lençol na lua nova. Reclama com a lua."}
-  - {text: "Morreu um na sete. O outro turno deitou ao lado e só notou de manhã."}
-  - {text: "Não alugo para salgado, nem para bêbado que canta. O que chora pode."}
-  - {text: "Mulher sozinha dorme perto do fogão. E eu durmo com o ferro de atiçar."}
-  - {text: "Os bilhetes ali são deles. Dois homens se escrevem há um ano, e no papel já são melhores que casados."}
-  - {text: "Percevejo está incluído. Banho, não."}
+dialogue: dita_holm
 recusas:
   - "Não tem cama. Tem cinco, mas não tem."
   - "Dorme na sarjeta, que é da sua família."

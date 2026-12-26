@@ -1,0 +1,86 @@
+# Aurélio Fink, o Coreto (D-242). Voz: palco o tempo todo. Um espetáculo e uma aposta por noite.
+# Quinta-feira a luta é combinada: Davi conta a quem pergunta. Quem acerta duas quintas é notado (aposta_quinta).
+id: aurelio_fink
+start:
+  - {when: {not: {time: {hourFrom: 18, hourTo: 1}}}, goto: ensaio}
+  - {goto: palco}
+nodes:
+  ensaio:
+    text: "Fechado para o público e aberto para credores. O espetáculo é das sete às onze."
+  palco:
+    text: "Distinto público! Ah, é só você."
+    choices:
+      - text: "Um lugar na plateia. Uma ficha."
+        when: {all: [{time: {hourFrom: 19, hourTo: 23}}, {has: {money: 1}}, {not: {varDay: {name: coreto_dia}}}]}
+        effects: [{take: {money: 1}}, {setVarDay: {name: coreto_dia}}]
+        goto: numero
+      - text: "Quero apostar na luta. Cinco."
+        when: {all: [{time: {hourFrom: 19, hourTo: 23}}, {has: {money: 5}}, {not: {varDay: {name: aposta_dia}}}]}
+        goto: aposta
+      - {text: "Quem senta naquele camarote?", goto: camarote}
+      - {text: "Volto quando tiver público."}
+  camarote:
+    text: "A Companhia. Quando eles riem, eu corto a piada seguinte. Quando não riem, eu corto a anterior."
+  numero:
+    branch:
+      - {when: {weekday: [seg, qui, dom]}, goto: cantora}
+      - {when: {weekday: [ter, sex]}, goto: magico}
+    text: "Hoje temos o homem que come vidro! Ele pede desculpas, está sem dentes. Hoje temos o homem que chupa vidro!"
+    choices:
+      - {text: "(aplaudir)", effects: [{opinion: {npc: npc, add: 1}}, {pass: 1.5}]}
+      - {text: "(vaiar com uma frase boa)", goto: vaia}
+  cantora:
+    text: "Com vocês, a voz mais pura do canal! Rouca, porque o canal é o canal. A primeira canção é sobre um homem que voltou. A segunda é a verdadeira."
+    choices:
+      - {text: "(aplaudir)", effects: [{opinion: {npc: npc, add: 1}}, {pass: 1.5}]}
+      - {text: "(vaiar com uma frase boa)", goto: vaia}
+  magico:
+    text: "O grande mágico fará sumir uma ficha! Quem empresta a ficha? Ninguém? Vejam, senhores, já sumiu a confiança."
+    choices:
+      - {text: "(aplaudir)", effects: [{opinion: {npc: npc, add: 1}}, {pass: 1.5}]}
+      - {text: "(vaiar com uma frase boa)", goto: vaia}
+  vaia:
+    effects: [{pass: 1.5}]
+    branch:
+      - {when: {roll: {skill: labia, base: 0.4}}, goto: vaia_boa}
+    text: "Esse aí ensaiou no espelho, e o espelho saiu antes do fim!"
+  vaia_boa:
+    text: "Riram mais de você que de mim. Volte amanhã, eu pago em aplauso, que é a moeda da casa."
+    effects: [{opinion: {npc: npc, add: 3}}]
+  aposta:
+    text: "Cinco fichas. No Davi paga oito, no outro paga onze. O outro muda toda noite, porque nenhum quer voltar."
+    choices:
+      - text: "No Davi."
+        effects: [{take: {money: 5}}, {setVarDay: {name: aposta_dia}}, {pass: 1}]
+        goto: no_davi
+      - text: "No outro."
+        when: {not: {all: [{weekday: [qui]}, {var: {name: aposta_quinta, min: 2}}]}}
+        effects: [{take: {money: 5}}, {setVarDay: {name: aposta_dia}}, {pass: 1}]
+        goto: no_outro
+      - text: "No outro."
+        when: {all: [{weekday: [qui]}, {var: {name: aposta_quinta, min: 2}}]}
+        goto: notado
+      - {text: "Guardo as cinco."}
+  no_davi:
+    branch:
+      - {when: {weekday: [qui]}, goto: davi_caiu}
+      - {when: {chance: 0.6}, goto: davi_ganhou}
+    text: "No chão! O Davi está no chão! Alguém conte até dez, e alguém conte as suas fichas, que eram cinco."
+  davi_ganhou:
+    text: "De pé, o de sempre! Oito fichas para o cavalheiro que tem fé e nenhuma imaginação."
+    effects: [{give: {money: 8}}]
+  davi_caiu:
+    text: "Terceiro assalto, e ele caiu como quem se deita. Bonito, não? Eu também achei bonito demais."
+  no_outro:
+    branch:
+      - {when: {weekday: [qui]}, goto: outro_quinta}
+      - {when: {chance: 0.4}, goto: outro_ganhou}
+    text: "O outro saiu carregado, e as suas cinco saíram andando. O Davi manda lembranças."
+  outro_ganhou:
+    text: "Uma zebra! Onze fichas! Não gaste tudo em juízo."
+    effects: [{give: {money: 11}}]
+  outro_quinta:
+    text: "Onze fichas. O senhor nem olhou para o ringue. No camarote alguém olhou para o senhor."
+    effects: [{give: {money: 11}}, {addVar: {name: aposta_quinta, value: 1}}]
+  notado:
+    text: "Às quintas a sua ficha não corre mais aqui. O camarote perguntou o seu nome, e eu disse que era freguês. Foi o melhor papel da minha vida."

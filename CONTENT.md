@@ -481,6 +481,8 @@ Outros campos: `name` e `place` (o lugar nomeado: entrar a primeira vez anota no
 | preço | `{priceMod: {tag: sal, factor: 1.5}}` (multiplica o atual) |
 | treinar | `{train: {skill: vigor, amount: 2}}` |
 | dormir | `{sleep: true}`: dorme até de manhã quando a conversa ou o exame fechar (D-231) |
+| passar horas | `{pass: 1}`: passam essas horas quando a conversa fechar: banho, espetáculo, corte (D-242) |
+| penhor | `{pawn: true}`: a conversa vira balcão de penhores com este NPC; só em escolha (D-242) |
 | trabalho / comércio | `{startJob: oficina}` · `{startTrade: taverna}` (começam quando a conversa acabar) |
 | combate | `{encounter: saqueadores_estrada}` (inimigos aparecem, se o jogador estiver na área do encontro) |
 

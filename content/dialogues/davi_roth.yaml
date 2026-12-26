@@ -1,0 +1,100 @@
+# Davi Roth, o ringue (D-242). Voz: baixa, sem raiva. A luta é uma conversa com golpes: três assaltos, dois bastam.
+# Um desafio por noite; pancada de ringue machuca e não mata (Combat.heal).
+id: davi_roth
+start:
+  - {goto: corda}
+nodes:
+  corda:
+    text: "Fala do lado direito. O esquerdo ficou no chão desse ringue."
+    choices:
+      - text: "Quero subir. Cinco fichas."
+        when: {all: [{here: fornal_coreto}, {time: {hourFrom: 19, hourTo: 23}}, {has: {money: 5}}, {not: {varDay: {name: ringue_dia}}}]}
+        goto: aviso
+      - text: "Quem ganha hoje?"
+        when: {time: {hourFrom: 17, hourTo: 23}}
+        goto: quem_ganha
+      - {text: "Por que você luta?", goto: por_que}
+      - {text: "Descansa o ouvido."}
+  por_que:
+    text: "Devo a um homem que devia a outro. No papel já paguei duas vezes. Eu leio, sabe? É por isso que eles não gostam de mim."
+  quem_ganha:
+    branch:
+      - {when: {weekday: [qui]}, goto: perde_quinta}
+    text: "Quem quiser mais ir para casa. Quase sempre sou eu."
+  perde_quinta:
+    text: "Hoje eu perco no terceiro. Não fui eu que te contei."
+  aviso:
+    text: "Três assaltos. Leva doze quem ficar de pé em dois. Eu não bato no rosto de quem trabalha amanhã, mas o resto do corpo é seu problema."
+    choices:
+      - text: "Toca o sino."
+        effects: [{take: {money: 5}}, {setVarDay: {name: ringue_dia}}, {setVar: {name: ringue_pontos, value: 0}}]
+        goto: um
+      - {text: "Fico na plateia."}
+  um:
+    text: "Vem. Todo mundo começa correndo."
+    choices:
+      - {text: "(bater primeiro)", goto: um_bater}
+      - {text: "(fechar a guarda e aguentar)", goto: um_guarda}
+      - {text: "(olhar os pés dele)", goto: um_olhar}
+  um_bater:
+    branch: [{when: {roll: {skill: luta, base: 0.4}}, goto: um_bem}, {goto: um_mal}]
+  um_guarda:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: um_bem}, {goto: um_mal}]
+  um_olhar:
+    branch: [{when: {roll: {skill: observacao, base: 0.35}}, goto: um_bem}, {goto: um_mal}]
+  um_bem:
+    text: "Boa. Essa eu senti. Faz tempo que eu não sentia."
+    effects: [{addVar: {name: ringue_pontos, value: 1}}]
+    goto: dois
+  um_mal:
+    text: "Respira. A costela volta para o lugar sozinha."
+    effects: [{heal: {target: player, amount: -12}}]
+    goto: dois
+  dois:
+    text: "Agora eles acordaram. Escuta: estão gritando o meu nome, e é para você."
+    choices:
+      - {text: "(bater embaixo)", goto: dois_bater}
+      - {text: "(encostar e cansar ele)", goto: dois_guarda}
+      - {text: "(chegar pelo lado surdo)", goto: dois_olhar}
+  dois_bater:
+    branch: [{when: {roll: {skill: luta, base: 0.4}}, goto: dois_bem}, {goto: dois_mal}]
+  dois_guarda:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: dois_bem}, {goto: dois_mal}]
+  dois_olhar:
+    branch: [{when: {roll: {skill: observacao, base: 0.4}}, goto: dois_bem}, {goto: dois_mal}]
+  dois_bem:
+    text: "Desse lado eu não ouço. Você reparou. Ninguém repara."
+    effects: [{addVar: {name: ringue_pontos, value: 1}}]
+    goto: tres
+  dois_mal:
+    text: "Levanta devagar. Eu espero. O juiz também, ele me deve."
+    effects: [{heal: {target: player, amount: -12}}]
+    goto: tres
+  tres:
+    text: "Último. Depois disso a gente bebe ou alguém te carrega."
+    choices:
+      - {text: "(tudo num soco só)", goto: tres_bater}
+      - {text: "(não cair)", goto: tres_guarda}
+      - {text: "(esperar ele olhar para o camarote)", goto: tres_olhar}
+  tres_bater:
+    branch: [{when: {roll: {skill: luta, base: 0.4}}, goto: tres_bem}, {goto: tres_mal}]
+  tres_guarda:
+    branch: [{when: {roll: {skill: vigor, base: 0.35}}, goto: tres_bem}, {goto: tres_mal}]
+  tres_olhar:
+    branch: [{when: {roll: {skill: observacao, base: 0.35}}, goto: tres_bem}, {goto: tres_mal}]
+  tres_bem:
+    text: "…Essa foi limpa."
+    effects: [{addVar: {name: ringue_pontos, value: 1}}]
+    goto: fim
+  tres_mal:
+    text: "Fica no chão. É melhor ali."
+    effects: [{heal: {target: player, amount: -12}}]
+    goto: fim
+  fim:
+    branch:
+      - {when: {var: {name: ringue_pontos, min: 2}}, goto: ganhou}
+    text: "Você perdeu e saiu andando. Aqui isso é quase ganhar. Põe água fria, e não ri até quinta."
+    effects: [{train: {skill: luta, amount: 1}}, {opinion: {npc: npc, add: 1}}, {pass: 0.5}]
+  ganhou:
+    text: "Doze fichas. Conta na minha frente, que lá fora eles contam para você. E não volta todo dia, que um dia te pagam para cair."
+    effects: [{give: {money: 12}}, {opinion: {npc: npc, add: 2}}, {opinion: {npc: aurelio_fink, add: 1}}]

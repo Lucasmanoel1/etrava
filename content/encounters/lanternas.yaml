@@ -1,0 +1,9 @@
+# D-242: quem não pagou Cosme no prazo encontra o cobrador, de noite. Quitar a dívida acaba com isso.
+- id: cobrador_lanternas
+  area: fornal_lanternas
+  at: [roda_2, roda_4]
+  enemies:
+    - {enemy: cobrador, qty: 1}
+  when: {all: [{flag: divida_cosme}, {not: {varDay: {name: divida_cosme_ate}}}, {time: {hourFrom: 20, hourTo: 5}}]}
+  chance: 0.4
+  cooldown: 48

@@ -91,6 +91,8 @@ public final class LeituraDeRegras {
             case Effect.PriceMod x -> "os preços de \"" + x.tag() + "\" ficam multiplicados por " + num(x.factor());
             case Effect.Train x -> "treina a habilidade \"" + x.skill() + "\" (+" + num(x.amount()) + ")";
             case Effect.Sleep x -> "dorme até de manhã ao fim da conversa";
+            case Effect.Pass x -> "passam " + num(x.hours()) + " h ao fim da conversa";
+            case Effect.Pawn x -> "abre o balcão de penhores";
             case Effect.StartJob x -> {
                 var j = db.jobs().get(x.id());
                 yield "começa o trabalho \"" + (j != null ? j.name() : x.id()) + "\" ao fim da conversa";

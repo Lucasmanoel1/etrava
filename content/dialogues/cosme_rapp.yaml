@@ -1,0 +1,68 @@
+# Cosme Rapp, barbeiro (D-242). Voz: conversa de navalha na mão. De dia corta; de noite aluga a mesa e empresta.
+# Dívida de jogo: flag divida_cosme, prazo no var divida_cosme_ate. Vencida, o cobrador anda na rua (encounters/lanternas.yaml).
+id: cosme_rapp
+start:
+  - {when: {all: [{flag: divida_cosme}, {not: {varDay: {name: divida_cosme_ate}}}]}, goto: venceu}
+  - {goto: cadeira}
+nodes:
+  venceu:
+    keep: true
+    text: "Senta. Não é para o cabelo. São catorze fichas, e o prazo já morreu. Se te acharem na rua e levarem o que tem no bolso, aquilo é o juro. A dívida continua aqui."
+    choices:
+      - text: "Catorze. Conta."
+        when: {has: {money: 14}}
+        effects: [{take: {money: 14}}, {setFlag: {name: divida_cosme, value: false}}, {opinion: {npc: npc, add: -2}}]
+        goto: quitou_tarde
+      - {text: "Ainda não tenho."}
+  quitou_tarde:
+    text: "Certo. Vou avisar o rapaz. Ele vai ficar triste, já estava gostando de você."
+  cadeira:
+    text: "Barba, dente ou furúnculo? A navalha é a mesma, eu passo um pano."
+    choices:
+      - text: "Barba e cabelo. Duas fichas."
+        alts: ["Tira a fuligem do meu pescoço. Duas.", "Me deixa com cara de gente. Duas."]
+        when: {all: [{time: {hourFrom: 9, hourTo: 19}}, {has: {money: 2}}, {not: {varDay: {name: corte_cosme}}}]}
+        effects: [{take: {money: 2}}, {setVarDay: {name: corte_cosme, plusDays: 5}}, {group: {id: companhia, add: 1}}, {opinion: {npc: npc, add: 1}}, {pass: 0.5}]
+        goto: cortando
+      - text: "Dez fichas até eu receber."
+        alts: ["Me adianta dez.", "Preciso de dez. Devolvo catorze."]
+        when: {all: [{not: {flag: divida_cosme}}, {opinion: {npc: npc, min: -10}}]}
+        goto: emprestimo
+      - text: "Vim pagar as catorze."
+        when: {all: [{flag: divida_cosme}, {has: {money: 14}}]}
+        effects: [{take: {money: 14}}, {setFlag: {name: divida_cosme, value: false}}, {opinion: {npc: npc, add: 2}}]
+        goto: quitou
+      - {text: "O que tem lá no fundo?", goto: fundo}
+      - {text: "Meu cabelo está bom assim."}
+  cortando:
+    branch:
+      - {when: {all: [{flag: m20_briga}, {not: {knows: {who: player, fact: fm_carvao_briga}}}]}, goto: corte_carvao}
+      - {when: {all: [{flag: m10_comprador}, {not: {knows: {who: player, fact: fm_escoria_sem_nome}}}]}, goto: corte_escoria}
+      - {when: {all: [{flag: m25_ponte_fechada}, {not: {knows: {who: player, fact: fm_ponte_ferrovia}}}]}, goto: corte_ponte}
+    text: "Não mexe. Ontem um mexeu, e agora escuta melhor de um lado só."
+  corte_carvao:
+    text: "Não mexe. Cortei dois do Meio hoje, um de manhã e um de tarde, e cada um pediu para eu errar a mão no outro. É por causa do carvão."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: claim}}]
+  corte_escoria:
+    text: "Queixo para cima. Sentou aí um que compra escória de carroça. Perguntei o nome e ele fechou os olhos, como se eu já estivesse com a navalha."
+    effects: [{learn: {who: player, fact: fm_escoria_sem_nome, certainty: claim}}]
+  corte_ponte:
+    text: "Olha para baixo. O guarda da ponte dormiu nessa cadeira e falou dormindo. Homem que dorme com lâmina no pescoço não mente."
+    effects: [{learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}]
+  emprestimo:
+    text: "Dez na mão, catorze em cinco dias. Eu não corro atrás de ninguém. Eu pago um que gosta de correr."
+    choices:
+      - text: "Feito."
+        effects:
+          - {give: {money: 10}}
+          - {setFlag: divida_cosme}
+          - {setVarDay: {name: divida_cosme_ate, plusDays: 5}}
+          - {chronicle: {type: divida, ref: cosme_rapp, text: "Tomou dez fichas emprestadas na barbearia, para devolver catorze"}}
+        goto: emprestou
+      - {text: "Melhor não."}
+  emprestou:
+    text: "Assina com o polegar. Não, não tem papel. Eu só queria ver se você tem os dois."
+  quitou:
+    text: "Em dia e em ficha boa. Assim você estraga o meu ofício."
+  fundo:
+    text: "Uma mesa, três copos e muito marido. Começa às sete da noite. Traz ficha, que aliança o Azambuja compra."

@@ -1,0 +1,14 @@
+# Dita Holm (D-241, D-242).
+npc: dita_holm
+passing: true
+act1:
+  - {text: "Troco o lençol na lua nova. Reclama com a lua.", reply: "Ela me ouve mais que você."}
+  - {text: "Morreu um na sete. O outro turno deitou ao lado e só notou de manhã.", reply: "Eu fico com qualquer outra.", back: "Todas já foram a sete de alguém."}
+  - {text: "Não alugo para bêbado que canta. O que chora pode.", reply: "Eu faço os dois baixinho."}
+  - {text: "Mulher sozinha dorme perto do fogão. E eu durmo com o ferro de atiçar.", reply: "Já usou?", back: "O fogão nunca reclamou."}
+  - {text: "Os bilhetes ali são deles. Dois homens se escrevem há um ano, e no papel já são melhores que casados.", reply: "E nunca se viram?", back: "Por isso."}
+  - {text: "Percevejo está incluído. Banho, não.", reply: "Então divido a cama com ele."}
+  - {text: "Contei os cobertores: oito camas, seis cobertores. Hoje ganha quem deitar primeiro.", reply: "Já estou quase deitado."}
+  - {text: "Botei casca de batata na sopa e chamei de receita. Repetiram.", reply: "Fome também tempera."}
+  - {text: "A quinta cama range na segunda perna. Quem deita nela não peca, que a casa inteira ouve.", reply: "Durmo de um lado só."}
+  - {text: "Esqueceram um dente numa caneca. Já apareceram três donos e nenhum abriu a boca.", reply: "Procura quem fala assobiando."}

@@ -267,6 +267,18 @@ final class AcoesDoJogador {
             if (combat.inCombat()) events.add(new SimEvent.Refused("combate.agora_nao"));
             else if (world.trade == null) return dormir(events);
         }
+        if (world.pendingHours > 0) {
+            double horas = world.pendingHours;
+            world.pendingHours = 0;
+            if (combat.inCombat()) events.add(new SimEvent.Refused("combate.agora_nao"));
+            else if (world.trade == null) {
+                motor.stopPlayer();
+                long from = world.clock.tick();
+                boolean interrupted = motor.skipTime(Math.round(horas * world.clock.ticksPerHour()), true);
+                events.add(new SimEvent.TimeSkipped(from, world.clock.tick(), false, interrupted));
+                return true;
+            }
+        }
         if (world.pendingTrade != null) {
             String id = world.pendingTrade;
             world.pendingTrade = null;

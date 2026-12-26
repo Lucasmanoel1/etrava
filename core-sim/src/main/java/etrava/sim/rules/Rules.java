@@ -156,6 +156,8 @@ public final class Rules {
             case "priceMod" -> new Effect.PriceMod(text(v, "tag"), v.path("factor").asDouble(1));
             case "train" -> new Effect.Train(text(v, "skill"), v.path("amount").asDouble(1));
             case "sleep" -> new Effect.Sleep();
+            case "pass" -> passar(v);
+            case "pawn" -> new Effect.Pawn();
             case "startJob" -> new Effect.StartJob(v.isTextual() ? v.asText() : text(v, "id"));
             case "startTrade" -> new Effect.StartTrade(v.isTextual() ? v.asText() : text(v, "id"));
             case "encounter" -> new Effect.Encounter(v.isTextual() ? v.asText() : text(v, "id"));
@@ -176,6 +178,13 @@ public final class Rules {
             case "learnPractice" -> new Effect.LearnPractice(v.isTextual() ? v.asText() : text(v, "id"));
             default -> throw new IllegalArgumentException("efeito desconhecido: '" + e.getKey() + "'");
         };
+    }
+
+    /** {@code {pass: 1}} ou {@code {pass: {hours: 1}}}, até 12 horas. */
+    private static Effect passar(JsonNode v) {
+        double horas = v.isNumber() ? v.asDouble() : v.path("hours").asDouble();
+        if (horas <= 0 || horas > 12) throw new IllegalArgumentException("pass precisa de horas entre 0 e 12: " + v);
+        return new Effect.Pass(horas);
     }
 
     /** Grava um efeito no mesmo formato em que é lido. */
@@ -210,6 +219,8 @@ public final class Rules {
             case Effect.PriceMod p -> root.putObject("priceMod").put("tag", p.tag()).put("factor", p.factor());
             case Effect.Train t -> root.putObject("train").put("skill", t.skill()).put("amount", t.amount());
             case Effect.Sleep sl -> root.put("sleep", true);
+            case Effect.Pass p -> root.putObject("pass").put("hours", p.hours());
+            case Effect.Pawn p -> root.put("pawn", true);
             case Effect.StartJob j -> root.putObject("startJob").put("id", j.id());
             case Effect.StartTrade t -> root.putObject("startTrade").put("id", t.id());
             case Effect.Encounter en -> root.putObject("encounter").put("id", en.id());

@@ -29,11 +29,21 @@
   file: retratos/aprendiz.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.aurelio_fink
+  type: portrait
+  file: retratos/aurelio_fink.png
+  source: "Blender (tools/blender/retratos/aurelio_fink.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.avel
   type: portrait
   file: retratos/avel.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.baltasar_azambuja
+  type: portrait
+  file: retratos/baltasar_azambuja.png
+  source: "Blender (tools/blender/retratos/baltasar_azambuja.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.belmiro
   type: portrait
   file: retratos/belmiro.png
@@ -54,6 +64,11 @@
   file: retratos/carroceiro.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.celeste_moura
+  type: portrait
+  file: retratos/celeste_moura.png
+  source: "Blender (tools/blender/retratos/celeste_moura.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.ciro
   type: portrait
   file: retratos/ciro.png
@@ -64,6 +79,11 @@
   file: retratos/comerciante_posto.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.cosme_rapp
+  type: portrait
+  file: retratos/cosme_rapp.png
+  source: "Blender (tools/blender/retratos/cosme_rapp.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.curandeira
   type: portrait
   file: retratos/curandeira.png
@@ -74,6 +94,16 @@
   file: retratos/dalva.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.davi_roth
+  type: portrait
+  file: retratos/davi_roth.png
+  source: "Blender (tools/blender/retratos/davi_roth.yaml) + pixelizador"
+  license: "proprio"
+- id: retrato.dita_holm
+  type: portrait
+  file: retratos/dita_holm.png
+  source: "Blender (tools/blender/retratos/dita_holm.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.estranho
   type: portrait
   file: retratos/estranho.png
@@ -154,6 +184,11 @@
   file: retratos/garran.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.gerda_stamm
+  type: portrait
+  file: retratos/gerda_stamm.png
+  source: "Blender (tools/blender/retratos/gerda_stamm.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.gil
   type: portrait
   file: retratos/gil.png

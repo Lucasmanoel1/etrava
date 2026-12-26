@@ -10,13 +10,7 @@ schedule:
   - {from: "17:00", to: "19:00", do: comer, at: fornal_coreto/mesa}
   - {from: "19:00", to: "23:30", do: esperar, at: fornal_coreto/ringue}
   - {from: "23:30", to: "11:00", do: dormir, at: fornal_lanternas/pensao_porta, hidden: true}
-falas:
-  - {text: "Fala do lado direito. O esquerdo ficou no chão desse ringue."}
-  - {text: "Hoje eu perco no terceiro. Não fui eu que te contei."}
-  - {text: "Matei um sem querer. A plateia pediu outro."}
-  - {text: "Bater eu bato. O que cansa é escutar o osso."}
-  - {text: "Mulher acha bonito a cicatriz. Depois me vê acordar gritando."}
-  - {text: "Quando eu era pequeno me batiam porque eu lia. Agora me pagam."}
+dialogue: davi_roth
 recusas:
   - "Sobe aqui. Não? Então cala a boca aí embaixo."
   - "Eu paro quando contam até dez. Com você, eu não sei contar."

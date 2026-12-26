@@ -1,0 +1,14 @@
+# Dona Celeste (D-241, D-242).
+npc: celeste_moura
+passing: true
+act1:
+  - {text: "Nenhuma das minhas tem menos de vinte. Quem me pede mais nova sai daqui sem os dentes da frente.", reply: "Faz bem."}
+  - {text: "Eu não vendo mulher, eu alugo parede e porta. O resto é conta que os homens fazem para dormir melhor.", reply: "E dormem?", back: "Os que pagam em dia."}
+  - {text: "Ali está um contramestre. Na fábrica ele grita, aqui ele pede desculpa.", reply: "Vou lembrar disso amanhã no turno."}
+  - {text: "Comecei no quarto três. Comprei a casa com o dinheiro do homem que me trouxe para ela.", reply: "Ele vendeu?", back: "Ele morreu. Paguei o enterro também."}
+  - {text: "Proteção é uma palavra cara. Eu pago toda semana a três que a vendem.", reply: "E protegem?", back: "Uns dos outros."}
+  - {text: "Caridade eu deixo para as senhoras do Meio. Os maridos delas deixam o resto aqui.", reply: "Fica tudo em família."}
+  - {text: "Troquei as cortinas. As antigas já sabiam demais.", reply: "E o que fez delas?", back: "Vestido. Para as que falam pouco."}
+  - {text: "Quebraram um copo ontem. O copo eu perdoo, o motivo eu anotei.", reply: "Bebo com cuidado, então."}
+  - {text: "O piano está afinado para tristeza. Alegria custa um afinador.", reply: "Triste também se dança."}
+  - {text: "Um senhor saiu ontem pela janela para a esposa não o ver na porta. A janela é no segundo andar.", reply: "E ela viu?", back: "Ela ouviu."}

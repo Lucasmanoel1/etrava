@@ -128,3 +128,30 @@
   aggro: 7
   leash: 12
   flee: 0.05
+
+# D-242: cobra a dívida de jogo de Cosme Rapp na Rua das Lanternas. Usa o corpo do saqueador até ter o seu.
+- id: cobrador
+  name: Cobrador
+  kind: humano
+  sprite: personagem.saqueador
+  health: 45
+  damage: 8
+  protection: 1
+  skill: 25
+  speed: 3.6
+  reach: 1.5
+  attackTime: 1.6
+  windup: 0.5
+  aggro: 9
+  leash: 18
+  flee: 0.3
+  surrender: 0.7
+  robs: true
+  money: 3
+  lines:
+    ataque: "O Cosme mandou perguntar pela saúde. A sua."
+    rende: "Está bem! Eu digo que não te achei."
+    foge: "Ele não me paga para isso."
+    vence: "Isso é o juro. O resto você leva lá."
+    poupado: "Você devia ser barbeiro. Tem a mão leve."
+    saqueado: "Vai me roubar a comissão? Que mundo."

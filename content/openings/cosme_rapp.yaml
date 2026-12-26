@@ -1,0 +1,14 @@
+# Cosme Rapp (D-241, D-242).
+npc: cosme_rapp
+passing: true
+act1:
+  - {text: "Homem só fala a verdade com lâmina no pescoço. Por isso eu sei tanta merda.", reply: "Então hoje eu fico calado.", back: "Todos dizem isso até eu afiar."}
+  - {text: "O guarda deita aí, fecha os olhos e confia. Todo dia eu penso nisso.", reply: "E o que segura a mão?", back: "Ele paga adiantado."}
+  - {text: "Cabelo de vocês do turno sai com fuligem, piolho e um pouco de esperança.", reply: "Pode varrer os três."}
+  - {text: "Arranquei o errado ontem. Cobrei os dois.", reply: "Lembra de contar os meus antes."}
+  - {text: "Fui cirurgião de guerra. Não, fui açougueiro. Mas foi na guerra.", reply: "E a diferença?", back: "O boi não agradece."}
+  - {text: "O espelho está rachado. Metade dos fregueses prefere a metade de cima.", reply: "Eu fico com a que sobrar."}
+  - {text: "Raspei um noivo hoje cedo. Tremia tanto que se cortou sozinho.", reply: "E casou?", back: "Com um pano no queixo."}
+  - {text: "Dente podre eu guardo num vidro. É o único tesouro desta rua que ninguém rouba.", reply: "Eu ainda preciso dos meus."}
+  - {text: "A água da bacia eu troco quando não vejo mais o fundo. Hoje ainda dá para adivinhar.", reply: "Lava a minha primeiro."}
+  - {text: "Um freguês pediu para ficar parecido com o retrato do pai. Trouxe o retrato. Era o diabo.", reply: "E ficou?", back: "Ficou. A mãe chorou na porta."}

@@ -67,6 +67,12 @@ public sealed interface Effect {
     /** Dormir até de manhã (D-231): começa quando a conversa ou o exame fechar. */
     record Sleep() implements Effect {}
 
+    /** Passam estas horas, com o mundo andando, assim que a conversa fechar: banho, espetáculo, corte de cabelo (D-242). */
+    record Pass(double hours) implements Effect {}
+
+    /** Abre o balcão de penhores com o NPC desta conversa ({@link etrava.sim.economy.Penhor}, D-242). */
+    record Pawn() implements Effect {}
+
     /** Abre o comércio de content/merchants.yaml assim que a conversa acabar. */
     record StartTrade(String id) implements Effect {}
 

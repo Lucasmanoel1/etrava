@@ -197,7 +197,8 @@ public final class Combat {
 
     /** Cura (unguento): até o máximo. */
     public void heal(double amount) {
-        world.health = Math.min(maxHealth(), world.health + amount);
+        double depois = Math.min(maxHealth(), world.health + amount);
+        world.health = amount < 0 ? Math.max(Math.min(1, world.health), depois) : depois; // pancada fora de luta (o ringue) machuca e não mata (D-242)
     }
 
     /** Ao sair de uma área, quem ficou lá some (fora de cena o mundo não simula lobos). */

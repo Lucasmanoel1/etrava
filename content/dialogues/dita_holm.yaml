@@ -1,0 +1,58 @@
+# Dita Holm, pensão da cama quente (D-242). Voz: cansada, prática. O furto na cama é de quem dorme sem cuidar da bolsa.
+# O homem do outro turno só existe nos bilhetes (details/lanternas.yaml), contados por pensao_noites.
+id: dita_holm
+start:
+  - {when: {flag: pensao_furto}, goto: furto}
+  - {goto: fogao}
+nodes:
+  furto:
+    keep: true
+    text: "Mexeram na sua bolsa. Eu sei porque hoje saiu um pela janela, e aqui quem é honesto usa a porta. Da próxima, dorme em cima dela ou deixa comigo."
+    effects: [{setFlag: {name: pensao_furto, value: false}}]
+    choices:
+      - {text: "Você viu e não gritou?", goto: gritar}
+      - {text: "Da próxima eu deixo com você."}
+  gritar:
+    text: "Eu grito e ele volta com uma faca. Você vai embora de manhã, eu moro aqui."
+  fogao:
+    text: "Cama quente, uma ficha. Quem esquentou eu não digo."
+    choices:
+      - text: "Quero a cama. Uma ficha."
+        alts: ["Tem um canto para esta noite?", "A de sempre. Uma ficha."]
+        when: {all: [{time: {hourFrom: 19, hourTo: 5}}, {has: {money: 1}}]}
+        goto: cama
+      - {text: "Quem dorme aqui de dia?", goto: turnos}
+      - {text: "Vim só esquentar a mão."}
+  turnos:
+    text: "O pessoal da noite. Você levanta, ele deita. Tem um que deixa bilhete na mesa para quem dorme do outro lado. Eu não leio. Leio, mas não conto."
+  cama:
+    text: "Terceira da parede. E a bolsa, dorme onde?"
+    choices:
+      - text: "Guarda para mim. Mais uma."
+        when: {has: {money: 2}}
+        effects: [{take: {money: 2}}, {addVar: {name: pensao_noites, value: 1}}, {opinion: {npc: npc, add: 1}}, {sleep: true}]
+        goto: guardada
+      - text: "Embaixo de mim."
+        effects: [{take: {money: 1}}, {addVar: {name: pensao_noites, value: 1}}, {afflict: {who: player, id: insonia, qty: 1}}, {sleep: true}]
+        goto: embaixo
+      - text: "Pendurada na cama."
+        effects: [{take: {money: 1}}, {addVar: {name: pensao_noites, value: 1}}, {sleep: true}]
+        goto: pendurada
+      - {text: "Mudei de ideia."}
+  guardada:
+    text: "Vai para a lata do sal. Ninguém rouba sal, dá cadeia."
+  embaixo:
+    text: "Então vai dormir com um olho só. O outro turno chega às seis, e senta em cima de quem estiver."
+  pendurada:
+    branch:
+      - {when: {all: [{chance: 0.35}, {has: {money: 2}}]}, goto: pendurada_mal}
+    text: "Você é novo ou é rico? Boa noite."
+  pendurada_mal:
+    text: "Pendurada. Boa noite, então. Que Deus a guarde, porque eu vou dormir."
+    effects:
+      - schedule:
+          hours: 1
+          effects:
+            - {take: {money: 4}}
+            - {setFlag: pensao_furto}
+            - {learn: {who: player, fact: pensao_furto_noite, certainty: witnessed}}

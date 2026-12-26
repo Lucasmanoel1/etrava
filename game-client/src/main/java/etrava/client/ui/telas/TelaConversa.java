@@ -90,14 +90,14 @@ public final class TelaConversa {
         var tema = c.tema;
         Foco foco = c.ui.foco();
 
-        // texto: as duas falas anteriores apagadas, a atual, as opções
+        // texto: as duas falas anteriores apagadas, a atual, as opções (com três ou mais, as anteriores saem: a escolha tem de caber sem rolar, D-242)
         Table texto = new Table();
         texto.top().left();
         texto.defaults().left().growX();
         List<DialogueView.Line> historia = d.history();
         var jogo = d.jogo(); // D-226: a mesa de dados
         if (jogo != null && !jogo.mine().isEmpty()) texto.add(mesa(d, jogo)).padBottom(5).row();
-        for (int i = jogo != null ? historia.size() : Math.max(0, historia.size() - 3); i < historia.size() - 1; i++) {
+        for (int i = jogo != null || d.choices().size() >= 3 ? historia.size() : Math.max(0, historia.size() - 3); i < historia.size() - 1; i++) {
             Label antiga = new Label(historia.get(i).speaker() + ": " + historia.get(i).text(), tema.tintaSuave);
             antiga.setWrap(true);
             texto.add(antiga).padBottom(3).row();
@@ -116,7 +116,7 @@ public final class TelaConversa {
         for (DialogueView.Choice o : d.choices()) rotulos.add((o.tag() != null ? "[" + o.tag() + "] " : "") + o.text());
         if (d.choices().isEmpty()) {
             rotulos.add(c.texts.get("dialogo.continuar"));
-        } else if (jogo == null && !d.narrada()) {
+        } else if (jogo == null && !d.balcao() && !d.narrada()) {
             for (String factId : view.markedFacts()) {
                 FactDef fato = c.content.facts().get(factId);
                 if (fato == null || perguntas.size() >= MAX_PERGUNTAS) continue;

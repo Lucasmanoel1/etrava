@@ -1,0 +1,22 @@
+# Retrato de busto de davi_roth (D-242): a Dreamina respondeu sem créditos. Provisório, sobre o corpo de figurante que ele usa.
+id: davi_roth
+personagem: fig_fornal_3
+tirar: [saco_costas, colete]
+roupa_extra:
+- {peca: camisa, rampa: tecido_marrom, manga: arregacada}
+- {peca: faixa_testa, rampa: linho}
+rosto:
+  idade: 34
+  sobrancelha: {rampa: cabelo_preto, inclinacao: 0.0}
+  olho: {abertura: 1.0, olhar: 0.35}
+corpo_extra: {cabeca: 1.32}
+pele: {luz_min: 0.08, oa: 1.0}
+pose: {giro: 36, cabeca_giro: -10, cabeca_inclina: 3, queixo: 4}
+camera: {distancia: 6.0, centro_z: 1.64, altura_visivel: 0.92, subida: 6, lente_ajuda: 1.0}
+luz:
+  direcao: [0.3, -0.8, 0.52]
+render: {ss: 6, amostras_oa: 24, distancia_oa: 0.1}
+pixelizador: {ambiente: 0.15, difusa: 0.85, limiar_profundidade_m: 0.06, limpar: true}
+cena:
+  fundo: [2A2428, 3A3634]
+  tom_luz: [0.9, 1.0, 0.94]

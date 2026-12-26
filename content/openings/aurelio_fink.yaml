@@ -1,0 +1,14 @@
+# Aurélio Fink (D-241, D-242).
+npc: aurelio_fink
+passing: true
+act1:
+  - {text: "A cantora está rouca, o mágico está preso e o urso morreu. Mas a luta é de verdade.", reply: "Toda noite?", back: "Quase toda."}
+  - {text: "Aqui o povo paga para vaiar. É o único voto que contam.", reply: "Então eu vim votar."}
+  - {text: "Já fiz piada de corno para uma plateia de cornos. Aplaudiram de pé, cada um olhando para o outro.", reply: "E você olhou para quem?", back: "Para a saída."}
+  - {text: "Tenho talento, sífilis e contrato até maio.", reply: "O que acaba primeiro?"}
+  - {text: "Esta casaca foi de um defunto. Ele fazia menos sucesso.", reply: "Ficou melhor em você."}
+  - {text: "Caiu um pedaço do teto no segundo ato. Pediram bis.", reply: "E teve?", back: "O teto é generoso."}
+  - {text: "Uso a mesma piada há onze anos. Na estreia riram do nervoso, hoje riem de saudade.", reply: "Conta outra vez."}
+  - {text: "Bilhete de ontem não vale hoje. Nem o bilheteiro de ontem.", reply: "Eu compro um novo."}
+  - {text: "Pintei a lua do cenário com o que sobrou de cal. É a única lua honesta de Fornal.", reply: "A outra vive atrás da fumaça."}
+  - {text: "Hoje rasgou a cortina, e o público aplaudiu a parede. Crítico também é gente.", reply: "A parede ensaiou mais."}

@@ -1795,3 +1795,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Sem serviço ainda:** penhor, aposta, banho e cama são a próxima etapa.
 - **Corpos:** usam os de figurantes até ganharem arte própria.
 - **Nenhum menor** na Casa de Dona Celeste nem na rua à noite entre os figurantes.
+
+## D-242 — O que se faz nos lugares da noite
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim ao próximo passo da D-241.
+- **Penhor** (`economy/Penhor`): deixa-se uma peça pelo preço que um comerciante pagaria; sete dias para resgatar, com um quarto a mais. Vencido, a peça fica dez dias na vitrine pelo dobro e depois some. Volta com o desgaste que tinha. Estado em variáveis, sem campo novo no save.
+- **Barbeiro:** corte de dia; à noite, mesa de Mentira valendo até 20 e empréstimo de 10 por 14 em cinco dias. Vencido, um cobrador ronda a rua à noite; o que ele leva não abate a dívida.
+- **Pensão:** cama a uma ficha. A bolsa pendurada pode ser roubada; dormir em cima dela dorme mal; guardar com Dita custa mais uma. Cinco bilhetes do homem do outro turno, um por noite dormida.
+- **Banhos:** três águas, uma vez por dia. Passa uma hora, cura um pouco e tira cansaço; a de graça às vezes dá febre.
+- **Coreto:** espetáculo que muda com o dia, vaia, aposta e desafio no ringue. A luta é conversa com testes em três assaltos: em tempo real, o Davi do ringue e o inimigo apareceriam ao mesmo tempo. Pancada de ringue nunca mata. Às quintas a luta é combinada; quem acerta duas é notado e não aposta mais nesse dia.
+- **Casa de Dona Celeste:** conhaque e a mesa perto dos contramestres. Subir ao quarto ficou de fora: a história de Lídia (dívida, proteção, saída) merece arco próprio, e não um preço.
+- **Efeitos novos:** `pass` (passam horas) e `pawn` (abre o balcão).
+- **Retratos:** a Dreamina respondeu "sem créditos"; os sete são bustos do Blender, provisórios. Os pedidos estão prontos em `tools/dreamina/retratos_lanternas.sh`.

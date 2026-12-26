@@ -56,7 +56,9 @@ public final class RetratoBlender {
             ArrayNode roupa = RenderArt.JSON.createArrayNode();
             Map<String, JsonNode> extra = new HashMap<>();
             for (JsonNode e : busto.path("roupa_extra")) extra.put(e.path("peca").asText(), e);
-            for (JsonNode r : job.path("roupa")) roupa.add(extra.containsKey(r.path("peca").asText()) ? extra.remove(r.path("peca").asText()) : r);
+            List<String> tirar = new ArrayList<>(); // o que o corpo leva e o busto não (saco nas costas)
+            busto.path("tirar").forEach(p -> tirar.add(p.asText()));
+            for (JsonNode r : job.path("roupa")) if (!tirar.contains(r.path("peca").asText())) roupa.add(extra.containsKey(r.path("peca").asText()) ? extra.remove(r.path("peca").asText()) : r);
             extra.values().forEach(roupa::add);
             ObjectNode fichaJob = job.deepCopy();
             fichaJob.set("roupa", roupa);

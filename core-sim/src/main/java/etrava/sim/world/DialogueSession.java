@@ -29,6 +29,8 @@ public final class DialogueSession implements DialogueView {
     public static final int CONVITE = -2;
     /** A partida de Mentira em curso nesta conversa, ou null. */
     public etrava.sim.jogo.Mesa jogo;
+    /** O balcão de penhores aberto nesta conversa, ou null (D-242). */
+    public etrava.sim.economy.Penhor penhor;
     /** Imprevisto do trabalho: sem quem fale, o texto é do narrador. */
     public boolean narrada;
     /** A abertura que espera a resposta do jogador, ou null. */
@@ -74,6 +76,7 @@ public final class DialogueSession implements DialogueView {
     @Override public List<Line> history() { return history; }
     @Override public boolean cena() { return cena; }
     @Override public etrava.sim.api.GameView jogo() { return jogo; }
+    @Override public boolean balcao() { return penhor != null; }
     @Override public boolean narrada() { return narrada; }
     @Override public String speakerId() { return speakerId; }
     @Override public double speakerX() { return speakerX; }

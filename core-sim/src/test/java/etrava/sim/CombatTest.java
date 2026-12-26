@@ -114,10 +114,10 @@ class CombatTest {
 
     @Test
     void conteudoDoM6CarregaEValida() {
-        assertEquals(5, content.enemies().size()); // R6-06: cao_guarda
+        assertEquals(6, content.enemies().size()); // R6-06: cao_guarda; D-242: cobrador
         assertTrue(content.enemies().get("saqueador").human());
         assertTrue(content.enemies().get("vulto").fearsLight());
-        assertEquals(12, content.encounters().size()); // R6: desertores no portão e na estrada, cão do entreposto
+        assertEquals(13, content.encounters().size()); // R6: desertores e cão do entreposto; D-242: cobrador
         ContentDb.AreaEntry ruin = content.areaEntry(RUIN);
         assertTrue(ruin.dark() && ruin.lethal());
         assertEquals("estrada/beira_estrada", content.areaEntry(ROAD).wakeAt());

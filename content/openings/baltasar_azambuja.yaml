@@ -1,0 +1,13 @@
+# Azambuja (D-241, D-242).
+npc: baltasar_azambuja
+passing: true
+act1:
+  - {text: "Aliança eu pago pelo peso. O amor o senhor leva de volta.", reply: "E pesa quanto, o amor?", back: "Nunca vi mexer a balança."}
+  - {text: "Aquele berço está aqui há dois invernos. Não pergunte, que eu perguntei.", reply: "Então não pergunto."}
+  - {text: "Trouxeram a dentadura do avô. Ele ainda estava usando no domingo.", reply: "E ele sabe?", back: "Está tentando dizer."}
+  - {text: "Dizem que eu vivo da desgraça alheia. Vivo mal, então, porque ela paga pouco.", reply: "Hoje eu trouxe a minha."}
+  - {text: "O terno sai no sábado e volta na segunda. Aquele homem é respeitável dois dias por semana.", reply: "É mais do que muita gente."}
+  - {text: "Me chamam de sovina e de estrangeiro. Estrangeiro, eu nasci ali na esquina.", reply: "E sovina?", back: "Sovina é de família."}
+  - {text: "Mulher que empenha a panela já empenhou o resto.", reply: "E o senhor aceitou a panela?", back: "Aceitei. E emprestei uma pior."}
+  - {text: "Entrou um homem para vender a perna de pau. Saiu pulando, e com troco.", reply: "Ele volta para buscar?", back: "Volta. Devagar."}
+  - {text: "Tenho onze relógios e nenhum concorda. Por isso eu fecho quando tenho fome.", reply: "É o relógio mais certo."}

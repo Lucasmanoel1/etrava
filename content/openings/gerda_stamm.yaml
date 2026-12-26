@@ -1,0 +1,14 @@
+# Gerda Stamm (D-241, D-242).
+npc: gerda_stamm
+passing: true
+act1:
+  - {text: "Já vi todo homem desta cidade pelado. Por isso eu não tenho medo de nenhum.", reply: "Nem dos grandes?", back: "Não há grandes."}
+  - {text: "Mija antes. Está escrito, e ninguém lê.", reply: "Eu li agora."}
+  - {text: "O diretor da Companhia tem uma verruga. É tudo que eu posso contar, e não é pouco.", reply: "Onde?", back: "Duas fichas."}
+  - {text: "Dois rapazes entram juntos às terças e pagam uma banheira. Eu cobro duas e não vi nada.", reply: "Eu também não ouvi."}
+  - {text: "Sangue sai com água fria. Me pergunta como eu sei.", reply: "Prefiro não perguntar."}
+  - {text: "Acharam um anel no ralo. Já vieram buscar quatro donos.", reply: "E qual levou?", back: "O ralo."}
+  - {text: "A caldeira tossiu a manhã toda. Quando ela para de tossir é que eu corro.", reply: "Avisa para que lado."}
+  - {text: "Sabão é por minha conta. Quem come o sabão paga.", reply: "Já comeram?", back: "Na semana sem paga, sempre."}
+  - {text: "Limpei o azulejo do fundo e ele era verde. Quarenta anos jurando que era preto.", reply: "Eu também devo ter uma cor embaixo."}
+  - {text: "Um padre pediu a banheira mais funda. Ficou nela três horas, e saiu sem se perdoar.", reply: "Era água de seis?", back: "Era limpa. Por isso."}

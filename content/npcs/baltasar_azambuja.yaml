@@ -9,14 +9,7 @@ schedule:
   - {from: "08:00", to: "19:00", do: contar, at: fornal_penhores/dono}
   - {from: "19:00", to: "20:30", do: comer, at: fornal_lanternas/freguesia_1}
   - {from: "20:30", to: "08:00", do: dormir, at: fornal_penhores/dono, hidden: true}
-falas:
-  - {text: "Aliança eu pago pelo peso. O amor o senhor leva de volta."}
-  - {text: "Aquele berço está aqui há dois invernos. Não pergunte, que eu perguntei."}
-  - {text: "Trouxeram a dentadura do avô. Ele ainda estava usando no domingo."}
-  - {text: "Dizem que eu vivo da desgraça alheia. Vivo mal, então, porque ela paga pouco."}
-  - {text: "O terno sai no sábado e volta na segunda. Aquele homem é respeitável dois dias por semana."}
-  - {text: "Me chamam de sovina e de estrangeiro. Estrangeiro, eu nasci ali na esquina."}
-  - {text: "Mulher que empenha a panela já empenhou o resto."}
+dialogue: baltasar_azambuja
 recusas:
   - "Por você eu não dava meia ficha. E sou generoso."
   - "A casa se reserva o direito de ter nojo."

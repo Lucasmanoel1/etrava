@@ -1,0 +1,54 @@
+# Gerda Stamm, banhos públicos (D-242). Voz: mandona, sem vergonha nenhuma. Um banho por dia.
+id: gerda_stamm
+start:
+  - {goto: fichas}
+nodes:
+  fichas:
+    text: "Água limpa, duas fichas. Água de um, uma. Água de seis, você nem quer saber."
+    choices:
+      - text: "Água limpa. Duas."
+        when: {all: [{time: {hourFrom: 6, hourTo: 22}}, {has: {money: 2}}, {not: {varDay: {name: banho_dia}}}]}
+        effects: [{take: {money: 2}}, {setVarDay: {name: banho_dia}}, {heal: {target: player, amount: 20}}, {afflict: {who: player, id: insonia, qty: -2}}, {pass: 1}]
+        goto: limpa
+      - text: "A de um. Uma ficha."
+        when: {all: [{time: {hourFrom: 6, hourTo: 22}}, {has: {money: 1}}, {not: {varDay: {name: banho_dia}}}]}
+        effects: [{take: {money: 1}}, {setVarDay: {name: banho_dia}}, {heal: {target: player, amount: 10}}, {afflict: {who: player, id: insonia, qty: -1}}, {pass: 1}]
+        goto: de_um
+      - text: "A de seis. Quanto é?"
+        when: {all: [{time: {hourFrom: 6, hourTo: 22}}, {not: {varDay: {name: banho_dia}}}]}
+        goto: de_seis
+      - {text: "O que se ouve por aqui?", goto: ouvir}
+      - {text: "Hoje eu fico sujo."}
+  limpa:
+    text: "Terceira da esquerda, e fecha o biombo. Uma hora. Se dormir, eu tiro a rolha."
+  de_um:
+    text: "Era de um contador. Sujeira de escritório, quase não tem. Uma hora."
+  de_seis:
+    text: "Nada. Ninguém paga para entrar nisso. Mas depois você passa o rodo, que eu não nasci para ser sua mãe."
+    choices:
+      - text: "Passo o rodo."
+        effects: [{setVarDay: {name: banho_dia}}, {heal: {target: player, amount: 4}}, {opinion: {npc: npc, add: 1}}, {pass: 1.5}]
+        goto: sopa
+      - {text: "Prefiro o canal."}
+  sopa:
+    branch:
+      - {when: {chance: 0.25}, goto: sopa_ruim}
+    text: "Entra de olho fechado. A boca também, principalmente."
+  sopa_ruim:
+    text: "Um dos seis estava tossindo. Se amanhã a testa esquentar, não foi aqui."
+    effects: [{afflict: {who: player, id: febre, qty: 2}}]
+  ouvir:
+    branch:
+      - {when: {all: [{flag: m10_comprador}, {not: {knows: {who: player, fact: fm_escoria_comprada}}}]}, goto: ouvir_escoria}
+      - {when: {all: [{flag: m20_briga}, {not: {knows: {who: player, fact: fm_carvao_briga}}}]}, goto: ouvir_carvao}
+      - {when: {all: [{flag: m10_segue}, {not: {knows: {who: player, fact: fm_escoria_segue}}}]}, goto: ouvir_segue}
+    text: "Homem sem uniforme fala igual a qualquer outro. É a coisa mais triste que eu aprendi aqui."
+  ouvir_escoria:
+    text: "Os carroceiros andam pagando água limpa. Vendem escória a um sujeito, e ele paga na hora. Escória! Eu tinha um monte no quintal."
+    effects: [{learn: {who: player, fact: fm_escoria_comprada, certainty: claim}}]
+  ouvir_carvao:
+    text: "Dois do carvão quiseram a mesma banheira. Tirei os dois pela orelha, pelados, e a briga era de preço, não de água."
+    effects: [{learn: {who: player, fact: fm_carvao_briga, certainty: claim}}]
+  ouvir_segue:
+    text: "A escória não parou. Os carroceiros já trazem contada, e um deles comprou sabão de cheiro. Nunca vi lixo perfumar ninguém."
+    effects: [{learn: {who: player, fact: fm_escoria_segue, certainty: claim}}]

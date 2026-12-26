@@ -127,3 +127,24 @@
     perdeu: ["Enterre bem esse dinheiro.", "Devo a dois homens e agora ao senhor. O senhor, eu paguei."]
     quebrado: ["Por hoje, luto. A mesa está de luto."]
     flagrou: ["Profanação. Na frente de um profissional. Deixe a moeda e retire-se com dignidade."]
+
+# D-242: a mesa dos fundos da barbearia. A que vale mais alto; quem deve e atrasou não senta.
+- npc: cosme_rapp
+  when: {all: [{here: fornal_barbeiro}, {time: {hourFrom: 19, hourTo: 1}}, {not: {all: [{flag: divida_cosme}, {not: {varDay: {name: divida_cosme_ate}}}]}}]}
+  stakes: [5, 10, 20]
+  purse: 40
+  bluff: 0.40
+  doubt: 0.50
+  clarity: 0.50
+  tell: "Cosme passa o polegar no fio de uma navalha que não está ali."
+  habits: ["Cosme limpa a mão no avental.", "Cosme olha o seu cabelo, e não os seus dados.", "Cosme assobia para dentro."]
+  lines:
+    abre: ["Aqui a gente tira o que sobra. Quanto?", "De dia eu corto rente. De noite, mais. Quanto?"]
+    aposta: ["Sem tremer.", "Isso não dói nada.", "Fica quieto que é rápido."]
+    duvida: ["Você engoliu seco. Mostra.", "Conheço essa garganta. Copos."]
+    ganha_dado: ["Um já foi. Quer cuspir?", "Só um talhinho."]
+    perde_dado: ["Me cortei. Acontece com os bons.", "Está bem. Esse era meu."]
+    ganhou: ["Limpo, e sem espuma. Tem quem empreste, se precisar. Eu.", "Quer um pano para o rosto?"]
+    perdeu: ["Leva. E vai pela rua iluminada, que é de amigo o conselho.", "Hoje a navalha virou."]
+    quebrado: ["Por hoje a cadeira fechou. Mais que isso eu começo a pensar bobagem."]
+    flagrou: ["Dedo no meu dado? Com a mão que eu tenho? Deixa a ficha e leva os dedos."]

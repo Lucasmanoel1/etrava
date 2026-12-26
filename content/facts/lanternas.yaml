@@ -1,0 +1,9 @@
+# Rua das Lanternas (D-242). Texto do caderno: uma frase no indicativo, nunca instrução.
+- id: pensao_furto_noite
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Na pensão da cama quente, alguém mexeu na bolsa pendurada enquanto o dono dormia, e faltam fichas."}

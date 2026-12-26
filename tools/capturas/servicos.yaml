@@ -1,0 +1,14 @@
+# D-242: o que se faz nos lugares da noite. gradlew :game-client:captures -Proteiro=servicos -Psaida=docs/capturas/servicos
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 170}
+cenas:
+  - {nome: penhor_mesa, area: vila, cmds: ["origem fornal", "area fornal_penhores", "hora 10", "zoom 1", "@60 conversa baltasar_azambuja", "@80 escolher 1", "@100 escolher 1"]}
+  - {nome: penhor_etiqueta, area: vila, cmds: ["origem fornal", "area fornal_penhores", "hora 10", "zoom 1", "@60 conversa baltasar_azambuja", "@80 escolher 1", "@100 escolher 1", "@120 escolher 1"]}
+  - {nome: barbeiro_noite, area: vila, cmds: ["origem fornal", "area fornal_barbeiro", "dinheiro 30", "hora 20", "zoom 1", "@60 conversa cosme_rapp"]}
+  - {nome: barbeiro_dados, area: vila, cmds: ["origem fornal", "area fornal_barbeiro", "dinheiro 30", "hora 20", "zoom 1", "@60 conversa cosme_rapp", "@80 escolher 3", "@110 escolher 1"]}
+  - {nome: pensao_cama, area: vila, cmds: ["origem fornal", "area fornal_pensao", "dinheiro 30", "hora 21", "zoom 1", "@60 conversa dita_holm", "@80 escolher 1"]}
+  - {nome: pensao_bilhete, area: vila, cmds: ["origem fornal", "area fornal_pensao", "dinheiro 30", "hora 21", "zoom 1", "@40 conversa dita_holm", "@55 escolher 1", "@70 escolher 1", "@85 escolher 1", "@120 examinar pensao_bilhetes"]}
+  - {nome: banhos, area: vila, cmds: ["origem fornal", "area fornal_banhos", "dinheiro 30", "hora 18", "zoom 1", "@60 conversa gerda_stamm"]}
+  - {nome: celeste, area: vila, cmds: ["origem fornal", "area fornal_celeste", "dinheiro 30", "hora 21", "zoom 1", "@60 conversa celeste_moura"]}
+  - {nome: coreto_aurelio, area: vila, cmds: ["origem fornal", "area fornal_coreto", "dinheiro 30", "hora 20", "zoom 1", "@60 conversa aurelio_fink"]}
+  - {nome: ringue, area: vila, cmds: ["origem fornal", "area fornal_coreto", "dinheiro 30", "hora 20", "zoom 1", "@60 conversa davi_roth", "@80 escolher 1", "@100 escolher 1"]}
+  - {nome: cobrador, area: fornal_lanternas, cmds: ["hora 22", "tp 60 24", "zoom 1", "@100 encontro cobrador_lanternas"]}

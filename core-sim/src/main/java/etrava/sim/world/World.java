@@ -145,6 +145,8 @@ public final class World implements WorldView {
     /** Cena pedida no meio de uma conversa (abre quando ela fechar) e sono pedido na cama (D-231). */
     public String pendingScene, pendingSceneArea;
     public boolean pendingSleep;
+    /** Horas a passar quando a conversa fechar (efeito {@code pass}, D-242); não vai para o save. */
+    public double pendingHours;
     /** Comércio ou contêiner aberto; não vai para o save. */
     public TradeSession trade;
 

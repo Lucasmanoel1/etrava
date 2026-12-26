@@ -1,0 +1,45 @@
+# O que se examina nos lugares da noite (D-242).
+# Os bilhetes da pensão: o homem do turno da noite escreve a quem dorme na cama dele. Um por noite dormida (pensao_noites).
+- id: pensao_bilhetes
+  area: fornal_pensao
+  at: bilhetes
+  name: Bilhetes debaixo do sal
+  reach: 2.0
+  see:
+    - when: {all: [{var: {name: pensao_noites, min: 5}}, {flag: bilhete_4}, {not: {flag: bilhete_5}}]}
+      text: "\"Arrumei lugar no turno do dia. Vou precisar de cama de noite, e a nossa está ocupada. Foi bom morar com você.\""
+      choices:
+        - {text: "(escrever: \"Fica com ela. Eu acho outra.\")", effects: [{setFlag: bilhete_5}, {setFlag: bilhete_cedeu}, {opinion: {npc: dita_holm, add: 2}}]}
+        - {text: "(escrever: \"Então um dia a gente se cruza na porta.\")", effects: [{setFlag: bilhete_5}]}
+    - when: {all: [{var: {name: pensao_noites, min: 4}}, {flag: bilhete_3}, {not: {flag: bilhete_4}}]}
+      text: "\"A Dita disse que você é quieto. Eu disse que você ronca, porque o travesseiro amanhece amassado do meu lado. Ela riu. Obrigado por isso.\""
+      choices:
+        - {text: "(escrever: \"Ronco. Desculpa.\")", effects: [{setFlag: bilhete_4}]}
+        - {text: "(escrever: \"Quem ronca é o percevejo.\")", effects: [{setFlag: bilhete_4}]}
+    - when: {all: [{var: {name: pensao_noites, min: 3}}, {flag: bilhete_2}, {not: {flag: bilhete_3}}]}
+      text: "\"Hoje não dormi. Fiquei escutando a cama ao lado, porque nela ninguém respirava. Era só uma cama vazia. Vira o colchão, por favor.\""
+      choices:
+        - {text: "(virar o colchão e escrever: \"Virei.\")", effects: [{setFlag: bilhete_3}]}
+        - {text: "(escrever: \"Deixei a vela para você.\")", effects: [{setFlag: bilhete_3}]}
+    - when: {all: [{var: {name: pensao_noites, min: 2}}, {flag: bilhete_1}, {not: {flag: bilhete_2}}]}
+      text: "\"Achei um botão no lençol. Não é meu, eu não tenho mais nenhum. Está debaixo do sal.\""
+      choices:
+        - {text: "(deixar o botão e escrever: \"Agora você tem um.\")", effects: [{setFlag: bilhete_2}]}
+        - {text: "(pegar o botão e escrever: \"Obrigado.\")", effects: [{setFlag: bilhete_2}]}
+    - when: {all: [{var: {name: pensao_noites, min: 1}}, {not: {flag: bilhete_1}}]}
+      text: "\"Para quem dorme de noite na terceira da parede: eu durmo nela de dia. Você deixa a cama quente, e eu queria saber a quem agradeço.\""
+      choices:
+        - {text: "(escrever: \"A ninguém. Você também deixa.\")", effects: [{setFlag: bilhete_1}]}
+        - {text: "(escrever só o nome)", effects: [{setFlag: bilhete_1}]}
+    - {when: {flag: bilhete_5}, text: "Não há bilhete novo. Debaixo do sal ficou o papel dobrado, muito lido, com a marca do polegar dos dois."}
+    - {when: {flag: bilhete_1}, text: "O papel está onde você deixou. Ele só acorda quando você deita."}
+    - {text: "Bilhetes de uns para os outros: quem dorme de noite, quem dorme de dia. Nenhum é para você."}
+- id: penhores_vitrine
+  area: fornal_penhores
+  at: vitrine
+  name: Vitrine
+  reach: 2.0
+  see:
+    - {when: {weekday: [sab, dom]}, text: "Onze relógios parados em horas diferentes, uma dentadura, um clarinete. No cabide do terno só ficou a etiqueta: volta segunda."}
+    - {text: "Um terno preto escovado, onze relógios parados em horas diferentes, uma dentadura. No canto, um berço com o preço riscado três vezes."}
+  deep: {min: 20, text: "Todas as alianças estão na mesma bandeja. Do lado de dentro ainda se leem os nomes; numa, alguém tentou raspar e desistiu na segunda letra."}

@@ -1,6 +1,6 @@
 # PROGRESS — Dívida de Sal (nome interno: ETRAVA)
 
-Última atualização: 2026-12-25
+Última atualização: 2026-12-26
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
@@ -8,7 +8,27 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: falas curtas sem filtro e gente nos lugares da noite (D-240, D-241) — PARADA
+## Fornal grande, onda 1: o que se faz nos lugares da noite (D-242) — PARADA
+**Feito (2026-12-26):** os seis lugares da Rua das Lanternas têm serviço.
+- **Penhores:** deixar uma peça e buscar em sete dias; vencida, vai para a vitrine pelo dobro.
+- **Barbeiro:** corte de dia; das 19 h em diante, dados valendo até 20 e dez fichas emprestadas. Quem não paga encontra um cobrador na rua, à noite.
+- **Pensão:** cama a uma ficha, furto de bolsa e cinco bilhetes do homem do outro turno.
+- **Banhos, Coreto e Casa:** três águas; espetáculo, aposta e luta com Davi; conhaque e a mesa de escuta.
+- Sete conversas novas com retrato. Na tela de conversa, com três ou mais opções as falas anteriores saem, para a escolha caber.
+
+**Como ver:** novo jogo com **O operário de Fornal**, beco depois do bar, das 19 às 23 h. Console: `dinheiro 30`, `conversa davi_roth`. Capturas: `docs/capturas/servicos/` (`-Proteiro=servicos`).
+
+**Testes:** 589 verdes (novo: `ServicosDaNoiteTest`, 9); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 38 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 410/0; VT-03 192/0; AT-16 ok; 11 capturas, 0 problema de limites.
+
+**Não resolvido:**
+- Os sete retratos são bustos do Blender, provisórios: a Dreamina está sem créditos. Pedidos prontos em `tools/dreamina/retratos_lanternas.sh`.
+- Conversas novas pedem leitura do diretor. O equilíbrio de preços só foi medido no ringue (operário novato vence 21 de 60).
+- A luta com Davi é por escolhas, não em tempo real. O cobrador usa o corpo do saqueador.
+- Faltam a história de Lídia e a venda de coisa roubada nos Penhores. Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** o fundo ao sul da rua; depois as casas de Covelas.
+
+## Fornal grande, onda 1: falas curtas sem filtro e gente nos lugares da noite (D-240, D-241)
 **Feito (2026-12-26):**
 - **Conversa curta em cima da cabeça**, sem tela nem retrato, no jogo inteiro: 258 frases de passante e recusas próprias para toda gente com nome. Mudam com quem fala, lugar, hora, origem do jogador e insistência.
 - **Dez moradores** nos seis lugares da noite, com rotina e falas; fregueses na Casa, no Coreto e nos banhos.

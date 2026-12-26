@@ -1,0 +1,19 @@
+# Baltasar Azambuja, penhores (D-242). Voz: seco, conta a desgraça dos outros pelo objeto. O balcão (pawn) é economy/Penhor.
+id: baltasar_azambuja
+start:
+  - {when: {not: {here: fornal_penhores}}, goto: comendo}
+  - {goto: balcao}
+nodes:
+  comendo:
+    text: "Estou comendo. Até a desgraça dos outros tem hora de almoço."
+  balcao:
+    text: "Aqui se deixa a coisa e se leva o dinheiro. Vergonha pode ficar com você."
+    choices:
+      - {text: "Quero ver o que dá para fazer.", alts: ["Vim por causa de uma peça.", "Vamos ao balcão."], effects: [{pawn: true}]}
+      - {text: "Como funciona?", goto: regra}
+      - {text: "De quem é o berço?", goto: berco}
+      - {text: "Só entrei para sair do frio."}
+  regra:
+    text: "Pago pouco, guardo sete dias, devolvo por um pouco mais. Depois disso é da vitrine, e a vitrine não tem coração."
+  berco:
+    text: "De um casal do cortiço. Ela vem ver toda sexta, do lado de fora. Eu já baixei o preço três vezes e ela não entrou."

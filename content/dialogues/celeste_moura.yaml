@@ -1,0 +1,46 @@
+# Dona Celeste (D-242). Voz: dona de tudo o que se vê. Só bebida e escuta; o que ela e Lídia devem uma à outra é história à parte.
+id: celeste_moura
+start:
+  - {when: {not: {time: {hourFrom: 17, hourTo: 4}}}, goto: fechada}
+  - {goto: sala}
+nodes:
+  fechada:
+    text: "A casa abre às cinco da tarde. Antes disso, aqui só mora gente."
+  sala:
+    text: "Boa noite. Quem bebe senta, quem sobe paga antes, quem chora faz isso na rua."
+    choices:
+      - text: "Um conhaque. Duas fichas."
+        alts: ["O conhaque da garrafa de cima. Duas.", "Duas fichas do que estiver aberto."]
+        when: {has: {money: 2}}
+        effects: [{take: {money: 2}}, {opinion: {npc: npc, add: 1}}]
+        goto: conhaque
+      - text: "A mesa perto dos contramestres. Três fichas."
+        alts: ["Três, e eu sento de costas para eles.", "Quero ouvir os contramestres. Três."]
+        when: {all: [{time: {hourFrom: 19, hourTo: 2}}, {has: {money: 3}}, {not: {varDay: {name: mesa_celeste}}}]}
+        effects: [{take: {money: 3}}, {setVarDay: {name: mesa_celeste}}, {pass: 1}]
+        goto: escuta
+      - {text: "Quem são eles?", goto: homens}
+      - {text: "Vim só olhar o piano."}
+  conhaque:
+    text: "Conhaque é modo de dizer. Mas o copo é limpo, e isso você não acha em outra porta desta rua."
+  homens:
+    text: "Contramestre, fiscal, um padre que se diz viúvo. Falam baixo quando mentem para a mulher e alto quando falam da fábrica. Devia ser o contrário."
+  escuta:
+    branch:
+      - {when: {roll: {skill: observacao, base: 0.5}}, goto: escutou}
+    text: "Passaram a noite falando de mulher e de chuva. Acontece. O dinheiro da mesa eu não devolvo."
+  escutou:
+    branch:
+      - {when: {all: [{flag: m25_ponte_fechada}, {not: {knows: {who: player, fact: fm_ponte_ferrovia}}}]}, goto: ouviu_ponte}
+      - {when: {all: [{flag: m10_segue}, {not: {knows: {who: player, fact: fm_escoria_segue}}}]}, goto: ouviu_escoria}
+      - {when: {all: [{flag: m20_no_tracado}, {not: {knows: {who: player, fact: fm_carvao_tracado}}}]}, goto: ouviu_carvao}
+    text: "Reclamaram da paga, igual a vocês. A deles é três vezes maior e a queixa é a mesma. Guarda isso para um dia de raiva."
+  ouviu_ponte:
+    text: "Pegou a conversa da ponte? Um deles riu ao dizer de quem foi a ordem. Eu também ouvi, e você não ouviu de mim."
+    effects: [{learn: {who: player, fact: fm_ponte_ferrovia, certainty: rumor}}]
+  ouviu_escoria:
+    text: "Escória. Três homens feitos falando de escória, e com medo na voz. Vendo muita coisa aqui, e disso ninguém pediu."
+    effects: [{learn: {who: player, fact: fm_escoria_segue, certainty: rumor}}]
+  ouviu_carvao:
+    text: "Brindaram ao galpão do carvão. Quando a Companhia compra uma casa, eles brindam aqui, e no outro dia alguém dorme na rua."
+    effects: [{learn: {who: player, fact: fm_carvao_tracado, certainty: rumor}}]

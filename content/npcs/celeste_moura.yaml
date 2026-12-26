@@ -10,14 +10,7 @@ schedule:
   - {from: "04:00", to: "05:00", do: contar, at: fornal_celeste/balcao}
   - {from: "05:00", to: "13:00", do: dormir, at: fornal_celeste/corredor, hidden: true}
   - {from: "13:00", to: "17:00", do: escrever, at: fornal_celeste/balcao}
-falas:
-  - {text: "Boa noite. Quem bebe senta, quem sobe paga antes, quem chora faz isso na rua."}
-  - {text: "Nenhuma das minhas tem menos de vinte. Quem me pede mais nova sai daqui sem os dentes da frente."}
-  - {text: "Eu não vendo mulher, eu alugo parede e porta. O resto é conta que os homens fazem para dormir melhor."}
-  - {text: "Ali está um contramestre. Na fábrica ele grita, aqui ele pede para apanhar."}
-  - {text: "Comecei no quarto três. Comprei a casa com o dinheiro do homem que me trouxe para ela. Do enterro dele, também."}
-  - {text: "Proteção é uma palavra cara. Eu pago toda semana a três que a vendem."}
-  - {text: "Caridade eu deixo para as senhoras do Meio. Os maridos delas deixam o resto aqui."}
+dialogue: celeste_moura
 recusas:
   - "Porta. Agora. A casa tem nome e você não."
   - "Eu já mandei quebrar joelho por menos conversa."
