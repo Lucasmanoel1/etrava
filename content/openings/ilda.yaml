@@ -60,7 +60,7 @@ any:
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Vermelho assim, você vai para a cama antes da sopa. Depois eu levo.", reply: "Levanta não, eu vou sozinho.", back: "Vai. E deixa a porta encostada."}
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Essa cara pede cama, não conversa. O quarto do fundo é o mais quieto.", reply: "Só uma hora.", back: "Todo mundo diz uma. Eu acordo você amanhã."}
   - {when: {flag: esteve_fora}, text: "Sumiu uns dias e voltou com fome. Eu conheço esse caminho.", reply: "E onde ele acaba?", back: "Nesse banco."}
-  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa? Lá a sopa é mais grossa, dizem. Aqui é mais quente.", reply: "Quente ganha.", back: "Vou mandar escrever isso."}
+  - {when: {flag: aprendiz_de_avel}, text: "Covelas? Lá a sopa é mais grossa, dizem. Aqui é mais quente.", reply: "Quente ganha.", back: "Vou mandar escrever isso."}
   - {when: {flag: operario_de_fornal}, text: "Gente de Fornal come como se o apito fosse tocar. Aqui não tem apito, come devagar.", reply: "O apito toca na minha cabeça.", back: "Então deixa tocar. Aqui ninguém corre."}
   - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, only: true, text: "Hoje eu não sirvo de pé. Sirvo sentada, que a festa é minha.", reply: "Hoje eu te sirvo.", back: "Hoje eu deixo. Olha que raro."}
   - {when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}, only: true, text: "Vestido novo e avental por cima. Luxo tem limite.", reply: "O avental combinou.", back: "O vestido é que combinou com ele."}

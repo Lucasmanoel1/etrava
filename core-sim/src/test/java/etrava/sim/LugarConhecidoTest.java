@@ -186,7 +186,7 @@ class LugarConhecidoTest {
         assertFalse(vale(sim, new Condition.Location(lugar, null)));
         assertFalse(vale(sim, new Condition.Location(null, comarca)));
 
-        // a estrada é do Posto, na mesma comarca de Pedra-Mansa
+        // a estrada é do Posto, na mesma comarca de Covelas
         sim.submit(new Command.EnterArea("estrada", null));
         sim.step();
         assertTrue(vale(sim, new Condition.Location("posto_encruzilhada", null)));

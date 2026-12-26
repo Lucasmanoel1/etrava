@@ -273,7 +273,7 @@ final class Montagem {
         return switch (pasta) {
             case "caldris" -> "caldris";
             case "ferrugem_cidade", "natureza", "construcoes", "chao", "decoracao" -> "ferrugem";
-            case "personagens", "criaturas", "bichos", "itens", "objetos", "anim", "kit_humano", "interiores" -> "comum";   // interiores: as paredes aparecem em Fornal e em Pedra-Mansa (F3-02)
+            case "personagens", "criaturas", "bichos", "itens", "objetos", "anim", "kit_humano", "interiores" -> "comum";   // interiores: as paredes aparecem em Fornal e em Covelas (F3-02)
             default -> {
                 System.out.printf("  AVISO %s: pasta de ficha desconhecida '%s': conjunto comum%n", id, pasta);
                 yield "comum";

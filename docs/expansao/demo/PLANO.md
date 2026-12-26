@@ -1,7 +1,7 @@
 # ETRAVA: fechar a demo em 10 etapas
 
 **Onde estamos:** S2 pronto e commitado (a vila comenta quando há gente doente). O próximo era o S3, que vira a etapa 1.
-**A demo:** duas origens (Pedra-Mansa e Fornal), Brasa-Velha, a estrada e as práticas. São dois atos: Ato I nos dias 1–30 (Cap. I) e Ato II nos dias 31–60 (Cap. II).
+**A demo:** duas origens (Covelas e Fornal), Brasa-Velha, a estrada e as práticas. São dois atos: Ato I nos dias 1–30 (Cap. I) e Ato II nos dias 31–60 (Cap. II).
 **Fica para depois da demo:** política (0.5), Orra e tudo da 0.6 em diante. Nenhuma região nova.
 
 ## Falas que quase nunca se repetem
@@ -16,7 +16,7 @@
 1. **Práticas na tela (S3):** aba de práticas, aviso de custo, sinais de cansaço e febre. *Você aprova o visual.* **Aprovada.**
 2. **Motor das aberturas** e amostra completa de Marta, Nalia e Hedda Lom. *Você aprova o tom antes do volume.* **Aprovada.**
 3. **História do nó de cobre (S4):** quatro práticas para aprender, quem ensina, o vendedor e o andarilho (2 personagens novos). **Aprovada** (D-205).
-4. **Falas de Pedra-Mansa, do Posto e dos forasteiros:** 21 personagens (o aprendiz não conversa). **Aprovada** (D-206).
+4. **Falas de Covelas, do Posto e dos forasteiros:** 21 personagens (o aprendiz não conversa). **Aprovada** (D-206).
 5. **Falas de Brasa-Velha, da Rota e das caravanas:** 19 personagens (os 2 novos já tinham). **Aprovada** (D-207).
 6. **Falas de Fornal:** 10 personagens (Hedda Lom já tinha), mais frases soltas para os figurantes da rua. **Aprovada** (D-207).
 7. **Fim da demo:** epílogo do Ato II no dia 60, conforme o que você fez, tela de encerramento e opção de seguir jogando. **Aprovada** (D-208).

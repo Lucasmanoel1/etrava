@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 4, 30 dias
-hash: b6fdf16de28df4fcf44ba243fdcbeea18c1cda37862c50fdeb04198c44c3c399
+hash: c2f5482bba535565c53f360b3ad9a3475a7e99b884876e1d5b2ab724b6f7b2d5
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -263,7 +263,7 @@ cronica: d22 04:00 [npc] Guarda da caravana: present
 cronica: d22 07:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
 cronica: d22 09:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d22 10:00 [npc] Oren, o homem de fora: departed
-cronica: d22 10:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d22 10:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d23 01:00 [npc] Aurel Dask, registrador: departed
 cronica: d23 01:00 [npc] Sena, agrimensora: departed
 cronica: d23 01:00 [prop] tenda_comitiva agora está: ausente
@@ -314,7 +314,7 @@ cronica: d28 18:00 [npc] A caravaneira: away
 cronica: d28 18:00 [npc] O carroceiro: away
 cronica: d28 18:00 [npc] Guarda da caravana: away
 cronica: d28 18:00 [npc] Guarda da caravana: away
-cronica: d28 22:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d28 22:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
 cronica: d28 22:00 [npc] Evaristo, das miudezas: away
 cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
 cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]

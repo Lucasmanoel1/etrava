@@ -54,7 +54,7 @@ any:
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você não me pede favor nenhum. Isso facilita o meu dia mais do que imagina.", reply: "Então continuo sem pedir."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Diga o que for, por favor, de forma breve. Tudo o que é dito nesta mesa tende a virar papel.", reply: "Breve: bom dia.", back: "Registrado."}
   - {when: {flag: operario_de_fornal}, text: "Seu nome está em alguma folha minha, como o de todo mundo do Fundo. Não é pessoal.", reply: "Está escrito certo, pelo menos?", back: "Com uma letra a mais. Corrige-se."}
-  - {when: {flag: aprendiz_de_avel}, text: "Não se vê muita gente de Pedra-Mansa no Meio. Não há regulamento contra, eu já procurei.", reply: "Se achar, me avise. Eu volto antes."}
+  - {when: {flag: aprendiz_de_avel}, text: "Não se vê muita gente de Covelas no Meio. Não há regulamento contra, eu já procurei.", reply: "Se achar, me avise. Eu volto antes."}
   - {when: {arc: {id: c3_tracado, stage: greve_perdida}}, text: "Há quem me olhe como se a pasta fosse minha. Ela não é, mas sou eu que carrego.", reply: "Pode pô-la no chão um pouco.", back: "O chão não é meu também."}
   - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Assinei mais nomes este mês do que no ano inteiro. Alguns eu já sei de cor.", reply: "De cor já é lembrar deles.", back: "Não estava na função."}
   - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, text: "Voltou ao Meio o barulho de sempre. Alguém deve gostar dele.", reply: "O silêncio também fazia barulho."}

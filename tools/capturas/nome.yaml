@@ -1,0 +1,8 @@
+# D-232: o nome novo do jogo e da vila. gradlew :game-client:captures -Proteiro=nome
+padrao: {semente: 7, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: menu, tamanhos: [[1280, 720], [1920, 1080]], tela: menu, area: vila, cmds: ["menu"]}
+  - {nome: abertura, tela: jogo, cmds: ["abertura"]}
+  - {nome: mapa, tela: jogo, area: vila, cmds: ["mapa comarca"]}
+  - {nome: creditos, tela: menu, cmds: ["creditos"]}

@@ -206,7 +206,7 @@ public final class Caravanas {
         String id = carta.get("letterId");
         if (content.items().get(id) == null) LOG.warn("carta {} sem item em items.yaml: entregue mesmo assim", id);
         world.inventory.merge(id, 1, Integer::sum);
-        cronica.anotar("carta", carta.get("capId"), content.text("carta.cronica." + id, content.text("carta.cronica", "Chegou uma carta de Pedra-Mansa.")));
+        cronica.anotar("carta", carta.get("capId"), content.text("carta.cronica." + id, content.text("carta.cronica", "Chegou uma carta de Covelas.")));
         events.add(new SimEvent.LetterArrived(carta.get("capId"), porQuem));
     }
 

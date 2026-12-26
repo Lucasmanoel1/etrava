@@ -149,7 +149,7 @@ class CaravanaTest {
 
     @Test
     void caravanaDoSalNaoMexeNaComarca() {
-        // R6-06: a caravana do sal anda desde o dia 3 (Cap. II em paralelo, D-165); Pedra-Mansa não sente preço por lugar
+        // R6-06: a caravana do sal anda desde o dia 3 (Cap. II em paralelo, D-165); Covelas não sente preço por lugar
         Simulation sim = Simulation.newGame(real, 3, null, Simulation.PACE_NORMAL);
         sim.fastForward(3 * sim.stateWorld().clock.ticksPerDay());
         assertEquals(java.util.Set.of("caravana_sal"), sim.stateWorld().caravans.keySet());

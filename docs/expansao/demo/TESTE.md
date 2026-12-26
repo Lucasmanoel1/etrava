@@ -16,7 +16,7 @@ Opções: `-Psementes=20`, `-Pthreads=4`, `-Ppolitica=curioso`.
 `gradlew :game-client:bench` ocupa a tela cheia: rodar com a máquina livre.
 
 ## 4. Duas pessoas jogando
-Cada uma joga cerca de 40 minutos, uma por origem, sem ajuda. Quem conhece o jogo fica com Fornal; quem nunca viu, com Pedra-Mansa. Não explique nada: o que a pessoa não entender é o resultado do teste.
+Cada uma joga cerca de 40 minutos, uma por origem, sem ajuda. Quem conhece o jogo fica com Fornal; quem nunca viu, com Covelas. Não explique nada: o que a pessoa não entender é o resultado do teste.
 
 Anotar, com a hora do jogo:
 1. Nos primeiros 5 minutos, soube o que podia fazer? O que fez primeiro?

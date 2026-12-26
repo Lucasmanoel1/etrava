@@ -421,6 +421,10 @@ def prancha(todas, caminho):
 
 
 def main():
+    if os.environ.get("KIT_SO") == "logo":  # só o nome do jogo (D-232)
+        for pele in PELES:
+            pix(pele, "logo", FIXAS["logo"]).save(os.path.join(RAIZ, "assets/ui/peles", pele, "logo.png"))
+        return
     todas = {}
     for pele in PELES:
         pecas = montar(pele)

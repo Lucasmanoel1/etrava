@@ -57,7 +57,7 @@ any:
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Está quente demais para quem nem chegou perto do forno. Vai beber água e não discute.", reply: "Não discuto. Estou indo.", back: "Já é febre, então."}
   - {when: {afflicted: {who: npc, id: insonia, min: 2}}, text: "Passei a noite ouvindo o forno estalar de longe. Ou era o meu joelho.", reply: "Os dois combinam o compasso."}
   - {when: {flag: esteve_fora}, text: "Voltou com o passo mais curto. A estrada cobra no joelho.", reply: "E devolve em outro lugar?", back: "No olho. O seu está mais fundo."}
-  - {when: {flag: aprendiz_de_avel}, text: "Mão de Pedra-Mansa. Lá se bate ferro frio e se conversa muito.", reply: "E sai alguma coisa?", back: "Conversa. Às vezes sai uma foice."}
+  - {when: {flag: aprendiz_de_avel}, text: "Mão de Covelas. Lá se bate ferro frio e se conversa muito.", reply: "E sai alguma coisa?", back: "Conversa. Às vezes sai uma foice."}
   - {when: {flag: operario_de_fornal}, text: "Fornal tem forno maior e gente menor. Aqui é o contrário, e eu prefiro.", reply: "Eu também comecei a preferir.", back: "Fala baixo, que o seis fica vaidoso."}
   - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "O pátio está cheio e ninguém quer ser o primeiro. Parece ferro frio esperando martelo.", reply: "Alguém tem que dar a primeira batida.", back: "Tem. E eu já estou velha para ser sempre eu."}
   - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Fico de pé, que sentada eu não convenço ninguém.", reply: "Então eu fico de pé junto."}

@@ -1,4 +1,4 @@
-# PROGRESS — ETRAVA
+# PROGRESS — Dívida de Sal (nome interno: ETRAVA)
 
 Última atualização: 2026-12-25
 
@@ -7,6 +7,13 @@
 - **Marco atual:** **0.2.0 fechada** (R8 aprovado, D-172; etiqueta `v0.2.0`). **0.3 aberta** (D-173, plano aprovado). **F0 feito** (saves do esquema 8, prancha de Caldris aprovada por delegação, D-174). F1 aprovado (D-176). F2 — a fatia de Fornal aprovada (D-178). F3 aprovado (D-180). F4 aprovado (D-183). F5 aprovado (D-185). F6+F7 aprovados (D-188). F8 aprovado: **0.3.0 fechada** (etiqueta `v0.3.0`, D-190). **Fase U — interface** aberta antes da 0.4 (`docs/expansao/fase-u/PLANO.md`): **U0 feito, no portão visual** (D-191: uma estrutura, pele por região — Ferrugem ferro e couro, Caldris latão e feltro). Prancha em `docs/capturas/u0/prancha_u0.png`; comparações `comparar_*.png`. Direção aprovada pelo diretor ("ficou muito bom"); acabamento feito. U1 feito tecnicamente (D-192: peles no jogo, troca por região, tinta de papel, couro em ladrilho, contraste), mas **reprovado pelo diretor**: "feio, simples, desalinhado; do U0 para o U1 parece downgrade". Causa: a interface do jogo desenha 1 px de arte por px de tela em 720p (as maquetes usaram 2) e os layouts são os antigos. **Leia `docs/expansao/fase-u/REVISAO-U1.md` antes de tudo.** U1b feito e aprovado "por hora" (D-193; o diretor não gosta do ferro antigo). U3 feito (D-194). U2 feito e aprovado (D-195: folha de couro sem ferro). **U4 feito** (D-196, `docs/expansao/fase-u/U4.md`); **U5 feito, na parada** (D-197: conversa e telas pela referência `docs/fiz-com-IA.png`, ícones com acabamento): a folha em todas as telas pelo tema, os UT-01 a UT-06 medidos e a versão **0.3.5**. Etiqueta `v0.3.5` criada (D-198). **0.4 — Sobrenatural (Fase S) aberta:** plano em `docs/expansao/v0.4/PLANO.md` (S0–S6, ST-01 a ST-11). **S0 feito:** conferência em `v0.4/S0.md`, espinhas das práticas e de D1 em `v0.4/ESPINHAS.md`, saves `esquema9_*` em `core-sim/src/test/resources/saves/`, cartões do S1 em `v0.4/S1.md`. **S1 aprovado** (D-199). **S2 aprovado** (D-200). **O caminho agora é `docs/expansao/demo/PLANO.md`: 10 etapas até a demo** (D-201). **Etapa 1 (S3) aprovada** (D-202). **Etapa 2 (aberturas de conversa) aprovada** (D-203). Medalhão do relógio refeito a pedido do diretor (D-204, `docs/capturas/medalhao/comparar.png`, roteiro `medalhao`). **Etapa 3 (história do nó de cobre, S4) aprovada** (D-205; "o sol ficou perfeito"). **Etapas 4, 5 e 6 (aberturas de todo mundo e frases de passante) aprovadas** (D-206, D-207). **Etapa 7 (fim da demo no dia 60) aprovada** (D-208). **Etapa 8 (começo e acabamento) e os pedidos seguintes aprovados** (D-209 a D-211). **Etapa 9 (teste geral): parte automática feita, falta gente jogando** (D-212). **Etapa 10 (entrega): pacote 0.4.0 pronto, na parada; falta testar noutro PC** (D-213).
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
+
+## Nome novo, executável e planos (D-232, D-233) — PARADA, para o diretor aprovar os planos
+**Feito (2026-12-25):** o jogo virou **Dívida de Sal** e a vila, **Covelas**; logotipo e ícone novos; "Dívida de Sal.exe" na área de trabalho, que sempre abre a versão atual do `main`.
+
+**A aprovar:** `docs/expansao/demo/FECHAMENTO.md`, `docs/expansao/demo/FORNAL-GRANDE.md`, `docs/expansao/v0.5/PLANO.md`.
+
+**Próximo passo:** com o sim do diretor, onda 1 de Fornal (Rua das Lanternas), só o mapa cinza, e parar para ele andar.
 
 ## Etapa 9: os primeiros estreantes (D-229 a D-231) — PARADA, para o diretor jogar
 **Feito (2026-12-25):** quatro agentes revisaram a demo: dois jogaram os primeiros dias (um por origem), um leu o código e um leu 666 textos. Tudo o que acharam foi corrigido, menos o que está em "Não resolvido".

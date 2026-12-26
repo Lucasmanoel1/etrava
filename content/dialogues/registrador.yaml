@@ -68,7 +68,7 @@ nodes:
     text: "Está sob averiguação, na forma do edital. Come, dorme, e ninguém lhe fez mal; é o que posso certificar."
     effects: [{learn: {who: player, fact: avel_guardado_no_vau, certainty: claim}}]
     choices:
-      - {text: "Ele é de Pedra-Mansa.", goto: de_pedra_mansa}
+      - {text: "Ele é de Covelas.", goto: de_pedra_mansa}
       - {text: "Certificado e anotado."}
   de_pedra_mansa:
     text: "Hoje ele é de onde o edital mandar. Perguntas por escrito, em duas vias."

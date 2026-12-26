@@ -38,7 +38,7 @@ class RotinaTest {
         db.groups().values().forEach(g -> valores.put(g.id(), g.start()));
         assertEquals("caldris", Rotina.regiaoDaOrigem(db, "fornal"));
         assertFalse(Rotina.gruposVisiveis(db.groups(), valores, Rotina.regiaoDaOrigem(db, "fornal")).isEmpty());
-        // Pedra-Mansa: nenhum grupo de Caldris aparece
+        // Covelas: nenhum grupo de Caldris aparece
         assertTrue(Rotina.gruposVisiveis(db.groups(), valores, Rotina.regiaoDaOrigem(db, "pedra_mansa")).isEmpty());
         // ...a não ser que o jogador tenha mexido com um
         valores.put("guarda", -20);

@@ -34,7 +34,7 @@ public final class ContentDb {
      * @param wakeAt onde se acorda depois de uma derrota não letal aqui ("area/ponto"); ausente = na própria área
      * @param finder NPC que encontra o jogador desacordado (fica sabendo e lembra); pode faltar
      * @param interior dentro de uma construção: luz própria (lareira, lampião), sem dia e noite lá fora
-     * @param place  lugar nomeado a que a área pertence (Pedra-Mansa, Posto…): entrar a primeira vez anota (RF-007)
+     * @param place  lugar nomeado a que a área pertence (Covelas, Posto…): entrar a primeira vez anota (RF-007)
      * @param mapPos onde a área fica no mapa ilustrado, de 0 a 1 em cada eixo (RF-385)
      * @param music  faixa de música da área (ID de asset); ausente = a da exploração
      * @param ambience som ambiente da área; o cliente acrescenta {@code .dia}/{@code .noite} se existir

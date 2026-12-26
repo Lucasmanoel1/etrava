@@ -4,8 +4,8 @@
   spread: wide
   tags: [teste]
   versions:
-    - {id: base, text: "Aconteceu uma coisa em Pedra-Mansa."}
-    - {id: torta, text: "Dizem que aconteceu coisa pior em Pedra-Mansa."}
+    - {id: base, text: "Aconteceu uma coisa em Covelas."}
+    - {id: torta, text: "Dizem que aconteceu coisa pior em Covelas."}
   interpretations: {zz_faccao_c: torta}
 - id: zz_noticia_local
   layer: V0

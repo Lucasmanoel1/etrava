@@ -75,10 +75,10 @@ nodes:
       - text: "E a lista?"
         when: {has: {item: lista_oren}}
         goto: bv_lista
-      - text: "E o ferreiro de Pedra-Mansa?"
+      - text: "E o ferreiro de Covelas?"
         when: {all: [{arc: {id: a2_avel, stage: [confessa, encontrado, partiu, averiguacao]}}, {opinion: {npc: estranho, min: 40}}]}
         goto: bv_avel
-      - text: "E o ferreiro de Pedra-Mansa?"
+      - text: "E o ferreiro de Covelas?"
         when: {all: [{arc: {id: a2_avel, stage: [confessa, encontrado, partiu, averiguacao]}}, {opinion: {npc: estranho, max: 39}}]}
         goto: bv_avel_calado
       - {text: "Boa noite."}

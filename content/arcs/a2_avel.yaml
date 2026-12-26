@@ -94,7 +94,7 @@ stages:
   confessa:
     terminal: true
     outcome: leve
-    chronicle: Avel contou ao aprendiz uma parte do que foi antes de Pedra-Mansa, e ficou
+    chronicle: Avel contou ao aprendiz uma parte do que foi antes de Covelas, e ficou
     onEnter:
       - {learn: {who: player, fact: avel_trabalhou_em_mir, certainty: claim}}
       - {learn: {who: player, fact: iria_um_nome, certainty: claim}}

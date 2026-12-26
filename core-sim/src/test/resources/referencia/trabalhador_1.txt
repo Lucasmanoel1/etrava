@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: aabc97ac74506bda2d543cdef4f7114649502e6a067a2bcac8a4e72d2a05a38f
+hash: f5932881c9aef245cefc6013d608030ac19f76efefae2dc892b7fd6eed1c8f40
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -946,7 +946,7 @@ cronica: d18 22:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d18 22:01 [jogador.area] Foi para oficina
 cronica: d18 22:01 [jogador.area] Foi para vila
 cronica: d18 22:01 [jogador.area] Foi para estrada
-cronica: d18 23:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d18 23:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d19 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d19 06:00 [jogador.area] Foi para oficina
 cronica: d19 08:00 [caravana] A caravana do sal chegou sem problemas.
@@ -1258,7 +1258,7 @@ cronica: d25 22:00 [jogador.area] Foi para oficina
 cronica: d25 22:00 [jogador.area] Foi para vila
 cronica: d25 22:00 [jogador.area] Foi para estrada
 cronica: d26 01:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
-cronica: d26 04:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d26 04:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
 cronica: d26 04:00 [npc] Evaristo, das miudezas: away
 cronica: d26 06:00 [arco] O irmão transferido: Emil Kell voltou ao mercado e parou de perguntar pelo irmão [desfecho ambiguo]
 cronica: d26 06:00 [jogador.dormiu] Dormiu até de manhã

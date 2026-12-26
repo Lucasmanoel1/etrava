@@ -1,4 +1,4 @@
-# Móveis de Brasa-Velha (R5-10): tijolo, ferro, chapa e madeira escura. Mesma tarefa dos móveis de Pedra-Mansa
+# Móveis de Brasa-Velha (R5-10): tijolo, ferro, chapa e madeira escura. Mesma tarefa dos móveis de Covelas
 # (tipo moveis); as formas novas estão no fim de moveis.py. Pegadas em content/props/ferrugem_cidade.yaml.
 tipo: moveis
 id: moveis_ferrugem

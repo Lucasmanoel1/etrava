@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * Gera a região do MVP (PRD 6.3, D-067): Pedra-Mansa ({@code vila.tmj}), a estrada com o
+ * Gera a região do MVP (PRD 6.3, D-067): Covelas ({@code vila.tmj}), a estrada com o
  * Posto da Encruzilhada ({@code estrada.tmj}) e quatro interiores (oficina de Avel,
  * taverna, moinho e casa da curandeira). {@code gradlew generateRegion} sobrescreve os
  * arquivos; depois de gerados, podem ser editados no Tiled.
@@ -90,7 +90,7 @@ public final class GenerateRegion {
         for (int y = y0; y < y1; y++) thing(m, "cerca_y", x, y + 0.5);
     }
 
-    // ================================================================ Pedra-Mansa
+    // ================================================================ Covelas
 
     private MapBuilder vila() {
         MapBuilder m = new MapBuilder(64, 64, GRAMA);

@@ -452,7 +452,7 @@ class ArcsTest {
         sim.applyNow(List.of(new Effect.Arc("e2_sal", "subiu"), new Effect.Opinion("moleiro", -60)));
         List<String> later = sim.previewEpilogue();
         assertTrue(later.stream().anyMatch(l -> l.contains("sal de remédio")));
-        assertTrue(later.stream().anyMatch(l -> l.startsWith("Há portas em Pedra-Mansa")), "prioridade maior vence o padrão");
+        assertTrue(later.stream().anyMatch(l -> l.startsWith("Há portas em Covelas")), "prioridade maior vence o padrão");
         assertEquals(cut.get(0), later.get(0), "a ordem dos espaços é fixa");
 
         assertTrue(content.epilogue().fragments().size() >= 15, "RF-163 pede pelo menos 15 fragmentos");

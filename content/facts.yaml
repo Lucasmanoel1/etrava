@@ -297,7 +297,7 @@
   spread: local
   tags: [avel]
   versions:
-    - {id: base, text: "Avel chegou a Pedra-Mansa há uns vinte e quatro anos, numa carroça, com uma criança de colo."}
+    - {id: base, text: "Avel chegou a Covelas há uns vinte e quatro anos, numa carroça, com uma criança de colo."}
     - {id: exagero, text: "Avel chegou aqui com duas crianças. Uma ele deixou no caminho."}
 
 - id: comitiva_registra_terras
@@ -363,7 +363,7 @@
   spread: local
   tags: [avel]
   versions:
-    - {id: base, text: "Avel foi embora de Pedra-Mansa de noite, sem avisar ninguém."}
+    - {id: base, text: "Avel foi embora de Covelas de noite, sem avisar ninguém."}
     - {id: exagero, text: "Avel fugiu. Quem foge deve."}
 
 - id: avel_levado
@@ -638,7 +638,7 @@
   spread: wide
   tags: [posto, jogador]
   versions:
-    - {id: base, text: "Os saqueadores foram ao Posto de noite. O aprendiz de Pedra-Mansa estava lá, e eles levaram pouco."}
+    - {id: base, text: "Os saqueadores foram ao Posto de noite. O aprendiz de Covelas estava lá, e eles levaram pouco."}
 
 - id: posto_roubado
   layer: V0
@@ -671,7 +671,7 @@
   spread: local
   tags: [festa, cemiterio, ferrovia]
   versions:
-    - {id: base, text: "O velho Anselmo disse na festa que vão passar o trem por cima dos mortos de Pedra-Mansa."}
+    - {id: base, text: "O velho Anselmo disse na festa que vão passar o trem por cima dos mortos de Covelas."}
     - {id: piada, text: "Anselmo bebeu e disse que os mortos vão andar de trem."}
 
 - id: estacas_no_cemiterio
@@ -688,7 +688,7 @@
   spread: none
   tags: [ferrovia, comitiva, documento]
   versions:
-    - {id: base, text: "No traçado da agrimensora, a linha da ferrovia de Caldris passa por cima do cemitério de Pedra-Mansa."}
+    - {id: base, text: "No traçado da agrimensora, a linha da ferrovia de Caldris passa por cima do cemitério de Covelas."}
 
 - id: festa_foi_boa
   layer: V0
@@ -729,7 +729,7 @@
   spread: none
   tags: [cemiterio, firmino]
   versions:
-    - {id: base, text: "Firmino guarda um livro com cada enterro de Pedra-Mansa desde o tempo do avô dele."}
+    - {id: base, text: "Firmino guarda um livro com cada enterro de Covelas desde o tempo do avô dele."}
 
 - id: edital_caldris
   layer: V0

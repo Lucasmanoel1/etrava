@@ -26,7 +26,7 @@ act2:
   - {text: "Dorme cedo quem pode. Eu não posso.", reply: "Eu durmo um pouco por você.", back: "Dorme bem, então. Faz direito."}
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
-  - {now: true, when: {flag: carta_praca_levada}, text: "Deixei um recado em Pedra-Mansa e ninguém respondeu. Deve ser resposta.", reply: "Ou o papel se perdeu.", back: "Com uma pedra em cima? Pedra não perde nada."}
+  - {now: true, when: {flag: carta_praca_levada}, text: "Deixei um recado em Covelas e ninguém respondeu. Deve ser resposta.", reply: "Ou o papel se perdeu.", back: "Com uma pedra em cima? Pedra não perde nada."}
   - {when: {weather: chuva}, text: "Chuva na ronda. Pé molhado a noite toda.", reply: "Pendura as meias no fogo.", back: "Que meias?"}
   - {when: {time: {hourFrom: 20, hourTo: 23}}, text: "Ronda daqui a pouco. Aproveito a perna parada.", reply: "Então não gasto a sua perna."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você. Senta, se quiser. Eu já sentei.", reply: "Sento.", back: "Chega para cá. Esse lado é o bom."}

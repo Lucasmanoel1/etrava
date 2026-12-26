@@ -15,7 +15,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
- * F6-06 (F7): o fim do dia 30 dá o epílogo do capítulo de quem joga (Fornal ou Pedra-Mansa, cada um o seu);
+ * F6-06 (F7): o fim do dia 30 dá o epílogo do capítulo de quem joga (Fornal ou Covelas, cada um o seu);
  * a agrimensora está em Fornal nos dias 1 a 6 e depois some de lá; a história de Nalia chega torta a Fornal.
  */
 class IntegracaoFornalTest {
@@ -41,9 +41,9 @@ class IntegracaoFornalTest {
     void cadaCapituloTemOSeuEpilogo() {
         String fornal = String.join(" ", epilogoAoFimDoDia30("fornal"));
         assertTrue(fornal.contains("Trinta dias em Fornal"), fornal);
-        assertFalse(fornal.contains("Pedra-Mansa"), fornal);
+        assertFalse(fornal.contains("Covelas"), fornal);
         String pedra = String.join(" ", epilogoAoFimDoDia30("pedra_mansa"));
-        assertTrue(pedra.contains("Trinta dias em Pedra-Mansa"), pedra);
+        assertTrue(pedra.contains("Trinta dias em Covelas"), pedra);
         assertFalse(pedra.contains("Fornal"), pedra);
     }
 

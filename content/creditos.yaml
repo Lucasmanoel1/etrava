@@ -2,7 +2,7 @@
 # A regra VT-17 do validador confere esta lista contra os manifestos: toda música/obra CC BY
 # precisa de uma seção com o mesmo "autor" e com todos os títulos nas "linhas".
 - secao: Criação
-  linhas: ["ETRAVA — um jogo de Lucas"]
+  linhas: ["Dívida de Sal — um jogo de Lucas"]
 - secao: Música
   autor: Kevin MacLeod (incompetech.com)
   licenca: CC-BY-4.0

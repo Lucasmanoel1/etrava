@@ -55,5 +55,5 @@ any:
   - {when: {flag: esteve_fora}, text: "Sumiu e voltou. Na minha família quem volta traz notícia; trouxe?", reply: "Trouxe: a estrada está cheia.", back: "Isso é velho. Mas o jeito de contar é novo."}
   - {when: {flag: entreposto_sem_sal}, text: "Balcão vazio e balança limpa. Ainda bem que a família não vê.", reply: "Eu digo que vi tudo cheio.", back: "Mentira boa. Você daria um primo."}
   - {when: {flag: sal_de_fora}, text: "Hoje eu não barganho. Nem com parente.", reply: "Então fico do lado, sem preço.", back: "...Obrigada. Isso não tem na tabela."}
-  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa compra pouco sal e paga direito. Minha mãe gostava de gente de lá.", reply: "A gente salga pouco e conversa muito.", back: "Ela dizia o contrário. Que vocês calavam bem."}
+  - {when: {flag: aprendiz_de_avel}, text: "Covelas compra pouco sal e paga direito. Minha mãe gostava de gente de lá.", reply: "A gente salga pouco e conversa muito.", back: "Ela dizia o contrário. Que vocês calavam bem."}
   - {when: {flag: operario_de_fornal}, text: "Fornal paga com moeda dura e reclama em voz alta. Já negociei com gente pior.", reply: "Com quem foi pior?", back: "Com um primo. Levei o sal e ele, a cadeira."}

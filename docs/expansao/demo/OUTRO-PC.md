@@ -1,6 +1,6 @@
 # Etapa 10 da demo: o pacote em outro computador
 
-O zip fica em `game-client/build/package/Etrava-0.4.0-win.zip`. Refazer e testar aqui: `gradlew :game-client:testePacote`.
+O zip fica em `game-client/build/package/DividaDeSal-0.4.0-win.zip`. Refazer e testar aqui: `gradlew :game-client:testePacote`.
 
 Esse teste extrai o zip numa pasta com espaço e acento, tira o Java do ambiente, usa um perfil vazio e joga 40 s sozinho. Ele não mostra o que depende de outra máquina: placa de vídeo, aviso do Windows, antivírus e som. Para isso, noutro PC:
 

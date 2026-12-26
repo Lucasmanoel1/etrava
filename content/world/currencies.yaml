@@ -4,5 +4,5 @@
 #   plural: nome no plural
 # Nomes provisórios até o diretor aprovar (ver glossario.yaml).
 
-- {id: cobre, name: moeda, plural: moedas}     # a de Pedra-Mansa e das Terras de Ferrugem
+- {id: cobre, name: moeda, plural: moedas}     # a de Covelas e das Terras de Ferrugem
 - {id: ficha, name: ficha, plural: fichas}     # a de Caldris

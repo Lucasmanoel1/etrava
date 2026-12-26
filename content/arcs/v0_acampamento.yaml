@@ -1,4 +1,4 @@
-# R7 (junção, D-168): o acampamento do vau. O A2 manda Sena e Aurel embora de Pedra-Mansa (e Avel, em
+# R7 (junção, D-168): o acampamento do vau. O A2 manda Sena e Aurel embora de Covelas (e Avel, em
 # `averiguacao`, com eles); no dia 31 eles reaparecem no vau, onde as agendas do R7-04 os põem
 # (`time {dayMin: 31}`). Sena sempre; Aurel e Avel só se o A2 terminou em `averiguacao` (NARRATIVA §2.3,
 # "O rastro de Avel"). Nenhum estágio antes do dia 31 tem efeito: o Cap. I fica igual.
@@ -22,7 +22,7 @@
     com_avel:
       terminal: true
       outcome: neutro
-      chronicle: os agrimensores de Caldris montaram acampamento no vau, e o oficineiro de Pedra-Mansa está com eles, sob guarda
+      chronicle: os agrimensores de Caldris montaram acampamento no vau, e o oficineiro de Covelas está com eles, sob guarda
       onEnter:
         - {npcStatus: {id: agrimensora, status: present}}
         - {npcStatus: {id: registrador, status: present}}

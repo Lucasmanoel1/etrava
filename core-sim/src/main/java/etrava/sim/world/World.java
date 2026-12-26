@@ -98,7 +98,7 @@ public final class World implements WorldView {
     // ---- vida do personagem (M5): dinheiro, mochila, corpo, habilidades, fome
     /** Dinheiro por moeda (content/world/currencies.yaml): moeda → quantia. Ordem estável. */
     public final Map<String, Integer> moedas = new TreeMap<>();
-    /** A moeda de quando nada diz outra: a de Pedra-Mansa. */
+    /** A moeda de quando nada diz outra: a de Covelas. */
     public static final String MOEDA_PADRAO = "cobre";
     /** Área → moeda da região do lugar da área; ligada pela troca de área. */
     public java.util.function.Function<String, String> moedaDaArea = a -> MOEDA_PADRAO;

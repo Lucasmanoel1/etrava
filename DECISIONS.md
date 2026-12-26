@@ -1725,3 +1725,16 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Mapa:** região sem mapa desenhado (Fornal) mostra a lista dos lugares visitados, em vez do vale de Pedra-Mansa.
 - **Outros:** Avel não conta como novidade o que nega (`quiet`); Celi continua dando serviço depois do cachorro; o caderno abre onde há algo escrito e para o relógio; 22 itens sem ícone usam um parecido até terem o seu.
 - **Referência:** as cinco crônicas do trabalhador foram regravadas. Só o hash mudou, por causa do silêncio de Avel e do contador de serviços no Posto; sem os dois, a antiga confere.
+
+## D-232 — O jogo se chama Dívida de Sal; a vila, Covelas; e há um executável que não envelhece
+- **Data:** 2026-12-25, a pedido do diretor ("etrava é muito feio"; "coloca outro mais realista").
+- **Jogo:** **Dívida de Sal**. Junta a Crise do Sal, a mecânica central (o preço passa de uma pessoa a outra) e o submundo que ele quer na 0.5. Uma busca rápida não achou jogo com esse nome na Steam; falta a busca de marca. Descartados: Sal e Ferrugem (perto de Salt and Sanctuary e de Rust), Nó de Cobre (é só um arco).
+- **Vila:** **Covelas**, nome de povoado comum, que quer dizer "pequenas covas": a terra cede e há algo embaixo dela. Só o texto mudou: 148 trocas. O id `pedra_mansa` e os documentos antigos ficam.
+- **Código:** pacotes, tarefas e variáveis continuam `etrava`. Saves antigos em `%APPDATA%\Etrava` continuam valendo; quem nunca jogou grava em `Divida de Sal`.
+- **Executável:** `tools/atalho/criar.ps1` põe "Dívida de Sal.exe" na área de trabalho. Ele não leva o jogo dentro: compila o que mudou e abre; se o código estiver quebrado, abre a última versão que funcionou.
+- **Referência:** crônicas regravadas; a única diferença é o nome da vila (e o hash).
+
+## D-233 — A demo fecha maior, e só depois vem a loja
+- **Data:** 2026-12-25. O jogo será pago, na Steam; nada de itch.io antes.
+- **Decisão:** `demo/FECHAMENTO.md` (ordem até a etiqueta), `demo/FORNAL-GRANDE.md` (quatro bairros, 23 lugares, em ondas com portão visual) e `v0.5/PLANO.md` (o submundo como centro da 0.5; a política vira consequência). A etiqueta v0.4.0 espera a cidade.
+- **[A APROVAR]** os três planos, antes de qualquer mapa ou arte.

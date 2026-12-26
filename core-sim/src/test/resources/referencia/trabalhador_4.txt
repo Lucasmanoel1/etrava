@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 48b6137f3da931452472ad0d95bbcb5d333365618970bd40ce8708a4f8bcb853
+hash: c5c1a5152cf86ff8f446727287da19003ca1092d70ba7690476dd431614e5755
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -1100,7 +1100,7 @@ cronica: d22 06:00 [jogador.area] Foi para vila
 cronica: d22 07:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
 cronica: d22 09:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d22 10:00 [npc] Oren, o homem de fora: departed
-cronica: d22 10:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d22 10:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d22 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d22 10:00 [jogador.area] Foi para oficina
 cronica: d22 10:00 [jogador.area] Foi para vila
@@ -1474,7 +1474,7 @@ cronica: d28 20:01 [jogador.area] Foi para estrada
 cronica: d28 21:01 [jogador.area] Foi para oficina
 cronica: d28 21:01 [jogador.area] Foi para vila
 cronica: d28 21:01 [jogador.area] Foi para estrada
-cronica: d28 22:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d28 22:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
 cronica: d28 22:00 [npc] Evaristo, das miudezas: away
 cronica: d28 22:01 [jogador.area] Foi para oficina
 cronica: d28 22:01 [jogador.area] Foi para vila

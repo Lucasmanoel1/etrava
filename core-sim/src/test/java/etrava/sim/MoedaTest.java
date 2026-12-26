@@ -69,7 +69,7 @@ class MoedaTest {
         sim.stateWorld().trade = new TradeSession("taverna", false);
         int preco = sim.economy().buyPrice(content.merchants().get("taverna"), content.items().get("pao"));
         passo(sim, new Command.Buy("pao"));
-        assertEquals(8 - preco, sim.view().money(), "em Pedra-Mansa o pão sai do cobre, como sempre");
+        assertEquals(8 - preco, sim.view().money(), "em Covelas o pão sai do cobre, como sempre");
 
         regiaoDeFichas();
         assertEquals("ficha", sim.view().moedaLocal());

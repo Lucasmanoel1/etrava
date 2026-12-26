@@ -44,7 +44,7 @@ nodes:
         goto: ensinado
       - {text: "Volto com um pão."}
   ensinado:
-    text: "Procura em Pedra-Mansa, que lá se perde muito e se fala pouco. E escreve num papel o que não quer perder. Eu escrevi tarde."
+    text: "Procura em Covelas, que lá se perde muito e se fala pouco. E escreve num papel o que não quer perder. Eu escrevi tarde."
   o_no:
     text: "Disso eu corro. O que eu faço, eu pago. Quem usa isso aí manda a conta para o vizinho, e o vizinho nem sabe que comeu."
     effects: [{learn: {who: player, fact: no_passa_adiante, certainty: claim}}]

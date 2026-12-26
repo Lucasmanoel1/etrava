@@ -289,14 +289,14 @@
     - {speaker: caravaneira, text: "A gente passa antes dele e cobra depois. Preço de estrada é o primeiro a subir."}
   facts: [diplomata_vai_negociar]
 
-# ---------------------------------------------------------------- Pedra-Mansa
+# ---------------------------------------------------------------- Covelas
 
 - id: bv_grao_de_pedra_mansa
   participants: [garran, vicente]
   when: {all: [{time: {hourFrom: 17.5, hourTo: 18.5}}, {arc: {id: p1_taxa, stage: paga_grao}}]}
   cooldownHours: 0
   lines:
-    - {speaker: garran, text: "Pedra-Mansa pagou?"}
+    - {speaker: garran, text: "Covelas pagou?"}
     - {speaker: vicente, text: "Em grão. Gostei: grão não discute o troco."}
     - {speaker: garran, text: "Grão estraga."}
     - {speaker: vicente, text: "Então a Rota come cedo."}

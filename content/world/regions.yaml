@@ -8,7 +8,7 @@
   name: Interior das Terras de Ferrugem
   civilization: terras_ferrugem
   art: ferrugem
-  map: ilustracao.mapa_regiao   # R5-16 (o vale de Pedra-Mansa continua em ilustracao.mapa, aba Comarca)
+  map: ilustracao.mapa_regiao   # R5-16 (o vale de Covelas continua em ilustracao.mapa, aba Comarca)
   currency: cobre
   calendar: ferrugem          # F6-01: meses da cultura (world/calendars.yaml)
   weather: {sol: 0.5, nublado: 0.3, chuva: 0.2}   # chance por dia, na ordem; soma 1

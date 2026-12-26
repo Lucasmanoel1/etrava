@@ -57,7 +57,7 @@ nodes:
 
   # ---- Capítulo II (R7-04): o acampamento do vau
   vau:
-    text: "Armei aqui porque a água é boa e o chão segura estaca. Em Pedra-Mansa eu media um campo de cada vez; aqui me deram uma margem."
+    text: "Armei aqui porque a água é boa e o chão segura estaca. Em Covelas eu media um campo de cada vez; aqui me deram uma margem."
     effects: [{learn: {who: player, fact: acampamento_no_vau, certainty: witnessed}}]
     choices:
       - {text: "Essas estacas são da ferrovia?", alts: ["Estaca de trilho, essas?", "É o trem que vem por aqui?"], goto: estacas_vau}

@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 1, 30 dias
-hash: d1c89e0b03b09c250b7b44c75c6caf5fec84d61e952233541791ea0d023b6c91
+hash: 72de176c70dbbf1b0880c44b75a3e92024445e5bb1671757900af21c2aa339a8
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -226,7 +226,7 @@ cronica: d18 21:00 [arco] A estrutura enterrada: o registrador de Caldris anotou
 cronica: d18 21:00 [prop] buraco_campo agora está: tapado
 cronica: d18 21:00 [arco] Os apostadores da taverna: Lauro e Ciro voltaram a jogar dois dias depois, como se nada fosse [desfecho leve]
 cronica: d18 22:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
-cronica: d18 23:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d18 23:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d19 08:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d19 08:00 [npc] A caravaneira: present
 cronica: d19 08:00 [npc] O carroceiro: present
@@ -294,7 +294,7 @@ cronica: d25 22:00 [npc] O carroceiro: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d26 01:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
-cronica: d26 04:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d26 04:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
 cronica: d26 04:00 [npc] Evaristo, das miudezas: away
 cronica: d26 06:00 [arco] O irmão transferido: Emil Kell voltou ao mercado e parou de perguntar pelo irmão [desfecho ambiguo]
 cronica: d26 08:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]

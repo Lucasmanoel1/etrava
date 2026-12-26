@@ -20,10 +20,10 @@
   tags: [aflicao, assunto, pedra_mansa]
   interpretations: {pedra_mansa: castigo, brasa_velha: doenca, posto: doenca, fornal: doenca, comitiva: doenca, cantoes: feitico, rota: feitico}
   versions:
-    - {id: base, text: "Tem mais de um em Pedra-Mansa sem dormir direito, e começou quase junto."}
-    - {id: castigo, text: "Quando adoece um, é azar. Quando adoecem vários em Pedra-Mansa, alguém fez por merecer."}
-    - {id: doenca, text: "É doença que anda por Pedra-Mansa. Pega de quem bebe da mesma água."}
-    - {id: feitico, text: "Alguém botou peso em Pedra-Mansa. Doença não escolhe casa desse jeito."}
+    - {id: base, text: "Tem mais de um em Covelas sem dormir direito, e começou quase junto."}
+    - {id: castigo, text: "Quando adoece um, é azar. Quando adoecem vários em Covelas, alguém fez por merecer."}
+    - {id: doenca, text: "É doença que anda por Covelas. Pega de quem bebe da mesma água."}
+    - {id: feitico, text: "Alguém botou peso em Covelas. Doença não escolhe casa desse jeito."}
 
 - id: gente_adoecendo_em_brasa_velha
   layer: V0

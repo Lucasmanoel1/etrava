@@ -46,7 +46,7 @@
   spread: local
   tags: [no_de_cobre, celi]
   versions:
-    - {id: base, text: "Celi foi embora de Pedra-Mansa. Ninguém mandou. Só pararam de comprar as maçãs."}
+    - {id: base, text: "Celi foi embora de Covelas. Ninguém mandou. Só pararam de comprar as maçãs."}
     - {id: castigo, text: "Botaram Celi para fora, e no dia seguinte todo mundo dormiu até tarde."}
 
 - id: celi_de_cama

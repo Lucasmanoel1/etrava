@@ -7,9 +7,9 @@ M8, V8 = 'docs/capturas/m8', 'docs/capturas/v8'
 ROTULOS = ('M8', 'V8')
 PARES = [('vila_dia', 'vila_dia'), ('vila_noite', 'vila_noite'), ('taverna', 'taverna'), ('posto', 'posto'),
          ('estrutura', 'estrutura'), ('menu', 'menu'), ('dialogo', 'conversa'), ('mochila', 'mochila')]
-if len(sys.argv) > 1 and sys.argv[1] == 'r2':   # R2-07: Pedra-Mansa (vila) × Brasa-Velha, por hora
+if len(sys.argv) > 1 and sys.argv[1] == 'r2':   # R2-07: Covelas (vila) × Brasa-Velha, por hora
     M8 = V8 = 'docs/capturas/r2'
-    ROTULOS = ('Pedra-Mansa', 'Brasa-Velha')
+    ROTULOS = ('Covelas', 'Brasa-Velha')
     PARES = [(f'vila_{h}', f'bv_{h}') for h in ('dia', 'entardecer', 'noite')]
 os.makedirs(V8 + '/comparacao', exist_ok=True)
 linhas = []

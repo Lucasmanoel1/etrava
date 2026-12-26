@@ -1,4 +1,4 @@
-"""Ícone do jogo (etapa 10 da demo): o E do logotipo, em brasa, sobre couro escuro.
+"""Ícone do jogo (etapa 10 da demo): o D do logotipo, em brasa, sobre couro escuro.
 
 python tools/art/icone_jogo.py [pasta de saída]
 Grava icone_16/32/48/128.png (janela, em game-client/src/main/resources/etrava) e etrava.ico
@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 RAIZ = Path(__file__).resolve().parents[2]
-E_NO_LOGO = (69, 26, 106, 72)          # a letra E em peles/ferrugem/logo.png
+E_NO_LOGO = (198, 30, 232, 67)          # a letra D de "DE" em peles/ferrugem/logo.png (D-232)
 FUNDO, BORDA, BRASA = (28, 22, 19, 255), (12, 9, 8, 255), (150, 84, 32, 255)
 
 

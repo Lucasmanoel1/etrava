@@ -2,7 +2,7 @@
 
 Mesmo contrato das formas de construcoes/objetos.py: `f(el, fase)` monta o objeto centrado na origem,
 dentro da pegada do content/props/ferrugem_cidade.yaml (x = leste; Y do Blender = -y do jogo).
-`FORMAS` é somado ao das formas de Pedra-Mansa em tarefas/objetos.py. Sem luz, sem ponto de mundo.
+`FORMAS` é somado ao das formas de Covelas em tarefas/objetos.py. Sem luz, sem ponto de mundo.
 """
 import math
 import random

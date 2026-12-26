@@ -392,7 +392,7 @@
   tags: [comitiva, ferrovia]
   weight: 0.05
   value: 0
-  text: "Pedra-Mansa, folha 3. Linha de eixo: do marco da Encruzilhada ao vau do sul, reta. Observação: atravessa campo-santo (aprox. 40 sepulturas). Sem desvio previsto. Ao lado, em letra miúda: 'perguntar de novo pelo pessoal de Mir'."
+  text: "Covelas, folha 3. Linha de eixo: do marco da Encruzilhada ao vau do sul, reta. Observação: atravessa campo-santo (aprox. 40 sepulturas). Sem desvio previsto. Ao lado, em letra miúda: 'perguntar de novo pelo pessoal de Mir'."
   use:
     - {learn: {who: player, fact: tracado_ferrovia, certainty: read}}
 

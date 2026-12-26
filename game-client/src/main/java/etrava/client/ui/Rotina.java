@@ -38,7 +38,7 @@ public final class Rotina {
 
     /**
      * Os grupos que o caderno mostra: os da região da origem do jogador e, de qualquer região, os que já saíram do
-     * valor inicial (o jogador mexeu com eles). Na ordem do conteúdo. Quem joga Pedra-Mansa não vê nenhum.
+     * valor inicial (o jogador mexeu com eles). Na ordem do conteúdo. Quem joga Covelas não vê nenhum.
      */
     public static List<GroupDef> gruposVisiveis(Map<String, GroupDef> defs, Map<String, Integer> valores, String regiaoDaOrigem) {
         List<GroupDef> r = new ArrayList<>();

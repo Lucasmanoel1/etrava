@@ -58,7 +58,7 @@
       timeout: {after: {days: 6, jitterHours: 36}, to: suspeita}
 
     suspeita:
-      chronicle: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+      chronicle: em Covelas procuram de quem é a culpa pelas noites sem dormir
       onEnter:
         - {npcStatus: {id: vendedor_no, status: away}}
         - {sustain: {npc: anselmo, id: insonia, qty: 6}}
@@ -115,7 +115,7 @@
     expulsa:
       terminal: true
       outcome: ambiguo
-      chronicle: Celi foi embora de Pedra-Mansa; ninguém mandou, só pararam de comprar as maçãs
+      chronicle: Celi foi embora de Covelas; ninguém mandou, só pararam de comprar as maçãs
       onEnter:
         - {npcStatus: {id: aldea, status: departed}}
         - {learn: {who: anselmo, fact: celi_expulsa, certainty: witnessed}}

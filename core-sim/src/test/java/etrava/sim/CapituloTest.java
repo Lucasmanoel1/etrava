@@ -37,7 +37,7 @@ import org.junit.jupiter.api.io.TempDir;
 class CapituloTest {
     private static final String AREA_REMOTA = "remoto_casa";
     /** A carta da abertura, lida do conteúdo real (R6-21 escreveu `letter:` em todos os fragmentos). */
-    private static final String CARTA_ABERTURA = "Já faz um mês e Pedra-Mansa ainda não assentou. Conto o que deu para saber.";
+    private static final String CARTA_ABERTURA = "Já faz um mês e Covelas ainda não assentou. Conto o que deu para saber.";
 
     @TempDir static Path temp;
     private static ContentDb real;

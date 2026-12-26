@@ -21,7 +21,7 @@ nodes:
       - text: "Quem mais comprou um nó desses?"
         when: {all: [{knowsPractice: nao_queimar}, {arc: {id: d1_no, stage: [em_uso, sintomas]}}]}
         goto: quem
-      - text: "Tem gente sem dormir em Pedra-Mansa."
+      - text: "Tem gente sem dormir em Covelas."
         when: {arc: {id: d1_no, stage: sintomas}}
         goto: gente
       - {text: "Hoje não."}

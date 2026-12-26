@@ -9,7 +9,7 @@ faction: comitiva
 about: "Agrimensora de Caldris. Mede a terra com uma corda de nós e pergunta por Mir quando acha que ninguém escuta."
 relations: [{npc: registrador, kind: amizade}]
 schedule:
-  # Capítulo II (R7-04): a partir do dia 31 ela acampa no vau; antes, a rotina de Pedra-Mansa abaixo
+  # Capítulo II (R7-04): a partir do dia 31 ela acampa no vau; antes, a rotina de Covelas abaixo
   - {from: "22:00", to: "06:00", do: dormir, at: cobre_vau/acampamento, hidden: true, when: {time: {dayMin: 31}}}
   - {from: "07:00", to: "18:00", do: medir, at: cobre_vau/ponte, when: {all: [{time: {dayMin: 31}}, {arc: {id: j3_ponte, stage: [obra, entendem_se]}}]}}
   - {from: "06:00", to: "12:00", do: medir, at: cobre_vau/agrimensora, when: {time: {dayMin: 31}}}

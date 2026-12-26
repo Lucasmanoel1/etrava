@@ -21,14 +21,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * R3-06: a carta de Pedra-Mansa chega com a caravana ao lugar onde o jogador está, ou por um
+ * R3-06: a carta de Covelas chega com a caravana ao lugar onde o jogador está, ou por um
  * viajante depois de 10 dias. Conteúdo: {@code content/} real, {@code mundo_teste/} (lugar
  * {@code remoto}), {@code caravana/} (rota) e {@code carta/} (caravana, membros e o item da carta).
  */
 class CartaTest {
     private static final String AREA_REMOTA = "remoto_casa";
     /** O letter: da abertura do epílogo real (R6-21). */
-    private static final String ABERTURA = "Já faz um mês e Pedra-Mansa ainda não assentou. Conto o que deu para saber.";
+    private static final String ABERTURA = "Já faz um mês e Covelas ainda não assentou. Conto o que deu para saber.";
 
     @TempDir static Path temp;
     private static ContentDb comCaravanaNoRemoto;

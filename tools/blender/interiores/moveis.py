@@ -589,7 +589,7 @@ FORMAS = {f.__name__: f for f in (mesa, mesa_longa, balcao, bancada, mo, cama, b
 
 # ================================================================ Brasa-Velha (R5-10)
 # Móveis da cultura da cidade de tijolo, ferro e escória. Só acréscimos: as formas de cima não mudam.
-# Pegadas em content/props/ferrugem_cidade.yaml; escala igual à da taverna de Pedra-Mansa (mesa 0,8 m,
+# Pegadas em content/props/ferrugem_cidade.yaml; escala igual à da taverna de Covelas (mesa 0,8 m,
 # balcão 1,1 m, cama 2,1 m). Madeira só escura e gasta; nada de madeira clara.
 
 def _mf():

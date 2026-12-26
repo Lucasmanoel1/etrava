@@ -14,8 +14,8 @@
 #   music / ambience: faixa de música e som ambiente (IDs de asset; o cliente acrescenta .dia/.noite)
 
 - id: vila
-  name: Pedra-Mansa
-  place: Pedra-Mansa
+  name: Covelas
+  place: Covelas
   location: pedra_mansa
   map: vila.tmj
   mapPos: [0.23, 0.43]
@@ -34,7 +34,7 @@
 
 - id: oficina
   name: A oficina de Avel
-  place: Pedra-Mansa
+  place: Covelas
   location: pedra_mansa
   map: oficina.tmj
   mapPos: [0.26, 0.28]
@@ -46,7 +46,7 @@
 
 - id: taverna
   name: A taverna
-  place: Pedra-Mansa
+  place: Covelas
   location: pedra_mansa
   map: taverna.tmj
   mapPos: [0.34, 0.40]
@@ -58,7 +58,7 @@
 
 - id: moinho
   name: O moinho
-  place: Pedra-Mansa
+  place: Covelas
   location: pedra_mansa
   map: moinho.tmj
   mapPos: [0.21, 0.74]
@@ -70,7 +70,7 @@
 
 - id: curandeira
   name: A casa da curandeira
-  place: Pedra-Mansa
+  place: Covelas
   location: pedra_mansa
   map: curandeira.tmj
   mapPos: [0.12, 0.42]

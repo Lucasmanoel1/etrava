@@ -21,14 +21,14 @@ import java.util.Map;
  * @param flags     flags ligadas no início (o que a origem é: "aprendiz_de_avel")
  * @param letterFrom quem escreve a carta de fim do Cap. I a quem está fora, em ordem de preferência: o
  *                  primeiro presente que não desgosta do jogador (opinião ≥ 0); vazio = a regra de
- *                  Pedra-Mansa (Avel ou a taberneira) (F8)
+ *                  Covelas (Avel ou a taberneira) (F8)
  */
 public record OriginDef(String id, String name, String description, int money, List<ItemDef.Stack> items,
         Map<String, String> equipment, Map<String, Double> skills, String start, List<String> knows,
         Map<String, Integer> opinions, List<String> flags, String sprite, String portrait, String chapter,
         String comarca, Boolean available, List<String> letterFrom, List<String> opening) {
 
-    /** A origem padrão: o aprendiz de Pedra-Mansa. */
+    /** A origem padrão: o aprendiz de Covelas. */
     public static final String PADRAO = "pedra_mansa";
     public static final String SPRITE_PADRAO = "personagem.aprendiz";
 

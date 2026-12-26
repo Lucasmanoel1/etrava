@@ -246,7 +246,7 @@ def medalhao(pele, d):
 
 
 def logo(pele, d):
-    """ETRAVA em ferro, com contorno de brasa (o contorno é a mesma palavra, maior, mais fundo e emissiva)."""
+    """O nome do jogo em ferro, com contorno de brasa (o contorno é a mesma palavra, maior, mais fundo e emissiva)."""
     cena(380, 96)
     p = PELES[pele]
     m = mat_metal("logo_metal", tuple(c * 2.2 for c in p["metal"]), 0.28, tuple(c * 1.4 for c in p["metal_var"]))
@@ -255,9 +255,9 @@ def logo(pele, d):
 
     def texto(off, ext, mat, z, bisel):
         cu = bpy.data.curves.new("t", "FONT")
-        cu.body = "ETRAVA"
+        cu.body = "DÍVIDA DE SAL"
         cu.font = fonte
-        cu.size = 84
+        cu.size = 60
         cu.space_character = 1.08
         cu.align_x = "CENTER"
         cu.align_y = "CENTER"
@@ -301,6 +301,12 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     saida = os.path.abspath(argv[0] if argv else "build/u1/render")
     peles = argv[1:] or list(PELES)
+    if os.environ.get("KIT_SO") == "logo":  # só o nome do jogo (D-232)
+        for pele in peles:
+            d = os.path.join(saida, pele)
+            os.makedirs(d, exist_ok=True)
+            logo(pele, d)
+        return
     for pele in peles:
         d = os.path.join(saida, pele)
         os.makedirs(d, exist_ok=True)

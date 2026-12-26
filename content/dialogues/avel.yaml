@@ -4,7 +4,7 @@ id: avel
 start:
   # Capítulo II (R7-04): A2 = averiguacao; sob guarda no acampamento do vau
   - {when: {all: [{here: cobre_vau}, {time: {dayMin: 31}}, {arc: {id: a2_avel, stage: averiguacao}}]}, goto: guardado}
-  # Capítulo II (R6-18): só no desfecho `confessa` (Avel fica em Pedra-Mansa) e só para quem já sabe de Mina (B2)
+  # Capítulo II (R6-18): só no desfecho `confessa` (Avel fica em Covelas) e só para quem já sabe de Mina (B2)
   - when: {all: [{arc: {id: a2_avel, stage: confessa}}, {any: [{knows: {who: player, fact: eram_quatro}}, {arc: {id: b2_carroca, stage: reconhecem_se}}]}, {not: {flag: avel_disse_quatro}}]}
     goto: rastro_quatro
   - {when: {arc: {id: a2_avel, stage: confessa}}, goto: depois_confessou}

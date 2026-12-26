@@ -1,8 +1,8 @@
-# Origem I — O aprendiz de Pedra-Mansa (PRD 8.4). Pacote de dados: outra origem = outro arquivo.
+# Origem I — O aprendiz de Covelas (PRD 8.4). Pacote de dados: outra origem = outro arquivo.
 # O personagem acorda na oficina de Avel, numa manhã comum, com um serviço por terminar (lore 5).
 id: pedra_mansa
-name: O aprendiz de Pedra-Mansa
-description: "Você cresceu na oficina de Avel, que diz ser seu tio, no interior das Terras de Ferrugem. Sabe consertar uma dobradiça, carregar um saco e ficar quieto quando convém. Pedra-Mansa é tudo o que você conhece."
+name: O aprendiz de Covelas
+description: "Você cresceu na oficina de Avel, que diz ser seu tio, no interior das Terras de Ferrugem. Sabe consertar uma dobradiça, carregar um saco e ficar quieto quando convém. Covelas é tudo o que você conhece."
 start: oficina/jogador
 sprite: personagem.aprendiz
 portrait: retrato.aprendiz
@@ -32,6 +32,6 @@ opinions:
 flags: [aprendiz_de_avel]
 # Etapa 8 da demo (D-209): a página antes do primeiro passo. Aponta o começo pelo mundo, sem marcador.
 opening:
-  - "Pedra-Mansa acorda antes do sol. Lá fora alguém já tira água do poço, e o fogo da oficina estala."
+  - "Covelas acorda antes do sol. Lá fora alguém já tira água do poço, e o fogo da oficina estala."
   - "Avel está na bancada desde cedo. O eixo de ontem ainda está torto, e ele não vai pedir duas vezes."
   - "Na praça há a taverna de Marta, a forja de Doran e gente que fala demais. O que você ouvir fica no caderno."

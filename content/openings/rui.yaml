@@ -58,4 +58,4 @@ any:
   - {when: {arc: {id: m29_cochilo, stage: cochila}}, text: "Hm? Estou acordado. Pergunta de novo, mais devagar.", reply: "Descansa. Não era importante.", back: "Pergunta... mesmo assim. Eu gosto."}
   - {when: {arc: {id: m29_cochilo, stage: cochila}}, text: "O balcão está morno hoje. Morno demais.", reply: "Gente parada esquenta.", back: "Gente com raiva também."}
   - {when: {flag: operario_de_fornal}, text: "Você é de Fornal? Lá pelo menos o turno acaba.", reply: "Acaba para dar lugar ao outro.", back: "Mas acaba. Acaba e apaga a luz."}
-  - {when: {flag: aprendiz_de_avel}, text: "Pedra-Mansa tem pomar, não tem? Minha mãe tinha uma macieira.", reply: "Tem. E a dela, dava muito?", back: "Dava o suficiente para cair na cabeça do pequeno."}
+  - {when: {flag: aprendiz_de_avel}, text: "Covelas tem pomar, não tem? Minha mãe tinha uma macieira.", reply: "Tem. E a dela, dava muito?", back: "Dava o suficiente para cair na cabeça do pequeno."}

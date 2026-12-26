@@ -7,9 +7,9 @@ import java.nio.file.Path;
 
 /**
  * R5-11: os cinco interiores de Brasa-Velha (Cadinho, casa do prático, entreposto, casa dos
- * fornos e casa da Rota), no modelo da oficina e da taverna de Pedra-Mansa
+ * fornos e casa da Rota), no modelo da oficina e da taverna de Covelas
  * ({@link GenerateRegion}). Móveis {@code bv_m_*} (R5-10) onde há; o resto são móveis
- * discretos de Pedra-Mansa. {@code gradlew generateBrasaVelhaInteriores} sobrescreve os arquivos.
+ * discretos de Covelas. {@code gradlew generateBrasaVelhaInteriores} sobrescreve os arquivos.
  *
  * <p>Convenção igual à da região: a porta fica na parede norte; no índice i ela está em
  * x = 1 + i + 0,5, e o spawn "porta" fica a mais de 1 m dela.

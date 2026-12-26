@@ -2,8 +2,8 @@
 # até o diretor aprovar. Nomes vindos da lore ficam marcados com `fonte: lore`.
 
 lugares:
-  - {nome: Etrava, tipo: mundo, fonte: lore}
-  - {nome: Pedra-Mansa, tipo: vilarejo, fonte: lore}
+  - {nome: Etrava, tipo: "mundo (nome interno; o jogo se chama Dívida de Sal, D-232)", fonte: lore}
+  - {nome: Covelas, tipo: "vilarejo (Pedra-Mansa na lore e nos documentos antigos; id pedra_mansa)", fonte: D-232}
   - {nome: Posto da Encruzilhada, tipo: entreposto na estrada, fonte: PRD}
   - {nome: Mir, tipo: cidade evacuada há 24 anos ("o acidente"), fonte: lore}
   - {nome: Caldris, tipo: república (a comitiva, a ferrovia), fonte: lore}
@@ -83,5 +83,5 @@ pessoas:
   - {nome: Andarilho de Orra, tipo: sem nome de propósito; ensina a achar o que se perdeu, fonte: NARRATIVA (provisório)}
 
 moedas:
-  - {nome: moeda, tipo: o cobre, moeda de Pedra-Mansa e das Terras de Ferrugem (id cobre), fonte: F1-03 (provisório)}
+  - {nome: moeda, tipo: o cobre, moeda de Covelas e das Terras de Ferrugem (id cobre), fonte: F1-03 (provisório)}
   - {nome: ficha, tipo: a moeda de Caldris (id ficha), fonte: F1-03 (provisório)}

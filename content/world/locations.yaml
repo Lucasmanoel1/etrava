@@ -6,7 +6,7 @@
 #   known:   start (conhecido desde o início) ou lista de fatos: saber qualquer um revela o lugar
 
 - id: pedra_mansa
-  name: Pedra-Mansa
+  name: Covelas
   region: ferrugem_interior
   mapPos: [0.07, 0.76]   # R5-16: na ilustração da região
   comarca: pedra_mansa

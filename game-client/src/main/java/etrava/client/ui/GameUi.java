@@ -255,7 +255,7 @@ public final class GameUi implements Disposable {
 
     /**
      * O epílogo da origem: o aprendiz (null ou {@code pedra_mansa}) tem os painéis da vila e da árvore
-     * (PRD 10.2) e o rodapé de Pedra-Mansa; outra origem usa {@code epilogo.dica.<origem>} e fica sem
+     * (PRD 10.2) e o rodapé de Covelas; outra origem usa {@code epilogo.dica.<origem>} e fica sem
      * painel até ter ilustração própria (F8).
      */
     public void showEpilogue(List<String> lines, String origem) {

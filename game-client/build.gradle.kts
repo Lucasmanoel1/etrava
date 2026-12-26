@@ -29,7 +29,17 @@ tasks.named<JavaExec>("run") {
     )
 }
 
-// ---- Distribuição Windows: pasta com Etrava.exe + Java embutido (D-014) ----
+// ---- o executável da área de trabalho (D-232): tools/atalho compila isto e abre o que sair daqui ----
+tasks.register("prepararJogo") {
+    group = "application"
+    description = "Compila o jogo em build/install e anota o Java certo, para o atalho da área de trabalho."
+    dependsOn("installDist")
+    val java = javaToolchains.launcherFor(project.java.toolchain).map { it.metadata.installationPath.asFile.absolutePath }
+    val nota = layout.buildDirectory.file("install/java.txt").get().asFile
+    doLast { nota.writeText(java.get()) }
+}
+
+// ---- Distribuição Windows: pasta com DividaDeSal.exe + Java embutido (D-014) ----
 val packageInput = layout.buildDirectory.dir("package/input")
 val packageOut = layout.buildDirectory.dir("package/out")
 
@@ -68,7 +78,7 @@ val stagePackage = tasks.register<Sync>("stagePackage") {
 
 tasks.register<Exec>("packageWin") {
     group = "distribution"
-    description = "Gera build/package/out/Etrava com Etrava.exe e runtime embutido."
+    description = "Gera build/package/out/DividaDeSal com DividaDeSal.exe e runtime embutido."
     dependsOn(stagePackage, ":tools:licensesStrict")
     val jdkHome = javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath.asFile
     val outDir = packageOut.get().asFile
@@ -80,11 +90,11 @@ tasks.register<Exec>("packageWin") {
     commandLine(
         File(jdkHome, "bin/jpackage").absolutePath,
         "--type", "app-image",
-        "--name", "Etrava",
+        "--name", "DividaDeSal",
         "--app-version", project.version.toString(),
         "--icon", file("pacote/etrava.ico").absolutePath,
-        "--vendor", "ETRAVA",
-        "--description", "ETRAVA",
+        "--vendor", "Lucas",
+        "--description", "Divida de Sal",
         "--input", packageInput.get().asFile.absolutePath,
         "--main-jar", jarName,
         "--main-class", mainClassName,
@@ -97,29 +107,29 @@ tasks.register<Exec>("packageWin") {
 
 tasks.register<Zip>("distWin") {
     group = "distribution"
-    description = "Compacta a pasta do jogo em build/package/Etrava-<versão>-win.zip."
+    description = "Compacta a pasta do jogo em build/package/DividaDeSal-<versão>-win.zip."
     dependsOn("packageWin")
     from(packageOut)
-    // etapa 10 da demo: o que a pessoa lê antes de abrir o jogo, ao lado do Etrava.exe
+    // etapa 10 da demo: o que a pessoa lê antes de abrir o jogo, ao lado do DividaDeSal.exe
     from("pacote/LEIA-ME.txt") {
-        into("Etrava")
+        into("DividaDeSal")
         filteringCharset = "UTF-8"
         val versao = project.version.toString()
         filter { it.replace("@VERSAO@", versao) }
     }
-    from(rootProject.file("ASSETS_LICENSES.md")) { into("Etrava"); rename { "LICENCAS.md" } }
-    archiveFileName.set("Etrava-${project.version}-win.zip")
+    from(rootProject.file("ASSETS_LICENSES.md")) { into("DividaDeSal"); rename { "LICENCAS.md" } }
+    archiveFileName.set("DividaDeSal-${project.version}-win.zip")
     destinationDirectory.set(layout.buildDirectory.dir("package"))
 }
 
 // ---- etapa 10 da demo: o zip aberto como num PC sem Java nem o projeto ----
 // gradlew :game-client:testePacote: extrai o zip numa pasta com espaço e acento, limpa JAVA_HOME e o PATH, dá um
-// APPDATA vazio com acento no nome e deixa o jogador automático jogar 40 s pelo Etrava.exe, com a janela oculta.
+// APPDATA vazio com acento no nome e deixa o jogador automático jogar 40 s pelo DividaDeSal.exe, com a janela oculta.
 tasks.register<Exec>("testePacote") {
     group = "verification"
-    description = "Extrai o zip da distribuição e joga 40 s pelo Etrava.exe, sem Java no ambiente."
+    description = "Extrai o zip da distribuição e joga 40 s pelo DividaDeSal.exe, sem Java no ambiente."
     dependsOn("distWin")
-    val zip = layout.buildDirectory.file("package/Etrava-${project.version}-win.zip").get().asFile
+    val zip = layout.buildDirectory.file("package/DividaDeSal-${project.version}-win.zip").get().asFile
     val raiz = layout.buildDirectory.dir("teste-pacote").get().asFile
     val jogo = File(raiz, "Área de Trabalho")
     val perfil = File(raiz, "João da Silva")
@@ -129,16 +139,16 @@ tasks.register<Exec>("testePacote") {
     doFirst {
         raiz.walkBottomUp().forEach { it.setWritable(true); it.delete() }
         copia.copy { from(arquivos.zipTree(zip)); into(jogo) }
-        File(perfil, "Etrava/opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
-        for (f in listOf("Etrava.exe", "LEIA-ME.txt", "LICENCAS.md"))
-            check(File(jogo, "Etrava/$f").isFile) { "falta $f no zip" }
+        File(perfil, "Divida de Sal/opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0}") }
+        for (f in listOf("DividaDeSal.exe", "LEIA-ME.txt", "LICENCAS.md"))
+            check(File(jogo, "DividaDeSal/$f").isFile) { "falta $f no zip" }
         workingDir = perfil
     }
     environment = mapOf("SystemRoot" to windows, "PATH" to "$windows\\System32;$windows",
         "APPDATA" to perfil.absolutePath, "TEMP" to System.getenv("TEMP"), "TMP" to System.getenv("TEMP"))
-    commandLine(File(jogo, "Etrava/Etrava.exe").absolutePath, "--hidden", "--bot=40", "--vel=3", "--seed=10")
+    commandLine(File(jogo, "DividaDeSal/DividaDeSal.exe").absolutePath, "--hidden", "--bot=40", "--vel=3", "--seed=10")
     doLast {
-        val linhas = File(perfil, "Etrava/logs/etrava.log").readLines()
+        val linhas = File(perfil, "Divida de Sal/logs/etrava.log").readLines()
         val ruins = linhas.filter { it.contains("ERROR") || it.contains("placeholder") || it.contains("fonte embutida") }
         linhas.filter { it.contains("ETRAVA iniciando") || it.contains("Atlas '") || it.contains("BOT terminou") }.forEach { println(it) }
         check(ruins.isEmpty()) { "problema no pacote: " + ruins.first() }

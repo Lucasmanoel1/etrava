@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** Pastas do jogo no perfil do usuário: %APPDATA%\Etrava (D-012). Nunca a pasta de instalação. */
+/** Pastas do jogo no perfil do usuário: %APPDATA%\Divida de Sal (D-012, D-232). Nunca a pasta de instalação. */
 public final class UserDirs {
     private UserDirs() {}
 
@@ -16,9 +16,9 @@ public final class UserDirs {
         String override = System.getProperty("etrava.userdir", System.getenv("ETRAVA_USERDIR"));
         if (override != null && !override.isBlank()) return Path.of(override);
         String appData = System.getenv("APPDATA");
-        return appData != null && !appData.isBlank()
-                ? Path.of(appData, "Etrava")
-                : Path.of(System.getProperty("user.home"), ".etrava");
+        if (appData == null || appData.isBlank()) return Path.of(System.getProperty("user.home"), ".divida-de-sal");
+        Path antiga = Path.of(appData, "Etrava"); // D-232: quem já jogava com o nome antigo continua com os seus saves
+        return Files.isDirectory(antiga) ? antiga : Path.of(appData, "Divida de Sal");
     }
 
     public static Path logs() { return ensure(base().resolve("logs")); }

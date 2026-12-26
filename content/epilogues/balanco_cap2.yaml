@@ -168,24 +168,24 @@ fragments:
     text: "Vessa deixou Brasa-Velha com quem a paga e a ouve. O portão ficou mais quieto."
     letter: "A guarda do Posto saiu de Brasa-Velha acompanhada. Ninguém soube dizer por quê, nem para onde."
 
-  # ---- P1: a taxa em Pedra-Mansa, vista de longe
+  # ---- P1: a taxa em Covelas, vista de longe
   - slot: p1_taxa
-    text: "Dizem que a Rota anda cobrando as vilas da estrada. Em Pedra-Mansa, a conversa é a mesma, e o preço muda conforme quem conta."
+    text: "Dizem que a Rota anda cobrando as vilas da estrada. Em Covelas, a conversa é a mesma, e o preço muda conforme quem conta."
     letter: "Aqui na vila fala-se da taxa da estrada, e cada um tem uma conta. Ainda não sei no que vai dar."
   - slot: p1_taxa
     priority: 1
     when: {arc: {id: p1_taxa, stage: paga_grao}}
-    text: "Pedra-Mansa pagou a taxa da estrada em grão, e o cobrador seguiu viagem. O viajante sumiu uns quinze dias."
+    text: "Covelas pagou a taxa da estrada em grão, e o cobrador seguiu viagem. O viajante sumiu uns quinze dias."
     letter: "Cá a vila pagou o cobrador em grão, e já passou. O viajante ficou quinze dias sem aparecer, e a taberna sentiu."
   - slot: p1_taxa
     priority: 1
     when: {arc: {id: p1_taxa, stage: paga_resmungando}}
-    text: "Pedra-Mansa pagou a taxa da estrada, mas pagou resmungando. A taberna aproveitou a conversa por uma semana."
+    text: "Covelas pagou a taxa da estrada, mas pagou resmungando. A taberna aproveitou a conversa por uma semana."
     letter: "A vila pagou a taxa da estrada. Pagou, mas com tanta queixa que o cobrador foi embora sem olhar para trás."
   - slot: p1_taxa
     priority: 1
     when: {arc: {id: p1_taxa, stage: manda_embora}}
-    text: "Pedra-Mansa mandou o cobrador da Rota de volta sem nada. Ninguém sabe se ele volta."
+    text: "Covelas mandou o cobrador da Rota de volta sem nada. Ninguém sabe se ele volta."
     letter: "Aqui a vila mandou o cobrador embora de mãos vazias. Estamos esperando para ver quem aparece depois."
 
   # ---- F1 a F5: o que chegou de fora
@@ -223,16 +223,16 @@ fragments:
   # ---- D1: o nó de cobre (demo, etapa 3); só quando já acabou
   - slot: d1_no
     when: {arc: {id: d1_no, stage: [devolvido, levado]}}
-    text: "Em Pedra-Mansa, Celi largou o nó de cobre e voltou a dormir pouco. Os vizinhos dela agradecem sem saber o quê."
+    text: "Em Covelas, Celi largou o nó de cobre e voltou a dormir pouco. Os vizinhos dela agradecem sem saber o quê."
     letter: "A dona do pomar se livrou de um nó de cobre que a fazia dormir. Os vizinhos melhoraram. Ninguém agradeceu a ela."
   - slot: d1_no
     when: {arc: {id: d1_no, stage: quebrado}}
     text: "Os pedaços do nó de cobre continuam na pedra do poço. Lina diz que, quando chove, eles esquentam."
-    letter: "Os pedaços de um nó de cobre seguem na pedra do poço de Pedra-Mansa. Dizem que esquentam com a chuva."
+    letter: "Os pedaços de um nó de cobre seguem na pedra do poço de Covelas. Dizem que esquentam com a chuva."
   - slot: d1_no
     when: {arc: {id: d1_no, stage: expulsa}}
     text: "Ninguém sabe para onde Celi foi. As maçãs do pomar dela apodreceram no pé."
-    letter: "A dona do pomar sumiu de Pedra-Mansa, e as maçãs apodreceram no pé."
+    letter: "A dona do pomar sumiu de Covelas, e as maçãs apodreceram no pé."
   - slot: d1_no
     when: {arc: {id: d1_no, stage: celi_carrega}}
     text: "Celi segue de cama. Odila passa lá toda tarde e sai sem dizer nada."

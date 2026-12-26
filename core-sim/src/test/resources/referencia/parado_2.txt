@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 2, 30 dias
-hash: 88abf64be56b2394e382920c5a32e1206b5ed3aa16fc64e2e0cca580cc1ee601
+hash: c9a33f2809e99ba8f9ac3bb214364158cb4951ca47d93e98054198a16ac838d3
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -279,7 +279,7 @@ cronica: d23 18:00 [arco] A ponte do vau: gente das três partes do vau pegou em
 cronica: d24 00:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d24 00:00 [prop] arvore_nalia agora está: cortada
 cronica: d24 04:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
-cronica: d24 05:00 [aflicao] Gente adoecendo junto em Pedra-Mansa
+cronica: d24 05:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d24 12:00 [npc] A caravaneira: away
 cronica: d24 12:00 [npc] O carroceiro: away
 cronica: d24 12:00 [npc] Guarda da caravana: away
@@ -326,7 +326,7 @@ cronica: d30 04:00 [npc] A caravaneira: away
 cronica: d30 04:00 [npc] O carroceiro: away
 cronica: d30 04:00 [npc] Guarda da caravana: away
 cronica: d30 04:00 [npc] Guarda da caravana: away
-cronica: d30 15:00 [arco] O nó de cobre: em Pedra-Mansa procuram de quem é a culpa pelas noites sem dormir
+cronica: d30 15:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
 cronica: d30 15:00 [npc] Evaristo, das miudezas: away
 cronica: d30 16:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d30 16:00 [npc] A caravaneira: present

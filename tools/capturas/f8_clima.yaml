@@ -5,6 +5,6 @@ padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
 cenas:
   # o Fundo de Fornal com chuva fina às 10 h
   - {nome: fundo_chuva_fina, area: vila, cmds: ["origem fornal", "area fornal_fundo chegada", "tp 25 28", "clima chuva_fina", "hora 10", "zoom 1"]}
-  # Pedra-Mansa nublada às 10 h
+  # Covelas nublada às 10 h
   - {nome: pedra_mansa_nublado, area: vila, cmds: ["origem fornal", "area vila", "clima nublado", "hora 10", "zoom 1"]}
   - {nome: pedra_mansa_chuva, area: vila, cmds: ["origem fornal", "area vila", "clima chuva", "hora 10", "zoom 1"]}

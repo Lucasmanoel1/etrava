@@ -80,7 +80,7 @@ class OrigemTest {
         assertTrue(aprendiz.present());
     }
 
-    /** F1-04/F5: o operário de Fornal começa no quarto do cortiço, em fichas, e o aprendiz fica em Pedra-Mansa. */
+    /** F1-04/F5: o operário de Fornal começa no quarto do cortiço, em fichas, e o aprendiz fica em Covelas. */
     @Test
     void operarioDeFornalComecaEmFornalComFichas() {
         assertTrue(real.origins().get("fornal").disponivel());   // F8: aberta na 0.3.0

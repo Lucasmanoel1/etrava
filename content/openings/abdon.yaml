@@ -37,7 +37,7 @@ any:
   - {when: {time: {hourFrom: 17, hourTo: 19}}, text: "Já fechei a coluna do dia. Se for gastar, deixa para amanhã.", reply: "Só gasto a sua paciência.", back: "Essa está em outra coluna. Vazia."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você paga o que deve sem pechinchar. Anotei isso também.", reply: "Tem desconto por isso?", back: "Tem anotação. Vale mais."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Seu nome está do lado errado do livro. É só uma coluna, mas é a errada.", reply: "E como se passa para a outra?", back: "Traz troco."}
-  - {when: {flag: aprendiz_de_avel}, text: "Gente de Pedra-Mansa pechincha com educação. Sai mais caro.", reply: "Com licença: e por menos?", back: "Está vendo? Já me custou."}
+  - {when: {flag: aprendiz_de_avel}, text: "Gente de Covelas pechincha com educação. Sai mais caro.", reply: "Com licença: e por menos?", back: "Está vendo? Já me custou."}
   - {when: {flag: operario_de_fornal}, text: "Quem vem de Fornal faz conta de cabeça. Gosto disso, mas confiro.", reply: "E eles acertam?", back: "Acertam. É isso que eu confiro."}
   - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Trouxe o livro e duas penas. Assembleia gasta tinta.", reply: "Uma pena é reserva?", back: "Uma é para o que dizem. A outra, para o que custa."}
   - {when: {arc: {id: b1_rota, stage: assembleia}}, only: true, text: "Muita gente falando e ninguém dizendo número.", reply: "Diz um você.", back: "Quarenta e um. É quanto falta."}

@@ -25,7 +25,7 @@ public final class Lwjgl3Launcher {
                 System.getProperty("java.version"));
 
         Lwjgl3ApplicationConfiguration config = new Lwjgl3ApplicationConfiguration();
-        config.setTitle("ETRAVA");
+        config.setTitle("Dívida de Sal");
         config.setWindowIcon("etrava/icone_128.png", "etrava/icone_48.png", "etrava/icone_32.png", "etrava/icone_16.png");
         config.setWindowedMode(1280, 720);
         config.useVsync(true);
@@ -47,7 +47,7 @@ public final class Lwjgl3Launcher {
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
         Path file = UserDirs.logs().resolve("crash-" + stamp + ".txt");
         StringWriter text = new StringWriter();
-        text.write("ETRAVA — relatório de erro " + stamp + System.lineSeparator());
+        text.write("Dívida de Sal — relatório de erro " + stamp + System.lineSeparator());
         text.write("Contexto: " + EtravaGame.crashContext() + System.lineSeparator());
         text.write("Java: " + System.getProperty("java.version") + " · SO: " + System.getProperty("os.name")
                 + System.lineSeparator() + System.lineSeparator());

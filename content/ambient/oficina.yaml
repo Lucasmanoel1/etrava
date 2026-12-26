@@ -1,5 +1,5 @@
 # Conversas ambientes da oficina de Avel (F1-02). Só existem em partida cuja origem não é a do aprendiz:
-# na de Pedra-Mansa o aprendiz é o jogador e o NPC `aprendiz` não existe. Ele não sabe quem é o jogador e não tem pressa.
+# na de Covelas o aprendiz é o jogador e o NPC `aprendiz` não existe. Ele não sabe quem é o jogador e não tem pressa.
 
 - id: of_dobradica_que_espera
   participants: [aprendiz, avel]

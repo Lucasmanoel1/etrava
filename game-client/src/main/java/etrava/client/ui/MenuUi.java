@@ -211,7 +211,7 @@ public final class MenuUi implements Disposable {
             col.add(logo).size(logo.getWidth(), logo.getHeight()).row();
             largura = logo.getWidth();
         } else {
-            Label nome = new Label("ETRAVA", title);
+            Label nome = new Label("DÍVIDA DE SAL", title);
             col.add(nome).row();
             largura = nome.getPrefWidth();
         }
