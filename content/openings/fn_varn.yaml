@@ -48,6 +48,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.carvao_catado.0}, text: "Andou reparando na minha ronda. Eu passo sempre pelo lado de cá.", reply: "As crianças pegam do outro.", back: "Que crianças? Eu passo sempre pelo lado de cá."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "A farda esquenta, a bota esquenta. Ninguém faz nada de errado no sol, só devagar.", reply: "Então está de folga.", back: "Estou de farda. É parecido, só que coça."}
+  - {when: {weather: sol}, text: "Duas voltas e nenhuma queixa. Vou dar a terceira só pela vista.", reply: "Boa volta."}
   - {when: {weather: fumaca}, text: "Na fumaça eu faço a ronda pelo som dos passos. Os meus eu reconheço; os outros eu escuto.", reply: "E o meu, já conhece?", back: "Arrasta o esquerdo. Um pouco."}
   - {when: {weather: chuva_fina}, text: "Chuva fina não lava, só espalha. A farda fica com cara de mapa.", reply: "Mapa de onde?", back: "De onde eu já pisei."}
   - {when: {time: {hourFrom: 8, hourTo: 9}}, text: "Primeira ronda do dia. Ainda estou acordando a perna direita.", reply: "Bom dia para a esquerda."}

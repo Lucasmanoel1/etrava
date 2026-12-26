@@ -91,6 +91,12 @@ public final class ContentValidator {
                 continue;
             }
             if (c.quantos() < 0) problems.add(file + ": quantos negativo");
+            if (c.dias() != null) for (String d : c.dias())
+                if (!etrava.sim.content.ShiftDef.SEMANA.contains(d)) problems.add(file + ": dia da semana inválido '" + d + "'");
+            var regiao = etrava.sim.world.Clima.regiaoDaArea(db, c.area());
+            if (c.tempo() != null) for (String t : c.tempo())
+                if (regiao == null || regiao.weather() == null || !regiao.weather().containsKey(t))
+                    problems.add(file + ": a região não tem o tempo '" + t + "'");
             if (c.de() < 0 || c.de() > 23 || c.ate() < 0 || c.ate() > 24) problems.add(file + ": hora fora de 0 a 24");
             if (c.quantos() > 0 && c.rotaList().isEmpty()) problems.add(file + ": sem rotas");
             if (c.quantos() > 0 && c.aparenciaList().isEmpty()) problems.add(file + ": sem aparências");

@@ -1,0 +1,16 @@
+# Os banhos públicos: azulejo, arcos embaçados, claraboia e a chaminé da caldeira (D-237). Pegada 9 × 8 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: banhos
+id: ln_banhos
+manifesto: {id: prop.ln_banhos}
+quadro: [940, 720]
+ancora: [360, 540]
+largura: 9.0
+profundidade: 8.0
+altura: 9.5
+corpo: [8.6, 7.2, -0.2, -0.35]
+porta: {pos: 4.5}
+arcos: [1.4, 7.4]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

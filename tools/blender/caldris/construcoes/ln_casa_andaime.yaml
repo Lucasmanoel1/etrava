@@ -1,0 +1,24 @@
+# Casa comum em conserto que não acaba: andaime, escada de mão, pano de parede novo (D-237). Pegada 5 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_casa_andaime
+manifesto: {id: prop.ln_casa_andaime}
+quadro: [640, 600]
+ancora: [250, 490]
+largura: 5.0
+profundidade: 6.0
+altura: 9.4
+corpo: [4.6, 5.4, -0.2, -0.25]
+beiral: 7.6
+semente: 41
+fuligem: 0.4
+porta: {pos: 2.4}
+grade: {S: [1.1, 3.6], E: [1.3, 3.9], modos: [apagada, gas, tapada, apagada]}
+andaime: {de: 0.35, ate: 4.35, pisos: [2.75, 5.1]}
+variantes:
+  - nome: a
+  - nome: b
+    semente: 47
+    andaime: {de: 0.3, ate: 4.3, pisos: [2.75, 5.4]}
+    grade: {S: [1.1, 3.6], E: [1.3, 3.9], modos: [gas, apagada, manta]}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

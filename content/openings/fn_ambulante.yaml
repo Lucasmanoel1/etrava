@@ -52,6 +52,9 @@ any:
   - {now: true, when: {flag: roubou_altar}, text: "O menino me contou das fichas do caixote. Eu não vou gritar. Só vou saber.", reply: "Eram três fichas.", back: "Eram três homens."}
   - {now: true, when: {all: [{flag: deixou_ficha_altar}, {not: {flag: roubou_altar}}]}, text: "Pôs uma ficha no caixote, você. Daqui se vê tudo, até isso.", reply: "Não conhecia nenhum.", back: "Quase ninguém conhecia. O do meio ria alto. Pronto, agora conhece."}
   - {now: true, when: {all: [{flag: visto.tigela_caldeira.2}, {arc: {id: m_gato, stage: [no_telhado]}}]}, text: "A sobra do gato, lá em cima, sou eu que separo. Não espalha.", reply: "A parte da carne também?", back: "Principalmente. A outra é para ele achar que escolheu."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Com sol todo mundo descobre que a roupa está velha. Adoro sol!", reply: "E a sua?", back: "A minha é amostra."}
+  - {when: {weather: sol}, text: "Vendi três fitas antes do almoço. Fita! Ninguém precisa de fita, só de um dia assim.", reply: "Então me mostra uma."}
   - {when: {weather: chuva_fina}, text: "Chuvinha preta! Cubro o cesto e fico eu na chuva, que eu não estrago.", reply: "Entra aqui embaixo do telheiro."}
   - {when: {weather: fumaca}, text: "Na fumaça ninguém acha a minha banca, então eu grito o dobro.", reply: "Achei você pela garganta."}
   - {when: {weather: nublado}, text: "Céu fechado vende linha escura. Não me pergunte por quê, eu só vendo.", reply: "Então o céu trabalha com você."}

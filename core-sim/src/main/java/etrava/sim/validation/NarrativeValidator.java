@@ -1090,9 +1090,19 @@ final class NarrativeValidator {
             if (r.calendar() != null && !db.calendars().containsKey(r.calendar()))
                 errors.add("world/regions.yaml: região '" + r.id() + "': calendário inexistente '" + r.calendar()
                         + "' (ver world/calendars.yaml)");
-            if (r.weather() != null) {
+            java.util.List<java.util.Map<String, Double>> tabelas = new java.util.ArrayList<>();
+            if (r.weather() != null) tabelas.add(r.weather());
+            if (r.weatherByDay() != null) for (var d : r.weatherByDay().entrySet()) {
+                String quando = "world/regions.yaml: região '" + r.id() + "': weatherByDay '" + d.getKey() + "'";
+                if (!etrava.sim.content.ShiftDef.SEMANA.contains(d.getKey())) errors.add(quando + ": dia da semana inválido");
+                if (r.weather() == null) errors.add(quando + " sem weather");
+                else for (String t : d.getValue().keySet())
+                    if (!r.weather().containsKey(t)) errors.add(quando + ": tempo '" + t + "' fora de weather");
+                tabelas.add(d.getValue());
+            }
+            for (var tabela : tabelas) {
                 double soma = 0;
-                for (var e : r.weather().entrySet()) {
+                for (var e : tabela.entrySet()) {
                     if (e.getValue() == null || e.getValue() < 0)
                         errors.add("world/regions.yaml: região '" + r.id() + "': clima '" + e.getKey() + "' com chance negativa");
                     else soma += e.getValue();

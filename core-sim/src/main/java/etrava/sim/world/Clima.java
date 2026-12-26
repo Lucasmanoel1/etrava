@@ -20,7 +20,7 @@ public final class Clima {
         double u = new Fluxos(semente).efemero("clima:" + regiao.id() + ":" + dia).nextDouble();
         double acumulado = 0;
         String ultimo = null;
-        for (Map.Entry<String, Double> e : regiao.weather().entrySet()) {
+        for (Map.Entry<String, Double> e : regiao.weatherOn(dia).entrySet()) {
             acumulado += e.getValue();
             ultimo = e.getKey();
             if (u < acumulado) return ultimo;

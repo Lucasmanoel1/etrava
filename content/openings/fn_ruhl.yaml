@@ -48,6 +48,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.balcao_ruhl}, text: "Olhou embaixo do balcão. Viu o porrete ou viu a linha de costura?", reply: "A linha.", back: "Então bebe sossegado. Quem só vê o porrete, eu sirvo de pé."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Bar vazio. Quem vai beber no escuro num dia destes?", reply: "Eu vim.", back: "Então leva a caneca para a calçada e traz de volta."}
+  - {when: {weather: sol}, text: "O sol entra até a terceira mesa. Dá para ver o que eu não limpei.", reply: "Eu olho para o outro lado."}
   - {when: {weather: fumaca}, text: "Fecha a porta, que a fumaça entra sem pagar.", reply: "Fechada. Ela que pague do outro lado."}
   - {when: {weather: chuva_fina}, text: "Chuva fina é bom para o bar. Ninguém quer molhar a cabeça; prefere molhar por dentro.", reply: "Então vim ao lugar certo."}
   - {when: {time: {hourFrom: 0, hourTo: 2}}, text: "Quase duas. Tudo o que você disser agora eu já esqueci.", reply: "Então vou dizer uma verdade: a cerveja é boa.", back: "Já esqueci."}

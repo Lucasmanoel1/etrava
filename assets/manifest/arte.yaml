@@ -7357,6 +7357,45 @@
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.ln_banhos"
+  type: "sprite"
+  file: "arte/construcoes/ln_banhos_a.png"
+  anchor:
+  - 257.0
+  - 281.0
+  emissive: "arte/construcoes/ln_banhos_a_brilho.png"
+  meta: "arte/construcoes/ln_banhos_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_banhos.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_barbeiro"
+  type: "sprite"
+  file: "arte/construcoes/ln_barbeiro_a.png"
+  anchor:
+  - 168.0
+  - 237.0
+  emissive: "arte/construcoes/ln_barbeiro_a_brilho.png"
+  meta: "arte/construcoes/ln_barbeiro_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_barbeiro.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_casa_andaime"
+  type: "sprite"
+  file: "arte/construcoes/ln_casa_andaime_a.png"
+  variants:
+  - "arte/construcoes/ln_casa_andaime_a.png"
+  - "arte/construcoes/ln_casa_andaime_b.png"
+  anchor:
+  - 169.0
+  - 314.0
+  emissive: "arte/construcoes/ln_casa_andaime_a_brilho.png"
+  meta: "arte/construcoes/ln_casa_andaime_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_casa_andaime.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.ln_casa_celeste"
   type: "sprite"
   file: "arte/construcoes/ln_casa_celeste_a.png"
@@ -7369,6 +7408,31 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_casa_celeste.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.ln_casa_janela_tapada"
+  type: "sprite"
+  file: "arte/construcoes/ln_casa_janela_tapada_a.png"
+  anchor:
+  - 168.0
+  - 287.0
+  emissive: "arte/construcoes/ln_casa_janela_tapada_a_brilho.png"
+  meta: "arte/construcoes/ln_casa_janela_tapada_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_casa_janela_tapada.yaml)\
+    \ + pixelizador"
+  license: "proprio"
+- id: "prop.ln_casa_porao"
+  type: "sprite"
+  file: "arte/construcoes/ln_casa_porao_a.png"
+  anchor:
+  - 168.0
+  - 328.0
+  emissive: "arte/construcoes/ln_casa_porao_a_brilho.png"
+  meta: "arte/construcoes/ln_casa_porao_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_casa_porao.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.ln_casa_varal"
   type: "sprite"
   file: "arte/construcoes/ln_casa_varal_a.png"
@@ -7380,6 +7444,72 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_casa_varal.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_coreto"
+  type: "sprite"
+  file: "arte/construcoes/ln_coreto_a.png"
+  anchor:
+  - 339.0
+  - 491.0
+  emissive: "arte/construcoes/ln_coreto_a_brilho.png"
+  meta: "arte/construcoes/ln_coreto_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_coreto.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_fundos_a"
+  type: "sprite"
+  file: "arte/construcoes/ln_fundos_a_a.png"
+  variants:
+  - "arte/construcoes/ln_fundos_a_a.png"
+  - "arte/construcoes/ln_fundos_a_b.png"
+  anchor:
+  - 224.0
+  - 443.0
+  emissive: "arte/construcoes/ln_fundos_a_a_brilho.png"
+  meta: "arte/construcoes/ln_fundos_a_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_fundos_a.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_fundos_b"
+  type: "sprite"
+  file: "arte/construcoes/ln_fundos_b_a.png"
+  variants:
+  - "arte/construcoes/ln_fundos_b_a.png"
+  - "arte/construcoes/ln_fundos_b_b.png"
+  anchor:
+  - 192.0
+  - 385.0
+  emissive: "arte/construcoes/ln_fundos_b_a_brilho.png"
+  meta: "arte/construcoes/ln_fundos_b_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_fundos_b.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_penhores"
+  type: "sprite"
+  file: "arte/construcoes/ln_penhores_a.png"
+  anchor:
+  - 200.0
+  - 354.0
+  emissive: "arte/construcoes/ln_penhores_a_brilho.png"
+  meta: "arte/construcoes/ln_penhores_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_penhores.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_pensao"
+  type: "sprite"
+  file: "arte/construcoes/ln_pensao_a.png"
+  anchor:
+  - 216.0
+  - 393.0
+  emissive: "arte/construcoes/ln_pensao_a_brilho.png"
+  meta: "arte/construcoes/ln_pensao_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_pensao.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.luz_buraco"
   type: "sprite"

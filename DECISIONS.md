@@ -1751,3 +1751,17 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Celeste:** sobrado que já foi rico: reboco caído no térreo, tijolo quente em cima, mansarda de lousa, duas janelas salientes de dois andares, pórtico com sacada. As cortinas ficam fechadas e a casa acende em rosa apagado (rampa `flor_rosa`); o resto da rua acende na cor do gás. Nenhum letreiro. Descartado: lanterna vermelha, que na paleta vira laranja e se confunde com a brasa das Terras de Ferrugem.
 - **Casa do varal:** três andares baixos, telhado de duas águas com lousa faltando e remendo de chapa, chaminé de quatro bocas, vidro quebrado com trapo, roupa na corda. As outras três variações saem da mesma forma (`geminada`), mudando a ficha.
 - **Construtor à parte** (`tools/blender/caldris/casa_noite.py`, tipo `casa_noite`): mexer em `predio_caldris.py` refaria todos os prédios prontos de Fornal. Nenhuma cor nova; pegada e colisão iguais às do mapa cinza.
+
+## D-236 — Fornal tem dias de sol, e quase sempre é domingo
+- **Data:** 2026-12-25, a pedido do diretor: "não precisa ser dark o tempo inteiro, pode ter um dia de luz onde a cidade pode respirar".
+- **Achado:** o sorteio de Caldris não tinha sol nenhum. A cidade era escura por regra, não por acaso.
+- **Motivo no mundo:** no domingo as caldeiras param e a fumaça baixa. Sol em 75 % dos domingos e em 14 % dos outros dias (`weatherByDay` em `regions.yaml`). O sorteio continua sem estado e fora do save; uma partida em andamento pode ver outro tempo do que veria antes.
+- **Na tela:** só em Caldris, o sol multiplica a cena por até 1,4 depois da luz (tijolo escuro não clareia só com menos nuvem), a vinheta cai à metade, sai menos vapor e passam mais pássaros. De noite nada muda.
+- **Na rua:** `crowds.yaml` aceita `dias` e `tempo`; no domingo de sol ninguém carrega nada no Fundo, no Meio e nas Lanternas. Vinte e duas falas novas, duas para cada um dos onze de Fornal.
+- **Descartado:** clarear a cidade toda, sempre. O dia aberto só vale pelo contraste.
+
+## D-237 — A Rua das Lanternas com arte: cada lugar se reconhece pela silhueta
+- **Data:** 2026-12-25. Visual das duas primeiras fachadas aprovado pelo diretor.
+- **Lugares:** o Coreto é azul gasto, com frontão e marquise de bicos de gás; os banhos, azulejo verde-água, arcos embaçados e chaminé; o barbeiro, o poste listrado; Azambuja, as três bolas de latão e vitrine com grade; a pensão, uma cama pintada na tabuleta e cobertor na janela de quem dorme de dia. Nenhum letreiro escrito.
+- **Casas comuns:** andaime, janelas muradas, porão habitado e varal. Falha e remendo de telhado são sorteados por casa.
+- **Nenhuma cor nova** na paleta; pegadas e colisões iguais às do mapa cinza.

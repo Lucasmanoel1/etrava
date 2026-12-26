@@ -47,6 +47,8 @@ final class Ambiente {
     private float acum;
     /** 0..1: na chuva não há borboleta, mariposa, vaga-lume nem bando no céu (D-220). */
     float chuva;
+    /** D-236: dia aberto em Fornal, 0..1: menos vapor nas chaminés, mais bandos no céu. */
+    float sol;
     private boolean aquecido;
 
     Ambiente(List<Ponto> arvores, List<Ponto> flores, List<Ponto> lampioes, List<Ponto> chamines) {
@@ -84,7 +86,7 @@ final class Ambiente {
             for (int ci = 0; ci < chamines.size() + vapores.size(); ci++) {
                 boolean vapor = ci >= chamines.size();
                 Ponto c = vapor ? vapores.get(ci - chamines.size()) : chamines.get(ci);
-                if (rnd.nextDouble() >= 0.3) continue;   // mesmo fora da vista: ao chegar, a fumaça já está lá
+                if (rnd.nextDouble() >= (vapor ? 0.3 - 0.2 * sol : 0.3)) continue;   // mesmo fora da vista: ao chegar, a fumaça já está lá
                 Color[] cores = vapor ? VAPOR : FUMACA;
                 P p = nova(Tipo.FUMACA, cores[rnd.nextInt(cores.length)], 4.5f + rnd.nextFloat() * 2f);
                 p.x = c.x() + (rnd.nextDouble() - 0.5) * 0.25;
@@ -98,7 +100,7 @@ final class Ambiente {
             double dia = 1 - noite;
             if (rnd.nextDouble() < 0.10 + 0.35 * vento) folha(b);
             if (chuva > 0.2f) continue;
-            if (dia > 0.6 && rnd.nextDouble() < 0.004) bando(b);
+            if (dia > 0.6 && rnd.nextDouble() < 0.004 + 0.012 * sol) bando(b);
             if (dia > 0.7 && rnd.nextDouble() < 0.05) borboleta(b);
             if (noite > 0.6 && rnd.nextDouble() < 0.35) vagalume(b);
             if (noite > 0.5 && rnd.nextDouble() < 0.25) mariposa(b);

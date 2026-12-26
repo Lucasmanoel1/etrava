@@ -1,0 +1,30 @@
+# Casa comum de janelas muradas e tapadas: imposto por janela, e ainda mora gente (D-237). Pegada 5 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_casa_janela_tapada
+manifesto: {id: prop.ln_casa_janela_tapada}
+quadro: [640, 600]
+ancora: [250, 490]
+largura: 5.0
+profundidade: 6.0
+altura: 8.4
+corpo: [4.6, 5.4, -0.2, -0.25]
+beiral: 6.8
+semente: 52
+fuligem: 0.8
+porta: {pos: 2.4}
+janelas:
+  - [S, 1.05, 0, tapada]
+  - [S, 3.75, 0, murada]
+  - [S, 1.2, 1, murada]
+  - [S, 3.5, 1, manta]
+  - [S, 1.2, 2, tapada]
+  - [S, 3.5, 2, murada]
+  - [E, 1.4, 1, murada]
+  - [E, 3.9, 1, tapada]
+  - [E, 1.4, 2, apagada]
+  - [E, 3.9, 2, murada]
+aviso: [1.62, 1.35]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

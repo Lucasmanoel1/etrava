@@ -53,6 +53,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.engrenagem_fundo.fundo}, text: "Mexeu no lixo da caldeiraria. Engrenagem partida é comum. Acontece.", reply: "Com o carimbo limado?", back: "Acontece menos. Fala mais baixo."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Sente um pouco. O sol nesta escada dura até o sino, e hoje dá para dois.", reply: "Dou lugar quando o senhor quiser.", back: "Eu quis há quarenta anos. Agora fico."}
+  - {when: {weather: sol}, text: "O joelho não disse nada hoje. Estranhei, até lembrar do sol.", reply: "Deixa ele calado."}
   - {when: {weather: fumaca}, text: "Dia de fumaça a caldeira puxa mal. Ela também respira esse ar.", reply: "Tossimos juntos, eu e ela."}
   - {when: {weather: chuva_fina}, text: "Chuva fina enferruja o que a gente esquece fora. Eu me recolho cedo.", reply: "Boa ideia. Eu também recolho."}
   - {when: {weather: nublado}, text: "Céu pesado, joelho pesado. Um avisa o outro.", reply: "O meu ainda não aprendeu a falar."}

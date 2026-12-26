@@ -48,6 +48,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.desenhos_trenk}, text: "Abriu a minha gaveta. Diga um número que leu nela.", reply: "Dois. Em vermelho.", back: "Foi o ano passado. Este ano mandaram o mesmo desenho."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Dia de sol ninguém assina nada. Estão certos, e isso me atrapalha.", reply: "Então não peça.", back: "Hoje não peço. Hoje eu só cumprimento."}
+  - {when: {weather: sol}, text: "Daqui se vê o Alto com todas as janelas. Eles também nos veem. É raro.", reply: "Acena."}
   - {when: {weather: fumaca}, text: "Fumaça baixa, e todo mundo tossindo no mesmo compasso. Dá quase para votar.", reply: "A favor de quê?", back: "De vento."}
   - {when: {weather: chuva_fina}, text: "A chuva fina entra pela telha do salão. Ponho o balde na terceira fila, que lá ninguém senta mesmo.", reply: "Sento na quarta, então."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você aparece e não pede nada. Anoto isso também, do lado bom.", reply: "E do lado ruim, tem o quê?", back: "Ainda nada. Conserve."}

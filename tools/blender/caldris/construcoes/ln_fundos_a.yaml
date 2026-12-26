@@ -1,0 +1,25 @@
+# Fundos de casario: só telhado e janelas de trás (D-237). Pegada 8 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_fundos_a
+manifesto: {id: prop.ln_fundos_a}
+quadro: [860, 700]
+ancora: [330, 570]
+largura: 8.0
+profundidade: 6.0
+altura: 11.8
+corpo: [7.8, 5.7, -0.05, -0.1]
+sem_porta: true
+andares: 4
+beiral: 10.0
+fuligem: 0.7
+janela: [0.8, 1.25]
+variantes:
+  - nome: a
+    semente: 71
+    grade: {S: [1.1, 3.0, 4.8, 6.7], E: [1.4, 4.2], modos: [apagada, apagada, gas, manta, tapada]}
+  - nome: b
+    semente: 74
+    grade: {S: [1.5, 3.9, 6.3], E: [1.4, 4.2], modos: [apagada, gas, murada, apagada]}
+    caixa_dagua: [1.4, 1.2, 12.3]
+pixelizador: {ambiente: 0.30, difusa: 0.52}

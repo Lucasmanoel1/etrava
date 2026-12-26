@@ -327,8 +327,18 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.lapide` | sprite | arte/objetos/lapide_a.png<br>arte/objetos/lapide_c.png<br>arte/objetos/lapide_a.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.lapide_b` | sprite | arte/objetos/lapide_b.png<br>arte/objetos/lapide_b.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.lareira` | sprite | arte/moveis/lareira.png<br>arte/moveis/lareira_brilho.png<br>arte/moveis/lareira.json | Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador | proprio | ok |
+| `prop.ln_banhos` | sprite | arte/construcoes/ln_banhos_a.png<br>arte/construcoes/ln_banhos_a_brilho.png<br>arte/construcoes/ln_banhos_a.json | Blender (tools/blender/caldris/construcoes/ln_banhos.yaml) + pixelizador | proprio | ok |
+| `prop.ln_barbeiro` | sprite | arte/construcoes/ln_barbeiro_a.png<br>arte/construcoes/ln_barbeiro_a_brilho.png<br>arte/construcoes/ln_barbeiro_a.json | Blender (tools/blender/caldris/construcoes/ln_barbeiro.yaml) + pixelizador | proprio | ok |
+| `prop.ln_casa_andaime` | sprite | arte/construcoes/ln_casa_andaime_a.png<br>arte/construcoes/ln_casa_andaime_b.png<br>arte/construcoes/ln_casa_andaime_a_brilho.png<br>arte/construcoes/ln_casa_andaime_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_andaime.yaml) + pixelizador | proprio | ok |
 | `prop.ln_casa_celeste` | sprite | arte/construcoes/ln_casa_celeste_a.png<br>arte/construcoes/ln_casa_celeste_a_brilho.png<br>arte/construcoes/ln_casa_celeste_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_celeste.yaml) + pixelizador | proprio | ok |
+| `prop.ln_casa_janela_tapada` | sprite | arte/construcoes/ln_casa_janela_tapada_a.png<br>arte/construcoes/ln_casa_janela_tapada_a_brilho.png<br>arte/construcoes/ln_casa_janela_tapada_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_janela_tapada.yaml) + pixelizador | proprio | ok |
+| `prop.ln_casa_porao` | sprite | arte/construcoes/ln_casa_porao_a.png<br>arte/construcoes/ln_casa_porao_a_brilho.png<br>arte/construcoes/ln_casa_porao_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_porao.yaml) + pixelizador | proprio | ok |
 | `prop.ln_casa_varal` | sprite | arte/construcoes/ln_casa_varal_a.png<br>arte/construcoes/ln_casa_varal_a_brilho.png<br>arte/construcoes/ln_casa_varal_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_varal.yaml) + pixelizador | proprio | ok |
+| `prop.ln_coreto` | sprite | arte/construcoes/ln_coreto_a.png<br>arte/construcoes/ln_coreto_a_brilho.png<br>arte/construcoes/ln_coreto_a.json | Blender (tools/blender/caldris/construcoes/ln_coreto.yaml) + pixelizador | proprio | ok |
+| `prop.ln_fundos_a` | sprite | arte/construcoes/ln_fundos_a_a.png<br>arte/construcoes/ln_fundos_a_b.png<br>arte/construcoes/ln_fundos_a_a_brilho.png<br>arte/construcoes/ln_fundos_a_a.json | Blender (tools/blender/caldris/construcoes/ln_fundos_a.yaml) + pixelizador | proprio | ok |
+| `prop.ln_fundos_b` | sprite | arte/construcoes/ln_fundos_b_a.png<br>arte/construcoes/ln_fundos_b_b.png<br>arte/construcoes/ln_fundos_b_a_brilho.png<br>arte/construcoes/ln_fundos_b_a.json | Blender (tools/blender/caldris/construcoes/ln_fundos_b.yaml) + pixelizador | proprio | ok |
+| `prop.ln_penhores` | sprite | arte/construcoes/ln_penhores_a.png<br>arte/construcoes/ln_penhores_a_brilho.png<br>arte/construcoes/ln_penhores_a.json | Blender (tools/blender/caldris/construcoes/ln_penhores.yaml) + pixelizador | proprio | ok |
+| `prop.ln_pensao` | sprite | arte/construcoes/ln_pensao_a.png<br>arte/construcoes/ln_pensao_a_brilho.png<br>arte/construcoes/ln_pensao_a.json | Blender (tools/blender/caldris/construcoes/ln_pensao.yaml) + pixelizador | proprio | ok |
 | `prop.luz_buraco` | sprite | arte/interiores/estr_luz_buraco.png<br>arte/interiores/estr_luz_buraco_brilho.png<br>arte/interiores/estr_luz_buraco.json | Blender (tools/blender/interiores/estrutura_luz.yaml) + pixelizador | proprio | ok |
 | `prop.marco` | sprite | arte/objetos/marco.png<br>arte/objetos/marco.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.mesa` | sprite | arte/moveis/mesa_a.png<br>arte/moveis/mesa_b.png<br>arte/moveis/mesa_c.png<br>arte/moveis/mesa_a_brilho.png<br>arte/moveis/mesa_a.json | Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador | proprio | ok |
@@ -533,16 +543,6 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `sfx.dados` | sound | audio/livre/efeitos/dados_1.ogg<br>audio/livre/efeitos/dados_2.ogg<br>audio/livre/efeitos/dados_3.ogg | Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado | CC0 | ok |
 | `sfx.copo` | sound | audio/livre/efeitos/copo_1.ogg | Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado | CC0 | ok |
 | `prop.vazio` | sprite | props/vazio.png | Imagem transparente de 1×1 | proprio | ok |
-| `prop.ln_casa_andaime` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_casa_janela_tapada` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_casa_porao` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_fundos_a` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_fundos_b` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_pensao` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_barbeiro` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_penhores` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_banhos` | cinza |  | — | — | sem arquivo (placeholder) |
-| `prop.ln_coreto` | cinza |  | — | — | sem arquivo (placeholder) |
 | `prop.ln_piano` | cinza |  | — | — | sem arquivo (placeholder) |
 | `prop.ln_sofa` | cinza |  | — | — | sem arquivo (placeholder) |
 | `prop.ln_banheira` | cinza |  | — | — | sem arquivo (placeholder) |

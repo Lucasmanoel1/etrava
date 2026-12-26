@@ -21,6 +21,9 @@ act1:
 any:
   - {when: {time: {hourFrom: 10, hourTo: 14}}, text: "Ainda é a minha manhã. Fala devagar.", reply: "Devagar: bom... dia."}
   - {when: {time: {hourFrom: 22, hourTo: 24}}, text: "Saí da caldeira agora. A cerveja já está me esperando, educada.", reply: "Não deixo ela esperando."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Muita claridade. Todo mundo vê todo mundo.", reply: "É só sol, Jonas.", back: "É o que eu disse."}
+  - {when: {weather: sol}, text: "Meu irmão está cantando em algum lugar. Com sol ele não disfarça.", reply: "Nem com chuva."}
   - {when: {weather: fumaca}, text: "Fumaça? Para quem passa a tarde dentro da caldeiraria, isso aqui é ar de serra.", reply: "Então respira fundo por mim."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você não pergunta demais. Gente assim é rara, e eu coleciono.", reply: "Quantos já tem?", back: "Com você, dois e meio."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. Estou indo para algum lugar. Qualquer um.", reply: "Vai com calma. O qualquer não foge."}

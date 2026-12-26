@@ -1,0 +1,16 @@
+# O Coreto, teatro de variedades: azul gasto, frontão, marquise de bicos de gás (D-237). Pegada 13 × 10 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: teatro
+id: ln_coreto
+manifesto: {id: prop.ln_coreto}
+quadro: [1240, 980]
+ancora: [500, 740]
+largura: 13.0
+profundidade: 10.0
+altura: 12.5
+corpo: [12.4, 8.7, -0.2, -0.55]
+semente: 121
+porta: {pos: 6.4}
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

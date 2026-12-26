@@ -53,6 +53,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: roubou_altar}, text: "Um daqueles bonés era do meu turno. Hoje você almoça do outro lado do pátio.", reply: "Eu devolvo.", back: "Devolve, sim. Só que o pátio continua com dois lados."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Olha para cima. Vai, olha. Quando foi a última vez?", reply: "Nem sei. Tinha esquecido que era azul.", back: "Eu também. Achei que era boato."}
+  - {when: {weather: sol}, text: "Deitei no parapeito uma hora inteira e ninguém me mandou levantar.", reply: "Volta lá. Eu vigio."}
   - {when: {weather: fumaca}, text: "Fumaça baixa. Respira pelo nariz e reclama pela boca, que é para isso que ela serve.", reply: "Respiro mal pelos dois."}
   - {when: {weather: chuva_fina}, text: "Com essa chuva o caminho do portão vira sabão. Já escorreguei duas vezes, uma de raiva.", reply: "E a outra de quê?", back: "De pressa. Que é raiva sem dono."}
   - {when: {time: {hourFrom: 14, hourTo: 15}}, text: "Acabei de sair. Me dá cinco minutos para virar gente.", reply: "Cinco minutos. Eu conto.", back: "Devagar."}

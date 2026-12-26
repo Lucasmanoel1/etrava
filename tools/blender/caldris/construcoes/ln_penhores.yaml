@@ -1,0 +1,24 @@
+# Penhores Azambuja: duas vitrines gradeadas e as três bolas de latão (D-237). Pegada 7 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_penhores
+manifesto: {id: prop.ln_penhores}
+quadro: [760, 600]
+ancora: [290, 480]
+largura: 7.0
+profundidade: 6.0
+altura: 8.8
+corpo: [6.6, 5.4, -0.2, -0.25]
+beiral: 7.2
+semente: 111
+fuligem: 0.45
+tijolo: tijolo_q
+porta: {pos: 3.5}
+grade: {S: [1.1, 2.7, 4.3, 5.8], E: [1.4, 3.9], modos: [apagada, gas, apagada, tapada]}
+loja:
+  - {pos: 1.45, largura: 2.3, coisas: penhor, grade: true}
+  - {pos: 5.35, largura: 1.95, coisas: penhor, grade: true}
+bolas: [3.5, 3.05]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -21,5 +21,8 @@
   art: caldris
   currency: ficha
   calendar: caldris
-  weather: {fumaca: 0.4, nublado: 0.3, chuva_fina: 0.3}
+  weather: {fumaca: 0.35, nublado: 0.27, chuva_fina: 0.24, sol: 0.14}
+  # D-236: no domingo as caldeiras param e a fumaça baixa; é o dia em que a cidade respira
+  weatherByDay:
+    dom: {sol: 0.75, nublado: 0.15, chuva_fina: 0.1}
   ui_pele: caldris

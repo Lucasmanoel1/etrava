@@ -27,7 +27,7 @@ public final class ClimaTela implements Disposable {
     private Texture ponto;
     private float tempo;
     /** Peso atual de cada tempo, para teste e depuração. */
-    public float chuva, fina, nublado, fumaca;
+    public float chuva, fina, nublado, fumaca, sol;
 
     /** O tempo de hoje na região da área; {@code forcado} (console) vence o sorteio. Null: sem clima. */
     public static String tempoDe(ContentDb content, String areaId, long semente, int dia, String forcado) {
@@ -54,6 +54,7 @@ public final class ClimaTela implements Disposable {
         fina = peso("chuva_fina", hoje, ontem, w);
         nublado = peso("nublado", hoje, ontem, w);
         fumaca = peso("fumaca", hoje, ontem, w);
+        sol = peso("sol", hoje, ontem, w);
     }
 
     private static float peso(String id, String hoje, String ontem, float w) {

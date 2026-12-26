@@ -285,7 +285,7 @@ public final class ContentDb {
         list(contentDir, "world/dangers", new TypeReference<List<DangerDef>>() {}, DangerDef::id, dangers, "perigo");
         list(contentDir, "world/caravans", new TypeReference<List<CaravanDef>>() {}, CaravanDef::id, caravans,
                 "caravana");
-        list(contentDir, "crowds", new TypeReference<List<CrowdDef>>() {}, c -> c.area() + "@" + c.de(), crowds,
+        list(contentDir, "crowds", new TypeReference<List<CrowdDef>>() {}, c -> c.area() + "@" + c.de() + (c.especial() ? "@" + c.dias() + c.tempo() : ""), crowds,
                 "faixa de multidão");
         list(contentDir, "passantes", new TypeReference<List<PassanteDef>>() {}, PassanteDef::id, passantes,
                 "frases de passante");

@@ -8,7 +8,26 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: as duas primeiras fachadas (D-235) — PARADA, portão visual
+## Fornal grande, onda 1: a rua inteira com arte e o dia de sol (D-236, D-237) — PARADA, para o diretor olhar
+**Feito (2026-12-25):**
+- **Dia de sol em Fornal:** o domingo costuma abrir, com luz própria, gente à toa na rua e falas de quem mora lá.
+- **As dez fachadas que faltavam:** Coreto, banhos, barbeiro, penhores, pensão, três casas comuns e dois corpos de fundos. Não há mais bloco cinza na rua; nos interiores ainda há 11 móveis.
+
+**Como ver:** novo jogo com **O operário de Fornal**; o primeiro domingo é o dia 7. Capturas: `docs/capturas/dia_de_sol/` e `docs/capturas/lanternas_fachadas/`. Console: `clima sol` mostra só a luz; `avancar 144` leva ao domingo.
+
+**Testes:** 563 verdes (novo: `DiaDeSolTest`); `validateContent` 0 aviso; fumaça 34 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 409/0; VT-03 192/0; AT-16 ok; 14 capturas, 0 problema de limites.
+
+**Não resolvido:**
+- Ninguém com nome mora na rua: sem fala, serviço nem horário de porta.
+- Os interiores ainda têm móveis em bloco cinza.
+- Ao sul a rua acaba num muro sobre o escuro, e isso aparece mais no dia de sol.
+- As 22 falas novas precisam da leitura do diretor.
+- A roupa da corda não balança, e as janelas acendem todas juntas.
+- **Desempenho não medido:** o `bench` rodou com a janela minimizada (0x0) e os quadros por segundo não valem. Chamadas de desenho: 18 na rua à noite, contra 33 no Fundo. Repetir com a tela livre: `gradlew :game-client:bench -Parea=fornal_lanternas -Pcmds="hora 22;tp 62 24;zoom 0"`.
+
+**Próximo passo:** os 11 móveis, o fundo ao sul da rua, depois a gente da Casa de Dona Celeste e da pensão. O pacote 0.4.0 não foi refeito.
+
+## Fornal grande, onda 1: as duas primeiras fachadas (D-235) — aprovadas
 **Feito (2026-12-25):** a Casa de Dona Celeste e a casa do varal, vizinhas, com arte do Blender no lugar dos blocos cinza. O resto da rua continua cinza até a aprovação.
 
 **Como ver:** novo jogo com **O operário de Fornal**, beco depois do bar, subir a rua; melhor depois das 20 h. Capturas: `docs/capturas/lanternas_fachadas/` (`-Proteiro=lanternas_fachadas`).

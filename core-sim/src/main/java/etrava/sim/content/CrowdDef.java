@@ -14,9 +14,11 @@ import java.util.List;
  *                   para um pouco nos pontos do meio (uma banca, uma porta)
  * @param paradas    gente que fica: rodas de conversa, filas, trabalho
  * @param saidas     de onde vem e para onde vai quem fica; ausente = as pontas das rotas
+ * @param dias       só nesses dias da semana (seg…dom); ausente = todos (D-236)
+ * @param tempo      só com esse tempo na região (sol, nublado…); ausente = qualquer. Faixa com dias ou tempo passa na frente
  */
 public record CrowdDef(String area, int de, int ate, int quantos, List<String> aparencias, List<List<String>> rotas,
-        List<Parada> paradas, List<String> saidas) {
+        List<Parada> paradas, List<String> saidas, List<String> dias, List<String> tempo) {
 
     /**
      * Um grupo parado. O posto de cada um sai do ponto, da quantidade e do jeito:
@@ -52,6 +54,14 @@ public record CrowdDef(String area, int de, int ate, int quantos, List<String> a
             s.add(r.get(r.size() - 1));
         }
         return List.copyOf(s);
+    }
+
+    /** Tem dia ou tempo marcado: passa na frente da faixa comum da mesma hora. */
+    public boolean especial() { return dias != null && !dias.isEmpty() || tempo != null && !tempo.isEmpty(); }
+
+    public boolean serve(int dia, String tempoDeHoje) {
+        return (dias == null || dias.isEmpty() || dias.contains(ShiftDef.nomeDoDia(dia)))
+                && (tempo == null || tempo.isEmpty() || tempo.contains(tempoDeHoje));
     }
 
     public boolean cobre(int hora) {

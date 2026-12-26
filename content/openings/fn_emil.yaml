@@ -60,6 +60,9 @@ any:
   - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, text: "Caixa, saco, caixa. Não pergunto mais nada a ninguém, só o peso.", reply: "O peso pelo menos responde."}
   - {when: {flag: carta_de_jonas_chegou}, text: "Estou comendo direito. Três vezes por dia. Quem mandou pode vir conferir.", reply: "Eu confiro. Tem migalha no colete.", back: "Rá! Viu? Prova!"}
   - {when: {time: {hourFrom: 6, hourTo: 9}}, text: "Cedo é quando o mercado é meu. Depois chegam os outros e eu divido.", reply: "Me empresta um pedaço?", back: "Pega aquele canto. Só até as sete."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Sol! Sol! Tirei a camisa e assustei uma velha.", reply: "Ela reclamou?", back: "Pediu para eu carregar o banco dela. Para o sol!"}
+  - {when: {weather: sol}, text: "Dia de sol a caixa pesa igual, mas eu canto.", reply: "Deu para ouvir da ponte."}
   - {when: {weather: chuva_fina}, text: "Com chuva a carga escorrega e eu escorrego atrás. Nunca soltei uma caixa. Nunca!", reply: "Um dia deixa cair uma, só para descansar.", back: "NUNCA!"}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você é gente boa. Eu digo alto, para o mercado ouvir.", reply: "O mercado inteiro ouviu. O canal também."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Estou carregando. Se for coisa sua, fala de longe.", reply: "Falo de longe: bom serviço!"}

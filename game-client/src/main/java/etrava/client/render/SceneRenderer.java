@@ -165,6 +165,9 @@ public final class SceneRenderer implements Disposable {
     private final Ambiente ambiente;
     /** F8: multiplicador da luz ambiente pelo tempo do dia (null = sem clima); só em área de fora. */
     public float[] climaLuz;
+    /** D-236: dia aberto em Fornal, 0 a 1. A cidade é de tijolo escuro: só tirar a nuvem não a clareia. */
+    public float sol;
+    private static final float[] GANHO_SOL = {0.40f, 0.36f, 0.25f};
     /** D-220: 0..1, a chuva que bate no chão da cena. */
     public float chuva;
     private final Respingos respingos = new Respingos();
@@ -470,6 +473,7 @@ public final class SceneRenderer implements Disposable {
         if (ambiente != null && ambienteLigado) {
             // vento global: rajadas lentas por soma de senos (o mesmo para a cena toda)
             ambiente.chuva = chuva;
+            ambiente.sol = sol;
             ambiente.atualizar(Gdx.graphics.getDeltaTime(), darkArea ? 1 : light.night(), Vento.rajada(animTime), bounds);
             ambiente.desenhar(batch, branco, bounds, animTime);
         }
@@ -565,6 +569,15 @@ public final class SceneRenderer implements Disposable {
                 batch.end();
                 batch.setColor(1f, 1f, 1f, 1f);
             }
+            float aberto = sol * (1f - night);
+            if (aberto > 0.01f) {   // cena x (1 + ganho): clareia as cores sem véu, e o preto continua preto
+                batch.setBlendFunction(GL20.GL_DST_COLOR, GL20.GL_ONE);
+                batch.setColor(GANHO_SOL[0] * aberto, GANHO_SOL[1] * aberto, GANHO_SOL[2] * aberto, 1f);
+                batch.begin();
+                batch.draw(branco, 0, 0, width, height);
+                batch.end();
+                batch.setColor(1f, 1f, 1f, 1f);
+            }
             if (interior && feixe.janelas() > 0) {   // V6: coluna de luz e poeira no ar, de dia
                 batch.setProjectionMatrix(camera.combined());
                 batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
@@ -586,7 +599,7 @@ public final class SceneRenderer implements Disposable {
         if (post) {
             postShader.setUniformf("u_saturation", (float) light.saturation());
             postShader.setUniformf("u_contrast", (float) light.contrast());
-            postShader.setUniformf("u_vignette", (float) light.vignette());
+            postShader.setUniformf("u_vignette", (float) light.vignette() * (1f - 0.5f * sol));
             // V8: o tom das sombras é do céu; dentro de casa e no subterrâneo não há céu
             double[] lift = interior || darkArea || !lightingEnabled ? SEM_LIFT : light.liftOr();
             postShader.setUniformf("u_lift", (float) lift[0], (float) lift[1], (float) lift[2]);

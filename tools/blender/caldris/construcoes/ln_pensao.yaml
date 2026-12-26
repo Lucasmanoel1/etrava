@@ -1,0 +1,24 @@
+# A pensão da cama quente: quatro andares baixos, cobertor na janela de quem dorme de dia (D-237). Pegada 8 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_pensao
+manifesto: {id: prop.ln_pensao}
+quadro: [860, 660]
+ancora: [330, 530]
+largura: 8.0
+profundidade: 6.0
+altura: 9.9
+corpo: [7.6, 5.4, -0.2, -0.25]
+andares: 4
+beiral: 8.6
+semente: 91
+fuligem: 0.6
+porta: {pos: 4.0}
+janela: [0.75, 1.1]
+grade: {S: [0.8, 2.2, 5.6, 6.9], E: [1.2, 2.9, 4.5], modos: [manta, manta, gas, apagada, manta]}
+placa_cama: [4.0, 3.05]
+lampiao: [5.0, 2.1]
+botas: [[2.2, 1], [5.6, 2], [0.8, 2]]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

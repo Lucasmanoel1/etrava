@@ -602,6 +602,7 @@ public final class EtravaGame extends ApplicationAdapter {
     private void atualizarClima(WorldView v) {
         ctx.scene.climaLuz = null;
         ctx.scene.chuva = 0;
+        ctx.scene.sol = 0;
         var entrada = ctx.content.areaEntry(v.areaId());
         if (entrada != null && entrada.dark()) {   // embaixo da terra não se ouve chuva
             ctx.audio.rain(0, true);
@@ -617,6 +618,7 @@ public final class EtravaGame extends ApplicationAdapter {
         if (!ctx.areaDeFora) return;
         ctx.scene.climaLuz = ctx.clima.luz();
         ctx.scene.chuva = chuva;
+        ctx.scene.sol = "caldris".equals(conjuntoDaArea(v.areaId())) ? ctx.clima.sol : 0;
     }
 
     private void desenharClima(float dt) {

@@ -47,6 +47,9 @@ act2:
   - {text: "Comprei um guarda-chuva preto. Aqui ele fica cinza na primeira semana, como tudo.", reply: "Vende-se cinza por aqui já pronto."}
   - {text: "Escrevo mais devagar este mês. Ninguém pediu pressa, e eu não ofereço.", reply: "Devagar se erra com mais cuidado."}
 any:
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Hoje se vê a cidade inteira da janela. É maior do que consta nos meus papéis.", reply: "E está certa ou errada?", back: "A cidade está certa. Vou ter de refazer o papel."}
+  - {when: {weather: sol}, text: "O sol achou uma mancha de tinta na minha manga. Deve estar aí desde o inverno.", reply: "Ninguém tinha reparado."}
   - {when: {weather: fumaca}, text: "Com a fumaça baixa, assina-se de memória. A mesa some antes da minha mão.", reply: "Eu ainda vejo o senhor.", back: "Então assine como testemunha."}
   - {when: {weather: chuva_fina}, text: "A chuva fina entra na pasta pelo fecho. O papel não se queixa, só enruga.", reply: "Já é quase um protesto."}
   - {when: {time: {hourFrom: 9, hourTo: 9.75}}, text: "Abre-se às nove. São nove e alguns minutos, e eu ainda estou arrumando a tinta.", reply: "Espero. Também cheguei com alguns minutos."}

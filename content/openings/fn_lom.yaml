@@ -45,6 +45,9 @@ act2:
 any:
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.vasos_cortico}, text: "Você olha muito para os tomates. Luz é do prédio, o prédio é da casa, e a casa cobra.", reply: "E a chuva?", back: "A chuva ainda não. Me deu uma ideia."}
+  # D-236: o dia em que a cidade respira
+  - {when: {weather: sol}, text: "Abri as janelas do corredor. Saiu um cheiro que morava lá antes de mim.", reply: "E ele pagava?", back: "Nunca. Já foi tarde."}
+  - {when: {weather: sol}, text: "Lençol branco no varal, e branco de verdade. Aproveite para ver.", reply: "Estou vendo. Bonito, dona Lom."}
   - {when: {weather: chuva_fina}, text: "Essa chuva não molha, suja. Passe pela beirada.", reply: "Pela beirada. Obrigado."}
   - {when: {weather: chuva_fina}, text: "Três baldes no último andar, e já me perguntaram se balde paga aluguel.", reply: "E paga?", back: "Só quando enche."}
   - {when: {weather: fumaca}, text: "A fumaça desceu hoje. Quem lavou lençol, lavou à toa.", reply: "O meu lençol já era cinza."}

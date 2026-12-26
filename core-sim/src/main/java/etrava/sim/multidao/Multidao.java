@@ -113,8 +113,27 @@ public final class Multidao {
 
     /** A faixa que vale nesta hora para a área, ou null. */
     public CrowdDef faixa(String areaId, int hora) {
-        for (CrowdDef c : content.crowds().values()) if (areaId.equals(c.area()) && c.cobre(hora)) return c;
-        return null;
+        CrowdDef comum = null;
+        for (CrowdDef c : content.crowds().values()) {
+            if (!areaId.equals(c.area()) || !c.cobre(hora)) continue;
+            if (!c.especial()) comum = comum == null ? c : comum;
+            else if (c.serve(world.clock.day(), tempoDeHoje(areaId))) return c;
+        }
+        return comum;
+    }
+
+    private String tempoArea, tempoValor;
+    private int tempoDia = -1;
+
+    /** O tempo da região hoje, sorteado uma vez por dia e área. */
+    private String tempoDeHoje(String areaId) {
+        int dia = world.clock.day();
+        if (dia != tempoDia || !areaId.equals(tempoArea)) {
+            tempoDia = dia;
+            tempoArea = areaId;
+            tempoValor = etrava.sim.world.Clima.tempo(etrava.sim.world.Clima.regiaoDaArea(content, areaId), world.seed, dia);
+        }
+        return tempoValor;
     }
 
     /**

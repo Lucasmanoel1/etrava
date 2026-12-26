@@ -11,6 +11,7 @@
 #   paradas:    grupos que ficam: {ponto, quantos, jeito: roda|fileira|fila, faz: atividade de animacoes.yaml,
 #               olhar: ponto (fila e fileira), raio: m, aparencias}
 #   saidas:     de onde vem quem fica; ausente = pontas das rotas
+#   dias, tempo: só nesses dias da semana / com esse tempo; passa na frente da faixa comum da mesma hora (D-236)
 
 - area: fornal_fundo   # manhã de turno
   de: 5
@@ -489,4 +490,81 @@
     - {ponto: roda_5, quantos: 3, jeito: roda, faz: conversar}
     - {ponto: fila_teatro, quantos: 6, jeito: fila, faz: esperar, olhar: fila_teatro_fim, raio: 0.9}
     - {ponto: freguesia_1, quantos: 1, jeito: roda, faz: esperar}
+    - {ponto: freguesia_2, quantos: 2, jeito: roda, faz: esperar}
+
+- area: fornal_fundo   # D-236: domingo de sol, ninguém carrega nada
+  de: 8
+  ate: 17
+  dias: [dom]
+  tempo: [sol]
+  quantos: 14
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [cortico_porta, roda_1, ponte_tabuas, roda_sul]
+    - [casa_leste, ponte_ferro, roda_sul]
+    - [cortico_leste, roda_4, escada]
+    - [cortico_sul, roda_cais, escada]
+    - [chegada, freguesia_1, rua_leste]
+    - [bar_porta, mureta, casa_leste_2]
+    - [rua_sul, roda_sul, cortico_sul]
+  paradas:
+    - {ponto: roda_1, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_2, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_3, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_4, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_cais, quantos: 5, jeito: roda, faz: conversar, raio: 1.1}
+    - {ponto: roda_sul, quantos: 5, jeito: roda, faz: conversar, raio: 1.1}
+    - {ponto: banco_cais, quantos: 2, jeito: fileira, faz: sentar, olhar: roda_sul}
+    - {ponto: banco_cais_2, quantos: 2, jeito: fileira, faz: sentar, olhar: roda_sul}
+    - {ponto: varal_1, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
+    - {ponto: varal_2, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
+    - {ponto: mureta, quantos: 1, jeito: roda, faz: esperar}
+    - {ponto: freguesia_1, quantos: 2, jeito: fileira, faz: esperar, olhar: roda_1}
+
+- area: fornal_meio   # D-236: domingo de sol, ninguém carrega nada
+  de: 8
+  ate: 17
+  dias: [dom]
+  tempo: [sol]
+  quantos: 16
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [escada_fundo, roda_1, mercado, rua_leste]
+    - [cortico_meio, roda_3, escada_fundo]
+    - [casa_tracado_1, mercado, vista]
+    - [escada_fundo, vista, casa_tracado_2]
+    - [rua_leste, roda_4, escada_fundo]
+    - [cortico_meio, freguesia_5, vista]
+  paradas:
+    - {ponto: roda_1, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_2, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_3, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_4, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: banco_1, quantos: 2, jeito: fileira, faz: sentar, olhar: escada_fundo}
+    - {ponto: banco_2, quantos: 2, jeito: fileira, faz: sentar, olhar: roda_4}
+    - {ponto: parapeito, quantos: 2, jeito: fileira, faz: esperar, olhar: vista}
+    - {ponto: freguesia_1, quantos: 2, jeito: fileira, faz: esperar, olhar: roda_1}
+    - {ponto: freguesia_3, quantos: 2, jeito: fileira, faz: esperar, olhar: roda_1}
+    - {ponto: varal, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
+
+- area: fornal_lanternas   # D-236: domingo de sol, ninguém carrega nada
+  de: 8
+  ate: 17
+  dias: [dom]
+  tempo: [sol]
+  quantos: 9
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [beco, roda_2, casa_4]
+    - [ladeira, roda_4, casa_3]
+    - [ladeira, banhos_porta]
+    - [casa_1, roda_3, ladeira]
+    - [casa_2, quintal]
+  paradas:
+    - {ponto: roda_1, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_3, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_4, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_5, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: quintal, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: tanque_1, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
     - {ponto: freguesia_2, quantos: 2, jeito: roda, faz: esperar}

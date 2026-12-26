@@ -1,0 +1,26 @@
+# Fundos de casario, o corpo menor (D-237). Pegada 6 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_fundos_b
+manifesto: {id: prop.ln_fundos_b}
+quadro: [740, 640]
+ancora: [290, 530]
+largura: 6.0
+profundidade: 6.0
+altura: 10.3
+corpo: [5.8, 5.7, -0.05, -0.1]
+sem_porta: true
+andares: 4
+beiral: 8.7
+fuligem: 0.6
+janela: [0.75, 1.15]
+variantes:
+  - nome: a
+    semente: 81
+    grade: {S: [1.0, 2.9, 4.8], E: [1.4, 4.2], modos: [apagada, gas, apagada, manta]}
+  - nome: b
+    semente: 85
+    tijolo: tijolo_q
+    grade: {S: [1.4, 4.4], E: [1.4, 4.2], modos: [apagada, tapada, gas]}
+    caixa_dagua: [-0.8, 0.9, 10.8]
+pixelizador: {ambiente: 0.30, difusa: 0.52}

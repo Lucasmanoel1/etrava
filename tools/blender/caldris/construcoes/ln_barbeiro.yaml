@@ -1,0 +1,29 @@
+# O barbeiro: dois andares, vitrine e o poste listrado (D-237). Pegada 5 × 6 m, a do mapa cinza. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_barbeiro
+manifesto: {id: prop.ln_barbeiro}
+quadro: [640, 480]
+ancora: [250, 370]
+largura: 5.0
+profundidade: 6.0
+altura: 6.3
+corpo: [4.6, 5.4, -0.2, -0.25]
+andares: 2
+beiral: 5.0
+base: 0.3
+semente: 101
+fuligem: 0.3
+porta: {pos: 2.4}
+janela: [0.9, 1.2]
+janelas:
+  - [S, 1.1, 1, cortina]
+  - [S, 3.6, 1, gas]
+  - [E, 2.6, 1, apagada]
+loja:
+  - {pos: 0.98, largura: 1.35, madeira: porta_vinho}
+  - {pos: 3.78, largura: 1.2, madeira: porta_vinho}
+poste_barbeiro: [3.05, 1.5]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}
