@@ -518,22 +518,49 @@ public final class Combat {
     /**
      * O jogador se rende (fuga e rendição valem para os dois lados): os saqueadores
      * levam parte do dinheiro e vão embora. Animais e o que vive no escuro não aceitam.
+     * Numa briga (D-250), pedir para parar vale para todos os que brigam; só leva dinheiro quem rouba.
      */
     public void surrender(List<SimEvent> events) {
-        List<EnemyState> robbers = new ArrayList<>();
+        boolean briga = emBriga(), perto = false, robs = false;
+        List<EnemyState> param = new ArrayList<>();
         for (EnemyState e : world.enemies) {
             EnemyDef d = def(e);
-            if (d != null && e.hostile() && d.human() && d.robs() && distJogador(e) <= SURRENDER_RANGE) robbers.add(e);
+            if (d == null || !e.hostile() || !d.human()) continue;
+            boolean aoAlcance = distJogador(e) <= SURRENDER_RANGE;
+            if (!briga && !(d.robs() && aoAlcance)) continue;
+            param.add(e);
+            perto |= aoAlcance;
+            robs |= d.robs();
         }
-        if (robbers.isEmpty()) {
+        if (!perto) {
             events.add(new SimEvent.Refused("combate.rendicao_ninguem"));
             return;
         }
-        int lost = robMoney();
+        int lost = robs ? robMoney() : 0;
+        Set<String> encontros = encontrosDe(param);
         world.attackTarget = null;
-        for (EnemyState e : robbers) leave(e, "foi_embora", def(e).line("vence"), events);
-        chronicle("combate.rendeu", "", "Rendeu-se; levaram " + lost + " moedas");
+        for (EnemyState e : param) leave(e, "foi_embora", def(e).line("vence"), events);
+        encerrarBrigaSeAcabou();
+        chronicle("combate.rendeu", "", briga && lost == 0 ? "Pediu para parar" : "Rendeu-se; levaram " + lost + " moedas");
         events.add(new SimEvent.PlayerSurrendered(lost));
+        perdeu(encontros, events);
+    }
+
+    private static Set<String> encontrosDe(List<EnemyState> inimigos) {
+        Set<String> ids = new LinkedHashSet<>();
+        for (EnemyState e : inimigos) if (e.hostile() && e.encounter != null) ids.add(e.encounter);
+        return ids;
+    }
+
+    /** Os encontros de quem ainda luta agora: são os que o jogador perde, se cair (D-250). */
+    public Set<String> encontrosEmLuta() { return encontrosDe(world.enemies); }
+
+    /** O jogador caiu ou pediu para parar: valem os efeitos de {@code onLose} de cada encontro. */
+    public void perdeu(Set<String> encontros, List<SimEvent> events) {
+        for (String id : encontros) {
+            EncounterDef enc = content.encounters().get(id);
+            if (enc != null && enc.onLose() != null) story.applyAll(enc.loseEffects(), null, "olhos", events);
+        }
     }
 
     /** D-250: numa briga, saca ou guarda a arma equipada. */

@@ -466,6 +466,14 @@ public final class SaveGame {
                 .put("attackTarget", w.attackTarget).put("attackRepeat", w.attackRepeat)
                 .put("attackReadyTick", w.attackReadyTick).put("exertTick", w.exertTick)
                 .put("dodgeTicks", w.dodgeTicks).put("dodgeX", w.dodgeX).put("dodgeY", w.dodgeY).put("dead", w.dead);
+        if (w.armaSacada) combat.put("armaSacada", true); // D-250: a briga; ausente = nenhuma em curso
+        if (w.puxouArma) combat.put("puxouArma", true);
+        if (w.improvisoNaMao != null) combat.put("improvisoNaMao", w.improvisoNaMao).put("improvisoGolpes", w.improvisoGolpes);
+        if (!w.improvisos.isEmpty()) {
+            ArrayNode improvisos = combat.putArray("improvisos");
+            for (World.Improviso o : w.improvisos)
+                improvisos.addObject().put("id", o.id()).put("item", o.item()).put("x", o.x()).put("y", o.y());
+        }
         ObjectNode cooldowns = combat.putObject("cooldowns");
         w.cooldowns.forEach(cooldowns::put);
         ObjectNode encounterLast = combat.putObject("encounterLast");
@@ -691,6 +699,12 @@ public final class SaveGame {
         w.dodgeX = combat.path("dodgeX").asDouble();
         w.dodgeY = combat.path("dodgeY").asDouble();
         w.dead = combat.path("dead").asBoolean();
+        w.armaSacada = combat.path("armaSacada").asBoolean();
+        w.puxouArma = combat.path("puxouArma").asBoolean();
+        w.improvisoNaMao = text(combat, "improvisoNaMao");
+        w.improvisoGolpes = combat.path("improvisoGolpes").asInt();
+        for (JsonNode n : combat.path("improvisos"))
+            w.improvisos.add(new World.Improviso(n.path("id").asText(), n.path("item").asText(), n.path("x").asDouble(), n.path("y").asDouble()));
         combat.path("cooldowns").properties().forEach(e -> w.cooldowns.put(e.getKey(), e.getValue().asLong()));
         combat.path("encounterLast").properties().forEach(e -> w.encounterLast.put(e.getKey(), e.getValue().asLong()));
         for (JsonNode n : combat.path("enemies")) {

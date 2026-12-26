@@ -761,7 +761,7 @@ final class NarrativeValidator {
         }
         for (ItemDef i : db.items().values()) {
             String where = "item '" + i.id() + "'";
-            if (!ItemDef.CATEGORIES.contains(i.category()))
+            if (!ItemDef.CATEGORIES.contains(i.category()) && !Combat.IMPROVISED.equals(i.category())) // D-250
                 errors.add("items.yaml: " + where + ": categoria inválida '" + i.category() + "' " + ItemDef.CATEGORIES);
             if (i.slot() != null && !ItemDef.SLOTS.contains(i.slot()))
                 errors.add("items.yaml: " + where + ": encaixe inválido '" + i.slot() + "' " + ItemDef.SLOTS);
@@ -954,6 +954,25 @@ final class NarrativeValidator {
                 errors.add("encounters.yaml: " + where + ": sem 'cooldown' e sem 'once': aconteceria a toda hora");
             condition("encounters.yaml", where, enc.condition());
             effects("encounters.yaml", where, enc.winEffects(), "encontro:" + enc.id());
+            effects("encounters.yaml", where, enc.loseEffects(), "encontro:" + enc.id());
+            for (EncounterDef.Grab g : enc.grabs()) { // D-250
+                ItemDef item = db.items().get(g.item());
+                item("encounters.yaml", where, g.item());
+                if (item != null && !Combat.IMPROVISED.equals(item.category()))
+                    errors.add("encounters.yaml: " + where + ": 'grab' com '" + g.item() + "', que não é da categoria '"
+                            + Combat.IMPROVISED + "'");
+                if (area != null && !area.spots().containsKey(g.at()) && !area.spawns().containsKey(g.at()))
+                    errors.add("encounters.yaml: " + where + ": 'grab' num ponto inexistente '" + enc.area() + "/" + g.at() + "'");
+            }
+            if (enc.brawl()) {
+                for (EncounterDef.Group g : enc.groups()) {
+                    EnemyDef e = db.enemies().get(g.enemy());
+                    if (e != null && !e.human())
+                        errors.add("encounters.yaml: " + where + ": briga só com gente; '" + g.enemy() + "' é " + e.kind());
+                }
+                if (!db.deeds().containsKey(Combat.BLADE_DEED))
+                    errors.add("deeds.yaml: falta o ato '" + Combat.BLADE_DEED + "' (sacar arma numa briga)");
+            }
         }
         for (ContentDb.AreaEntry e : db.areaEntries().values()) {
             String where = "área '" + e.id() + "'";
