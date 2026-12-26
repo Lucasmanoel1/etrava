@@ -22,6 +22,8 @@ public final class Atores {
     /** V3: o golpe pela arma (assets/config/animacoes.yaml). */
     public etrava.client.render.Animacoes animacoesCfg;
     public final List<ActorDraw> draws = new ArrayList<>();
+    /** D-250: os objetos de briga no chão. */
+    public final Briga briga;
     private float levantarT = -1f;
     /** Por personagem: última posição desenhada, metros andados e velocidade suavizada. */
     private final java.util.Map<String, double[]> motion = new java.util.HashMap<>();
@@ -29,6 +31,7 @@ public final class Atores {
     public Atores(Contexto ctx, Apresentador apres) {
         this.ctx = ctx;
         this.apres = apres;
+        this.briga = new Briga(ctx);
     }
 
     public void capturePrevious(WorldView v) {
@@ -142,13 +145,12 @@ public final class Atores {
         // (o operário de Fornal) usa a própria folha, sem camadas, até ter as suas.
         if (etrava.sim.content.OriginDef.SPRITE_PADRAO.equals(jogador.sprite)) {
             jogador.sprite = vestimenta.corpo(v.equipment(), jogador.sprite, ctx.assets::temEntrada);
-            jogador.camadas = vestimenta.camadas(v.equipment(), ctx.assets::temEntrada);
+            jogador.camadas = vestimenta.camadas(Briga.aVista(v.equipment(), ctx.sim.combat().naMao()), ctx.assets::temEntrada);
         } else {
             jogador.camadas = java.util.List.of();
         }
-        // V3: o golpe pela arma na mão principal; o pesado quando foi o golpe forte
-        jogador.golpe = jogador.attack >= 0 ? animacoesCfg.golpe(v.equipment() == null ? null
-                : v.equipment().get("mainHand"), apres.pesados.getOrDefault(Combat.PLAYER, false)) : null;
+        // V3: o golpe pelo que havia na mão quando ele saiu (D-250); o pesado quando foi o golpe forte
+        jogador.golpe = jogador.attack >= 0 ? animacoesCfg.golpe(apres.maoDoGolpe, apres.pesados.getOrDefault(Combat.PLAYER, false)) : null;
         // V3: depois da derrota, quando a página fecha, ele se levanta do chão
         if (apres.levantarPendente && !ctx.ui.pageOpen()) {
             apres.levantarPendente = false;
@@ -181,8 +183,11 @@ public final class Atores {
             copia.x = d.x;
             copia.y = d.y;
             copia.facing = d.facing;
+            if (EnemyState.DOWN.equals(v.enemies().get(i).state)) caido(d);
+            else apres.quedas.remove(d.id);
         }
         draws.addAll(apres.figuras);
+        briga.desenhar(v, draws);
         int antes = draws.size();
         figurantes(v, alpha);
         olhares.passo(draws.subList(1, base), jogador.x, jogador.y, Gdx.graphics.getDeltaTime());          // D-220: NPCs
@@ -201,7 +206,6 @@ public final class Atores {
 
     /** R4-07: a folha de luta do papel do aliado (golpe, dano, cair, caído): o papel saqueador do V3. */
     private static final String FOLHA_DE_LUTA = "personagem.saqueador";
-    private static final String[] GOLPES = {"golpe_corte", "bote", "golpe", "golpe_estocada", "golpe_pesado"};
     /** Por aliado caído: segundos desde que caiu (para a animação de queda). */
     private final java.util.Map<String, Float> caidoDesde = new java.util.HashMap<>();
 
@@ -224,12 +228,23 @@ public final class Atores {
         }
         caidoDesde.remove(d.id);
         if (d.attack >= 0) {
-            boolean tem = false;
-            if (propria != null) for (String g : GOLPES) tem |= propria.has(g);
-            if (!tem) d.sprite = FOLHA_DE_LUTA;
+            if (propria == null || etrava.client.render.Animacoes.golpeDaFolha(null, propria::has) == null) d.sprite = FOLHA_DE_LUTA;
         } else if (d.dano > 0 && (propria == null || !propria.has("dano"))) {
             d.sprite = FOLHA_DE_LUTA;
         }
+    }
+
+    /** D-250: o caído no chão. A queda só se vê se foi agora ({@code quedas}); num jogo carregado ele já está caído. */
+    private void caido(ActorDraw d) {
+        Float antes = apres.quedas.get(d.id);
+        float t = antes == null ? Apresentador.QUEDA : antes + Gdx.graphics.getDeltaTime();
+        apres.quedas.put(d.id, t);
+        d.unica = "cair";
+        d.fim = "caido";
+        d.unicaT = t / Apresentador.QUEDA;
+        d.attack = -1f;
+        d.moving = false;
+        d.dano = 0;
     }
 
     /** Onde está alguém agora (jogador, NPC ou inimigo), pelo desenho do quadro anterior. */

@@ -315,8 +315,8 @@ public final class GameUi implements Disposable {
     }
 
     /** Derrota não letal (RF-340): o que se perdeu e onde se acordou. */
-    public void showWake(List<String> lines) {
-        abrirPagina(texts.get("derrota.titulo"), lines, texts.get("derrota.dica"), List.of(fechar("pagina.continuar")), null,
+    public void showWake(String titulo, List<String> lines) {
+        abrirPagina(titulo, lines, texts.get("derrota.dica"), List.of(fechar("pagina.continuar")), null,
                 List.of(), false);
     }
 
@@ -345,6 +345,28 @@ public final class GameUi implements Disposable {
         List<String> lines = line == null ? List.of(texts.get("rendido.texto", name))
                 : List.of(texts.get("rendido.texto", name), "\"" + line + "\"");
         abrirPagina(texts.get("rendido.titulo"), lines, texts.get("rendido.dica"), opcoes, null, List.of(), false);
+    }
+
+    /** Um inimigo desacordado (D-250): revistar, se ainda não foi, ou acabar com ele, que pede confirmação. */
+    public void showCaido(String enemyId, String name, boolean revistado) {
+        List<TelaPagina.Opcao> opcoes = new java.util.ArrayList<>();
+        if (!revistado) opcoes.add(new TelaPagina.Opcao(texts.get("caido.saquear"), () -> resolver(enemyId, "saquear")));
+        opcoes.add(new TelaPagina.Opcao(texts.get("caido.executar"), () -> confirmarExecucao(enemyId, name)));
+        abrirPagina(texts.get("caido.titulo"), List.of(texts.get(revistado ? "caido.texto_revistado" : "caido.texto", name)),
+                texts.get("caido.dica"), opcoes, null, List.of(), false);
+    }
+
+    /** Matar quem está desacordado não pode ser um clique a mais: a primeira opção é não. */
+    public void confirmarExecucao(String enemyId, String name) {
+        abrirPagina(texts.get("caido.confirma.titulo"), List.of(texts.get("caido.confirma.texto", name)), texts.get("caido.dica"),
+                List.of(new TelaPagina.Opcao(texts.get("caido.confirma.nao"), this::closeEpilogue),
+                        new TelaPagina.Opcao(texts.get("caido.confirma.sim"), () -> resolver(enemyId, "executar"))),
+                null, List.of(), false);
+    }
+
+    private void resolver(String enemyId, String action) {
+        onCommand.accept(new Command.Resolve(enemyId, action));
+        closeEpilogue();
     }
 
     private TelaPagina.Opcao fechar(String chave) {

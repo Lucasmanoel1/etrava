@@ -40,6 +40,15 @@ public final class Apresentador {
     /** D-249: segundos que o mundo ainda fica parado pelo impacto, e quanto falta para outro golpe comum poder parar. */
     public float pausaImpacto, respiroImpacto;
 
+    /** D-250: quem caiu desacordado → segundos desde a queda; quem não está aqui e está caído já estava antes. */
+    public final Map<String, Float> quedas = new HashMap<>();
+    /** D-250: quem levou um golpe há pouco → segundos que faltam para a placa dele voltar a ser só a barra. */
+    public final Map<String, Float> apanharam = new HashMap<>();
+    /** D-250: com o que o jogador deu o último golpe (item, ou null = punho). */
+    public String maoDoGolpe;
+    /** D-250: a luta em curso é uma briga: vem do BrawlStarted e vale enquanto a simulação disser. */
+    private boolean briga;
+
     /** V3: o último golpe de cada um foi o pesado (escolhe a animação do golpe). */
     public final Map<String, Boolean> pesados = new HashMap<>();
     /** V3: o último desenho de cada inimigo, para deixar o corpo no chão quando ele é abatido. */
@@ -93,7 +102,20 @@ public final class Apresentador {
         return viagem != null && viagem.esc();
     }
 
+    /** D-250: a cada quadro, depois dos eventos: acabada a briga, perder outra luta volta a ter o texto de sempre. */
+    public void conferirBriga() {
+        briga = ctx.sim.combat().emBriga();
+    }
+
+    /** D-250: cena nova (outra área, jogo carregado): os ids dos inimigos se repetem, as quedas não passam de uma à outra. */
+    public void esquecerQuedas() {
+        quedas.clear();
+        apanharam.clear();
+    }
+
     public void aplicar(List<SimEvent> events) {
+        boolean comecaBriga = events.stream().anyMatch(SimEvent.BrawlStarted.class::isInstance);
+        briga |= comecaBriga;
         java.util.Set<String> roubadas = new java.util.HashSet<>(); // R3-07: caravanas roubadas neste lote (o assalto vem antes da chegada)
         for (SimEvent e : events) {
             switch (e) {
@@ -188,6 +210,8 @@ public final class Apresentador {
                     }
                     strikes.put(h.attacker(), STRIKE_TIME);
                     pesados.put(h.attacker(), h.heavy());
+                    if (Combat.PLAYER.equals(h.attacker())) maoDoGolpe = Briga.maoDoGolpe(events, ctx.sim.combat().naMao());
+                    apanharam.put(who, Briga.GOLPE_RECENTE);
                     if (h.damage() > 0 && ctx.scene != null) {
                         double[] pos = acoes.posicao(who);
                         if (pos != null) {
@@ -198,18 +222,36 @@ public final class Apresentador {
                     if (h.damage() <= 0) ctx.audio.sfx("sfx.combate.golpe");
                     else { // D-249: o som é da arma; por cima, o corpo do vulto ou a voz do jogador
                         ctx.audio.sfx(Combat.PLAYER.equals(h.attacker())
-                                ? animacoesCfg.somDaArma(ctx.sim.view().equipment().get("mainHand"))
+                                ? animacoesCfg.somDaArma(maoDoGolpe)
                                 : animacoesCfg.somDoInimigo(tipoInimigo(h.attacker())), h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);
                         if (Combat.PLAYER.equals(who)) ctx.audio.sfx("sfx.combate.dano", 0.7f, 1f);
                         else if ("vulto".equals(tipoInimigo(who))) ctx.audio.sfx("sfx.combate.impacto.terra", 0.7f, 1f);
                     }
                 }
                 case SimEvent.EnemiesAppeared a -> {
-                    showNotice(ctx.texts.get("combate.apareceram"));
+                    if (!comecaBriga) showNotice(ctx.texts.get("combate.apareceram"));   // a briga tem o aviso dela
                     if (a.encounterId().startsWith("lobos")) ctx.audio.sfx("sfx.combate.uivo");
                     if (a.encounterId().startsWith("vulto")) ctx.audio.sfx("sfx.fenomeno.eco");
                 }
+                case SimEvent.BrawlStarted b -> showNotice(ctx.texts.get(
+                        ctx.sim.view().equipment().get("mainHand") != null ? "briga.comecou" : "briga.comecou_sem_arma"));
+                case SimEvent.HandChanged h -> {
+                    var item = h.itemId() == null ? null : ctx.content.items().get(h.itemId());
+                    String nome = item != null ? item.displayName() : String.valueOf(h.itemId());
+                    if ("agarrou".equals(h.what())) {
+                        showNotice(ctx.texts.get("briga.agarrou", nome));
+                        ctx.audio.sfx("sfx.item", 0.8f, 1f);
+                    } else if ("quebrou".equals(h.what())) {
+                        showNotice(ctx.texts.get("briga.quebrou", nome));
+                        ctx.audio.sfx("sfx.combate.impacto.pancada", 1f, 1.35f);
+                    }
+                }
                 case SimEvent.EnemyChanged c -> {
+                    if ("caiu".equals(c.what())) {   // D-250: a queda se vê uma vez; quem desenha é o Atores
+                        quedas.put(c.enemyId(), 0f);
+                        double[] onde = acoes.posicao(c.enemyId());
+                        if (onde != null && ctx.scene != null) ctx.scene.particulas.queda(onde[0], onde[1]);
+                    }
                     if ("empurrado".equals(c.what())) {
                         deslizar(c.enemyId());
                         ctx.audio.sfx("sfx.combate.impacto.punho", 1f, 0.8f);
@@ -234,7 +276,10 @@ public final class Apresentador {
                     if (etrava.sim.story.Afflictions.PLAYER.equals(a.owner()))
                         showNotice(ctx.texts.get(a.tag() == null ? "aflicao.voce.passou" : "aflicao.voce." + a.tag()));
                 }
-                case SimEvent.PlayerSurrendered s -> showNotice(ctx.texts.get("combate.rendicao", ctx.ui.coins(s.moneyLost())));
+                case SimEvent.PlayerSurrendered s -> {
+                    if (!briga) showNotice(ctx.texts.get("combate.rendicao", ctx.ui.coins(s.moneyLost())));
+                    else showNotice(s.moneyLost() > 0 ? ctx.texts.get("briga.pediu_custou", ctx.ui.coins(s.moneyLost())) : ctx.texts.get("briga.pediu"));
+                }
                 case SimEvent.PlayerDefeated d -> {
                     acoes.pararAtaque();
                     levantarPendente = true;
@@ -243,14 +288,15 @@ public final class Apresentador {
                     acoes.capturePrevious(ctx.sim.view());
                     List<String> lines = new ArrayList<>();
                     long hours = Math.round((d.toTick() - d.fromTick()) / (double) ctx.sim.view().clock().ticksPerHour());
-                    lines.add(ctx.texts.get("derrota.acorda", hours));
+                    lines.add(briga ? ctx.texts.get("briga.acorda") : ctx.texts.get("derrota.acorda", hours));
                     if (d.moneyLost() > 0) lines.add(ctx.texts.get("derrota.dinheiro", ctx.ui.coins(d.moneyLost())));
                     if (!d.itemsLost().isEmpty()) lines.add(ctx.texts.get("derrota.itens", acoes.itemNames(d.itemsLost())));
                     if (d.finder() != null) {
                         var finder = ctx.content.npcs().get(d.finder());
                         lines.add(ctx.texts.get("derrota.achou", finder != null ? finder.displayName() : d.finder()));
                     }
-                    ctx.ui.showWake(lines);
+                    ctx.ui.showWake(ctx.texts.get(briga ? "briga.perdeu" : "derrota.titulo"), lines);
+                    briga = false;
                 }
                 case SimEvent.PlayerDied d -> {
                     acoes.pararAtaque();
@@ -348,6 +394,7 @@ public final class Apresentador {
 
     /** O inimigo abatido fica no chão (V3): cai, morre ou se desfaz, conforme a folha dele. */
     private void deixarCorpo(String id) {
+        boolean jaCaido = quedas.remove(id) != null;   // D-250: executado no chão: não cai de novo
         ActorDraw u = ultimoInimigo.remove(id);
         if (u == null || u.sprite == null) return;
         var sheet = ctx.assets.sheet(u.sprite);
@@ -358,7 +405,10 @@ public final class Apresentador {
         d.y = u.y;
         d.facing = u.facing;
         float dura = CORPO_DURA;
-        if (sheet != null && sheet.has("morrer")) {
+        if (jaCaido && sheet != null && sheet.has("cair")) {
+            d.unica = "cair";                     // a mesma pose em que estava
+            d.fim = "caido";
+        } else if (sheet != null && sheet.has("morrer")) {
             d.unica = "morrer";
             d.fim = "morto";
         } else if (sheet != null && sheet.has("cair")) {
@@ -368,8 +418,8 @@ public final class Apresentador {
             d.unica = "desfazer";                 // o vulto não deixa corpo: some ao se desfazer
             dura = QUEDA * 1.05f;
         } else return;
-        corpos.add(new Object[] {d, 0f, dura});
-        if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
+        corpos.add(new Object[] {d, jaCaido ? QUEDA : 0f, dura});
+        if (!jaCaido && ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
     }
 
     /** D-239: um balão preso à porta da casa (id {@code porta:<casa>}, ver EtravaGame.drawOf). */

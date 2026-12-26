@@ -87,4 +87,39 @@ class AnimacoesTest {
         Animacoes b = Animacoes.de("lugares: {trabalhar_bancada: {props: [bancada]}}");
         assertTrue(b.lugar("trabalhar_bancada").alcance() == 1.6, "alcance padrão");
     }
+
+    private static Animacoes doJogo() {
+        Path raiz = Path.of("").toAbsolutePath();
+        while (!Files.isDirectory(raiz.resolve("content"))) raiz = raiz.getParent();
+        return Animacoes.carregar(raiz.resolve("assets"));
+    }
+
+    /** D-250: o gesto e o som saem do que está na mão, com o arquivo de verdade do jogo. */
+    @Test
+    void gestoESomPelaMao() {
+        Animacoes a = doJogo();
+        assertEquals("golpe_soco", a.golpe(null, false));
+        assertEquals("golpe_pesado", a.golpe(null, true));
+        assertEquals("golpe_estocada", a.golpe("faca", false));
+        assertEquals("golpe_corte", a.golpe("garrafa", false));
+        assertEquals("golpe_pesado", a.golpe("banquinho", false));
+        assertEquals("sfx.combate.impacto.punho", a.somDaArma(null));
+        assertEquals("sfx.combate.impacto.pancada", a.somDaArma("garrafa"));
+        assertEquals("sfx.combate.impacto.pancada", a.somDaArma("banquinho"));
+        for (String tipo : new String[] {"brigao", "bebado", "cobrador"})
+            assertEquals("sfx.combate.impacto.punho", a.somDoInimigo(tipo), tipo);
+    }
+
+    /** D-250: quem tem soco na folha usa; quem não tem fica com o golpe de antes; pedido de arma não vira soco. */
+    @Test
+    void golpeQueAFolhaTem() {
+        Set<String> comSoco = Set.of("golpe_corte", "golpe_soco"), semSoco = Set.of("golpe_corte", "golpe_pesado");
+        assertEquals("golpe_soco", Animacoes.golpeDaFolha(null, comSoco::contains));
+        assertEquals("golpe_corte", Animacoes.golpeDaFolha(null, semSoco::contains));
+        assertEquals("golpe_soco", Animacoes.golpeDaFolha("golpe_soco", comSoco::contains));
+        assertEquals("golpe_corte", Animacoes.golpeDaFolha("golpe_soco", semSoco::contains));
+        assertEquals("golpe_corte", Animacoes.golpeDaFolha("golpe_estocada", comSoco::contains));
+        assertEquals("golpe_soco", Animacoes.golpeDaFolha("golpe_corte", Set.of("golpe_soco")::contains));
+        assertEquals(null, Animacoes.golpeDaFolha(null, Set.of("parado")::contains));
+    }
 }

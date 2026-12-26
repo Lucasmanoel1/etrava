@@ -1,0 +1,13 @@
+# D-250: a briga na tela. gradlew :game-client:captures -Proteiro=briga -Psaida=docs/capturas/briga
+# "derrubar" deixa o mais perto com vida 1 e o jogador bate até ele cair; "rendido caido|confirmar" abre as folhas.
+# "nomes" = Alt apertado: mostra o rótulo do caído e dos objetos sem precisar do mouse.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: comeco, area: fornal_bar, quadros: 24, cmds: ["nomes nao", "hora 21", "tp 7.5 4.6", "encontro briga_bar", "zoom 2"]}
+  - {nome: garrafa_na_mao, area: fornal_bar, quadros: 44, cmds: ["hora 21", "tp 5.2 4.4", "encontro briga_bar", "zoom 2", "@20 agarrar"]}
+  - {nome: garrafa_golpe, area: fornal_bar, quadros: 60, cmds: ["hora 21", "tp 5.2 4.4", "encontro briga_bar", "zoom 2", "@20 agarrar", "@30 puxar 1.2", "@32 derrubar"], sequencia: {inicio: 30, passo: 2, quadros: 15}}
+  - {nome: arma_sacada, area: fornal_bar, quadros: 44, cmds: ["hora 21", "dar faca", "equipar faca", "tp 7.5 4.6", "encontro briga_bar", "puxar 1.6", "zoom 2", "@20 sacar"]}
+  - {nome: caido_rotulo, area: fornal_bar, quadros: 170, cmds: ["hora 21", "saude 100", "tp 7.5 4.6", "encontro briga_bar", "puxar 1.2", "zoom 2", "@10 derrubar", "@165 nomes"]}
+  - {nome: caido_folha, area: fornal_bar, quadros: 170, cmds: ["nomes nao", "hora 21", "tp 7.5 4.6", "encontro briga_bar", "puxar 1.2", "zoom 2", "@10 derrubar", "@160 rendido caido"]}
+  - {nome: caido_confirma, area: fornal_bar, quadros: 170, cmds: ["hora 21", "tp 7.5 4.6", "encontro briga_bar", "puxar 1.2", "zoom 2", "@10 derrubar", "@160 rendido confirmar"]}
+  - {nome: placas_seis, area: estrada, quadros: 30, cmds: ["hora 17.5", "encontro saqueadores_estrada", "encontro saqueadores_estrada", "encontro saqueadores_estrada", "puxar 1.4", "zoom 2", "@20 usar golpe_pesado"]}

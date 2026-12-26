@@ -87,6 +87,10 @@ public final class SceneRenderer implements Disposable {
         /** D-215: altura do voo (m), tamanho da sombra (1 = gente) e se não aparece agora. */
         public double altura;
         public float sombra = 1f;
+        /** D-250: não é gente, é um objeto solto no chão com este sprite; {@code realce} = sob o cursor. */
+        public Assets.Sprite objeto;
+        public int objetoPx = 2;
+        public boolean realce;
         public boolean oculto;
         /** Altura do desenho (m): quem dorme na cama fica sobre o colchão. Posta a cada quadro. */
         double z;
@@ -479,6 +483,7 @@ public final class SceneRenderer implements Disposable {
         vento.agora = ambiente != null && ambienteLigado ? Vento.rajada(animTime) : 0;
         usarShader(null, 0, false);
         particulas.desenharAmeacas(batch, branco);   // D-249: o aviso do golpe, no chão, por baixo de todo mundo
+        drawBrilhos(actors, animTime);
         drawSorted(actors, player, bounds, animTime, SCENE);
         usarShader(null, 0, false);
         particulas.atualizar(Gdx.graphics.getDeltaTime());
@@ -1047,6 +1052,10 @@ public final class SceneRenderer implements Disposable {
     }
 
     private void drawActor(ActorDraw a, float animTime, boolean mask) {
+        if (a.objeto != null) {
+            drawObjeto(a, mask);
+            return;
+        }
         Assets.Sheet sheet = assets.sheet(a.sprite);
         int dirs = sheet.directions();
         int dir = Math.floorMod((int) Math.round(a.facing / (Math.PI * 2 / dirs)), dirs);
@@ -1056,7 +1065,7 @@ public final class SceneRenderer implements Disposable {
             String name;
             float tempoNela = 0;
             boolean umaVez = false;
-            String golpe = a.attack >= 0 ? golpeDe(a, sheet) : null;
+            String golpe = a.attack >= 0 ? Animacoes.golpeDaFolha(a.golpe, sheet::has) : null;
             if (a.unica != null && sheet.has(a.unica)) {          // V3: cair, levantar, morrer, desfazer
                 name = a.unica;
                 umaVez = true;
@@ -1121,14 +1130,28 @@ public final class SceneRenderer implements Disposable {
         }
     }
 
-    /** O golpe de quem está golpeando: o pedido (jogador, pela arma) ou o primeiro que a folha tem. */
-    private static String golpeDe(ActorDraw a, Assets.Sheet sheet) {
-        if (a.golpe != null && sheet.has(a.golpe)) return a.golpe;
-        for (String g : GOLPES) if (sheet.has(g)) return g;
-        return null;
+    /** D-250: um objeto solto no chão, em pé no ponto dele. */
+    private void drawObjeto(ActorDraw a, boolean mask) {
+        TextureRegion r = a.objeto.region();
+        int px = a.objetoPx;
+        usarShader(r, px, mask);
+        batch.draw(r, snap(sx(a.x, a.y) - a.objeto.anchorX() * px),
+                snap(sy(a.x, a.y, 0) - (r.getRegionHeight() - a.objeto.anchorY()) * px),
+                r.getRegionWidth() * px, r.getRegionHeight() * px);
     }
 
-    private static final String[] GOLPES = {"golpe_corte", "bote", "golpe", "golpe_estocada", "golpe_pesado"};
+    /** D-250: a claridade discreta em volta do que dá para agarrar, no chão: pulsa devagar e cresce sob o cursor. */
+    private void drawBrilhos(List<ActorDraw> actors, float animTime) {
+        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE);
+        for (ActorDraw a : actors) {
+            if (a.objeto == null) continue;
+            float l = a.realce ? 96 : 72;
+            batch.setColor(1f, 0.72f, 0.36f, a.realce ? 0.6f : 0.26f + 0.1f * (float) Math.sin(animTime * 3.2));
+            batch.draw(lightTexture, sx(a.x, a.y) - l / 2, sy(a.x, a.y, 0) - l / 4 + 4, l, l / 2);
+        }
+        batch.setColor(1f, 1f, 1f, 1f);
+        batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+    }
 
     @Override
     public void dispose() {

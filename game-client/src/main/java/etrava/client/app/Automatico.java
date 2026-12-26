@@ -317,6 +317,16 @@ public final class Automatico {
             int r = rnd.nextInt(100);
             if (!v.enemies().isEmpty() && r < 45) { // há inimigos: metade do tempo, luta
                 EnemyState e = v.enemies().get(rnd.nextInt(v.enemies().size()));
+                if (EnemyState.DOWN.equals(e.state)) { // D-250: revista às vezes; nunca executa
+                    if (!e.revistado && rnd.nextInt(3) == 0) ctx.sim.submit(new Command.Resolve(e.id, Combat.ROB));
+                    return;
+                }
+                var objeto = Briga.maisPerto(v);
+                if (objeto != null && rnd.nextInt(5) == 0) { // agarra o que está perto; longe, vai até lá
+                    ctx.sim.submit(Briga.distancia(v, objeto) <= Briga.ALCANCE ? new Command.Grab(objeto.id())
+                            : new Command.MoveTo(objeto.x(), objeto.y()));
+                    return;
+                }
                 switch (rnd.nextInt(6)) {
                     case 0 -> ctx.sim.submit(new Command.Ability(Combat.HEAVY));
                     case 1 -> ctx.sim.submit(new Command.Ability(Combat.PUSH));

@@ -48,6 +48,10 @@ public final class Entrada extends InputAdapter {
     public etrava.sim.content.ContentDb.Exit hoverExit;
     /** Inimigo sob o cursor, ou null. */
     public String hoverEnemy;
+    /** D-250: objeto de briga sob o cursor (id do improviso), ou null; e o que se vai agarrar ao chegar perto. */
+    public String hoverObjeto;
+    private String objetoPendente;
+    private int objetoSemDestino;
     /** O botão está apertado sobre um inimigo: continua atacando até soltar (RF-220). */
     public boolean attacking;
     /** Segundos de ampulheta no cursor depois de salvar, carregar ou deixar o tempo passar. */
@@ -71,7 +75,8 @@ public final class Entrada extends InputAdapter {
             esperaT -= dt;
             tipo = etrava.client.ui.Ui.Tipo.ESPERAR;
         } else if (!overInterface()) {
-            if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
+            if (caido(hoverEnemy) || hoverObjeto != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
+            else if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
             else if (hoverNpc != null) tipo = etrava.client.ui.Ui.Tipo.FALAR;
             else if (hoverContainer != null || hoverCaixa != null || hoverBancada != null || hoverDetalhe != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
             else if (hoverExit != null) tipo = etrava.client.ui.Ui.Tipo.ENTRAR;
@@ -102,8 +107,11 @@ public final class Entrada extends InputAdapter {
         hoverEnemy = null;
         hoverExit = null;
         hoverBancada = null;
+        hoverObjeto = null;
+        atores.briga.apontado = null;
         seguirBancada(v);
         seguirBicho(v);
+        seguirObjeto(v);
         if (v.dead() || ctx.ui.epilogueOpen()) return;
         if (conversaModal(v) || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()
                 || (ctx.console != null && ctx.console.isOpen())) return;
@@ -112,6 +120,11 @@ public final class Entrada extends InputAdapter {
         double light = ctx.sim.combat().lightRadius();
         for (ActorDraw d : atores.draws) {
             if (d == atores.draws.get(0)) continue; // o próprio jogador
+            if (Briga.ehObjeto(d.id)) { // D-250: pequeno, mas com folga para o clique no meio da briga
+                float ox = IsoProjection.sx(d.x, d.y), oy = IsoProjection.sy(d.x, d.y, 0);
+                if (Math.abs(px[0] - ox) <= 26 && px[1] >= oy - 14 && px[1] <= oy + 40) hoverObjeto = d.id.substring(Briga.PREFIXO_OBJETO.length());
+                continue;
+            }
             if (Fauna.ehBicho(d.id)) { // D-215: bicho não conversa; os mansos aceitam carinho
                 float bx = IsoProjection.sx(d.x, d.y), by = IsoProjection.sy(d.x, d.y, 0);
                 if (Math.abs(px[0] - bx) <= 34 && px[1] >= by - 12 && px[1] <= by + 52 && atores.fauna.carinho(d.id) != null) hoverBicho = d.id;
@@ -130,15 +143,27 @@ public final class Entrada extends InputAdapter {
             // no escuro, só se mira em quem está no raio de luz (RF-008)
             if (enemy && Math.hypot(d.x - atores.draws.get(0).x, d.y - atores.draws.get(0).y) > light) continue;
             float fx = IsoProjection.sx(d.x, d.y), fy = IsoProjection.sy(d.x, d.y, 0);
-            if (px[0] < fx - 40 || px[0] > fx + 40 || px[1] < fy - 8 || px[1] > fy + 116) continue;
+            boolean noChao = enemy && caido(d.id); // D-250: deitado, é baixo e largo
+            if (noChao ? Math.abs(px[0] - fx) > 50 || px[1] < fy - 24 || px[1] > fy + 44
+                    : px[0] < fx - 40 || px[0] > fx + 40 || px[1] < fy - 8 || px[1] > fy + 116) continue;
             if (enemy) { // inimigo tem prioridade sobre NPC: no meio da luta, o clique é golpe
-                if (hoverEnemy == null || d.x + d.y > best) {
+                boolean antesNoChao = caido(hoverEnemy); // e quem está de pé, sobre quem caiu
+                if (hoverEnemy == null || antesNoChao && !noChao || antesNoChao == noChao && d.x + d.y > best) {
                     best = d.x + d.y;
                     hoverEnemy = d.id;
                 }
             } else if (hoverEnemy == null && (hoverNpc == null || d.x + d.y > best)) { // se houver dois, o da frente
                 best = d.x + d.y;
                 hoverNpc = d.id;
+            }
+        }
+        if (hoverObjeto != null) { // o objeto só perde para quem ainda luta
+            EnemyState e = hoverEnemy == null ? null : ctx.sim.combat().enemy(hoverEnemy);
+            if (e != null && e.hostile()) hoverObjeto = null;
+            else {
+                hoverEnemy = hoverNpc = hoverFigurante = hoverBicho = null;
+                atores.briga.apontado = hoverObjeto;
+                return;
             }
         }
         if (hoverEnemy != null) hoverNpc = null;
@@ -278,6 +303,10 @@ public final class Entrada extends InputAdapter {
                 ctx.sim.submit(new Command.Dodge(lastDirX, lastDirY));
             }
             case Input.Keys.R -> ctx.sim.submit(new Command.Surrender());
+            case Input.Keys.X -> { // D-250: sacar ou guardar a arma, só numa briga
+                if (!ctx.sim.combat().emBriga()) return false;
+                ctx.sim.submit(new Command.DrawWeapon());
+            }
             default -> {
                 return false;
             }
@@ -292,11 +321,19 @@ public final class Entrada extends InputAdapter {
                 || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()) return true;
         foiExaminar = false;
         bichoPendente = null; // outra ordem desfaz a anterior
-        if (hoverEnemy != null) {
+        objetoPendente = null;
+        if (hoverObjeto != null) {
+            foiExaminar = true;
+            agarrar(hoverObjeto);
+        } else if (hoverEnemy != null) {
             EnemyState e = ctx.sim.combat().enemy(hoverEnemy);
             if (e != null && EnemyState.SURRENDERED.equals(e.state)) {
                 var def = ctx.content.enemies().get(e.type);
                 ctx.ui.showResolve(e.id, def != null ? def.displayName() : e.type, def != null ? def.line("rende") : null);
+            } else if (caido(hoverEnemy)) {
+                foiExaminar = true;
+                var def = ctx.content.enemies().get(e.type);
+                ctx.ui.showCaido(e.id, def != null ? def.displayName() : e.type, e.revistado);
             } else {
                 ctx.sim.submit(new Command.Attack(hoverEnemy, true));
                 attacking = true;
@@ -379,6 +416,47 @@ public final class Entrada extends InputAdapter {
             semDestino = 0;
         } else if (++semDestino > 30) {
             bancadaPendente = null;
+        }
+    }
+
+    /** D-250: este inimigo está desacordado no chão? */
+    private boolean caido(String id) {
+        EnemyState e = id == null ? null : ctx.sim.combat().enemy(id);
+        return e != null && EnemyState.DOWN.equals(e.state);
+    }
+
+    private static WorldView.Improviso objeto(WorldView v, String id) {
+        for (var i : v.improvisos()) if (i.id().equals(id)) return i;
+        return null;
+    }
+
+    /** D-250: perto, agarra; longe, anda até o objeto e agarra ao chegar. */
+    private void agarrar(String id) {
+        var v = ctx.sim.view();
+        var o = objeto(v, id);
+        if (o == null) return;
+        double d = Briga.distancia(v, o);
+        if (d <= Briga.ALCANCE) {
+            ctx.sim.submit(new Command.Grab(id));
+            return;
+        }
+        objetoPendente = id;
+        objetoSemDestino = 0;
+        ctx.sim.submit(new Command.MoveTo(o.x() + (v.playerX() - o.x()) / d * 1.2, o.y() + (v.playerY() - o.y()) / d * 1.2));
+    }
+
+    private void seguirObjeto(WorldView v) {
+        if (objetoPendente == null) return;
+        var o = objeto(v, objetoPendente);
+        if (o == null) { // alguém pegou, a briga acabou ou mudou a área
+            objetoPendente = null;
+        } else if (Briga.distancia(v, o) <= Briga.ALCANCE) {
+            ctx.sim.submit(new Command.Grab(objetoPendente));
+            objetoPendente = null;
+        } else if (v.hasDestination()) {
+            objetoSemDestino = 0;
+        } else if (++objetoSemDestino > 30) {
+            objetoPendente = null;
         }
     }
 

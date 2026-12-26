@@ -10,6 +10,7 @@ import etrava.sim.api.WorldView;
 import etrava.sim.rules.Effect;
 import etrava.sim.save.SaveGame;
 import etrava.sim.validation.ContentValidator;
+import etrava.sim.world.EnemyState;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -39,7 +40,7 @@ public final class ComandosDeConsole {
                         + "arcos | arco ID ESTAGIO | prop CHAVE ESTADO | status NPC SITUACAO | ato ID | epilogo\n"
                         + "trabalhar ID | comercio ID | abrir CONTEINER | mochila | ficha | dar ITEM [N] | dinheiro [MOEDA] N | cambista COMERCIO | origem ID\n"
                         + "fome N | vida | precos\n"
-                        + "encontro ID | puxar [M] | saude N | folego N | usar golpe_pesado|empurrao | inimigos | equipar ITEM\n"
+                        + "encontro ID | puxar [M] | saude N | folego N | usar golpe_pesado|empurrao | sacar | agarrar [ID] | derrubar | inimigos | equipar ITEM\n"
                         + "vel FATOR | zoom VALOR | semente | luz on/off | pos-fx on/off | colisao | hud | validar | recarregar | sair\n"
                         + "cena ID [AREA] | gastar ITEM N | bancada [consertar|fazer] (F4-08)\n"
                         + "praticar ID [NPC|player] [no] | aflicao NPC|player ID N (0.4)\n"
@@ -293,7 +294,7 @@ public final class ComandosDeConsole {
                 lines.add(ctx.texts.get("derrota.dinheiro", ctx.ui.coins(12)));
                 lines.add(ctx.texts.get("derrota.itens", acoes.itemNames(List.of("pao", "faca"))));
                 lines.add(ctx.texts.get("derrota.achou", "Avel"));
-                ctx.ui.showWake(lines);
+                ctx.ui.showWake(ctx.texts.get("derrota.titulo"), lines);
                 return "";
             }
             case "morte": {
@@ -311,6 +312,14 @@ public final class ComandosDeConsole {
             }
             case "rendido": { // a folha de decidir sobre um rendido (depuração, capturas); nada acontece com ninguém
                 fecharTudo();
+                if (p.length > 1) { // D-250: rendido caido|confirmar → as folhas do desacordado (o mais perto, ou um de mentira)
+                    EnemyState e = Briga.caidoMaisPerto(v);
+                    var def = e == null ? null : ctx.content.enemies().get(e.type);
+                    String id = e == null ? "teste" : e.id, nome = def == null ? "Salteador" : def.displayName();
+                    if ("confirmar".equals(p[1])) ctx.ui.confirmarExecucao(id, nome);
+                    else ctx.ui.showCaido(id, nome, e != null && e.revistado);
+                    return "";
+                }
                 ctx.ui.showResolve("teste", "Salteador", "Chega. Eu me rendo, deixa eu ir.");
                 return "";
             }
@@ -446,6 +455,26 @@ public final class ComandosDeConsole {
                 if (p.length < 2) return "uso: usar golpe_pesado|empurrao";
                 ctx.sim.submit(new Command.Ability(p[1]));
                 return "usou " + p[1];
+            case "sacar": // D-250: como a tecla X
+                ctx.sim.submit(new Command.DrawWeapon());
+                return ctx.sim.combat().emBriga() ? "sacar ou guardar" : "não há briga";
+            case "agarrar": { // D-250: agarrar [ID] → sem ID, o objeto de briga mais perto
+                var perto = Briga.maisPerto(v);
+                if (p.length < 2 && perto == null) return "nada no chão para agarrar";
+                String id = p.length > 1 ? p[1] : perto.id();
+                ctx.sim.submit(new Command.Grab(id));
+                return "agarrar " + id;
+            }
+            case "derrubar": { // D-250 (depuração, capturas): o inimigo de pé mais perto fica com vida 1 e o jogador bate até ele cair
+                EnemyState alvo = null;
+                for (var e : v.enemies())
+                    if (e.hostile() && (alvo == null || Math.hypot(e.x - v.playerX(), e.y - v.playerY())
+                            < Math.hypot(alvo.x - v.playerX(), alvo.y - v.playerY()))) alvo = e;
+                if (alvo == null) return "ninguém para derrubar";
+                alvo.health = 1;
+                ctx.sim.submit(new Command.Attack(alvo.id, true));
+                return alvo.id + " com vida 1: o próximo golpe que acertar derruba";
+            }
             case "inimigos": {
                 StringBuilder sb = new StringBuilder();
                 for (var e : v.enemies())

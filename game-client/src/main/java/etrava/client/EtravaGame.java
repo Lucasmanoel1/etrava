@@ -475,6 +475,7 @@ public final class EtravaGame extends ApplicationAdapter {
                 v = ctx.sim.view();
             }
         }
+        apres.conferirBriga();
         v = ctx.sim.view();
         float alpha = ctx.paused ? 1f : Math.min(1f, (float) (sessao.accumulator / Simulation.DT));
         ctx.scene.particulas.limparAmeacas();
@@ -668,6 +669,7 @@ public final class EtravaGame extends ApplicationAdapter {
         WorldView v = ctx.sim.view();
         ctx.camera.snapTo(v.playerX(), v.playerY());
         ctx.previous.clear();
+        apres.esquecerQuedas();
         atores.capturePrevious(v);
         sessao.accumulator = 0;
     }
@@ -708,12 +710,26 @@ public final class EtravaGame extends ApplicationAdapter {
                 acaoComRecarga(etrava.client.ui.Hud.PESADO, Combat.HEAVY, Combat.HEAVY_COOLDOWN, Combat.HEAVY_COST, st);
                 acaoComRecarga(etrava.client.ui.Hud.EMPURRAO, Combat.PUSH, Combat.PUSH_COOLDOWN, Combat.PUSH_COST, st);
                 ctx.hud.acao(etrava.client.ui.Hud.ESQUIVA, 0, 0, st < Combat.DODGE_COST, (int) Combat.DODGE_COST);
-                // os encaixes de luta só sobem quando há com quem lutar
-                ctx.hud.barraDeAcao((float) v.health(), (float) c.maxHealth(), (float) st, (float) c.maxStamina(), !v.enemies().isEmpty(), dt);
+                maoNoHud(v, c);
+                // os encaixes de luta só sobem quando há com quem lutar (e desacordado não luta)
+                boolean emLuta = v.enemies().stream().anyMatch(e -> !EnemyState.DOWN.equals(e.state));
+                ctx.hud.barraDeAcao((float) v.health(), (float) c.maxHealth(), (float) st, (float) c.maxStamina(), emLuta, dt);
                 drawGrupo(v);
             }
         }
         ctx.hud.fim();
+    }
+
+    /** D-250: na briga, o encaixe do golpe mostra o que está na mão e a tecla X diz se saca ou guarda. */
+    private void maoNoHud(WorldView v, Combat c) {
+        if (!c.emBriga()) {
+            ctx.hud.mao(false, null, null);
+            return;
+        }
+        var item = c.naMao() == null ? null : ctx.content.items().get(c.naMao());
+        String x = v.equipment().get("mainHand") == null ? null
+                : ctx.texts.get(etrava.client.app.Briga.armaNaMao(v, c) ? "briga.guardar" : "briga.sacar");
+        ctx.hud.mao(true, item == null ? null : ctx.assets.sprite(item.iconId()).region(), x);
     }
 
     /**
@@ -793,16 +809,30 @@ public final class EtravaGame extends ApplicationAdapter {
         // inimigos: vida, e o aviso do golpe (pelo Hud, na mesma passada dos balões, que ficam por cima)
         double light = ctx.sim.combat().lightRadius();
         ActorDraw me = atores.draws.get(0);
+        apres.apanharam.replaceAll((k, t) -> t - dt);
+        apres.apanharam.values().removeIf(t -> t <= 0);
+        int hostis = 0;
         for (EnemyState e : v.enemies()) {
             ActorDraw d = drawOf(e.id);
+            if (d != null && e.hostile() && Math.hypot(d.x - me.x, d.y - me.y) <= light && headAnchor(d)) hostis++;
+        }
+        String alvo = ctx.sim.stateWorld().attackTarget;
+        // D-250: as barras finas primeiro, as placas inteiras por cima delas; o caído não tem nenhuma das duas
+        for (int volta = 0; volta < 2; volta++) for (EnemyState e : v.enemies()) {
+            ActorDraw d = drawOf(e.id);
             var def = ctx.content.enemies().get(e.type);
-            if (d == null || def == null || Math.hypot(d.x - me.x, d.y - me.y) > light) continue;
+            if (d == null || def == null || EnemyState.DOWN.equals(e.state) || Math.hypot(d.x - me.x, d.y - me.y) > light) continue;
+            boolean inteira = etrava.client.app.Briga.placaInteira(hostis, e.id.equals(alvo), e.id.equals(entrada.hoverEnemy),
+                    apres.apanharam.containsKey(e.id));
+            if (inteira != (volta == 1)) continue;
             ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + 108, px);
             float frac = (float) Math.max(0, e.health / def.health());
             boolean windup = EnemyState.WINDUP.equals(e.state);
             boolean meek = !e.hostile();
             String nome = def.displayName() + (EnemyState.SURRENDERED.equals(e.state) ? " " + ctx.texts.get("combate.rendido_rotulo") : "");
-            ctx.hud.barraInimigo(px[0], px[1], nome, frac, windup ? 1 : meek ? 2 : 0); // U3: a placa já leva o nome
+            int estado = windup ? 1 : meek ? 2 : 0;
+            if (inteira) ctx.hud.barraInimigo(px[0], px[1], nome, frac, estado); // U3: a placa já leva o nome
+            else ctx.hud.barraFina(px[0], px[1], frac, estado);
         }
         // números de dano
         for (int i = apres.floaters.size() - 1; i >= 0; i--) {
@@ -893,6 +923,19 @@ public final class EtravaGame extends ApplicationAdapter {
             if (!aponta && (!alt || Math.hypot(p[0] - v.playerX(), p[1] - v.playerY()) > 11)) continue;
             ctx.camera.worldPxToScreen(IsoProjection.sx(p[0], p[1]), IsoProjection.sy(p[0], p[1], 0) + 58, px);
             ctx.hud.rotulo(px[0], px[1], d.name(), aponta ? 1f : ctx.sim.stateWorld().flags.getOrDefault(d.marca(), false) ? 0.45f : 0.9f);
+        }
+        // D-250: o caído e o que dá para agarrar dizem o nome quando apontados (ou com Alt)
+        for (EnemyState e : v.enemies()) {
+            if (!EnemyState.DOWN.equals(e.state) || !alt && !e.id.equals(entrada.hoverEnemy)) continue;
+            var def = ctx.content.enemies().get(e.type);
+            ctx.camera.worldPxToScreen(IsoProjection.sx(e.x, e.y), IsoProjection.sy(e.x, e.y, 0) + 60, px);
+            ctx.hud.rotulo(px[0], px[1], (def != null ? def.displayName() : e.type) + " " + ctx.texts.get("combate.caido_rotulo"), 1f);
+        }
+        for (var o : v.improvisos()) {
+            if (!alt && !o.id().equals(entrada.hoverObjeto)) continue;
+            var item = ctx.content.items().get(o.item());
+            ctx.camera.worldPxToScreen(IsoProjection.sx(o.x(), o.y()), IsoProjection.sy(o.x(), o.y(), 0) + 44, px);
+            ctx.hud.rotulo(px[0], px[1], item != null ? item.displayName() : o.item(), 1f);
         }
         if (entrada.hoverContainer != null) {
             var c = ctx.content.containers().get(entrada.hoverContainer);
