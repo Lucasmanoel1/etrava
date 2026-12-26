@@ -1852,3 +1852,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Banco de tijolo serve de assento** em toda Brasa-Velha: quem bebe perto de um deles se senta.
 - **Móvel e objeto só ficam translúcidos** quando a pegada e a altura cobrem o jogador, não o quadro da imagem, que pode ter margem vazia. O fogareiro de chapa passou a iluminar.
 - **Crônicas de referência regravadas:** só o hash mudou; nenhum arco foi afetado.
+
+## D-247 — Pacote da demo com as casas, e o bench que não minimiza
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim ao próximo passo da D-246.
+- **Decisão:** o pacote 0.4.0 é refeito com as três ondas de casas; a versão não muda, porque a etiqueta `v0.4.0` ainda não saiu.
+- **Decisão:** com `--bench`, a janela em tela cheia não minimiza ao perder o foco, e medida com janela 0x0 sai marcada como INVÁLIDO. O jogo normal continua minimizando.
+- **Alternativa descartada:** medir com a janela oculta enquanto o diretor usa o PC (o número não se compara com os anteriores, em 1920×1080 e máquina livre).

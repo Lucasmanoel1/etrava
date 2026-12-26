@@ -41,6 +41,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `icone.bilhete_avel` | sprite | arte/itens/bilhete_avel.png<br>arte/itens/bilhete_avel.json | Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador | proprio | ok |
 | `icone.biscoito` | sprite | arte/itens/biscoito.png<br>arte/itens/biscoito.json | Blender (tools/blender/itens/itens_comida.yaml) + pixelizador | proprio | ok |
 | `icone.bolsa_cinto` | sprite | arte/itens/bolsa_cinto.png<br>arte/itens/bolsa_cinto.json | Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador | proprio | ok |
+| `icone.broche` | sprite | arte/itens/broche.png<br>arte/itens/broche.json | Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador | proprio | ok |
 | `icone.cajado` | sprite | arte/itens/cajado.png<br>arte/itens/cajado.json | Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador | proprio | ok |
 | `icone.camisa_linho` | sprite | arte/itens/camisa_linho.png<br>arte/itens/camisa_linho.json | Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador | proprio | ok |
 | `icone.cantil_chapa` | sprite | arte/itens/cantil_chapa.png<br>arte/itens/cantil_chapa.json | Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador | proprio | ok |
@@ -50,6 +51,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `icone.carta_iria` | sprite | arte/itens/carta_iria.png<br>arte/itens/carta_iria.json | Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador | proprio | ok |
 | `icone.carta_selada` | sprite | arte/itens/carta_selada.png<br>arte/itens/carta_selada.json | Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador | proprio | ok |
 | `icone.carvao` | sprite | arte/itens/carvao.png<br>arte/itens/carvao.json | Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador | proprio | ok |
+| `icone.castical_latao` | sprite | arte/itens/castical_latao.png<br>arte/itens/castical_latao.json | Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador | proprio | ok |
 | `icone.cerveja` | sprite | arte/itens/cerveja.png<br>arte/itens/cerveja.json | Blender (tools/blender/itens/itens_comida.yaml) + pixelizador | proprio | ok |
 | `icone.cha_ervas` | sprite | arte/itens/cha_ervas.png<br>arte/itens/cha_ervas.json | Blender (tools/blender/itens/itens_comida.yaml) + pixelizador | proprio | ok |
 | `icone.chapeu_feltro` | sprite | arte/itens/chapeu_feltro.png<br>arte/itens/chapeu_feltro.json | Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador | proprio | ok |
@@ -97,6 +99,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `icone.pregos` | sprite | arte/itens/pregos.png<br>arte/itens/pregos.json | Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador | proprio | ok |
 | `icone.queijo` | sprite | arte/itens/queijo.png<br>arte/itens/queijo.json | Blender (tools/blender/itens/itens_comida.yaml) + pixelizador | proprio | ok |
 | `icone.recibo_rota` | sprite | arte/itens/recibo_rota.png<br>arte/itens/recibo_rota.json | Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador | proprio | ok |
+| `icone.relogio_bolso` | sprite | arte/itens/relogio_bolso.png<br>arte/itens/relogio_bolso.json | Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador | proprio | ok |
 | `icone.saco_sal` | sprite | arte/itens/saco_sal.png<br>arte/itens/saco_sal.json | Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador | proprio | ok |
 | `icone.sal_medicinal` | sprite | arte/itens/sal_medicinal.png<br>arte/itens/sal_medicinal.json | Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador | proprio | ok |
 | `icone.semente` | sprite | arte/itens/semente.png<br>arte/itens/semente.json | Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador | proprio | ok |
@@ -139,6 +142,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.desertor_a` | spritesheet | arte/personagens/desertor_a.png<br>arte/personagens/desertor_a.json | Blender (tools/blender/personagens/desertor_a.yaml) + pixelizador | proprio | ok |
 | `personagem.desertor_b` | spritesheet | arte/personagens/desertor_b.png<br>arte/personagens/desertor_b.json | Blender (tools/blender/personagens/desertor_b.yaml) + pixelizador | proprio | ok |
 | `personagem.desertor_c` | spritesheet | arte/personagens/desertor_c.png<br>arte/personagens/desertor_c.json | Blender (tools/blender/personagens/desertor_c.yaml) + pixelizador | proprio | ok |
+| `personagem.elsa_brill` | spritesheet | arte/personagens/elsa_brill.png<br>arte/personagens/elsa_brill.json | Blender (tools/blender/personagens/elsa_brill.yaml) + pixelizador | proprio | ok |
 | `personagem.estranho` | spritesheet | arte/personagens/estranho.png<br>arte/personagens/estranho.json | Blender (tools/blender/personagens/estranho.yaml) + pixelizador | proprio | ok |
 | `personagem.estudioso` | spritesheet | arte/personagens/estudioso.png<br>arte/personagens/estudioso.json | Blender (tools/blender/personagens/estudioso.yaml) + pixelizador | proprio | ok |
 | `personagem.ferreiro` | spritesheet | arte/personagens/ferreiro.png<br>arte/personagens/ferreiro.json | Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador | proprio | ok |
@@ -171,15 +175,19 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.gil` | spritesheet | arte/personagens/gil.png<br>arte/personagens/gil.json | Blender (tools/blender/personagens/gil.yaml) + pixelizador | proprio | ok |
 | `personagem.guarda_caravana_a` | spritesheet | arte/personagens/guarda_caravana_a.png<br>arte/personagens/guarda_caravana_a.json | Blender (tools/blender/personagens/guarda_caravana_a.yaml) + pixelizador | proprio | ok |
 | `personagem.guarda_caravana_b` | spritesheet | arte/personagens/guarda_caravana_b.png<br>arte/personagens/guarda_caravana_b.json | Blender (tools/blender/personagens/guarda_caravana_b.yaml) + pixelizador | proprio | ok |
+| `personagem.henrik_brill` | spritesheet | arte/personagens/henrik_brill.png<br>arte/personagens/henrik_brill.json | Blender (tools/blender/personagens/henrik_brill.yaml) + pixelizador | proprio | ok |
 | `personagem.ilda` | spritesheet | arte/personagens/ilda.png<br>arte/personagens/ilda.json | Blender (tools/blender/personagens/ilda.yaml) + pixelizador | proprio | ok |
 | `personagem.juna_calder` | spritesheet | arte/personagens/juna_calder.png<br>arte/personagens/juna_calder.json | Blender (tools/blender/personagens/juna_calder.yaml) + pixelizador | proprio | ok |
 | `personagem.lauro` | spritesheet | arte/personagens/lauro.png<br>arte/personagens/lauro.json | Blender (tools/blender/personagens/lauro.yaml) + pixelizador | proprio | ok |
 | `personagem.lina` | spritesheet | arte/personagens/lina.png<br>arte/personagens/lina.json | Blender (tools/blender/personagens/lina.yaml) + pixelizador | proprio | ok |
 | `personagem.lobo` | spritesheet | arte/personagens/lobo.png<br>arte/personagens/lobo.json | Blender (tools/blender/personagens/lobo.yaml) + pixelizador | proprio | ok |
+| `personagem.meta_hask` | spritesheet | arte/personagens/meta_hask.png<br>arte/personagens/meta_hask.json | Blender (tools/blender/personagens/meta_hask.yaml) + pixelizador | proprio | ok |
 | `personagem.mina` | spritesheet | arte/personagens/mina.png<br>arte/personagens/mina.json | Blender (tools/blender/personagens/mina.yaml) + pixelizador | proprio | ok |
 | `personagem.moleiro` | spritesheet | arte/personagens/moleiro.png<br>arte/personagens/moleiro.json | Blender (tools/blender/personagens/moleiro.yaml) + pixelizador | proprio | ok |
 | `personagem.nalia` | spritesheet | arte/personagens/nalia.png<br>arte/personagens/nalia.json | Blender (tools/blender/personagens/nalia.yaml) + pixelizador | proprio | ok |
+| `personagem.neva_rassen` | spritesheet | arte/personagens/neva_rassen.png<br>arte/personagens/neva_rassen.json | Blender (tools/blender/personagens/neva_rassen.yaml) + pixelizador | proprio | ok |
 | `personagem.nono` | spritesheet | arte/personagens/nono.png<br>arte/personagens/nono.json | Blender (tools/blender/personagens/nono.yaml) + pixelizador | proprio | ok |
+| `personagem.olga_pruss` | spritesheet | arte/personagens/olga_pruss.png<br>arte/personagens/olga_pruss.json | Blender (tools/blender/personagens/olga_pruss.yaml) + pixelizador | proprio | ok |
 | `personagem.operario` | spritesheet | arte/personagens/operario.png<br>arte/personagens/operario.json | Blender (tools/blender/personagens/operario.yaml) + pixelizador | proprio | ok |
 | `personagem.pipo` | spritesheet | arte/personagens/pipo.png<br>arte/personagens/pipo.json | Blender (tools/blender/personagens/pipo.yaml) + pixelizador | proprio | ok |
 | `personagem.quirino` | spritesheet | arte/personagens/quirino.png<br>arte/personagens/quirino.json | Blender (tools/blender/personagens/quirino.yaml) + pixelizador | proprio | ok |
@@ -191,6 +199,7 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `personagem.saqueador_c` | spritesheet | arte/personagens/saqueador_c.png<br>arte/personagens/saqueador_c.json | Blender (tools/blender/personagens/saqueador_c.yaml) + pixelizador | proprio | ok |
 | `personagem.silvana` | spritesheet | arte/personagens/silvana.png<br>arte/personagens/silvana.json | Blender (tools/blender/personagens/silvana.yaml) + pixelizador | proprio | ok |
 | `personagem.taberneira` | spritesheet | arte/personagens/taberneira.png<br>arte/personagens/taberneira.json | Blender (tools/blender/personagens/taberneira.yaml) + pixelizador | proprio | ok |
+| `personagem.tamo_rassen` | spritesheet | arte/personagens/tamo_rassen.png<br>arte/personagens/tamo_rassen.json | Blender (tools/blender/personagens/tamo_rassen.yaml) + pixelizador | proprio | ok |
 | `personagem.teodoro` | spritesheet | arte/personagens/teodoro.png<br>arte/personagens/teodoro.json | Blender (tools/blender/personagens/teodoro.yaml) + pixelizador | proprio | ok |
 | `personagem.tisa` | spritesheet | arte/personagens/tisa.png<br>arte/personagens/tisa.json | Blender (tools/blender/personagens/tisa.yaml) + pixelizador | proprio | ok |
 | `personagem.tobias` | spritesheet | arte/personagens/tobias.png<br>arte/personagens/tobias.json | Blender (tools/blender/personagens/tobias.yaml) + pixelizador | proprio | ok |
@@ -218,6 +227,12 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.bv_banca_escoria` | sprite | arte/natureza/bv_banca_escoria.png<br>arte/natureza/bv_banca_escoria.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_pateo.yaml) + pixelizador | proprio | ok |
 | `prop.bv_barreira_pedagio` | sprite | arte/natureza/bv_barreira_pedagio.png<br>arte/natureza/bv_barreira_pedagio.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_vau.yaml) + pixelizador | proprio | ok |
 | `prop.bv_bigorna_rua` | sprite | arte/natureza/bv_bigorna_rua.png<br>arte/natureza/bv_bigorna_rua.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_forno.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_caixao` | sprite | arte/objetos/bv_c_caixao.png<br>arte/objetos/bv_c_caixao.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_cama_tijolo` | sprite | arte/objetos/bv_c_cama_tijolo.png<br>arte/objetos/bv_c_cama_tijolo_brilho.png<br>arte/objetos/bv_c_cama_tijolo.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_mesa_mapas` | sprite | arte/objetos/bv_c_mesa_mapas.png<br>arte/objetos/bv_c_mesa_mapas.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_risco` | sprite | arte/objetos/bv_c_risco.png<br>arte/objetos/bv_c_risco.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_tijolos` | sprite | arte/objetos/bv_c_tijolos.png<br>arte/objetos/bv_c_tijolos_brilho.png<br>arte/objetos/bv_c_tijolos.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
+| `prop.bv_c_varal_mapas` | sprite | arte/objetos/bv_c_varal_mapas.png<br>arte/objetos/bv_c_varal_mapas.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) + pixelizador | proprio | ok |
 | `prop.bv_cadinho` | sprite | arte/construcoes/bv_cadinho.png<br>arte/construcoes/bv_cadinho_brilho.png<br>arte/construcoes/bv_cadinho.json | Blender (tools/blender/ferrugem_cidade/construcoes/bv_cadinho.yaml) + pixelizador | proprio | ok |
 | `prop.bv_carrinho_escoria` | sprite | arte/natureza/bv_carrinho_escoria.png<br>arte/natureza/bv_carrinho_escoria.json | Blender (tools/blender/ferrugem_cidade/objetos/bv_objetos_escoria.yaml) + pixelizador | proprio | ok |
 | `prop.bv_casa_fornos` | sprite | arte/construcoes/bv_casa_fornos.png<br>arte/construcoes/bv_casa_fornos_brilho.png<br>arte/construcoes/bv_casa_fornos.json | Blender (tools/blender/ferrugem_cidade/construcoes/bv_casa_fornos.yaml) + pixelizador | proprio | ok |
@@ -305,21 +320,25 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.fn_escada_fundo` | sprite | arte/objetos/fn_escada_fundo.png<br>arte/objetos/fn_escada_fundo_brilho.png<br>arte/objetos/fn_escada_fundo.json | Blender (tools/blender/caldris/objetos/fn_escada_fundo.yaml) + pixelizador | proprio | ok |
 | `prop.fn_escada_meio` | sprite | arte/construcoes/fn_escada_meio.png<br>arte/construcoes/fn_escada_meio.json | Blender (tools/blender/caldris/construcoes/fn_escada_meio.yaml) + pixelizador | proprio | ok |
 | `prop.fn_estante` | sprite | arte/objetos/fn_estante.png<br>arte/objetos/fn_estante.json | Blender (tools/blender/caldris/objetos/fn_estante.yaml) + pixelizador | proprio | ok |
+| `prop.fn_esteiras` | sprite | arte/objetos/fn_esteiras.png<br>arte/objetos/fn_esteiras.json | Blender (tools/blender/caldris/objetos/fn_esteiras.yaml) + pixelizador | proprio | ok |
 | `prop.fn_fogao` | sprite | arte/objetos/fn_fogao.png<br>arte/objetos/fn_fogao_brilho.png<br>arte/objetos/fn_fogao.json | Blender (tools/blender/caldris/objetos/fn_fogao.yaml) + pixelizador | proprio | ok |
 | `prop.fn_guarda_ponte` | sprite | arte/objetos/fn_guarda_ponte.png<br>arte/objetos/fn_guarda_ponte_brilho.png<br>arte/objetos/fn_guarda_ponte.json | Blender (tools/blender/caldris/objetos/fn_guarda_ponte.yaml) + pixelizador | proprio | ok |
 | `prop.fn_lousa` | sprite | arte/objetos/fn_lousa.png<br>arte/objetos/fn_lousa.json | Blender (tools/blender/caldris/objetos/fn_lousa.yaml) + pixelizador | proprio | ok |
 | `prop.fn_mercado` | sprite | arte/objetos/fn_mercado.png<br>arte/objetos/fn_mercado.json | Blender (tools/blender/caldris/objetos/fn_mercado.yaml) + pixelizador | proprio | ok |
+| `prop.fn_mesa_dormente` | sprite | arte/objetos/fn_mesa_dormente.png<br>arte/objetos/fn_mesa_dormente.json | Blender (tools/blender/caldris/objetos/fn_mesa_dormente.yaml) + pixelizador | proprio | ok |
 | `prop.fn_mesa_tabua` | sprite | arte/objetos/fn_mesa_tabua.png<br>arte/objetos/fn_mesa_tabua.json | Blender (tools/blender/caldris/objetos/fn_mesa_tabua.yaml) + pixelizador | proprio | ok |
 | `prop.fn_mesinha` | sprite | arte/objetos/fn_mesinha.png<br>arte/objetos/fn_mesinha_brilho.png<br>arte/objetos/fn_mesinha.json | Blender (tools/blender/caldris/objetos/fn_mesinha.yaml) + pixelizador | proprio | ok |
 | `prop.fn_oficinas` | sprite | arte/construcoes/fn_oficinas_a.png<br>arte/construcoes/fn_oficinas_a_brilho.png<br>arte/construcoes/fn_oficinas_a.json | Blender (tools/blender/caldris/construcoes/fn_oficinas.yaml) + pixelizador | proprio | ok |
 | `prop.fn_parapeito` | sprite | arte/objetos/fn_parapeito.png<br>arte/objetos/fn_parapeito.json | Blender (tools/blender/caldris/objetos/fn_parapeito.yaml) + pixelizador | proprio | ok |
 | `prop.fn_poste_gas` | sprite | arte/objetos/fn_poste_gas.png<br>arte/objetos/fn_poste_gas_brilho.png<br>arte/objetos/fn_poste_gas.json | Blender (tools/blender/caldris/objetos/fn_poste_gas.yaml) + pixelizador | proprio | ok |
+| `prop.fn_prelo` | sprite | arte/objetos/fn_prelo.png<br>arte/objetos/fn_prelo.json | Blender (tools/blender/caldris/objetos/fn_prelo.yaml) + pixelizador | proprio | ok |
 | `prop.fn_prensa` | sprite | arte/objetos/fn_prensa.png<br>arte/objetos/fn_prensa.json | Blender (tools/blender/caldris/objetos/fn_prensa.yaml) + pixelizador | proprio | ok |
 | `prop.fn_relogio_ponto` | sprite | arte/objetos/fn_relogio_ponto.png<br>arte/objetos/fn_relogio_ponto.json | Blender (tools/blender/caldris/objetos/fn_relogio_ponto.yaml) + pixelizador | proprio | ok |
 | `prop.fn_sacaria` | sprite | arte/objetos/fn_sacaria.png<br>arte/objetos/fn_sacaria.json | Blender (tools/blender/caldris/objetos/fn_sacaria.yaml) + pixelizador | proprio | ok |
 | `prop.fn_tanque` | sprite | arte/objetos/fn_tanque.png<br>arte/objetos/fn_tanque.json | Blender (tools/blender/caldris/objetos/fn_tanque.yaml) + pixelizador | proprio | ok |
 | `prop.fn_torno` | sprite | arte/objetos/fn_torno.png<br>arte/objetos/fn_torno.json | Blender (tools/blender/caldris/objetos/fn_torno.yaml) + pixelizador | proprio | ok |
 | `prop.fn_tribuna` | sprite | arte/objetos/fn_tribuna.png<br>arte/objetos/fn_tribuna.json | Blender (tools/blender/caldris/objetos/fn_tribuna.yaml) + pixelizador | proprio | ok |
+| `prop.fn_trouxas` | sprite | arte/objetos/fn_trouxas.png<br>arte/objetos/fn_trouxas.json | Blender (tools/blender/caldris/objetos/fn_trouxas.yaml) + pixelizador | proprio | ok |
 | `prop.fn_varal` | sprite | arte/objetos/fn_varal.png<br>arte/objetos/fn_varal.json | Blender (tools/blender/caldris/objetos/fn_varal.yaml) + pixelizador | proprio | ok |
 | `prop.forja` | sprite | arte/objetos/forja.png<br>arte/objetos/forja_brilho.png<br>arte/objetos/forja.json | Blender (tools/blender/objetos/objetos_grandes.yaml) + pixelizador | proprio | ok |
 | `prop.laje_simbolos` | sprite | arte/interiores/estr_laje.png<br>arte/interiores/estr_laje.json | Blender (tools/blender/interiores/estrutura_objetos.yaml) + pixelizador | proprio | ok |
@@ -474,6 +493,13 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.vest_trouxa` | sprite | arte/natureza/vest_trouxa.png<br>arte/natureza/vest_trouxa.json | Blender (tools/blender/objetos/vestigios.yaml) + pixelizador | proprio | ok |
 | `prop.vest_vasos` | sprite | arte/natureza/vest_vasos.png<br>arte/natureza/vest_vasos.json | Blender (tools/blender/objetos/vestigios.yaml) + pixelizador | proprio | ok |
 | `prop.vest_velas` | sprite | arte/natureza/vest_velas.png<br>arte/natureza/vest_velas_brilho.png<br>arte/natureza/vest_velas.json | Blender (tools/blender/objetos/vestigios.yaml) + pixelizador | proprio | ok |
+| `prop.vl_armario` | sprite | arte/moveis/vl_armario.png<br>arte/moveis/vl_armario.json | Blender (tools/blender/interiores/covelas/vl_armario.yaml) + pixelizador | proprio | ok |
+| `prop.vl_berco` | sprite | arte/moveis/vl_berco.png<br>arte/moveis/vl_berco.json | Blender (tools/blender/interiores/covelas/vl_berco.yaml) + pixelizador | proprio | ok |
+| `prop.vl_cadeira_balanco` | sprite | arte/moveis/vl_cadeira_balanco.png<br>arte/moveis/vl_cadeira_balanco.json | Blender (tools/blender/interiores/covelas/vl_cadeira_balanco.yaml) + pixelizador | proprio | ok |
+| `prop.vl_ferramentas` | sprite | arte/moveis/vl_ferramentas.png<br>arte/moveis/vl_ferramentas.json | Blender (tools/blender/interiores/covelas/vl_ferramentas.yaml) + pixelizador | proprio | ok |
+| `prop.vl_lareira_fria` | sprite | arte/moveis/vl_lareira_fria.png<br>arte/moveis/vl_lareira_fria.json | Blender (tools/blender/interiores/covelas/vl_lareira_fria.yaml) + pixelizador | proprio | ok |
+| `prop.vl_potes` | sprite | arte/moveis/vl_potes.png<br>arte/moveis/vl_potes.json | Blender (tools/blender/interiores/covelas/vl_potes.yaml) + pixelizador | proprio | ok |
+| `prop.vl_roca` | sprite | arte/moveis/vl_roca.png<br>arte/moveis/vl_roca.json | Blender (tools/blender/interiores/covelas/vl_roca.yaml) + pixelizador | proprio | ok |
 | `tile.agua` | tile | arte/chao/agua.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.agua_rasa` | tile | arte/chao/agua_rasa.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
 | `tile.escoria` | tile | arte/chao/escoria.png | Blender (tools/blender/chao/terrenos.yaml) + pixelizador | proprio | ok |
@@ -569,15 +595,21 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `retrato.andarilho` | portrait | retratos/andarilho.png | Gerado por IA (Dreamina, Seedream 5.5; tools/dreamina/retratos_demo3.sh) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.anselmo` | portrait | retratos/anselmo.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.aprendiz` | portrait | retratos/aprendiz.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.aurelio_fink` | portrait | retratos/aurelio_fink.png | Blender (tools/blender/retratos/aurelio_fink.yaml) + pixelizador | proprio | ok |
 | `retrato.avel` | portrait | retratos/avel.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.baltasar_azambuja` | portrait | retratos/baltasar_azambuja.png | Blender (tools/blender/retratos/baltasar_azambuja.yaml) + pixelizador | proprio | ok |
 | `retrato.belmiro` | portrait | retratos/belmiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.bento` | portrait | retratos/bento.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.caravaneira` | portrait | retratos/caravaneira.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.carroceiro` | portrait | retratos/carroceiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.celeste_moura` | portrait | retratos/celeste_moura.png | Blender (tools/blender/retratos/celeste_moura.yaml) + pixelizador | proprio | ok |
 | `retrato.ciro` | portrait | retratos/ciro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.comerciante_posto` | portrait | retratos/comerciante_posto.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.cosme_rapp` | portrait | retratos/cosme_rapp.png | Blender (tools/blender/retratos/cosme_rapp.yaml) + pixelizador | proprio | ok |
 | `retrato.curandeira` | portrait | retratos/curandeira.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.dalva` | portrait | retratos/dalva.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.davi_roth` | portrait | retratos/davi_roth.png | Blender (tools/blender/retratos/davi_roth.yaml) + pixelizador | proprio | ok |
+| `retrato.dita_holm` | portrait | retratos/dita_holm.png | Blender (tools/blender/retratos/dita_holm.yaml) + pixelizador | proprio | ok |
 | `retrato.estranho` | portrait | retratos/estranho.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.estudioso` | portrait | retratos/estudioso.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.ferreiro` | portrait | retratos/ferreiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
@@ -594,12 +626,14 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `retrato.fn_trenk` | portrait | retratos/fn_trenk.png | Gerado por IA externa (prompt em docs/arte/retratos-prompts.md) e convertido para a paleta do jogo | conferir termos de uso comercial da ferramenta antes do release | ok |
 | `retrato.fn_varn` | portrait | retratos/fn_varn.png | Gerado por IA externa (prompt em docs/arte/retratos-prompts.md) e convertido para a paleta do jogo | conferir termos de uso comercial da ferramenta antes do release | ok |
 | `retrato.garran` | portrait | retratos/garran.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.gerda_stamm` | portrait | retratos/gerda_stamm.png | Blender (tools/blender/retratos/gerda_stamm.yaml) + pixelizador | proprio | ok |
 | `retrato.gil` | portrait | retratos/gil.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.guarda_caravana_a` | portrait | retratos/guarda_caravana_a.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.guarda_caravana_b` | portrait | retratos/guarda_caravana_b.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.ilda` | portrait | retratos/ilda.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.juna_calder` | portrait | retratos/juna_calder.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.lauro` | portrait | retratos/lauro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
+| `retrato.lidia_reck` | portrait | retratos/lidia_reck.png | Blender (tools/blender/retratos/lidia_reck.yaml) + pixelizador | proprio | ok |
 | `retrato.lina` | portrait | retratos/lina.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.mina` | portrait | retratos/mina.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |
 | `retrato.moleiro` | portrait | retratos/moleiro.png | Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |

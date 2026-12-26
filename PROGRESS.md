@@ -8,7 +8,21 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## As catorze portas de Brasa-Velha (D-246) — PARADA
+## O pacote da demo com as casas (D-247) — PARADA
+**Feito (2026-12-26):**
+- **Pacote 0.4.0 refeito** com as três ondas de casas, a Rua das Lanternas e os serviços da noite: `game-client/build/package/DividaDeSal-0.4.0-win.zip`, 187 MB.
+- **`bench` corrigido:** em tela cheia, perder o foco minimizava a janela e a medida saía com 0x0. Agora ele não minimiza e marca como INVÁLIDO se acontecer. A correção ainda não foi provada em tela cheia.
+- `OUTRO-PC.md` citava o executável e a pasta de logs com o nome antigo.
+
+**Testes:** 607 verdes; `validateContent` 0 aviso; `testePacote` ok (40 s, 4 áreas, 0 ERROR, janela oculta). Fumaça, VT-01, VT-03, AT-16 e `testeDaDemo` não foram repetidos: valem os da D-246, e o código mudou só no `--bench`.
+
+**Não resolvido:**
+- **Desempenho não medido:** a medição foi interrompida a pedido do diretor, que estava usando o PC. Não abrir o jogo na tela sem combinar. Com a máquina livre: `gradlew :game-client:bench -Parea=fornal_lanternas -Pcmds="hora 22;tp 62 24;zoom 0"`, e também vila, Brasa-Velha, Meio e Fundo.
+- As falas das casas pedem leitura do diretor.
+
+**Próximo passo:** medir com o PC livre; duas pessoas jogarem (`docs/expansao/demo/TESTE.md`); abrir o pacote noutro PC (`OUTRO-PC.md`); só então a etiqueta `v0.4.0`.
+
+## As catorze portas de Brasa-Velha (D-246)
 **Feito (2026-12-26):** onda 3 de `CASAS-ABERTAS.md`; espinha em `docs/expansao/demo/BRASA-CASAS.md`. Com ela, toda porta do censo responde.
 - **Cinco casas se abrem:** Mina, Mestra Silvana, Teodoro, Quirino e a dos cobradores Rui e Vicente. As outras nove respondem pela porta.
 - **Rotinas novas:** os seis moradores passam a noite em casa e dormem na cama, à vista. Antes sumiam na porta.

@@ -31,6 +31,8 @@ public final class Lwjgl3Launcher {
         config.useVsync(true);
         config.setForegroundFPS(60);
         if (options.hidden()) config.setInitialVisible(false);
+        // medindo em tela cheia, perder o foco minimizava a janela e a medida não valia (D-247)
+        if (options.bench() > 0) config.setAutoIconify(false);
 
         try {
             new Lwjgl3Application(new EtravaGame(options), config);

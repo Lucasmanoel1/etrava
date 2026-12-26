@@ -96,6 +96,7 @@ public final class Automatico {
                     ctx.scene.lightingEnabled, ctx.scene.postEnabled, count / sum, worst / low, sorted[count - 1] * 1000,
                     (ctx.scene.totalRenderCalls() - calls0) / Math.max(1, count),
                     (rt.totalMemory() - rt.freeMemory()) >> 20, Gdx.gl.glGetString(GL20.GL_RENDERER));
+            if (Gdx.graphics.getBackBufferWidth() == 0) result += " | INVÁLIDO: janela minimizada";
             LOG.info(result);
             System.out.println(result);
             Gdx.app.exit();
