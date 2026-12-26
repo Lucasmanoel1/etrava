@@ -58,3 +58,10 @@ any:
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você eu deixo ganhar uma de vez em quando. Não espalha que eu deixo.", reply: "Eu percebi qual foi.", back: "Percebeu nada. Percebeu?"}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Cara feia não ganha dado. Mas pode tentar.", reply: "A minha é de nascença.", back: "Então está perdoada e continua perdendo."}
   - {when: {flag: esteve_fora}, text: "Lá fora tem mesa de jogo? Diz que não, que eu durmo melhor.", reply: "Tem. E lá ninguém ganha sempre.", back: "Que lugar triste."}
+  # ---- D-243: dentro da casa; ali só valem estas
+  - {when: {here: vila_casa_lauro}, only: true, text: "Tudo arrumado, viu? Homem de sorte tem de saber onde deixou cada coisa.", reply: "E onde deixou a sorte?", back: "Aposto que você queria saber."}
+  - {when: {here: vila_casa_lauro}, only: true, text: "Aceita alguma coisa? Tenho água e conversa, e a água acaba primeiro.", reply: "Fico com a água.", back: "Escolha de quem não tem pressa."}
+  - {when: {here: vila_casa_lauro}, only: true, text: "O chapéu do armário é meu. Desde que ele é meu, é meu.", reply: "E antes?", back: "Antes ele passava frio na cabeça de outro."}
+  - {when: {here: vila_casa_lauro}, only: true, text: "Visita em casa é coisa rara. Quem me procura vai na taverna, e de mão no bolso.", reply: "A minha está de fora.", back: "Deixa onde eu veja."}
+  - {when: {here: vila_casa_lauro}, only: true, text: "Como depressa e de pé. Sentado eu reparo no outro lado da mesa.", reply: "E o que tem do outro lado?", back: "Madeira. Muito boa madeira."}
+  - {when: {here: vila_casa_lauro}, only: true, text: "Pode olhar. Pegar é outro preço, e esse você não tem.", reply: "Quanto é?", back: "Se tem de perguntar, perdeu."}

@@ -59,3 +59,10 @@ any:
   - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Agora passa gente pela faixa e me dá bom dia. Eu respondo, para não dar azar.", reply: "Bom dia, então. Mais um."}
   - {when: {arc: {id: a3_estrutura, stage: desabamento}}, text: "Dizem que o campo do Bento abriu a boca. Eu é que não vou lá olhar dentro.", reply: "E se ele perguntar de você?", back: "Diz que eu não perguntei dele."}
   - {when: {flag: operario_de_fornal}, text: "Fornal, é? Meu pai dizia que lá o ar tem gosto de moeda queimada. Ele nunca foi.", reply: "Ele acertou. É isso mesmo.", back: "Sem ir! Está vendo? Era assim em tudo."}
+  # ---- D-243: dentro da casa; ali só valem estas
+  - {when: {here: vila_casa_gil}, only: true, text: "Não encosta na vassoura. Está virada por um motivo sério, e qual era meu pai sabia.", reply: "Fica onde está.", back: "Ela agradece."}
+  - {when: {here: vila_casa_gil}, only: true, text: "Nesse lugar de frente para a porta ninguém senta. Meu pai gostava de achar vazio.", reply: "Fico do outro lado.", back: "Do outro lado dá corrente de ar. Fica em pé."}
+  - {when: {here: vila_casa_gil}, only: true, text: "Reparou no sal? Não é desperdício, é porta bem trancada.", reply: "Tranca o quê do lado de fora?", back: "Se eu disser o nome, ele escuta."}
+  - {when: {here: vila_casa_gil}, only: true, text: "Visita no meio do dia é notícia. Se for ruim, avisa, que eu bato na madeira antes.", reply: "Não trouxe nenhuma.", back: "Vou bater assim mesmo."}
+  - {when: {here: vila_casa_gil}, only: true, text: "Meu pai comia de frente para a porta. Ficou sendo o certo, só não sei para quê.", reply: "Para ver quem entra.", back: "Então hoje serviu."}
+  - {when: {here: vila_casa_gil}, only: true, text: "Se derrubar o sal, joga por cima do ombro. Se derrubar a panela, some daqui.", reply: "Não toco em nada.", back: "Assim é que se tem sorte na casa dos outros."}

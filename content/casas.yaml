@@ -103,3 +103,214 @@
   falas:
     nao: ["Não compro, não vendo e não assino.", "O pedreiro? Morreu, casou ou foi para o Meio. O andaime ficou.", "Pela porta não! Está escorada por dentro.", "Se é por causa do barulho do teatro, também acho."]
     dormindo: ["Uma luz se apaga no andar de cima. Era essa a resposta."]
+
+# ---- Covelas (D-243); espinha em docs/expansao/demo/COVELAS-CASAS.md
+- id: vl_doran
+  nome: A casa do ferreiro
+  porta: vila/casa_doran
+  area: vila_casa_doran
+  moradores: [ferreiro]
+  de: 12
+  ate: 21
+  abre: conhecidos
+  minimo: 4
+  reservado: [1, 6.4, 10, 9]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. Na soleira há serragem, e uma colher de pau pela metade.", "A porta não cede. Lá dentro não estala nem brasa."]
+    dormindo: ["Um ronco grosso, parado e de novo. Parece fole furado."]
+    tarde: ["Fogo apagado. Volta outra hora.", "Agora não. A mão já largou o dia."]
+    nao: ["Não, e pronto.", "Quer ferro, é na forja. Aqui é casa.", "Teu pé eu não conheço. Deixa do lado de fora."]
+    fora: ["Hoje não entra. Deixa esfriar.", "Bateu errado ontem. Hoje não abro."]
+    entra: ["Entra. Limpa o pé, que o chão é de pau.", "Senta. Não repara, não tem o que reparar.", "Entra e fecha. O calor é pouco."]
+    quem: ["Quem te pôs aí dentro?", "Na minha casa. Sem bater. Fala."]
+    aviso: ["Aí é onde eu deito. Volta.", "Da cama para lá não tem visita."]
+    basta: ["Avisei uma vez. Rua.", "Fora. Antes que eu esquente."]
+    hora: ["Deu. Vai.", "Amanhã tem forja cedo. Porta é ali."]
+
+- id: vl_anselmo
+  nome: A casa do velho Anselmo
+  porta: vila/casa_anselmo
+  area: vila_casa_anselmo
+  moradores: [anselmo]
+  de: 7
+  ate: 21
+  abre: todos
+  reservado: [1, 6, 8, 8]
+  paciencia: 2
+  castigo: 1
+  falas:
+    ninguem: ["Ninguém atende. Pela fresta vem cheiro de coisa guardada há muito tempo.", "A porta está só encostada no trinco. Lá dentro um pote rola e para."]
+    dormindo: ["Alguém ronca, assovia e responde a si mesmo.", "Um ronco fino, depois uma frase inteira sobre nabo, depois o ronco."]
+    tarde: ["Já fechei os olhos. Falta fechar o resto.", "Volta quando o galo tiver razão."]
+    nao: ["Hoje a porta está com dor. Não mexe.", "Não abro. Você tem cara de quem leva pote."]
+    fora: ["Você de novo? Eu ainda nem terminei de ficar bravo.", "Hoje não. A raiva é pouca, mas é de ontem e precisa render."]
+    entra: ["Entra. Se achar o meu chapéu, não mexe no besouro.", "Pode entrar. A casa é pequena, mas tem muito canto.", "Entra, entra. Cadeira boa é a que não está ocupada por pote.", "Veio. Eu estava justamente não esperando ninguém."]
+    quem: ["Ué. Eu saí de casa e deixei você, ou você brotou aí?", "Quem é? Se for morto, avisa antes."]
+    aviso: ["Aí é o canto da cama. Lá a visita cria raiz.", "Da cama para lá mora o meu pé frio. Volta."]
+    basta: ["Fora. Velho também sabe empurrar, devagar, mas sabe.", "Chega. Porta, rua, adeus, nessa ordem."]
+    hora: ["Acabou a visita. A minha, que a sua ainda deve ter pernas.", "Vai, que eu preciso conversar sozinho."]
+
+- id: vl_firmino
+  nome: A casa do coveiro
+  porta: vila/casa_firmino
+  area: vila_casa_firmino
+  moradores: [firmino]
+  de: 12
+  ate: 20
+  abre: todos
+  reservado: [1, 6.4, 8, 9]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. Pela janela se vê um jarro de flor fresca e a mesa posta para um.", "Silêncio, e um cheiro de cebola refogada que ficou do almoço."]
+    dormindo: ["Uma respiração miúda e regular. Ele deita cedo e levanta antes do chão esquentar."]
+    tarde: ["Agora eu só atendo urgência, e a minha freguesia não tem pressa.", "Boa noite. Volte de dia, com o passo descansado."]
+    nao: ["Hoje não, com todo o respeito.", "Desculpe. Desse passo eu ainda não sei o bastante."]
+    fora: ["Eu peço que não insista. Os vizinhos estão olhando, e desta vez são os vivos.", "Hoje a porta fica como está. Não é nada definitivo."]
+    entra: ["Entre, por favor. Tem caldo, se não se importar de ser de ontem.", "Pode entrar. Só cuidado com o vaso, que é o último.", "Entre. Visita que sai andando é sempre bem recebida."]
+    quem: ["Com licença. Eu entrei na sua cozinha, ou foi o contrário?", "Quem está aí? Fale, que assombração não derruba banco."]
+    aviso: ["Aí é o meu quarto, por gentileza. Volte um passo.", "A cama não é para visita. Ainda não."]
+    basta: ["Eu pedi com educação. Agora peço com a pá na mão.", "Fora, por favor. O por favor é a última coisa que sobra."]
+    hora: ["Foi um gosto. A porta continua no mesmo lugar.", "Vou lavar a louça e me recolher. Vá devagar, que para chegar lá ninguém precisa correr."]
+
+- id: vl_celi
+  nome: A casa de Celi
+  porta: vila/casa_celi
+  area: vila_casa_celi
+  moradores: [aldea]
+  de: 12
+  ate: 20
+  abre: conhecidos
+  minimo: 4
+  reservado: [1, 6.4, 9, 9]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. Dois cestos vazios esperam na soleira, um dentro do outro.", "A porta não abre. Da fresta vem cheiro de maçã passada."]
+    dormindo: ["Nenhum barulho, só o rangido de uma cama que vira uma vez."]
+    tarde: ["Essa hora? Vai bater na taverna.", "Porta fechada. Maçã amanhã, conversa talvez."]
+    nao: ["Não. E não conta que eu respondi.", "Quem é? Não. Seja quem for, não.", "Casa de mulher sozinha não é banco de praça."]
+    fora: ["Uma vez por dia já passa da conta. Você passou ontem.", "Pode bater. Eu conto as batidas e não abro."]
+    entra: ["Entra. Não senta no cesto, que o fundo está podre.", "Pode entrar. Tem uma cadeira sem fruta, procura.", "Entra logo, antes que a mosca entre junto."]
+    quem: ["Quem deixou você entrar? Eu não fui.", "Sai do escuro e diz o nome, que eu estou com o cabo da vassoura na mão."]
+    aviso: ["Aí não. Do lado de lá é o quarto.", "Volta. A cama não está à mostra."]
+    basta: ["Rua. Falei uma vez, e eu conto.", "Fora daqui, que eu não tenho paciência para dois avisos."]
+    hora: ["Deu a tua hora. Eu tenho fruta para virar.", "Vai indo. Visita comprida amolece igual pera."]
+
+- id: vl_vazia
+  nome: A casa vazia
+  porta: vila/casa_vazia
+  area: vila_casa_vazia
+  moradores: [aldea]
+  de: 13
+  ate: 14
+  abre: conhecidos
+  minimo: 4
+  destrancada: true
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. A porta não tem tranca, e a soleira está varrida."]
+    dormindo: ["Nada se mexe lá dentro."]
+    tarde: ["Agora não. Vai andando."]
+    nao: ["Aqui não entra. Segue o teu caminho.", "Não. Não tem nada aqui que seja teu."]
+    fora: ["Hoje já chega. Deixa a porta.", "Você outra vez, não."]
+    entra: ["Fecha a porta, senão entra folha.", "Se é para entrar, limpa o pé."]
+    quem: ["O que você viu?", "Fala. O que foi que você viu aqui?"]
+    basta: ["Sai. E sai sem levar nada.", "Fora. Acabei de varrer."]
+    hora: ["Já terminei. Sai na minha frente.", "Vou fechar. Vai."]
+
+- id: vl_lauro
+  nome: A casa de Lauro
+  porta: vila/casa_lauro
+  area: vila_casa_lauro
+  moradores: [lauro]
+  de: 12
+  ate: 14
+  abre: todos
+  reservado: [1, 5.6, 9, 8]
+  paciencia: 1
+  castigo: 1
+  falas:
+    ninguem: ["Ninguém atende. Pela fresta se vê um chão varrido, sem uma palha fora do lugar.", "Ninguém responde. No trinco, um pano de lustrar, dobrado em quatro."]
+    dormindo: ["Um ronco manso, e no meio dele alguém resmunga um número.", "A cama range, vira e sossega."]
+    tarde: ["A banca fechou. Volta com sol a pino.", "Essa hora eu só abro para quem me deve. Você deve? Então não."]
+    nao: ["Depois daquela, aqui você não entra. Pode apostar, e vai perder.", "Freguês sem crédito eu atendo assim, com a porta no meio."]
+    fora: ["Você já teve a sua rodada. Perdeu.", "Reconheço esse jeito de bater. Hoje ele não vale nada."]
+    entra: ["Entra, freguês. A primeira olhada é de graça.", "Pode entrar. Não estranha estar tudo no lugar, dá um trabalho danado.", "Chega para dentro. Aposto que a sua casa é uma zona."]
+    quem: ["Olha só, visita que se serve sozinha. Quem te deu a vez?", "Quem te convidou? Aposto que ninguém, e essa eu ganho fácil."]
+    aviso: ["A cama não está em jogo, companheiro. Volta.", "Desse lado não tem aposta. Vem para cá."]
+    basta: ["Acabou o fiado. Porta, e sem riscar o meu chão.", "Avisei sorrindo. Agora é sem sorriso: fora."]
+    hora: ["O feno me espera, e ele não aceita desculpa. Vamos saindo.", "A visita rendeu o que tinha de render. Até a próxima mão."]
+
+- id: vl_ciro
+  nome: A casa de Ciro
+  porta: vila/casa_ciro
+  area: vila_casa_ciro
+  moradores: [ciro]
+  de: 12
+  ate: 18
+  abre: todos
+  reservado: [1, 5, 8, 7]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém responde de dentro. Pela greta da porta vem um cheiro de fogão frio.", "Ninguém atende. Lá dentro uma gota cai numa caneca, e depois outra."]
+    dormindo: ["Alguém fala no sono: \"essa não valeu\". Depois vira de lado.", "Uma gota, um suspiro comprido, outra gota."]
+    tarde: ["Agora não, que a casa está... ocupada. Amanhã.", "Já botei a vergonha para dormir. Volta de dia."]
+    nao: ["Não abro. Se é cobrança, eu nem nasci.", "Para você não. Você já riu o bastante do lado de fora."]
+    fora: ["Já me deu dor de cabeça que chegue. Vai.", "A porta emperrou para você. Fui eu que emperrei."]
+    entra: ["Entra. Os móveis eu mandei consertar, todos de uma vez.", "Pode entrar, é que eu gosto de espaço. Gosto pra caralho.", "Não repara, que hoje nem varri. Ontem também não, mas hoje é o que conta."]
+    quem: ["Ei! Se veio levar alguma coisa, chegou atrasado.", "Quem é você? Se é da parte do Lauro, eu já paguei. Quase."]
+    aviso: ["Aí não. Aí é o que sobrou.", "Perto da minha cama ninguém fuça."]
+    basta: ["Sai! O pouco que tem aqui eu perco sozinho, sem ajudante.", "Chega. Fora, antes que eu jure outra coisa."]
+    hora: ["Vou consertar a porta, e para isso você precisa estar do outro lado dela.", "Acabou a visita. Juro que foi a última de hoje."]
+
+- id: vl_gil
+  nome: A casa de Gil
+  porta: vila/casa_gil
+  area: vila_casa_gil
+  moradores: [gil]
+  de: 12
+  ate: 13
+  abre: todos
+  reservado: [1, 6.6, 9, 9]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. Por baixo da porta aparece uma risca de sal.", "Ninguém responde. A ferradura pregada na madeira balança com a batida."]
+    dormindo: ["Um ronco grosso. No meio dele alguém diz \"pai\" e se cala.", "A cama range três vezes e para."]
+    tarde: ["Depois do escuro não abro. Meu pai abriu uma vez e entrou um resfriado.", "Batida a essa hora é agouro. Faz o favor de bater amanhã."]
+    nao: ["Não. Acordei com a orelha esquerda quente, e é de você.", "Aqui não entra quem traz urucubaca, e você está com a cara."]
+    fora: ["Já varri você para fora. Vassoura não volta atrás.", "Conheço esse passo. É o esquerdo."]
+    entra: ["Entra com o direito. O direito! Isso.", "Passa por cima do sal sem arrastar. Meu pai arrastou uma vez e perdemos uma cabra.", "Pode entrar, mas não assobia aqui dentro, que chama vento."]
+    quem: ["Quem te pôs aí? Entrou com que pé?", "Que porra é essa dentro da minha casa? Se veio a mando do Bento, pode ir."]
+    aviso: ["Aí é onde eu durmo. Visita encostada na cama é doença na semana.", "Volta, que desse lado só passa quem dorme aqui."]
+    basta: ["Fora, e sai de costas, que é para não levar a sorte junto.", "Avisei uma vez, que duas dá azar. Rua."]
+    hora: ["Caiu uma colher. É sinal de que a visita vai embora.", "O campo não se lavra de dentro de casa. Anda, e com o direito."]
+
+- id: vl_bento
+  nome: A casa de Bento
+  porta: vila/casa_bento
+  area: vila_casa_bento
+  moradores: [bento, pipo]
+  de: 12
+  ate: 20
+  abre: conhecidos
+  minimo: 2
+  reservado: [1, 6.2, 11, 9]
+  paciencia: 1
+  castigo: 3
+  falas:
+    ninguem: ["Ninguém atende. Junto ao batente, uma bota grande e, caída dentro dela, uma pequena.", "Ninguém responde. Uma galinha sai por baixo da porta e olha para você."]
+    dormindo: ["Um ronco lá dentro. Alguém se vira e o estrado geme.", "Tudo quieto. Uma voz embrulhada pede água e pega no sono de novo."]
+    tarde: ["É tarde. Aqui se acorda antes do galo.", "Não se abre a essa hora. Volta com claro."]
+    nao: ["Não abro para quem eu mal conheço. É regra da casa.", "Não. Bate em outra porta."]
+    fora: ["Você foi posto para fora. Ainda está valendo.", "Hoje não entra. Nem pedindo."]
+    entra: ["Entra. Limpa o pé, que aqui varrer dá briga.", "Pode entrar. Não repara na panela, ela queimou sozinha.", "Entra e fecha, senão a galinha entra junto."]
+    quem: ["Ei! Quem deixou você entrar aqui em casa?", "Que é que você quer aí dentro? Fala daí e não mexe em nada."]
+    aviso: ["Aí é lugar de dormir. Volta para cá.", "Para o fundo não. Fica na parte da mesa."]
+    basta: ["Chega. Para fora, e leva o seu barro junto.", "Já foi avisado. Rua."]
+    hora: ["Ainda tem coisa para fazer aqui. Até outro dia.", "Acabou a visita. A porta é a mesma por onde entrou."]

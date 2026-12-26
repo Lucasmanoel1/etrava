@@ -523,6 +523,8 @@ def lareira(el, fase):
                                     _cil(bm, 0.52, -0.33, 1.27, 1.38, 0.055, 0.05, seg=8, bojo=0.3)), M["barro"],
        suave=True)
     ob("lareira_lata", lambda bm: _cil(bm, -0.46, -0.36, 1.27, 1.37, 0.045, seg=8), M["ferro"], suave=True)
+    if el.get("apagada"):       # D-243: a da casa vazia, limpa; sem lenha, sem brasa, sem panela
+        return {}
     # cinza e brasa no lar, lenha cruzada
     ob("lareira_cinza", lambda bm: _bola(bm, (-0.08, 0.0, 0.18), 0.34, (1.3, 0.85, 0.12), sub=2, ruido=0.2,
                                          chao=0.18), M["carvao"], suave=True)

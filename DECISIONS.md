@@ -1806,3 +1806,15 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Casa de Dona Celeste:** conhaque e a mesa perto dos contramestres. Subir ao quarto ficou de fora: a história de Lídia (dívida, proteção, saída) merece arco próprio, e não um preço.
 - **Efeitos novos:** `pass` (passam horas) e `pawn` (abre o balcão).
 - **Retratos:** a Dreamina respondeu "sem créditos"; os sete são bustos do Blender, provisórios. Os pedidos estão prontos em `tools/dreamina/retratos_lanternas.sh`.
+
+## D-243 — A rua fica no alto de uma cidade, e Covelas abre nove portas
+- **Data:** 2026-12-26. O diretor mandou continuar e usar subagentes; quatro fizeram mapas, móveis e texto a partir de `COVELAS-CASAS.md`.
+- **Bairro de baixo** (`render/Telhados`, `assets/config/telhados.yaml`): além do muro da Rua das Lanternas aparecem telhados, com janelas acesas à noite. Reaproveita a arte das casas, rebaixada e desenhada antes do chão. Só desenho: mapa e colisão iguais. Descartado: casas de verdade ao sul, que tapariam a rua (D-234).
+- **Nove casas:** Doran, Anselmo, Lauro, Ciro, Firmino, Gil, Celi, Bento e Pipo, e a vazia. Cada uma mostra o que o dono não conta. Terreno, colisão e objetos da vila iguais.
+- **Rotina:** quem dormia ou comia escondido na porta agora está dentro de casa. Doran almoça em casa e não no banco da praça; sem isso, a porta dele nunca abriria. Celi varre a casa vazia todo dia às 13 h.
+- **Dono à porta** responde por ela, e quem entra com licença dele não é intruso (`Casas.quemAtende`).
+- **Dormir à vista:** nove moradores e sete corpos de Fornal ganharam a animação; antes ficavam de pé ao lado da cama.
+- **Sete móveis** da vila (armário, cadeira de balanço, roca, berço, ferramentas, potes e a lareira apagada).
+- **Crônicas de referência regravadas:** nenhum arco mudou. O robô trabalhador deixou de passar pela vila às 22 h, quando já não há ninguém na rua.
+- **Visita com dono:** a visita passou a guardar de qual casa é. Indo direto de uma casa a outra (só o console faz isso), a estima do primeiro dono era cobrada pelo segundo, que expulsava o jogador na hora. A fumaça achou.
+- **Quadro de render mais largo** para quem dorme: 104 px em Anselmo e num corpo de Fornal; 120 × 112 em Bento e Firmino, cuja enxada e pá já saíam cortadas no alto do golpe.

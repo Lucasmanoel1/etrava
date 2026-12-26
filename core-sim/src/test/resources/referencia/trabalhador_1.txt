@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: 59922ad694778990eec5961976cc5e156267f47c7bb10ddffc71a621fadfb63c
+hash: 6867b74fddaa8ccbe101c691478badc7524d90127f456d891b41b2e69ee707a8
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -92,7 +92,6 @@ cronica: d1 21:00 [jogador.area] Foi para oficina
 cronica: d1 21:00 [jogador.area] Foi para vila
 cronica: d1 21:00 [jogador.area] Foi para estrada
 cronica: d1 22:00 [jogador.area] Foi para oficina
-cronica: d1 22:00 [jogador.area] Foi para vila
 cronica: d1 22:00 [jogador.area] Foi para estrada
 cronica: d2 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d2 06:00 [jogador.area] Foi para oficina
@@ -138,7 +137,6 @@ cronica: d2 21:00 [jogador.area] Foi para oficina
 cronica: d2 21:00 [jogador.area] Foi para vila
 cronica: d2 21:00 [jogador.area] Foi para estrada
 cronica: d2 22:00 [jogador.area] Foi para oficina
-cronica: d2 22:00 [jogador.area] Foi para vila
 cronica: d2 22:00 [jogador.area] Foi para estrada
 cronica: d3 06:00 [npc] A caravaneira: away
 cronica: d3 06:00 [npc] O carroceiro: away
@@ -190,7 +188,6 @@ cronica: d3 21:01 [jogador.area] Foi para oficina
 cronica: d3 21:01 [jogador.area] Foi para vila
 cronica: d3 21:01 [jogador.area] Foi para estrada
 cronica: d3 22:01 [jogador.area] Foi para oficina
-cronica: d3 22:01 [jogador.area] Foi para vila
 cronica: d3 22:01 [jogador.area] Foi para estrada
 cronica: d4 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d4 06:00 [jogador.area] Foi para oficina
@@ -236,12 +233,10 @@ cronica: d4 21:01 [jogador.area] Foi para oficina
 cronica: d4 21:01 [jogador.area] Foi para vila
 cronica: d4 21:01 [jogador.area] Foi para estrada
 cronica: d4 22:01 [jogador.area] Foi para oficina
-cronica: d4 22:01 [jogador.area] Foi para vila
 cronica: d4 22:01 [jogador.area] Foi para estrada
 cronica: d5 00:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d5 00:00 [jogador.dormiu] Sono interrompido
 cronica: d5 00:00 [jogador.area] Foi para oficina
-cronica: d5 00:00 [jogador.area] Foi para vila
 cronica: d5 00:00 [jogador.area] Foi para estrada
 cronica: d5 04:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d5 04:00 [npc] A caravaneira: present
@@ -288,7 +283,6 @@ cronica: d5 21:01 [jogador.area] Foi para oficina
 cronica: d5 21:01 [jogador.area] Foi para vila
 cronica: d5 21:01 [jogador.area] Foi para estrada
 cronica: d5 22:01 [jogador.area] Foi para oficina
-cronica: d5 22:01 [jogador.area] Foi para vila
 cronica: d5 22:01 [jogador.area] Foi para estrada
 cronica: d5 23:00 [arco] O comerciante silencioso: alguém passou a comprar escória de cobre das carroças do Fundo, e paga em ficha na hora
 cronica: d6 02:00 [npc] A caravaneira: away
@@ -341,7 +335,6 @@ cronica: d6 21:01 [jogador.area] Foi para oficina
 cronica: d6 21:01 [jogador.area] Foi para vila
 cronica: d6 21:01 [jogador.area] Foi para estrada
 cronica: d6 22:01 [jogador.area] Foi para oficina
-cronica: d6 22:01 [jogador.area] Foi para vila
 cronica: d6 22:01 [jogador.area] Foi para estrada
 cronica: d7 03:00 [arco] A agrimensora em Fornal: a agrimensora de Caldris deixou Fornal e seguiu para o interior [desfecho neutro]
 cronica: d7 03:00 [npc] Sena, agrimensora: away
@@ -390,7 +383,6 @@ cronica: d7 21:00 [jogador.area] Foi para vila
 cronica: d7 21:00 [jogador.area] Foi para estrada
 cronica: d7 22:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d7 22:00 [jogador.area] Foi para oficina
-cronica: d7 22:00 [jogador.area] Foi para vila
 cronica: d7 22:00 [jogador.area] Foi para estrada
 cronica: d8 00:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d8 00:00 [npc] A caravaneira: present
@@ -447,7 +439,6 @@ cronica: d8 22:00 [npc] O carroceiro: away
 cronica: d8 22:00 [npc] Guarda da caravana: away
 cronica: d8 22:00 [npc] Guarda da caravana: away
 cronica: d8 22:00 [jogador.area] Foi para oficina
-cronica: d8 22:00 [jogador.area] Foi para vila
 cronica: d8 22:00 [jogador.area] Foi para estrada
 cronica: d9 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d9 06:00 [jogador.area] Foi para oficina
@@ -497,7 +488,6 @@ cronica: d9 21:01 [jogador.area] Foi para oficina
 cronica: d9 21:01 [jogador.area] Foi para vila
 cronica: d9 21:01 [jogador.area] Foi para estrada
 cronica: d9 22:01 [jogador.area] Foi para oficina
-cronica: d9 22:01 [jogador.area] Foi para vila
 cronica: d9 22:01 [jogador.area] Foi para estrada
 cronica: d10 05:00 [arco] O traçado: a assembleia do Meio votou o primeiro traçado da ferrovia, e ele passou por cima do lado leste do Fundo
 cronica: d10 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -594,7 +584,6 @@ cronica: d11 21:01 [jogador.area] Foi para vila
 cronica: d11 21:01 [jogador.area] Foi para estrada
 cronica: d11 22:00 [arco] A moeda de Caldris: uma moeda de Caldris apareceu no troco do Cadinho
 cronica: d11 22:01 [jogador.area] Foi para oficina
-cronica: d11 22:01 [jogador.area] Foi para vila
 cronica: d11 22:01 [jogador.area] Foi para estrada
 cronica: d11 22:01 [encontro] Encontro: lobos_estrada (2)
 cronica: d12 01:00 [arco] O gato do telhado da caldeira: o gato do telhado da caldeira desceu para o bar de Ruhl e passou a cuidar dos ratos da despensa [desfecho leve]
@@ -642,7 +631,6 @@ cronica: d12 21:01 [jogador.area] Foi para oficina
 cronica: d12 21:01 [jogador.area] Foi para vila
 cronica: d12 21:01 [jogador.area] Foi para estrada
 cronica: d12 22:01 [jogador.area] Foi para oficina
-cronica: d12 22:01 [jogador.area] Foi para vila
 cronica: d12 22:01 [jogador.area] Foi para estrada
 cronica: d12 22:01 [encontro] Encontro: lobos_estrada (2)
 cronica: d13 04:00 [npc] A caravaneira: away
@@ -694,7 +682,6 @@ cronica: d13 21:00 [jogador.area] Foi para oficina
 cronica: d13 21:00 [jogador.area] Foi para vila
 cronica: d13 21:00 [jogador.area] Foi para estrada
 cronica: d13 22:00 [jogador.area] Foi para oficina
-cronica: d13 22:00 [jogador.area] Foi para vila
 cronica: d13 22:00 [jogador.area] Foi para estrada
 cronica: d14 03:00 [arco] O irmão transferido: Jonas Kell assinou um papel de transferência e ainda não contou ao irmão
 cronica: d14 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -741,12 +728,10 @@ cronica: d14 21:01 [jogador.area] Foi para vila
 cronica: d14 21:01 [jogador.area] Foi para estrada
 cronica: d14 21:01 [encontro] Encontro: saqueadores_estrada (2)
 cronica: d14 22:01 [jogador.area] Foi para oficina
-cronica: d14 22:01 [jogador.area] Foi para vila
 cronica: d14 22:01 [jogador.area] Foi para estrada
 cronica: d15 00:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d15 00:00 [jogador.dormiu] Sono interrompido
 cronica: d15 00:00 [jogador.area] Foi para oficina
-cronica: d15 00:00 [jogador.area] Foi para vila
 cronica: d15 00:00 [jogador.area] Foi para estrada
 cronica: d15 02:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d15 02:00 [npc] A caravaneira: present
@@ -790,7 +775,6 @@ cronica: d15 21:01 [jogador.area] Foi para oficina
 cronica: d15 21:01 [jogador.area] Foi para vila
 cronica: d15 21:01 [jogador.area] Foi para estrada
 cronica: d15 22:01 [jogador.area] Foi para oficina
-cronica: d15 22:01 [jogador.area] Foi para vila
 cronica: d15 22:01 [jogador.area] Foi para estrada
 cronica: d16 00:00 [npc] A caravaneira: away
 cronica: d16 00:00 [npc] O carroceiro: away
@@ -799,7 +783,6 @@ cronica: d16 00:00 [npc] Guarda da caravana: away
 cronica: d16 00:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d16 00:00 [jogador.dormiu] Sono interrompido
 cronica: d16 00:00 [jogador.area] Foi para oficina
-cronica: d16 00:00 [jogador.area] Foi para vila
 cronica: d16 00:00 [jogador.area] Foi para estrada
 cronica: d16 03:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d16 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -846,7 +829,6 @@ cronica: d16 21:01 [jogador.area] Foi para oficina
 cronica: d16 21:01 [jogador.area] Foi para vila
 cronica: d16 21:01 [jogador.area] Foi para estrada
 cronica: d16 22:01 [jogador.area] Foi para oficina
-cronica: d16 22:01 [jogador.area] Foi para vila
 cronica: d16 22:01 [jogador.area] Foi para estrada
 cronica: d17 03:00 [arco] A banda da fábrica: a banda da fábrica tocou numa quarta, no bar, e a guarda ficou à porta batendo o pé [desfecho leve]
 cronica: d17 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -895,7 +877,6 @@ cronica: d17 22:00 [npc] O carroceiro: present
 cronica: d17 22:00 [npc] Guarda da caravana: present
 cronica: d17 22:00 [npc] Guarda da caravana: present
 cronica: d17 22:00 [jogador.area] Foi para oficina
-cronica: d17 22:00 [jogador.area] Foi para vila
 cronica: d17 22:00 [jogador.area] Foi para estrada
 cronica: d17 22:00 [encontro] Encontro: saqueadores_estrada (2)
 cronica: d18 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -944,7 +925,6 @@ cronica: d18 21:01 [jogador.area] Foi para vila
 cronica: d18 21:01 [jogador.area] Foi para estrada
 cronica: d18 22:00 [arco] O nó de cobre: Anselmo e Lina deixaram de dormir
 cronica: d18 22:01 [jogador.area] Foi para oficina
-cronica: d18 22:01 [jogador.area] Foi para vila
 cronica: d18 22:01 [jogador.area] Foi para estrada
 cronica: d18 23:00 [aflicao] Gente adoecendo junto em Covelas
 cronica: d19 06:00 [jogador.dormiu] Dormiu até de manhã
@@ -992,7 +972,6 @@ cronica: d19 21:01 [jogador.area] Foi para oficina
 cronica: d19 21:01 [jogador.area] Foi para vila
 cronica: d19 21:01 [jogador.area] Foi para estrada
 cronica: d19 22:01 [jogador.area] Foi para oficina
-cronica: d19 22:01 [jogador.area] Foi para vila
 cronica: d19 22:01 [jogador.area] Foi para estrada
 cronica: d20 06:00 [npc] A caravaneira: away
 cronica: d20 06:00 [npc] O carroceiro: away
@@ -1045,7 +1024,6 @@ cronica: d20 21:00 [jogador.area] Foi para oficina
 cronica: d20 21:00 [jogador.area] Foi para vila
 cronica: d20 21:00 [jogador.area] Foi para estrada
 cronica: d20 22:00 [jogador.area] Foi para oficina
-cronica: d20 22:00 [jogador.area] Foi para vila
 cronica: d20 22:00 [jogador.area] Foi para estrada
 cronica: d21 03:00 [arco] O homem que procura: um andarilho de Orra dorme no fogo do Posto e pergunta o nome de cada um duas vezes
 cronica: d21 03:00 [npc] Andarilho de Orra: present
@@ -1090,7 +1068,6 @@ cronica: d21 21:01 [jogador.area] Foi para vila
 cronica: d21 21:01 [jogador.area] Foi para estrada
 cronica: d21 22:00 [arco] O comerciante silencioso: a compra de escória continua no Fundo, e ninguém sabe dizer para quê [desfecho neutro]
 cronica: d21 22:01 [jogador.area] Foi para oficina
-cronica: d21 22:01 [jogador.area] Foi para vila
 cronica: d21 22:01 [jogador.area] Foi para estrada
 cronica: d22 01:00 [arco] Nalia e a árvore: o moleiro cortou a árvore; Nalia se recupera aos poucos, de luto [desfecho ambiguo]
 cronica: d22 01:00 [prop] arvore_nalia agora está: cortada
@@ -1133,7 +1110,6 @@ cronica: d22 21:01 [jogador.area] Foi para oficina
 cronica: d22 21:01 [jogador.area] Foi para vila
 cronica: d22 21:01 [jogador.area] Foi para estrada
 cronica: d22 22:01 [jogador.area] Foi para oficina
-cronica: d22 22:01 [jogador.area] Foi para vila
 cronica: d22 22:01 [jogador.area] Foi para estrada
 cronica: d22 23:00 [arco] Os três mapas: um caravaneiro levou o mapa de Quirino que servia, e Quirino jurou que sabia desde o começo [desfecho leve]
 cronica: d23 02:00 [npc] A caravaneira: away
@@ -1176,7 +1152,6 @@ cronica: d23 21:00 [jogador.area] Foi para oficina
 cronica: d23 21:00 [jogador.area] Foi para vila
 cronica: d23 21:00 [jogador.area] Foi para estrada
 cronica: d23 22:00 [jogador.area] Foi para oficina
-cronica: d23 22:00 [jogador.area] Foi para vila
 cronica: d23 22:00 [jogador.area] Foi para estrada
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
@@ -1212,7 +1187,6 @@ cronica: d24 21:00 [jogador.area] Foi para oficina
 cronica: d24 21:00 [jogador.area] Foi para vila
 cronica: d24 21:00 [jogador.area] Foi para estrada
 cronica: d24 22:00 [jogador.area] Foi para oficina
-cronica: d24 22:00 [jogador.area] Foi para vila
 cronica: d24 22:00 [jogador.area] Foi para estrada
 cronica: d25 00:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d25 00:00 [npc] A caravaneira: present
@@ -1255,7 +1229,6 @@ cronica: d25 22:00 [npc] O carroceiro: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d25 22:00 [npc] Guarda da caravana: away
 cronica: d25 22:00 [jogador.area] Foi para oficina
-cronica: d25 22:00 [jogador.area] Foi para vila
 cronica: d25 22:00 [jogador.area] Foi para estrada
 cronica: d26 01:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
 cronica: d26 04:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa pelas noites sem dormir
@@ -1296,12 +1269,10 @@ cronica: d26 21:00 [jogador.area] Foi para oficina
 cronica: d26 21:01 [jogador.area] Foi para vila
 cronica: d26 21:01 [jogador.area] Foi para estrada
 cronica: d26 22:01 [jogador.area] Foi para oficina
-cronica: d26 22:01 [jogador.area] Foi para vila
 cronica: d26 22:01 [jogador.area] Foi para estrada
 cronica: d27 02:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d27 02:00 [jogador.dormiu] Sono interrompido
 cronica: d27 02:00 [jogador.area] Foi para oficina
-cronica: d27 02:00 [jogador.area] Foi para vila
 cronica: d27 02:00 [jogador.area] Foi para estrada
 cronica: d27 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d27 06:00 [jogador.area] Foi para oficina
@@ -1341,7 +1312,6 @@ cronica: d27 21:00 [jogador.area] Foi para oficina
 cronica: d27 21:01 [jogador.area] Foi para vila
 cronica: d27 21:01 [jogador.area] Foi para estrada
 cronica: d27 22:01 [jogador.area] Foi para oficina
-cronica: d27 22:01 [jogador.area] Foi para vila
 cronica: d27 22:01 [jogador.area] Foi para estrada
 cronica: d28 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d28 06:00 [jogador.area] Foi para oficina
@@ -1378,7 +1348,6 @@ cronica: d28 21:01 [jogador.area] Foi para oficina
 cronica: d28 21:01 [jogador.area] Foi para vila
 cronica: d28 21:01 [jogador.area] Foi para estrada
 cronica: d28 22:01 [jogador.area] Foi para oficina
-cronica: d28 22:01 [jogador.area] Foi para vila
 cronica: d28 22:01 [jogador.area] Foi para estrada
 cronica: d29 06:00 [arco] As marcas em grupos de nove: nunca [desfecho neutro]
 cronica: d29 06:00 [arco] O eco lá embaixo: nunca [desfecho neutro]
@@ -1416,12 +1385,10 @@ cronica: d29 21:00 [jogador.area] Foi para oficina
 cronica: d29 21:01 [jogador.area] Foi para vila
 cronica: d29 21:01 [jogador.area] Foi para estrada
 cronica: d29 22:01 [jogador.area] Foi para oficina
-cronica: d29 22:01 [jogador.area] Foi para vila
 cronica: d29 22:01 [jogador.area] Foi para estrada
 cronica: d30 01:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d30 01:00 [jogador.dormiu] Sono interrompido
 cronica: d30 01:00 [jogador.area] Foi para oficina
-cronica: d30 01:00 [jogador.area] Foi para vila
 cronica: d30 01:00 [jogador.area] Foi para estrada
 cronica: d30 04:00 [npc] A caravaneira: away
 cronica: d30 04:00 [npc] O carroceiro: away
@@ -1463,16 +1430,13 @@ cronica: d30 21:00 [jogador.area] Foi para oficina
 cronica: d30 21:01 [jogador.area] Foi para vila
 cronica: d30 21:01 [jogador.area] Foi para estrada
 cronica: d30 22:01 [jogador.area] Foi para oficina
-cronica: d30 22:01 [jogador.area] Foi para vila
 cronica: d30 22:01 [jogador.area] Foi para estrada
 cronica: d30 23:00 [encontro] Encontro: lobos_estrada (2)
 cronica: d30 23:00 [jogador.dormiu] Sono interrompido
 cronica: d30 23:00 [jogador.area] Foi para oficina
-cronica: d30 23:00 [jogador.area] Foi para vila
 cronica: d30 23:00 [jogador.area] Foi para estrada
 cronica: d31 00:00 [capitulo] Fim do Capítulo I
 cronica: d31 00:00 [jogador.dormiu] Sono interrompido
 cronica: d31 00:00 [jogador.area] Foi para oficina
-cronica: d31 00:00 [jogador.area] Foi para vila
 cronica: d31 00:00 [jogador.area] Foi para estrada
 cronica: d31 06:00 [jogador.dormiu] Dormiu até de manhã

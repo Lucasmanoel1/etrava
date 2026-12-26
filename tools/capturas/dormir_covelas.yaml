@@ -1,0 +1,11 @@
+# D-243: quem ganhou a animação de dormir. gradlew :game-client:captures -Proteiro=dormir_covelas -Psaida=docs/capturas/dormir_covelas
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: doran, area: vila_casa_doran, cmds: ["hora 2", "zoom 2"]}
+  - {nome: anselmo, area: vila_casa_anselmo, cmds: ["hora 2", "zoom 2"]}
+  - {nome: lauro, area: vila_casa_lauro, cmds: ["hora 2", "zoom 2"]}
+  - {nome: ciro, area: vila_casa_ciro, cmds: ["hora 2", "zoom 2"]}
+  - {nome: firmino, area: vila_casa_firmino, cmds: ["hora 2", "zoom 2"]}
+  - {nome: gil, area: vila_casa_gil, cmds: ["hora 2", "zoom 2"]}
+  - {nome: celi, area: vila_casa_celi, cmds: ["hora 2", "zoom 2"]}
+  - {nome: bento_pipo, area: vila_casa_bento, cmds: ["hora 2", "zoom 2"]}

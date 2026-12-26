@@ -4,6 +4,7 @@ tipo: personagem
 id: pipo
 manifesto: {id: personagem.pipo, papel: comum, animacoes_extra: [correr]}
 ficha:
+  dorme: true
   idade: 8
   oficio: criança (ajuda no campo do pai)
   traco: o menor de todos + cabelo loiro + bolsos estufados

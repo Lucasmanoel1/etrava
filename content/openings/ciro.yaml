@@ -59,3 +59,10 @@ any:
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você dá sorte, eu acho. Fica por perto hoje.", reply: "Fico, mas longe da mesa.", back: "É para isso que serve a sorte."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Se veio rir, ri de longe, que eu ouço melhor.", reply: "Não vim rir. Vim ver como você está.", back: "Ah. Estou assim. Mas obrigado."}
   - {when: {flag: esteve_fora}, text: "Viajou? Eu viajei uma vez até o Posto. Perdi o caminho de volta e uma moeda.", reply: "A moeda sabia o caminho?", back: "Sabia. Só o dela."}
+  # ---- D-243: dentro da casa; ali só valem estas
+  - {when: {here: vila_casa_ciro}, only: true, text: "Não olha para o chão. Essas marcas são do sol, que aqui bate muito forte.", reply: "Em forma de banco?", back: "Sol caprichoso, esse."}
+  - {when: {here: vila_casa_ciro}, only: true, text: "Eu te dava uma cadeira, mas ela está emprestada. Por tempo que ninguém sabe.", reply: "Fico de pé.", back: "É o que eu tenho feito. Faz bem para as pernas."}
+  - {when: {here: vila_casa_ciro}, only: true, text: "Hoje eu vou para casa e fico em casa. Já estou nela, então metade está feita.", reply: "E a outra metade?", back: "Essa começa quando escurece."}
+  - {when: {here: vila_casa_ciro}, only: true, text: "A mesa é essa aí. Balança, mas ninguém quis comprar.", reply: "Ainda bem que ninguém quis.", back: "Ofereci duas vezes."}
+  - {when: {here: vila_casa_ciro}, only: true, text: "Mês que vem eu compro tudo de volta. Já fiz a lista, só falta o resto.", reply: "O resto é o dinheiro?", back: "Detalhe. Grande, mas detalhe."}
+  - {when: {here: vila_casa_ciro}, only: true, text: "Se for contar como é aqui dentro, diz que é limpo. Nem tem onde juntar pó.", reply: "Digo que é arejado.", back: "Arejado! Gostei. Vou usar."}

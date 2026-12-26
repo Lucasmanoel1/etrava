@@ -1,0 +1,10 @@
+# D-243: a lareira da casa vazia: a mesma da vila (interiores/moveis.py), sem fogo, sem lenha, esfregada.
+tipo: moveis_covelas
+id: vl_lareira_fria
+quadro: [210, 260]
+ancora: [105, 190]
+manifesto:
+  - {id: prop.vl_lareira_fria, folhas: [vl_lareira_fria]}
+elementos:
+  - {nome: vl_lareira_fria, forma: lareira, apagada: true}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

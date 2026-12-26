@@ -27,6 +27,16 @@
     - {spot: taverna_porta, to: taverna, spawn: porta}
     - {spot: moinho_porta, to: moinho, spawn: porta}
     - {spot: curandeira_porta, to: curandeira, spawn: porta}
+    # D-243: as nove casas; quem abre e quando está em casas.yaml
+    - {spot: casa_doran, to: vila_casa_doran, spawn: porta}
+    - {spot: casa_anselmo, to: vila_casa_anselmo, spawn: porta}
+    - {spot: casa_lauro, to: vila_casa_lauro, spawn: porta}
+    - {spot: casa_ciro, to: vila_casa_ciro, spawn: porta}
+    - {spot: casa_firmino, to: vila_casa_firmino, spawn: porta}
+    - {spot: casa_gil, to: vila_casa_gil, spawn: porta}
+    - {spot: casa_celi, to: vila_casa_celi, spawn: porta}
+    - {spot: casa_bento, to: vila_casa_bento, spawn: porta}
+    - {spot: casa_vazia, to: vila_casa_vazia, spawn: porta}
     # o campo de Bento cede durante o trabalho (A3); depois de tapado, não se desce mais
     - {spot: buraco, to: estrutura, spawn: jogador, when: {prop: {key: buraco_campo, state: aberto}}}
   wakeAt: vila/praca_banco
@@ -79,6 +89,114 @@
   ambience: amb.interior
   exits:
     - {spot: porta, to: vila, spawn: curandeira}
+
+- id: vila_casa_doran
+  name: A casa de Doran
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_doran.tmj
+  mapPos: [0.20, 0.40]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_doran}
+
+- id: vila_casa_anselmo
+  name: A casa de Anselmo
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_anselmo.tmj
+  mapPos: [0.23, 0.37]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_anselmo}
+
+- id: vila_casa_lauro
+  name: A casa de Lauro
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_lauro.tmj
+  mapPos: [0.26, 0.37]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_lauro}
+
+- id: vila_casa_ciro
+  name: A casa de Ciro
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_ciro.tmj
+  mapPos: [0.29, 0.37]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_ciro}
+
+- id: vila_casa_firmino
+  name: A casa de Firmino
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_firmino.tmj
+  mapPos: [0.20, 0.35]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_firmino}
+
+- id: vila_casa_gil
+  name: A casa de Gil
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_gil.tmj
+  mapPos: [0.31, 0.41]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_gil}
+
+- id: vila_casa_celi
+  name: A casa de Celi
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_celi.tmj
+  mapPos: [0.19, 0.47]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_celi}
+
+- id: vila_casa_bento
+  name: A casa de Bento
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_bento.tmj
+  mapPos: [0.30, 0.47]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_bento}
+
+- id: vila_casa_vazia
+  name: A casa vazia
+  place: Covelas
+  location: pedra_mansa
+  map: vila_casa_vazia.tmj
+  mapPos: [0.13, 0.50]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: vila, spawn: casa_vazia}
 
 - id: estrada
   name: A estrada e o Posto da Encruzilhada

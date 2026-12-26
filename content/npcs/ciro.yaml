@@ -10,11 +10,11 @@ relations: [{npc: lauro, kind: rivalidade}]
 schedule:
   - {from: "18:00", to: "00:00", do: festejar, at: vila/taverna_fora, when: {flag: festa}}
   # depois da briga (H3), passa uns dias longe da mesa
-  - {from: "18:00", to: "00:30", do: emburrar, at: vila/casa_ciro, when: {arc: {id: h3_apostas, stage: briga}}}
-  - {from: "00:30", to: "07:00", do: dormir, at: vila/casa_ciro, hidden: true}
+  - {from: "18:00", to: "00:30", do: emburrar, at: vila/casa_ciro_fora, when: {arc: {id: h3_apostas, stage: briga}}}
+  - {from: "00:30", to: "07:00", do: dormir, at: vila_casa_ciro/cama}
   - {from: "07:00", to: "12:00", do: trabalhar, at: vila/campo_gil}
-  - {from: "12:00", to: "13:00", do: comer, at: vila/casa_ciro}
-  - {from: "13:00", to: "18:00", do: consertar, at: vila/casa_ciro}
+  - {from: "12:00", to: "13:00", do: comer, at: vila_casa_ciro/mesa}
+  - {from: "13:00", to: "18:00", do: consertar, at: vila/casa_ciro_fora}
   - {from: "18:00", to: "00:30", do: jogar, at: taverna/mesa_jogo_b}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Me emprestou? Não. Então não me enche o saco."

@@ -46,3 +46,220 @@
   reach: 1.8
   see:
     - {text: "Trabalho de casa: caixinhas de fósforo por colar, e o pote de cola quase seco. No escuro, a ponta dos dedos dela deve brilhar."}
+
+# ---- Covelas (D-243)
+- id: vl_doran_canecas
+  area: vila_casa_doran
+  at: [5.0, 4.6]
+  name: Duas canecas
+  reach: 1.8
+  see:
+    - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, text: "Duas canecas de pau. A limpa continua emborcada no mesmo lugar, e hoje alguém passou pano nela outra vez."}
+    - {text: "Duas canecas de pau. Uma tem o fundo preto de tanto uso; a outra está limpa e seca."}
+  deep: {min: 20, text: "Na asa da limpa há um risco fundo, feito de propósito. É para não beber nela por engano."}
+- id: vl_doran_lareira
+  area: vila_casa_doran
+  at: [2.1, 2.9]
+  name: Ao pé do fogo
+  reach: 1.8
+  see:
+    - {text: "Gamela de madeira, tigela de madeira, colher de madeira chamuscada na ponta. De ferro, só o atiçador, e nem polido está."}
+- id: vl_doran_brinquedos
+  area: vila_casa_doran
+  at: [8.2, 8.3]
+  name: O baú do canto
+  reach: 1.8
+  see:
+    - {text: "O baú é a única coisa da casa com ferro à vista. A tampa está lustrada onde a mão levanta."}
+  deep: {min: 24, text: "Pela tampa mal assentada se veem, em fila, um pião, um peixe e uma carrocinha de ferro. Nenhum tem marca de criança, e todos estão azeitados."}
+
+- id: vl_anselmo_potes
+  area: vila_casa_anselmo
+  at: [5.8, 2.6]
+  name: Potes etiquetados
+  reach: 1.8
+  see:
+    - {text: "Botão, casca de ovo, barbante, um dente. No pote dos botões a etiqueta traz um nome de mulher; no do barbante, um nome de homem."}
+  deep: {min: 22, text: "São nomes que você já viu riscados em tábua e pedra no cemitério. A fila segue a ordem das covas, e o último pote ainda não tem etiqueta."}
+- id: vl_anselmo_cadeira
+  area: vila_casa_anselmo
+  at: [3.0, 3.6]
+  name: Cadeira de balanço
+  reach: 1.6
+  see:
+    - {text: "O balanço cavou dois sulcos no assoalho. Na almofada há farelo de pão, um botão e a marca funda de um só corpo."}
+- id: vl_anselmo_mesa
+  area: vila_casa_anselmo
+  at: [4.8, 3.4]
+  name: A mesa
+  reach: 1.8
+  see:
+    - {text: "Um chapéu virado de boca para cima, com um besouro dentro e um miolo de pão ao lado dele. Alguém paga o aluguel em dia."}
+
+- id: vl_firmino_mesa
+  area: vila_casa_firmino
+  at: [4.5, 3.4]
+  name: A mesa posta
+  reach: 1.8
+  see:
+    - {text: "Toalha passada, flores num jarro, pão coberto com pano e uma panela que ainda cheira a alho. Um prato só, um copo só."}
+  deep: {min: 18, text: "A cadeira da frente está encostada à parede há tanto tempo que o sol desbotou o resto do assoalho e poupou o lugar dos pés."}
+- id: vl_firmino_lapide
+  area: vila_casa_firmino
+  at: [6.8, 2.5]
+  name: Atrás das pás
+  reach: 1.8
+  see:
+    - {text: "Pás lavadas, penduradas pela ordem de tamanho. Atrás delas há uma coisa chata e pesada, coberta por um lençol passado a ferro."}
+  deep: {min: 22, text: "Por baixo do lençol aparece a beira de uma pedra com o nome dele, bem cortado. Depois do traço, o lugar da data está liso."}
+
+- id: vl_celi_cama
+  area: vila_casa_celi
+  at: [4.0, 7.4]
+  name: A parede atrás da cama
+  reach: 1.8
+  see:
+    - {text: "A cama está feita só de um lado; o outro nem tem travesseiro. Atrás da cabeceira aparece a ponta de uns riscos de carvão."}
+  deep: {min: 22, text: "É a conta das maçãs, mês por mês: colhidas, vendidas, comidas, podres. Nenhuma soma fecha há meses, e ela riscou e refez cada uma."}
+- id: vl_celi_roca
+  area: vila_casa_celi
+  at: [3.1, 3.8]
+  name: A roca
+  reach: 1.8
+  see:
+    - {text: "Um fuso cheio, outro pela metade, e um banquinho puxado para a luz. A lã é grossa, de camisa de homem."}
+  deep: {min: 26, text: "A lã mais antiga, no fundo do cesto, está amarelada. Foi fiada até certo ponto e nunca virou nada."}
+- id: vl_celi_mesa
+  area: vila_casa_celi
+  at: [5.0, 3.7]
+  name: A mesa da cozinha
+  reach: 1.8
+  see:
+    - {text: "Maçãs em fileiras de dez e um pedaço de tábua cheio de tracinhos. Num canto da mesa, um prato emborcado com poeira em cima."}
+
+- id: vl_vazia_berco
+  area: vila_casa_vazia
+  at: [6.4, 4.6]
+  name: O berço
+  reach: 1.8
+  see:
+    - {text: "Um berço vazio, sem um grão de pó. O pano dentro está dobrado em três."}
+  deep: {min: 20, text: "Na beirada, a madeira brilha num lugar do tamanho de uma mão."}
+- id: vl_vazia_lareira
+  area: vila_casa_vazia
+  at: [4.2, 2.9]
+  name: A lareira
+  reach: 1.8
+  see:
+    - {text: "Nem cinza, nem lenha, nem cheiro de fumaça. A pedra foi esfregada."}
+- id: vl_vazia_janela
+  area: vila_casa_vazia
+  at: [6.5, 1.9]
+  name: A janela
+  reach: 1.8
+  see:
+    - {text: "Um pano branco no parapeito, limpo e esticado. Do lado de fora a folha seca se acumula; do lado de dentro, nenhuma."}
+- id: vl_lauro_dados
+  area: vila_casa_lauro
+  at: [6.3, 3.4]
+  name: Dados na mesa
+  reach: 1.8
+  see:
+    - {text: "Um par de dados alinhado com a beira da mesa. Um deles rola quando você esbarra, e para no seis. Você esbarra de novo: seis."}
+  deep: {min: 22, text: "Numa das faces há um furinho tampado com cera, da cor do osso. Quem tampou levou tempo e tinha mão firme."}
+
+- id: vl_lauro_chapeu
+  area: vila_casa_lauro
+  at: [7.8, 2.7]
+  name: Chapéu no armário
+  reach: 1.8
+  see:
+    - {text: "Um chapéu bom, escovado, dois números maior que a cabeça de Lauro. Do lado, um cachimbo sem cheiro de fumo e um par de luvas de outra mão."}
+  deep: {min: 22, text: "Por dentro da aba há um nome bordado. Alguém desfez o bordado ponto por ponto, mas os furos ainda desenham as letras, umas em cima das outras."}
+
+- id: vl_lauro_sela
+  area: vila_casa_lauro
+  at: [5.0, 6.2]
+  name: Sela ao pé da cama
+  reach: 1.8
+  see:
+    - {text: "Uma sela engraxada, com estribos brilhando, sobre um cavalete. Lauro não tem cavalo. O couro é o que há de mais bem cuidado na casa."}
+
+- id: vl_ciro_marcas
+  area: vila_casa_ciro
+  at: [4.9, 4.2]
+  name: Marcas no chão
+  reach: 1.8
+  see:
+    - {text: "Retângulos claros na pedra, onde o sol e o pé não chegavam. Um comprido, um quadrado, quatro redondinhos de pés de cadeira."}
+  deep: {min: 22, text: "Uns retângulos já escureceram quase até a cor do resto. Outro está branquinho: saiu há poucos dias."}
+
+- id: vl_ciro_bota
+  area: vila_casa_ciro
+  at: [4.0, 6.2]
+  name: Bota embaixo da cama
+  prop: vest_botas
+  reach: 1.8
+  see:
+    - {text: "Um par de botas de homem, grande, enrolado num pano. Engraxado há pouco, numa casa onde não há mais nada engraxado."}
+  deep: {min: 22, text: "A sola de uma está gasta por dentro, de quem pisava torto. O pano é a melhor camisa que sobrou."}
+
+- id: vl_ciro_goteira
+  area: vila_casa_ciro
+  at: [2.5, 3.9]
+  name: A goteira
+  reach: 1.8
+  see:
+    - {text: "Uma caneca embaixo da goteira, quase cheia. No chão em volta, um anel de água de todas as vezes em que ninguém estava para esvaziar."}
+
+- id: vl_gil_soleira
+  area: vila_casa_gil
+  at: [5.3, 1.8]
+  name: A soleira
+  reach: 1.8
+  see:
+    - {text: "Sal grosso em risca, uma ferradura, a vassoura de cabeça para cima atrás da porta. A risca foi refeita por cima tantas vezes que virou um cordão duro."}
+  deep: {min: 22, text: "A ferradura tem três buracos de prego além do que a segura. Já caiu, e voltou, pelo menos três vezes."}
+
+- id: vl_gil_papel
+  area: vila_casa_gil
+  at: [5.6, 8.2]
+  name: Meio papel
+  reach: 1.8
+  see:
+    - {text: "Embaixo do colchão, meio papel amarelo, rasgado de alto a baixo. Sobrou \"a faixa\", \"de quem\" e a metade de uma data. O resto da frase foi com a outra metade."}
+  deep: {min: 22, text: "A beira rasgada está lisa e encardida de tanto dedo. Alguém passa o polegar ali, como quem procura onde encaixa."}
+
+- id: vl_gil_mesa
+  area: vila_casa_gil
+  at: [4.6, 4.8]
+  name: O lugar do pai
+  reach: 1.8
+  see:
+    - {text: "Na mesa há um prato emborcado no lugar de frente para a porta. Em volta dele tem farelo e pingo; debaixo dele, a madeira está limpa."}
+
+- id: vl_bento_enxada
+  area: vila_casa_bento
+  at: [4.4, 2.6]
+  name: As enxadas
+  reach: 1.8
+  see:
+    - {text: "Enxadas em fila, por tamanho. A menor é uma de homem com o cabo serrado, e ainda sobra um palmo para quem vai usar."}
+  deep: {min: 22, text: "O cabo serrado foi lixado e relixado na altura de mãos pequenas, até não soltar mais farpa."}
+
+- id: vl_bento_camisa
+  area: vila_casa_bento
+  at: [8.0, 8.2]
+  name: A cama pequena
+  reach: 1.8
+  see:
+    - {text: "A cama já ficou curta: o travesseiro está encostado na parede e a coberta não alcança o pé. Uma camisa de homem, cortada nas mangas, serve de camisola."}
+
+- id: vl_bento_guardado
+  area: vila_casa_bento
+  at: [9.8, 7.2]
+  name: Embaixo da cama
+  reach: 1.8
+  see:
+    - {text: "Côdeas de pão, um couro de toucinho e um osso raspado, arrumados num pano. Ao lado, um pires com água."}
+  deep: {min: 22, text: "No pano há pelos curtos, cor de palha. A ponta de uma corda está mastigada até desfiar."}

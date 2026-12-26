@@ -4,14 +4,15 @@ tipo: personagem
 id: gil
 manifesto: {id: personagem.gil, papel: comum}
 ficha:
+  dorme: true
   idade: 40
   oficio: lavrador
   traco: cabeça descoberta, camisa cor de ferrugem e foice curta na mão
   postura: magro, ombros caídos, olha para o chão
   trabalho: trabalhar_chao
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 1.00, fps: 8.5, balanco: 0.7, curvatura: 0.5}
 corpo: {altura: 1.71, corpo: magro, cabeca: 1.2}

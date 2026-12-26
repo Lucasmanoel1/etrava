@@ -10,14 +10,14 @@ relations: [{npc: bento, kind: familia}, {npc: nalia, kind: amizade}]
 schedule:
   - {from: "18:00", to: "21:00", do: festejar, at: vila/praca, when: {flag: festa}}
   # depois que o segredo acaba, o cachorro fica com Celi e o menino passa lá
-  - {from: "17:30", to: "19:00", do: brincar, at: vila/casa_celi, when: {arc: {id: h1_frutas, stage: [celi_descobre, contado, segredo_guardado]}}}
-  - {from: "20:00", to: "06:30", do: dormir, at: vila/casa_bento, hidden: true}
+  - {from: "17:30", to: "19:00", do: brincar, at: vila/casa_celi_fora, when: {arc: {id: h1_frutas, stage: [celi_descobre, contado, segredo_guardado]}}}
+  - {from: "20:00", to: "06:30", do: dormir, at: vila_casa_bento/cama_pipo}
   - {from: "06:30", to: "09:00", do: buscar_agua, at: vila/poco}
   - {from: "09:00", to: "12:00", do: ajudar, at: vila/campo_bento}
-  - {from: "12:00", to: "13:00", do: comer, at: vila/casa_bento, hidden: true}
+  - {from: "12:00", to: "13:00", do: comer, at: vila_casa_bento/mesa}
   - {from: "13:00", to: "17:30", do: brincar, at: vila/praca}
   - {from: "17:30", to: "19:00", do: esconder, at: vila/pomar_fundo}
-  - {from: "19:00", to: "20:00", do: em_casa, at: vila/casa_bento}
+  - {from: "19:00", to: "20:00", do: em_casa, at: vila_casa_bento/esconderijo}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Não falo com você. Tô de mal até sexta."
   - "Meu pai disse que você não presta. Meu pai fala isso de todo mundo, mas de você ele gritou."

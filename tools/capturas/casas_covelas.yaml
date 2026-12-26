@@ -1,0 +1,15 @@
+# D-243: as nove casas de Covelas por dentro. gradlew :game-client:captures -Proteiro=casas_covelas -Psaida=docs/capturas/casas_covelas
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: doran, area: vila_casa_doran, cmds: ["hora 12", "zoom 2"]}
+  - {nome: anselmo, area: vila_casa_anselmo, cmds: ["hora 9", "zoom 2"]}
+  - {nome: lauro, area: vila_casa_lauro, cmds: ["hora 12", "zoom 2"]}
+  - {nome: ciro, area: vila_casa_ciro, cmds: ["hora 12", "zoom 2"]}
+  - {nome: firmino, area: vila_casa_firmino, cmds: ["hora 12", "zoom 2"]}
+  - {nome: gil, area: vila_casa_gil, cmds: ["hora 12", "zoom 2"]}
+  - {nome: celi, area: vila_casa_celi, cmds: ["hora 12", "zoom 2"]}
+  - {nome: bento, area: vila_casa_bento, cmds: ["hora 12", "zoom 2"]}
+  - {nome: vazia, area: vila_casa_vazia, cmds: ["hora 13", "zoom 2"]}
+  - {nome: bento_noite, area: vila_casa_bento, cmds: ["hora 23", "zoom 2"]}
+  - {nome: anselmo_porta, area: vila, cmds: ["hora 9", "area vila casa_anselmo", "zoom 2"]}
+  - {nome: ciro_conversa, area: vila_casa_ciro, cmds: ["hora 12", "zoom 1", "@50 conversa ciro"]}

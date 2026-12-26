@@ -1,0 +1,19 @@
+# D-243: a cidade lá embaixo, além do muro de uma rua alta. Só desenho (render/Telhados.java): não há mapa, colisão nem gente.
+# Por área:
+#   casas    props cuja arte se reaproveita; cada um desce a própria altura, e a cumeeira fica no nível da rua
+#   desce    metros a mais abaixo da rua (negativo = o telhado sobe um pouco; a rua e o muro são desenhados por cima)
+#   perto, longe   claridade da primeira fileira e da última
+#   chao     tiles de rua que ainda aparecem além da borda do mapa (o beco que desce)
+#   blocos   retângulos [x0, y0, x1, y1] em metros, fora do mapa, preenchidos por fileiras de casas
+#   beco     espaço entre uma casa e a seguinte: [mínimo, máximo]; ruas: espaço entre fileiras
+fornal_lanternas:
+  casas: [ln_fundos_a, ln_fundos_b, ln_casa_porao, ln_fundos_a, fn_cortico, ln_casa_varal, fn_casa_turno]
+  desce: -3
+  perto: 0.74
+  longe: 0.14
+  chao: 0
+  blocos:
+    - [-22, 49, 124, 100]
+    - [84.5, 4, 124, 49]
+  beco: [0.2, 1.6]
+  ruas: 2.2

@@ -4,14 +4,15 @@ tipo: personagem
 id: lauro
 manifesto: {id: personagem.lauro, papel: comum}
 ficha:
+  dorme: true
   idade: 44
   oficio: carregador no celeiro; joga à noite
   traco: o mais gordo do vilarejo + gorrinho vermelho
   postura: barriga à frente, balança de lado ao andar
   trabalho: trabalhar_chao   # carregar fardos
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 0.90, fps: 8, balanco: 1.6}
 corpo: {altura: 1.68, corpo: largo, barriga: 1.6, cabeca: 1.22}

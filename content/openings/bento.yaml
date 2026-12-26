@@ -61,3 +61,9 @@ any:
   - {when: {arc: {id: h2_divisa, stage: piorou}}, text: "Não me pergunta do Gil. E não me diz que ele perguntou de mim.", reply: "Não perguntei nada.", back: "Ele perguntou?"}
   - {when: {arc: {id: h2_divisa, stage: [acordo, firmino_resolve]}}, text: "Passei pela faixa hoje e ninguém brigou comigo. Fiquei sem assunto o resto da tarde.", reply: "Pode reclamar comigo, se faltar.", back: "Não é a mesma coisa."}
   - {when: {flag: esteve_fora}, text: "Sumiu uns dias. O campo nem notou; eu notei um pouco.", reply: "Eu também notei o campo."}
+  # ---- D-243: dentro da casa; ali só valem estas
+  - {when: {here: vila_casa_bento}, only: true, text: "Casa de lavrador. Se achar coisa fora do lugar, o lugar é que está errado.", reply: "A panela no chão também?", back: "Está esfriando. Faz uma semana."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Senta, se achar banco sem roupa em cima. Eu desisti de procurar.", reply: "Fico em pé, então.", back: "Todo mundo fica."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Fiz o almoço. Não pergunta o que era, que até eu larguei de perguntar.", reply: "O cheiro é de quê?", back: "De pressa."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Remendei a camisa do menino. Uma manga ficou mais curta, ele que dobre o outro braço.", reply: "E ele aceitou?", back: "Aceitou, que é a única limpa."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Panela grande demais, caneca pequena demais. Nunca acerto o tamanho das coisas desta casa.", reply: "E o sal da comida?", back: "Menos ainda."}

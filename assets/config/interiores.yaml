@@ -38,3 +38,13 @@ fornal_casa_varal:      {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_casa_vidraceiro: {paredes: caldris, piso: {tabuas: piso_tabua_clara}}
 fornal_casa_turnos:     {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_casa_porao:      {paredes: caldris, piso: {lajota: piso_pedra}}
+# D-243: as casas de Covelas
+vila_casa_doran:     {paredes: oficina, piso: {tabuas: piso_tabua}}
+vila_casa_anselmo:   {paredes: curandeira, piso: {tabuas: piso_tabua}}
+vila_casa_lauro:     {paredes: taverna, piso: {tabuas: piso_tabua}}
+vila_casa_ciro:      {paredes: moinho, piso: {lajota: piso_pedra}}
+vila_casa_firmino:   {paredes: moinho, piso: {lajota: piso_pedra}}
+vila_casa_gil:       {paredes: oficina, piso: {tabuas: piso_tabua}}
+vila_casa_celi:      {paredes: curandeira, piso: {tabuas: piso_tabua_clara}}
+vila_casa_bento:     {paredes: oficina, piso: {tabuas: piso_tabua}}
+vila_casa_vazia:     {paredes: curandeira, piso: {tabuas: piso_tabua_clara}}

@@ -1637,11 +1637,11 @@
   file: "arte/personagens/aldea.png"
   meta: "arte/personagens/aldea.json"
   frame:
-  - 64
-  - 64
+  - 77
+  - 73
   anchor:
-  - 32.0
-  - 59.0
+  - 38.0
+  - 57.0
   directions: 8
   animations:
     parado:
@@ -1669,11 +1669,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aldea.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.andarilho"
   type: "spritesheet"
   file: "arte/personagens/andarilho.png"
@@ -1717,11 +1721,11 @@
   file: "arte/personagens/anselmo.png"
   meta: "arte/personagens/anselmo.json"
   frame:
-  - 64
-  - 70
+  - 98
+  - 72
   anchor:
-  - 32.0
-  - 63.0
+  - 49.0
+  - 57.0
   directions: 8
   animations:
     parado:
@@ -1745,11 +1749,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/anselmo.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz"
   type: "spritesheet"
   file: "arte/personagens/aprendiz.png"
@@ -2757,11 +2765,11 @@
   file: "arte/personagens/bento.png"
   meta: "arte/personagens/bento.json"
   frame:
-  - 64
-  - 70
+  - 114
+  - 74
   anchor:
-  - 32.0
-  - 62.0
+  - 57.0
+  - 56.0
   directions: 8
   animations:
     parado:
@@ -2789,11 +2797,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/bento.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.cao"
   type: "spritesheet"
   file: "arte/personagens/cao.png"
@@ -2961,11 +2973,11 @@
   file: "arte/personagens/ciro.png"
   meta: "arte/personagens/ciro.json"
   frame:
-  - 50
-  - 64
+  - 70
+  - 71
   anchor:
-  - 25.0
-  - 61.0
+  - 35.0
+  - 59.0
   directions: 8
   animations:
     parado:
@@ -2993,11 +3005,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/ciro.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.comerciante"
   type: "spritesheet"
   file: "arte/personagens/comerciante.png"
@@ -3358,10 +3374,10 @@
   file: "arte/personagens/ferreiro.png"
   meta: "arte/personagens/ferreiro.json"
   frame:
-  - 64
-  - 76
+  - 86
+  - 86
   anchor:
-  - 32.0
+  - 43.0
   - 72.0
   directions: 8
   animations:
@@ -3390,11 +3406,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/ferreiro.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fig_brasa_1"
   type: "spritesheet"
   file: "arte/personagens/fig_brasa_1.png"
@@ -3610,11 +3630,11 @@
   file: "arte/personagens/fig_fornal_1.png"
   meta: "arte/personagens/fig_fornal_1.json"
   frame:
-  - 52
-  - 66
+  - 74
+  - 73
   anchor:
-  - 26.0
-  - 63.0
+  - 37.0
+  - 61.0
   directions: 8
   animations:
     parado:
@@ -3642,6 +3662,10 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3652,11 +3676,11 @@
   file: "arte/personagens/fig_fornal_2.png"
   meta: "arte/personagens/fig_fornal_2.json"
   frame:
-  - 48
-  - 63
+  - 78
+  - 70
   anchor:
-  - 24.0
-  - 57.0
+  - 39.0
+  - 55.0
   directions: 8
   animations:
     parado:
@@ -3684,6 +3708,10 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3694,11 +3722,11 @@
   file: "arte/personagens/fig_fornal_3.png"
   meta: "arte/personagens/fig_fornal_3.json"
   frame:
-  - 60
-  - 65
+  - 72
+  - 71
   anchor:
-  - 30.0
-  - 62.0
+  - 36.0
+  - 60.0
   directions: 8
   animations:
     parado:
@@ -3726,6 +3754,10 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3736,11 +3768,11 @@
   file: "arte/personagens/fig_fornal_4.png"
   meta: "arte/personagens/fig_fornal_4.json"
   frame:
-  - 54
-  - 64
+  - 76
+  - 70
   anchor:
-  - 27.0
-  - 58.0
+  - 38.0
+  - 55.0
   directions: 8
   animations:
     parado:
@@ -3768,6 +3800,10 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3778,11 +3814,11 @@
   file: "arte/personagens/fig_fornal_5.png"
   meta: "arte/personagens/fig_fornal_5.json"
   frame:
-  - 64
-  - 72
+  - 96
+  - 78
   anchor:
-  - 32.0
-  - 67.0
+  - 48.0
+  - 61.0
   directions: 8
   animations:
     parado:
@@ -3806,6 +3842,10 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3816,11 +3856,11 @@
   file: "arte/personagens/fig_fornal_6.png"
   meta: "arte/personagens/fig_fornal_6.json"
   frame:
-  - 50
-  - 58
+  - 66
+  - 65
   anchor:
-  - 25.0
-  - 56.0
+  - 33.0
+  - 54.0
   directions: 8
   animations:
     parado:
@@ -3848,6 +3888,10 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3858,11 +3902,11 @@
   file: "arte/personagens/fig_fornal_7.png"
   meta: "arte/personagens/fig_fornal_7.json"
   frame:
-  - 42
-  - 62
+  - 78
+  - 69
   anchor:
-  - 21.0
-  - 56.0
+  - 39.0
+  - 54.0
   directions: 8
   animations:
     parado:
@@ -3886,6 +3930,10 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
   set: "comum"
@@ -3934,11 +3982,11 @@
   file: "arte/personagens/firmino.png"
   meta: "arte/personagens/firmino.json"
   frame:
-  - 64
-  - 72
+  - 128
+  - 81
   anchor:
-  - 32.0
   - 64.0
+  - 57.0
   directions: 8
   animations:
     parado:
@@ -3966,11 +4014,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/firmino.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.fn_adal"
   type: "spritesheet"
   file: "arte/personagens/fn_adal.png"
@@ -4432,11 +4484,11 @@
   file: "arte/personagens/gil.png"
   meta: "arte/personagens/gil.json"
   frame:
-  - 64
-  - 64
+  - 79
+  - 70
   anchor:
-  - 32.0
-  - 61.0
+  - 39.0
+  - 59.0
   directions: 8
   animations:
     parado:
@@ -4464,11 +4516,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/gil.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.guarda_caravana_a"
   type: "spritesheet"
   file: "arte/personagens/guarda_caravana_a.png"
@@ -4648,11 +4704,11 @@
   file: "arte/personagens/lauro.png"
   meta: "arte/personagens/lauro.json"
   frame:
-  - 58
-  - 63
+  - 70
+  - 69
   anchor:
-  - 29.0
-  - 61.0
+  - 35.0
+  - 58.0
   directions: 8
   animations:
     parado:
@@ -4680,11 +4736,15 @@
       start: 31
       frames: 6
       fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/lauro.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.lina"
   type: "spritesheet"
   file: "arte/personagens/lina.png"
@@ -5034,10 +5094,10 @@
   file: "arte/personagens/pipo.png"
   meta: "arte/personagens/pipo.json"
   frame:
-  - 42
-  - 49
+  - 56
+  - 55
   anchor:
-  - 21.0
+  - 28.0
   - 48.0
   directions: 8
   animations:
@@ -5071,11 +5131,15 @@
       start: 39
       frames: 6
       fps: 5.0
+    dormir:
+      start: 45
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/pipo.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.quirino"
   type: "spritesheet"
   file: "arte/personagens/quirino.png"
@@ -9111,6 +9175,83 @@
   scale: 2
   set: "comum"
   source: "Blender (tools/blender/objetos/vestigios.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_armario"
+  type: "sprite"
+  file: "arte/moveis/vl_armario.png"
+  anchor:
+  - 33.0
+  - 56.0
+  meta: "arte/moveis/vl_armario.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_armario.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_berco"
+  type: "sprite"
+  file: "arte/moveis/vl_berco.png"
+  anchor:
+  - 28.0
+  - 36.0
+  meta: "arte/moveis/vl_berco.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_berco.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_cadeira_balanco"
+  type: "sprite"
+  file: "arte/moveis/vl_cadeira_balanco.png"
+  anchor:
+  - 28.0
+  - 46.0
+  meta: "arte/moveis/vl_cadeira_balanco.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_cadeira_balanco.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_ferramentas"
+  type: "sprite"
+  file: "arte/moveis/vl_ferramentas.png"
+  anchor:
+  - 29.0
+  - 63.0
+  meta: "arte/moveis/vl_ferramentas.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_ferramentas.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_lareira_fria"
+  type: "sprite"
+  file: "arte/moveis/vl_lareira_fria.png"
+  anchor:
+  - 43.0
+  - 97.0
+  meta: "arte/moveis/vl_lareira_fria.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_lareira_fria.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_potes"
+  type: "sprite"
+  file: "arte/moveis/vl_potes.png"
+  anchor:
+  - 29.0
+  - 61.0
+  meta: "arte/moveis/vl_potes.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_potes.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.vl_roca"
+  type: "sprite"
+  file: "arte/moveis/vl_roca.png"
+  anchor:
+  - 23.0
+  - 43.0
+  meta: "arte/moveis/vl_roca.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/interiores/covelas/vl_roca.yaml) + pixelizador"
   license: "proprio"
 - id: "tile.agua"
   type: "tile"

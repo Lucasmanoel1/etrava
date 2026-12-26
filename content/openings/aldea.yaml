@@ -75,3 +75,13 @@ any:
   - {when: {flag: esteve_fora}, text: "Voltou. Trouxe alguma coisa da estrada ou só poeira?", reply: "Só poeira. Mas é da boa.", back: "Sacode do lado de lá."}
   - {when: {flag: aprendiz_de_avel}, text: "Diz para o Avel que a dobradiça do portão voltou a gemer. Ele sabe qual.", reply: "Digo. Ele vai fingir que não sabe.", back: "Vai. E vai consertar."}
   - {when: {flag: operario_de_fornal}, text: "Em Fornal tem maçã? Não precisa responder, já vi pela sua cara.", reply: "Tem. Já chega cansada."}
+  # ---- D-243: em casa e na casa vazia
+  - {when: {here: vila_casa_celi}, only: true, text: "São quarenta e uma maçãs em cima da mesa. Se sair com quarenta, eu sei quem foi.", reply: "Saio de mãos vistas.", back: "Vira elas."}
+  - {when: {here: vila_casa_celi}, only: true, text: "Tem uma cadeira boa e uma que joga. A boa é minha.", reply: "Fico na que joga."}
+  - {when: {here: vila_casa_celi}, only: true, text: "Como em pé, que sentar dá preguiça. Um prato só se lava andando.", reply: "E não cansa?", back: "Cansa as pernas. Sobra cabeça para a conta."}
+  - {when: {here: vila_casa_celi}, only: true, text: "Não repara na parede. Parede de casa de fruta é assim mesmo, riscada.", reply: "Nem olhei.", back: "Olhou. Agora desolha."}
+  - {when: {here: vila_casa_celi}, only: true, text: "A casa cheira a doce no fogo faz três dias. Já não sinto, sente por mim.", reply: "Cheira a doce e a queimado.", back: "O queimado é do primeiro dia. Teimoso."}
+  - {when: {here: vila_casa_celi}, only: true, text: "Se veio comer, tem casca. A polpa eu vendo.", reply: "Casca, então.", back: "Com vontade, que tem quem pague por ela."}
+  - {when: {here: vila_casa_vazia}, only: true, text: "Pisa leve. Passei a vassoura agora.", reply: "Ando pela beirada."}
+  - {when: {here: vila_casa_vazia}, only: true, text: "Não mexe em nada. Está tudo onde fica.", reply: "Só estou olhando.", back: "Olha com as mãos atrás das costas."}
+  - {when: {here: vila_casa_vazia}, only: true, text: "Aqui não tem maçã, nem banco, nem prosa. Tem chão.", reply: "O chão está bonito.", back: "Está limpo. Já serve."}

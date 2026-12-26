@@ -1,0 +1,10 @@
+# D-243: móvel das casas de Covelas. Forma em interiores/moveis_covelas.py; pegada em content/props/vila_casas.yaml.
+tipo: moveis_covelas
+id: vl_cadeira_balanco
+quadro: [210, 190]
+ancora: [105, 132]
+manifesto:
+  - {id: prop.vl_cadeira_balanco, folhas: [vl_cadeira_balanco]}
+elementos:
+  - {nome: vl_cadeira_balanco, forma: cadeira_balanco}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -4,14 +4,15 @@ tipo: personagem
 id: aldea
 manifesto: {id: personagem.aldea, papel: comum}
 ficha:
+  dorme: true
   idade: 26
   oficio: pomareira
   traco: capa longa e capuz vermelhos sempre postos (luto que ela não chama de luto)
   postura: ereta, passo miúdo, braços junto do corpo
   trabalho: trabalhar_chao   # colhe e cata do chão
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 0.95, fps: 9, balanco: 0.6}
 corpo: {altura: 1.60, corpo: magro, sexo: f, cabeca: 1.25}

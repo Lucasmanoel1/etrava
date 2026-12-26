@@ -65,3 +65,10 @@ any:
   - {when: {opinion: {npc: npc, max: -15}}, text: "Hm. O banco é largo, mas hoje está cheio.", reply: "Então eu fico em pé. Boa tarde."}
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com cara de travesseiro. Amassada e cheia de opinião.", reply: "A opinião é que eu quero dormir.", back: "É a mais sensata do dia."}
   - {when: {flag: esteve_fora}, text: "Voltou inteiro? Conta os dedos, que na estrada sempre fica alguma coisa.", reply: "Dez. O resto eu trouxe.", back: "Onze seria preocupante."}
+  # ---- D-243: em casa
+  - {when: {here: vila_casa_anselmo}, only: true, text: "Cuidado com o pote verde. Não sei o que é, mas sei que é importante.", reply: "E se cair?", back: "Aí eu fico sabendo, e não quero."}
+  - {when: {here: vila_casa_anselmo}, only: true, text: "A casa é minha desde antes da parede. Depois puseram a parede em volta.", reply: "Puseram bem."}
+  - {when: {here: vila_casa_anselmo}, only: true, text: "Senta na cadeira que anda. Ela vai e volta, e nunca sai do lugar.", reply: "É viagem sem despesa."}
+  - {when: {here: vila_casa_anselmo}, only: true, text: "Guardo tudo. Só não guardo onde guardei.", reply: "Procura no pote das chaves.", back: "O pote das chaves tem caroço."}
+  - {when: {here: vila_casa_anselmo}, only: true, text: "Te ofereço um chá. A erva eu tinha, o nome dela eu perdi.", reply: "E se for a erva errada?", back: "Então você me conta o que sentiu, e eu ponho na etiqueta."}
+  - {when: {here: vila_casa_anselmo}, only: true, text: "Visita em casa de velho tem que falar alto. Não por surdez, por causa dos potes.", reply: "Os potes agradecem."}

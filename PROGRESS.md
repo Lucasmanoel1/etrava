@@ -8,7 +8,26 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: o que se faz nos lugares da noite (D-242) — PARADA
+## O bairro de baixo e as nove casas de Covelas (D-243) — PARADA
+**Feito (2026-12-26):**
+- **Bairro de baixo:** além do muro da Rua das Lanternas há telhados, com janelas acesas à noite. Acabou o muro sobre o escuro.
+- **Nove casas de Covelas** se abrem: Doran, Anselmo, Lauro, Ciro, Firmino, Gil, Celi, Bento e Pipo, e a vazia. Cada uma tem regra de porta, falas próprias, detalhes para examinar e uma coisa que o dono não conta.
+- **Gente dorme na cama:** nove moradores e sete corpos de Fornal; todos deitam no meio do colchão.
+- **Sete móveis** da vila, e a enxada de Bento e a pá de Firmino sem corte no alto do golpe.
+
+**Como ver:** novo jogo em Covelas. Ao meio-dia quase todo dono almoça em casa; às 13 h, a casa vazia. Console: `hora 12`, `area vila_casa_ciro`, `hora 2`. Capturas: `docs/capturas/casas_covelas/`, `docs/capturas/dormir_covelas/`, `docs/capturas/telhados/`.
+
+**Testes:** 593 verdes (novos em `CasasTest`, que tem 14); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 47 áreas × 3 sementes, 0 falha, 0 ERROR (rodada antes do último ajuste de desenho, o do corpo no meio da cama); VT-01 427/0; VT-03 192/0; AT-16 ok; 26 capturas, 0 problema de limites. Crônicas de referência regravadas: nenhum arco mudou.
+
+**Não resolvido:**
+- As falas e os textos das nove casas pedem leitura do diretor.
+- O corpo adormecido fica com o braço erguido e sem coberta por cima.
+- Desempenho não medido; pacote 0.4.0 não refeito.
+- Só abre um jogo por vez nas verificações: montar o atlas gasta memória demais para dois ou três juntos.
+
+**Próximo passo:** com o sim, a história de Lídia e a venda de coisa roubada nos Penhores; depois as casas do Fundo e do Meio de Fornal.
+
+## Fornal grande, onda 1: o que se faz nos lugares da noite (D-242)
 **Feito (2026-12-26):** os seis lugares da Rua das Lanternas têm serviço.
 - **Penhores:** deixar uma peça e buscar em sete dias; vencida, vai para a vitrine pelo dobro.
 - **Barbeiro:** corte de dia; das 19 h em diante, dados valendo até 20 e dez fichas emprestadas. Quem não paga encontra um cobrador na rua, à noite.

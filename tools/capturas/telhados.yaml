@@ -1,0 +1,9 @@
+# D-243: o bairro de baixo, ao sul e a leste da Rua das Lanternas. gradlew :game-client:captures -Proteiro=telhados -Psaida=docs/capturas/telhados
+padrao: {semente: 1, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: beco_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 14 44", "zoom 1"]}
+  - {nome: beco_noite, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 14 44", "zoom 1"]}
+  - {nome: quintal_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 46 41", "zoom 1"]}
+  - {nome: largo_sol, area: fornal_lanternas, cmds: ["avancar 144", "hora 11", "area fornal_lanternas", "tp 78 32", "zoom 1"]}
+  - {nome: longe_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 40 40", "zoom 0"]}
+  - {nome: longe_noite, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 70 32", "zoom 0"]}

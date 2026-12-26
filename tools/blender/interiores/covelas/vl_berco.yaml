@@ -1,0 +1,10 @@
+# D-243: móvel das casas de Covelas. Forma em interiores/moveis_covelas.py; pegada em content/props/vila_casas.yaml.
+tipo: moveis_covelas
+id: vl_berco
+quadro: [210, 190]
+ancora: [105, 132]
+manifesto:
+  - {id: prop.vl_berco, folhas: [vl_berco]}
+elementos:
+  - {nome: vl_berco, forma: berco}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

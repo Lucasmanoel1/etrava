@@ -62,3 +62,10 @@ any:
   - {when: {opinion: {npc: npc, max: -15}}, text: "Não falo com você. Você é chato. Não é xingamento, é verdade.", reply: "É verdade. Volto menos chato."}
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Você está vermelho igual maçã. Não é para comer, é só igual.", reply: "É calor. Não morde."}
   - {when: {flag: esteve_fora}, text: "Você foi longe? Trouxe alguma coisa? Uma pedra serve.", reply: "Trouxe esta. Veio no sapato.", back: "Essa é de longe mesmo. Obrigado!"}
+  # ---- D-243: dentro da casa; ali só valem estas
+  - {when: {here: vila_casa_bento}, only: true, text: "Aqui é a minha casa. Você não pode olhar embaixo de nada!", reply: "Nem da mesa?", back: "Da mesa pode. Só da mesa."}
+  - {when: {here: vila_casa_bento}, only: true, text: "O pai disse para não deixar entrar estranho. Você é estranho só um pouco?", reply: "Bem pouquinho.", back: "Então entra só um pouquinho."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Eu arrumei a casa sozinho. Empurrei tudo para baixo das coisas.", reply: "Em cima ficou ótimo.", back: "Em cima é onde o pai olha."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Quer comer? Tem pão do pai. É duro, mas é de graça.", reply: "Só um pedacinho.", back: "Pega a casca, que o miolo é meu."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Se ouvir um barulho, fui eu. Eu sei fazer barulho sem mexer a boca.", reply: "Faz para eu ouvir.", back: "Agora não. Ele só sai quando quer."}
+  - {when: {here: vila_casa_bento}, only: true, text: "Quando o pai não está, eu sou o dono da casa. Pode tirar o chapéu.", reply: "Não estou de chapéu.", back: "Então põe um e tira."}

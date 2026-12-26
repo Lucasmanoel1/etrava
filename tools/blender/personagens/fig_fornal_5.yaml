@@ -3,14 +3,15 @@ tipo: personagem
 id: fig_fornal_5
 manifesto: {id: personagem.fig_fornal_5, papel: comum}
 ficha:
+  dorme: true
   idade: 70
   oficio: velho de bengala
   traco: bengala + manta marrom + cabelo grisalho + curvado
   postura: passo muito curto, apoiado
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [104, 104]   # D-243: cabe deitado
+ancora: [52, 80]
 direcoes: 8
 jeito: {passada: 1.0, fps: 8, balanco: 1.0}
 corpo: {altura: 1.64, corpo: magro, cabeca: 1.25}

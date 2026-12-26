@@ -115,6 +115,10 @@ public final class SceneRenderer implements Disposable {
         }
     }
 
+    /** Uma casa do bairro de baixo ({@link Telhados}); {@code z} é a altura da base, negativa. */
+    private record Rebaixada(Assets.Sprite sprite, double x, double y, double z, float luz, float phase) {}
+    private final List<Rebaixada> telhados = new ArrayList<>();
+
     /** Variante do sprite pela posição (SPEC-visual §7.1): o mapa não muda, a vila fica variada. */
     private Assets.Sprite pick(String id, double x, double y) {
         id = especies.escolher(id, x, y, posHash(x, y) >>> 9);
@@ -242,7 +246,13 @@ public final class SceneRenderer implements Disposable {
                 : Especies.vazia();
         this.casca = outdoor ? null : CascaInterior.carregar(assets.root(), area, assets::temEntrada);
 
-        int margin = outdoor ? MARGIN : 0;
+        Telhados baixo = outdoor ? Telhados.carregar(assets.root(), area, props) : null;
+        if (baixo != null) for (Telhados.Casa c : baixo.casas) {
+            Assets.Sprite sp = pick(props.get(c.prop()).spriteId(), c.x(), c.y());
+            if (!assets.semArte(sp)) telhados.add(new Rebaixada(sp, c.x(), c.y(), c.z(), c.luz(), phaseOf(c.x(), c.y())));
+        }
+        int margin = !outdoor ? 0 : baixo.chao >= 0 ? baixo.chao : MARGIN;
+        int apaga = margin == MARGIN ? MARGIN : margin + 1; // em quantos tiles o chão de fora some
         List<Decoration.Borda> borda = outdoor ? Decoration.borda(assets.root()) : List.of();
         for (int ty = -margin; ty < area.height() + margin; ty++) {
             for (int tx = -margin; tx < area.width() + margin; tx++) {
@@ -250,7 +260,7 @@ public final class SceneRenderer implements Disposable {
                 String terrain = area.terrainAt(cx, cy); // fora do mapa, repete a borda: a estrada segue adiante
                 if (AreaDef.NO_TERRAIN.equals(terrain)) continue;
                 int out = Math.max(Math.max(-tx, tx - (area.width() - 1)), Math.max(-ty, ty - (area.height() - 1)));
-                float shade = out <= 0 ? 1f : (float) Math.pow(Math.max(0f, 1f - out / (float) MARGIN), 1.6);
+                float shade = out <= 0 ? 1f : (float) Math.pow(Math.max(0f, 1f - out / (float) apaga), 1.6);
                 // V6: chão próprio da área, se o manifesto tiver tile.<terreno>.<área> (a estrutura)
                 Assets.Tiles t = assets.tiles(assets.temEntrada("tile." + terrain + "." + area.id())
                         ? terrain + "." + area.id() : casca != null ? casca.piso(terrain) : terrain);
@@ -446,6 +456,7 @@ public final class SceneRenderer implements Disposable {
         batch.enableBlending();
         batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
         batch.begin();
+        drawTelhados(bounds, animTime, false);
         drawGround(bounds);
         drawFlats(bounds, animTime);
         if (ambienteLigado) {
@@ -548,6 +559,7 @@ public final class SceneRenderer implements Disposable {
                 batch.setProjectionMatrix(camera.combined());
                 batch.setBlendFunction(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
                 batch.begin();
+                drawTelhados(bounds, animTime, true);
                 drawSorted(actors, player, bounds, animTime, GLOW);
                 batch.end();
                 glowFbo.end();
@@ -711,6 +723,31 @@ public final class SceneRenderer implements Disposable {
             }
             i = j;
         }
+        batch.setColor(1f, 1f, 1f, 1f);
+    }
+
+    /** D-243: o bairro de baixo, antes de tudo; {@code brilho}: só as janelas acesas, tapadas pelas casas da frente. */
+    private void drawTelhados(float[] b, float animTime, boolean brilho) {
+        for (Rebaixada t : telhados) {
+            Assets.Sprite sp = t.sprite();
+            int f = sp.frameAt(animTime, t.phase()), px = sp.px();
+            TextureRegion region = sp.frames()[f];
+            float w = region.getRegionWidth() * px, h = region.getRegionHeight() * px;
+            float left = snap(sx(t.x(), t.y()) - sp.anchorX() * px);
+            float bottom = snap(sy(t.x(), t.y(), t.z()) - (h - sp.anchorY() * px));
+            if (left + w < b[0] || left > b[2] || bottom + h < b[1] || bottom > b[3]) continue;
+            float l = brilho ? 0f : t.luz();
+            usarShader(region, px, false);
+            batch.setColor(l, l, l, 1f);
+            batch.draw(region, left, bottom, w, h);
+            if (brilho && sp.glow() != null) {
+                usarShader(sp.glow()[f], px, false);
+                float j = Math.min(1f, t.luz() * 1.5f); // de noite, as janelas é que dizem que há cidade
+                batch.setColor(j, j, j, 1f);
+                batch.draw(sp.glow()[f], left, bottom, w, h);
+            }
+        }
+        usarShader(null, 0, false);
         batch.setColor(1f, 1f, 1f, 1f);
     }
 
@@ -937,7 +974,7 @@ public final class SceneRenderer implements Disposable {
      * o lugar dela estiver ali (V2). Martelo pede bigorna ou forja; bancada pede bancada, balcão ou
      * mesa; trabalho no chão pede plantio, feno, sacos...; sentado pede banco; dormir pede cama.
      * Longe do lugar, fica em {@code parado}. Perto, vira-se para o objeto, e quem senta ou deita é
-     * desenhado nele: no ponto do eixo comprido mais perto, de costas para o assento (deitado ao
+     * desenhado nele: no ponto do eixo comprido mais perto, de costas para o assento (deitado, no meio e ao
      * longo da cama). Só desenho: a simulação continua com o NPC no lugar da agenda.
      */
     private void assentar(ActorDraw a, float animTime) {
@@ -985,12 +1022,12 @@ public final class SceneRenderer implements Disposable {
         double margem = 0.3;
         if (longoEmX) {
             double lado = Math.signum(a.y - melhor.y());
-            a.x = Math.max(melhor.x0() + margem, Math.min(melhor.x1() - margem, a.x));
+            a.x = cama ? (melhor.x0() + melhor.x1()) / 2 : Math.max(melhor.x0() + margem, Math.min(melhor.x1() - margem, a.x));
             a.y = melhor.y();
             a.facing = cama ? 0 : (lado >= 0 ? Math.PI / 2 : -Math.PI / 2);
         } else {
             double lado = Math.signum(a.x - melhor.x());
-            a.y = Math.max(melhor.y0() + margem, Math.min(melhor.y1() - margem, a.y));
+            a.y = cama ? (melhor.y0() + melhor.y1()) / 2 : Math.max(melhor.y0() + margem, Math.min(melhor.y1() - margem, a.y));
             a.x = melhor.x();
             a.facing = cama ? Math.PI / 2 : (lado >= 0 ? 0 : Math.PI);
         }

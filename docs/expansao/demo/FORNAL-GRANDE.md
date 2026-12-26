@@ -2,7 +2,7 @@
 
 Pedido do diretor (2026-12-25): Covelas pode ser pequena; Fornal é a parte avançada do mundo e precisa parecer cidade, com casas e lugares para ir, realista e sem nada genérico. Vale qualquer coisa que existia numa cidade industrial, inclusive bordel.
 
-**Estado:** plano aprovado em 2026-12-25. Onda 1: tamanho e visual aprovados (D-234, D-235); a rua inteira tem arte (D-237) e os interiores têm móveis (D-238). As casas comuns seguem `CASAS-ABERTAS.md` (D-239). Os seis lugares têm gente e fregueses (D-241) e serviço (D-242). Falta o fundo ao sul, a história de Lídia e a venda de coisa roubada nos Penhores.
+**Estado:** plano aprovado em 2026-12-25. Onda 1: tamanho e visual aprovados (D-234, D-235); a rua inteira tem arte (D-237) e os interiores têm móveis (D-238). As casas comuns seguem `CASAS-ABERTAS.md` (D-239). Os seis lugares têm gente e fregueses (D-241) e serviço (D-242). O bairro de baixo aparece além do muro (D-243). Falta a história de Lídia e a venda de coisa roubada nos Penhores.
 
 ## Hoje
 Duas áreas de rua (o Fundo, 96 × 59 m, e o Meio, 84 × 40 m) e nove interiores. Quase toda fachada é a mesma casa repetida, e não há onde gastar uma noite fora do bar.

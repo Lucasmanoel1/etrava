@@ -130,3 +130,40 @@
   items:
     - {item: carne_salgada, qty: 1}
     - {item: cerveja, qty: 2}
+
+# D-243: o que há para levar nas casas de Covelas.
+- id: vl_cestos_celi
+  name: Cestos da cozinha
+  at: vila_casa_celi/cestos
+  owner: aldea
+  restockDays: 5
+  items:
+    - {item: maca, qty: 3}
+    - {item: queijo, qty: 1}
+
+- id: vl_caixote_firmino
+  name: Caixote do coveiro
+  at: vila_casa_firmino/caixote
+  owner: firmino
+  restockDays: 6
+  items:
+    - {item: oleo, qty: 1}
+    - {item: pao, qty: 1}
+
+- id: bau_lauro
+  name: Baú de Lauro
+  at: vila_casa_lauro/bau
+  owner: lauro
+  restockDays: 0
+  items:
+    - {item: camisa_linho, qty: 1}
+    - {item: queijo, qty: 1}
+
+- id: mesa_bento
+  name: Comida da casa de Bento
+  at: vila_casa_bento/mesa
+  owner: bento
+  restockDays: 4
+  items:
+    - {item: pao, qty: 2}
+    - {item: carne_salgada, qty: 1}

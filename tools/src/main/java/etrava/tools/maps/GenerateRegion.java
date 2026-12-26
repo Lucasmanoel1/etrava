@@ -90,6 +90,12 @@ public final class GenerateRegion {
         for (int y = y0; y < y1; y++) thing(m, "cerca_y", x, y + 0.5);
     }
 
+    /** (x, y) é o ponto {@code casa_<nome>} da porta; {@code lado}: +1 o dono fica a leste, -1 a oeste. */
+    private static void casaAberta(MapBuilder m, String nome, double x, double y, int lado) {
+        m.spawn("casa_" + nome, x, y + 1.3);
+        m.spot("casa_" + nome + "_fora", x + 1.8 * lado, y + 0.6);
+    }
+
     // ================================================================ Covelas
 
     private MapBuilder vila() {
@@ -248,6 +254,19 @@ public final class GenerateRegion {
         // ---- árvores: anel em volta e bosquetes soltos (depois dos pontos, para não cair em cima deles)
         trees(m, rnd, 320, 1, 1, 63, 63, "arvore", "arvore_b", "arvore");
         thing(m, "arvore_morta", 4.5, 44.5);
+        // ---- D-243: as nove casas abertas. Depois de tudo de propósito: ponto marcado antes das árvores
+        // mudaria o sorteio delas. Por casa: chegada de dentro (1,3 m ao sul da porta) e onde o dono fica fora.
+        casaAberta(m, "doran", 12.8, 20.6, 1);
+        casaAberta(m, "anselmo", 28.0, 19.6, 1);
+        casaAberta(m, "lauro", 37.0, 17.6, 1);
+        casaAberta(m, "ciro", 51.8, 15.6, 1);
+        casaAberta(m, "firmino", 23.0, 11.6, -1);
+        casaAberta(m, "gil", 56.0, 27.2, 1);
+        casaAberta(m, "celi", 27.8, 39.6, 1);
+        // Bento: 1,3 m ao sul da porta cai dentro do celeiro; a chegada vai um passo para o lado.
+        m.spawn("casa_bento", 53.8, 42.4);
+        m.spot("casa_bento_fora", 56.8, 41.8);
+        casaAberta(m, "vazia", 10.6, 51.2, 1);
         return m;
     }
 

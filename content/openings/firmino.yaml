@@ -58,3 +58,10 @@ any:
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Testa vermelha. Vai deitar, que esta semana eu não estou pegando freguês.", reply: "Vou direto, sem passar por aqui.", back: "É o caminho mais curto e o melhor."}
   - {when: {arc: {id: h2_divisa, stage: firmino_resolve}}, text: "Levei o livro para passear. Voltou com terra no canto e dois teimosos a menos.", reply: "Os dois assinaram?", back: "Um assinou. O outro cuspiu no lugar certo."}
   - {when: {flag: esteve_fora}, text: "Faz dias que eu não ouvia esse passo. Achei que você tinha mudado o jeito de andar.", reply: "Fui longe. O passo voltou comigo."}
+  # ---- D-243: em casa
+  - {when: {here: vila_casa_firmino}, only: true, text: "Sente-se, por favor. A cadeira é boa, só está desacostumada.", reply: "Vou amansar ela devagar."}
+  - {when: {here: vila_casa_firmino}, only: true, text: "Em casa eu não falo de serviço. Só que a terra do canteiro está uma beleza.", reply: "Isso já é serviço.", back: "Meio. Só a metade de cima."}
+  - {when: {here: vila_casa_firmino}, only: true, text: "Fiz caldo demais, como se viesse gente. Veio.", reply: "Eu não recuso caldo.", back: "Faz bem. Recusar aqui é costume dos outros."}
+  - {when: {here: vila_casa_firmino}, only: true, text: "Troco as flores de dois em dois dias. Flor murcha em casa de coveiro dá conversa.", reply: "E quem repara?", back: "Eu."}
+  - {when: {here: vila_casa_firmino}, only: true, text: "Aqui é muito quieto. Lá também é, mas lá eu tenho companhia.", reply: "Hoje tem companhia aqui.", back: "Então faça um pouco de barulho, se não for incômodo."}
+  - {when: {here: vila_casa_firmino}, only: true, text: "Lave as mãos, por favor. Eu lavo as minhas até a água desistir.", reply: "Lavadas. Pode conferir."}

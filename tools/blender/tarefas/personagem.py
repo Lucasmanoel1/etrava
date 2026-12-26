@@ -84,7 +84,7 @@ def executar(t):
             # a ferramenta do ofício só aparece trabalhando; o que ajuda a andar ou é o papel da
             # pessoa (bengala, cajado, lança da guarda, arma do saqueador) fica sempre (D-113)
             for qual, obs in getattr(c, "ferramentas", []):
-                ver = qual in SEMPRE_NA_MAO or a["nome"].startswith("trabalhar")
+                ver = a["nome"] != "dormir" and qual in SEMPRE_NA_MAO or a["nome"].startswith("trabalhar")
                 for ob in obs:
                     ob.hide_render = not ver
             for d in range(direcoes):

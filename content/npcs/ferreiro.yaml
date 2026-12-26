@@ -9,9 +9,9 @@ about: "O ferreiro. Amigo de Avel há vinte anos; não pergunta o que não quer 
 relations: [{npc: avel, kind: amizade}]
 schedule:
   - {from: "18:30", to: "23:00", do: festejar, at: vila/praca_norte, when: {flag: festa}}
-  - {from: "21:30", to: "05:30", do: dormir, at: vila/casa_doran, hidden: true}
+  - {from: "21:30", to: "05:30", do: dormir, at: vila_casa_doran/cama}
   - {from: "05:30", to: "12:00", do: trabalhar, at: vila/forja}
-  - {from: "12:00", to: "13:00", do: comer, at: vila/praca_banco}
+  - {from: "12:00", to: "13:00", do: comer, at: vila_casa_doran/mesa}
   - {from: "13:00", to: "18:30", do: trabalhar, at: vila/forja}
   - {from: "18:30", to: "21:30", do: beber, at: taverna/lareira}
 recusas:   # D-240: o que diz quando não quer conversa

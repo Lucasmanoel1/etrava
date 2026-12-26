@@ -22,7 +22,7 @@ public final class Casas {
     public static final String CONVIDADO = "casa.convidado.";
     private static final String RESPONDEU = "casa.respondeu.", FORA = "casa.fora.";
     private static final String ENTROU = "casa.entrou", AVISOS = "casa.avisos", PRAZO = "casa.prazo", APRECO = "casa.apreco",
-            INTRUSO = "casa.intruso", DESPEDIDA = "casa.despedida";
+            INTRUSO = "casa.intruso", DESPEDIDA = "casa.despedida", VISITA = "casa.visita.";
     /** A partir daqui para baixo, nem quem abre a todos abre. */
     static final int MALQUISTO = -20;
     /** Quanto a estima dos moradores pode cair numa visita antes de ela acabar na hora (roubo, agressão). */
@@ -30,6 +30,9 @@ public final class Casas {
     /** Opinião que se perde ao ser posto para fora. */
     static final int VERGONHA = -6;
     private static final int SEGUNDOS_DO_AVISO = 6, SEGUNDOS_DA_DESPEDIDA = 12;
+
+    /** Até onde (m) o dono que está na rua ainda responde pela porta. */
+    static final double AO_PE_DA_PORTA = 4;
 
     private final ContentDb content;
     private final World world;
@@ -56,14 +59,14 @@ public final class Casas {
         world.player.path.clear();
         world.player.moving = false;
         world.hasDestination = false;
-        ActorState quem = "ninguem".equals(situacao) || "dormindo".equals(situacao) ? null : anfitriao(casa);
+        ActorState quem = "ninguem".equals(situacao) || "dormindo".equals(situacao) ? null : quemAtende(casa);
         events.add(new SimEvent.PortaRespondeu(casa.id(), quem == null ? null : quem.id, fala(casa, situacao)));
         return true;
     }
 
     /** Por que a porta não abre agora (chave de {@link CasaDef#SITUACOES}); null = abre. */
     public String situacao(CasaDef casa) {
-        ActorState dono = anfitriao(casa);
+        ActorState dono = quemAtende(casa);
         if (dono == null) {
             if (casa.area() == null) return casa.recebe(world.clock.hour()) ? "nao" : "dormindo"; // só a voz atrás da porta
             for (String id : casa.gente()) if (emCasa(casa, id)) return "dormindo";
@@ -85,7 +88,7 @@ public final class Casas {
         CasaDef casa = content.casaDaArea(world.areaId);
         if (casa == null) return;
         comecarVisita(casa);
-        ActorState dono = anfitriao(casa);
+        ActorState dono = quemAtende(casa);
         if (dono == null) world.flags.put(INTRUSO, true);
         else dizer(casa, "entra", dono, events);
     }
@@ -100,7 +103,8 @@ public final class Casas {
             if (world.vars.containsKey(ENTROU)) acabarVisita();
             return;
         }
-        if (!world.vars.containsKey(ENTROU)) comecarVisita(casa); // chegou sem passar pela porta (console, save antigo)
+        // chegou sem passar pela porta (console, save antigo), ou direto de outra casa: a conta da outra não vale aqui
+        if (!world.vars.containsKey(ENTROU) || !world.flag(VISITA + casa.id())) comecarVisita(casa);
         ActorState dono = anfitriao(casa);
         if (dono == null) return;
         long agora = world.clock.tick();
@@ -141,6 +145,7 @@ public final class Casas {
 
     private void comecarVisita(CasaDef casa) {
         acabarVisita();
+        world.flags.put(VISITA + casa.id(), true);
         world.vars.put(ENTROU, (double) world.clock.tick());
         world.vars.put(APRECO, apreco(casa));
     }
@@ -148,6 +153,7 @@ public final class Casas {
     private void acabarVisita() {
         for (String v : List.of(ENTROU, AVISOS, PRAZO, APRECO, DESPEDIDA)) world.vars.remove(v);
         world.flags.remove(INTRUSO);
+        world.flags.keySet().removeIf(k -> k.startsWith(VISITA));
     }
 
     /** Põe o jogador na calçada. {@code semRancor}: a visita só passou da hora. */
@@ -183,6 +189,19 @@ public final class Casas {
     private ActorState anfitriao(CasaDef casa) {
         for (String id : casa.gente())
             if (emCasa(casa, id) && !Story.SLEEPING.equals(world.npcs.get(id).activity)) return world.npcs.get(id);
+        return null;
+    }
+
+    /** À porta, vale também o morador acordado que está do lado de fora, ao pé dela (D-243). */
+    private ActorState quemAtende(CasaDef casa) {
+        ActorState dentro = anfitriao(casa);
+        if (dentro != null || casa.area() == null) return dentro;
+        Point p = content.area(casa.areaDaPorta()).spots().get(casa.pontoDaPorta());
+        for (String id : casa.gente()) {
+            ActorState npc = world.npcs.get(id);
+            if (p != null && npc != null && npc.present() && !npc.hidden && casa.areaDaPorta().equals(npc.areaId)
+                    && !Story.SLEEPING.equals(npc.activity) && Math.hypot(p.x() - npc.x, p.y() - npc.y) <= AO_PE_DA_PORTA) return npc;
+        }
         return null;
     }
 

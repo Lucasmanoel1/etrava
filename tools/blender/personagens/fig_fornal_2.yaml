@@ -3,14 +3,15 @@ tipo: personagem
 id: fig_fornal_2
 manifesto: {id: personagem.fig_fornal_2, papel: comum}
 ficha:
+  dorme: true
   idade: 27
   oficio: operária de turno
   traco: paletó curto quase preto + saia azul-escura + ficha de latão + cabelo preso
   postura: ombros retos, passo curto
   trabalho: trabalhar_bancada
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 1.0, fps: 8, balanco: 1.0}
 corpo: {altura: 1.62, corpo: magro, sexo: f, cabeca: 1.25}

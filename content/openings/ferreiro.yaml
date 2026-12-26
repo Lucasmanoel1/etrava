@@ -64,3 +64,10 @@ any:
   # ---- sem Avel o nó de início é o da oficina vazia: só estas
   - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, only: true, text: "Passo pela oficina de manhã e ela está fria. Não gosto de oficina fria.", reply: "Eu acendo amanhã, se puder.", back: "Acende. Nem que seja só para eu ver."}
   - {when: {arc: {id: a2_avel, stage: [partiu, averiguacao]}}, only: true, text: "Ninguém varreu a porta de lá. Eu varri um pouco. Não conta.", reply: "Eu vi que estava varrida.", back: "Foi o vento."}
+  # ---- D-243: em casa
+  - {when: {here: vila_casa_doran}, only: true, text: "Aqui não bato nada. Ferro fica lá, que aqui eu quero ouvir a madeira.", reply: "E ela diz o quê?", back: "Range. Só range."}
+  - {when: {here: vila_casa_doran}, only: true, text: "Puxa o banco. Não tem prego nele, foi tudo encaixe.", reply: "E aguenta o meu peso?", back: "Aguenta o meu. Teu é troco."}
+  - {when: {here: vila_casa_doran}, only: true, text: "Água ou nada. Cerveja eu bebo onde tem quem encha.", reply: "Água serve."}
+  - {when: {here: vila_casa_doran}, only: true, text: "A mão aqui fica sem saber o que segurar. Dei uma colher para ela.", reply: "É para comer ou para ocupar?", back: "Para ela não ir no fogo."}
+  - {when: {here: vila_casa_doran}, only: true, text: "Fogo de casa é fogo bobo. Esquenta sopa e não entorta nada.", reply: "É o descanso dele."}
+  - {when: {here: vila_casa_doran}, only: true, text: "Entrou, repara pouco. Varri do meu jeito.", reply: "Está limpo.", back: "Não exagera."}

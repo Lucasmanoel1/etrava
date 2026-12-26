@@ -200,7 +200,7 @@ class CasasTest {
     @Test
     void quemMoraTemOQueDizerETodoPontoDaCasaSeAlcanca() {
         for (CasaDef casa : content.casas().values()) {
-            for (String id : casa.gente()) assertTrue(content.npcs().get(id).falaList().size() >= 6, id + " fala pouco");
+            for (String id : casa.gente()) assertTrue(content.npcs().get(id).dialogue() != null || content.npcs().get(id).falaList().size() >= 6, id + " fala pouco");
             if (casa.area() == null) continue;
             var area = content.area(casa.area());
             var nav = area.buildNavGrid(content.props());
@@ -211,5 +211,70 @@ class CasasTest {
                         casa.id() + ": não se chega a " + p.getKey());
             }
         }
+    }
+
+    // ---------------------------------------------------------------- Covelas (D-243)
+
+    private static Simulation naVila(double hora) {
+        Simulation sim = Simulation.newGame(content, 5, "vila");
+        var c = sim.view().clock();
+        sim.fastForward(Math.floorMod(Math.round(hora * c.ticksPerHour()) - c.tick() % c.ticksPerDay(), c.ticksPerDay()));
+        return sim;
+    }
+
+    private static List<SimEvent> baterNaVila(Simulation sim, String casa) {
+        var p = sim.area().spots().get(content.casas().get(casa).pontoDaPorta());
+        sim.submit(new Command.Teleport(p.x(), p.y() + 1.6));
+        passos(sim, 2);
+        sim.submit(new Command.MoveTo(p.x(), p.y()));
+        List<SimEvent> ev = new ArrayList<>();
+        for (int i = 0; i < 200 && "vila".equals(sim.view().areaId()); i++) {
+            ev.addAll(sim.step());
+            if (ev.stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu)) break;
+        }
+        return ev;
+    }
+
+    @Test
+    void oDonoSentadoAPortaDeixaEntrar() {
+        Simulation sim = naVila(9);
+        assertEquals("vila", sim.view().npcArea("anselmo"));
+        baterNaVila(sim, "vl_anselmo");
+        assertTrue(dentro(sim, "vl_anselmo"));
+        assertFalse(sim.stateWorld().flag("casa.intruso"), "quem entrou com licença não é intruso");
+    }
+
+    @Test
+    void oFerreiroSoAbreAConhecidos() {
+        Simulation sim = naVila(12.4);
+        baterNaVila(sim, "vl_doran");
+        assertTrue(dentro(sim, "vl_doran"), "o aprendiz de Avel é de casa");
+        sim = naVila(12.4);
+        sim.applyNow(List.of(new etrava.sim.rules.Effect.Opinion("ferreiro", -sim.view().opinion("ferreiro"))));
+        assertTrue(baterNaVila(sim, "vl_doran").stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu p && "ferreiro".equals(p.npcId())));
+        assertFalse(dentro(sim, "vl_doran"));
+    }
+
+    @Test
+    void naCasaVaziaCeliAchaQuemEntrou() {
+        Simulation sim = naVila(12.9);
+        baterNaVila(sim, "vl_vazia");
+        assertTrue(dentro(sim, "vl_vazia"), "não tem tranca");
+        List<SimEvent> ev = passos(sim, (int) (0.7 * sim.view().clock().ticksPerHour()));
+        assertTrue(ev.stream().anyMatch(e -> e instanceof SimEvent.AmbientLine l && "aldea".equals(l.npcId())), "ela pergunta o que ele viu");
+    }
+
+    @Test
+    void irDiretoDeUmaCasaAOutraComecaOutraVisita() {
+        Simulation sim = naVila(12.2);
+        sim.applyNow(List.of(new etrava.sim.rules.Effect.Opinion("anselmo", 30)));
+        sim.submit(new Command.EnterArea("vila_casa_anselmo", null));
+        passos(sim, 5);
+        assertTrue(dentro(sim, "vl_anselmo"));
+        sim.submit(new Command.EnterArea("vila_casa_lauro", null));
+        List<SimEvent> ev = passos(sim, 60);
+        assertEquals("vila_casa_lauro", sim.view().npcArea("lauro"));
+        assertTrue(dentro(sim, "vl_lauro"), "a estima de Anselmo não conta na casa de Lauro");
+        assertTrue(ev.stream().noneMatch(e -> e instanceof SimEvent.PostoParaFora));
     }
 }

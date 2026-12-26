@@ -4,14 +4,15 @@ tipo: personagem
 id: anselmo
 manifesto: {id: personagem.anselmo, papel: comum}
 ficha:
+  dorme: true
   idade: 84
   oficio: nenhum (senta no banco da praça)
   traco: cabeça careca e branca + bengala; o mais curvado do jogo
   postura: muito curvada, passo curto e arrastado
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [104, 104]   # D-243: cabe deitado
+ancora: [52, 80]
 direcoes: 8
 jeito: {passada: 0.70, fps: 6.5, balanco: 0.4, curvatura: 1.6}
 corpo: {altura: 1.62, corpo: magro, idade: velho, postura: curvada, cabeca: 1.22}

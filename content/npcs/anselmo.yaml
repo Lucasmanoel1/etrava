@@ -9,15 +9,15 @@ about: "O mais velho do vilarejo. Diz coisas sem pé nem cabeça que às vezes t
 relations: [{npc: firmino, kind: amizade}]
 schedule:
   - {from: "18:00", to: "22:00", do: festejar, at: vila/praca_banco, when: {flag: festa}}
-  - {from: "21:00", to: "07:00", do: dormir, at: vila/casa_anselmo, hidden: true}
-  - {from: "07:00", to: "11:00", do: sentar, at: vila/casa_anselmo}
+  - {from: "21:00", to: "07:00", do: dormir, at: vila_casa_anselmo/cama}
+  - {from: "07:00", to: "11:00", do: sentar, at: vila/casa_anselmo_fora}
   - {from: "11:00", to: "15:00", do: visitar, at: vila/cemiterio_dentro}
   - {from: "15:00", to: "18:00", do: sentar, at: vila/praca_banco}
   - {from: "18:00", to: "21:00", do: beber, at: taverna/mesa_janela}
 schedules:
   acamado:      # aflição pesada (demo, etapa 3): não sai de casa; volta à rotina quando sarar
-    - {from: "00:00", to: "12:00", do: de_cama, at: vila/casa_anselmo}
-    - {from: "12:00", to: "00:00", do: de_cama, at: vila/casa_anselmo}
+    - {from: "00:00", to: "12:00", do: de_cama, at: vila_casa_anselmo/cama}
+    - {from: "12:00", to: "00:00", do: de_cama, at: vila_casa_anselmo/cama}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Oitenta anos vendo filho da puta. Reconheço o andar."
   - "Eu falo com os mortos. Volta quando for um."

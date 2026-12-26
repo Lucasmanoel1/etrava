@@ -353,6 +353,16 @@ tasks.register<JavaExec>("generateCasas") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+tasks.register<JavaExec>("generateCasasCovelas") {
+    group = "assets"
+    description = "Interiores das nove casas de Covelas (content/areas/vila_casa_*.tmj, D-243)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateCasasCovelas")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
+
 // F5-05
 tasks.register<JavaExec>("generateFornalMeio") {
     group = "assets"

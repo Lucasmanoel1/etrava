@@ -4,14 +4,15 @@ tipo: personagem
 id: ciro
 manifesto: {id: personagem.ciro, papel: comum}
 ficha:
+  dorme: true
   idade: 38
   oficio: diarista no campo de Gil; conserta coisas em casa
   traco: boné achatado azul-acinzentado + ombros encolhidos
   postura: magro, ombros para dentro, mãos perto do corpo
   trabalho: trabalhar_bancada   # consertar
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 1.00, fps: 9, balanco: 0.7, curvatura: 0.6}
 corpo: {altura: 1.70, corpo: magro, cabeca: 1.2}

@@ -66,9 +66,9 @@ class WorldSimulationTest {
         }
         NpcDef.Block night = content.npcs().get("ferreiro").blockAt(2 * 60);
         assertEquals("dormir", night.activity());
-        assertEquals("vila", night.area());
-        assertEquals("casa_doran", night.spot());
-        assertTrue(night.hidden());
+        assertEquals("vila_casa_doran", night.area()); // D-243: dorme dentro de casa
+        assertEquals("cama", night.spot());
+        assertFalse(night.hidden());
         assertTrue(night.wellFormed());
     }
 

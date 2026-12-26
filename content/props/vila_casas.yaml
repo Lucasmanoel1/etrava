@@ -1,0 +1,8 @@
+# D-243: móveis das casas de Covelas. Madeira, palha e barro; nada de ferro. Pegada muda colisão.
+- {id: vl_armario, category: mobilia, footprint: [1.4, 0.6], height: 1.9, blocks: true}
+- {id: vl_cadeira_balanco, category: mobilia, footprint: [0.8, 1.0], height: 1.1, blocks: true}
+- {id: vl_roca, category: mobilia, footprint: [1.2, 0.7], height: 1.3, blocks: true}
+- {id: vl_berco, category: mobilia, footprint: [1.1, 0.7], height: 0.9, blocks: true}
+- {id: vl_ferramentas, category: mobilia, footprint: [1.6, 0.4], height: 1.8, blocks: true}
+- {id: vl_potes, category: mobilia, footprint: [1.4, 0.4], height: 1.7, blocks: true}
+- {id: vl_lareira_fria, category: mobilia, footprint: [1.6, 0.9], height: 2.6, blocks: true}
