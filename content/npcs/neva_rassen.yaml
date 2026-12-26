@@ -1,0 +1,31 @@
+# Neva Rassen, dos Cantões (D-245). Lava no cais. Menos paciente que o marido e mais certa das contas.
+id: neva_rassen
+name: Neva Rassen
+layer: C
+sprite: personagem.neva_rassen
+faction: fornal
+about: "Dos Cantões do Sal. Lava roupa no cais do outro lado do canal e guarda o dinheiro da casa."
+relations: [{npc: tamo_rassen, kind: familia}]
+schedule:
+  - {from: "06:00", to: "11:00", do: lavar, at: fornal_fundo/tanque_3}
+  - {from: "11:00", to: "14:00", do: preparar, at: fornal_casa_rassen/fogao}
+  - {from: "14:00", to: "18:00", do: trabalhar, at: fornal_casa_rassen/mesa_2}
+  - {from: "18:00", to: "21:00", do: jantar, at: fornal_casa_rassen/mesa_2}
+  - {from: "21:00", to: "06:00", do: dormir, at: fornal_casa_rassen/cama_2}
+falas:
+  - {when: {all: [{here: fornal_casa_rassen}, {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}]}, text: "Perguntei quanto tempo ela fica. O Tamo me olhou como se eu tivesse perguntado o preço dela."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "A Olga lavava as mãos quando passava por mim. Agora me pede o sabão. É o mesmo sabão."}
+  - {when: {here: fornal_casa_rassen}, text: "Ele escreve que é encarregado, e o irmão pede dinheiro de irmão de encarregado. Quem paga a mentira é o meu tanque."}
+  - {when: {here: fornal_casa_rassen}, text: "Come. Não é gentileza, é peixe de ontem."}
+  - {when: {here: fornal_casa_rassen}, text: "A vizinha de cima joga água quando eu frito. Eu frito mais cedo. Ela acorda mais cedo. Somos quase amigas."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "O Tamo diz que casa aberta traz sorte. Eu olho para você e discordo do Tamo."}
+  - {when: {here: fornal_fundo}, text: "Do lado de cá do canal o tanque é o mesmo e a água vem depois da de vocês."}
+  - {when: {weather: fumaca}, text: "Hoje eu lavo para sujar. Pagam igual."}
+  - {text: "Me perguntam se lá é tudo sal. Aqui é tudo carvão, e ninguém acha graça."}
+  - {text: "Sei ler. Finjo que não, e leio a cara de quem lê para mim."}
+  - {text: "Cinco anos. Volto quando juntar. Faz cinco anos que é o ano que vem."}
+  - {text: "Se é roupa, deixa ali. Se é pergunta, também."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Já me cuspiram no tanque hoje. Você chegou tarde."
+  - "Quer saber se salgada tem gosto de sal? Pergunta para o último, que perdeu dois dentes."
+  - "Eu torço lençol molhado o dia inteiro. Imagina um pescoço seco."

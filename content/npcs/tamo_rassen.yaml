@@ -1,0 +1,33 @@
+# Tamo Rassen, dos Cantões (D-245). Carrega carvão no cais e escreve para casa que é encarregado. Recebe quem chega da terra dele.
+id: tamo_rassen
+name: Tamo Rassen
+layer: C
+sprite: personagem.tamo_rassen
+faction: fornal
+about: "Dos Cantões do Sal. Carrega carvão na outra margem do canal e mora no cortiço de baixo."
+relations: [{npc: neva_rassen, kind: familia}]
+schedule:
+  - {from: "06:00", to: "14:00", do: sentar, at: fornal_casa_rassen/mesa_1, days: [dom]}
+  - {from: "06:00", to: "14:00", do: carregar, at: fornal_fundo/carvao_1}
+  - {from: "14:00", to: "15:00", do: comer, at: fornal_casa_rassen/mesa_1}
+  - {from: "15:00", to: "18:00", do: descansar, at: fornal_fundo/cortico_sul_fora, when: {not: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}}
+  - {from: "15:00", to: "18:00", do: escrever, at: fornal_casa_rassen/mesa_1}
+  - {from: "18:00", to: "21:00", do: jantar, at: fornal_casa_rassen/mesa_1}
+  - {from: "21:00", to: "06:00", do: dormir, at: fornal_casa_rassen/cama_1}
+falas:
+  - {when: {all: [{here: fornal_casa_rassen}, {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}]}, text: "A velha ronca. A Neva diz que é bom, que parece mar."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Ela me chamou de salgado dois anos. Ontem me chamou de Tamo. Errou o acento, mas chamou."}
+  - {when: {here: fornal_casa_rassen}, text: "Senta. Primeiro o sal, depois o nome. Na minha terra é nessa ordem."}
+  - {when: {here: fornal_casa_rassen}, text: "O retrato? É meu. O terno não. O terno é do Azambuja, aos sábados, meia ficha a hora."}
+  - {when: {here: fornal_casa_rassen}, text: "A terceira cama é de quem chega. Sempre chega alguém. Eu também cheguei, e não tinha."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "A minha porta abre para todos. Por isso eu sei contar quem entrou."}
+  - {when: {here: fornal_fundo}, text: "O carvão entra em mim, eu fico da cor dele. Aí me chamam de salgado. Nem insultar direito sabem."}
+  - {when: {weather: sol}, text: "Isto aqui vocês chamam de sol? (ri) Está bem. É educado chamar."}
+  - {text: "Na carta eu escrevi que sou encarregado. Encarregado de carvão, eu não menti tudo."}
+  - {text: "O turno para, eu carrego. O turno volta, eu carrego. Quando me perguntam de que lado eu estou, digo: de baixo."}
+  - {text: "Aqui se cumprimenta com o queixo. Eu demorei um ano achando que era briga."}
+  - {text: "Trinta e seis cestos. Ontem também. O capataz anota trinta."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Na minha terra eu lhe negaria o sal. Aqui você nem sabe o que perdeu."
+  - "Salgado, eu. E você, que é azedo de nascença?"
+  - "Eu falo três línguas. Em todas elas: vá à merda."

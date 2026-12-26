@@ -48,3 +48,9 @@ vila_casa_gil:       {paredes: oficina, piso: {tabuas: piso_tabua}}
 vila_casa_celi:      {paredes: curandeira, piso: {tabuas: piso_tabua_clara}}
 vila_casa_bento:     {paredes: oficina, piso: {tabuas: piso_tabua}}
 vila_casa_vazia:     {paredes: curandeira, piso: {tabuas: piso_tabua_clara}}
+# D-245: as casas do Fundo e do Meio de Fornal
+fornal_casa_brill: {paredes: caldris, piso: {tabuas: piso_tabua_clara}}
+fornal_casa_pruss: {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_casa_rassen: {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_casa_hask: {paredes: caldris, piso: {tabuas: piso_tabua_clara}}
+fornal_casa_trenk: {paredes: caldris, piso: {tabuas: piso_tabua}}

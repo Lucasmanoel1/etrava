@@ -18,6 +18,11 @@ public final class GenerateCasas {
         vidraceiro().write(dir.resolve("fornal_casa_vidraceiro.tmj"));
         turnos().write(dir.resolve("fornal_casa_turnos.tmj"));
         porao().write(dir.resolve("fornal_casa_porao.tmj"));
+        brill().write(dir.resolve("fornal_casa_brill.tmj"));
+        pruss().write(dir.resolve("fornal_casa_pruss.tmj"));
+        rassen().write(dir.resolve("fornal_casa_rassen.tmj"));
+        hask().write(dir.resolve("fornal_casa_hask.tmj"));
+        trenk().write(dir.resolve("fornal_casa_trenk.tmj"));
     }
 
     private static String[] parede(int n, int porta, int... janelas) {
@@ -118,6 +123,122 @@ public final class GenerateCasas {
         m.spot("cama", 2.7, 5.6);
         m.spot("lata", 2.7, 6.5);
         m.spot("agua", 2.5, 2.4);
+        return m;
+    }
+
+    // ---------------------------------------------------------------- o Fundo e o Meio (D-245)
+
+    /** Henrik e Elsa Brill, 9 x 8 m: ele faz dormente para a ferrovia e prateleira para a casa. A terceira já não tem parede. */
+    static MapBuilder brill() {
+        MapBuilder m = new MapBuilder(11, 10, NONE);
+        m.room(1, 1, 10, 9, TABUAS, parede(9, 4, 8), parede(8, -1, 5));
+        m.prop("fn_fogao", 1.5, 1.6);
+        m.prop("fn_estante", 3.4, 1.4);
+        m.prop("fn_estante", 7.2, 1.4);
+        m.prop("fn_estante", 8.4, 5.4);
+        m.prop("fn_mesinha", 9.4, 1.7);
+        m.prop("fn_bancada_ferro", 2.1, 3.8);
+        m.prop("fn_mesa_dormente", 5.2, 4.6);
+        m.prop("fn_banco_comprido", 5.2, 5.7);
+        m.prop("fn_cama_ferro", 1.6, 7.7);
+        m.prop("fn_cama_ferro", 4.6, 7.7);
+        m.prop("fn_bau", 9.4, 8.4);
+        entrada(m, 5.5);
+        m.spot("fogao", 2.0, 2.7);
+        m.spot("bancada", 2.1, 4.9);
+        m.spot("mesa_1", 3.7, 5.2);
+        m.spot("mesa_2", 6.8, 4.8);
+        m.spot("janela", 8.5, 2.6);
+        m.spot("cama_1", 2.7, 7.6);
+        m.spot("cama_2", 5.7, 7.6);
+        m.spot("bau", 8.4, 8.3);
+        return m;
+    }
+
+    /** Olga Pruss, 7 x 7 m: a mudança pronta e amarrada. As trouxas somem quando o traçado passa (chave trouxas_olga). */
+    static MapBuilder pruss() {
+        MapBuilder m = new MapBuilder(9, 9, NONE);
+        m.room(1, 1, 8, 8, TABUAS, parede(7, 3, 5), parede(7, -1));
+        m.prop("fn_fogao", 1.5, 1.6);
+        m.keyed("fn_trouxas", "trouxas_olga", 6.8, 3.6);
+        m.keyed("fn_trouxas", "trouxas_olga", 6.8, 5.2);
+        m.keyed("fn_trouxas", "trouxas_olga", 2.1, 3.8);
+        m.prop("fn_banco_comprido", 4.5, 5.6);
+        m.prop("fn_cama_ferro", 1.6, 6.7);
+        entrada(m, 4.5);
+        m.spot("fogao", 2.0, 2.7);
+        m.spot("banco", 4.5, 4.5);
+        m.spot("contas", 5.0, 3.4);
+        m.spot("cama", 2.7, 6.6);
+        return m;
+    }
+
+    /** Tamo e Neva Rassen, 9 x 8 m, no cortiço da outra margem: três camas para dois; a terceira é de quem chega. */
+    static MapBuilder rassen() {
+        MapBuilder m = new MapBuilder(11, 10, NONE);
+        m.room(1, 1, 10, 9, TABUAS, parede(9, 4, 2), parede(8, -1, 4));
+        m.prop("fn_fogao", 1.5, 1.6);
+        m.prop("fn_esteiras", 8.4, 1.7);
+        m.prop("fn_mesa_tabua", 4.8, 4.2);
+        m.prop("fn_banco_comprido", 4.8, 5.3);
+        m.keyed("fn_trouxas_chegam", "trouxas_olga_sul", 8.8, 5.2);
+        m.prop("fn_cama_ferro", 1.6, 7.7);
+        m.prop("fn_cama_ferro", 4.6, 7.7);
+        m.prop("fn_cama_ferro", 7.6, 7.7);
+        entrada(m, 5.5);
+        m.spot("fogao", 2.0, 2.7);
+        m.spot("mesa_1", 3.2, 4.6);
+        m.spot("mesa_2", 6.4, 4.6);
+        m.spot("esteiras", 8.4, 3.0);
+        m.spot("cama_1", 2.7, 7.6);
+        m.spot("cama_2", 5.7, 7.6);
+        m.spot("cama_visita", 8.7, 7.6);
+        return m;
+    }
+
+    /** Brenn e Meta Hask, 9 x 8 m: tudo passado a ferro, um sofá em que ninguém senta e outra lousa. */
+    static MapBuilder hask() {
+        MapBuilder m = new MapBuilder(11, 10, NONE);
+        m.room(1, 1, 10, 9, TABUAS, parede(9, 4, 2), parede(8, -1, 4));
+        m.prop("fn_fogao", 1.5, 1.6);
+        m.prop("fn_armario", 3.4, 1.6);
+        m.prop("fn_lousa", 8.0, 1.4);
+        m.prop("fn_mesa_tabua", 4.4, 4.2);
+        m.prop("fn_banco_comprido", 4.4, 5.3);
+        m.prop("ln_sofa", 8.6, 4.6);
+        m.prop("fn_mesinha", 9.4, 6.2);
+        m.prop("fn_cama_ferro", 1.6, 7.7);
+        m.prop("fn_cama_ferro", 4.6, 7.7);
+        m.prop("fn_bau", 9.4, 8.4);
+        entrada(m, 5.5);
+        m.spot("fogao", 2.0, 2.7);
+        m.spot("mesa_1", 2.8, 4.6);
+        m.spot("mesa_2", 6.1, 4.6);
+        m.spot("lousa", 7.6, 2.6);
+        m.spot("sofa", 8.2, 5.8);
+        m.spot("cama_1", 2.7, 7.6);
+        m.spot("cama_2", 5.7, 7.6);
+        return m;
+    }
+
+    /** Rosa Trenk, 8 x 7 m: quarto de quem quase não para em casa. O que não é para visita não é a cama, é o prelo. */
+    static MapBuilder trenk() {
+        MapBuilder m = new MapBuilder(10, 9, NONE);
+        m.room(1, 1, 9, 8, TABUAS, parede(8, 3, 1), parede(7, -1));
+        m.prop("fn_fogao", 1.5, 1.6);
+        m.prop("fn_estante", 7.4, 1.4);
+        m.prop("fn_mesa_tabua", 2.4, 3.9);
+        m.prop("fn_banco_comprido", 2.4, 5.0);
+        m.prop("fn_prelo", 7.4, 3.4);
+        m.prop("fn_varal", 7.0, 5.9);
+        m.prop("caixote", 8.4, 7.4);
+        m.prop("fn_cama_ferro", 1.6, 6.9);
+        entrada(m, 4.5);
+        m.spot("fogao", 2.0, 2.7);
+        m.spot("mesa", 4.1, 4.4);
+        m.spot("prelo", 7.2, 4.6);
+        m.spot("cama", 2.7, 6.8);
+        m.spot("varal", 6.6, 7.0);
         return m;
     }
 }

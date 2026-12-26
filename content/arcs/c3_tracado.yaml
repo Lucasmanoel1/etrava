@@ -93,6 +93,8 @@
       outcome: ambiguo
       chronicle: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa
       onEnter:
+        - {setProp: {key: trouxas_olga, state: levadas}}   # D-245: a casa de Olga Pruss se esvazia
+        - {setProp: {key: trouxas_olga_sul, state: chegaram}}
         - {group: {id: guarda, add: 2}}
         - {learn: {who: fn_trenk, fact: tracado_passou_sem_greve, certainty: witnessed}}
         - {learn: {who: fn_adal, fact: tracado_passou_sem_greve, certainty: witnessed}}
@@ -104,6 +106,8 @@
       outcome: tragico
       chronicle: a greve durou três dias, a guarda desmontou o piquete, e o turno inteiro pagou a multa
       onEnter:
+        - {setProp: {key: trouxas_olga, state: levadas}}   # D-245: a casa de Olga Pruss se esvazia
+        - {setProp: {key: trouxas_olga_sul, state: chegaram}}
         - {group: {id: guarda, add: -4}}
         - {group: {id: turno, add: -2}}
         - {learn: {who: fn_trenk, fact: greve_perdida, certainty: witnessed}}
@@ -117,6 +121,8 @@
       outcome: leve
       chronicle: a Companhia pagou o realojamento das casas do Fundo antes de abrir a vala, e o traçado passou do mesmo jeito
       onEnter:
+        - {setProp: {key: trouxas_olga, state: levadas}}   # D-245: a casa de Olga Pruss se esvazia
+        - {setProp: {key: trouxas_olga_sul, state: chegaram}}
         - {group: {id: turno, add: 4}}
         - {learn: {who: fn_trenk, fact: greve_acordo, certainty: witnessed}}
         - {learn: {who: fn_adal, fact: greve_acordo, certainty: witnessed}}
@@ -128,6 +134,8 @@
       outcome: ambiguo
       chronicle: a greve rachou na segunda manhã, quando metade do turno voltou à fornalha, e o traçado passou
       onEnter:
+        - {setProp: {key: trouxas_olga, state: levadas}}   # D-245: a casa de Olga Pruss se esvazia
+        - {setProp: {key: trouxas_olga_sul, state: chegaram}}
         - {group: {id: turno, add: -3}}
         - {group: {id: companhia, add: 2}}
         - {learn: {who: fn_trenk, fact: greve_rachou, certainty: witnessed}}

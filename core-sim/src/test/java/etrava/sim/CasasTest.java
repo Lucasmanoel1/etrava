@@ -277,4 +277,92 @@ class CasasTest {
         assertTrue(dentro(sim, "vl_lauro"), "a estima de Anselmo não conta na casa de Lauro");
         assertTrue(ev.stream().noneMatch(e -> e instanceof SimEvent.PostoParaFora));
     }
+
+    // ---------------------------------------------------------------- o Fundo e o Meio de Fornal (D-245)
+
+    private static final List<String> FIM_DO_TRACADO = List.of("sem_greve", "greve_perdida", "greve_acordo", "greve_rachou");
+
+    private static Simulation em(String area, double hora) {
+        Simulation sim = Simulation.newGame(content, 5, area);
+        acertar(sim, hora);
+        return sim;
+    }
+
+    private static void acertar(Simulation sim, double hora) {
+        var c = sim.view().clock();
+        sim.fastForward(Math.floorMod(Math.round(hora * c.ticksPerHour()) - c.tick() % c.ticksPerDay(), c.ticksPerDay()));
+    }
+
+    private static List<SimEvent> baterEm(Simulation sim, String casa) {
+        CasaDef c = content.casas().get(casa);
+        var p = sim.area().spots().get(c.pontoDaPorta());
+        sim.submit(new Command.Teleport(p.x(), p.y() + 1.6));
+        passos(sim, 2);
+        sim.submit(new Command.MoveTo(p.x(), p.y()));
+        List<SimEvent> ev = new ArrayList<>();
+        for (int i = 0; i < 200 && c.areaDaPorta().equals(sim.view().areaId()); i++) {
+            ev.addAll(sim.step());
+            if (ev.stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu)) break;
+        }
+        return ev;
+    }
+
+    @Test
+    void noFundoAbremENoMeioSoAConhecidos() {
+        for (String casa : List.of("fc_brill", "fc_pruss", "fc_rassen")) {
+            Simulation sim = em("fornal_fundo", 14.5);
+            baterEm(sim, casa);
+            assertTrue(dentro(sim, casa), casa);
+        }
+        for (var c : java.util.Map.of("fc_hask", "meta_hask", "fc_trenk", "fn_trenk").entrySet()) {
+            Simulation sim = em("fornal_meio", 19.3);
+            assertTrue(baterEm(sim, c.getKey()).stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu p && c.getValue().equals(p.npcId())), c.getKey());
+            sim = em("fornal_meio", 19.3);
+            sim.applyNow(List.of(new etrava.sim.rules.Effect.Opinion(c.getValue(), 10)));
+            baterEm(sim, c.getKey());
+            assertTrue(dentro(sim, c.getKey()), c.getKey());
+        }
+    }
+
+    @Test
+    void osDoisCorticosRespondemPelaPorta() {
+        for (String casa : List.of("fc_cortico_leste", "fc_cortico_meio")) {
+            Simulation sim = em(content.casas().get(casa).areaDaPorta(), 10);
+            assertTrue(baterEm(sim, casa).stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu), casa);
+        }
+    }
+
+    @Test
+    void aVisitaDeTrenkNaoPassaDoVaral() {
+        Simulation sim = em("fornal_meio", 19.3);
+        sim.applyNow(List.of(new etrava.sim.rules.Effect.Opinion("fn_trenk", 10)));
+        baterEm(sim, "fc_trenk");
+        ir(sim, 6.4, 4.6);
+        assertTrue(passos(sim, 3).stream().anyMatch(e -> e instanceof SimEvent.AmbientLine l && "fn_trenk".equals(l.npcId())));
+        assertTrue(passos(sim, 190).stream().anyMatch(e -> e instanceof SimEvent.PostoParaFora));
+    }
+
+    /** Acabe como acabar a greve, as duas casas do lado leste se esvaziam, e quem abriga Olga é quem ela xingava. */
+    @Test
+    void oTracadoEsvaziaAsCasasDoLeste(@TempDir Path pasta) throws Exception {
+        for (String fim : FIM_DO_TRACADO) {
+            Simulation sim = em("fornal_fundo", 14.5);
+            assertEquals("fornal_casa_pruss", sim.view().npcArea("olga_pruss"));
+            sim.applyNow(List.of(new etrava.sim.rules.Effect.Arc("c3_tracado", fim)));
+            assertEquals("levadas", sim.view().propState("trouxas_olga"), fim);
+            assertEquals("chegaram", sim.view().propState("trouxas_olga_sul"), fim);
+            sim.fastForward(sim.view().clock().ticksPerDay());
+            assertEquals("fornal_casa_rassen", sim.view().npcArea("olga_pruss"), fim);
+            for (String id : List.of("elsa_brill", "henrik_brill"))
+                assertEquals("fornal_fundo", sim.view().npcArea(id), fim + ": " + id + " não volta para casa");
+            Path save = pasta.resolve(fim + ".save");
+            sim.save(save, "2026-12-26");
+            assertEquals("levadas", Simulation.load(content, save).view().propState("trouxas_olga"));
+            assertTrue(baterEm(sim, "fc_brill").stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu p && p.npcId() == null), "trancada e vazia");
+            sim = Simulation.load(content, save);
+            baterEm(sim, "fc_pruss");
+            assertTrue(dentro(sim, "fc_pruss"), "sem fechadura e sem ninguém");
+            assertTrue(passos(sim, 400).stream().noneMatch(e -> e instanceof SimEvent.PostoParaFora));
+        }
+    }
 }

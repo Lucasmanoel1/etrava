@@ -1,0 +1,25 @@
+# henrik_brill (D-245): Henrik Brill, carpinteiro de dormentes. Casas do Fundo e do Meio de Fornal; dorme à vista.
+tipo: personagem
+id: henrik_brill
+manifesto: {id: personagem.henrik_brill, papel: comum}
+ficha:
+  dorme: true
+  idade: 41
+  oficio: carpinteiro
+  traco: avental de lona clara + camisa cor de ferrugem arregaçada + barba castanha + cabeça descoberta
+  postura: ombros largos, cabeça um pouco baixa
+  trabalho: trabalhar_bancada
+pixelorama: true
+quadro: [88, 104]
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8, balanco: 0.9}
+corpo: {altura: 1.76, corpo: medio, cabeca: 1.2}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: ferrugem, manga: arregacada}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: curto}
+  - {peca: barba, rampa: cabelo_castanho, estilo: curta}
+  - {peca: avental, rampa: linho}

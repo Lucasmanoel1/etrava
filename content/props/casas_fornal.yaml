@@ -1,0 +1,23 @@
+# D-245: móveis das casas do Fundo e do Meio (formas em tools/blender/caldris/moveis_casas.py). Pegada muda colisão.
+- {id: fn_mesa_dormente, category: mobilia, footprint: [2.0, 1.0], height: 1.0, blocks: true}
+- {id: fn_prelo, category: mobilia, footprint: [2.0, 1.0], height: 1.65, blocks: true}
+- {id: fn_esteiras, category: mobilia, footprint: [2.0, 1.0], height: 1.25, blocks: true}
+# A mudança amarrada de Olga Pruss: está numa casa até o traçado passar (arco c3_tracado), depois noutra.
+- id: fn_trouxas
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.75
+  blocks: true
+  states:
+    aqui: prop.fn_trouxas
+    levadas: prop.vazio
+  livreEm: [levadas]
+- id: fn_trouxas_chegam
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.75
+  blocks: true
+  states:
+    ainda_nao: prop.vazio
+    chegaram: prop.fn_trouxas
+  livreEm: [ainda_nao]

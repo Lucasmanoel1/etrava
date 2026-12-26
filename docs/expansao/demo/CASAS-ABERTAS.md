@@ -4,7 +4,7 @@ Pedido do diretor (2026-12-25): entrar em toda casa, falar com todo mundo, ver m
 
 **É feature ou objetivo?** As duas coisas. A regra é uma feature, está pronta e serve para qualquer casa (D-239). Encher o mundo com ela é o objetivo longo, feito em ondas.
 
-**Estado:** piloto de cinco casas na Rua das Lanternas (D-239) e as nove de Covelas (D-243, `COVELAS-CASAS.md`), no portão do diretor.
+**Estado:** piloto de cinco casas na Rua das Lanternas (D-239), as nove de Covelas (D-243, `COVELAS-CASAS.md`) e as oito portas do Fundo e do Meio de Fornal (D-245, `FORNAL-CASAS.md`), no portão do diretor.
 
 ## A ideia em uma frase
 O jogo não promete que toda casa abre. Promete que **toda porta responde**, e que atrás dela há uma vida que não estava esperando por você.
@@ -49,13 +49,13 @@ Contagem pelos pontos dos mapas em 2026-12-25; as oficinas entram na onda do bai
 |---|---|---|
 | Rua das Lanternas | 5 | feitas |
 | Covelas | 9 | feitas (D-243) |
-| Fornal, o Fundo | 4 | duas casas e dois cortiços |
-| Fornal, o Meio | 4 | a de Hask, duas do traçado e um cortiço |
+| Fornal, o Fundo | 4 | feitas (D-245): três cômodos e uma voz |
+| Fornal, o Meio | 4 | feitas (D-245): Hask e Trenk moram nas duas do traçado; o cortiço é voz |
 | Brasa-Velha | 14 | algumas com morador conhecido; várias ficam no degrau 1 |
 
 ## Ondas
 1. **Covelas.** Feita: nove interiores com as paredes que a vila já tinha.
-2. **Fornal, Fundo e Meio**, junto com as ondas de `FORNAL-GRANDE.md`: toda casa nova já nasce no degrau 1.
+2. **Fornal, Fundo e Meio.** Feita nas portas que já existiam; as próximas entram junto com as ondas de `FORNAL-GRANDE.md`: toda casa nova já nasce no degrau 1.
 3. **Brasa-Velha.** Quatro ou cinco cômodos; o resto só a voz.
 4. **Figurantes:** quem passa na rua não ganha nome nem casa; ganha resposta. É limite de propósito.
 

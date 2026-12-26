@@ -94,6 +94,11 @@ pessoas:
   - {nome: Dita Holm, tipo: "pensão da cama quente", fonte: D-241 (provisório)}
   - {nome: Gerda Stamm, tipo: "banhos públicos", fonte: D-241 (provisório)}
   - {nome: Aurélio Fink e Davi Roth, tipo: "apresentador e lutador do Coreto", fonte: D-241 (provisório)}
+  # Fundo e Meio de Fornal (D-245) — provisórios
+  - {nome: Henrik e Elsa Brill, tipo: "carpinteiro de dormentes e a mulher; casa no traçado", fonte: D-245 (provisório)}
+  - {nome: Olga Pruss, tipo: "viúva, três vezes despejada", fonte: D-245 (provisório)}
+  - {nome: Tamo e Neva Rassen, tipo: "casal dos Cantões, cortiço da outra margem", fonte: D-245 (provisório)}
+  - {nome: Meta Hask, tipo: "mulher do supervisor", fonte: D-245 (provisório)}
 
 moedas:
   - {nome: moeda, tipo: o cobre, moeda de Covelas e das Terras de Ferrugem (id cobre), fonte: F1-03 (provisório)}

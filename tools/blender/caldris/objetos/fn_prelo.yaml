@@ -1,0 +1,11 @@
+# D-245: O prelo escondido de Rosa Trenk. Pegada 2 x 1 m, altura 1.65 m.
+# Formas em caldris/moveis_casas.py; pegada em content/props/casas_fornal.yaml.
+tipo: moveis_casas
+id: fn_prelo
+quadro: [226, 184]
+ancora: [113, 118]
+manifesto:
+  - {id: prop.fn_prelo, folhas: [fn_prelo]}
+elementos:
+  - {nome: fn_prelo, forma: prelo}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

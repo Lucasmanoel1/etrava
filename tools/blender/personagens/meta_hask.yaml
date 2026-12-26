@@ -1,0 +1,24 @@
+# meta_hask (D-245): Meta Hask, mulher do supervisor. Casas do Fundo e do Meio de Fornal; dorme à vista.
+tipo: personagem
+id: meta_hask
+manifesto: {id: personagem.meta_hask, papel: comum}
+ficha:
+  dorme: true
+  idade: 43
+  oficio: dona de casa do Meio
+  traco: vestido cinza fechado + corpete escuro + cabelo preso, tudo passado a ferro
+  postura: muito ereta, mãos juntas
+  trabalho: nenhum
+pixelorama: true
+quadro: [88, 104]
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.9, fps: 8, balanco: 0.9}
+corpo: {altura: 1.66, corpo: magro, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_cinza, manga: longa}
+  - {peca: saia, rampa: tecido_cinza, comprimento: longa}
+  - {peca: corpete, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}

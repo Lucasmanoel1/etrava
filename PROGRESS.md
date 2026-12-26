@@ -8,7 +8,27 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## A conta de Lídia e o balcão sem etiqueta (D-244) — PARADA
+## As oito portas do Fundo e do Meio de Fornal (D-245) — PARADA
+**Feito (2026-12-26):** onda 2 de `CASAS-ABERTAS.md`; espinha em `docs/expansao/demo/FORNAL-CASAS.md`.
+- **Cinco casas se abrem:** Brill, Olga Pruss, Rassen, Hask e Rosa Trenk. Dois cortiços só respondem pela porta. Hask ganhou casa: a porta dele era um ponto solto no meio da rua.
+- **Seis moradores novos**, com corpo próprio, rotina, falas e recusas. Hask e Trenk jantam, trabalham e dormem em casa.
+- **O traçado se vê:** em qualquer desfecho de `c3_tracado`, as duas casas do lado leste se esvaziam. Os Brill vão para o cortiço; Olga vai morar com os Rassen, de quem falava mal.
+- **Quatro móveis:** mesa de dormente, mudança amarrada, prelo e esteiras.
+
+**Como ver:** novo jogo com **O operário de Fornal**; de dia, bater nas portas do lado leste do Fundo e no cortiço do outro lado do canal. Hask e Trenk só abrem a conhecidos. Console: `area fornal_casa_brill`, `opiniao fn_trenk 6`, `arco c3_tracado sem_greve` e depois `area fornal_casa_rassen`. Capturas: `docs/capturas/casas_fornal/` (`-Proteiro=casas_fornal`).
+
+**Testes:** 603 verdes (`CasasTest` tem 18); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 52 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 417/0; VT-03 192/0; AT-16 ok; 13 capturas, 0 problema de limites. Crônicas de referência regravadas: nenhum arco mudou.
+
+**Não resolvido:**
+- As falas dos seis moradores e das oito portas pedem leitura do diretor.
+- O robô curioso nunca falou com nenhum dos seis em 120 partidas: as falas foram provadas em teste, não em jogo corrido.
+- O corpo adormecido continua com o braço erguido e sem coberta.
+- `local.properties` ainda pede 5 Blender ao mesmo tempo; o limite combinado é 3. Usar `-Pprocessos=3`.
+- Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** com o sim, a onda 3 de `CASAS-ABERTAS.md`, Brasa-Velha: quatro ou cinco cômodos, o resto só a voz.
+
+## A conta de Lídia e o balcão sem etiqueta (D-244)
 **Feito (2026-12-26):** a onda 1 de Fornal está completa.
 - **História de Lídia:** anda sozinha, do dia 3 ao 25, com quatro fins. O jogador pode emprestar dinheiro, cobrar a aliança que Celeste vendeu, ou entregar Lídia. Quem sai da Casa muda de casa e de trabalho.
 - **Penhores:** Azambuja reconhece peça roubada e só a compra de quem já voltou para buscar o que deixou.

@@ -3,14 +3,15 @@ tipo: personagem
 id: fn_supervisor
 manifesto: {id: personagem.fn_supervisor, papel: comum}
 ficha:
+  dorme: true
   idade: 48
   oficio: supervisor de turno
   traco: chapéu alto preto + colete cinza com corrente de relógio + corpo largo e ereto + sem ficha
   postura: ereto, queixo alto, passo medido
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [116, 104]   # D-245: cabe deitado, com chapéu e tudo
+ancora: [58, 80]
 direcoes: 8
 jeito: {passada: 0.95, fps: 8, balanco: 0.7}
 corpo: {altura: 1.78, corpo: largo, barriga: 0.5, cabeca: 1.15}

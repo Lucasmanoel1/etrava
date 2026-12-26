@@ -46,6 +46,11 @@ act2:
   - {text: "Me perguntam as horas como se eu soubesse de tudo. As horas, às vezes, eu sei.", reply: "E que horas são?", back: "Hora de parar de perguntar."}
   - {text: "O torno da oficina ganhou apelido. Eu não uso, porque ele não respondeu a nenhum.", reply: "Ele é tímido."}
 any:
+  # D-245: a casa dela, parede com parede com a de Hask
+  - {now: true, when: {flag: visto.fc_hask_parede}, text: "Me disseram que ele põe um copo na parede. Eu também poria.", reply: "E não tem medo?", back: "Tenho. Ele ouve há dois anos, e a guarda nunca veio. Faça você a conta."}
+  - {now: true, when: {flag: visto.fc_trenk_prelo}, text: "Agora você sabe. Eu não pedi que soubesse, e não vou pedir que cale.", reply: "Eu vi uma máquina de costura.", back: "Boa vista você tem."}
+  - {when: {here: fornal_casa_trenk}, text: "Do lado de lá mora o Hask. O filho dele morreu na semana da paga. Eu levei a lista, e a mulher devolveu com a parte deles a mais.", reply: "E ele?", back: "Foi trabalhar."}
+  - {when: {here: fornal_casa_trenk}, text: "Cozinho uma vez por semana e janto sete vezes. Não olhe a panela.", reply: "Já olhei.", back: "Então coma. Quem vê, ajuda."}
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.desenhos_trenk}, text: "Abriu a minha gaveta. Diga um número que leu nela.", reply: "Dois. Em vermelho.", back: "Foi o ano passado. Este ano mandaram o mesmo desenho."}
   # D-236: o dia em que a cidade respira

@@ -238,6 +238,14 @@ public final class GenerateFornalFundo {
         m.spawn("beco_lanternas", 37.5, 24.6);
         m.spawn("rua_leste", 92.0, 29.0);
 
+        // D-245: três portas que se abrem; "_fora" é onde o morador fica quando está à porta
+        m.spawn("casa_leste", 56.5, 25.9);
+        m.spawn("casa_leste_2", 61.5, 25.9);
+        m.spawn("cortico_sul", 6.0, 53.9);
+        m.spot("casa_leste_fora", 55.0, 25.4);
+        m.spot("casa_leste_2_fora", 63.4, 25.4);
+        m.spot("cortico_sul_fora", 8.2, 53.4);
+
         conferirAlcance(m);
         return m;
     }

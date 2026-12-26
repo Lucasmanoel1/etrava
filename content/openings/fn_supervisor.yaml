@@ -46,6 +46,11 @@ act2:
   - {text: "Hoje faltaram dois. Um com febre, o outro com motivo. Escrevi os dois como febre.", reply: "O senhor escreveu certo.", back: "Escrevi. Não espalhe."}
   - {text: "O vapor anda mais quente este mês. Ou eu é que esfriei, também pode ser.", reply: "É ela. O senhor continua morno."}
 any:
+  # D-245: a casa dele, parede com parede com a de Trenk
+  - {now: true, when: {flag: visto.fc_trenk_prelo}, text: "A minha vizinha costura à noite. Foi o que eu pus no papel, quando me perguntaram.", reply: "E o senhor acredita?", back: "Eu assino. Acreditar é com outro setor."}
+  - {now: true, when: {flag: visto.fc_hask_batente}, text: "Vi você olhando o batente. São quatro. Se alguém lhe disser três, são quatro.", reply: "São quatro."}
+  - {when: {here: fornal_casa_hask}, text: "Aqui eu sou visita. Chego, como e deito. A casa é dela.", reply: "A comida cheira bem.", back: "Cheira. Diga a ela, que eu esqueço."}
+  - {when: {here: fornal_casa_hask}, text: "Não me fale do turno entre estas paredes. Uma delas ouve.", reply: "Qual?", back: "A que costura."}
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.casa_hask_det}, text: "Você parou diante da minha porta. Se é recado, é na caldeiraria.", reply: "Tinha uma carta fechada.", back: "Tem. Fechada ela ainda pode ser outra coisa."}
   # D-236: o dia em que a cidade respira

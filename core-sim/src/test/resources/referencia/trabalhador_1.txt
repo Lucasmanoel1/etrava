@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: 3ed3cae1da276b893b22d486900b470ae61ee1b1bfc72b25fdc063c4559d6362
+hash: b97251f28a0a999468160fbcf683cdafecf1d2b454433d53b7a964a60f8c8567
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -1241,6 +1241,8 @@ cronica: d26 06:00 [arco] O irmão transferido: Emil Kell voltou ao mercado e pa
 cronica: d26 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d26 06:00 [jogador.area] Foi para oficina
 cronica: d26 08:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d26 08:00 [prop] trouxas_olga agora está: levadas
+cronica: d26 08:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d26 10:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d26 10:00 [npc] A caravaneira: present
 cronica: d26 10:00 [npc] O carroceiro: present

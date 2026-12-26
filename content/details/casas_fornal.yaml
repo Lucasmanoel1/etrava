@@ -1,0 +1,131 @@
+# O que se examina nas casas do Fundo e do Meio (D-245).
+- id: fc_marca_leste
+  area: fornal_fundo
+  at: [59.0, 24.6]
+  name: Marca de giz na parede
+  reach: 1.8
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "O número de giz está riscado, com data. Por cima pregaram uma tábua. É boa madeira, bem cortada."}
+    - {when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}, text: "Um número em giz azul no tijolo, entre as duas portas. O da direita ninguém tocou. Em volta do da esquerda esfregaram, e só espalhou."}
+    - {text: "Entre as duas portas, um risco de giz azul, na altura de uma régua de agrimensor. Não diz nada ainda."}
+
+- id: fc_brill_mesa
+  area: fornal_casa_brill
+  at: [5.2, 4.6]
+  name: Mesa de dormente
+  reach: 1.9
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Deixaram a mesa. Pelos arranhões do batente, tentaram três vezes."}
+    - {text: "Três dormentes de ferrovia com furo de cravo e tudo. A mesa pesa mais do que o resto da casa. Quem a fez não pensava em sair daqui, ou não pensava em outra coisa."}
+- id: fc_brill_prateleira
+  area: fornal_casa_brill
+  at: [8.4, 5.4]
+  name: Prateleira no meio da sala
+  reach: 1.9
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Vazia. O limão ficou."}
+    - {text: "Uma prateleira sem parede, bem no meio da sala. Em cima há um limão."}
+  deep: {min: 20, text: "Do lado de baixo da tábua ainda se lê a marca do pátio, a mesma dos dormentes, e um número a lápis. É o número desta casa."}
+- id: fc_brill_janela
+  area: fornal_casa_brill
+  at: [9.4, 1.7]
+  name: Mesinha de costura
+  reach: 1.9
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Ficaram quatro pregos de cortina, em linha, e o retângulo mais claro que ela protegia."}
+    - {text: "Uma cortina quase pronta e um papel com selo, dobrado em pano. É a quitação da casa. De tanto ser mostrado, já rasga nas dobras."}
+
+- id: fc_pruss_trouxas
+  area: fornal_casa_pruss
+  at: [6.8, 4.4]
+  name: A mudança amarrada
+  reach: 2.0
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "No chão ficaram três retângulos sem pó. Ela varreu em volta antes de ir."}
+    - {text: "Nove volumes, com corda e etiqueta. \"Panela.\" \"Inverno.\" \"Papel dele.\" \"Panela que não serve.\" Os nós são de quem já fez isso com pressa e jurou não repetir."}
+  deep: {min: 22, text: "Uma das caixas tem três cordas, uma por cima da outra, da mais podre à mais nova. A etiqueta diz \"sala\", com letra de homem. Essa nunca foi aberta."}
+- id: fc_pruss_porta
+  area: fornal_casa_pruss
+  at: [3.4, 1.4]
+  name: Pregos na parede
+  reach: 1.8
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "O prego do meio ela levou."}
+    - {text: "Três pregos na parede, sem nada pendurado. Já estavam aqui, e ela não quis se acostumar."}
+
+- id: fc_rassen_retrato
+  area: fornal_casa_rassen
+  at: [2.8, 1.4]
+  name: Retrato de terno
+  reach: 1.9
+  see:
+    - {when: {flag: visto.penhores_vitrine}, text: "Tamo de terno preto escovado, a mão na lapela, muito sério. Você já viu esse terno: volta para a vitrine toda segunda."}
+    - {text: "Tamo de terno preto, a mão na lapela, muito sério. Embaixo, noutra letra: \"para a mãe ver\". A manga é um dedo mais curta que o braço."}
+- id: fc_rassen_sal
+  area: fornal_casa_rassen
+  at: [8.0, 2.2]
+  name: Prato de sal
+  reach: 1.9
+  see:
+    - text: "Um prato de cobre com sal grosso, no lugar em que outra casa poria uma flor. Há marca de muitos dedos."
+      choices:
+        - {text: "(provar uma pedrinha)", when: {not: {flag: fc_provou_sal}}, effects: [{setFlag: fc_provou_sal}, {opinion: {npc: tamo_rassen, add: 2}}, {opinion: {npc: neva_rassen, add: 1}}], goto: provou}
+        - {text: "(deixar)"}
+  nodes:
+    provou: {text: "Não tem gosto de mar. Tem gosto de chão, e arde um pouco. Alguém atrás de você diz \"agora sim\", baixo, para outra pessoa."}
+- id: fc_rassen_cama
+  area: fornal_casa_rassen
+  at: [7.6, 7.0]
+  name: A terceira cama
+  reach: 1.9
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "A bolsa de Olga está pendurada na cabeceira. É a primeira vez que você a vê longe dela."}
+    - {text: "Uma cama feita, com lençol limpo, que não é de ninguém. No ferro da cabeceira amarraram fios de cores diferentes. São onze."}
+
+- id: fc_hask_batente
+  area: fornal_casa_hask
+  at: [6.6, 1.4]
+  name: Riscos no batente
+  reach: 1.8
+  see:
+    - {text: "A altura de quatro crianças, risco por risco, com data. Três continuam subindo."}
+  deep: {min: 18, text: "O quarto nome para na altura do seu peito, há dois invernos. O último risco foi refeito por cima muitas vezes, para não apagar."}
+- id: fc_hask_lousa
+  area: fornal_casa_hask
+  at: [8.0, 1.4]
+  name: A lousa de casa
+  reach: 1.9
+  see:
+    - {text: "Pão, carvão, sapato, sabão. Ao lado de cada um, o que há e o que falta, na mesma letra da caldeiraria. Embaixo, letra de criança: \"cota de domingo: 1 passeio\". Falta 1."}
+- id: fc_hask_parede
+  area: fornal_casa_hask
+  at: [9.4, 6.2]
+  name: A parede da vizinha
+  reach: 1.9
+  see:
+    - {when: {time: {hourFrom: 19, hourTo: 21}}, text: "Um baque, um rangido, papel. Um baque, um rangido, papel. Do lado de cá, um copo está emborcado bem rente à parede."}
+    - {text: "Nesta mesa há um copo emborcado, rente à parede da vizinha. Está limpo, e a borda marcou o papel de tanto encostar."}
+
+- id: fc_trenk_prelo
+  area: fornal_casa_trenk
+  at: [7.4, 3.4]
+  name: Debaixo do pano
+  reach: 2.0
+  see:
+    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um prelo pequeno, ainda morno de uso. A folha de cima diz uma palavra só: \"Parem\"."}
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Um prelo pequeno, com a chapa vazia. Ela limpou os tipos um por um e guardou na ordem. Quem desiste não guarda na ordem."}
+    - {text: "Um prelo pequeno, mal coberto por um pano. A tinta do rolo ainda está fresca. Falta uma letra na caixa, e por isso ela escreve \"Companhla\"."}
+- id: fc_trenk_mesa
+  area: fornal_casa_trenk
+  at: [2.4, 3.9]
+  name: Mesa de uma pessoa
+  reach: 1.9
+  see:
+    - {text: "Um prato, um garfo, uma caneca. E uma lista de nomes a caneta, com meia ficha ao lado de cada um. É quem ela visita quando alguém se machuca."}
+- id: fc_trenk_varal
+  area: fornal_casa_trenk
+  at: [7.0, 5.9]
+  name: Roupa no varal
+  reach: 1.9
+  see:
+    - {text: "Entre duas meias secam folhas de papel. De longe parecem lenços. É a ideia."}

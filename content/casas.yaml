@@ -314,3 +314,138 @@
     aviso: ["Aí é lugar de dormir. Volta para cá.", "Para o fundo não. Fica na parte da mesa."]
     basta: ["Chega. Para fora, e leva o seu barro junto.", "Já foi avisado. Rua."]
     hora: ["Ainda tem coisa para fazer aqui. Até outro dia.", "Acabou a visita. A porta é a mesma por onde entrou."]
+
+# ---- O Fundo e o Meio de Fornal (D-245); espinha em docs/expansao/demo/FORNAL-CASAS.md
+- id: fc_brill
+  nome: A casa das prateleiras
+  porta: fornal_fundo/casa_leste
+  area: fornal_casa_brill
+  moradores: [elsa_brill, henrik_brill]
+  de: 7
+  ate: 21
+  abre: todos
+  reservado: [1, 6.5, 7, 9]
+  paciencia: 2
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. No degrau há serragem fina, varrida para um canto.", "Ninguém atende. O batente foi lixado há pouco, e só até a altura do ombro."]
+    dormindo: ["Uma tábua estala lá dentro. Ninguém vem.", "Alguém se vira na cama, e outro alguém diz: \"não é nada, dorme\"."]
+    tarde: ["Isso são horas? Dono de casa também dorme!", "Amanhã! Hoje já varri!"]
+    nao: ["Aqui não. Esta porta é minha, e eu escolho.", "Você eu conheço. Por isso mesmo."]
+    fora: ["Pus você para fora ontem com muito gosto. Quer repetir?"]
+    entra: ["Entra! Limpa o pé. Quer ver a casa? Está quitada.", "Pode entrar. Desvia da prateleira. Da outra também.", "Entra, entra. Senta no banco, que a mesa dá farpa."]
+    aviso: ["Aí é o quarto. A visita da casa vai só até a mesa.", "Epa. Daí para lá tem cama e meia furada."]
+    basta: ["Fora da minha casa. Olha que frase boa: fora da minha casa.", "Rua! E fecha a porta, que ela é nova."]
+    hora: ["Preciso da luz da janela, e você está nela. Volta outro dia.", "Bom, a casa você já viu. Ela continua aqui amanhã."]
+
+- id: fc_pruss
+  nome: A casa de Olga Pruss
+  porta: fornal_fundo/casa_leste_2
+  area: fornal_casa_pruss
+  moradores: [olga_pruss]
+  de: 8
+  ate: 20
+  abre: todos
+  destrancada: true
+  reservado: [1, 5.8, 3.4, 8]
+  paciencia: 1
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. No lugar da fechadura há um buraco redondo e bem-feito."]
+    dormindo: ["Uma cadeira escora a porta por dentro. Alguém ressona atrás dela."]
+    tarde: ["De noite, só fogo ou fiscal. Qual dos dois?", "Volta de dia, que eu quero ver a sua mão."]
+    nao: ["Não. A minha lista de quem carrega está cheia.", "Com você eu não deixo nem caixa vazia."]
+    fora: ["Eu já fui despejada três vezes. Você, só uma. Aguenta."]
+    entra: ["Entra de lado, que de frente não cabe.", "Se é do traçado, entra e me ajuda a descer. Se não é, só entra.", "Entra. Não senta em cima do que tem corda."]
+    quem: ["Quem é? Se é a mudança, está adiantado. Se é ladrão, também."]
+    aviso: ["Aí é a cama. Essa eu desmonto por último.", "Sai de perto do travesseiro."]
+    basta: ["Fora. Eu sei muito bem como se faz isso, aprendi com profissionais."]
+    hora: ["Agora chega, que eu preciso contar as caixas, e com gente eu erro.", "Vai. Despedida comprida é coisa de quem nunca foi embora."]
+
+- id: fc_rassen
+  nome: O cortiço da outra margem
+  porta: fornal_fundo/cortico_sul
+  area: fornal_casa_rassen
+  moradores: [neva_rassen, tamo_rassen, olga_pruss]
+  de: 8
+  ate: 21
+  abre: todos
+  reservado: [1, 6.5, 10, 9]
+  paciencia: 3
+  castigo: 1
+  falas:
+    ninguem: ["Ninguém atende. Pela fresta vem cheiro de peixe frito e de sabão, um por cima do outro.", "Ninguém atende. Na soleira há uma pitada de sal, e ninguém pisou nela."]
+    dormindo: ["Do outro lado alguém pergunta uma coisa noutra língua. Outra voz responde, e as duas se calam."]
+    tarde: ["Está tarde. Se não tem onde dormir, bate de novo. Se tem, vai.", "Quem é? A esta hora só abro para quem chega de longe."]
+    nao: ["Não. E olha que aqui se abre para todo mundo.", "Para você a casa está cheia. Sempre."]
+    fora: ["Hoje não. Você comeu o sal e virou a mesa."]
+    entra: ["Entra. Quem bate é visita. Quem é da guarda não bate.", "Pode entrar. O chão está molhado, a gente não.", "Entra e come alguma coisa. Se não gostar, mente."]
+    aviso: ["As camas não. A casa é aberta, mas não é praça.", "Daí não. Senta aqui, que aqui é que se conversa."]
+    basta: ["Fora. Isto eu sei dizer sem sotaque nenhum."]
+    hora: ["A visita foi boa. Na minha terra a gente diz isso e abre a porta.", "Está bom. Amanhã tem tanque e tem carvão."]
+
+- id: fc_cortico_leste
+  nome: O cortiço do leste
+  porta: fornal_fundo/cortico_leste
+  de: 6
+  ate: 21
+  abre: ninguem
+  falas:
+    nao: ["Terceiro andar? Não tem terceiro andar. Quer dizer, tem, mas não sobe.", "Se é para o Heitor, ele morreu. Se é cobrança para o Heitor, ele morreu duas vezes.", "Empurra! Não, puxa! Ah, deixa, está pregada. Usa a dos fundos. Os fundos também estão pregados.", "Alguém grita que é a guarda, alguém grita que é o leite, e uma criança grita que são os dois.", "Somos trinta e quatro aqui dentro e nenhum quer falar com você. Fizemos votação."]
+    dormindo: ["Trinta e tantas pessoas dormem por turnos atrás desta porta. Uma tosse passa de andar em andar.", "Um pinico é esvaziado de uma janela, com pontaria. Era a resposta."]
+
+- id: fc_hask
+  nome: A casa de Hask
+  porta: fornal_meio/casa_tracado_1
+  area: fornal_casa_hask
+  moradores: [meta_hask, fn_supervisor]
+  de: 9
+  ate: 20
+  abre: conhecidos
+  minimo: 3
+  reservado: [1, 6.5, 7, 9]
+  paciencia: 1
+  castigo: 3
+  falas:
+    ninguem: ["Ninguém atende. No andar de cima, passos pequenos param todos ao mesmo tempo."]
+    dormindo: ["Silêncio de casa em que alguém acorda às cinco."]
+    tarde: ["A esta hora não se recebe. No Meio não se recebe.", "Meu marido acorda às cinco. Tenha dó dele, já que ninguém tem."]
+    nao: ["Se é sobre o turno, é na caldeiraria. Se é sobre a multa, também.", "Não conheço. E se conhecesse, diria a mesma coisa.", "O senhor Hask não atende em casa. Em casa ele janta."]
+    fora: ["Os vizinhos viram você sair daquele jeito. Deixe que esqueçam."]
+    entra: ["Entre depressa, antes que vejam. Limpe os pés. Os dois.", "Pode entrar. Fale baixo, por causa dos meninos."]
+    aviso: ["O quarto não. Francamente.", "Aí não se entra. Nem ele, de bota."]
+    basta: ["Ponha-se daqui para fora. Em voz baixa, por favor.", "Rua. E não bata a porta, que eu tenho nome nesta calçada."]
+    hora: ["Está na hora de pôr a mesa, e ela está contada.", "Muito obrigada pela visita. (a porta já está aberta)"]
+
+- id: fc_trenk
+  nome: A casa de Rosa Trenk
+  porta: fornal_meio/casa_tracado_2
+  area: fornal_casa_trenk
+  moradores: [fn_trenk]
+  de: 19
+  ate: 21
+  abre: conhecidos
+  minimo: 4
+  reservado: [5.7, 2.6, 9, 8]
+  paciencia: 1
+  castigo: 3
+  falas:
+    ninguem: ["Ninguém atende. Embaixo da porta há uma mancha preta de dedo, que alguém tentou limpar.", "Ninguém atende. Um fio de cabelo está colado de um lado a outro da fresta."]
+    dormindo: ["Nada. Quem mora aqui dorme cinco horas e não dá nenhuma."]
+    tarde: ["Hora de assembleia é na assembleia.", "Amanhã, na oficina. Traga a pergunta escrita."]
+    nao: ["(o barulho lá dentro para) Quem é? ... Não. Boa noite.", "Estou costurando. Volte na quarta, no Meio, com todo mundo olhando.", "Quem mandou você aqui? Pense bem no nome antes de dizer."]
+    fora: ["Eu avisei onde não era para pisar. Agora é a casa toda."]
+    entra: ["Entra. Passa o ferrolho. Fica do lado da mesa.", "Depressa. E se alguém perguntar, vim consertar a sua manga."]
+    aviso: ["Desse lado do varal, não. O que você não vê, ninguém lhe arranca.", "Para trás. Não é por desconfiança. É por desconfiança, sim."]
+    basta: ["Fora. E se amanhã a guarda souber de que lado fica a parede, eu sei de quem foi."]
+    hora: ["Tenho duas horas de noite e já gastei uma com você. Vai.", "Sai agora, enquanto eles jantam aí do lado. Pisa leve."]
+
+- id: fc_cortico_meio
+  nome: O cortiço do Meio
+  porta: fornal_meio/cortico_meio
+  de: 8
+  ate: 20
+  abre: ninguem
+  falas:
+    nao: ["Aqui não é cortiço. É residência coletiva. Bom dia.", "Entrega é pela lateral. Visita também. Não temos lateral.", "Os vasos são para olhar da calçada. Já olhou.", "A senhoria pergunta se o senhor é parente, credor ou engano. O último pode ir."]
+    dormindo: ["Uma cortina se mexe no segundo andar, e depois no terceiro. Ninguém desce."]

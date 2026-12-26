@@ -1,0 +1,11 @@
+# D-245: A mudança pronta, amarrada. Pegada 2 x 1 m, altura 1.75 m.
+# Formas em caldris/moveis_casas.py; pegada em content/props/casas_fornal.yaml.
+tipo: moveis_casas
+id: fn_trouxas
+quadro: [226, 190]
+ancora: [113, 124]
+manifesto:
+  - {id: prop.fn_trouxas, folhas: [fn_trouxas]}
+elementos:
+  - {nome: fn_trouxas, forma: trouxas}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

@@ -1,0 +1,9 @@
+# D-245: o que há para levar nas casas do Fundo.
+- id: bau_brill
+  name: Baú dos Brill
+  at: fornal_casa_brill/bau
+  owner: elsa_brill
+  restockDays: 0
+  items:
+    - {item: pregos, qty: 3}
+    - {item: camisa_linho, qty: 1}

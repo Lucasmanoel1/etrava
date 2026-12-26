@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 5, 30 dias
-hash: 2e1d9ab811ee77dc3b80d7c5bad6309cf002c7a5c83659c5e3bff83fb03334b8
+hash: 325277247a147553c5b9ac8efd1aec366c622570cb800a59f16a4e2c0ea84b6c
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d11 08:00 → estabilizada d22 16:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 12:00 → comitiva d9 08:00 → carta d19 23:00 → partiu d21 10:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 08:00 → registrado d18 12:00 → desfecho ambiguo
@@ -284,6 +284,8 @@ cronica: d23 14:00 [npc] O carroceiro: present
 cronica: d23 14:00 [npc] Guarda da caravana: present
 cronica: d23 14:00 [npc] Guarda da caravana: present
 cronica: d23 22:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d23 22:00 [prop] trouxas_olga agora está: levadas
+cronica: d23 22:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d24 11:00 [arco] A moeda de Caldris: o Cadinho passou a aceitar a moeda de Caldris pelo peso, e o entreposto continua recusando [desfecho ambiguo]
 cronica: d24 12:00 [npc] A caravaneira: away
 cronica: d24 12:00 [npc] O carroceiro: away

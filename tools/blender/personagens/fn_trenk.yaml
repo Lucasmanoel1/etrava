@@ -3,14 +3,15 @@ tipo: personagem
 id: fn_trenk
 manifesto: {id: personagem.fn_trenk, papel: comum}
 ficha:
+  dorme: true
   idade: 39
   oficio: operária de oficina, fala pelo sindicato
   traco: paletó curto azul + faixa vermelha no braço + saia longa escura + ficha de latão + cabelo preso
   postura: ereta, queixo firme, passo largo
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-245: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 1.05, fps: 8, balanco: 1.0}
 corpo: {altura: 1.66, corpo: medio, sexo: f, cabeca: 1.25}

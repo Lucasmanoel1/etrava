@@ -1,0 +1,38 @@
+# Elsa Brill (D-245). Costura para fora e arruma a casa que acabou de pagar. O marido não contou, e ela estranha as prateleiras.
+id: elsa_brill
+name: Elsa Brill
+layer: C
+sprite: personagem.elsa_brill
+faction: fornal
+about: "Costura em casa, no lado leste do Fundo. Acabou de pagar a casa e fala dela com todo mundo."
+relations: [{npc: henrik_brill, kind: familia}]
+schedule:
+  - {from: "08:00", to: "13:00", do: lavar, at: fornal_fundo/tanque_2, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "13:00", to: "18:00", do: sentar, at: fornal_fundo/banco_cais_2, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "18:00", to: "08:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "06:00", to: "09:00", do: preparar, at: fornal_casa_brill/fogao}
+  - {from: "09:00", to: "11:00", do: conversar, at: fornal_fundo/casa_leste_fora}
+  - {from: "11:00", to: "13:00", do: preparar, at: fornal_casa_brill/fogao}
+  - {from: "13:00", to: "18:00", do: sentar, at: fornal_casa_brill/janela}
+  - {from: "18:00", to: "19:30", do: jantar, at: fornal_casa_brill/mesa_2}
+  - {from: "19:30", to: "21:30", do: sentar, at: fornal_casa_brill/janela}
+  - {from: "21:30", to: "06:00", do: dormir, at: fornal_casa_brill/cama_2}
+falas:
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Pagaram direito, e adiantado. Fiquei com raiva até de não poder ter raiva."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Onze anos pagando. Fui dona de uma casa por quarenta dias. Contei."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Trouxe a cortina. A janela daqui é menor. Dobrei."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Ele sabia. Três prateleiras ele fez para não me dizer uma frase."}
+  - {when: {all: [{here: fornal_casa_brill}, {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}]}, text: "Dizem que vão derrubar umas casas aí para o leste. Coitados. (olha para a janela) Leste é para lá, não é?"}
+  - {when: {here: fornal_casa_brill}, text: "Ele fez outra prateleira. Eu já não tenho o que pôr em cima. Pus um limão."}
+  - {when: {here: fornal_casa_brill}, text: "Aquela do meio da sala? Diz ele que é moderno."}
+  - {when: {here: fornal_casa_brill}, text: "Homem quando apronta ou bebe ou dá presente. O meu serra. Eu fico contando as tábuas."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Esta calçada em frente é minha. A do lado é da Companhia, use a dela."}
+  - {when: {weather: sol}, text: "Olha a luz nesta parede. Onze anos, e eu nunca tinha visto a cor dela."}
+  - {text: "Quitei em outubro. Está no papel, com selo. Quer ver o papel?"}
+  - {text: "A do lado vive de mala pronta. Dá azar. Já disse a ela, e ela me ofereceu um caixote."}
+  - {text: "Quero plantar uma roseira. Dizem que com essa fuligem não pega. A minha vai pegar."}
+  - {text: "Bainha, uma ficha. Botão, eu prego de graça, se for bonito."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Sai da minha porta. Minha, ouviu? Está no papel."
+  - "Tenho a boca cheia de alfinete e uma vontade enorme de cuspir."
+  - "Você tem cara de cobrador. Já não devo nada a filho da puta nenhum."

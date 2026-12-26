@@ -1,0 +1,25 @@
+# tamo_rassen (D-245): Tamo Rassen, dos Cantões, carvoeiro. Casas do Fundo e do Meio de Fornal; dorme à vista.
+tipo: personagem
+id: tamo_rassen
+manifesto: {id: personagem.tamo_rassen, papel: comum}
+ficha:
+  dorme: true
+  idade: 34
+  oficio: carregador de carvão
+  traco: lenço azul dos Cantões no pescoço + colete cinza + braços de fora + cabelo preto
+  postura: costas retas, mãos abertas
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 0.9}
+corpo: {altura: 1.75, corpo: medio, cabeca: 1.2}
+cores: {pele: pele_escura}
+roupa:
+  - {peca: camisa, rampa: la_crua, manga: arregacada}
+  - {peca: colete, rampa: tecido_cinza}
+  - {peca: calca, rampa: quase_preto}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: lenco_pescoco, rampa: tecido_azul}

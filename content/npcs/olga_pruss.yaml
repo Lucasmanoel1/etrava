@@ -1,0 +1,36 @@
+# Olga Pruss, viúva (D-245). Despejada três vezes, vive com a mudança amarrada. Tem medo e fala mal de quem vem dos Cantões;
+# quando o traçado passa, quem lhe dá cama são os Rassen. Ninguém comenta.
+id: olga_pruss
+name: Olga Pruss
+layer: C
+sprite: personagem.olga_pruss
+faction: fornal
+about: "Viúva do lado leste do Fundo. Foi despejada três vezes e não desamarra mais as caixas."
+schedule:
+  - {from: "09:00", to: "12:00", do: sentar, at: fornal_fundo/cortico_sul_fora, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "12:00", to: "20:00", do: sentar, at: fornal_casa_rassen/esteiras, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "20:00", to: "09:00", do: dormir, at: fornal_casa_rassen/cama_visita, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "07:00", to: "09:00", do: preparar, at: fornal_casa_pruss/fogao}
+  - {from: "09:00", to: "11:00", do: esperar, at: fornal_fundo/casa_leste_2_fora}
+  - {from: "11:00", to: "17:00", do: sentar, at: fornal_casa_pruss/banco}
+  - {from: "17:00", to: "20:00", do: contar, at: fornal_casa_pruss/contas}
+  - {from: "20:00", to: "07:00", do: dormir, at: fornal_casa_pruss/cama}
+falas:
+  - {when: {all: [{here: fornal_casa_rassen}, {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}]}, text: "Eles me deram a cama. Põem sal no pão. Eu não disse nada, e olha que eu digo."}
+  - {when: {all: [{here: fornal_casa_rassen}, {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}]}, text: "Desamarrei uma caixa. Só uma. A menina precisava de panela."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Quarta vez. Desta eu saí andando na frente, e o fiscal atrás, com a minha cadeira."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "O que eu dizia dessa gente dos Cantões? Dizia. Agora eu durmo lá, e durmo."}
+  - {when: {all: [{here: fornal_casa_pruss}, {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}]}, text: "Já leu o papel? Eu nem preciso. Conheço a cola."}
+  - {when: {here: fornal_casa_pruss}, text: "Do canal nos tiraram para fazer o canal. Do gasômetro, para fazer o gasômetro. Pobre mora sempre no lugar de alguma coisa."}
+  - {when: {here: fornal_casa_pruss}, text: "Senta no banco. O banco não vai. O banco é da casa."}
+  - {when: {here: fornal_casa_pruss}, text: "Tirei a fechadura e guardei. É minha. A porta é deles."}
+  - {when: {here: fornal_casa_pruss}, text: "Nove volumes. Se eu disser dez, é que você trouxe alguma coisa. Se eu disser oito, eu grito."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Eu já fui posta na rua por gente mais bem vestida que você."}
+  - {text: "A moça do lado quer plantar roseira. Eu dei um caixote a ela. Não entendeu."}
+  - {text: "Do outro lado do canal só tem salgado. Fedem a peixe e mandam dinheiro para fora. O meu marido dizia. Ele nunca foi lá ver."}
+  - {text: "Quem espera o papel chegar carrega no escuro. Eu carrego de manhã."}
+  - {text: "Está olhando o quê? Se é a bolsa, tem linha e um dente meu."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Você tem mão de fiscal. Tira ela daí."
+  - "Já enterrei um marido e três endereços. Quer entrar na conta?"
+  - "Velha não é surda. É seletiva. Passa."

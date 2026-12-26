@@ -1,0 +1,16 @@
+# D-245: as casas do Fundo e do Meio. gradlew :game-client:captures -Proteiro=casas_fornal -Psaida=docs/capturas/casas_fornal
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: brill, area: fornal_lanternas, cmds: ["hora 15", "area fornal_casa_brill", "zoom 2"]}
+  - {nome: brill_noite, area: fornal_lanternas, cmds: ["hora 23", "area fornal_casa_brill", "zoom 2"]}
+  - {nome: pruss, area: fornal_lanternas, cmds: ["hora 14", "area fornal_casa_pruss", "zoom 2"]}
+  - {nome: pruss_vazia, area: fornal_lanternas, cmds: ["arco c3_tracado sem_greve", "hora 14", "area fornal_casa_pruss", "zoom 2"]}
+  - {nome: rassen, area: fornal_lanternas, cmds: ["hora 19", "area fornal_casa_rassen", "zoom 2"]}
+  - {nome: rassen_olga, area: fornal_lanternas, cmds: ["arco c3_tracado sem_greve", "hora 23", "area fornal_casa_rassen", "zoom 2"]}
+  - {nome: hask, area: fornal_lanternas, cmds: ["hora 19", "area fornal_casa_hask", "zoom 2"]}
+  - {nome: hask_noite, area: fornal_lanternas, cmds: ["hora 23", "area fornal_casa_hask", "zoom 2"]}
+  - {nome: trenk, area: fornal_lanternas, cmds: ["hora 19", "area fornal_casa_trenk", "zoom 2"]}
+  - {nome: trenk_noite, area: fornal_lanternas, cmds: ["hora 23", "area fornal_casa_trenk", "zoom 2"]}
+  - {nome: porta_brill, area: fornal_fundo, cmds: ["hora 10", "tp 59 27", "zoom 2"]}
+  - {nome: porta_hask, area: fornal_meio, cmds: ["hora 10", "tp 60 22", "zoom 2"]}
+  - {nome: voz_cortico, area: fornal_fundo, cmds: ["hora 10", "tp 87 27", "zoom 2", "ir 87 24.7"], quadros: 130}

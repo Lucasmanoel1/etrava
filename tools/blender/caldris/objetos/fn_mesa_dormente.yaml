@@ -1,0 +1,11 @@
+# D-245: Mesa feita de dormentes. Pegada 2 x 1 m, altura 1.0 m.
+# Formas em caldris/moveis_casas.py; pegada em content/props/casas_fornal.yaml.
+tipo: moveis_casas
+id: fn_mesa_dormente
+quadro: [226, 152]
+ancora: [113, 88]
+manifesto:
+  - {id: prop.fn_mesa_dormente, folhas: [fn_mesa_dormente]}
+elementos:
+  - {nome: fn_mesa_dormente, forma: mesa_dormente}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

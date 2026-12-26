@@ -1,0 +1,39 @@
+# Henrik Brill, carpinteiro (D-245). Corta dormente para a ferrovia e sabe por onde ela passa. Não contou à mulher: faz prateleira.
+id: henrik_brill
+name: Henrik Brill
+layer: C
+sprite: personagem.henrik_brill
+faction: fornal
+about: "Carpinteiro do pátio de carga. Mora no lado leste do Fundo e não para de fazer prateleira."
+relations: [{npc: elsa_brill, kind: familia}]
+schedule:
+  # depois que o traçado passa (c3_tracado), os dois vão para o cortiço de Hedda Lom
+  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_fundo/carga_1, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "14:00", to: "20:00", do: sentar, at: fornal_fundo/banco_cais, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "20:00", to: "05:30", do: dormir, at: fornal_fundo/cortico_porta, hidden: true, when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}}
+  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_casa_brill/bancada, days: [dom]}
+  - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_fundo/carga_1}
+  - {from: "14:00", to: "18:00", do: trabalhar, at: fornal_casa_brill/bancada}
+  - {from: "18:00", to: "19:30", do: jantar, at: fornal_casa_brill/mesa_1}
+  - {from: "19:30", to: "21:30", do: sentar, at: fornal_casa_brill/mesa_1}
+  - {from: "21:30", to: "05:30", do: dormir, at: fornal_casa_brill/cama_1}
+falas:
+  - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Pagaram a casa. Contei as fichas e deu certinho. Nunca vi tanto dinheiro valer tão pouco."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Fui eu que cortei o dormente que passou na minha cozinha. Está bem cortado."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Trouxe a mesa. Não coube. Está lá fora, na chuva, melhor do que eu."}
+  - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "A Elsa perguntou desde quando eu sabia. Eu disse a verdade. Foi pior do que o trem."}
+  - {when: {all: [{here: fornal_casa_brill}, {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}]}, text: "(baixo) Se viu o edital, não fala dele aqui dentro. Ela está medindo a cortina."}
+  - {when: {here: fornal_casa_brill}, text: "Esta aqui aguenta oitenta quilos. Não tem nada de oitenta quilos nesta casa. Só para saber."}
+  - {when: {here: fornal_casa_brill}, text: "A mesa é de dormente refugado. O fiscal disse que estava torto. Torto é ele."}
+  - {when: {here: fornal_casa_brill}, text: "Enquanto a plaina canta ela não me pergunta nada."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Tenho formão, serrote e pouca conversa para você."}
+  - {when: {here: fornal_fundo}, text: "Doze por dia. Dois metros e meio cada. Se eu deitar todos em fila, dá na minha porta."}
+  - {when: {weather: chuva_fina}, text: "Madeira molhada mente. Hoje eu não meço nada."}
+  - {text: "Vão me pagar por dormente até a estação. Depois eu não sei. Ninguém corta dormente depois."}
+  - {text: "Prego torto a gente endireita. O resto a gente prega torto."}
+  - {text: "Minha mulher acha que eu gosto de prateleira. (coça a barba) Gosto."}
+  - {text: "Não encosta aí, que solta farpa."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Tô com prego na boca. Aproveita e entende o recado."
+  - "Mede duas vezes antes de falar comigo. Você não mediu nenhuma, porra."
+  - "Vai conversar com a madeira do Alto, que é oca."

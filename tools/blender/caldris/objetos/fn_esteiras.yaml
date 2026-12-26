@@ -1,0 +1,11 @@
+# D-245: Esteiras enroladas e a mesinha do sal. Pegada 2 x 1 m, altura 1.25 m.
+# Formas em caldris/moveis_casas.py; pegada em content/props/casas_fornal.yaml.
+tipo: moveis_casas
+id: fn_esteiras
+quadro: [226, 164]
+ancora: [113, 100]
+manifesto:
+  - {id: prop.fn_esteiras, folhas: [fn_esteiras]}
+elementos:
+  - {nome: fn_esteiras, forma: esteiras}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

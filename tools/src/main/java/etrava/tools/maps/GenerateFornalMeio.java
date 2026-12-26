@@ -141,7 +141,6 @@ public final class GenerateFornalMeio {
         m.spot("banca_2", 34.0, 34.8);
         m.spot("banca_3", 37.0, 34.8);
         m.spot("oficina_trenk", 22.0, 19.7);
-        m.spot("casa_hask", 33.0, 21.5);
         m.spot("adal_mesa", 40.5, 22.7);
         m.spot("alto_subida", 39.5, 8.8);
         m.spot("rua", 25.0, 21.5);
@@ -177,6 +176,11 @@ public final class GenerateFornalMeio {
         m.spot("varal", 80.5, 16.5);
         m.spot("parapeito", 24.0, 11.4);
         m.spot("vista", 24.0, 12.4);
+
+        // D-245: as duas casas do traçado são a de Hask e a de Trenk, parede com parede
+        m.spawn("casa_tracado_1", 58.5, 20.9);
+        m.spawn("casa_tracado_2", 63.5, 20.9);
+        m.spot("casa_tracado_1_fora", 60.3, 20.4);
 
         conferirAlcance(m);
         return m;

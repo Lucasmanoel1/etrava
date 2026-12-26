@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 5, 30 dias
-hash: e714990f48eb594ee399ae4919537b606eae6aea32aab944ad9c975d188e059c
+hash: c5b0390b4ddd550a3d4114e695f81981fdd8f33e6acb3c111fc3342cbd1191ea
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d11 08:00 → estabilizada d22 16:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 12:00 → comitiva d9 08:00 → carta d19 23:00 → partiu d21 10:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 08:00 → registrado d18 12:00 → desfecho ambiguo
@@ -1213,6 +1213,8 @@ cronica: d23 21:00 [jogador.area] Foi para oficina
 cronica: d23 21:00 [jogador.area] Foi para vila
 cronica: d23 21:00 [jogador.area] Foi para estrada
 cronica: d23 22:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d23 22:00 [prop] trouxas_olga agora está: levadas
+cronica: d23 22:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d23 22:00 [jogador.area] Foi para oficina
 cronica: d23 22:00 [jogador.area] Foi para estrada
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã

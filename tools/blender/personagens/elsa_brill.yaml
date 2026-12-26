@@ -1,0 +1,24 @@
+# elsa_brill (D-245): Elsa Brill. Casas do Fundo e do Meio de Fornal; dorme à vista.
+tipo: personagem
+id: elsa_brill
+manifesto: {id: personagem.elsa_brill, papel: comum}
+ficha:
+  dorme: true
+  idade: 36
+  oficio: costura em casa
+  traco: vestido oliva + avental claro + cabelo castanho preso, sem lenço
+  postura: ereta, passo ligeiro
+  trabalho: trabalhar_bancada
+pixelorama: true
+quadro: [88, 104]
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 0.9}
+corpo: {altura: 1.62, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: tecido_oliva, manga: arregacada}
+  - {peca: saia, rampa: tecido_oliva, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: preso}
+  - {peca: avental, rampa: linho}

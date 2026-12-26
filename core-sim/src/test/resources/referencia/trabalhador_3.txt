@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 3, 30 dias
-hash: 1bea911ce3309f501214354515537dfb83822c03e073703164b58dd7e443d2c5
+hash: 22f0873374eeffcb587f92b63f336a26737ce710b52069c1b8e6775e23c70895
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 08:00 → vozes d9 07:00 → impasse d12 20:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 07:00 → comitiva d8 08:00 → carta d18 12:00 → encontrado d19 22:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d12 03:00 → tapado d19 11:00 → desfecho ambiguo
@@ -1203,6 +1203,8 @@ cronica: d25 00:00 [npc] O carroceiro: present
 cronica: d25 00:00 [npc] Guarda da caravana: present
 cronica: d25 00:00 [npc] Guarda da caravana: present
 cronica: d25 02:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d25 02:00 [prop] trouxas_olga agora está: levadas
+cronica: d25 02:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d25 05:00 [arco] A conta de Lídia: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia [desfecho leve]
 cronica: d25 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d25 06:00 [jogador.area] Foi para oficina

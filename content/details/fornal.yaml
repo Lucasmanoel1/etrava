@@ -171,7 +171,7 @@
   deep: {min: 27, text: "Há dois carimbos em cada folha. O da Companhia você conhece. O outro é redondo e não tem nome nenhum.", effects: [{learn: {who: player, fact: papel_com_dois_carimbos, certainty: read}}]}
 - id: casa_hask_det
   area: fornal_meio
-  at: [33.4, 22.6]
+  at: [57.2, 19.6]
   name: A porta de Hask
   see:
     - {text: "Porta limpa, capacho gasto, três pares de sapatos de criança. Na caixa do correio, um envelope da Companhia, fechado há dias."}

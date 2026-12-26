@@ -1,0 +1,26 @@
+# olga_pruss (D-245): Olga Pruss, viúva, três vezes despejada. Casas do Fundo e do Meio de Fornal; dorme à vista.
+tipo: personagem
+id: olga_pruss
+manifesto: {id: personagem.olga_pruss, papel: comum}
+ficha:
+  dorme: true
+  idade: 67
+  oficio: viúva
+  traco: manta cinza + saia preta + cabelo grisalho preso + bolsa a tiracolo que não tira
+  postura: curvada, passo curto
+  trabalho: nenhum
+pixelorama: true
+quadro: [88, 104]
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.8, fps: 8, balanco: 0.9}
+corpo: {altura: 1.54, corpo: magro, sexo: f, idade: velho, postura: curvada, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: quase_preto, manga: longa}
+  - {peca: saia, rampa: quase_preto, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: xale, rampa: tecido_cinza}
+  - {peca: cinto, rampa: couro}
+  - {peca: bolsa, rampa: couro}

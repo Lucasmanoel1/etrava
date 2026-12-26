@@ -1,0 +1,35 @@
+# Meta Hask, mulher do supervisor (D-245). A casa consta da planta do traçado; ela leu a carta contra a luz e não contou a ele.
+# Um dos quatro filhos morreu. Ninguém diz: ela conta três, ele conta quatro.
+id: meta_hask
+name: Meta Hask
+layer: C
+sprite: personagem.meta_hask
+faction: fornal
+about: "Mulher de Brenn Hask. Mora no Meio, varre a calçada às nove e sabe de tudo o que passa pela parede."
+relations: [{npc: fn_supervisor, kind: familia}]
+schedule:
+  - {from: "06:00", to: "09:00", do: preparar, at: fornal_casa_hask/fogao}
+  - {from: "09:00", to: "11:00", do: varrer, at: fornal_meio/casa_tracado_1_fora}
+  - {from: "11:00", to: "14:00", do: preparar, at: fornal_casa_hask/fogao}
+  - {from: "14:00", to: "18:00", do: sentar, at: fornal_casa_hask/mesa_2}
+  - {from: "18:00", to: "19:00", do: preparar, at: fornal_casa_hask/fogao}
+  - {from: "19:00", to: "20:00", do: jantar, at: fornal_casa_hask/mesa_2}
+  - {from: "20:00", to: "21:30", do: sentar, at: fornal_casa_hask/sofa}
+  - {from: "21:30", to: "06:00", do: dormir, at: fornal_casa_hask/cama_2}
+falas:
+  - {when: {all: [{here: fornal_casa_hask}, {time: {hourFrom: 19, hourTo: 22}}]}, text: "Esse barulho? É a vizinha. Costura até tarde. Nunca a vi de roupa nova."}
+  - {when: {all: [{here: fornal_casa_hask}, {flag: visto.casa_hask_det}]}, text: "A carta eu pus contra a lamparina. Dá para ler tudo. Ele não me perguntou, e eu não me ofereci."}
+  - {when: {here: fornal_casa_hask}, text: "Os três estão lá em cima. Quando ele chega, eles andam na ponta do pé. Ninguém mandou."}
+  - {when: {here: fornal_casa_hask}, text: "No sofá não. É para visita. (olha para você) Visita de outro tipo."}
+  - {when: {here: fornal_casa_hask}, text: "Ele come olhando a lousa. Eu pus a lousa lá para ele comer em casa."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Vou varrer aí onde você está. Agora."}
+  - {when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}, text: "Na fila do mercado ninguém mais me passa na frente. Também ninguém fala comigo."}
+  - {when: {weather: sol}, text: "Com esse sol se vê o pó. Eu preferia não."}
+  - {text: "Meu marido não manda parar ninguém. Ele anota quem parou. É outra coisa, ele diz."}
+  - {text: "Lá embaixo dizem que ele tem coração de lousa. Lousa ao menos se limpa."}
+  - {text: "Bom dia. Vai passar? Então passe pelo seco."}
+  - {text: "Viro o colarinho dele do avesso e dura mais um ano. O outro lado também já está no fim."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Se é para falar do meu marido, a fila começa lá embaixo e eu não atendo."
+  - "Gente do Fundo sobe a escada e já acha que a calçada é pública."
+  - "Eu tenho vassoura, balde e dor de cabeça. Escolha."

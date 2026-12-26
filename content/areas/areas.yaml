@@ -381,6 +381,9 @@
     - {spot: lavanderia_porta, to: fornal_lavanderia, spawn: porta}
     - {spot: beco_lanternas, to: fornal_lanternas, spawn: beco}       # D-234
     - {spot: rua_leste, to: fornal_lanternas, spawn: ladeira}
+    - {spot: casa_leste, to: fornal_casa_brill, spawn: porta}         # D-245
+    - {spot: casa_leste_2, to: fornal_casa_pruss, spawn: porta}
+    - {spot: cortico_sul, to: fornal_casa_rassen, spawn: porta}
 
 # F5-05: o Meio de Fornal (56 x 40 m).
 - id: fornal_meio
@@ -395,6 +398,8 @@
     - {spot: escada_fundo, to: fornal_fundo, spawn: escada}
     - {spot: assembleia_porta, to: fornal_assembleia, spawn: porta}
     - {spot: tornearia_porta, to: fornal_tornearia, spawn: porta}     # D-211
+    - {spot: casa_tracado_1, to: fornal_casa_hask, spawn: porta}      # D-245
+    - {spot: casa_tracado_2, to: fornal_casa_trenk, spawn: porta}
 
 # F5-06: os quatro interiores de Fornal.
 - id: fornal_quarto
@@ -639,3 +644,64 @@
   ambience: amb.interior
   exits:
     - {spot: porta, to: fornal_lanternas, spawn: casa_4}
+
+# D-245: as casas do Fundo e do Meio.
+- id: fornal_casa_brill
+  name: A casa das prateleiras
+  place: Fornal
+  location: fornal
+  map: fornal_casa_brill.tmj
+  mapPos: [0.57, 0.51]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: casa_leste}
+
+- id: fornal_casa_pruss
+  name: A casa de Olga Pruss
+  place: Fornal
+  location: fornal
+  map: fornal_casa_pruss.tmj
+  mapPos: [0.58, 0.51]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: casa_leste_2}
+
+- id: fornal_casa_rassen
+  name: O quarto dos Rassen
+  place: Fornal
+  location: fornal
+  map: fornal_casa_rassen.tmj
+  mapPos: [0.49, 0.57]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_fundo, spawn: cortico_sul}
+
+- id: fornal_casa_hask
+  name: A casa de Hask
+  place: Fornal
+  location: fornal
+  map: fornal_casa_hask.tmj
+  mapPos: [0.56, 0.42]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_meio, spawn: casa_tracado_1}
+
+- id: fornal_casa_trenk
+  name: A casa de Rosa Trenk
+  place: Fornal
+  location: fornal
+  map: fornal_casa_trenk.tmj
+  mapPos: [0.57, 0.42]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_meio, spawn: casa_tracado_2}

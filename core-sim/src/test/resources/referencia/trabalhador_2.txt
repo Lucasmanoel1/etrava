@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 2, 30 dias
-hash: 0063753a16a5aa51105a8cff4e9811123bd536f467c01c69a91ae6a604b8b9d1
+hash: 43760836e5876ba84da58104fc06d718f88507cc4a9580f2ffeee0d198acf71d
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 06:00 → vozes d8 12:00 → impasse d11 21:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 08:00 → comitiva d8 17:00 → carta d19 04:00 → encontrado d20 06:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 14:00 → registrado d18 18:00 → desfecho ambiguo
@@ -1245,6 +1245,8 @@ cronica: d26 01:00 [arco] A moeda de Caldris: Brasa-Velha combinou de não pegar
 cronica: d26 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d26 06:00 [jogador.area] Foi para oficina
 cronica: d26 08:00 [arco] O traçado: a greve durou três dias, a guarda desmontou o piquete, e o turno inteiro pagou a multa [desfecho tragico]
+cronica: d26 08:00 [prop] trouxas_olga agora está: levadas
+cronica: d26 08:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d26 10:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d26 10:00 [npc] A caravaneira: present
 cronica: d26 10:00 [npc] O carroceiro: present

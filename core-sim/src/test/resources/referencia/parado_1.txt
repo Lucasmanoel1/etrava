@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 1, 30 dias
-hash: 206efd575199b42fcff45418daf89fae31aa123963b9a684f5135fdd2adab288
+hash: 69cf41108d526f8dd2c53c5d194cf0200d3a2794308b0a1932f6f734e5ad8e8a
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -302,6 +302,8 @@ cronica: d26 04:00 [arco] O nó de cobre: em Covelas procuram de quem é a culpa
 cronica: d26 04:00 [npc] Evaristo, das miudezas: away
 cronica: d26 06:00 [arco] O irmão transferido: Emil Kell voltou ao mercado e parou de perguntar pelo irmão [desfecho ambiguo]
 cronica: d26 08:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d26 08:00 [prop] trouxas_olga agora está: levadas
+cronica: d26 08:00 [prop] trouxas_olga_sul agora está: chegaram
 cronica: d26 10:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d26 10:00 [npc] A caravaneira: present
 cronica: d26 10:00 [npc] O carroceiro: present

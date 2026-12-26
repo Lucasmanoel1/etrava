@@ -1829,3 +1829,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Venda sem etiqueta:** só depois de Azambuja confiar (opinião 6; cada resgate em dia vale 3). Paga inteiro pelo que vem de longe e metade pelo que é de Fornal. Descartado: o dono achar a peça na vitrine, porque Azambuja não seria burro a esse ponto.
 - **Três peças** que só valem dinheiro (relógio, castiçal, broche) e onde achá-las. O relógio também está no baú de Lauro.
 - **Retrato** de Lídia: busto do Blender, provisório; pedido pronto em `tools/dreamina/retratos_lanternas.sh`.
+
+## D-245 — As oito portas do Fundo e do Meio, e o traçado que esvazia duas
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim ao próximo passo da D-244. Espinha em `docs/expansao/demo/FORNAL-CASAS.md`.
+- **Cinco cômodos** (Brill, Olga Pruss, Rassen, Hask, Trenk) e **dois cortiços** que só respondem pela porta. O cortiço por dentro continua na onda 4 de `FORNAL-GRANDE.md`.
+- **A porta de Hask** era um ponto no meio da rua, sem casa. Passou para a primeira casa do traçado, e Trenk mora na segunda, parede com parede. Descartado: construir uma casa nova na praça, que mudaria a colisão aprovada.
+- **O traçado tem consequência que se vê:** nos quatro desfechos de `c3_tracado` as duas casas do lado leste ficam vazias. Os Brill vão para o cortiço; Olga vai para a casa dos Rassen, que ela xingava. O jogador não tem como impedir (C3).
+- **Reservado que não é cama:** na casa de Trenk o limite é o canto do prelo.
+- **Rotinas:** Hask janta em casa das 19 às 20 h; Trenk imprime em casa das 19 às 21 h. Os dois dormem à vista, em vez de sumir na rua.
+- **Seis corpos próprios** para os moradores novos, em vez de figurantes repetidos. Quatro móveis novos: mesa de dormente, mudança amarrada (com estado), prelo e esteiras.
+- **Crônicas de referência regravadas:** nenhum arco mudou; entraram as caixas de Olga.
+- **Máquina:** `renderArt` rodado com `-Pprocessos=3`; o `local.properties` ainda diz 5, acima do limite combinado.
