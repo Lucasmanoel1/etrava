@@ -180,8 +180,8 @@
   attackTime: 2.0
   windup: 0.7
   recoil: 0.8
-  aggro: 10
-  leash: 12
+  aggro: 22
+  leash: 24
   flee: 0.2
   surrender: 0.8
   money: 3
@@ -209,8 +209,8 @@
   attackTime: 1.9
   windup: 0.55
   recoil: 1.2
-  aggro: 10
-  leash: 12
+  aggro: 22
+  leash: 24
   flee: 0.45
   surrender: 0.4
   money: 1

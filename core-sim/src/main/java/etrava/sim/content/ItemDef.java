@@ -28,7 +28,7 @@ public record ItemDef(String id, String name, String description, double weight,
         String text, Integer durability, List<String> repairWith, Integer repairSkill) {
 
     public static final List<String> CATEGORIES = List.of("arma", "armadura", "ferramenta", "consumivel",
-            "material", "mercadoria", "documento", "especial");
+            "material", "mercadoria", "documento", "especial", "improviso");
     public static final List<String> SLOTS = List.of("mainHand", "offHand", "body", "head", "accessory");
 
     /** Item e quantidade, como aparece em estoques, contêineres e na origem. */
