@@ -244,6 +244,8 @@ class EconomyTest {
 
         goTo(sim, "taberneira");
         step(sim, new Command.Talk("taberneira"));
+        assertNull(sim.view().dialogue(), "de mal, ela responde torto primeiro (D-240)");
+        step(sim, new Command.Talk("taberneira"));
         assertNotNull(sim.view().dialogue());
         step(sim, new Command.Choose(choiceIndex(sim, "O que tem no caldeirão")));
         assertTrue(sim.view().dialogue().text().startsWith("Para você a cozinha fechou"));

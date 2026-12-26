@@ -14,3 +14,7 @@ schedule:
   - {from: "00:00", to: "23:59", do: dormir, at: brasa_velha/casa_8_porta, hidden: true, when: {all: [{flag: denunciou_tisa}, {not: {flag: tisa_voltou}}]}}
   - {from: "07:00", to: "17:00", do: carregar, at: brasa_velha/patio_banca_4}
   - {from: "17:00", to: "07:00", do: dormir, at: brasa_velha/casa_8_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não tenho nome pra você. Tenho dedo."
+  - "Já carreguei muito peso morto. De graça, não carrego."
+  - "Vira. Anda. Isso, continua."

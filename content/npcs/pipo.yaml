@@ -18,3 +18,7 @@ schedule:
   - {from: "13:00", to: "17:30", do: brincar, at: vila/praca}
   - {from: "17:30", to: "19:00", do: esconder, at: vila/pomar_fundo}
   - {from: "19:00", to: "20:00", do: em_casa, at: vila/casa_bento}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não falo com você. Tô de mal até sexta."
+  - "Meu pai disse que você não presta. Meu pai fala isso de todo mundo, mas de você ele gritou."
+  - "Tenho um sapo no bolso e vou jogar."

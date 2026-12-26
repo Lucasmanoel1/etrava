@@ -33,3 +33,8 @@ companion:
     - {when: {knows: {who: npc, fact: jogador_roubou}}, node: sai_roubo}
   remarks: ambient/vessa_estrada.yaml
   witnesses: true
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Contei você entrando. Agora vou contar você saindo."
+  - "Já me chamaram de sapatão, de cadela e de estrangeira hoje. Você vem com o quê de novo?"
+  - "Levei uma facada nesse braço. Foi mais agradável."
+  - "Um passo para trás. Outro. Agora está bom, fica aí até morrer."

@@ -405,7 +405,8 @@ class ArcsTest {
         sim.submit(new Command.Talk("aldea"));
         List<SimEvent> events = run(sim, 30 * 20);
         assertNull(sim.view().dialogue(), "recusa de diálogo (RF-089)");
-        assertTrue(events.contains(new SimEvent.AmbientLine(null, "aldea", "Com você eu não falo.")));
+        assertTrue(events.stream().anyMatch(e -> e instanceof SimEvent.AmbientLine l && "aldea".equals(l.npcId())
+                && content.npcs().get("aldea").recusaList().contains(l.text())));
     }
 
     @Test

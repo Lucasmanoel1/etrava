@@ -17,3 +17,7 @@ schedules:
   assembleia:   # B1: a assembleia no pátio
     - {from: "00:00", to: "12:00", do: conversar, at: brasa_velha/patio_banca_3}
     - {from: "12:00", to: "00:00", do: conversar, at: brasa_velha/patio_banca_3}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Eu escrevo o nome dos bons, quando morrem. Você vai ficar em branco."
+  - "Já enterrei rapaz que valia três de você."
+  - "Tenha a decência de sair calado."

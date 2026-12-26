@@ -486,9 +486,8 @@ class GrupoTest {
         w.npcs.get(C).x = sim.view().playerX() + 3.5;
         w.npcs.get(C).y = sim.view().playerY();
         sim.submit(new Command.Talk(C));
-        sim.step();
-        assertNotNull(w.dialogue, "a 3,5 m ela conversa sem o jogador andar");
-        assertEquals(C, w.dialogue.npcId);
+        assertTrue(sim.step().contains(new SimEvent.AmbientLine(null, C, "Estou com você.")), "a 3,5 m ela responde sem o jogador andar");
+        assertNull(w.dialogue, "só uma frase: sem tela (D-240)");
     }
 
     @Test

@@ -14,3 +14,7 @@ schedule:
   - {from: "12:00", to: "14:00", do: comer, at: vila/casa_lauro}
   - {from: "14:00", to: "18:00", do: carregar, at: vila/feno}
   - {from: "18:00", to: "00:30", do: jogar, at: taverna/mesa_jogo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não jogo com quem eu queria perder de vista."
+  - "Aposto que você sai agora. Ganhei? Ainda não. Anda."
+  - "Sua sorte acabou antes de você chegar, companheiro."

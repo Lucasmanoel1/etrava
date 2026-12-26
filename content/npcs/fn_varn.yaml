@@ -17,3 +17,7 @@ schedule:
   - {from: "16:00", to: "18:00", do: vigiar, at: fornal_meio/mercado}
   - {from: "18:00", to: "20:00", do: vigiar, at: fornal_fundo/ronda_1}
   - {from: "20:00", to: "08:00", do: dormir, at: fornal_fundo/escada, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Afaste-se. Não é pedido, é a versão educada."
+  - "Eu tenho um cassetete, um relatório e uma noite inteira. Escolhe."
+  - "Sua mãe sabe que você anda assim, solto?"

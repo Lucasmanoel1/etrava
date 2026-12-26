@@ -15,3 +15,8 @@ schedule:
   - {from: "09:30", to: "14:00", do: trabalhar, at: taverna/balcao}
   - {from: "14:00", to: "15:00", do: descansar, at: vila/praca}
   - {from: "15:00", to: "00:00", do: servir, at: taverna/balcao}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "A cerveja é aguada e a paciência também."
+  - "Conheço a sua história toda. Contada por quem apanhou nela."
+  - "Aqui se cospe no chão, se briga e se vomita. E mesmo assim você rebaixa a casa."
+  - "Beberrão, corno e ladrão eu sirvo. Tem limite, e é você."

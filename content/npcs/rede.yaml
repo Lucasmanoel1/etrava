@@ -12,3 +12,7 @@ about: "Do entreposto do sal; caravaneira dos Cantões, prima de Ibbo."
 schedule:
   - {from: "06:00", to: "20:00", do: vender, at: bv_entreposto/balcao}
   - {from: "20:00", to: "06:00", do: dormir, at: bv_entreposto/atras_balcao, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Anotado: não me interessa."
+  - "Vocês chamam a gente de ladrão e voltam porque a comida está sem gosto."
+  - "Os Saran não esquecem dívida nem cara feia. Você me deve as duas."

@@ -235,6 +235,8 @@ public final class Simulation {
     }
 
     public WorldView view() { return world; }
+    /** A condição vale agora? Só consulta: quem chama não usa condição com sorteio ou teste (o validador cobra). */
+    public boolean vale(etrava.sim.rules.Condition c) { return story.test(c, null); }
     /** O estado mutável em si — só para o save, ferramentas e testes; a apresentação usa {@link #view()}. */
     public World stateWorld() { return world; }
     public AreaDef area() { return troca.area(); }

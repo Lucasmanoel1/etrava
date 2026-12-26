@@ -26,3 +26,7 @@ falas:
   - {text: "Você passou ontem também?"}
   - {text: "O vidro daquele poste é meu. O de cima. O de baixo é ruim, é de outro."}
   - {text: "Boa noite. Era isso?"}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Tapei as janelas para isso."
+  - "Não. Com desprezo, desta vez."
+  - "Quebro vidro todo dia sem querer. Hoje eu posso querer."

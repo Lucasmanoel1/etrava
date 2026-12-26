@@ -1,0 +1,23 @@
+# Cosme Rapp: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+id: cosme_rapp
+name: Cosme Rapp
+layer: C
+sprite: personagem.fig_fornal_3
+faction: fornal
+about: "Barbeiro. Corta cabelo, arranca dente e aluga a mesa dos fundos."
+schedule:
+  - {from: "09:00", to: "19:00", do: atender, at: fornal_barbeiro/cadeira}
+  - {from: "19:00", to: "01:00", do: jogar, at: fornal_barbeiro/jogo}
+  - {from: "01:00", to: "09:00", do: dormir, at: fornal_barbeiro/espera, hidden: true}
+falas:
+  - {text: "Barba, dente ou furúnculo? A navalha é a mesma, eu passo um pano."}
+  - {text: "Homem só fala a verdade com lâmina no pescoço. Por isso eu sei tanta merda."}
+  - {text: "O guarda deita aí, fecha os olhos e confia. Todo dia eu penso nisso. Todo dia."}
+  - {text: "Cabelo de vocês do turno sai com fuligem, piolho e um pouco de esperança."}
+  - {text: "Arranquei o errado ontem. Cobrei os dois."}
+  - {text: "Quer jogar? Lá atrás. Leva a carteira e deixa a aliança com o Azambuja."}
+  - {text: "Fui cirurgião de guerra. Não, fui açougueiro. Mas foi na guerra."}
+recusas:
+  - "Senta aí, vai. Com você eu até faço de graça, e só uma vez."
+  - "Seu cabelo está bom. O que está embaixo não tem corte que salve."
+  - "Vaza, antes que a minha mão trema."

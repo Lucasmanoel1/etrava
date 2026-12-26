@@ -21,3 +21,7 @@ falas:
   - {text: "Opa. Conheço você? Não? Então boa noite."}
   - {text: "Se vir o Karl acordado, diz que ele me deve um sabão."}
   - {text: "Tô com o corpo aqui e as costas no armazém."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Tenho duzentas sacas nas costas e você na frente. Tira um dos dois."
+  - "Vai te catar, com todo o respeito que eu não tenho."
+  - "Mexeu nas minhas coisas e quer papo. Tem que ter cu, hein."

@@ -1,0 +1,22 @@
+# Tadeu Lind: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+id: tadeu_lind
+name: Tadeu Lind
+layer: C
+sprite: personagem.fig_fornal_1
+faction: fornal
+about: "Trabalha na Casa de Dona Celeste. Tem vinte e oito anos e já foi noivo de uma moça do Meio."
+schedule:
+  - {from: "19:00", to: "04:00", do: conversar, at: fornal_celeste/sofa_2}
+  - {from: "04:00", to: "13:00", do: dormir, at: fornal_celeste/corredor, hidden: true}
+  - {from: "13:00", to: "19:00", do: beber, at: fornal_celeste/mesa_2}
+falas:
+  - {text: "Sim, eu também. Fecha a boca, que entra mosca."}
+  - {text: "O homem que cuspiu em mim na rua, hoje cedo, vem às quintas."}
+  - {text: "As viúvas querem conversa. Os casados querem segredo. Adivinha quem deixa gorjeta."}
+  - {text: "Meu pai me quebrou o braço quando soube. O braço curou torto, ele morreu reto."}
+  - {text: "Se veio me consertar, a fila dos sacerdotes é do outro lado."}
+  - {text: "Já amei um. Ele se casou. Fui eu que escolhi a gravata."}
+recusas:
+  - "Você é o tipo que bate depois. Passa."
+  - "Não. E olha que eu quase nunca digo."
+  - "Vai para casa ensaiar no espelho e não volta."

@@ -1,11 +1,17 @@
-# Etapa 6 da demo (D-207): o que o passante responde quando o jogador clica nele. Gente sem nome, com pressa e
-# com a vida dela: uma ou duas frases, sem fato, sem enredo, sem nome próprio de ninguém. O cliente sorteia entre
-# todos os blocos que valem na área e na hora, e nada repete até acabarem (não entra no save).
+# O que o passante responde quando o jogador clica nele: uma frase em cima da cabeça, sem tela (D-207, D-240). Gente sem
+# nome, com pressa, com a vida e com os preconceitos dela; no máximo 2 frases, sem fato, sem enredo. Nada repete até acabar.
 #
-#   id:     nome do bloco
-#   areas:  áreas em que valem
-#   de/ate: faixa de hora (opcional; ate <= de atravessa a meia-noite)
-#   falas:  no máximo 2 frases cada; o validador recusa frase repetida
+#   id:      nome do bloco
+#   areas:   áreas em que valem
+#   de/ate:  faixa de hora (opcional; ate <= de atravessa a meia-noite)
+#   quem:    tipos de figuras.yaml que dizem isto (basta um); ausente = qualquer adulto
+#   when:    condição (ex.: {flag: operario_de_fornal}, para falar da origem do jogador); sem chance nem roll
+#   vez:     1 (padrão), 2 ou 3: quantas vezes o jogador já clicou na mesma pessoa
+#   plateia: true = quem diz é alguém ao lado, na terceira insistência
+#   falas:   o validador recusa frase repetida
+#
+# Linguagem sem filtro, por decisão do diretor (D-240). O ódio é do personagem, nunca do narrador; as ofensas a povos são
+# do mundo (unha-preta, salgado), não as nossas; e quem apanha também fala. Jovem (menor) só diz o que é de jovem.
 
 # ---------------------------------------------------------------- o Fundo
 - id: fundo_dia_todo
@@ -190,3 +196,463 @@
     - "Vendi tudo menos o que pesa."
     - "Anda pelo meio, que a beira afunda."
     - "Boa viagem. Volta de dia."
+
+# ================================================================ D-240: sem filtro
+
+- id: rua_sem_paciencia
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  falas:
+    - "Não tenho tempo pra você. Não tenho nem pra mim."
+    - "Te conheço? Então continua assim."
+    - "Vai falar com quem é pago pra ouvir."
+    - "Se é esmola, não. Se é assalto, chegou tarde."
+    - "Porra, justo eu?"
+    - "Fala rápido ou fala com outro."
+    - "Hoje eu já engoli muita merda calado. Não seja a que faltava."
+    - "Tá me olhando por quê? Perdeu um cu igual ao meu?"
+    - "Ninguém me ouve, eu não te ouço. Fica justo."
+    - "Some, que eu tô contando dinheiro de cabeça e já perdi duas vezes."
+    - "Você fede a problema. E a cebola."
+    - "Não sou simpático, não sou guia e não sou seu amigo."
+    - "Pergunta pro caralho da parede, que ela tem tempo."
+    - "Enterrei meu irmão ontem. Fala do tempo, vai, eu te mato."
+    - "Continua andando. É o que eu faço quando não gosto de alguém."
+    - "Três dias sem dormir. Escolhe bem a próxima palavra."
+
+- id: mulher_cansada_de_homem
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [mulher]
+  falas:
+    - "Já tenho homem. Não presta, mas é um só."
+    - "Meu marido está logo ali. É mentira, mas anda como se fosse verdade."
+    - "Se vai dizer que eu fico bonita sorrindo, eu te mostro os dentes."
+    - "Não é por nada, mas da última vez que um moço veio conversar eu fiquei grávida."
+    - "Quer companhia? Compra um cachorro."
+    - "Tenho uma tesoura no avental e uma semana ruim."
+    - "Eu disse oi pra um igual a você. Estou lavando a cueca dele há nove anos."
+    - "Gosto de mulher, moço. Pode fechar a boca agora."
+    - "Olha pro meu rosto quando fala comigo. Isso, aqui em cima."
+    - "O capataz já me passou a mão hoje. A cota de porco acabou."
+    - "Se me seguir, eu grito. E eu grito bem."
+    - "Não sou puta. E se fosse, você não tinha dinheiro."
+    - "Pari quatro, enterrei dois. Você quer falar de quê, mesmo?"
+    - "Estou com sangue descendo pela perna e doze horas de turno. Sai."
+
+- id: homem_grosso
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [homem]
+  falas:
+    - "Tá de graça comigo, é? Não gosto de homem me parando na rua."
+    - "Se é viado, a rua das Lanternas é mais pra cima. Se não é, some do mesmo jeito."
+    - "Minha mulher fugiu com um da sua altura. Não fica na minha frente."
+    - "Eu bato no meu filho por menos conversa que isso."
+    - "Meu pau e minhas costas pararam no mesmo mês. Tá feliz de saber?"
+    - "Perdi dois dedos na prensa. Ainda sobrou o que eu preciso pra te responder."
+    - "Homem que puxa conversa ou quer dinheiro, ou quer cama. Não tenho nenhum dos dois."
+    - "Quer brigar? Diz que quer, que eu tô precisando."
+    - "Fui servir, matei gente que nem você. Ninguém me perguntou o nome deles também."
+    - "Fala com a patroa, que eu só sirvo pra carregar e trepar. Ela que diz."
+    - "Bebi a paga. Agora vou ali apanhar da mulher, com licença."
+    - "Não me encosta. Da última vez que um homem me encostou eu fiquei pensando a semana toda."
+
+- id: velho_amargo
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [velho]
+  falas:
+    - "No meu tempo, moleque como você levava tapa antes de abrir a boca."
+    - "Já mijei nas calças hoje. Fica do lado de lá do vento."
+    - "Espero morrer antes do aluguel. Está empatado."
+    - "Tive cinco filhos. Um escreve, e é pra pedir."
+    - "Não ouço. E do que ouço não gosto."
+    - "Você vai ficar igual a mim, só que mais feio e mais cedo."
+    - "Matei um homem antes de você nascer. Ele também começou com bom dia."
+    - "Mocidade é doença. A morte cura."
+
+- id: velha_sem_freio
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [velha]
+  falas:
+    - "Se eu tivesse trinta anos a menos, te comia e não pagava."
+    - "Tira a mão do bolso, menino, que eu conheço esse jeito."
+    - "Enterrei três maridos. O terceiro ainda respirava um pouco."
+    - "Você tem cara de filho de sacerdote."
+    - "Vai em paz. Mas vai, e pra bem longe da minha porta."
+    - "Minha filha não é pra você. Nem a feia."
+    - "Rezo todo dia pra essa rua pegar fogo comigo assistindo."
+    - "Já fui bonita. Não adiantou porra nenhuma."
+
+- id: guarda_na_rua
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas]
+  quem: [guarda]
+  falas:
+    - "Circulando. Pobre parado é ajuntamento."
+    - "Sua cara bate com três denúncias. Todas as caras batem."
+    - "Pode falar. Falar é o que mais dá cadeia."
+    - "Bati num igual a você hoje cedo. Foi engano, mas já estava feito."
+    - "Quer registrar queixa? Custa duas fichas e um dente."
+    - "Eu ganho pouco pra te proteger e o bastante pra te prender."
+    - "Mostra as mãos. Agora some com elas."
+
+- id: odio_ao_ferrugem
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [pele_clara]
+  when: {not: {flag: operario_de_fornal}}
+  falas:
+    - "Não falo com gente da sua cor. Essa cor de terra não sai, não?"
+    - "Volta pra Ferrugem, unha-preta. Aqui já tem miséria nossa."
+    - "Vocês das Terras de Ferrugem trepam com a cabra e dão nome ao cabrito."
+    - "Olha o sotaque. Fala de novo, que eu chamo a rapaziada pra rir."
+    - "Cada unha-preta que chega aceita metade da paga. Aí o patrão me oferece a metade também."
+    - "Lavou o pé antes de pisar na nossa rua?"
+    - "Meu avô morreu em guerra contra a sua gente. Pena que sobrou."
+    - "Lá de onde você vem já tem porta, ou ainda é couro pendurado?"
+    - "Não alugo, não vendo e não empresto pra gente de fora. Não é ódio, é experiência."
+    - "Conta os botões do casaco quando um desses passa."
+    - "Sabe ler? Então lê a minha cara."
+
+- id: guarda_e_o_forasteiro
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas]
+  quem: [guarda]
+  when: {not: {flag: operario_de_fornal}}
+  falas:
+    - "Papel de passagem, ou reza pra eu estar com preguiça."
+    - "Ferrugento anda pela beira da calçada. O meio é de quem paga imposto."
+    - "Sumiu uma galinha no Meio. Você chegou de fora quando, mesmo?"
+
+- id: fornal_contra_todos
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [pele_clara]
+  falas:
+    - "Alugaram o quarto de baixo pra uns salgados dos Cantões. Agora a escada fede a peixe e a dinheiro."
+    - "Gente de Orra não lembra o próprio nome, mas lembra de cobrar."
+    - "Dizem que em Nácre enxertam rabo de bicho em gente. Tem quem pague pra ver, eu pagava."
+    - "Selvar é terra de homem de saia que discute se a merda fede."
+    - "Contrataram dois escuros pra caldeira. Trabalham o dobro, ganham menos, e a culpa é deles, claro."
+    - "Eu não tenho nada contra ninguém. Só não quero do lado, na mesa ou na família."
+    - "Minha irmã casou com um salgado. A gente diz que ela morreu."
+    - "Se o Conselho pusesse todo forasteiro num barco e furasse o barco, eu votava."
+
+- id: do_lado_de_quem_apanha
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  quem: [pele_escura]
+  falas:
+    - "Hoje me chamaram de carvão duas vezes, e uma foi o patrão. Você vai ser a terceira?"
+    - "A carroça de aluguel me vê e não para. Eu já nem estendo a mão, estendo o dedo."
+    - "Nasci nesta rua. Todo dia alguém me pergunta de onde eu vim."
+    - "Você não falou comigo quando vinha com os seus amigos. Branco sozinho é sempre educado."
+    - "Lavo o lençol deles, crio o filho deles, e a xícara em que eu bebo eles quebram."
+    - "Não me chama de morena. Eu tenho nome, e você não vai saber."
+    - "Cortaram o cabelo da minha menina na escola, à força. Diz bom dia de novo, vai."
+    - "Aprendi a sorrir pra sua gente antes de aprender a andar. Hoje estou de folga."
+
+- id: classe_no_meio
+  areas: [fornal_meio]
+  quem: [mulher, velha, velho]
+  falas:
+    - "Está perdido? O Fundo é escada abaixo, siga o cheiro."
+    - "Não encoste, por favor. Isto é lã."
+    - "Gente do turno não anda aqui antes das seis. Por higiene."
+    - "Eu daria uma ficha, mas você beberia."
+    - "Pobre é pobre porque para na rua para conversar."
+    - "Que coragem, sair de casa com essa camisa."
+    - "Meu genro é do sindicato. Nós rezamos."
+
+- id: operario_reconhece
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas]
+  quem: [homem, mulher]
+  when: {flag: operario_de_fornal}
+  falas:
+    - "Você é do turno da caldeira. Tem a mesma cara de quem já morreu e esqueceu de deitar."
+    - "Se o supervisor perguntar, eu te vi doente."
+    - "Tu não é o que furou a paralisação do ano passado? Se for, corre."
+    - "Ouvi dizer que você lambe a bota do Hask. Tem gosto de quê?"
+    - "Irmão, me empresta uma ficha. Então vai tomar no cu, irmão."
+    - "Caldeireiro não dura quarenta anos. Aproveita a tarde."
+
+- id: lanternas_dia
+  areas: [fornal_lanternas]
+  de: 5
+  ate: 17
+  falas:
+    - "De dia essa rua é igual às outras. Só cheira mais a perfume e a vômito."
+    - "A noite acabou, meu bem. Agora sou só uma mulher com dor nas pernas."
+    - "Pisou no meu balde. Isso aí não é só água."
+    - "A essa hora só tem lavadeira, bêbado e marido arrependido. Você é qual?"
+    - "Persiana fechada é gente dormindo. Fala baixo ou leva penico."
+    - "Ontem morreu um no banho. Trocaram a água, acho."
+
+- id: lanternas_noite
+  areas: [fornal_lanternas, fornal_celeste, fornal_coreto]
+  de: 17
+  ate: 5
+  falas:
+    - "Bebi, trepei e perdi o chapéu. Nessa ordem, infelizmente."
+    - "Se a minha mulher perguntar, eu estava no banho público."
+    - "O sacerdote saiu agora pela porta dos fundos. A bênção foi rápida."
+    - "Olha onde pisa, que tem um homem chorando nessa escada."
+    - "Aqui todo mundo se chama João e ninguém é casado."
+    - "Me roubaram a carteira. O pior é que foi carinhosa."
+    - "Não me cumprimenta aqui. Lá fora a gente se conhece, aqui não."
+    - "Hoje tem luta no Coreto. Semana passada um saiu sem orelha e com o prêmio."
+    - "Perdi no dado a aliança. Ganhei uma igual, de outro."
+
+- id: lanternas_mulheres
+  areas: [fornal_lanternas, fornal_celeste]
+  de: 17
+  ate: 5
+  quem: [mulher]
+  falas:
+    - "Conversa é o mesmo preço. E cansa mais."
+    - "Olhar também gasta, meu bem. Paga ou desvia."
+    - "Sobe quem paga, desce quem terminou. Você está no meio da escada."
+    - "Você tem cara de quem chora depois. Eu cobro a mais por isso."
+    - "Minha mãe acha que eu costuro. Fala baixo."
+    - "Não faço, não beijo e não vou com bêbado. Boa noite."
+    - "Vai me salvar? Entra na fila, atrás do sacerdote e do poeta."
+    - "Quem me bateu ontem usava anel. Se vir um homem de anel e nariz quebrado, manda lembrança."
+    - "Devo quarenta fichas à casa. Todo mês trabalho e todo mês devo quarenta fichas."
+
+- id: lanternas_homens
+  areas: [fornal_lanternas, fornal_celeste, fornal_coreto]
+  de: 17
+  ate: 5
+  quem: [homem]
+  falas:
+    - "Tá me olhando de que jeito? Aqui eu posso perguntar, lá embaixo eu te batia."
+    - "Eu espero um amigo, sim, amigo. Vai fazer cara feia?"
+    - "Também trabalho aqui, bonito. Homem casado paga melhor e chora mais."
+    - "Minha noiva é virgem. Por isso eu estou aqui, por respeito."
+    - "Entrei homem, saí devendo. É sempre assim."
+    - "Tem doença nova na casa da esquina. Mostra o dedo antes de mostrar o resto."
+
+- id: no_servico
+  areas: [fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_lavanderia]
+  falas:
+    - "Fala com a mão ocupada ou não fala."
+    - "Tira o corpo daí, caralho, que isso esmaga."
+    - "Se eu olhar pra você, perco um dedo. Você vale um dedo?"
+    - "O último que veio conversar aqui saiu num balde."
+    - "Pergunta pro encarregado. Ele não faz porra nenhuma."
+    - "Estou cagado de medo dessa correia e você quer prosa."
+    - "Me descontam a mijada. Imagina a conversa."
+    - "Hoje não tem acidente, hoje tem descuido. É como escrevem."
+
+- id: no_bar
+  areas: [fornal_bar]
+  falas:
+    - "Senta longe. Eu bebo pra não ouvir gente."
+    - "Paga uma e eu te conto uma mentira. Paga duas e eu acredito."
+    - "Essa cadeira tem dono. Ele morreu, mas tem."
+    - "Quem bebe água aqui é guarda ou doente."
+    - "Me larga, que eu estou quase esquecendo o nome dela."
+    - "Dá azar brindar comigo. Pergunta pros três da foto."
+    - "Vomitei e voltei. Isso é caráter."
+    - "Se eu contar o que fiz por dinheiro, você paga pra eu calar."
+
+- id: no_dormitorio
+  areas: [fornal_dormitorio]
+  falas:
+    - "Essa cama é minha até as seis. Depois é de um que ronca e baba."
+    - "Percevejo não morde quem já está morto. Dorme tranquilo."
+    - "Se mexer no meu saco eu te furo, e durmo do mesmo jeito."
+    - "Apaga essa conversa."
+    - "Alguém aqui geme de noite. Ninguém pergunta se é dor."
+
+- id: na_assembleia
+  areas: [fornal_assembleia]
+  falas:
+    - "Senta e escuta, que hoje é vida de gente."
+    - "Se é da Companhia, já te vimos. Se não é, disfarça melhor."
+    - "Mulher vota aqui? Vota, porra, e perde o dedo igual."
+    - "Votei contra. Tenho filho, tenho medo e não tenho vergonha."
+    - "Da outra greve meu irmão voltou numa carroça. Fala de coragem comigo, fala."
+
+- id: brasa_seca
+  areas: [brasa_velha]
+  falas:
+    - "Conversa não derrete ferro."
+    - "Tá procurando trabalho, briga ou buraco? Dos três tem."
+    - "Cuspi preto hoje de novo. É sinal de que ainda cuspo."
+    - "Quem vem de fora vem comprar barato ou mandar na gente."
+    - "Passa reto. A última visita levou a minha pá e a minha irmã."
+    - "Tenho duas orelhas queimadas. Escolhe uma e fala sozinho."
+    - "Caralho, que calor. Era isso ou você queria mais?"
+    - "A Rota cobra, o forno queima, a mulher reclama. Você faz o quê?"
+
+- id: brasa_mulher
+  areas: [brasa_velha]
+  quem: [mulher, velha]
+  falas:
+    - "Carrego o mesmo peso e recebo a metade. Aí vem homem me chamar de meu bem."
+    - "Tenho braço de ferreiro e gênio de sogra. Pensa bem."
+    - "Solteira, sim. Desesperada, não."
+    - "O meu está no forno. Não o pão, o marido, faz dois anos."
+    - "Se quer mulher quieta, vai ao cemitério."
+
+- id: brasa_homem
+  areas: [brasa_velha]
+  quem: [homem]
+  falas:
+    - "Mão lisa. Ou é ladrão ou é escrivão, e eu cuspo nos dois."
+    - "Aqui homem não abraça. Abraçou, ou é enterro ou é outra coisa."
+    - "Meu filho quer ser músico. Prefiro que perca o braço."
+    - "Fodi as costas aos vinte. Aos trinta foi o resto."
+
+- id: brasa_contra_caldris
+  areas: [brasa_velha]
+  quem: [homem, mulher, velha]
+  when: {flag: operario_de_fornal}
+  falas:
+    - "Caldrino? Fumaça de vocês chega aqui antes da paga."
+    - "Fornal compra o nosso ferro e depois chama a gente de unha-preta."
+    - "Lá na sua cidade tem privada dentro de casa e merda dentro da gente, me disseram."
+    - "Dá meia-volta, engomado. Aqui cidadão não vale nada, vale quem puxa o fole."
+
+- id: brasa_contra_vila
+  areas: [brasa_velha]
+  quem: [homem, mulher, velha]
+  when: {not: {flag: operario_de_fornal}}
+  falas:
+    - "De Covelas. Vocês casam primo com prima e depois estranham o menino."
+    - "Gente de horta. Aperta essa mão, vai, que eu quero rir."
+    - "Traz a sua fruta, leva o nosso pulmão. Belo negócio."
+
+- id: brasa_preconceito
+  areas: [brasa_velha]
+  quem: [homem, velha]
+  falas:
+    - "Salgado sorri com a boca e conta com o olho. Não dou as costas a nenhum."
+    - "Os que vieram de Mir trazem desgraça. Ninguém diz isso alto, mas ninguém aluga."
+    - "Orrano aqui não dorme. Tenho medo que ele leve o meu nome."
+    - "Botaram um escuro de mestre no turno dois. Sabe mais que todos e ainda assim ninguém senta com ele."
+
+- id: brasa_quem_apanha
+  areas: [brasa_velha]
+  quem: [pele_escura]
+  falas:
+    - "Sou neta de quem abriu esse forno. Ainda me mandam entrar pelos fundos."
+    - "Dizem que a minha pele já veio queimada, que não sinto a brasa. Sinto."
+    - "Me olham como se eu fosse roubar o que eu mesma fundi."
+
+- id: estrada_desconfiada
+  areas: [estrada]
+  falas:
+    - "Mais um passo e eu solto a faca. Bom dia."
+    - "Quem para pra conversar na estrada tem amigo no mato."
+    - "Não estou sozinho. Estou, mas não era pra você saber."
+    - "Já me roubaram as botas duas vezes. Essas têm bosta dentro, pode levar."
+    - "Enterrei a mulher no marco de trás. Hoje não quero companhia."
+    - "Dorme com o dinheiro no cu, moço. É o único conselho que presta."
+
+- id: jovem_cidade
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada]
+  quem: [jovem]
+  falas:
+    - "Tô com recado. Se eu parar, me descontam."
+    - "Dá uma ficha que eu te digo onde é. Sem ficha, se perde."
+    - "Não sou seu menino. Tenho emprego."
+    - "Corre atrás se for homem."
+    - "Minha mãe disse pra não falar com gente feia."
+    - "O patrão me deu um cascudo. Quando eu crescer ele vai estar velho."
+    - "Sei assoviar, cuspir longe e fazer conta. Você sabe o quê?"
+    - "Me chamam de ei. Você podia inventar outro."
+    - "Já vi um dedo sem dono. Não era o meu, eu contei."
+    - "Tá olhando o quê?"
+
+- id: jovem_insistencia
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada]
+  quem: [jovem]
+  vez: 2
+  falas:
+    - "Já falei que não. Você é surdo ou é velho?"
+    - "Vou chamar meu irmão. Ele é grande e é burro."
+    - "Moço, o senhor não tem amigo?"
+
+- id: jovem_farto
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada]
+  quem: [jovem]
+  vez: 3
+  falas:
+    - "Me deixa em paz, senão eu grito que é ladrão!"
+    - "Vou embora. Você me dá sono."
+    - "Ô, gente, tem um homem estranho aqui!"
+
+- id: insistiu
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada, fornal_celeste, fornal_coreto, fornal_banhos]
+  vez: 2
+  falas:
+    - "De novo? Eu fui pouco grosso?"
+    - "Não entendeu ou gostou?"
+    - "Eu respondi uma vez. Foi caridade."
+    - "Tem gente que apanha por menos, sabia?"
+    - "Ainda aqui. Que nem hemorroida."
+    - "Já te dei a minha frase do dia."
+    - "Vou fingir que você é uma parede. Parede não fala, vê se aprende."
+    - "Você é sozinho assim ou está treinando?"
+    - "Repete. Repete olhando pra minha mão."
+    - "Tá, você existe. Satisfeito?"
+    - "Qual parte do não ficou bonita pra você?"
+
+- id: insistiu_mulher
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada, fornal_celeste, fornal_coreto, fornal_banhos]
+  quem: [mulher, velha]
+  vez: 2
+  falas:
+    - "Moço, não. Em qualquer língua que você fale, não."
+    - "Tem três homens olhando você me incomodar. Um deles é meu irmão."
+    - "Eu fui educada porque tenho medo. O medo está passando."
+
+- id: insistiu_guarda
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas]
+  quem: [guarda]
+  vez: 2
+  falas:
+    - "Segunda vez. Na terceira eu anoto, e a minha letra dói."
+    - "Está bêbado ou quer dormir de graça na cela?"
+
+- id: estourou
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada, fornal_celeste, fornal_coreto, fornal_banhos]
+  vez: 3
+  falas:
+    - "VAI TOMAR NO CU!"
+    - "Some da minha frente, seu filho de uma puta!"
+    - "Mais uma palavra e eu te arranco a língua e devolvo no bolso."
+    - "Vai se foder, você e quem te pôs no mundo!"
+    - "Tá querendo morrer hoje? Diz logo, que eu largo o serviço!"
+    - "Eu te mato, porra. Pergunta por aí se eu não mato."
+    - "Enfia a conversa no rabo e senta em cima!"
+    - "Me erra, desgraça!"
+    - "Vira esse focinho pra lá antes que eu vire."
+    - "(cospe no chão, a um dedo da sua bota)"
+    - "(olha através de você, como se já tivesse ido embora)"
+    - "(vira as costas e continua a vida)"
+
+- id: estourou_mulher
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada, fornal_celeste, fornal_coreto, fornal_banhos]
+  quem: [mulher]
+  vez: 3
+  falas:
+    - "TIRA A MÃO DE PERTO DE MIM! Gente, olha esse nojento!"
+    - "Da próxima eu corto fora e dou pro gato."
+    - "Tenho nojo de você. Do jeito, do cheiro e da insistência."
+
+- id: estourou_guarda
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas]
+  quem: [guarda]
+  vez: 3
+  falas:
+    - "Encosta na parede ou desaparece. Hoje eu estou de bom humor."
+    - "Mais uma e você passa a noite com o cassetete."
+
+- id: plateia
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada, fornal_celeste, fornal_coreto, fornal_banhos]
+  plateia: true
+  falas:
+    - "Bate logo nele, que eu quero ver."
+    - "Esse aí é maluco. Todo bairro tem um."
+    - "Deixa a pessoa em paz, ô desocupado!"
+    - "Aposto uma cerveja que ele fala de novo."
+    - "Coitado. A mãe deve ter deixado cair."
+    - "Olha lá, levou um fora e continua em pé."
+    - "Se fosse comigo já estava sem dente."
+    - "É assim que começa. Depois acham no canal."

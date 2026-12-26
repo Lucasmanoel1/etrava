@@ -11,3 +11,7 @@ schedule:
   - {from: "21:00", to: "07:00", do: dormir, at: estrada/posto_carga, hidden: true}
   - {from: "07:00", to: "17:00", do: vender, at: estrada/encruzilhada}
   - {from: "17:00", to: "21:00", do: conversar, at: estrada/posto_fogo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Nunca minto: não quero falar com você."
+  - "Tenho agulha, linha e botão. Vergonha na cara está em falta, volte no mês que vem."
+  - "Eu paro de falar antes do fim. Com você, paro antes do começo."

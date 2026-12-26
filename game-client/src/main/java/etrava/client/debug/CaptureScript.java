@@ -184,7 +184,10 @@ public final class CaptureScript {
         frame++;
         // comandos dois quadros depois: o tamanho de janela e de texto novos refazem a interface no
         // quadro seguinte, e um painel aberto antes disso se perderia
-        if (frame == 2) for (String c : shots.get(index).commands()) host.console(c);
+        for (String c : shots.get(index).commands()) { // "@120 comando" roda no quadro 120, com a cena já de pé (D-240)
+            int espaco = c.startsWith("@") ? c.indexOf(' ') : -1;
+            if (frame == (espaco < 0 ? 2 : Integer.parseInt(c.substring(1, espaco)))) host.console(c.substring(espaco + 1));
+        }
         saveSequenceFrame(shots.get(index));
         if (shots.get(index).measure() && frame == shots.get(index).frames()) host.requestPlayerMask();
     }

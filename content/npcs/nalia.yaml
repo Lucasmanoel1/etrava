@@ -25,3 +25,7 @@ schedules:
   acamado:   # insônia no último estágio (se ninguém fez nada, em `nalia_piora`): não sai mais da cama
     - {from: "00:00", to: "12:00", do: de_cama, at: moinho/cama_nalia}
     - {from: "12:00", to: "00:00", do: de_cama, at: moinho/cama_nalia}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Fala baixo. Não, não fala."
+  - "Você faz barulho por dentro. Sai daqui."
+  - "Hoje eu já ouvi muita coisa. Nenhuma era de gente viva."

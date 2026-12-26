@@ -209,9 +209,11 @@ class PedagioTest {
     void jaPagoNaoCobraEQuebradoNaoPaga() {
         Simulation sim = naCancela();
         pagar(sim);
-        conversar(sim, COBRADOR);
-        assertEquals("Já está pago. Passe antes que eu mude de ideia.", sim.view().dialogue().text());
-        encerrar(sim);
+        sim.submit(new Command.Talk(COBRADOR));
+        List<SimEvent> ev = new java.util.ArrayList<>();
+        for (int i = 0; i < 60; i++) ev.addAll(sim.step());
+        assertTrue(ev.contains(new SimEvent.AmbientLine(null, COBRADOR, "Já está pago. Passe antes que eu mude de ideia.")));
+        assertNull(sim.view().dialogue(), "uma frase em cima da cabeça, sem tela (D-240)");
 
         Simulation pobre = naCancela();
         pobre.stateWorld().moedas.put("cobre", 4);

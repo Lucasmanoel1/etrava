@@ -16,3 +16,8 @@ schedule:
   - {from: "11:00", to: "13:00", do: atender, at: curandeira/mesa}
   - {from: "13:00", to: "17:00", do: preparar, at: curandeira/ervas}
   - {from: "17:00", to: "20:00", do: conversar, at: vila/praca_banco}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Tenho chá para tosse, para verme e para gente. O último mata."
+  - "Eu vi você nascer? Não. Senão tinha feito melhor serviço."
+  - "Sai da minha porta que está entrando frio e gente ruim."
+  - "Vá se coçar noutra casa."

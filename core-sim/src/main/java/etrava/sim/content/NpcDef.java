@@ -33,7 +33,7 @@ import java.util.function.Predicate;
 public record NpcDef(String id, String name, String layer, String sprite, String portrait, String dialogue,
         int opinion, List<String> knows, List<Block> schedule, String status, List<Relation> relations,
         String faction, String about, Map<String, List<Block>> schedules, String scheduleStart,
-        Companion companion, String standInFor, List<String> quiet, List<Fala> falas) {
+        Companion companion, String standInFor, List<String> quiet, List<Fala> falas, List<String> recusas) {
 
     /** Fato que esta pessoa conhece e não conta por conta própria. */
     public boolean cala(String fato) { return quiet != null && quiet.contains(fato); }
@@ -42,6 +42,9 @@ public record NpcDef(String id, String name, String layer, String sprite, String
     public record Fala(String text, JsonNode when) {
         public Condition condition() { return Rules.condition(when); }
     }
+
+    /** O que diz, em balão, quando não quer conversa com o jogador (D-240). */
+    public List<String> recusaList() { return recusas != null ? recusas : List.of(); }
 
     public List<Fala> falaList() { return falas != null ? falas : List.of(); }
 

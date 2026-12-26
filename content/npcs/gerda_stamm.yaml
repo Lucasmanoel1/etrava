@@ -1,0 +1,22 @@
+# Gerda Stamm: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+id: gerda_stamm
+name: Gerda Stamm
+layer: C
+sprite: personagem.fig_fornal_7
+faction: fornal
+about: "Vende as fichas dos banhos públicos e guarda a chave da caldeira."
+schedule:
+  - {from: "06:00", to: "22:00", do: vender, at: fornal_banhos/fichas}
+  - {from: "22:00", to: "23:30", do: varrer, at: fornal_banhos/caldeira}
+  - {from: "23:30", to: "06:00", do: dormir, at: fornal_banhos/caldeira, hidden: true}
+falas:
+  - {text: "Água limpa, duas fichas. Água de um, uma. Água de seis, você nem quer saber."}
+  - {text: "Já vi todo homem desta cidade pelado. Por isso eu não tenho medo de nenhum."}
+  - {text: "Mija antes. Está escrito, e ninguém lê."}
+  - {text: "O diretor da Companhia tem uma verruga. É tudo que eu posso contar, e não é pouco."}
+  - {text: "Dois rapazes entram juntos às terças e pagam uma banheira. Eu cobro duas e não vi nada."}
+  - {text: "Sangue sai com água fria. Me pergunta como eu sei."}
+recusas:
+  - "Sujeira dessa a água não leva."
+  - "Vai se lavar no canal, com os outros ratos."
+  - "Fecho a torneira quente com você dentro. Tenta."

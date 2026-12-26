@@ -19,3 +19,7 @@ schedules:
   vau:          # B1 `guarda_propria`: a Rota cobra só no vau
     - {from: "07:00", to: "19:00", do: vigiar, at: cobre_vau/passagem}
     - {from: "19:00", to: "07:00", do: dormir, at: cobre_vau/acampamento, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não posso falar. E com você, nem quero."
+  - "O Garran está olhando. Finge que eu te xinguei e vai."
+  - "Minha mãe me ensinou a respeitar todo mundo. Ela não te conheceu."

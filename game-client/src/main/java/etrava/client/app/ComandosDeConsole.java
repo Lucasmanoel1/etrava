@@ -32,7 +32,7 @@ public final class ComandosDeConsole {
             case "ajuda":
                 return "pos | tp X Y | ir X Y | area ID | hora [H] | avancar HORAS | esperar HORAS | dormir\n"
                         + "salvar [NOME] | carregar [NOME] | saves | npcs | cronica | agendar HORAS TEXTO\n"
-                        + "falar NPC | escolher N | caderno [ABA 0-6] | sabe NPC\n"
+                        + "falar NPC | opiniao NPC N | cutucar [VEZES] [fig_x] | escolher N | caderno [ABA 0-6] | sabe NPC\n"
                         + "telas (depuração): mochila | ficha | caderno [ABA] | mapa [comarca|regiao] | comercio ID | conteiner ID | conversa NPC | pausa\n"
                         + "  opcoes | salvar | carregar (sem nome: abrem a tela) | menu | novo | epilogo | derrota | morte | documento ITEM\n"
                         + "  fechar | vt08 comercio|caderno|conversa|tudo|off (massa de teste do VT-08, só na tela)\n"
@@ -68,6 +68,14 @@ public final class ComandosDeConsole {
                     ctx.sim.fastForward(Math.round(delta * v.clock().ticksPerHour()));
                 }
                 return v.clock().format() + " (tick " + v.clock().tick() + ")";
+            case "opiniao": // D-240: opiniao NPC N → o que ele acha do jogador
+                if (p.length < 3) return "use: opiniao NPC N";
+                ctx.sim.stateWorld().opinions.put(p[1], (int) num(p, 2));
+                return p[1] + ": " + v.opinion(p[1]);
+            case "cutucar": { // D-240: cutucar [vezes] [aparência] → fala com o passante mais perto, como o clique
+                String de = p.length > 2 ? "personagem." + p[2] : null;
+                return ctx.cutucar == null ? "sem entrada" : ctx.cutucar.apply(p.length > 1 ? (int) num(p, 1) : 1, de);
+            }
             case "falar":
                 if (p.length < 2) return "use: falar NPC";
                 ctx.sim.submit(new Command.Talk(p[1]));
@@ -564,7 +572,7 @@ public final class ComandosDeConsole {
                                 def.portrait(), def.dialogue(), def.opinion(), def.knows(), def.schedule(), def.status(), def.relations(),
                                 def.faction(), def.about(), def.schedules(), def.scheduleStart(),
                                 new etrava.sim.content.NpcDef.Companion(new etrava.sim.content.NpcDef.Companion.Wage(0, 3), ficha,
-                                        new etrava.sim.content.NpcDef.Companion.Follows(1.6), List.of(), null, true), def.standInFor(), def.quiet(), def.falas()));
+                                        new etrava.sim.content.NpcDef.Companion.Follows(1.6), List.of(), null, true), def.standInFor(), def.quiet(), def.falas(), def.recusas()));
                         var ator = w.npcs.get(id);
                         if (ator != null) {
                             ator.areaId = v.areaId();

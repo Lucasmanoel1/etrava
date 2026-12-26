@@ -230,8 +230,9 @@ class StoryTest {
         sim.step();
 
         // a escolha tem consequência: da próxima vez ele não dá conversa
-        assertEquals("A farinha sai amanhã. É só isso.", talk(sim, "moleiro").text());
-        assertTrue(sim.view().dialogue().choices().isEmpty());
+        sim.submit(new Command.Talk("moleiro"));
+        assertTrue(run(sim, 60).contains(new SimEvent.AmbientLine(null, "moleiro", "A farinha sai amanhã. É só isso.")));
+        assertNull(sim.view().dialogue(), "uma frase em cima da cabeça, sem tela (D-240)");
     }
 
     @Test

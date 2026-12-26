@@ -155,11 +155,17 @@ any:                             # dos dois atos; as do momento têm metade da c
   continuar fazendo sentido depois dela.
 - O validador recusa frase igual a outra (mesmo de outro personagem), mais de 3 frases e quantidade abaixo do mínimo.
 
-## Frases de passante — `content/passantes.yaml`
+## Frases de passante — `content/passantes.yaml` e `content/figuras.yaml` (D-207, D-240)
 
-O que um figurante de rua responde quando o jogador clica nele (balão de ~2 s, sem conversa). Blocos por área e,
-se quiser, por faixa de hora; o cliente junta todos os que valem e sorteia sem repetir até acabarem. Sem bloco para
-a área, saem as três genéricas de `figurante.fala.*`.
+O que um figurante responde quando o jogador clica nele: um balão em cima da cabeça, sem tela. Blocos por área e, se
+quiser, por hora, por tipo de pessoa (`quem`), por condição (`when`, sem sorteio) e pela insistência (`vez: 2`, `vez: 3`);
+`plateia: true` é o comentário de quem está ao lado. O cliente sorteia sem repetir até acabarem, com preferência pelas
+frases particulares. `figuras.yaml` diz quem é cada aparência. **`jovem` é menor de idade e só diz bloco de jovem**; o
+validador recusa bloco misturado e aparência sem ficha. Sem bloco, saem as três genéricas de `figurante.fala.*`.
+
+Gente com nome usa `recusas:` no próprio arquivo: o que diz quando não quer conversa. Com opinião até -15, a primeira
+tentativa leva uma recusa e a segunda abre a conversa; com -40, só recusa. Conversa que abriria numa frase curta, sem
+pergunta nem consequência, também sai em balão; `keep: true` no nó força a tela.
 
 ```yaml
 - id: fundo_manha

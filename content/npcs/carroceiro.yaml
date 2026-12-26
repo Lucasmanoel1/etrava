@@ -28,3 +28,7 @@ schedules:
     - {from: "13:00", to: "20:00", do: descansar, at: estrada/posto_carga}
     - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
     - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "A roda range menos que você."
+  - "Falo com a mula. Ela não me faz passar vergonha."
+  - "Não. Sobe na carroça de outro."

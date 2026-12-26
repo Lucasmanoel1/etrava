@@ -14,3 +14,8 @@ schedule:
   - {from: "12:00", to: "13:00", do: comer, at: vila/praca_banco}
   - {from: "13:00", to: "18:30", do: trabalhar, at: vila/forja}
   - {from: "18:30", to: "21:30", do: beber, at: taverna/lareira}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Bigorna aguenta pancada calada. Aprende com ela."
+  - "Teu tio é meu amigo. Você é só o que veio na carroça."
+  - "Mais uma palavra e eu te endireito a frio."
+  - "Aqui não. Caralho, nem ali."

@@ -15,3 +15,8 @@ schedule:
   - {from: "15:00", to: "18:00", do: descansar, at: fornal_meio/gente_1}
   - {from: "18:00", to: "21:00", do: descansar, at: fornal_meio/gente_1}
   - {from: "21:00", to: "07:00", do: dormir, at: fornal_meio/casa_hask, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Me poupe. Já tenho a Companhia para me tratar como idiota."
+  - "Dizem que eu faço política porque ninguém me come. Você veio repetir ou veio pedir desculpa?"
+  - "Fura-greve eu cumprimento com torno ligado."
+  - "Hoje não gasto voz com quem não gasta coragem."

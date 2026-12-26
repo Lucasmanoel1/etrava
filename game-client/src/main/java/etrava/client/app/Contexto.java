@@ -52,6 +52,8 @@ public final class Contexto {
     public int procurarBicho;
     /** Legendas sobre quem fala: {NPC, texto, segundos restantes}. */
     public final List<Object[]> balloons = new ArrayList<>();
+    /** Fala com o passante mais perto (vezes, aparência ou null), para console e capturas (D-240); posta pela Entrada. */
+    public java.util.function.BiFunction<Integer, String, String> cutucar;
     /** V7: o HUD no tema novo e o cursor do mouse. */
     public Hud hud;
     public etrava.client.assets.Assets assets;

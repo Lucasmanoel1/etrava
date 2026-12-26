@@ -66,6 +66,17 @@ Repare: ninguém explica nada. A segunda troca diz que o moleiro não dorme, sem
 - **Nada de protagonista escolhido.** Ninguém acha o aprendiz especial. No máximo, útil.
 - **Nada de fala que resume a cena** ("Então você quer dizer que…").
 
+### Linguagem pesada (D-240)
+
+O diretor liberou palavrão, sexo e preconceito nas falas, no jogo inteiro. Para ficar bom, e não só pesado:
+
+- **O ódio é do personagem, nunca do narrador.** O caderno, a crônica e a interface não xingam ninguém.
+- **Preconceito com dono e motivo.** Quem fala tem medo, inveja ou patrão; a frase deixa isso à vista.
+- **Quem apanha também fala**, e fala melhor.
+- **Ofensa a povo é do mundo** (unha-preta, salgado), não a de verdade.
+- **Menor de idade** não ouve nem diz nada sexual, em lugar nenhum.
+- **Insulto genérico é preguiça.** "Já medi você com o olho. Dá uma cova curta." só o coveiro diz.
+
 ## 5. Estrutura que o texto precisa respeitar
 
 - **Todo arco anda sozinho.** Escreva primeiro o desfecho sem o jogador (a crônica dele tem de ser boa de

@@ -16,3 +16,8 @@ schedules:
   assembleia:   # B1: a assembleia no pátio
     - {from: "00:00", to: "12:00", do: conversar, at: brasa_velha/patio_banca_2}
     - {from: "12:00", to: "00:00", do: conversar, at: brasa_velha/patio_banca_2}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Tempo é moeda. O seu não circula."
+  - "Você já me custou mais do que rende. Fecho a conta aqui."
+  - "Tem gente que é prejuízo de pé. Bom dia."
+  - "Vai pedir ao Belmiro que te arranque o assunto. Eu não pago."

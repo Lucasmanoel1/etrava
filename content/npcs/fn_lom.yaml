@@ -11,3 +11,8 @@ about: "Dona do cortiço. Cobra o aluguel na porta, de xale e com o molho de cha
 schedule:
   - {from: "08:00", to: "20:00", do: trabalhar, at: fornal_fundo/lom_porta}
   - {from: "20:00", to: "08:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Conversa não paga aluguel. E você nem conversa direito."
+  - "Já botei na rua grávida, velho e aleijado. Imagina a dificuldade que eu vou ter com você."
+  - "Fecha a porta. Por fora."
+  - "Eu tive três maridos e um porco. Sinto falta do porco."

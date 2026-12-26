@@ -26,3 +26,7 @@ schedules:
     - {from: "13:00", to: "14:00", do: comer, at: estrada/posto_fogo}
     - {from: "14:00", to: "22:00", do: vigiar, at: estrada/posto_carga}
     - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Mão longe da lona. E da minha paciência."
+  - "De noite todo mundo é bandido. Você já começa de dia."
+  - "Hum. Some."

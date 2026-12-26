@@ -8,7 +8,23 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: móveis e piloto das casas abertas (D-238, D-239) — PARADA, para o diretor andar
+## Fornal grande, onda 1: falas curtas sem filtro e gente nos lugares da noite (D-240, D-241) — PARADA
+**Feito (2026-12-26):**
+- **Conversa curta em cima da cabeça**, sem tela nem retrato, no jogo inteiro: 258 frases de passante e recusas próprias para toda gente com nome. Mudam com quem fala, lugar, hora, origem do jogador e insistência.
+- **Dez moradores** nos seis lugares da noite, com rotina e falas; fregueses na Casa, no Coreto e nos banhos.
+
+**Como ver:** clicar em qualquer pessoa da rua; clicar três vezes na mesma. Console: `cutucar 3`, `opiniao bento -30`. Capturas: `docs/capturas/falas_curtas/` (`-Proteiro=falas_curtas`).
+
+**Testes:** 580 verdes (novo: `FalasCurtasTest`); `validateContent` 0 aviso; fumaça 38 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 413/0; VT-03 192/0; AT-16 ok; 13 capturas, 0 problema de limites. Seis testes antigos foram ajustados porque a conversa de uma frase agora é balão.
+
+**Não resolvido:**
+- Nos lugares da noite ainda não se bebe, penhora, aposta nem dorme: só se fala.
+- Os dez usam corpo de figurante. O fundo ao sul da rua continua escuro.
+- Falas e nomes pedem leitura do diretor. Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** serviços dos lugares da noite (penhor, mesa do barbeiro, cama, banho, luta), o fundo ao sul, depois as casas de Covelas.
+
+## Fornal grande, onda 1: móveis e piloto das casas abertas (D-238, D-239)
 **Feito (2026-12-25):**
 - **Os onze móveis:** não há mais bloco cinza na Rua das Lanternas nem nos seis interiores.
 - **Casas abertas:** as cinco casas comuns da rua respondem à porta. Em quatro se entra; seis moradores novos, com rotina e falas soltas. Eles recusam, ignoram, avisam e põem para fora.

@@ -29,3 +29,7 @@ falas:
   - {text: "Quarenta lençóis por semana, só da casa vizinha. Gente que dorme muito, dizem."}
   - {text: "Minha mão? É assim desde os doze. Já não arde."}
   - {text: "Agora não, que esfria."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Contigo eu não gasto nem sabão."
+  - "Já lavei muita sujeira. A sua não sai."
+  - "Sai da minha frente ou leva a bacia, com a água de ontem."

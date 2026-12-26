@@ -58,6 +58,7 @@ public final class Entrada extends InputAdapter {
         this.ctx = ctx;
         this.acoes = acoes;
         this.atores = atores;
+        ctx.cutucar = this::cutucar;
     }
 
     /**
@@ -438,31 +439,54 @@ public final class Entrada extends InputAdapter {
         }
     }
 
-    /** Frases de passante já ditas nesta sessão (etapa 6 da demo); não entra no save. */
-    private final java.util.Set<String> falasDePassanteDitas = new java.util.HashSet<>();
-    private final java.util.Random sorteioDePassante = new java.util.Random();
+    /** As frases de rua já ditas nesta sessão (D-207, D-240); não entram no save. */
+    private etrava.sim.multidao.FalasDeRua falasDeRua;
+    /** Quantas vezes o jogador já falou com cada figurante da área. */
+    private final java.util.Map<String, Integer> insistencia = new java.util.HashMap<>();
+    private String areaDaInsistencia;
+    private static final float ALCANCE_DA_PLATEIA = 5f;
 
     /**
-     * F3-04: o passante responde por ~2 s, sem abrir conversa. Etapa 6 da demo: a frase sai de
-     * content/passantes.yaml pela área e hora, sem repetir até acabarem; sem frases ali, as três genéricas.
+     * O passante responde em cima da cabeça, sem abrir conversa. A frase depende de quem ele é, do lugar, da hora e de
+     * quem é o jogador; insistir na mesma pessoa a irrita, e na terceira vez alguém ao lado comenta (D-240).
      */
     private void falarFigurante(String id) {
         var v = ctx.sim.view();
-        int hora = v.clock().hour();
-        java.util.List<String> valem = new java.util.ArrayList<>();
-        for (var pd : ctx.content.passantes().values())
-            if (pd.vale(v.areaId(), hora)) valem.addAll(pd.falaList());
-        java.util.List<String> novas = new java.util.ArrayList<>(valem);
-        novas.removeAll(falasDePassanteDitas);
-        if (novas.isEmpty() && !valem.isEmpty()) { // acabou o baralho: recomeça
-            falasDePassanteDitas.removeAll(valem);
-            novas = valem;
+        if (falasDeRua == null) falasDeRua = new etrava.sim.multidao.FalasDeRua(ctx.content, new java.util.Random());
+        if (!v.areaId().equals(areaDaInsistencia)) {
+            insistencia.clear();
+            areaDaInsistencia = v.areaId();
         }
-        String texto = novas.isEmpty() ? ctx.texts.get("figurante.fala." + (1 + falaDeFigurante++ % 3))
-                : novas.get(sorteioDePassante.nextInt(novas.size()));
-        falasDePassanteDitas.add(texto);
+        ActorDraw alvo = null;
+        for (ActorDraw d : atores.draws) if (id.equals(d.id)) alvo = d;
+        if (alvo == null) return;
+        int hora = v.clock().hour(), vez = insistencia.merge(id, 1, Integer::sum);
+        String texto = falasDeRua.responde(alvo.sprite, v.areaId(), hora, vez, ctx.sim::vale);
+        if (texto == null) texto = ctx.texts.get("figurante.fala." + (1 + falaDeFigurante++ % 3));
+        balaoDeRua(id, texto);
+        if (vez != 3) return;
+        for (ActorDraw d : atores.draws) {
+            if (d == alvo || !Atores.ehFigurante(d.id) || Math.hypot(d.x - alvo.x, d.y - alvo.y) > ALCANCE_DA_PLATEIA) continue;
+            String comentario = falasDeRua.plateia(d.sprite, v.areaId(), hora, ctx.sim::vale);
+            if (comentario == null) continue;
+            balaoDeRua(d.id, comentario);
+            return;
+        }
+    }
+
+    private String cutucar(int vezes, String aparencia) {
+        ActorDraw eu = atores.draws.get(0), perto = null;
+        for (ActorDraw d : atores.draws)
+            if (Atores.ehFigurante(d.id) && (aparencia == null || aparencia.equals(d.sprite))
+                    && (perto == null || Math.hypot(d.x - eu.x, d.y - eu.y) < Math.hypot(perto.x - eu.x, perto.y - eu.y))) perto = d;
+        if (perto == null) return "ninguém por perto";
+        for (int i = 0; i < vezes; i++) falarFigurante(perto.id);
+        return "falou com " + perto.sprite;
+    }
+
+    private void balaoDeRua(String id, String texto) {
         ctx.balloons.removeIf(b -> b[0].equals(id));
-        ctx.balloons.add(new Object[] {id, texto, Math.max(2f, texto.length() / 16f)}); // frase longa fica mais
+        ctx.balloons.add(new Object[] {id, texto, Math.max(2f, texto.length() / 16f) * ctx.settings.velocidadeTexto}); // frase longa fica mais
     }
 
     @Override

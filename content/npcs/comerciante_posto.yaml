@@ -14,3 +14,8 @@ schedule:
   - {from: "12:00", to: "13:00", do: comer, at: estrada/posto_fogo}
   - {from: "13:00", to: "20:00", do: vender, at: estrada/posto_banca}
   - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Para você, a porta sai de graça. Usa."
+  - "Meu povo vendia sal quando o seu lambia pedra. Não me ensine preço."
+  - "Me chamou de salgado pelas costas. Eu ouço bem, amigo, é um dom da família."
+  - "Freguês eu engano com gosto. Você, nem isso."

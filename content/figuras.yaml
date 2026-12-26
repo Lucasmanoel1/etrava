@@ -1,0 +1,16 @@
+# D-240: quem é cada aparência de figurante. O tipo decide que frases de passantes.yaml a pessoa pode dizer.
+# tipos: homem | mulher | velho | velha | pele_escura | pele_clara | guarda | jovem
+# `jovem` é menor de idade: só diz os blocos escritos para jovem, nunca os de adulto. O validador cobra.
+- {id: personagem.fig_fornal_1, tipos: [homem, pele_clara]}
+- {id: personagem.fig_fornal_2, tipos: [mulher, pele_escura]}
+- {id: personagem.fig_fornal_3, tipos: [homem, pele_clara]}
+- {id: personagem.fig_fornal_4, tipos: [mulher, pele_clara]}
+- {id: personagem.fig_fornal_5, tipos: [velho, pele_clara]}
+- {id: personagem.fig_fornal_6, tipos: [jovem]}
+- {id: personagem.fig_fornal_7, tipos: [velha, pele_clara]}
+- {id: personagem.fig_fornal_8, tipos: [guarda]}
+- {id: personagem.fig_brasa_1, tipos: [homem, pele_clara]}
+- {id: personagem.fig_brasa_2, tipos: [mulher, pele_escura]}
+- {id: personagem.fig_brasa_3, tipos: [homem, velho, pele_clara]}
+- {id: personagem.fig_brasa_4, tipos: [jovem]}
+- {id: personagem.fig_brasa_5, tipos: [velha, pele_clara]}

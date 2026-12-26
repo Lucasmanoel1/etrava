@@ -18,3 +18,8 @@ schedules:
   acamado:      # aflição pesada (demo, etapa 3): não sai de casa; volta à rotina quando sarar
     - {from: "00:00", to: "12:00", do: de_cama, at: vila/casa_celi}
     - {from: "12:00", to: "00:00", do: de_cama, at: vila/casa_celi}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Meu marido morreu e nem ele me cansava assim."
+  - "Viúva não é convite. Desce do meu pomar."
+  - "Se veio pela maçã, pede. Se veio por mim, sai."
+  - "Você me olha como olham a terra do morto. Some."

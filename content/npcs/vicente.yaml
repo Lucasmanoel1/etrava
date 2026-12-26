@@ -18,3 +18,8 @@ schedules:
   vau:          # B1 `guarda_propria`: a Rota cobra só no vau
     - {from: "07:00", to: "19:00", do: vigiar, at: cobre_vau/pedagio}
     - {from: "19:00", to: "07:00", do: dormir, at: cobre_vau/acampamento, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Encosta. Me dá um motivo, vai, que o dia está parado."
+  - "Eu bato melhor do que falo. O Rui conta, eu aumento."
+  - "Que bonitinho, veio sozinho."
+  - "Eu quebrei o dedo de um velho ontem por meia moeda. Você acha que vale quanto?"

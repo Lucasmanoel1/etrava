@@ -1,0 +1,21 @@
+# Ruben Faal: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+id: ruben_faal
+name: Ruben Faal
+layer: C
+sprite: personagem.fig_fornal_5
+faction: fornal
+about: "O pianista da Casa. Toca de costas para a sala por exigência própria."
+schedule:
+  - {from: "19:00", to: "03:00", do: sentar, at: fornal_celeste/piano}
+  - {from: "03:00", to: "12:00", do: dormir, at: fornal_lanternas/pensao_porta, hidden: true}
+  - {from: "12:00", to: "19:00", do: beber, at: fornal_lanternas/freguesia_2}
+falas:
+  - {text: "Toco de costas porque já vi de frente."}
+  - {text: "Pede a música ou cala a boca. A música eu também recuso."}
+  - {text: "Falta uma tecla. Um freguês arrancou e guardou no bolso, por amor."}
+  - {text: "Estudei em Selvar. Lá também me pagavam com bebida, mas o copo era limpo."}
+  - {text: "Quando gritam lá em cima eu toco mais forte. É para isso que me pagam."}
+recusas:
+  - "Você desafina."
+  - "Eu engasgo de propósito quando gente assim entra."
+  - "Silêncio tem dó de todo mundo. Eu não."

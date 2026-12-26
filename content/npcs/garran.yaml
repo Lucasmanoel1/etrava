@@ -11,3 +11,8 @@ schedule:
   - {from: "23:00", to: "06:00", do: dormir, at: bv_rota/atras_balcao, hidden: true}
 dialogue: garran
 knows: [recibo_da_rota, garran_serviu_com_vessa]
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Anotei. Você devia se preocupar com isso."
+  - "Respirar perto de mim é meia conta. Conversar é inteira."
+  - "Eu tinha um cunhado assim. Está debaixo da ponte. Eu cobro pedágio em cima."
+  - "Sai antes que eu ache um preço pra você."

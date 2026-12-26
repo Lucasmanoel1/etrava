@@ -21,3 +21,7 @@ schedule:
   - {from: "13:00", to: "17:00", do: medir, at: vila/divisa}
   - {from: "17:00", to: "19:00", do: escrever, at: vila/comitiva}
   - {from: "19:00", to: "22:00", do: jantar, at: taverna/mesa_janela}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "O senhor não consta. Nem no livro, nem na minha tarde."
+  - "Aprecio a gente simples. À distância que a lei recomenda."
+  - "Há oito categorias de morador nesta região. Terei de criar uma nona, abaixo."

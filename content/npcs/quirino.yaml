@@ -13,3 +13,7 @@ schedule:
   - {from: "08:00", to: "18:00", do: vender, at: brasa_velha/patio_banca_2}
   - {from: "18:00", to: "22:00", do: beber, at: bv_cadinho/mesa_b}
   - {from: "22:00", to: "08:00", do: dormir, at: brasa_velha/casa_7_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Vendo mapa. O do inferno está em promoção, e você já sabe o caminho."
+  - "Juro pela minha mãe que não te vi. Viu? Já não te vejo."
+  - "Até para mentir eu escolho freguês."

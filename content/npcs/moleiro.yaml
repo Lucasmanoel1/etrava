@@ -17,3 +17,7 @@ schedule:
   - {from: "11:00", to: "12:00", do: comer, at: vila/praca}
   - {from: "12:00", to: "18:00", do: trabalhar, at: vila/campo_bento}
   - {from: "18:00", to: "21:00", do: beber, at: taverna/mesa_fundo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "A mó está parada. Eu também. Vai embora."
+  - "Minha mulher está morta e a minha filha não dorme. O que é que você quer, caralho?"
+  - "Não tem farinha. Pra você não vai ter."

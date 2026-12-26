@@ -19,3 +19,7 @@ schedules:
   sem_mesa:     # B1 `tomada`: Juna deixa de ser mestra; fica no forno e em casa
     - {from: "05:00", to: "21:00", do: trabalhar, at: brasa_velha/forno_turno_1}
     - {from: "21:00", to: "05:00", do: dormir, at: brasa_velha/casa_1_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Ferro ruim eu refundo. Gente ruim eu só jogo fora."
+  - "Você não aguenta uma hora de forno nem um minuto de mim."
+  - "Passei a vida ouvindo homem explicar fogo. Queima daqui."

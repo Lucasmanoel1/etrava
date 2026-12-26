@@ -31,3 +31,8 @@ schedules:
     - {from: "13:00", to: "20:00", do: esperar, at: estrada/posto_carga}
     - {from: "20:00", to: "22:00", do: contar, at: estrada/posto_fogo}
     - {from: "22:00", to: "06:00", do: dormir, at: estrada/posto_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Carga inútil eu deixo na beira. Entendeu ou desenho no sal?"
+  - "Já enterrei sete na estrada. Nenhum deles me aborrecia tanto."
+  - "Homem da sua terra acha que mulher na boleia está perdida. Eu sei bem onde estou."
+  - "Fora do meu caminho. As mulas têm preferência."

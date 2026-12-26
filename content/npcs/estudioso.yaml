@@ -10,3 +10,7 @@ about: "Um homem de livros que parou no moinho para olhar a árvore."
 schedule:
   - {from: "21:00", to: "07:00", do: dormir, at: moinho/lareira}
   - {from: "07:00", to: "21:00", do: estudar, at: vila/quintal_cerca}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "O senhor me interrompeu no meio de uma ideia. Ela era melhor."
+  - "Não converso com quem mexe os lábios para ler."
+  - "Que pena. Na sua família isso termina no senhor?"

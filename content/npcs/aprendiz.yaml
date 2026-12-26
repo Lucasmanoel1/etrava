@@ -10,3 +10,6 @@ about: "Aprendiz de Avel. Trabalha calado e não tem pressa."
 schedule:
   - {from: "06:00", to: "18:00", do: trabalhar, at: oficina/bancada}
   - {from: "18:00", to: "06:00", do: dormir, at: oficina/cama_aprendiz}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "(não levanta os olhos da peça)"
+  - "O mestre fala. Eu limo."

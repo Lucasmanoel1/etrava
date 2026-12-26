@@ -34,7 +34,7 @@ Medida: um estreante vence a primeira briga em até três tentativas e sabe dize
 Conferir na página oficial quando chegar a hora, porque as regras mudam:
 - Conta de desenvolvedor e taxa por jogo; dados fiscais no nome de quem vende.
 - **Declaração de conteúdo feito com IA**, na página da loja: vale para a arte, o texto e o código que tiveram ajuda.
-- Questionário de conteúdo adulto (violência, bordel, drogas, jogo de azar).
+- Questionário de conteúdo adulto (violência, bordel, drogas, jogo de azar, linguagem pesada, sexo citado em fala, racismo e xenofobia retratados em fala; D-240).
 - Direito comercial de tudo o que entra: termos da Dreamina, fontes, músicas (as CC-BY exigem o crédito, que já existe).
 - Busca de marca do nome "Dívida de Sal" no INPI e nas lojas. A busca feita em 2026-12-25 foi rápida e não vale como parecer.
 - Tradução para o inglês: decide boa parte das vendas, e os textos são muitos. Orçar antes de prometer.

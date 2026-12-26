@@ -78,14 +78,27 @@ public final class ContentValidator {
             for (String a : pd.areaList()) if (db.area(a) == null) problems.add(file + ": área inexistente '" + a + "'");
             if ((pd.de() == null) != (pd.ate() == null)) problems.add(file + ": 'de' e 'ate' andam juntos");
             if (pd.falaList().isEmpty()) problems.add(file + ": sem falas");
+            for (String q : pd.quemList()) if (!etrava.sim.content.FiguraDef.TIPOS.contains(q)) problems.add(file + ": tipo desconhecido '" + q + "'");
+            if (pd.quemList().contains(etrava.sim.content.FiguraDef.JOVEM) && pd.quemList().size() > 1)
+                problems.add(file + ": fala de jovem não se divide com adulto (D-240)");
+            if (pd.daVez() < 1 || pd.daVez() > etrava.sim.content.PassanteDef.VEZES) problems.add(file + ": 'vez' vai de 1 a 3");
+            if (pd.when() != null) {
+                if (pd.when().toString().matches(".*\"(chance|roll)\".*")) problems.add(file + ": 'when' de passante não sorteia nem testa");
+            }
             for (String f : pd.falaList()) {
                 if (f.split("[.!?…]+(\\s+|$)").length > 2) problems.add(file + ": fala de passante com mais de 2 frases: \"" + f + "\"");
                 if (!frasesDePassante.add(f.toLowerCase(java.util.Locale.ROOT).replaceAll("[^\\p{L}\\p{N}]+", " ").strip()))
                     problems.add(file + ": fala repetida: \"" + f + "\"");
             }
         }
+        for (etrava.sim.content.FiguraDef f : db.figuras().values()) for (String t : f.tipoList())
+            if (!etrava.sim.content.FiguraDef.TIPOS.contains(t)) problems.add("figuras.yaml (" + f.id() + "): tipo desconhecido '" + t + "'");
         for (etrava.sim.content.CrowdDef c : db.crowds().values()) {
             String file = "crowds.yaml (" + c.area() + " " + c.de() + "-" + c.ate() + ")";
+            java.util.List<String> aparencias = new java.util.ArrayList<>(c.aparenciaList());
+            for (var parada : c.paradaList()) if (parada.aparencias() != null) aparencias.addAll(parada.aparencias());
+            for (String a : aparencias) if (!db.figuras().containsKey(a)) // sem ficha, um menor diria fala de adulto
+                problems.add(file + ": '" + a + "' não está em figuras.yaml");
             AreaDef area = db.area(c.area());
             if (area == null) {
                 problems.add(file + ": área inexistente '" + c.area() + "'");

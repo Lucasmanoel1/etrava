@@ -18,3 +18,8 @@ schedules:
   acamado:      # aflição pesada (demo, etapa 3): não sai de casa; volta à rotina quando sarar
     - {from: "00:00", to: "12:00", do: de_cama, at: vila/casa_anselmo}
     - {from: "12:00", to: "00:00", do: de_cama, at: vila/casa_anselmo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Oitenta anos vendo filho da puta. Reconheço o andar."
+  - "Eu falo com os mortos. Volta quando for um."
+  - "Vai mijar contra o vento, menino. Aprende mais do que comigo."
+  - "Cala a boca, que o telhado está falando."

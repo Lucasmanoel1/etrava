@@ -19,3 +19,7 @@ schedules:
     - {from: "07:00", to: "12:00", do: perguntar, at: brasa_velha/rua}
     - {from: "12:00", to: "17:00", do: perguntar, at: brasa_velha/forno}
     - {from: "17:00", to: "22:00", do: esperar, at: bv_cadinho/mesa_d}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Eu pergunto, não respondo. Com você, nem pergunto."
+  - "Já perdi um filho. O senhor eu perco sem esforço."
+  - "Boa noite. Foi a coisa mais gentil que me ocorreu."

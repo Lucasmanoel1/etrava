@@ -108,6 +108,7 @@ public final class ContentDb {
     private final Map<String, NewsDef> news = new LinkedHashMap<>();
     private final Map<String, CrowdDef> crowds = new LinkedHashMap<>();
     private final Map<String, PassanteDef> passantes = new LinkedHashMap<>();
+    private final Map<String, FiguraDef> figuras = new LinkedHashMap<>();
     private final Map<String, DetailDef> details = new LinkedHashMap<>();
     private final Map<String, CasaDef> casas = new LinkedHashMap<>();
     private final Map<String, List<DetailDef>> detailsByArea = new LinkedHashMap<>();
@@ -290,6 +291,7 @@ public final class ContentDb {
                 "faixa de multidão");
         list(contentDir, "passantes", new TypeReference<List<PassanteDef>>() {}, PassanteDef::id, passantes,
                 "frases de passante");
+        list(contentDir, "figuras", new TypeReference<List<FiguraDef>>() {}, FiguraDef::id, figuras, "figura");
         list(contentDir, "casas", new TypeReference<List<CasaDef>>() {}, CasaDef::id, casas, "casa");
         list(contentDir, "world/news", new TypeReference<List<NewsDef>>() {}, NewsDef::id, news, "correio");
         Path travelFile = contentDir.resolve(TRAVEL_FILE);
@@ -553,6 +555,9 @@ public final class ContentDb {
 
     /** Frases soltas dos figurantes por área e hora (content/passantes.yaml). */
     public Map<String, PassanteDef> passantes() { return passantes; }
+
+    /** Quem é cada aparência de figurante (content/figuras.yaml, D-240). */
+    public Map<String, FiguraDef> figuras() { return figuras; }
 
     /** Casas de gente (content/casas.yaml, D-239). */
     public Map<String, CasaDef> casas() { return casas; }

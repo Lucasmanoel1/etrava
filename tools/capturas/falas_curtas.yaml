@@ -1,0 +1,17 @@
+# D-240: a conversa curta em cima da cabeça. gradlew :game-client:captures -Proteiro=falas_curtas -Psaida=docs/capturas/falas_curtas
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 200}
+
+cenas:
+  - {nome: fundo, area: fornal_fundo, cmds: ["hora 10", "zoom 1", "@160 cutucar 1"]}
+  - {nome: fundo_insiste, area: fornal_fundo, cmds: ["hora 18", "zoom 1", "@160 cutucar 3"]}
+  - {nome: meio, area: fornal_meio, cmds: ["hora 12", "zoom 1", "@160 cutucar 1"]}
+  - {nome: lanternas_noite, area: fornal_lanternas, cmds: ["hora 22", "tp 60 24", "zoom 1", "@160 cutucar 1 fig_fornal_2"]}
+  - {nome: brasa, area: brasa_velha, cmds: ["hora 12", "zoom 1", "@160 cutucar 3"]}
+  - {nome: jovem, area: fornal_fundo, cmds: ["hora 12", "zoom 1", "@160 cutucar 2 fig_fornal_6"]}
+  - {nome: bento_de_mal, area: vila, cmds: ["hora 10", "opiniao bento -30", "zoom 1", "@100 conversa bento"]}
+  - {nome: celeste, area: fornal_celeste, cmds: ["hora 21", "tp 14 9", "zoom 1", "@120 conversa lidia_reck"]}
+  - {nome: coreto, area: fornal_coreto, cmds: ["hora 21", "tp 20 10", "zoom 1", "@120 conversa aurelio_fink"]}
+  - {nome: penhores, area: fornal_penhores, cmds: ["hora 10", "zoom 1", "@120 conversa baltasar_azambuja"]}
+  - {nome: barbeiro, area: fornal_barbeiro, cmds: ["hora 12", "zoom 1", "@120 conversa cosme_rapp"]}
+  - {nome: banhos, area: fornal_banhos, cmds: ["hora 18", "zoom 1", "@120 conversa gerda_stamm"]}
+  - {nome: pensao, area: fornal_pensao, cmds: ["hora 18", "zoom 1", "@120 conversa dita_holm"]}

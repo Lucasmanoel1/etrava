@@ -24,3 +24,7 @@ falas:
   - {text: "Tenho dezessete. Pra máquina eu tenho vinte."}
   - {text: "Tá."}
   - {text: "Lavadeira todo mundo cumprimenta. O filho dela, ninguém sabe o nome."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Some."
+  - "Não vou nem responder. Droga, respondi."
+  - "Fala com a minha mãe. Ela joga água."

@@ -14,3 +14,8 @@ schedule:
   - {from: "09:00", to: "10:00", do: andar, at: fornal_meio/escada_fundo}
   - {from: "10:00", to: "17:00", do: vender, at: fornal_meio/banca_1}
   - {from: "17:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Compra ou sai da frente, que você espanta até mosca."
+  - "Eu fui largada, roubada e parida em escada. Não vai ser você que vai me impressionar."
+  - "Enfia a prosa onde você enfia o pão que não me paga."
+  - "Homem que pechincha e homem que apalpa eu trato com a mesma faca."

@@ -1780,3 +1780,18 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Estado no save sem campo novo:** flags e variáveis `casa.*`; saves antigos continuam abrindo.
 - **Crônicas de referência regravadas:** só o hash mudou, pelos seis NPCs a mais; nenhum acontecimento.
 - **Descartado:** interior gerado por sorteio (móvel sem dono não conta nada) e nome para cada figurante.
+
+## D-240 — Conversa curta em cima da cabeça, e sem filtro
+- **Data:** 2026-12-26, a pedido do diretor: nada de tela com retrato para conversa curta; falas agressivas, com racismo, preconceito, xenofobia e +18.
+- **Passantes:** 258 frases novas, conforme quem fala, o lugar, a hora e a origem do jogador. Insistir irrita; na terceira vez a pessoa estoura e alguém ao lado comenta.
+- **Gente com nome:** 207 recusas, próprias de cada um, no lugar do "Com você eu não falo" que todos diziam. Quem está de mal responde torto antes de aceitar conversa.
+- **A tela fica para conversa de verdade.** Fala curta sem pergunta nem consequência vira balão; aviso e cobrança (`keep`, efeitos) continuam na tela.
+- **Limites:** menor de idade tem baralho próprio, cobrado pelo validador e por teste (dois figurantes têm 15 anos). Ofensas a povos são as do mundo. Regras de escrita em `WRITING.md`.
+- **Consequência:** o questionário de conteúdo da Steam precisa declarar isso (`FECHAMENTO.md`).
+
+## D-241 — Gente nos lugares da noite
+- **Data:** 2026-12-26.
+- **O quê:** dez moradores com rotina, falas e recusas (Celeste, Lídia, Tadeu, Ruben, Azambuja, Cosme, Dita, Gerda, Aurélio, Davi) e fregueses na Casa, no Coreto e nos banhos. Nomes e falas provisórios.
+- **Sem serviço ainda:** penhor, aposta, banho e cama são a próxima etapa.
+- **Corpos:** usam os de figurantes até ganharem arte própria.
+- **Nenhum menor** na Casa de Dona Celeste nem na rua à noite entre os figurantes.

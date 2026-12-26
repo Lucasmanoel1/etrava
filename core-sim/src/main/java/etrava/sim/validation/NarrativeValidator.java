@@ -890,6 +890,9 @@ final class NarrativeValidator {
             if (r.at() != null && !r.needsBench())
                 errors.add("recipes.yaml: " + where + ": at só aceita 'bancada' (ou ausente)");
         }
+        for (etrava.sim.content.PassanteDef p : db.passantes().values()) condition("passantes.yaml", "bloco '" + p.id() + "'", p.condition());
+        for (etrava.sim.content.NpcDef n : db.npcs().values())
+            for (var f : n.falaList()) condition("npcs/" + n.id() + ".yaml", "fala solta", f.condition());
         for (ContainerDef c : db.containers().values()) {
             String where = "contêiner '" + c.id() + "'";
             if (!c.wellFormed()) {

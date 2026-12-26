@@ -13,3 +13,8 @@ schedule:
   - {from: "18:00", to: "21:00", do: sentar, at: fornal_assembleia/plateia_1, days: [qua]}
   - {from: "09:00", to: "17:00", do: trabalhar, at: fornal_meio/adal_mesa}
   - {from: "17:00", to: "09:00", do: dormir, at: fornal_meio/alto_subida, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "O expediente, para o senhor, está encerrado. Para os seus, também."
+  - "Dirija-se por escrito. Se souber."
+  - "Gente do Fundo pede e cheira ao mesmo tempo. Uma coisa por vez."
+  - "Há um formulário para isso. Ele é negado."

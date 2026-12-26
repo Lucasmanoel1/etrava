@@ -12,3 +12,7 @@ relations: [{npc: caolho, kind: amizade}]
 schedule:
   - {from: "07:00", to: "19:00", do: ajudar, at: brasa_velha/forno}
   - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_9_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "O Caolho não gosta de você. Eu também não, mas ele falou primeiro."
+  - "Você é chato. Já me disseram que eu sou, mas você ganha."
+  - "Vou contar pra Ilda!"

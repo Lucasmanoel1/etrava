@@ -14,3 +14,8 @@ schedule:
   - {from: "14:00", to: "19:00", do: descansar, at: fornal_fundo/gente_3}
   - {from: "19:00", to: "22:00", do: beber, at: fornal_bar/mesa_3}
   - {from: "22:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Eu carrego três sacas e nenhuma me irrita. Sai."
+  - "Já quebrei cara de guarda por menos. A sua nem farda tem."
+  - "Se é do meu irmão, fala. Se não é, vaza."
+  - "Tô com a mão cheia. Sorte sua."

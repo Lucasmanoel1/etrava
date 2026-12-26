@@ -32,3 +32,7 @@ schedules:
     - {from: "13:00", to: "17:00", do: medir, at: fornal_meio/assembleia_porta}
     - {from: "17:00", to: "19:00", do: perguntar, at: fornal_meio/adal_mesa}
     - {from: "19:00", to: "22:00", do: escrever, at: fornal_meio/mercado}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Estou no meio de uma medida. Você está em cima dela."
+  - "A minha corda tem mais nós do que eu tenho paciência."
+  - "Não. E não precisa entender por quê."

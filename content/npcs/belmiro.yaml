@@ -16,3 +16,8 @@ schedules:
   acamado:      # 0.4: aflição pesada; volta à rotina quando sarar
     - {from: "00:00", to: "12:00", do: dormir, at: bv_pratico/cama_pratico}
     - {from: "12:00", to: "00:00", do: dormir, at: bv_pratico/cama_pratico}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Se não está sangrando, não é comigo. Se está, sangra lá fora."
+  - "Já arranquei dente com menos vontade do que a que estou de arrancar o seu."
+  - "Doença eu trato. Caráter fede e não tem pomada."
+  - "Paga o que deve ou morre longe. Dos dois jeitos eu durmo."

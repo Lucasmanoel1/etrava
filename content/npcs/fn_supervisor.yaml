@@ -13,3 +13,7 @@ schedule:
   - {from: "05:30", to: "14:00", do: trabalhar, at: fornal_caldeiraria/supervisor}
   - {from: "14:00", to: "20:00", do: descansar, at: fornal_meio/rua}
   - {from: "20:00", to: "05:30", do: dormir, at: fornal_meio/casa_hask, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Você é um número. Hoje, um número atrasado."
+  - "Tem vinte na porta querendo o seu lugar. Dezenove falam menos."
+  - "Não me fale de cansaço. Eu tenho quatro filhos e uma lousa."

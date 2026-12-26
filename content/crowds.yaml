@@ -456,7 +456,7 @@
   de: 17
   ate: 20
   quantos: 10
-  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_7, personagem.fig_fornal_8]
   rotas:
     - [beco, roda_2, penhores_porta]
     - [beco, barbeiro_porta]
@@ -472,7 +472,7 @@
   de: 20
   ate: 3
   quantos: 22
-  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_7, personagem.fig_fornal_8]
   rotas:
     - [beco, roda_2, celeste_porta]
     - [beco, roda_2, roda_4, coreto_porta]
@@ -568,3 +568,43 @@
     - {ponto: quintal, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
     - {ponto: tanque_1, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
     - {ponto: freguesia_2, quantos: 2, jeito: roda, faz: esperar}
+
+# ---------------------------------------------------------------- os lugares da noite (D-241); nenhum menor na Casa de Dona Celeste
+- area: fornal_celeste
+  de: 19
+  ate: 3
+  quantos: 1
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_3, personagem.fig_fornal_5, personagem.fig_fornal_8]
+  rotas:
+    - [porta, corredor]
+  saidas: [porta, corredor]
+  paradas:
+    - {ponto: mesa_1, quantos: 2, jeito: roda, faz: beber}
+    - {ponto: mesa_2, quantos: 1, jeito: roda, faz: beber}
+    - {ponto: balcao, quantos: 1, jeito: roda, faz: beber}
+    - {ponto: corredor, quantos: 1, jeito: roda, faz: esperar, aparencias: [personagem.fig_fornal_2, personagem.fig_fornal_4]}
+
+- area: fornal_coreto
+  de: 19
+  ate: 24
+  quantos: 2
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_7]
+  rotas:
+    - [porta, balcao]
+  saidas: [porta]
+  paradas:
+    - {ponto: plateia_1, quantos: 2, jeito: fileira, faz: conversar, olhar: frente_do_palco}
+    - {ponto: plateia_2, quantos: 3, jeito: fileira, faz: conversar, olhar: frente_do_palco}
+    - {ponto: plateia_3, quantos: 2, jeito: fileira, faz: conversar, olhar: frente_do_palco}
+    - {ponto: balcao, quantos: 2, jeito: roda, faz: beber}
+
+- area: fornal_banhos
+  de: 7
+  ate: 21
+  quantos: 1
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_3, personagem.fig_fornal_5, personagem.fig_fornal_8]
+  rotas:
+    - [porta, banco]
+  saidas: [porta]
+  paradas:
+    - {ponto: banco, quantos: 1, jeito: roda, faz: esperar}

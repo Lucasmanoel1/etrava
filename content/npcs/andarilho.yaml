@@ -12,3 +12,7 @@ schedule:
   - {from: "05:00", to: "11:00", do: andar, at: estrada/beira_estrada}
   - {from: "11:00", to: "17:00", do: olhar, at: estrada/curva_estrada}
   - {from: "17:00", to: "21:00", do: sentar, at: estrada/posto_fogo}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Eu esqueço quase tudo. Do que você fez, não."
+  - "Não escrevo o seu nome. É o pior que eu sei fazer."
+  - "Passa. Eu já fui embora de gente melhor."

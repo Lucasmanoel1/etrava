@@ -18,3 +18,8 @@ schedules:
   de_cama:   # B3: queimou o braço; fica no prático
     - {from: "00:00", to: "12:00", do: dormir, at: bv_pratico/cama_pratico}
     - {from: "12:00", to: "00:00", do: dormir, at: bv_pratico/cama_pratico}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Fala mais alto. Não, pensando bem, fala mais longe."
+  - "Já me disseram que forno não é lugar de mulher. Quer ver o que é lugar de homem? Entra nele."
+  - "Eu durmo com quem quero e converso com quem presta. Você não é nenhum dos dois."
+  - "Tenho um ferro quente e nenhuma testemunha."

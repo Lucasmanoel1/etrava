@@ -18,3 +18,7 @@ schedules:
   acamado:      # aflição pesada (demo, etapa 3): não sai de casa; volta à rotina quando sarar
     - {from: "00:00", to: "12:00", do: de_cama, at: taverna/atras_balcao}
     - {from: "12:00", to: "00:00", do: de_cama, at: taverna/atras_balcao}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Estou contando as mesas até a porta. São seis. Vai contando também."
+  - "Eu quero sair daqui por causa de gente assim."
+  - "Não sirvo, não sorrio e não falo. Hoje você leva o completo."

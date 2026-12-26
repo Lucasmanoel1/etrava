@@ -24,3 +24,7 @@ falas:
   - {text: "Não é nada, é dente."}
   - {text: "Mil e duzentas caixinhas. A última eu colo dormindo."}
   - {text: "Boa noite. Eu ia andando."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não chega perto. Eu grito, e dói quando eu grito."
+  - "Você já tirou de mim o que tinha pra tirar."
+  - "Nojo. Eu, com a cara assim, tenho nojo de você."

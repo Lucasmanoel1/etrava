@@ -14,3 +14,7 @@ schedule:
   - {from: "22:00", to: "24:00", do: beber, at: fornal_bar/mesa_2}
   - {from: "00:00", to: "10:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
   - {from: "10:00", to: "14:00", do: descansar, at: fornal_fundo/gente_4}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não tenho nada pra te dizer. Tenho turno."
+  - "Você é o tipo que pergunta e depois conta. Some."
+  - "Me esquece, porra. Todo mundo esquece."

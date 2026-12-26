@@ -12,3 +12,8 @@ schedule:
   - {from: "18:00", to: "01:00", do: festejar, at: bv_cadinho/mesa_c, when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}}
   - {from: "06:00", to: "01:00", do: servir, at: bv_cadinho/balcao}
   - {from: "01:00", to: "06:00", do: dormir, at: bv_cadinho/atras_balcao, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Pra você não tem sopa. Tem o cuspe, separado."
+  - "Já servi assassino com mais educação. Dos dois lados."
+  - "Meu bem, eu fui moça de casa e de rua. Nenhuma das duas aturava isso."
+  - "Levanta. Essa cadeira é pra gente."

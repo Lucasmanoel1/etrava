@@ -1,0 +1,23 @@
+# Davi Roth: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+id: davi_roth
+name: Davi Roth
+layer: C
+sprite: personagem.fig_fornal_3
+faction: fornal
+about: "Luta no Coreto por prêmio e por dívida. Tem uma orelha e meia."
+schedule:
+  - {from: "11:00", to: "17:00", do: descansar, at: fornal_coreto/ringue}
+  - {from: "17:00", to: "19:00", do: comer, at: fornal_coreto/mesa}
+  - {from: "19:00", to: "23:30", do: esperar, at: fornal_coreto/ringue}
+  - {from: "23:30", to: "11:00", do: dormir, at: fornal_lanternas/pensao_porta, hidden: true}
+falas:
+  - {text: "Fala do lado direito. O esquerdo ficou no chão desse ringue."}
+  - {text: "Hoje eu perco no terceiro. Não fui eu que te contei."}
+  - {text: "Matei um sem querer. A plateia pediu outro."}
+  - {text: "Bater eu bato. O que cansa é escutar o osso."}
+  - {text: "Mulher acha bonito a cicatriz. Depois me vê acordar gritando."}
+  - {text: "Quando eu era pequeno me batiam porque eu lia. Agora me pagam."}
+recusas:
+  - "Sobe aqui. Não? Então cala a boca aí embaixo."
+  - "Eu paro quando contam até dez. Com você, eu não sei contar."
+  - "Some, que de graça eu também bato."

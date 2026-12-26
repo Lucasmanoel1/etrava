@@ -124,8 +124,11 @@ public final class Apresentador {
                     reabrirOferta = false;
                 }
                 case SimEvent.AmbientLine l -> {
+                    boolean resposta = l.ambientId() == null; // ao jogador: conversa de fundo não passa por cima (D-240)
+                    if (!resposta && ctx.balloons.stream().anyMatch(b -> b.length > 3 && b[0].equals(l.npcId()))) break;
                     ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
-                    ctx.balloons.add(new Object[] {l.npcId(), l.text(), (2.2f + l.text().length() * 0.045f) * ctx.settings.velocidadeTexto});
+                    float tempo = (2.2f + l.text().length() * 0.045f) * ctx.settings.velocidadeTexto;
+                    ctx.balloons.add(resposta ? new Object[] {l.npcId(), l.text(), tempo, true} : new Object[] {l.npcId(), l.text(), tempo});
                 }
                 case SimEvent.PortaRespondeu p -> { // D-239: bateu; ou a voz sai pela porta, ou se conta o que se percebe
                     ctx.audio.sfx("sfx.porta", 0.45f, 0.7f);

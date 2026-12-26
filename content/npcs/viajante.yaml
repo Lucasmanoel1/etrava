@@ -12,3 +12,7 @@ schedule:
   - {from: "07:00", to: "08:00", do: conversar, at: vila/praca}
   - {from: "08:00", to: "17:00", do: viajar, at: estrada/posto_fogo}
   - {from: "17:00", to: "20:00", do: conversar, at: taverna/balcao}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Ando quarenta léguas para não encontrar gente assim, e olha."
+  - "Trago notícia: ninguém gosta de você em três cidades."
+  - "Poeira a gente sacode. Com licença."

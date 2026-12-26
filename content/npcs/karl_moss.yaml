@@ -19,3 +19,7 @@ falas:
   - {text: "Faz quatro meses que não vejo o sol inteiro. Ele está bem?"}
   - {text: "(boceja no meio da sua frase)"}
   - {text: "Se quiser sentar, senta. Se quiser conversar, o Ivo chega às seis."}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Acordado eu já te aguento mal. Vai embora."
+  - "Estou sem sono e sem dó."
+  - "Lá embaixo a caldeira engole qualquer coisa. Qualquer."

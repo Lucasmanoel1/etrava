@@ -14,3 +14,7 @@ schedule:
   - {from: "12:00", to: "13:00", do: comer, at: vila/casa_firmino}
   - {from: "13:00", to: "17:00", do: cuidar, at: vila/cemiterio}
   - {from: "17:00", to: "20:00", do: sentar, at: vila/casa_firmino}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Já medi você com o olho. Dá uma cova curta."
+  - "Eu enterro de graça quem me irrita. Bom negócio, pensa nele."
+  - "Os meus fregueses têm mais conversa."

@@ -32,7 +32,8 @@ class AberturasTest {
 
     /** Põe o NPC ao lado do jogador, conversa e vai embora; devolve a primeira fala. */
     private static String conversar(Simulation sim, String npc) {
-        abrir(sim, npc);
+        String balao = chamar(sim, npc);
+        if (balao != null) return balao; // D-240: sem nada a perguntar, a fala sai em cima da cabeça
         String fala = sim.view().dialogue().text();
         sim.submit(new Command.LeaveDialogue());
         sim.step();
@@ -40,6 +41,12 @@ class AberturasTest {
     }
 
     private static void abrir(Simulation sim, String npc) {
+        chamar(sim, npc);
+        assertNotNull(sim.view().dialogue(), npc);
+    }
+
+    /** Chama o NPC: devolve a frase do balão, ou null se a conversa abriu. */
+    private static String chamar(Simulation sim, String npc) {
         World w = sim.stateWorld();
         ActorState a = w.npcs.get(npc);
         a.status = "present";
@@ -48,8 +55,11 @@ class AberturasTest {
         a.x = w.player.x;
         a.y = w.player.y;
         sim.submit(new Command.Talk(npc));
-        for (int i = 0; i < 5 && sim.view().dialogue() == null; i++) sim.step();
+        for (int i = 0; i < 5 && sim.view().dialogue() == null; i++)
+            for (var e : sim.step())
+                if (e instanceof etrava.sim.api.SimEvent.AmbientLine l && l.ambientId() == null && npc.equals(l.npcId())) return l.text();
         assertNotNull(sim.view().dialogue(), npc);
+        return null;
     }
 
     /** D-228: a reação ao que o jogador fez sai na conversa seguinte, uma vez só, e não na primeira de todas. */
@@ -150,9 +160,11 @@ class AberturasTest {
             Simulation sim = Simulation.newGame(DB, 5, null);
             conversar(sim, o.npc());
             Set<String> ditas = new HashSet<>();
+            int abertas = 0;
             List<String> antes = List.of();
             for (int i = 0; i < 10; i++) {
-                abrir(sim, o.npc());
+                if (chamar(sim, o.npc()) != null) continue; // só uma frase: não há resposta a dar
+                abertas++;
                 List<String> agora = textos(sim);
                 assertNotEquals(antes, agora, o.npc() + " conversa " + i);
                 if (!agora.isEmpty()) ditas.add(agora.get(agora.size() - 1));
@@ -160,7 +172,7 @@ class AberturasTest {
                 sim.submit(new Command.LeaveDialogue());
                 sim.step();
             }
-            assertTrue(ditas.size() >= 9, o.npc() + ": " + ditas);
+            assertTrue(ditas.size() >= abertas - 1, o.npc() + ": " + ditas);
         }
     }
 

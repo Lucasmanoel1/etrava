@@ -14,3 +14,7 @@ schedule:
   - {from: "14:00", to: "15:00", do: descansar, at: fornal_fundo/gente_2}
   - {from: "15:00", to: "21:00", do: sentar, at: fornal_fundo/cortico_escada}
   - {from: "21:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "A máquina avisa antes de morder. Eu não."
+  - "Quarenta anos de barulho para agora ouvir isso."
+  - "Vai, vai. Enferruja pra lá."

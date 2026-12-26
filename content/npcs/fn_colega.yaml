@@ -15,3 +15,7 @@ schedule:
   - {from: "14:00", to: "19:00", do: descansar, at: fornal_fundo/gente_1}
   - {from: "19:00", to: "22:00", do: beber, at: fornal_bar/mesa_1}
   - {from: "22:00", to: "06:00", do: dormir, at: fornal_fundo/cortico_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Fala com a prensa. Ela também não ouve e pelo menos trabalha."
+  - "Eu cubro o turno de muito desgraçado. O seu, não."
+  - "Me chama de boneca outra vez e eu te passo na calandra."

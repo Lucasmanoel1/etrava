@@ -13,3 +13,7 @@ schedule:
   - {from: "05:00", to: "13:00", do: trabalhar, at: brasa_velha/forno_turno_2}
   - {from: "13:00", to: "21:00", do: descansar, at: brasa_velha/rua}
   - {from: "21:00", to: "05:00", do: dormir, at: brasa_velha/casa_2_porta, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Não me pergunta nada. Não me olha. Não respira tão perto."
+  - "Tem boca demais nesta cidade e a sua está na frente."
+  - "De onde eu vim, gente como você batia na porta de noite. Eu aprendi a trancar."

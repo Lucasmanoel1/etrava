@@ -550,12 +550,16 @@ public final class Story {
         DialogueDef dialogue = def == null || def.dialogue() == null ? null : content.dialogues().get(def.dialogue());
         if (dialogue == null) {
             boolean recusa = def != null && !def.falaList().isEmpty() && world.opinion(npcId) <= REFUSE_OPINION;
-            String texto = recusa ? content.text("npc.recusa", "Com você eu não falo.") : falaSolta(def);
+            String texto = recusa ? recusa(def) : falaSolta(def);
             events.add(new SimEvent.AmbientLine(null, npcId, texto != null ? texto : content.text("npc.sem_conversa", "…")));
             return false;
         }
         if (world.opinion(npcId) <= REFUSE_OPINION) { // não quer conversa com quem fez o que fez (RF-089)
-            events.add(new SimEvent.AmbientLine(null, npcId, content.text("npc.recusa", "Com você eu não falo.")));
+            events.add(new SimEvent.AmbientLine(null, npcId, recusa(def)));
+            return false;
+        }
+        if (patada(def)) {
+            events.add(new SimEvent.AmbientLine(null, npcId, recusa(def)));
             return false;
         }
         DialogueSession session = new DialogueSession(dialogue.id(), npcId, def.displayName(), def.portraitId());
@@ -566,11 +570,58 @@ public final class Story {
         for (DialogueDef.Start s : dialogue.start()) {
             if (test(s.when(), npcId)) {
                 enter(session, dialogue, s.target(), events);
+                if (soUmaFrase(session, dialogue)) { // nada a perguntar: a frase sai em cima da cabeça, sem abrir a tela
+                    world.dialogue = null;
+                    events.removeIf(e -> e instanceof SimEvent.DialogueOpened o && npcId.equals(o.npcId()));
+                    events.add(new SimEvent.AmbientLine(null, npcId, session.text));
+                    return false;
+                }
                 return true;
             }
         }
         close(events);
         return false;
+    }
+
+    /** Daqui para baixo a pessoa responde torto antes de aceitar conversa. */
+    static final int ATRAVESSADO = -15;
+    private static final int HORAS_DE_PATADA = 2;
+
+    /** Quem está de mal com o jogador responde torto da primeira vez; insistindo dentro de duas horas, a conversa abre (D-240). */
+    private boolean patada(NpcDef def) {
+        if (def.recusaList().isEmpty() || world.opinion(def.id()) > ATRAVESSADO) return false;
+        String quando = "patada." + def.id();
+        double antes = world.vars.getOrDefault(quando, -1.0);
+        if (antes >= 0 && world.clock.tick() - antes <= HORAS_DE_PATADA * world.clock.ticksPerHour()) return false;
+        world.vars.put(quando, (double) world.clock.tick());
+        return true;
+    }
+
+    /** A próxima recusa desta pessoa, na ordem em que foram escritas; sem nenhuma, a de todo mundo. */
+    private String recusa(NpcDef def) {
+        List<String> l = def.recusaList();
+        if (l.isEmpty()) return content.text("npc.recusa", "Com você eu não falo.");
+        String vez = "recusou." + def.id();
+        int n = (int) world.var(vez);
+        world.vars.put(vez, (double) (n + 1) % l.size());
+        return l.get(Math.floorMod(n, l.size()));
+    }
+
+    /** Maior fala, em letras, que ainda se lê num balão. */
+    private static final int BALAO = 140;
+
+    /** A conversa abriu numa fala que só aceita despedida: não vale a tela com o retrato. */
+    private boolean soUmaFrase(DialogueSession s, DialogueDef dialogue) {
+        if (world.dialogue != s || s.cena || s.text == null || s.text.isBlank() || !s.npcId.equals(s.speakerId)) return false;
+        DialogueDef.Node no = dialogue.nodes().get(s.nodeId);
+        if (no == null || no.next() != null || s.history.size() > 1 || s.text.length() > BALAO) return false;
+        if (!no.effects().isEmpty() || !no.stage().isEmpty() || no.gossip() != null || no.keep()) return false; // tem consequência ou aviso: não passa voando
+        if (s.resposta != null && s.resposta.back() != null) return false;
+        for (int i : s.choiceIndex) {
+            if (i == DialogueSession.RESPOSTA) continue;
+            if (i < 0 || !no.choices().get(i).despedida()) return false;
+        }
+        return true;
     }
 
     /** Até onde o costume de cumprimentar leva a estima de um vizinho. */

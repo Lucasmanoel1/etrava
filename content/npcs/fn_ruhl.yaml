@@ -11,3 +11,8 @@ about: "Dono do bar do Fundo. Mora nos fundos do balcão."
 schedule:
   - {from: "12:00", to: "02:00", do: trabalhar, at: fornal_bar/balcao}
   - {from: "02:00", to: "12:00", do: dormir, at: fornal_bar/balcao, hidden: true}
+recusas:   # D-240: o que diz quando não quer conversa
+  - "Seu copo está seco e vai continuar."
+  - "Neste bar já vomitou de tudo. Você é o primeiro que eu queria de volta no estômago do dono."
+  - "A porta é aquela. A janela também serve."
+  - "Bebe calado ou apanha falando. A casa oferece os dois."
