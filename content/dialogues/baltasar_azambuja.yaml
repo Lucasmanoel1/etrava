@@ -12,8 +12,21 @@ nodes:
       - {text: "Quero ver o que dá para fazer.", alts: ["Vim por causa de uma peça.", "Vamos ao balcão."], effects: [{pawn: true}]}
       - {text: "Como funciona?", goto: regra}
       - {text: "De quem é o berço?", goto: berco}
+      - text: "Passou por aqui uma aliança da Lídia, da Casa?"
+        when: {all: [{knows: {who: player, fact: l1_conta}}, {not: {knows: {who: player, fact: l1_alianca}}}]}
+        goto: alianca
+      - {text: "E se a coisa não for minha?", goto: sem_dono}
       - {text: "Só entrei para sair do frio."}
   regra:
     text: "Pago pouco, guardo sete dias, devolvo por um pouco mais. Depois disso é da vitrine, e a vitrine não tem coração."
+  alianca:
+    text: "Passou. Fina, gasta por dentro. Quem trouxe foi a Celeste, há quatro anos. Paguei quarenta, e o canhoto diz de quem era. A moça nunca veio perguntar. Achei que soubesse."
+    effects: [{learn: {who: player, fact: l1_alianca, certainty: claim}}]
+  sem_dono:
+    branch:
+      - {when: {opinion: {npc: npc, min: 6}}, goto: sem_dono_amigo}
+    text: "Loja nenhuma daqui compra o que reconhece. Eu reconheço tudo. Primeiro me mostra que você é homem de voltar para buscar o que deixa. Depois a gente fala de coisa sem história."
+  sem_dono_amigo:
+    text: "Então não me diga de quem é. O que veio de longe eu pago inteiro. O que é de gente daqui sai pelo canal, e o canal cobra metade."
   berco:
     text: "De um casal do cortiço. Ela vem ver toda sexta, do lado de fora. Eu já baixei o preço três vezes e ela não entrou."

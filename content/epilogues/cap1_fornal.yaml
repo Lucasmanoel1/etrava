@@ -19,6 +19,7 @@ slots:
   - rifa
   - gato
   - banda
+  - lidia
   - turno
   - vida
   - caderno
@@ -168,6 +169,27 @@ fragments:
     when: {arc: {id: m_gato, stage: gato_some}}
     text: "O gato do telhado sumiu com o frio. A lata de sobra continua lá em cima, e alguém ainda a enche."
     letter: "O gato do telhado da caldeira sumiu. Alguém ainda enche a lata."
+
+  - slot: lidia
+    priority: 10
+    when: {arc: {id: l1_lidia, stage: acerto}}
+    text: "Dona Celeste riscou a conta de Lídia, e Lídia desceu a escada pela frente. Lava toalha nos banhos e dorme de manhã. Se um homem pergunta por ela na Casa, continua morta."
+    letter: "Riscaram a conta de uma moça na Rua das Lanternas, e ela saiu pela porta da frente. A rua ainda comenta."
+  - slot: lidia
+    priority: 8
+    when: {arc: {id: l1_lidia, stage: sai_de_noite}}
+    text: "Lídia saiu da Casa antes do apito, com os sapatos na mão. Dorme na cama da lavadeira e anda do lado do muro."
+    letter: "Uma moça saiu de madrugada de uma casa da Rua das Lanternas, com os sapatos na mão."
+  - slot: lidia
+    priority: 8
+    when: {arc: {id: l1_lidia, stage: trancada}}
+    text: "Dona Celeste achou o dinheiro de Lídia e lançou tudo como multa. Quem contou recebeu oito fichas."
+    letter: "Na Rua das Lanternas, acharam o dinheiro que uma moça juntava e cobraram dela como multa."
+  - slot: lidia
+    priority: 5
+    when: {arc: {id: l1_lidia, stage: fica}}
+    text: "Lídia mandou trocar a sola do sapato e começou a conta outra vez, a lápis."
+    letter: "Na Rua das Lanternas, há quem comece a mesma conta outra vez."
 
   - slot: banda
     priority: 10

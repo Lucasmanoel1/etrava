@@ -1,0 +1,21 @@
+# Retrato de busto de lidia_reck (D-244). Provisório, sobre o corpo de figurante que ela usa; 31 anos, blusa azul fechada até o pescoço.
+id: lidia_reck
+personagem: fig_fornal_2
+tirar: [paleto_curto, ficha_turno]
+roupa_extra:
+- {peca: camisa, rampa: tecido_azul, manga: longa}
+rosto:
+  idade: 31
+  sobrancelha: {rampa: cabelo_preto, inclinacao: 0.05}
+  olho: {abertura: 0.85, olhar: 0.3}
+corpo_extra: {cabeca: 1.32}
+pele: {luz_min: 0.08, oa: 1.0}
+pose: {giro: 30, cabeca_giro: -20, cabeca_inclina: -4, queixo: 2}
+camera: {distancia: 6.0, centro_z: 1.47, altura_visivel: 0.92, subida: 6, lente_ajuda: 1.0}
+luz:
+  direcao: [0.3, -0.8, 0.52]
+render: {ss: 6, amostras_oa: 24, distancia_oa: 0.1}
+pixelizador: {ambiente: 0.15, difusa: 0.85, limiar_profundidade_m: 0.06, limpar: true}
+cena:
+  fundo: [2A2428, 3A3634]
+  tom_luz: [0.9, 1.0, 0.94]

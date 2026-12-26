@@ -15,6 +15,9 @@ schedule:
   - {from: "19:00", to: "21:00", do: jantar, at: fornal_casa_varal/mesa}
   - {from: "21:00", to: "06:00", do: dormir, at: fornal_casa_varal/cama_1}
 falas:
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, text: "A Lídia dorme na minha cama de manhã. Eu levanto, ela deita. O colchão nunca esfriou tanto dinheiro."}
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, text: "Ela torce lençol como quem torce pescoço. Contratei na hora."}
+  - {when: {arc: {id: l1_lidia, stage: trancada}}, text: "Os lençóis da Casa vieram com uma sola de sapato no meio. Não perguntei."}
   - {when: {opinion: {npc: npc, max: -5}}, text: "Fala daí mesmo. Eu escuto bem de longe."}
   - {when: {opinion: {npc: npc, max: -5}}, text: "Conto os lençóis quando você sai. Só para você saber."}
   - {when: {here: fornal_casa_varal}, text: "Se vai ficar em pé, segura esta ponta. Não, a outra."}

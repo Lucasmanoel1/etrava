@@ -7,3 +7,69 @@
   tags: [fornal, lanternas]
   versions:
     - {id: base, text: "Na pensão da cama quente, alguém mexeu na bolsa pendurada enquanto o dono dormia, e faltam fichas."}
+
+# A conta de Lídia (D-244).
+
+- id: l1_conta
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Lídia Reck deve cento e doze fichas à Casa de Dona Celeste, e a conta sobe quando ela adoece."}
+
+- id: l1_alianca
+  layer: V0
+  truth: true
+  spread: none
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Há quatro anos, Dona Celeste empenhou a aliança de Lídia Reck com Azambuja e recebeu quarenta fichas."}
+    - {id: livro, text: "No livro da Casa, a aliança de Lídia Reck aparece por quarenta fichas, e nada foi abatido da conta dela."}
+
+- id: l1_homem
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Um homem veio à Casa atrás de Lídia Reck, e Dona Celeste disse a ele que ela estava morta."}
+
+- id: l1_fica
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "A conta de Lídia Reck na Casa passou de cento e trinta fichas."}
+
+- id: l1_saiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Lídia Reck saiu da Casa de madrugada e dorme na casa da lavadeira."}
+
+- id: l1_acerto
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Dona Celeste riscou a conta de Lídia Reck, e Lídia saiu pela porta da frente."}
+
+- id: l1_trancada
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, lanternas]
+  versions:
+    - {id: base, text: "Dona Celeste achou o dinheiro de Lídia Reck e o lançou na conta como multa."}

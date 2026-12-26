@@ -1,0 +1,26 @@
+# O que há para levar na Rua das Lanternas (D-244). Tudo tem dono, e o penhor sabe de quem é.
+- id: bau_dos_turnos
+  name: Baú dos dois turnos
+  at: fornal_casa_turnos/bau
+  owner: ivo_brandt
+  restockDays: 0
+  items:
+    - {item: relogio_bolso, qty: 1}
+    - {item: camisa_linho, qty: 1}
+
+- id: gaveta_da_casa
+  name: Gaveta do corredor
+  at: fornal_celeste/corredor
+  owner: celeste_moura
+  restockDays: 0
+  items:
+    - {item: broche, qty: 1}
+
+- id: camarim_do_coreto
+  name: Caixa atrás do balcão
+  at: fornal_coreto/balcao
+  owner: aurelio_fink
+  restockDays: 0
+  items:
+    - {item: castical_latao, qty: 1}
+    - {item: cerveja, qty: 1}

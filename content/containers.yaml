@@ -156,6 +156,7 @@
   owner: lauro
   restockDays: 0
   items:
+    - {item: relogio_bolso, qty: 1}
     - {item: camisa_linho, qty: 1}
     - {item: queijo, qty: 1}
 

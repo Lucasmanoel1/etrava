@@ -10,6 +10,8 @@ schedule:
   - {from: "04:00", to: "13:00", do: dormir, at: fornal_celeste/corredor, hidden: true}
   - {from: "13:00", to: "19:00", do: beber, at: fornal_celeste/mesa_2}
 falas:
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, text: "A Lídia me deixou o travesseiro bom. Foi o mais perto de um beijo que ela deu nesta casa."}
+  - {when: {arc: {id: l1_lidia, stage: trancada}}, text: "Alguém contou do sapato. Aqui a gente vende tudo, menos isso."}
   - {text: "Sim, eu também. Fecha a boca, que entra mosca."}
   - {text: "O homem que cuspiu em mim na rua, hoje cedo, vem às quintas."}
   - {text: "As viúvas querem conversa. Os casados querem segredo. Adivinha quem deixa gorjeta."}

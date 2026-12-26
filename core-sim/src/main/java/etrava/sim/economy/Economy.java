@@ -59,15 +59,20 @@ public final class Economy {
     private final World world;
     private final Story story;
     private final Desgaste desgaste;
+    private final Roubado roubado;
 
     public Economy(ContentDb content, World world, Story story) {
         this.content = content;
         this.world = world;
         this.story = story;
         this.desgaste = new Desgaste(content, world);
+        this.roubado = new Roubado(world, content, this);
     }
 
     public Desgaste desgaste() { return desgaste; }
+
+    /** De quem era o que o jogador levou sem pedir (D-244). */
+    public Roubado roubado() { return roubado; }
 
     // ---------------------------------------------------------------- início
 
@@ -220,6 +225,7 @@ public final class Economy {
             }
         }
         desgaste.aoPerder(itemId);
+        roubado.aparar(itemId);
         return taken;
     }
 
@@ -495,11 +501,13 @@ public final class Economy {
         MerchantDef m = openMerchant();
         ItemDef item = content.items().get(itemId);
         if (m == null || item == null || !m.buys(item) || world.inventory.getOrDefault(itemId, 0) <= 0) return false;
+        if (roubado.reconhece(itemId, m.npc())) return false; // D-244: a loja daqui conhece a coisa do vizinho
         MerchantState s = world.merchants.get(m.id());
         int price = sellPrice(m, item);
         if (price <= 0 || s.cash < price) return false;
         removeOne(itemId);
         desgaste.aoPerder(itemId);
+        roubado.aparar(itemId);
         s.cash -= price;
         s.stock.merge(itemId, 1, Integer::sum);
         world.somar(price);
@@ -519,6 +527,7 @@ public final class Economy {
         items.put(itemId, items.get(itemId) - 1);
         give(itemId, 1);
         if (c.owner() != null) {
+            roubado.marcar(itemId, c.owner());
             int seen = story.deed(THEFT_DEED);
             if (seen > 0) events.add(new SimEvent.DeedSeen(THEFT_DEED, seen));
         }
@@ -559,7 +568,7 @@ public final class Economy {
         }
         for (Map.Entry<String, Integer> e : world.inventory.entrySet()) {
             ItemDef item = content.items().get(e.getKey());
-            if (item == null || !m.buys(item)) continue;
+            if (item == null || !m.buys(item) || roubado.reconhece(item.id(), m.npc())) continue;
             int price = sellPrice(m, item);
             wants.add(new TradeView.Offer(item.id(), item.displayName(), e.getValue(), price, price > 0 && s.cash >= price));
         }

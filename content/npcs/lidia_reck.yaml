@@ -1,4 +1,4 @@
-# Lídia Reck: gente da Rua das Lanternas (D-241). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
+# Lídia Reck: gente da Rua das Lanternas (D-241; história própria, D-244). Provisório: nome, falas e corpo (usa o de um figurante até ter o seu).
 id: lidia_reck
 name: Lídia Reck
 layer: C
@@ -6,19 +6,19 @@ sprite: personagem.fig_fornal_2
 faction: fornal
 about: "Trabalha na Casa de Dona Celeste há seis anos. Tem trinta e um e uma conta de saída anotada na sola do sapato."
 schedule:
+  # depois que ela sai da Casa (arco l1_lidia): dorme na cama da lavadeira quando esta levanta e trabalha nos banhos
+  - {from: "06:00", to: "12:30", do: dormir, at: fornal_casa_varal/cama_1, when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}}
+  - {from: "12:30", to: "14:00", do: comer, at: fornal_casa_varal/mesa, when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}}
+  - {from: "14:00", to: "18:00", do: lavar, at: fornal_casa_varal/tanque, when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}}
+  - {from: "18:00", to: "22:00", do: varrer, at: fornal_banhos/banco, when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}}
+  - {from: "22:00", to: "06:00", do: trabalhar, at: fornal_banhos/banheira_1, hidden: true, when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}}
+  - {from: "14:00", to: "16:00", do: descansar, at: fornal_celeste/mesa_2, when: {arc: {id: l1_lidia, stage: trancada}}}   # não sai mais ao quintal
   - {from: "18:00", to: "03:00", do: conversar, at: fornal_celeste/sofa_1}
   - {from: "03:00", to: "12:00", do: dormir, at: fornal_celeste/corredor, hidden: true}
   - {from: "12:00", to: "14:00", do: comer, at: fornal_celeste/mesa_1}
   - {from: "14:00", to: "16:00", do: andar, at: fornal_lanternas/quintal}
   - {from: "16:00", to: "18:00", do: descansar, at: fornal_celeste/mesa_2}
-falas:
-  - {text: "Senta. Sentar é de graça até a Celeste olhar."}
-  - {text: "Eles pedem a escura como quem pede um prato. Depois não comem em casa."}
-  - {text: "O último queria que eu o chamasse de senhor diretor. Varre a estação."}
-  - {text: "Não tenho nome de guerra. Lídia já é nome de quem apanhou bastante."}
-  - {text: "Faltam cento e doze. Eram cento e dez, mas fiquei doente."}
-  - {text: "Você me olhou no rosto duas vezes. Cuidado, que isso aqui vira boato."}
-  - {text: "Um me pediu em casamento ontem. Eu disse que já fui casada, e que cobro mais barato."}
+dialogue: lidia_reck
 recusas:
   - "Pago eu, se for para você ir embora."
   - "Tenho uma navalha na liga e a sorte de não ter medo de você."

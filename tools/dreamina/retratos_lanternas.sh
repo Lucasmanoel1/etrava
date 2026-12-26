@@ -12,6 +12,7 @@ D[gerda_stamm]="A sturdy woman of 60, attendant of public baths. Pale ruddy skin
 D[celeste_moura]="A dignified woman of 58, owner of an evening house. Pale skin, grey hair pinned up with a dark comb, dark wine-red high-collared dress buttoned to the neck, black lace shawl, a pearl earring. Calm eyes that count everything. Background: blurred closed curtains and a piano."
 D[aurelio_fink]="A thin man of 50, a variety theatre host. Pale powdered face, dark hair, waxed moustache, worn black tailcoat, crooked bow tie, dented top hat. Theatrical smile with sad eyes. Background: blurred stage curtain and gas footlights."
 D[davi_roth]="A strong quiet man of 34, a prize fighter. Pale skin, cropped dark hair, broken nose, old scar on the brow, the left ear half missing and long healed, dark buttoned waistcoat over a thick shirt, cloth wraps on the hands. Gentle tired eyes. Background: blurred ring ropes and gaslight."
+D[lidia_reck]="A woman of 31 with dark skin and black hair pinned up, plain high-necked linen blouse and a dark blue wool shawl, fully covered. Amused tired eyes, one eyebrow slightly raised, small closed smile. Background: blurred sofa and green lamp."
 um() {
   out="arte-bruta/retratos/$1.png"
   [ -f "$out" ] && { echo "já existe: $1"; return 0; }
@@ -22,6 +23,6 @@ um() {
   dreamina-canvas resource download "$res" -o "$out" --format json > /dev/null && echo "ok: $1"
 }
 # o primeiro sozinho: se faltar crédito, para ali; os outros, três por vez
-ids=(${@:-baltasar_azambuja cosme_rapp dita_holm gerda_stamm celeste_moura aurelio_fink davi_roth})
+ids=(${@:-baltasar_azambuja cosme_rapp dita_holm gerda_stamm celeste_moura aurelio_fink davi_roth lidia_reck})
 um "${ids[0]}" || exit 1
 for ((i = 1; i < ${#ids[@]}; i += 3)); do for id in "${ids[@]:i:3}"; do um "$id" & done; wait; done

@@ -5,6 +5,7 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.content.ContentDb;
 import etrava.sim.content.CurrencyDef;
 import etrava.sim.content.ItemDef;
+import etrava.sim.story.Story;
 import etrava.sim.world.ChronicleEntry;
 import etrava.sim.world.DialogueSession;
 import etrava.sim.world.World;
@@ -28,19 +29,25 @@ public final class Penhor {
     /** Na vitrine, a peça custa este tanto do resgate. */
     static final int REVENDA = 2;
     private static final int POR_PAGINA = 6;
+    /** A partir desta opinião ele compra o que tem dono (D-244); cada resgate em dia soma {@code EM_DIA}. */
+    static final int CONFIA = 6, EM_DIA = 3;
+    /** Peça de gente da cidade não vai para a vitrine: sai pelo canal, e por isso vale menos. */
+    static final double PELO_CANAL = 0.5;
 
     private final World world;
     private final ContentDb content;
     private final Economy economy;
+    private final Story story;
     private final DialogueSession s;
     private final List<Runnable> acoes = new ArrayList<>();
     private boolean fechar;
     private List<SimEvent> events;
 
-    public Penhor(World world, ContentDb content, Economy economy, DialogueSession s) {
+    public Penhor(World world, ContentDb content, Economy economy, Story story, DialogueSession s) {
         this.world = world;
         this.content = content;
         this.economy = economy;
+        this.story = story;
         this.s = s;
     }
 
@@ -79,6 +86,8 @@ public final class Penhor {
                     () -> resgatar(item, preco, noPrazo));
         }
         opcao(t("penhor.empenhar", "Quero deixar uma coisa."), () -> pecas(0));
+        if (world.opinion(s.npcId) >= CONFIA && !roubadas().isEmpty())
+            opcao(t("penhor.sem_dono", "Tenho uma coisa sem história."), this::porBaixo);
         opcao(t("penhor.sair", "Por hoje é só."), () -> fechar = true);
         dizer(texto);
     }
@@ -98,6 +107,47 @@ public final class Penhor {
         }
         opcao(t("penhor.voltar", "Deixa para lá."), () -> menu(t("penhor.desistiu", "Todo mundo volta.")));
         dizer(t("penhor.regra", "Sete dias. Quem volta paga um pouco mais. Quem não volta, eu ponho na vitrine."));
+    }
+
+    // ---------------------------------------------------------------- por baixo do balcão (D-244)
+
+    /** O que o jogador tem de roubado e ele compraria. */
+    private List<ItemDef> roubadas() {
+        List<ItemDef> l = new ArrayList<>();
+        for (ItemDef item : content.items().values())
+            if (adianta(item) > 0 && !economy.roubado().donos(item.id()).isEmpty()) l.add(item);
+        l.sort(Comparator.comparingInt((ItemDef i) -> -paga(i)).thenComparing(ItemDef::id));
+        return l;
+    }
+
+    /** Quanto ele dá, de uma vez e sem etiqueta, pela primeira peça roubada deste tipo. */
+    int paga(ItemDef item) {
+        boolean daqui = economy.roubado().deCasa(economy.roubado().donos(item.id()).get(0), s.npcId);
+        return Math.max(1, (int) Math.floor(adianta(item) * (daqui ? PELO_CANAL : 1)));
+    }
+
+    private void porBaixo() {
+        limpar();
+        List<ItemDef> l = roubadas();
+        for (ItemDef item : l.subList(0, Math.min(POR_PAGINA, l.size())))
+            opcao(item.displayName() + ": " + dinheiro(paga(item)) + ".", () -> comprarRoubado(item));
+        opcao(t("penhor.voltar", "Deixa para lá."), () -> menu(t("penhor.desistiu", "Todo mundo volta.")));
+        dizer(t("penhor.baixo", "Fala baixo e põe do lado de cá. Isso não tem etiqueta nem volta."));
+    }
+
+    private void comprarRoubado(ItemDef item) {
+        Roubado r = economy.roubado();
+        String dono = r.donos(item.id()).get(0);
+        boolean daqui = r.deCasa(dono, s.npcId);
+        int valor = paga(item);
+        r.soltar(item.id(), dono);
+        if (economy.take(item.id(), 1) < 1) {
+            menu(t("penhor.desistiu", "Todo mundo volta."));
+            return;
+        }
+        pagar(valor, "Vendeu sem dono: " + item.displayName());
+        menu(daqui ? t("penhor.pelo_canal", "Conheço essa peça, e conheço a casa dela. Sai hoje, pelo canal.")
+                : t("penhor.vendido", "Não vi, não comprei. Boa noite."));
     }
 
     /** O que o jogador tem e ele aceita, do mais caro ao mais barato; uma peça de cada tipo por vez. */
@@ -129,6 +179,10 @@ public final class Penhor {
     // ---------------------------------------------------------------- negócio
 
     private void empenhar(ItemDef item) {
+        if (economy.roubado().soRoubado(item.id())) { // D-244: peça com dono não ganha etiqueta
+            menu(t("penhor.reconhece", "Isso tem dono, e não é você. Guarda antes que eu me lembre de quem."));
+            return;
+        }
         int valor = adianta(item);
         double uso = economy.desgaste().de(item.id());
         if (valor <= 0 || economy.take(item.id(), 1) < 1) {
@@ -153,6 +207,7 @@ public final class Penhor {
         economy.give(item.id(), 1);
         if (uso > 0 && !outra) world.desgaste.put(item.id(), uso); // volta como saiu: penhor não é conserto
         esquecer(item.id());
+        if (noPrazo) story.addOpinion(s.npcId, EM_DIA);
         pagar(-preco, (noPrazo ? "Resgatou: " : "Comprou de volta: ") + item.displayName());
         menu(noPrazo ? t("penhor.devolve", "Inteiro, como veio. Confere na luz.")
                 : t("penhor.recompra", "Atrasou, e a vitrine cobra a luz. Agora é seu outra vez."));

@@ -219,6 +219,11 @@
   file: retratos/lauro.png
   source: "Gerado por IA (Dreamina, Seedream 5.5) e convertido para a paleta do jogo"
   license: "Dreamina — conferir termos de uso comercial antes do release"
+- id: retrato.lidia_reck
+  type: portrait
+  file: retratos/lidia_reck.png
+  source: "Blender (tools/blender/retratos/lidia_reck.yaml) + pixelizador"
+  license: "proprio"
 - id: retrato.lina
   type: portrait
   file: retratos/lina.png

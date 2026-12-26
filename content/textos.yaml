@@ -65,3 +65,9 @@
 "penhor.devolve": "Inteiro, como veio. Confere na luz."
 "penhor.recompra": "Atrasou, e a vitrine cobra a luz. Agora é seu outra vez."
 "penhor.sair": "Por hoje é só."
+# D-244: o que não é do jogador
+"penhor.reconhece": "Isso tem dono, e não é você. Guarda, antes que eu me lembre de quem."
+"penhor.sem_dono": "Tenho uma coisa sem história."
+"penhor.baixo": "Fala baixo e põe do lado de cá. Isso não ganha etiqueta e não volta."
+"penhor.pelo_canal": "Conheço a peça e conheço a casa. Sai hoje, pelo canal."
+"penhor.vendido": "Eu não vi, você não veio. O dinheiro está contado."

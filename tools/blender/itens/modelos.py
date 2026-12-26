@@ -1700,6 +1700,44 @@ def chave_sem_porta(el):
                                   caixa(bm, (0.06, 0.015, 0.012), (0.01, 0.022, 0.016))], ferro, suave=True)
 
 
+def relogio_bolso(el):
+    """D-244: relógio de bolso aberto, com um pedaço de corrente."""
+    latao = mat("relogio_latao", "latao", k=0.2, ruido=70)
+    face = mat("relogio_face", "linho", k=0.0, oa=0.0)
+    traco = tinta("quase_preto", "relogio_traco")
+    ob("relogio_caixa", lambda bm: [torno(bm, [(0.072, 0.0), (0.08, 0.008), (0.078, 0.02)], seg=26, c=(0.0, -0.02, 0.0)),
+                                    toro(bm, (0.0, -0.02, 0.02), 0.071, 0.008, seg=26, segr=5),
+                                    tubo(bm, (0.0, 0.055, 0.012), (0.0, 0.078, 0.012), 0.012, seg=8),
+                                    toro(bm, (0.0, 0.094, 0.012), 0.018, 0.005, seg=14, segr=4)], latao, suave=True)
+    ob("relogio_face", lambda bm: torno(bm, [(0.063, 0.02), (0.063, 0.0225)], seg=24, c=(0.0, -0.02, 0.0)), face)
+    ob("relogio_ponteiros", lambda bm: [barra(bm, (0.0, -0.02, 0.026), (0.0, 0.026, 0.026), 0.009, 0.003),
+                                        barra(bm, (0.0, -0.02, 0.026), (0.032, -0.034, 0.026), 0.009, 0.003)], traco)
+    ob("relogio_corrente", lambda bm: [toro(bm, (0.022 + 0.021 * i, 0.108 - 0.004 * i * i, 0.01), 0.011, 0.004, seg=10, segr=4)
+                                       for i in range(5)], latao, suave=True)
+
+
+def castical_latao(el):
+    """D-244: castiçal com um toco de vela apagada."""
+    latao = mat("castical_latao", "latao", k=0.2, ruido=60)
+    cera = mat("castical_cera", "linho", k=0.0)
+    pavio = tinta("quase_preto", "castical_pavio")
+    ob("castical", lambda bm: torno(bm, [(0.066, 0.0), (0.07, 0.008), (0.05, 0.02), (0.018, 0.032), (0.013, 0.06), (0.024, 0.075),
+                                        (0.013, 0.09), (0.015, 0.118), (0.036, 0.126), (0.036, 0.134), (0.02, 0.138)], seg=20),
+       latao, suave=True)
+    ob("castical_vela", lambda bm: torno(bm, [(0.018, 0.136), (0.018, 0.186), (0.012, 0.192)], seg=12), cera)
+    ob("castical_pavio", lambda bm: tubo(bm, (0.0, 0.0, 0.19), (0.004, 0.0, 0.206), 0.0035, seg=5), pavio)
+
+
+def broche(el):
+    """D-244: folha de latão com uma pedra verde de vidro."""
+    latao = mat("broche_latao", "latao", k=0.2, ruido=60)
+    pedra = mat("broche_pedra", "folha_samambaia", k=0.0, luz_min=0.25)
+    folha = espelhar([(0.0, 0.1), (0.03, 0.062), (0.056, 0.012), (0.046, -0.04), (0.018, -0.078), (0.0, -0.1)])
+    ob("broche_folha", lambda bm: prisma(bm, folha, 0.0, 0.012), latao)
+    ob("broche_aro", lambda bm: toro(bm, (0.0, -0.005, 0.014), 0.029, 0.007, seg=18, segr=5), latao, suave=True)
+    ob("broche_pedra", lambda bm: bola(bm, (0.0, -0.005, 0.014), 0.026, s=(1, 1, 0.6)), pedra, suave=True)
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}

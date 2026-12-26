@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 1, 30 dias
-hash: 6867b74fddaa8ccbe101c691478badc7524d90127f456d891b41b2e69ee707a8
+hash: 3ed3cae1da276b893b22d486900b470ae61ee1b1bfc72b25fdc063c4559d6362
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d10 19:00 → pai_corta_arvore d22 01:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 09:00 → comitiva d8 15:00 → carta d19 21:00 → encontrado d21 05:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 05:00 → registrado d18 21:00 → desfecho ambiguo
@@ -39,6 +39,7 @@ arco j1_funeral: dormente d1 06:00 (em andamento)
 arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d22 23:00 → desfecho leve
 arco j3_ponte: dormente d1 06:00 → obra d23 15:00 → entendem_se d30 14:00 (em andamento)
 arco j4_moeda: dormente d1 06:00 → aparece d11 22:00 → briga d20 20:00 → ilda_aceita d25 05:00 → desfecho ambiguo
+arco l1_lidia: dormente d1 06:00 → conta d3 12:00 → homem d15 21:00 → fica d24 02:00 → desfecho ambiguo
 arco e1_ferrovia: projeto d1 06:00 → aprovada d6 10:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d5 16:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 17:00 → desfecho neutro
@@ -147,6 +148,7 @@ cronica: d3 06:00 [jogador.area] Foi para oficina
 cronica: d3 09:00 [arco] O traçado: Wern Adal pregou no Meio o edital do traçado da ferrovia, assinado por Mara Voss
 cronica: d3 10:00 [trabalho] Serviço na oficina: 4.0 h, 9 moedas
 cronica: d3 10:00 [jogador.area] Foi para vila
+cronica: d3 12:00 [arco] A conta de Lídia: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
 cronica: d3 14:00 [trabalho] Bater prego na forja: 4.0 h, 8 moedas
 cronica: d3 14:00 [jogador.area] Foi para oficina
 cronica: d3 14:00 [jogador.area] Foi para vila
@@ -770,6 +772,7 @@ cronica: d15 19:01 [jogador.area] Foi para estrada
 cronica: d15 20:01 [jogador.area] Foi para oficina
 cronica: d15 20:01 [jogador.area] Foi para vila
 cronica: d15 20:01 [jogador.area] Foi para estrada
+cronica: d15 21:00 [arco] A conta de Lídia: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
 cronica: d15 21:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
 cronica: d15 21:01 [jogador.area] Foi para oficina
 cronica: d15 21:01 [jogador.area] Foi para vila
@@ -1153,6 +1156,7 @@ cronica: d23 21:00 [jogador.area] Foi para vila
 cronica: d23 21:00 [jogador.area] Foi para estrada
 cronica: d23 22:00 [jogador.area] Foi para oficina
 cronica: d23 22:00 [jogador.area] Foi para estrada
+cronica: d24 02:00 [arco] A conta de Lídia: a conta de Lídia Reck passou de cento e trinta, e ela arrancou a sola do sapato e pôs outra [desfecho ambiguo]
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
 cronica: d24 10:00 [trabalho] Serviço na oficina: 4.0 h, 11 moedas

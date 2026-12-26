@@ -1,0 +1,18 @@
+# Lídia Reck (D-241, D-244).
+npc: lidia_reck
+passing: true
+act1:
+  - {text: "Eles pedem a escura como quem pede um prato. Depois não comem em casa.", reply: "E a senhora do prato?", back: "Janta antes."}
+  - {text: "O último queria que eu o chamasse de senhor diretor. Varre a estação.", reply: "E você chamou?", back: "Chamei. Ele chorou. Cobrei igual."}
+  - {text: "Não tenho nome de guerra. Lídia já é nome de quem apanhou bastante.", reply: "É um bom nome."}
+  - {text: "Você me olhou no rosto duas vezes. Cuidado, que isso aqui vira boato.", reply: "Já me chamaram de coisa pior."}
+  - {text: "Um me pediu em casamento ontem. Eu disse que já fui casada, e que cobro mais barato.", reply: "E ele?", back: "Pediu desconto."}
+  - {text: "O Ruben toca a mesma valsa quando a Celeste está de olho. É para eu me sentar direito.", reply: "E adianta?", back: "Olha como eu estou reta."}
+  - {text: "Sabe o que mais me pedem aqui? Silêncio. É o serviço mais caro e ninguém pechincha.", reply: "Então eu fico quieto."}
+  - {text: "Hoje eu comi sentada. Duas vezes. Alguma coisa ruim vem aí.", reply: "Ou é só o dia.", back: "O dia nunca é só o dia."}
+  - {text: "Aprendi a ler nesta sala, com os jornais que eles esquecem. Por isso eu leio de trás para a frente.", reply: "E o que diz hoje?", back: "Que a culpa é da chuva."}
+any:
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, only: true, text: "Acordei com sol na cara. Levei um susto, achei que era incêndio.", reply: "É assim todo dia, dizem.", back: "Todo dia? Que exagero."}
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, only: true, text: "Minha mão está virando a da Marga. A dela tem trinta anos de sabão, a minha tem uma semana.", reply: "Arde?", back: "Arde. Mas é minha."}
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, only: true, text: "Um homem me cumprimentou na rua tirando o chapéu. Não me reconheceu. Foi o melhor cumprimento do ano.", reply: "Bom dia, então."}
+  - {when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, only: true, text: "Lavei os lençóis da Casa hoje. Do lado de cá eles são só pano.", reply: "E pesam menos?", back: "Molhados, pesam mais."}

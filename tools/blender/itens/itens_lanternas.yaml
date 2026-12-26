@@ -1,0 +1,15 @@
+# Ícones das peças que se reconhecem (D-244), no formato de itens_demo3.yaml.
+tipo: itens
+id: itens_lanternas
+lado: 32
+ancora: [16, 31]
+recortar: false
+manifesto:
+  - {id: icone.relogio_bolso, folhas: [relogio_bolso]}
+  - {id: icone.castical_latao, folhas: [castical_latao]}
+  - {id: icone.broche, folhas: [broche]}
+elementos:
+  - {nome: relogio_bolso, elev: 60, pose: [0, 0, 12]}
+  - {nome: castical_latao, elev: 22, pose: [0, 0, 0]}
+  - {nome: broche, elev: 65, pose: [0, 0, -20]}
+pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

@@ -781,6 +781,17 @@
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.broche"
+  type: "sprite"
+  file: "arte/itens/broche.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/broche.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.cajado"
   type: "sprite"
   file: "arte/itens/cajado.png"
@@ -880,6 +891,17 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.castical_latao"
+  type: "sprite"
+  file: "arte/itens/castical_latao.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/castical_latao.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.cerveja"
   type: "sprite"
   file: "arte/itens/cerveja.png"
@@ -1397,6 +1419,17 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.relogio_bolso"
+  type: "sprite"
+  file: "arte/itens/relogio_bolso.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/relogio_bolso.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.saco_sal"
   type: "sprite"
   file: "arte/itens/saco_sal.png"

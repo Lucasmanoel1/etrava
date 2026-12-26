@@ -43,3 +43,17 @@
     - {when: {weekday: [sab, dom]}, text: "Onze relógios parados em horas diferentes, uma dentadura, um clarinete. No cabide do terno só ficou a etiqueta: volta segunda."}
     - {text: "Um terno preto escovado, onze relógios parados em horas diferentes, uma dentadura. No canto, um berço com o preço riscado três vezes."}
   deep: {min: 20, text: "Todas as alianças estão na mesma bandeja. Do lado de dentro ainda se leem os nomes; numa, alguém tentou raspar e desistiu na segunda letra."}
+
+# A conta de Lídia (D-244): o livro da Casa, quando não há ninguém no balcão.
+- id: ln_livro_da_casa
+  area: fornal_celeste
+  at: [2.6, 6.9]
+  name: O livro da Casa
+  reach: 1.8
+  see:
+    - when: {all: [{time: {hourFrom: 5, hourTo: 13}}, {arc: {id: l1_lidia, stage: [conta, homem]}}]}
+      text: "O livro ficou aberto na letra R. \"Reck, L.: médico, vestido, carvão, médico.\" No pé, mais de cem fichas. Mais acima, noutra tinta: \"aliança, 40\". Não há traço que ligue essa linha à soma."
+      effects: [{learn: {who: player, fact: l1_conta, certainty: read}}, {learn: {who: player, fact: l1_alianca, version: livro, certainty: read}}]
+    - {when: {arc: {id: l1_lidia, stage: acerto}}, text: "A página de Lídia tem um risco só, de canto a canto. A pena furou o papel."}
+    - {when: {time: {hourFrom: 5, hourTo: 13}}, text: "Um livro grosso, de capa preta, com nomes na margem e uma coluna só de somas. Nenhuma desce."}
+    - {text: "Um livro grosso, fechado, com a mão de alguém sempre por perto."}

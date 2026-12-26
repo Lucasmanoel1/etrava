@@ -1,0 +1,21 @@
+# Peças que se reconhecem (D-244): valem dinheiro, não servem para nada e têm dono.
+- id: relogio_bolso
+  name: Relógio de bolso
+  description: "Anda, mas atrasa. Na tampa há duas iniciais que não são as suas."
+  category: mercadoria
+  weight: 0.1
+  value: 22
+
+- id: castical_latao
+  name: Castiçal de latão
+  description: "Pesado, com cera velha no fundo. Par de outro que ficou."
+  category: mercadoria
+  weight: 0.8
+  value: 14
+
+- id: broche
+  name: Broche
+  description: "Uma folha de latão com uma pedra verde de vidro. De longe engana."
+  category: mercadoria
+  weight: 0.1
+  value: 17

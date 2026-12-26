@@ -1818,3 +1818,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Crônicas de referência regravadas:** nenhum arco mudou. O robô trabalhador deixou de passar pela vila às 22 h, quando já não há ninguém na rua.
 - **Visita com dono:** a visita passou a guardar de qual casa é. Indo direto de uma casa a outra (só o console faz isso), a estima do primeiro dono era cobrada pelo segundo, que expulsava o jogador na hora. A fumaça achou.
 - **Quadro de render mais largo** para quem dorme: 104 px em Anselmo e num corpo de Fornal; 120 × 112 em Bento e Firmino, cuja enxada e pá já saíam cortadas no alto do golpe.
+
+## D-244 — A conta de Lídia, e o que Azambuja compra por baixo do balcão
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim ao próximo passo da D-243.
+- **Arco `l1_lidia`:** dívida, proteção e saída presas numa só. A Casa vendeu a aliança de Lídia há quatro anos e nunca abateu o dinheiro da conta; a mesma dona mente por ela ao homem que a procura. Sem o jogador ela fica (3 em 5) ou sai de madrugada (2 em 5).
+- **O jogador** pode emprestar vinte fichas (ela só aceita como dívida, e paga), cobrar a aliança de Celeste ou entregar Lídia por oito fichas. Este é o único desfecho trágico, e só acontece pela mão dele.
+- **Sem romance, resgate nem preço:** Lídia recusa presente, e nada na conversa sugere outra coisa.
+- **Depois que sai,** ela dorme na cama da lavadeira quando esta levanta, lava com ela à tarde e trabalha nos banhos à noite.
+- **Coisa roubada tem dono** (`economy/Roubado`): peça tirada de contêiner alheio fica marcada. Comerciante da mesma gente do dono não compra; o penhor não dá etiqueta.
+- **Venda sem etiqueta:** só depois de Azambuja confiar (opinião 6; cada resgate em dia vale 3). Paga inteiro pelo que vem de longe e metade pelo que é de Fornal. Descartado: o dono achar a peça na vitrine, porque Azambuja não seria burro a esse ponto.
+- **Três peças** que só valem dinheiro (relógio, castiçal, broche) e onde achá-las. O relógio também está no baú de Lauro.
+- **Retrato** de Lídia: busto do Blender, provisório; pedido pronto em `tools/dreamina/retratos_lanternas.sh`.

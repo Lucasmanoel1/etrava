@@ -1,4 +1,4 @@
-# Dona Celeste (D-242). Voz: dona de tudo o que se vê. Só bebida e escuta; o que ela e Lídia devem uma à outra é história à parte.
+# Dona Celeste (D-242). Voz: dona de tudo o que se vê. A conta de Lídia é o arco l1_lidia (D-244).
 id: celeste_moura
 start:
   - {when: {not: {time: {hourFrom: 17, hourTo: 4}}}, goto: fechada}
@@ -20,7 +20,47 @@ nodes:
         effects: [{take: {money: 3}}, {setVarDay: {name: mesa_celeste}}, {pass: 1}]
         goto: escuta
       - {text: "Quem são eles?", goto: homens}
+      - {text: "Quem era o homem na porta, ontem?", when: {all: [{arc: {id: l1_lidia, stage: homem}}, {not: {knows: {who: player, fact: l1_homem}}}]}, goto: visita}
+      - text: "Quero falar da aliança da Lídia."
+        when: {all: [{arc: {id: l1_lidia, stage: [conta, homem]}}, {knows: {who: player, fact: l1_alianca}}, {knows: {who: player, fact: l1_conta}}, {not: {flag: l1_acertou}}, {not: {flag: l1_delatou}}, {not: {varDay: {name: l1_tentou}}}]}
+        goto: alianca
+      - text: "A Lídia faz conta na sola do sapato."
+        when: {all: [{arc: {id: l1_lidia, stage: [conta, homem]}}, {knows: {who: player, fact: l1_conta}}, {not: {flag: l1_acertou}}, {not: {flag: l1_delatou}}]}
+        goto: sapato
+      - {text: "Sente falta da Lídia?", when: {arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, goto: falta}
       - {text: "Vim só olhar o piano."}
+  visita:
+    text: "Um viúvo. Veio buscar a mulher, e eu disse que a febre a levou. Dei até o nome do cemitério. Se ele cavar, é problema dele."
+    effects: [{learn: {who: player, fact: l1_homem, certainty: claim}}]
+  alianca:
+    text: "Que aliança?"
+    choices:
+      - text: "Quarenta fichas, há quatro anos. Não estão na conta dela."
+        tag: Lábia
+        goto: cobranca
+      - {text: "Nenhuma. Me enganei de casa."}
+  cobranca:
+    effects: [{setVarDay: {name: l1_tentou}}]
+    branch:
+      - {when: {roll: {skill: labia, base: 0.55}}, goto: riscou}
+    text: "Entra um operário e me ensina a somar. Bebe alguma coisa ou sai. Amanhã você já esqueceu, ou eu já."
+  riscou:
+    text: "Quarenta, com quatro anos em cima. Você fez a conta dela, agora faz a minha: quem abriu a porta quando ela chegou de lábio partido? Está bem. Eu risco. E você não me vem dizer que fui boa."
+    effects: [{setFlag: l1_acertou}, {opinion: {npc: npc, add: -4}}, {opinion: {npc: lidia_reck, add: 25}}]
+  sapato:
+    text: "No sapato. Seis anos, e eu olhando para as mãos. Quanto você quer por isso?"
+    choices:
+      - text: "Oito fichas."
+        effects: [{give: {money: 8}}, {setFlag: l1_delatou}, {opinion: {npc: npc, add: 6}}]
+        goto: comprou
+      - {text: "Nada. Eu falei sem pensar.", goto: sem_pensar}
+  comprou:
+    text: "Barato. Gente que vende o outro nunca sabe o preço."
+  sem_pensar:
+    text: "Então vai pensar lá fora, e eu também não ouvi. Hoje. Não repete, que da segunda vez eu escuto."
+    effects: [{opinion: {npc: npc, add: -1}}]
+  falta:
+    text: "Sinto falta de quem me contava as mentiras certas. As outras mentem mal. Bebe, que hoje a conversa está cara."
   conhaque:
     text: "Conhaque é modo de dizer. Mas o copo é limpo, e isso você não acha em outra porta desta rua."
   homens:

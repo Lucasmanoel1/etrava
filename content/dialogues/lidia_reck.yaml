@@ -1,0 +1,109 @@
+# Lídia Reck (D-244, arco l1_lidia). Voz: conta tudo em número, ri antes de doer, não pede. Não é flerte nem resgate:
+# quem conversa com ela conversa de dinheiro.
+id: lidia_reck
+start:
+  - {when: {all: [{arc: {id: l1_lidia, stage: [sai_de_noite, acerto]}}, {flag: l1_emprestou}, {not: {flag: l1_pagou}}]}, goto: devolve}
+  - {when: {arc: {id: l1_lidia, stage: acerto}}, goto: porta_da_frente}
+  - {when: {arc: {id: l1_lidia, stage: sai_de_noite}}, goto: porta_dos_fundos}
+  - {when: {arc: {id: l1_lidia, stage: trancada}}, goto: multa}
+  - {when: {arc: {id: l1_lidia, stage: fica}}, goto: ficou}
+  - {when: {arc: {id: l1_lidia, stage: homem}}, goto: homem}
+  - {goto: sofa}
+nodes:
+  sofa:
+    text: "Senta. Sentar é de graça até a Celeste olhar."
+    choices:
+      - {text: "Quanto falta?", when: {arc: {id: l1_lidia, stage: conta}}, goto: quanto}
+      - text: "Tenho vinte fichas que não estão fazendo nada."
+        when: {all: [{arc: {id: l1_lidia, stage: conta}}, {knows: {who: player, fact: l1_conta}}, {has: {money: 20}}, {not: {flag: l1_emprestou}}]}
+        goto: oferta
+      - {text: "Desde quando você está aqui?", goto: desde}
+      - {text: "Só descansando os pés."}
+  desde:
+    text: "Seis anos em março. Vim por duas semanas."
+  quanto:
+    text: "Cento e doze. Eram cento e dez, mas fiquei doente. O médico é da Casa, a cama é da Casa, a doença ela diz que é minha."
+    effects: [{learn: {who: player, fact: l1_conta, certainty: claim}}]
+    choices:
+      - {text: "Quem faz a conta?", goto: quem_conta}
+      - {text: "E entrou com quanto?", goto: entrada}
+      - {text: "Boa sorte com os dois."}
+  quem_conta:
+    text: "Ela, no livro. Eu, na sola do sapato. Os dois nunca bateram, e quem tem tinta é ela."
+  entrada:
+    text: "Com a roupa do corpo e uma aliança. A aliança ela guardou, para eu não olhar. Bonito da parte dela."
+  oferta:
+    text: "Vinte. Por vinte me pedem coisa pior que gratidão. O que é que você quer?"
+    choices:
+      - text: "Que você me pague depois."
+        effects: [{take: {money: 20}}, {setFlag: l1_emprestou}, {opinion: {npc: npc, add: 12}}]
+        goto: aceita
+      - {text: "Nada. É presente.", effects: [{opinion: {npc: npc, add: -2}}], goto: presente}
+      - {text: "Esquece. Eu ia precisar delas."}
+  aceita:
+    text: "Então é dívida. Dívida eu sei carregar. Vai para o outro sapato, que neste não cabe mais nome."
+  presente:
+    text: "Presente eu já ganhei muito. Todos vinham com a mão junto. Guarda."
+  homem:
+    text: "Veio um homem ontem perguntar por mim. A Celeste disse que eu morri de febre. Chorou e tudo. Depois pôs vinte na conta, pelo choro."
+    effects: [{learn: {who: player, fact: l1_homem, certainty: claim}}]
+    choices:
+      - {text: "Quem é ele?", goto: marido}
+      - {text: "Quanto falta agora?", goto: agora}
+      - text: "Tenho vinte fichas. Pode chorar por conta minha."
+        when: {all: [{has: {money: 20}}, {not: {flag: l1_emprestou}}]}
+        goto: oferta
+      - {text: "Você parece bem para uma morta."}
+  marido:
+    text: "Foi meu marido. Ainda acha que é. Ela mente bem por mim, e eu pago por mentira. É a única conta dela que eu não discuto."
+  agora:
+    text: "Cento e trinta e dois. No sapato. No livro eu nem pergunto, que perguntar também custa."
+    effects: [{learn: {who: player, fact: l1_conta, certainty: claim}}]
+  ficou:
+    text: "Passou de cento e trinta. Mandei trocar a sola. Conta velha machuca o pé."
+    choices:
+      - {text: "Vai começar outra?", goto: outra}
+      - {text: "Sinto muito.", goto: sinto}
+      - {text: "Fica com o seu lugar no sofá."}
+  outra:
+    text: "Já comecei. Desta vez a lápis."
+  sinto:
+    text: "Sente aí, então, que é mais útil."
+  multa:
+    text: "Ela foi direto no sapato. Não olhou na gaveta, não olhou no colchão. Foi direto no sapato."
+    choices:
+      - {text: "Fui eu.", when: {flag: l1_delatou}, effects: [{opinion: {npc: npc, add: -40}}], goto: fui_eu}
+      - {text: "Alguém deve ter visto.", goto: alguem}
+      - {text: "(sair)"}
+  fui_eu:
+    text: "Eu sei. Queria ver se você dizia. Agora levanta, que esse lugar eu alugo."
+  alguem:
+    text: "Só uma pessoa viu. Vai embora, vai. Devagar, para eu decorar as costas."
+  devolve:
+    text: "Abre a mão. Dez, quinze, vinte. Conta você também. Eu gosto de ver alguém contar o meu dinheiro certo."
+    effects: [{give: {money: 20}}, {setFlag: l1_pagou}, {opinion: {npc: npc, add: 6}}]
+    choices:
+      - {text: "Está certo.", goto: certo}
+      - {text: "Não precisava ser hoje.", goto: precisava}
+  certo:
+    text: "Pronto. Agora eu não devo a ninguém que eu possa encontrar na rua."
+  precisava:
+    text: "Precisava. Amanhã eu ia começar a dever o atraso."
+  porta_da_frente:
+    text: "Saí pela porta da frente. Desci a escada devagar, para ela ter tempo de mudar de ideia. Não mudou."
+    choices:
+      - {text: "E o homem?", when: {knows: {who: player, fact: l1_homem}}, goto: homem_depois}
+      - {text: "E agora?", goto: agora_o_que}
+      - {text: "Bom te ver de dia."}
+  porta_dos_fundos:
+    text: "Fala baixo. Eu saí sem me despedir, e aquela porta tem ouvido até a esquina."
+    choices:
+      - {text: "Ela vem atrás de você?", goto: vem_atras}
+      - {text: "E agora?", goto: agora_o_que}
+      - {text: "Não te vi."}
+  homem_depois:
+    text: "A Celeste mandou recado: se ele voltar, eu continuo morta. De graça. Fiquei sem saber o que fazer com isso."
+  vem_atras:
+    text: "Por setenta fichas, não. Por orgulho, talvez. Ando do lado do muro."
+  agora_o_que:
+    text: "Durmo na cama da Marga quando ela levanta. À noite lavo toalha nos banhos. Ganho menos e durmo de costas para a porta."

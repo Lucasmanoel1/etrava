@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 3, 30 dias
-hash: 695265b28def351f2faa8502b4ffa5736e31c71e35d1405d5fc7bc70cfcbce0b
+hash: a031842e654a57beb88b1deebdc510f8c20ec680625faf742f5d4f7432c8648e
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 08:00 → vozes d9 07:00 → impasse d12 20:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 07:00 → comitiva d8 08:00 → carta d18 12:00 → encontrado d19 22:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d12 03:00 → tapado d19 11:00 → desfecho ambiguo
@@ -39,6 +39,7 @@ arco j1_funeral: dormente d1 06:00 (em andamento)
 arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d23 22:00 → desfecho leve
 arco j3_ponte: dormente d1 06:00 → obra d23 14:00 → entendem_se d29 20:00 (em andamento)
 arco j4_moeda: dormente d1 06:00 → aparece d14 05:00 → briga d22 12:00 → cidade_recusa d26 19:00 → desfecho neutro
+arco l1_lidia: dormente d1 06:00 → conta d4 04:00 → homem d16 05:00 → sai_de_noite d25 05:00 → desfecho leve
 arco e1_ferrovia: projeto d1 06:00 → aprovada d9 22:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d3 12:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d18 10:00 → desfecho neutro
@@ -79,6 +80,7 @@ cronica: d3 18:00 [npc] A caravaneira: present
 cronica: d3 18:00 [npc] O carroceiro: present
 cronica: d3 18:00 [npc] Guarda da caravana: present
 cronica: d3 18:00 [npc] Guarda da caravana: present
+cronica: d4 04:00 [arco] A conta de Lídia: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
 cronica: d4 15:00 [arco] O gato do telhado da caldeira: um gato magro apareceu no telhado da caldeira, onde o ferro esquenta
 cronica: d4 16:00 [npc] A caravaneira: away
 cronica: d4 16:00 [npc] O carroceiro: away
@@ -197,6 +199,7 @@ cronica: d16 00:00 [npc] A caravaneira: away
 cronica: d16 00:00 [npc] O carroceiro: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
 cronica: d16 00:00 [npc] Guarda da caravana: away
+cronica: d16 05:00 [arco] A conta de Lídia: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
 cronica: d16 06:00 [arco] A máquina que quebra: a prensa parou pela terceira vez; Ilka e Gerst quase brigaram por causa do motivo
 cronica: d16 10:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
 cronica: d16 12:00 [caravana] A caravana do sal chegou sem problemas.
@@ -291,6 +294,7 @@ cronica: d25 00:00 [npc] O carroceiro: present
 cronica: d25 00:00 [npc] Guarda da caravana: present
 cronica: d25 00:00 [npc] Guarda da caravana: present
 cronica: d25 02:00 [arco] O traçado: o turno não parou, o traçado passou, e as famílias do lado leste do Fundo saíram com uma ficha por casa [desfecho ambiguo]
+cronica: d25 05:00 [arco] A conta de Lídia: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia [desfecho leve]
 cronica: d25 20:00 [arco] A mulher que atravessou o incêndio: dizem que vão erguer um memorial para a mulher do incêndio [desfecho neutro]
 cronica: d25 22:00 [npc] A caravaneira: away
 cronica: d25 22:00 [npc] O carroceiro: away

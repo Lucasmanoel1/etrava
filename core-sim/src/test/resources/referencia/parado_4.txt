@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 4, 30 dias
-hash: b7d35c5dc814ae5a8675aaad2b8b31d45d7e065e7afd2cf5954104426b34dd9e
+hash: 0c8cd2039cc9e4a7c7983c6f9884175f78584dd873293633336a03025f7c15e6
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -39,6 +39,7 @@ arco j1_funeral: dormente d1 06:00 (em andamento)
 arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d22 07:00 → desfecho leve
 arco j3_ponte: dormente d1 06:00 → obra d24 00:00 → entendem_se d30 12:00 (em andamento)
 arco j4_moeda: dormente d1 06:00 → aparece d13 19:00 → briga d22 00:00 → cidade_recusa d26 11:00 → desfecho neutro
+arco l1_lidia: dormente d1 06:00 → conta d3 19:00 → homem d15 22:00 → sai_de_noite d24 08:00 → desfecho leve
 arco e1_ferrovia: projeto d1 06:00 → aprovada d6 18:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d3 20:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 19:00 → desfecho neutro
@@ -77,6 +78,7 @@ cronica: d3 18:00 [npc] A caravaneira: present
 cronica: d3 18:00 [npc] O carroceiro: present
 cronica: d3 18:00 [npc] Guarda da caravana: present
 cronica: d3 18:00 [npc] Guarda da caravana: present
+cronica: d3 19:00 [arco] A conta de Lídia: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
 cronica: d3 20:00 [arco] O preço do sal medicinal: o preço do sal medicinal subiu [desfecho neutro]
 cronica: d3 20:00 [preco] preço de 'sal' agora ×1.50
 cronica: d3 23:00 [arco] O traçado: Wern Adal pregou no Meio o edital do traçado da ferrovia, assinado por Mara Voss
@@ -192,6 +194,7 @@ cronica: d15 14:00 [arco] Os apostadores da taverna: Ciro virou a mesa da tavern
 cronica: d15 18:00 [arco] O homem que cobra pela estrada: alguém passou a cobrar pela segurança da estrada [desfecho neutro]
 cronica: d15 22:00 [arco] O nó de cobre: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
 cronica: d15 22:00 [npc] Evaristo, das miudezas: present
+cronica: d15 22:00 [arco] A conta de Lídia: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
 cronica: d15 22:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
 cronica: d16 00:00 [npc] A caravaneira: away
 cronica: d16 00:00 [npc] O carroceiro: away
@@ -279,6 +282,7 @@ cronica: d23 14:00 [npc] O carroceiro: present
 cronica: d23 14:00 [npc] Guarda da caravana: present
 cronica: d23 14:00 [npc] Guarda da caravana: present
 cronica: d24 00:00 [arco] A ponte do vau: gente das três partes do vau pegou em tábua e corda para refazer a ponte
+cronica: d24 08:00 [arco] A conta de Lídia: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia [desfecho leve]
 cronica: d24 12:00 [npc] A caravaneira: away
 cronica: d24 12:00 [npc] O carroceiro: away
 cronica: d24 12:00 [npc] Guarda da caravana: away

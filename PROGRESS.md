@@ -8,7 +8,24 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## O bairro de baixo e as nove casas de Covelas (D-243) — PARADA
+## A conta de Lídia e o balcão sem etiqueta (D-244) — PARADA
+**Feito (2026-12-26):** a onda 1 de Fornal está completa.
+- **História de Lídia:** anda sozinha, do dia 3 ao 25, com quatro fins. O jogador pode emprestar dinheiro, cobrar a aliança que Celeste vendeu, ou entregar Lídia. Quem sai da Casa muda de casa e de trabalho.
+- **Penhores:** Azambuja reconhece peça roubada e só a compra de quem já voltou para buscar o que deixou.
+- Coisa roubada não se vende mais a comerciante da mesma cidade do dono.
+
+**Como ver:** novo jogo com **O operário de Fornal**; do dia 4 em diante, na Casa, depois das 18 h, sentar com Lídia. O livro da Casa fica aberto das 5 às 13 h. Console: `arco l1_lidia conta` (ou `homem`, `acerto`), `conversa lidia_reck`, `opiniao baltasar_azambuja 6`. Capturas: `docs/capturas/lidia/` (`-Proteiro=lidia`).
+
+**Testes:** 599 verdes (novo: `LidiaTest`); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 47 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 416/0; VT-03 192/0; AT-16 ok; 7 capturas, 0 problema de limites. Crônicas de referência regravadas: entrou só o arco de Lídia.
+
+**Não resolvido:**
+- As falas de Lídia, Celeste e Azambuja pedem leitura do diretor. O retrato dela é provisório.
+- Nas partidas do robô, a conta riscada por Celeste nunca aconteceu; só foi provada em teste próprio.
+- Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** com o sim, as casas do Fundo e do Meio de Fornal (onda 2 de `CASAS-ABERTAS.md`).
+
+## O bairro de baixo e as nove casas de Covelas (D-243)
 **Feito (2026-12-26):**
 - **Bairro de baixo:** além do muro da Rua das Lanternas há telhados, com janelas acesas à noite. Acabou o muro sobre o escuro.
 - **Nove casas de Covelas** se abrem: Doran, Anselmo, Lauro, Ciro, Firmino, Gil, Celi, Bento e Pipo, e a vazia. Cada uma tem regra de porta, falas próprias, detalhes para examinar e uma coisa que o dono não conta.

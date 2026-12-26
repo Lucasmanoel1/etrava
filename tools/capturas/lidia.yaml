@@ -1,0 +1,10 @@
+# D-244: a conta de Lídia e a gaveta do penhor. gradlew :game-client:captures -Proteiro=lidia -Psaida=docs/capturas/lidia
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: conta, area: fornal_celeste, cmds: ["origem fornal", "hora 20", "area fornal_celeste", "dinheiro 30", "arco l1_lidia conta", "@50 conversa lidia_reck"]}
+  - {nome: homem, area: fornal_celeste, cmds: ["origem fornal", "hora 20", "area fornal_celeste", "dinheiro 30", "arco l1_lidia homem", "@50 conversa lidia_reck"]}
+  - {nome: celeste, area: fornal_celeste, cmds: ["origem fornal", "hora 20", "area fornal_celeste", "arco l1_lidia homem", "@50 conversa celeste_moura"]}
+  - {nome: no_varal, area: fornal_casa_varal, cmds: ["arco l1_lidia acerto", "hora 15", "area fornal_casa_varal", "zoom 2"]}
+  - {nome: dorme_no_varal, area: fornal_casa_varal, cmds: ["arco l1_lidia acerto", "hora 9", "area fornal_casa_varal", "zoom 2"]}
+  - {nome: depois, area: fornal_casa_varal, cmds: ["origem fornal", "arco l1_lidia acerto", "hora 15", "area fornal_casa_varal", "@50 conversa lidia_reck"]}
+  - {nome: baltasar, area: fornal_penhores, cmds: ["origem fornal", "hora 10", "area fornal_penhores", "@50 conversa baltasar_azambuja"]}

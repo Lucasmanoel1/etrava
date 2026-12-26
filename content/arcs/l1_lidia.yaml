@@ -1,0 +1,81 @@
+# A conta de Lídia (D-244, Rua das Lanternas, cap1_fornal). Três coisas presas numa só: a dívida (o livro da Casa), a
+# proteção (Celeste mente por ela a um homem que a procura) e a saída. Nada explícito; ninguém é prêmio de ninguém.
+#
+# Sem o jogador: d~3 ela conta o que falta · d~15 o homem bate à porta e a conta sobe · d~25 ela fica, ou sai de noite.
+#
+# Desfechos: fica ambiguo (padrão) · sai_de_noite leve · acerto leve (só com o jogador) · trancada tragico (só se o
+# jogador a entrega). Flags dos diálogos (lidia_reck, celeste_moura): l1_emprestou, l1_acertou, l1_delatou.
+id: l1_lidia
+name: A conta de Lídia
+kind: mundo
+start: dormente
+stages:
+  dormente:
+    timeout: {after: {days: 2, jitterHours: 36}, to: conta}
+
+  conta:
+    chronicle: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
+    onEnter:
+      - {learn: {who: lidia_reck, fact: l1_conta, certainty: witnessed}}
+      - {learn: {who: tadeu_lind, fact: l1_conta, certainty: claim}}
+      - {learn: {who: baltasar_azambuja, fact: l1_alianca, certainty: witnessed}}
+      - {learn: {who: celeste_moura, fact: l1_alianca, certainty: witnessed}}
+    transitions:
+      - {when: {flag: l1_delatou}, to: trancada}
+      - {when: {flag: l1_acertou}, to: acerto}
+    timeout: {after: {days: 11, jitterHours: 48}, to: homem}
+
+  homem:
+    chronicle: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
+    onEnter:
+      - {learn: {who: celeste_moura, fact: l1_homem, certainty: witnessed}}
+      - {learn: {who: lidia_reck, fact: l1_homem, certainty: witnessed}}
+      - {learn: {who: tadeu_lind, fact: l1_homem, certainty: witnessed}}
+      - {learn: {who: marga_wenk, fact: l1_homem, certainty: rumor}}
+    transitions:
+      - {when: {flag: l1_delatou}, to: trancada}
+      - {when: {flag: l1_acertou}, to: acerto}
+    timeout:
+      after: {days: 8, jitterHours: 48}
+      choose:
+        - {when: {flag: l1_emprestou}, to: sai_de_noite}
+        - {weight: 3, to: fica}
+        - {weight: 2, to: sai_de_noite}
+
+  fica:
+    terminal: true
+    outcome: ambiguo
+    chronicle: a conta de Lídia Reck passou de cento e trinta, e ela arrancou a sola do sapato e pôs outra
+    onEnter:
+      - {learn: {who: lidia_reck, fact: l1_fica, certainty: witnessed}}
+      - {learn: {who: tadeu_lind, fact: l1_fica, certainty: witnessed}}
+      - {learn: {who: marga_wenk, fact: l1_fica, certainty: rumor}}
+
+  sai_de_noite:
+    terminal: true
+    outcome: leve
+    chronicle: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia
+    onEnter:
+      - {learn: {who: marga_wenk, fact: l1_saiu, certainty: witnessed}}
+      - {learn: {who: celeste_moura, fact: l1_saiu, certainty: witnessed}}
+      - {learn: {who: gerda_stamm, fact: l1_saiu, certainty: claim}}
+      - {learn: {who: tadeu_lind, fact: l1_saiu, certainty: claim}}
+
+  acerto:
+    terminal: true
+    outcome: leve
+    chronicle: Dona Celeste riscou a conta de Lídia Reck no livro da Casa, e Lídia saiu pela porta da frente
+    onEnter:
+      - {learn: {who: celeste_moura, fact: l1_acerto, certainty: witnessed}}
+      - {learn: {who: marga_wenk, fact: l1_acerto, certainty: witnessed}}
+      - {learn: {who: gerda_stamm, fact: l1_acerto, certainty: claim}}
+      - {learn: {who: tadeu_lind, fact: l1_acerto, certainty: witnessed}}
+
+  trancada:
+    terminal: true
+    outcome: tragico
+    chronicle: Dona Celeste achou o dinheiro que Lídia Reck guardava e lançou tudo na conta como multa
+    onEnter:
+      - {learn: {who: lidia_reck, fact: l1_trancada, certainty: witnessed}}
+      - {learn: {who: tadeu_lind, fact: l1_trancada, certainty: witnessed}}
+      - {learn: {who: marga_wenk, fact: l1_trancada, certainty: rumor}}

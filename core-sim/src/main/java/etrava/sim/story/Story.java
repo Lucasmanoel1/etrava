@@ -292,7 +292,7 @@ public final class Story {
             case Effect.Pass p -> world.pendingHours += p.hours();
             case Effect.Pawn p -> {
                 DialogueSession s = world.dialogue;
-                if (s != null && !s.cena && s.npcId != null) s.penhor = new etrava.sim.economy.Penhor(world, content, economy, s);
+                if (s != null && !s.cena && s.npcId != null) s.penhor = new etrava.sim.economy.Penhor(world, content, economy, this, s);
             }
             case Effect.StartJob j -> world.pendingJob = j.id();
             case Effect.StartTrade t -> world.pendingTrade = t.id();

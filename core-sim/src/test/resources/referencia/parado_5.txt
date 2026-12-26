@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 5, 30 dias
-hash: 8c90c47538b34855be014fa9903025e95b4485e2ad62c1806dc8238c7904d75d
+hash: 2e1d9ab811ee77dc3b80d7c5bad6309cf002c7a5c83659c5e3bff83fb03334b8
 arco a1_nalia: antes d1 06:00 → restauracao d2 13:00 → insonia d4 15:00 → vozes d7 16:00 → impasse d11 08:00 → estabilizada d22 16:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 12:00 → comitiva d9 08:00 → carta d19 23:00 → partiu d21 10:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d11 08:00 → registrado d18 12:00 → desfecho ambiguo
@@ -39,6 +39,7 @@ arco j1_funeral: dormente d1 06:00 (em andamento)
 arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d21 16:00 → desfecho leve
 arco j3_ponte: dormente d1 06:00 → obra d24 17:00 (em andamento)
 arco j4_moeda: dormente d1 06:00 → aparece d12 06:00 → briga d20 10:00 → ilda_aceita d24 11:00 → desfecho ambiguo
+arco l1_lidia: dormente d1 06:00 → conta d4 15:00 → homem d17 14:00 → sai_de_noite d27 11:00 → desfecho leve
 arco e1_ferrovia: projeto d1 06:00 → aprovada d7 07:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d4 13:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d19 20:00 → desfecho neutro
@@ -82,6 +83,7 @@ cronica: d4 09:00 [arco] O comerciante silencioso: alguém passou a comprar esc�
 cronica: d4 13:00 [arco] O preço do sal medicinal: o preço do sal medicinal subiu [desfecho neutro]
 cronica: d4 13:00 [preco] preço de 'sal' agora ×1.50
 cronica: d4 15:00 [arco] Nalia e a árvore: Nalia deixou de dormir
+cronica: d4 15:00 [arco] A conta de Lídia: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
 cronica: d4 16:00 [npc] A caravaneira: away
 cronica: d4 16:00 [npc] O carroceiro: away
 cronica: d4 16:00 [npc] Guarda da caravana: away
@@ -210,6 +212,7 @@ cronica: d17 10:00 [npc] O carroceiro: away
 cronica: d17 10:00 [npc] Guarda da caravana: away
 cronica: d17 10:00 [npc] Guarda da caravana: away
 cronica: d17 11:00 [arco] A banda da fábrica: a guarda mandou parar o ensaio da banda no meio da música, por barulho depois da hora [desfecho ambiguo]
+cronica: d17 14:00 [arco] A conta de Lídia: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
 cronica: d17 22:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d17 22:00 [npc] A caravaneira: present
 cronica: d17 22:00 [npc] O carroceiro: present
@@ -308,6 +311,7 @@ cronica: d27 08:00 [npc] A caravaneira: away
 cronica: d27 08:00 [npc] O carroceiro: away
 cronica: d27 08:00 [npc] Guarda da caravana: away
 cronica: d27 08:00 [npc] Guarda da caravana: away
+cronica: d27 11:00 [arco] A conta de Lídia: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia [desfecho leve]
 cronica: d27 20:00 [caravana] A caravana do sal chegou sem problemas.
 cronica: d27 20:00 [npc] A caravaneira: present
 cronica: d27 20:00 [npc] O carroceiro: present

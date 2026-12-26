@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — trabalhador, semente 4, 30 dias
-hash: 6e8d84020c03639c7c2a6d0113b582741d7b091e0d77cc875254fd2456b8a801
+hash: 2c5feaf639bce4041f3335d01ca46168978bb71e2c3f9af71f382436c6be6034
 arco a1_nalia: antes d1 06:00 → restauracao d2 08:00 → insonia d4 13:00 → vozes d7 20:00 → impasse d11 13:00 → nalia_piora d23 06:00 → desfecho tragico
 arco a2_avel: antes d1 06:00 → estranho_chega d2 16:00 → comitiva d9 13:00 → carta d20 01:00 → partiu d21 04:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d10 10:00 → registrado d18 18:00 → desfecho ambiguo
@@ -39,6 +39,7 @@ arco j1_funeral: dormente d1 06:00 (em andamento)
 arco j2_mapas: bancas d1 06:00 → vendeu_a_outro d22 07:00 → desfecho leve
 arco j3_ponte: dormente d1 06:00 → obra d24 00:00 → entendem_se d30 12:00 (em andamento)
 arco j4_moeda: dormente d1 06:00 → aparece d13 19:00 → briga d22 00:00 → cidade_recusa d26 11:00 → desfecho neutro
+arco l1_lidia: dormente d1 06:00 → conta d3 19:00 → homem d15 22:00 → sai_de_noite d24 08:00 → desfecho leve
 arco e1_ferrovia: projeto d1 06:00 → aprovada d6 18:00 → desfecho neutro
 arco e2_sal: estavel d1 06:00 → subiu d3 20:00 → desfecho neutro
 arco e3_sacerdote: viagem d1 06:00 → desaparecido d20 19:00 → desfecho neutro
@@ -172,6 +173,7 @@ cronica: d3 18:00 [npc] Guarda da caravana: present
 cronica: d3 18:00 [jogador.area] Foi para oficina
 cronica: d3 18:01 [jogador.area] Foi para vila
 cronica: d3 18:01 [jogador.area] Foi para estrada
+cronica: d3 19:00 [arco] A conta de Lídia: Lídia Reck contou outra vez o que falta para sair da Casa, e a conta não desceu
 cronica: d3 19:01 [jogador.area] Foi para oficina
 cronica: d3 19:01 [jogador.area] Foi para vila
 cronica: d3 19:01 [jogador.area] Foi para estrada
@@ -762,6 +764,7 @@ cronica: d15 21:00 [jogador.area] Foi para vila
 cronica: d15 21:00 [jogador.area] Foi para estrada
 cronica: d15 22:00 [arco] O nó de cobre: um vendedor de miudezas parou no Posto e jura que tudo no saco dele funciona
 cronica: d15 22:00 [npc] Evaristo, das miudezas: present
+cronica: d15 22:00 [arco] A conta de Lídia: um homem bateu à porta da Casa atrás de Lídia Reck, e Dona Celeste jurou a ele que ela tinha morrido
 cronica: d15 22:00 [arco] A mulher que atravessou o incêndio: a história muda — os vizinhos da mulher é que se queimaram
 cronica: d15 22:00 [jogador.area] Foi para oficina
 cronica: d15 22:00 [jogador.area] Foi para estrada
@@ -1186,6 +1189,7 @@ cronica: d24 00:00 [arco] A ponte do vau: gente das três partes do vau pegou em
 cronica: d24 06:00 [jogador.dormiu] Dormiu até de manhã
 cronica: d24 06:00 [jogador.area] Foi para oficina
 cronica: d24 06:00 [jogador.area] Foi para vila
+cronica: d24 08:00 [arco] A conta de Lídia: Lídia Reck saiu da Casa antes do apito, com os sapatos na mão, e deixou no balcão o que achou que devia [desfecho leve]
 cronica: d24 10:00 [trabalho] Bater prego na forja: 4.0 h, 12 moedas
 cronica: d24 10:00 [jogador.area] Foi para oficina
 cronica: d24 10:00 [jogador.area] Foi para vila

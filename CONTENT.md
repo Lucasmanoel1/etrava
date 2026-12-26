@@ -363,6 +363,8 @@ Os campos estão explicados no topo do arquivo. O convite entra sozinho no prime
   items: [{item: farinha, qty: 3}]
 ```
 
+Peça (nem comida, nem papel, nem item especial) tirada de quem tem dono fica marcada (D-244): comerciante da mesma `faction` do dono não a compra, e o penhor só a leva sem etiqueta, de quem ele confia.
+
 ## Inimigos — `content/enemies.yaml`
 
 ```yaml
