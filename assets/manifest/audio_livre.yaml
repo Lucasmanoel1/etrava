@@ -344,3 +344,27 @@
   file: audio/livre/efeitos/copo_1.ogg
   source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
   license: CC0
+
+- id: sfx.combate.impacto.punho
+  type: sound
+  files: [audio/livre/efeitos/combate_impacto_punho_1.ogg, audio/livre/efeitos/combate_impacto_punho_2.ogg, audio/livre/efeitos/combate_impacto_punho_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.impacto.corte
+  type: sound
+  files: [audio/livre/efeitos/combate_impacto_corte_1.ogg, audio/livre/efeitos/combate_impacto_corte_2.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.impacto.pancada
+  type: sound
+  files: [audio/livre/efeitos/combate_impacto_pancada_1.ogg, audio/livre/efeitos/combate_impacto_pancada_2.ogg, audio/livre/efeitos/combate_impacto_pancada_3.ogg]
+  source: "Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado"
+  license: CC0
+
+- id: sfx.combate.impacto.terra
+  type: sound
+  files: [audio/livre/efeitos/combate_impacto_terra_1.ogg, audio/livre/efeitos/combate_impacto_terra_2.ogg]
+  source: "Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado"
+  license: CC0

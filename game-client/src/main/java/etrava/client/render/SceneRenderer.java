@@ -477,6 +477,8 @@ public final class SceneRenderer implements Disposable {
         drawPropShadows(bounds, animTime);   // P2-07: sombra dos objetos no chão, antes de qualquer personagem
         vento.tempo = animTime;
         vento.agora = ambiente != null && ambienteLigado ? Vento.rajada(animTime) : 0;
+        usarShader(null, 0, false);
+        particulas.desenharAmeacas(batch, branco);   // D-249: o aviso do golpe, no chão, por baixo de todo mundo
         drawSorted(actors, player, bounds, animTime, SCENE);
         usarShader(null, 0, false);
         particulas.atualizar(Gdx.graphics.getDeltaTime());

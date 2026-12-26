@@ -146,6 +146,7 @@ public final class EtravaGame extends ApplicationAdapter {
         ctx.assets = assets;
         atores.vestimenta = etrava.client.render.Vestimenta.carregar(options.assetsDir());
         atores.animacoesCfg = etrava.client.render.Animacoes.carregar(options.assetsDir());
+        apres.animacoesCfg = atores.animacoesCfg;
         atores.fauna = etrava.client.app.Fauna.carregar(options.assetsDir());
         oficios = etrava.client.app.Oficios.carregar(options.assetsDir());
         String conjuntoInicial = conjuntoDaArea(options.area());   // F3-01: comum + a arte da região de onde se começa
@@ -463,8 +464,10 @@ public final class EtravaGame extends ApplicationAdapter {
             if (!events.isEmpty()) handleEvents(events);
         } else {
             entrada.pollMovementKeys();
-            sessao.accumulator += dt * ctx.timeScale;
-            while (sessao.accumulator >= Simulation.DT) {
+            apres.respiroImpacto -= dt;
+            if (apres.pausaImpacto > 0) apres.pausaImpacto -= dt; // D-249: o instante do impacto
+            else sessao.accumulator += dt * ctx.timeScale;
+            while (sessao.accumulator >= Simulation.DT && apres.pausaImpacto <= 0) {
                 atores.capturePrevious(v);
                 List<SimEvent> events = ctx.sim.step();
                 sessao.accumulator -= (float) Simulation.DT;
@@ -473,7 +476,8 @@ public final class EtravaGame extends ApplicationAdapter {
             }
         }
         v = ctx.sim.view();
-        float alpha = ctx.paused ? 1f : (float) (sessao.accumulator / Simulation.DT);
+        float alpha = ctx.paused ? 1f : Math.min(1f, (float) (sessao.accumulator / Simulation.DT));
+        ctx.scene.particulas.limparAmeacas();
         atores.buildDraws(v, alpha);
         ActorDraw player = atores.draws.get(0);
         crashContext = "semente=" + v.seed() + ", " + v.clock().format() + ", área=" + v.areaId();
@@ -779,7 +783,9 @@ public final class EtravaGame extends ApplicationAdapter {
      * Combate na tela: vida e fôlego do jogador, recargas das habilidades, barrinha de
      * vida sobre os inimigos à vista (que acende quando o golpe deles vem) e os números de dano.
      */
-    private void drawCombatOverlay(WorldView v, float dt) {
+    private void drawCombatOverlay(WorldView v, float quadro) {
+        float dt = apres.pausaImpacto > 0 ? 0 : quadro; // D-249: o golpe também para no meio do gesto
+        for (var it = apres.recuos.values().iterator(); it.hasNext(); ) if ((it.next()[2] -= dt) <= 0) it.remove();
         apres.flashes.replaceAll((k, t) -> t - dt);
         apres.flashes.values().removeIf(t -> t <= 0);
         apres.strikes.replaceAll((k, t) -> t - dt);

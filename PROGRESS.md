@@ -8,7 +8,24 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## O pacote da demo com as casas (D-247) — PARADA
+## O golpe tem peso (D-249) — PARADA
+**Feito (2026-12-26):** etapa 1 do combate de `demo/FECHAMENTO.md`.
+- **Aviso no chão:** uma cunha sai do inimigo para quem ele vai acertar e termina de encher quando o golpe sai. Lobo e cão avisam por mais tempo, e a voz do bicho agora vem no começo do golpe.
+- **Impacto:** a tela para por um instante (0,05 a 0,11 s). Golpe comum sacode o corpo; golpe pesado (Q) joga o inimigo 0,9 m para trás e corta o golpe que ele armava. Lobo cede mais, vulto cede menos (`recoil` em `enemies.yaml`).
+- **Som por material:** punho, corte, pancada e terra (no corpo do vulto).
+
+**Como ver:** na estrada, console: `encontro saqueadores_estrada`, `puxar 1.2`; com arma: `dar machadinha`, `equipar machadinha`. Capturas: `docs/capturas/peso/` (`-Proteiro=peso`).
+
+**Testes:** 609 verdes; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 414/0; VT-03 192/0; AT-16 ok.
+
+**Não resolvido:**
+- O tempo da pausa, o recuo e os sons só se julgam jogando e ouvindo: faltam os olhos e os ouvidos do diretor.
+- Com muitos inimigos juntos, as placas de nome se amontoam e cobrem os corpos.
+- O pacote 0.4.0 é anterior a esta etapa; refazer antes de entregar a quem vai testar.
+
+**Próximo passo:** com o sim, etapa 2 do combate (briga não é guerra: punho, garrafa e banco; quem apanha foge ou pede para parar).
+
+## O pacote da demo com as casas (D-247)
 **Feito (2026-12-26):**
 - **Pacote 0.4.0 refeito** com as três ondas de casas, a Rua das Lanternas e os serviços da noite: `game-client/build/package/DividaDeSal-0.4.0-win.zip`, 187 MB.
 - **`bench` sem ocupar a tela (D-248):** mede em 1920×1080 com a janela oculta; `-Ptela` volta à tela cheia. Medida com janela 0x0 sai marcada como INVÁLIDO.

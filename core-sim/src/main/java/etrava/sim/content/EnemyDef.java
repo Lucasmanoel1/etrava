@@ -23,13 +23,14 @@ import java.util.Map;
  * @param lethal     derrotar o jogador mata de verdade (RF-341); o padrão é a derrota não letal
  * @param robs       quando vence (ou o jogador se rende), leva o dinheiro
  * @param fearsLight hesita na luz de uma lamparina: mais lento, golpeia menos, apanha mais
+ * @param recoil     quanto o corpo cede a um golpe: 1 = gente; mais = leve; menos = pesado (vazio = 1; D-249)
  * @param loot       o que leva consigo; vai para o jogador se ele o saquear ou abater
  * @param money      moedas que leva consigo
  * @param lines      falas curtas: ataque, rende, foge, vence, poupado
  */
 public record EnemyDef(String id, String name, String kind, String sprite, double health, double damage,
         double protection, double skill, double speed, double reach, double attackTime, double windup, double aggro,
-        double leash, double flee, double surrender, boolean lethal, boolean robs, boolean fearsLight,
+        double leash, double flee, double surrender, boolean lethal, boolean robs, boolean fearsLight, double recoil,
         List<ItemDef.Stack> loot, int money, Map<String, String> lines) {
 
     public static final List<String> KINDS = List.of("animal", "humano", "estranho");
@@ -43,6 +44,7 @@ public record EnemyDef(String id, String name, String kind, String sprite, doubl
     public double windupOr() { return windup > 0 ? windup : 0.45; }
     public double speedOr() { return speed > 0 ? speed : 3.0; }
     public double aggroOr() { return aggro > 0 ? aggro : 8; }
+    public double recoilOr() { return recoil > 0 ? recoil : 1; }
     public double leashOr() { return leash > 0 ? leash : 18; }
 
     /** Uma fala do inimigo, ou null se ele não tem. */

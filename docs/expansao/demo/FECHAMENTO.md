@@ -14,7 +14,7 @@ Combate vem antes das outras ondas porque o teatro, o cais e a cobrança usam br
 
 ## Combate
 Hoje: golpe, golpe pesado, empurrão, esquiva e rendição, com poucos adversários. Etapas, cada uma com parada para jogar:
-1. **Peso:** aviso claro antes de cada golpe inimigo, pausa curta no impacto, recuo, som por material.
+1. **Peso:** aviso claro antes de cada golpe inimigo, pausa curta no impacto, recuo, som por material. **Feita** (D-249), na parada para jogar.
 2. **Briga não é guerra:** punho, garrafa e banco; quem apanha foge ou pede para parar; matar passa a ser escolha, não acidente.
 3. **Armas que se jogam diferente:** faca (perto e rápida), martelo (lenta, quebra guarda), lança curta (distância).
 4. **Gente com medo:** cada adversário tem coragem; derrubar o valentão espanta os outros.

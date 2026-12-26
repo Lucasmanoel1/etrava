@@ -246,6 +246,12 @@ public final class Atores {
         double px = prev != null ? prev[0] : ax, py = prev != null ? prev[1] : ay;
         d.x = px + (ax - px) * alpha;
         d.y = py + (ay - py) * alpha;
+        double[] r = apres.recuos.get(id);
+        if (r != null) { // D-249: quem foi jogado para trás desliza até lá, rápido no começo
+            double k = Math.pow(Math.max(0, r[2]) / Apresentador.RECUO_TEMPO, 2);
+            d.x += r[0] * k;
+            d.y += r[1] * k;
+        }
         double[] m = motion.computeIfAbsent(id, k -> new double[] {d.x, d.y, 0, 0});
         double step = Math.hypot(d.x - m[0], d.y - m[1]);
         float dt = Math.max(1e-4f, Gdx.graphics.getDeltaTime());
@@ -283,7 +289,10 @@ public final class Atores {
         d.attack = -1f;
         if (a instanceof EnemyState e) {
             boolean armando = EnemyState.WINDUP.equals(e.state);
-            if (armando && !apres.armandoAntes.contains(e.id) && ctx.scene != null) ctx.scene.particulas.aviso(d.x, d.y, 1.9);
+            if (armando && !apres.armandoAntes.contains(e.id) && ctx.scene != null) {
+                ctx.scene.particulas.aviso(d.x, d.y, 1.9);
+                apres.vozDoGolpe(e.type);
+            }
             if (armando) apres.armandoAntes.add(e.id);
             else apres.armandoAntes.remove(e.id);
             if (EnemyState.WINDUP.equals(e.state)) {
@@ -291,6 +300,8 @@ public final class Atores {
                 double total = Math.max(1, (def != null ? def.windupOr() : 0.45) / Simulation.DT);
                 double left = e.hitTick - ctx.sim.view().clock().tick() - alpha;
                 d.attack = (float) Math.max(0, Math.min(0.499, 0.5 * (1 - left / total)));
+                if (ctx.scene != null) ctx.scene.particulas.ameaca(d.x, d.y, e.facing,
+                        (def != null ? def.reachOr() : 1.4) * 1.3, Math.max(0, Math.min(1, 1 - left / total)));
             } else if (strike != null) {
                 d.attack = 0.5f + 0.499f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
             }

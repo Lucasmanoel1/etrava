@@ -56,6 +56,11 @@ public final class Combat {
     public static final double FIST_DAMAGE = 2, PLAYER_REACH = 1.6;
     public static final double HEAVY_MULT = 2.2, HEAVY_COOLDOWN = 6, PUSH_COOLDOWN = 8;
     public static final double PUSH_DISTANCE = 2.5, PUSH_STAGGER = 1.4;
+    /**
+     * D-249: o golpe pesado joga o inimigo para trás (m), deixa-o sem reagir (s) e corta o golpe que ele anunciava.
+     * O golpe comum só sacode o corpo na tela: empurrar a cada golpe tirava o alvo do alcance e punia quem ataca.
+     */
+    public static final double HEAVY_RECOIL = 0.9, HEAVY_STAGGER = 0.6;
     public static final double DODGE_DISTANCE = 2.6, DODGE_TIME = 0.3;
     /** Distância para resolver o destino de um rendido, render-se, ou empurrar um NPC. */
     public static final double RESOLVE_RANGE = 4, SURRENDER_RANGE = 9, STRIKE_RANGE = 2.2;
@@ -339,15 +344,9 @@ public final class Combat {
         if (HEAVY.equals(ability)) {
             strikeEnemy(target, HEAVY_MULT, true, events);
         } else {
-            double dx = target.x - world.player.x, dy = target.y - world.player.y, d = Math.max(1e-6, Math.hypot(dx, dy));
-            for (double s = PUSH_DISTANCE; s > 0.2; s -= 0.25) { // empurra até onde o chão deixa
-                double nx = target.x + dx / d * s, ny = target.y + dy / d * s;
-                if (nav.get().lineClear(target.x, target.y, nx, ny) && !nav.get().isBlockedAt(nx, ny)) {
-                    target.x = nx;
-                    target.y = ny;
-                    break;
-                }
-            }
+            Point p = afastado(target.x, target.y, world.player.x, world.player.y, PUSH_DISTANCE);
+            target.x = p.x();
+            target.y = p.y();
             target.staggerUntil = world.clock.tick() + ticks(PUSH_STAGGER);
             if (EnemyState.WINDUP.equals(target.state)) target.state = EnemyState.CHASE; // o golpe dele se perde
             target.path.clear();
@@ -355,6 +354,27 @@ public final class Combat {
             events.add(new SimEvent.EnemyChanged(target.id, "empurrado", null));
         }
         world.attackReadyTick = Math.max(world.attackReadyTick, world.clock.tick() + ticks(attackInterval()));
+    }
+
+    /** Onde vai parar quem está em (x, y) e é jogado {@code dist} metros para longe de (deX, deY): até onde o chão deixa. */
+    private Point afastado(double x, double y, double deX, double deY, double dist) {
+        double dx = x - deX, dy = y - deY, d = Math.max(1e-6, Math.hypot(dx, dy));
+        for (int i = 10; i > 0; i--) {
+            double nx = x + dx / d * dist * i / 10, ny = y + dy / d * dist * i / 10;
+            if (nav.get().lineClear(x, y, nx, ny) && !nav.get().isBlockedAt(nx, ny)) return new Point(nx, ny);
+        }
+        return new Point(x, y);
+    }
+
+    /** D-249: o inimigo que levou um golpe pesado do jogador cede para trás, conforme o corpo dele, e perde o golpe que armava. */
+    private void recuar(EnemyState e, EnemyDef d) {
+        if (e.health <= 0) return;
+        Point p = afastado(e.x, e.y, world.player.x, world.player.y, HEAVY_RECOIL * d.recoilOr());
+        e.x = p.x();
+        e.y = p.y();
+        e.path.clear();
+        e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(HEAVY_STAGGER));
+        if (EnemyState.WINDUP.equals(e.state)) e.state = EnemyState.CHASE;
     }
 
     public void dodge(double dx, double dy, List<SimEvent> events) {
@@ -560,6 +580,7 @@ public final class Combat {
         dmg = Math.max(1, dmg - d.protection());
         e.health -= dmg;
         economy.train(FIGHTING, 0.5);
+        if (heavy) recuar(e, d);
         events.add(new SimEvent.Hit(PLAYER, e.id, dmg, heavy));
         reagirAoDano(e, d, events);
     }

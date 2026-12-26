@@ -1864,3 +1864,12 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** `gradlew :game-client:bench` roda oculto, sem moldura, em 1920×1080; `-Ptela` mede em tela cheia. Substitui a alternativa descartada na D-247: as quatro cenas já medidas em 22/12 deram números próximos, então o método serve para comparar.
 - **Cuidado:** fixar o zoom em `-Pcmds` (`zoom 1`). Com a janela já grande, o jogo abre mais perto e o FPS sai maior.
 - **Alternativa descartada:** abrir no segundo monitor (1440×900, tamanho diferente, e ainda aparece e tira o foco).
+
+## D-249 — O golpe tem peso (combate, etapa 1)
+- **Data:** 2026-12-26. O "só continua" do diretor valeu como sim à próxima etapa de `demo/FECHAMENTO.md`, que põe o combate antes das ondas 2 a 4 de Fornal.
+- **Aviso no chão:** uma cunha sai do inimigo para quem ele vai acertar e termina de encher quando o golpe sai. Descartado: arcos no limite do alcance; com seis inimigos viravam rabisco.
+- **Impacto:** o mundo para de 0,05 a 0,11 s, e num bando os golpes comuns não param a tela mais de uma vez a cada 0,3 s. Só na tela: a simulação não muda.
+- **Recuo:** o golpe pesado joga o inimigo 0,9 m para trás (vezes `recoil` do tipo), deixa-o 0,6 s sem reagir e corta o golpe anunciado. O golpe comum só sacode o desenho.
+- **Motivo do comum não empurrar:** medido em 200 lutas por linha, 0,15 a 0,2 m por golpe tirava o alvo do alcance; contra três saqueadores, com Luta 30, a vitória caía de 15,5 % para 3 %. Sem isso, a tabela contra gente fica igual à de antes.
+- **Aviso mais longo em bicho:** lobo de 0,35 para 0,45 s; cão de 0,40 para 0,45 s. A voz do bicho passou do acerto para o começo do golpe: também é aviso.
+- **Som por material** (`som_por_item` e `som_por_inimigo` em `animacoes.yaml`): punho, corte, pancada e o corpo de terra do vulto. Fontes CC0 que já estavam no projeto.

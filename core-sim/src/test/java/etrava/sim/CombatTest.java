@@ -236,6 +236,67 @@ class CombatTest {
 
     // ---------------------------------------------------------------- golpes, fuga e rendição
 
+    /** D-249: o golpe comum não tira o inimigo do lugar; o pesado joga longe e corta o golpe anunciado; o vulto quase não cede. */
+    @Test
+    void golpeTemPeso_recuaECortaOGolpeAnunciado() {
+        double leve = recuo("saqueadores_estrada", ROAD, false), pesado = recuo("saqueadores_estrada", ROAD, true);
+        assertEquals(0, leve, 1e-6);
+        assertEquals(Combat.HEAVY_RECOIL, pesado, 1e-6);
+        assertTrue(recuo("lobos_estrada", ROAD, true) > pesado, "o lobo é leve");
+        assertTrue(content.enemies().get("vulto").recoilOr() < 0.5, "o vulto é pesado");
+        assertEquals(1, content.enemies().get("saqueador").recoilOr(), "sem o campo, vale 1");
+    }
+
+    /** Quanto o primeiro inimigo do encontro andou com um golpe que acertou, num lugar aberto. */
+    private static double recuo(String encontro, String area, boolean pesado) {
+        for (long semente = 1; semente < 60; semente++) {
+            Simulation sim = Simulation.newGame(content, semente, area);
+            at(sim, 21);
+            encounter(sim, encontro);
+            EnemyState e = first(sim);
+            sim.view().enemies().removeIf(x -> x != e);
+            besides(sim, e, 1.2);
+            e.state = EnemyState.WINDUP;
+            e.health = 10_000;
+            e.hitTick = sim.view().clock().tick() + 60;
+            double x = e.x, y = e.y, px = sim.view().player().x(), py = sim.view().player().y();
+            double dx = (x - px) / 1.2, dy = (y - py) / 1.2;
+            boolean livre = sim.nav().lineClear(x, y, x + dx * 1.5, y + dy * 1.5) && !sim.nav().isBlockedAt(x + dx * 0.9, y + dy * 0.9)
+                    && !sim.nav().isBlockedAt(x + dx * 1.17, y + dy * 1.17);
+            List<SimEvent> ev = step(sim, pesado ? new Command.Ability(Combat.HEAVY) : new Command.Attack(e.id, false));
+            if (!livre || ev.stream().noneMatch(v -> v instanceof SimEvent.Hit h && h.damage() > 0)) continue;
+            assertEquals(pesado ? EnemyState.CHASE : EnemyState.WINDUP, e.state, "só o pesado corta o golpe anunciado");
+            assertEquals(pesado, e.staggerUntil > sim.view().clock().tick(), "o pesado deixa um instante sem reagir");
+            return Math.hypot(e.x - x, e.y - y);
+        }
+        return fail("nenhum golpe acertou em lugar aberto");
+    }
+
+    /** D-249: encostado numa parede, o golpe não atravessa o corpo para o outro lado. */
+    @Test
+    void recuoNaoAtravessaParede() {
+        Simulation sim = Simulation.newGame(content, 3, ROAD);
+        at(sim, 21);
+        encounter(sim, "saqueadores_estrada");
+        EnemyState e = first(sim);
+        sim.view().enemies().removeIf(x -> x != e);
+        World w = sim.stateWorld();
+        int golpes = 0;
+        for (int i = 0; i < 4000 && golpes < 60; i++) {
+            e.health = 10_000;
+            w.health = 10_000;
+            w.stamina = 100;
+            double x = e.x, y = e.y;
+            if (!e.id.equals(sim.view().attackTarget())) sim.submit(new Command.Attack(e.id, true));
+            sim.submit(new Command.Ability(Combat.HEAVY));
+            for (SimEvent v : sim.step()) if (v instanceof SimEvent.Hit h && h.damage() > 0) golpes++;
+            assertFalse(sim.nav().isBlockedAt(e.x, e.y), "o inimigo parou dentro de um obstáculo");
+            assertFalse(sim.nav().isBlockedAt(w.player.x, w.player.y), "o jogador parou dentro de um obstáculo");
+            assertTrue(Math.hypot(e.x - x, e.y - y) < 1.5, "salto grande demais");
+        }
+        assertTrue(golpes >= 20, "houve luta: " + golpes);
+    }
+
     @Test
     void jogadorAbateLobo_treinaLuta_eLevaAPele() {
         Simulation sim = Simulation.newGame(content, 5, ROAD);

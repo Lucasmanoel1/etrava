@@ -130,6 +130,13 @@ EFEITOS = {
     "sfx.combate.esquiva": [(A + "inventory/cloth-heavy.wav", {}), (A + "inventory/cloth.wav", {}),
                             (T + "boots-leather-jump-01.wav", {})],
     "sfx.combate.acerto": [(K + "knifeSlice.ogg", {}), (K + "knifeSlice2.ogg", {}), (K + "chop.ogg", {})],
+    # D-249: o que se ouve quando o golpe acerta: a mão, o fio, o peso e o corpo de terra do vulto
+    "sfx.combate.impacto.punho": [(K + "dropLeather.ogg", {"grave": 1600, "max": 0.3}), (K + "bookPlace1.ogg", {"grave": 1300, "max": 0.3}),
+                                  (K + "bookPlace3.ogg", {"grave": 1300, "max": 0.3})],
+    "sfx.combate.impacto.corte": [(K + "knifeSlice.ogg", {}), (K + "knifeSlice2.ogg", {})],
+    "sfx.combate.impacto.pancada": [(K + "chop.ogg", {"grave": 2200, "max": 0.4, "pico": 0.8}), (K + "doorClose_2.ogg", {"grave": 900, "max": 0.35, "pico": 0.8}),
+                                    (K + "doorClose_4.ogg", {"grave": 900, "max": 0.35, "pico": 0.8})],
+    "sfx.combate.impacto.terra": [(T + "mud-steps-01.wav", {"inicio": 0.08, "max": 0.35, "grave": 2500}), (T + "mud-steps-03.wav", {"inicio": 0.18, "max": 0.35, "grave": 2500})],
     "sfx.combate.dano": [("oga_hurt/hurt_0%d.mp3" % i, {}) for i in range(1, 7)],
     "sfx.combate.lobo": [("caveboytup_wolf/wolf_monster.mp3", {}), (A + "NPC/gutteral beast/mnstr2.wav", {}),
                          (A + "NPC/gutteral beast/mnstr4.wav", {}), (A + "NPC/gutteral beast/mnstr7.wav", {})],

@@ -29,6 +29,10 @@ golpes:
   pesado: golpe_pesado
   por_item: {faca: golpe_estocada, lanca_curta: golpe_estocada, machadinha: golpe_corte, martelo: golpe_pesado,
              cajado: golpe_pesado}
+  # D-249: o som do golpe que acerta, sfx.combate.impacto.<material>: punho | corte | pancada; e terra, no corpo do vulto
+  som_por_item: {faca: corte, faca_simples: corte, lanca_curta: corte, machadinha: corte, martelo: pancada,
+                 cajado: pancada, pinca_forja: pancada}
+  som_por_inimigo: {lobo: corte, cao_guarda: corte, saqueador: corte, desertor: corte, cobrador: punho, vulto: pancada}
 
 # Variações de folha (V3): cada um do bando pega uma, pelo id, para não sair clonado.
 variantes:

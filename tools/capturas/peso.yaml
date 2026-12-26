@@ -1,0 +1,10 @@
+# D-249: o peso dos golpes. gradlew :game-client:captures -Proteiro=peso -Psaida=docs/capturas/peso
+# O mesmo começo em quadros diferentes: o arco do aviso enchendo, o golpe que acerta e o recuo.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: aviso_lobo, area: estrada, quadros: 5, cmds: ["hora 17.5", "encontro lobos_estrada", "puxar 1.0", "zoom 2"]}
+  - {nome: aviso_saqueador_1, area: estrada, quadros: 8, cmds: ["hora 17.5", "encontro saqueadores_estrada", "puxar 1.2", "zoom 2"]}
+  - {nome: aviso_saqueador_2, area: estrada, quadros: 12, cmds: ["hora 17.5", "encontro saqueadores_estrada", "puxar 1.2", "zoom 2"]}
+  - {nome: aviso_saqueador_3, area: estrada, quadros: 15, cmds: ["hora 17.5", "encontro saqueadores_estrada", "puxar 1.2", "zoom 2"]}
+  - {nome: aviso_noite, area: estrada, quadros: 6, cmds: ["hora 23", "encontro lobos_estrada", "encontro saqueadores_estrada", "puxar 1.2", "zoom 2"]}
+  - {nome: pesado, area: estrada, quadros: 14, cmds: ["hora 17.5", "dar machadinha", "equipar machadinha", "encontro saqueadores_estrada", "puxar 1.2", "usar golpe_pesado", "zoom 2"]}

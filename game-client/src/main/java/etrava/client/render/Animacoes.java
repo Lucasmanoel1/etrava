@@ -43,6 +43,7 @@ public final class Animacoes {
     private final Map<String, Lugar> lugares = new HashMap<>();
     private final Map<String, String> golpePorItem = new HashMap<>();
     private final Map<String, List<String>> variantes = new HashMap<>();
+    private final Map<String, String> somPorItem = new HashMap<>(), somPorInimigo = new HashMap<>();
     private String golpePadrao = "golpe_corte", golpePesado = "golpe_pesado";
     private double alternar = 7.0;
 
@@ -73,6 +74,8 @@ public final class Animacoes {
         JsonNode g = raiz.path("golpes");
         golpePadrao = g.path("padrao").asText(golpePadrao);
         golpePesado = g.path("pesado").asText(golpePesado);
+        g.path("som_por_item").fields().forEachRemaining(e -> somPorItem.put(e.getKey(), e.getValue().asText()));
+        g.path("som_por_inimigo").fields().forEachRemaining(e -> somPorInimigo.put(e.getKey(), e.getValue().asText()));
         g.path("por_item").fields().forEachRemaining(e -> golpePorItem.put(e.getKey(), e.getValue().asText()));
         raiz.path("lugares").fields().forEachRemaining(e -> {
             JsonNode v = e.getValue();
@@ -123,6 +126,16 @@ public final class Animacoes {
         if (v == null || v.isEmpty() || id == null) return sprite;
         String escolha = v.get(Math.floorMod(id.hashCode() * 0x9E3779B1 >>> 7, v.size()));
         return existe.test(escolha) ? escolha : sprite;
+    }
+
+    /** D-249: o som do golpe do jogador que acerta, pela arma na mão (null = punho). */
+    public String somDaArma(String arma) {
+        return "sfx.combate.impacto." + (arma == null ? "punho" : somPorItem.getOrDefault(arma, "pancada"));
+    }
+
+    /** D-249: o som do golpe de um inimigo (ou de um aliado, tipo null) que acerta. */
+    public String somDoInimigo(String tipo) {
+        return "sfx.combate.impacto." + (tipo == null ? "corte" : somPorInimigo.getOrDefault(tipo, "punho"));
     }
 
     /** O golpe do jogador pela arma na mão principal (null = punho) e pela força do golpe (V3). */

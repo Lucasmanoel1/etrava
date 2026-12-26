@@ -32,6 +32,14 @@ public final class Apresentador {
     public final List<Object[]> floaters = new ArrayList<>();
     /** Personagem → segundos de lampejo depois de um golpe. */
     public final Map<String, Float> flashes = new HashMap<>();
+    /** V3: o som do golpe pela arma (assets/config/animacoes.yaml). */
+    public etrava.client.render.Animacoes animacoesCfg;
+    /** D-249: quem levou um golpe: {dx, dy do desenho em relação ao lugar de verdade, segundos que faltam do deslize}. Só desenho. */
+    public final Map<String, double[]> recuos = new HashMap<>();
+    public static final float RECUO_TEMPO = 0.18f;
+    /** D-249: segundos que o mundo ainda fica parado pelo impacto, e quanto falta para outro golpe comum poder parar. */
+    public float pausaImpacto, respiroImpacto;
+
     /** V3: o último golpe de cada um foi o pesado (escolhe a animação do golpe). */
     public final Map<String, Boolean> pesados = new HashMap<>();
     /** V3: o último desenho de cada inimigo, para deixar o corpo no chão quando ele é abatido. */
@@ -172,7 +180,12 @@ public final class Apresentador {
                     String who = h.target();
                     floaters.add(new Object[] {who, h.damage() <= 0 ? ctx.texts.get("combate.errou")
                             : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1, h.heavy() && h.damage() > 0});
-                    if (h.damage() > 0) flashes.put(who, 0.25f);
+                    if (h.damage() > 0) {
+                        flashes.put(who, 0.25f);
+                        if (h.heavy() && !Combat.PLAYER.equals(who)) deslizar(who);
+                        else sacudir(who, h.attacker());
+                        pararNoImpacto(h.heavy() ? 0.11f : Combat.PLAYER.equals(who) ? 0.08f : 0.05f, h.heavy());
+                    }
                     strikes.put(h.attacker(), STRIKE_TIME);
                     pesados.put(h.attacker(), h.heavy());
                     if (h.damage() > 0 && ctx.scene != null) {
@@ -182,13 +195,14 @@ public final class Apresentador {
                             ctx.scene.particulas.impacto(pos[0], pos[1], !"vulto".equals(tipo), "vulto".equals(tipo), h.heavy());
                         }
                     }
-                    // a voz de quem ataca: o lobo rosna, o vulto geme (D-139)
-                    String atacante = Combat.PLAYER.equals(h.attacker()) ? null : tipoInimigo(h.attacker());
-                    if ("lobo".equals(atacante)) ctx.audio.sfx("sfx.combate.lobo", 0.6f, 1f);
-                    else if ("vulto".equals(atacante)) ctx.audio.sfx("sfx.combate.vulto", 0.6f, 1f);
                     if (h.damage() <= 0) ctx.audio.sfx("sfx.combate.golpe");
-                    else ctx.audio.sfx(Combat.PLAYER.equals(who) ? "sfx.combate.dano" : "sfx.combate.acerto",
-                            h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);
+                    else { // D-249: o som é da arma; por cima, o corpo do vulto ou a voz do jogador
+                        ctx.audio.sfx(Combat.PLAYER.equals(h.attacker())
+                                ? animacoesCfg.somDaArma(ctx.sim.view().equipment().get("mainHand"))
+                                : animacoesCfg.somDoInimigo(tipoInimigo(h.attacker())), h.heavy() ? 1f : 0.8f, h.heavy() ? 0.8f : 1f);
+                        if (Combat.PLAYER.equals(who)) ctx.audio.sfx("sfx.combate.dano", 0.7f, 1f);
+                        else if ("vulto".equals(tipoInimigo(who))) ctx.audio.sfx("sfx.combate.impacto.terra", 0.7f, 1f);
+                    }
                 }
                 case SimEvent.EnemiesAppeared a -> {
                     showNotice(ctx.texts.get("combate.apareceram"));
@@ -196,6 +210,10 @@ public final class Apresentador {
                     if (a.encounterId().startsWith("vulto")) ctx.audio.sfx("sfx.fenomeno.eco");
                 }
                 case SimEvent.EnemyChanged c -> {
+                    if ("empurrado".equals(c.what())) {
+                        deslizar(c.enemyId());
+                        ctx.audio.sfx("sfx.combate.impacto.punho", 1f, 0.8f);
+                    }
                     if ("morreu".equals(c.what()) || "executado".equals(c.what())) deixarCorpo(c.enemyId());
                     if (c.line() != null) {
                         ctx.balloons.removeIf(b -> b[0].equals(c.enemyId()));
@@ -278,6 +296,46 @@ public final class Apresentador {
                 }
                 default -> { /* nada a fazer na apresentação */ }
             }
+        }
+    }
+
+    /** D-249: a posição já mudou na simulação; na tela, o corpo desliza de onde estava até lá. */
+    private void deslizar(String id) {
+        double[] antes = ctx.previous.get(id);
+        if (antes == null) return;
+        etrava.sim.api.ActorView a = Combat.PLAYER.equals(id) ? ctx.sim.view().player() : null;
+        for (var e : ctx.sim.view().enemies()) if (e.id().equals(id)) a = e;
+        if (a == null) return;
+        double[] r = recuos.get(id);
+        double k = r == null ? 0 : Math.pow(Math.max(0, r[2]) / RECUO_TEMPO, 2); // um golpe em cima do outro: segue de onde está
+        recuos.put(id, new double[] {antes[0] - a.x() + (r == null ? 0 : r[0] * k), antes[1] - a.y() + (r == null ? 0 : r[1] * k), RECUO_TEMPO});
+        antes[0] = a.x();
+        antes[1] = a.y();
+    }
+
+    /** D-249: o golpe comum não tira ninguém do lugar: o corpo cede uns pixels para longe de quem bateu e volta. */
+    private void sacudir(String id, String deQuem) {
+        double[] a = acoes.posicao(id), b = acoes.posicao(deQuem);
+        if (a == null || b == null) return;
+        String tipo = tipoInimigo(id);
+        double forca = 0.16 * (tipo == null ? 1 : ctx.content.enemies().get(tipo).recoilOr());
+        double dx = a[0] - b[0], dy = a[1] - b[1], d = Math.max(1e-6, Math.hypot(dx, dy));
+        recuos.put(id, new double[] {dx / d * forca, dy / d * forca, RECUO_TEMPO});
+    }
+
+    /** D-249: o mundo para um instante no impacto. Num bando, os golpes comuns não param a tela sem descanso. */
+    private void pararNoImpacto(float segundos, boolean pesado) {
+        if (ctx.timeScale > 1f || !pesado && respiroImpacto > 0) return;
+        pausaImpacto = Math.max(pausaImpacto, segundos);
+        respiroImpacto = 0.3f;
+    }
+
+    /** A voz de quem arma o golpe, que também avisa: o lobo rosna, o vulto geme, a gente toma impulso (D-139, D-249). */
+    void vozDoGolpe(String tipo) {
+        switch (tipo) {
+            case "lobo", "cao_guarda" -> ctx.audio.sfx("sfx.combate.lobo", 0.6f, 1f);
+            case "vulto" -> ctx.audio.sfx("sfx.combate.vulto", 0.6f, 1f);
+            default -> ctx.audio.sfx("sfx.combate.esquiva", 0.45f, 0.85f);
         }
     }
 

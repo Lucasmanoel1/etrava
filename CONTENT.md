@@ -380,6 +380,7 @@ Peça (nem comida, nem papel, nem item especial) tirada de quem tem dono fica ma
   reach: 1.5               # alcance do golpe
   attackTime: 1.6          # segundos entre golpes
   windup: 0.5              # o golpe é anunciado e sai depois disto: é a janela da esquiva
+  recoil: 1                # quanto o corpo cede (golpe pesado empurra 0,9 m × isto): 1 = gente; mais = leve; menos = pesado
   aggro: 8                 # a que distância percebe o jogador
   leash: 20                # quanto se afasta de onde apareceu antes de desistir
   flee: 0.35               # com 35% da vida, foge…
