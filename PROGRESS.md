@@ -8,7 +8,24 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: a Rua das Lanternas em mapa cinza (D-234) — PARADA, para o diretor andar
+## Fornal grande, onda 1: as duas primeiras fachadas (D-235) — PARADA, portão visual
+**Feito (2026-12-25):** a Casa de Dona Celeste e a casa do varal, vizinhas, com arte do Blender no lugar dos blocos cinza. O resto da rua continua cinza até a aprovação.
+
+**Como ver:** novo jogo com **O operário de Fornal**, beco depois do bar, subir a rua; melhor depois das 20 h. Capturas: `docs/capturas/lanternas_fachadas/` (`-Proteiro=lanternas_fachadas`).
+
+**A decidir:** este visual serve de medida para o resto da rua?
+
+**Testes:** 561 verdes; `validateContent` 0 aviso; fumaça 34 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 411/0; VT-03 192/0; AT-16 ok; 8 capturas, 0 problema de limites. Verificação em paralelo: fumaça das três sementes com VT-01 + AT-16, depois testes e VT-03.
+
+**Não resolvido:**
+- A roupa da corda não balança com o vento; a do quintal balança.
+- As janelas acendem todas juntas ao anoitecer, como no resto de Fornal; a casa não muda com a hora em que estaria aberta.
+- Quase toda a face leste fica atrás do vizinho; ela é mais simples de propósito.
+- O desempenho da rua só será medido com a arte toda.
+
+**Próximo passo:** com o sim, as outras três casas comuns, os fundos e as cinco fachadas de lugar (pensão, barbeiro, penhores, banhos, Coreto); depois móveis, gente e falas.
+
+## Fornal grande, onda 1: a Rua das Lanternas em mapa cinza (D-234) — aprovada
 **Feito (2026-12-25):** os três planos da D-233 aprovados ("gostei do que você planejou sobre a política"). Rua nova de 84 × 50 m, em três degraus (rua pobre, rua das casas da noite, largo do teatro), com quintal, seis interiores nos quais já se entra (pensão, barbeiro, penhores, Casa de Dona Celeste, banhos, Coreto) e movimento que cresce às 17 e às 20 h. O que não tem arte aparece como bloco cinza com nome, no tamanho real.
 
 **Como ver:** novo jogo com **O operário de Fornal**; sair da oficina, ir para leste até o beco logo depois do bar e clicar na entrada. A outra ponta sai no extremo leste do Fundo. Melhor depois das 20 h. Capturas: `docs/capturas/lanternas/contato.png` (`-Proteiro=lanternas_cinza`).

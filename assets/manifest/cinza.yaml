@@ -2,14 +2,12 @@
 # Apague a entrada quando o pixelizador escrever a verdadeira em arte.yaml.
 - {id: prop.ln_casa_andaime, type: cinza}
 - {id: prop.ln_casa_janela_tapada, type: cinza}
-- {id: prop.ln_casa_varal, type: cinza}
 - {id: prop.ln_casa_porao, type: cinza}
 - {id: prop.ln_fundos_a, type: cinza}
 - {id: prop.ln_fundos_b, type: cinza}
 - {id: prop.ln_pensao, type: cinza}
 - {id: prop.ln_barbeiro, type: cinza}
 - {id: prop.ln_penhores, type: cinza}
-- {id: prop.ln_casa_celeste, type: cinza}
 - {id: prop.ln_banhos, type: cinza}
 - {id: prop.ln_coreto, type: cinza}
 - {id: prop.ln_piano, type: cinza}

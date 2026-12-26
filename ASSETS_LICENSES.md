@@ -327,6 +327,8 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `prop.lapide` | sprite | arte/objetos/lapide_a.png<br>arte/objetos/lapide_c.png<br>arte/objetos/lapide_a.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.lapide_b` | sprite | arte/objetos/lapide_b.png<br>arte/objetos/lapide_b.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.lareira` | sprite | arte/moveis/lareira.png<br>arte/moveis/lareira_brilho.png<br>arte/moveis/lareira.json | Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador | proprio | ok |
+| `prop.ln_casa_celeste` | sprite | arte/construcoes/ln_casa_celeste_a.png<br>arte/construcoes/ln_casa_celeste_a_brilho.png<br>arte/construcoes/ln_casa_celeste_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_celeste.yaml) + pixelizador | proprio | ok |
+| `prop.ln_casa_varal` | sprite | arte/construcoes/ln_casa_varal_a.png<br>arte/construcoes/ln_casa_varal_a_brilho.png<br>arte/construcoes/ln_casa_varal_a.json | Blender (tools/blender/caldris/construcoes/ln_casa_varal.yaml) + pixelizador | proprio | ok |
 | `prop.luz_buraco` | sprite | arte/interiores/estr_luz_buraco.png<br>arte/interiores/estr_luz_buraco_brilho.png<br>arte/interiores/estr_luz_buraco.json | Blender (tools/blender/interiores/estrutura_luz.yaml) + pixelizador | proprio | ok |
 | `prop.marco` | sprite | arte/objetos/marco.png<br>arte/objetos/marco.json | Blender (tools/blender/objetos/objetos_pequenos.yaml) + pixelizador | proprio | ok |
 | `prop.mesa` | sprite | arte/moveis/mesa_a.png<br>arte/moveis/mesa_b.png<br>arte/moveis/mesa_c.png<br>arte/moveis/mesa_a_brilho.png<br>arte/moveis/mesa_a.json | Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador | proprio | ok |
@@ -531,6 +533,27 @@ Gerado por `gradlew licenses` a partir de `assets/manifest/*.yaml`. Não edite �
 | `sfx.dados` | sound | audio/livre/efeitos/dados_1.ogg<br>audio/livre/efeitos/dados_2.ogg<br>audio/livre/efeitos/dados_3.ogg | Vehicle (TinySized SFX) (opengameart.org/content/fantasy-sound-effects-tinysized-sfx, CC0). Recortado e nivelado | CC0 | ok |
 | `sfx.copo` | sound | audio/livre/efeitos/copo_1.ogg | Kenney (opengameart.org/content/50-rpg-sound-effects, CC0). Recortado e nivelado | CC0 | ok |
 | `prop.vazio` | sprite | props/vazio.png | Imagem transparente de 1×1 | proprio | ok |
+| `prop.ln_casa_andaime` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_casa_janela_tapada` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_casa_porao` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_fundos_a` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_fundos_b` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_pensao` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_barbeiro` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_penhores` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_banhos` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_coreto` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_piano` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_sofa` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_banheira` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_caldeira_banho` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_palco` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_camarote` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_ringue` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_cadeira_barbeiro` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_espelho` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_vitrine` | cinza |  | — | — | sem arquivo (placeholder) |
+| `prop.ln_biombo` | cinza |  | — | — | sem arquivo (placeholder) |
 | `fonte.texto` | font | fontes/Alegreya.ttf | Alegreya — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |
 | `fonte.titulo` | font | fontes/AlegreyaSC-Bold.ttf | Alegreya SC — The Alegreya Project Authors (github.com/huertatipografica/Alegreya), via Google Fonts | SIL Open Font License 1.1 (uso comercial permitido; ver fontes/OFL.txt) | ok |
 | `ilustracao.epilogo_arvore` | illustration | ilustracoes/epilogo_arvore.png | Gerado por IA (Dreamina, Seedream 5.0 Pro) e convertido para a paleta do jogo | Dreamina — conferir termos de uso comercial antes do release | ok |

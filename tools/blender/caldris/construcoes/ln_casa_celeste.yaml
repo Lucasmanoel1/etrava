@@ -1,0 +1,18 @@
+# A Casa de Dona Celeste (D-235): sobrado que já foi rico. Pegada 11 × 8 m, a do mapa cinza.
+# O corpo recua 1 m da rua para caberem os degraus, a sacada e as janelas salientes. caldris/casa_noite.py.
+tipo: casa_noite
+forma: sobrado
+id: ln_casa_celeste
+manifesto: {id: prop.ln_casa_celeste}
+quadro: [1100, 840]
+ancora: [450, 620]
+largura: 11.0
+profundidade: 8.0
+altura: 11.0
+corpo: [10.4, 6.9, -0.2, -0.45]
+semente: 21
+porta: {pos: 5.2}
+salientes: [2.0, 8.4]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

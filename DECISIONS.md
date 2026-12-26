@@ -1745,3 +1745,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Ligação:** pela boca do beco do bar e pela ponta leste do Fundo. No Fundo só entraram pontos; terreno e colisão conferidos iguais aos de antes. A saída do beco fica na boca, porque o fundo dele é tapado pelo cortiço.
 - **Bloco cinza:** entrada `type: cinza` no manifesto (`cinza.yaml`) mais a pegada do prop; o cliente desenha a caixa com nome, andares e porta. Serve para as próximas ondas. Descartado: reusar as casas prontas (não mostraria o tamanho das novas).
 - **Validador:** área sem o ponto `jogador` e com o centro bloqueado agora é erro. Sem isso, quem entrava sem ponto de chegada caía dentro de uma casa; o `ChaosTest` achou.
+
+## D-235 — A Casa de Dona Celeste tem luz própria; a casa comum deixa de ser caixa
+- **Data:** 2026-12-25. O "continua" do diretor valeu como aprovação do tamanho da rua (D-234).
+- **Celeste:** sobrado que já foi rico: reboco caído no térreo, tijolo quente em cima, mansarda de lousa, duas janelas salientes de dois andares, pórtico com sacada. As cortinas ficam fechadas e a casa acende em rosa apagado (rampa `flor_rosa`); o resto da rua acende na cor do gás. Nenhum letreiro. Descartado: lanterna vermelha, que na paleta vira laranja e se confunde com a brasa das Terras de Ferrugem.
+- **Casa do varal:** três andares baixos, telhado de duas águas com lousa faltando e remendo de chapa, chaminé de quatro bocas, vidro quebrado com trapo, roupa na corda. As outras três variações saem da mesma forma (`geminada`), mudando a ficha.
+- **Construtor à parte** (`tools/blender/caldris/casa_noite.py`, tipo `casa_noite`): mexer em `predio_caldris.py` refaria todos os prédios prontos de Fornal. Nenhuma cor nova; pegada e colisão iguais às do mapa cinza.

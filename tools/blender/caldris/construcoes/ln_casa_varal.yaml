@@ -1,0 +1,31 @@
+# Casa comum da Rua das Lanternas, a do varal (D-235). Pegada 5 × 6 m, a do mapa cinza. O corpo recua
+# 0,55 m da rua: o varal, o degrau e o balde ficam na folga. Janelas: [face, pos, andar, modo]. caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: ln_casa_varal
+manifesto: {id: prop.ln_casa_varal}
+quadro: [640, 560]
+ancora: [250, 450]
+largura: 5.0
+profundidade: 6.0
+altura: 9.0
+beiral: 7.3
+corpo: [4.6, 5.4, -0.2, -0.25]
+semente: 31
+fuligem: 0.5
+porta: {pos: 2.4}
+janelas:
+  - [S, 1.05, 0, apagada]
+  - [S, 3.75, 0, gas]
+  - [S, 1.2, 1, gas]
+  - [S, 3.5, 1, trapo]
+  - [S, 1.2, 2, apagada]
+  - [S, 3.5, 2, gas]
+  - [E, 1.5, 2, apagada]
+  - [E, 4.0, 2, tapada]
+varal:
+  - {de: 0.35, ate: 4.4, z: 5.35, pecas: [[camisa, linho], [calca, marrom], [lencol, linho], [meia, linho], [meia, linho], [camisa, azul]]}
+baldes: [3.3]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

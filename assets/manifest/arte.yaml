@@ -7357,6 +7357,30 @@
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.ln_casa_celeste"
+  type: "sprite"
+  file: "arte/construcoes/ln_casa_celeste_a.png"
+  anchor:
+  - 285.0
+  - 413.0
+  emissive: "arte/construcoes/ln_casa_celeste_a_brilho.png"
+  meta: "arte/construcoes/ln_casa_celeste_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_casa_celeste.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_casa_varal"
+  type: "sprite"
+  file: "arte/construcoes/ln_casa_varal_a.png"
+  anchor:
+  - 168.0
+  - 303.0
+  emissive: "arte/construcoes/ln_casa_varal_a_brilho.png"
+  meta: "arte/construcoes/ln_casa_varal_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/ln_casa_varal.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.luz_buraco"
   type: "sprite"
   file: "arte/interiores/estr_luz_buraco.png"

@@ -53,7 +53,7 @@ public final class ValidaConstrucoes {
                     for (Path f : s.filter(x -> x.toString().endsWith(".yaml")).sorted().toList()) {
                         JsonNode d = RenderArt.YAML.readTree(f.toFile());
                         String tipo = d.path("tipo").asText();
-                        if (!"casa".equals(tipo) && !"predio".equals(tipo) && !"predio_caldris".equals(tipo)) continue;
+                        if (!"casa".equals(tipo) && !"predio".equals(tipo) && !"predio_caldris".equals(tipo) && !"casa_noite".equals(tipo)) continue;
                         ficha(d, pegadas, mapas, erros);
                     }
                 }
