@@ -18,8 +18,10 @@ import etrava.sim.world.EnemyState;
 import etrava.sim.world.World;
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -66,6 +68,10 @@ public final class Combat {
     public static final double DODGE_DISTANCE = 2.6, DODGE_TIME = 0.3;
     /** Distância para resolver o destino de um rendido, render-se, ou empurrar um NPC. */
     public static final double RESOLVE_RANGE = 4, SURRENDER_RANGE = 9, STRIKE_RANGE = 2.2;
+    /** D-250: segundos de combate que quem caiu fica desacordado antes de se levantar e ir embora. */
+    public static final double DOWN_TIME = 45;
+    /** D-250: alcance para agarrar um objeto de briga; e o {@code flee} de quem viu a arma sair: multiplicado, até o teto. */
+    public static final double GRAB_RANGE = 2.2, BLADE_FLEE = 2, BLADE_FLEE_MAX = 0.9;
     /** Fugitivos e quem vai embora somem depois disto, ou quando ficam longe. */
     public static final double FLEE_TIME = 6, GONE_DISTANCE = 16;
     /** Distância mínima entre dois inimigos, em metros. */
@@ -121,14 +127,14 @@ public final class Combat {
 
     /** Dano da arma na mão (ou do punho). */
     public double weaponDamage() {
-        String item = world.equipment.get("mainHand");
+        String item = naMao();
         ItemDef def = item == null ? null : content.items().get(item);
         return def != null && def.stat("dano") > 0 ? def.stat("dano") * desgaste.fator(item) : FIST_DAMAGE;
     }
 
     /** Segundos entre golpes: armas mais pesadas são mais lentas. */
     public double attackInterval() {
-        String item = world.equipment.get("mainHand");
+        String item = naMao();
         ItemDef def = item == null ? null : content.items().get(item);
         return 0.5 + (def != null ? def.weight() * 0.12 : 0);
     }
@@ -191,10 +197,55 @@ public final class Combat {
     }
 
     /** D-250: a luta em curso é uma briga (algum inimigo hostil veio de um encontro {@code brawl}, e nenhum de outro tipo). */
-    public boolean emBriga() { return false; }
+    public boolean emBriga() {
+        boolean briga = false;
+        for (EnemyState e : world.enemies) {
+            if (!e.hostile()) continue;
+            if (!deBriga(e)) return false;
+            briga = true;
+        }
+        return briga;
+    }
+
+    private EncounterDef encontro(EnemyState e) { return e.encounter == null ? null : content.encounters().get(e.encounter); }
+
+    private boolean deBriga(EnemyState e) {
+        EncounterDef enc = encontro(e);
+        return enc != null && enc.brawl();
+    }
 
     /** D-250: o item com que o jogador golpeia agora: improviso, arma equipada, ou null = punho. O cliente usa no gesto e no som. */
-    public String naMao() { return world.equipment.get("mainHand"); }
+    public String naMao() {
+        if (!emBriga()) return world.equipment.get("mainHand");
+        if (world.improvisoNaMao != null) return world.improvisoNaMao;
+        return world.armaSacada ? armaEquipada() : null;
+    }
+
+    /** O item da mão principal, se servir de arma; null = nada equipado que machuque. */
+    private String armaEquipada() {
+        String item = world.equipment.get("mainHand");
+        ItemDef def = item == null ? null : content.items().get(item);
+        return def != null && def.stat("dano") > 0 ? item : null;
+    }
+
+    /** Numa briga, o golpe de agora é com a arma equipada (e não de punho nem com um improviso). */
+    private boolean deArmaNaBriga() {
+        return world.improvisoNaMao == null && world.armaSacada && armaEquipada() != null;
+    }
+
+    /** Ninguém mais luta por causa de uma briga: some o que estava no chão e na mão, e a arma volta à bainha. */
+    private void encerrarBrigaSeAcabou() {
+        for (EnemyState e : world.enemies) if (e.hostile() && deBriga(e)) return;
+        limparBriga();
+    }
+
+    private void limparBriga() {
+        world.improvisos.clear();
+        world.improvisoNaMao = null;
+        world.improvisoGolpes = 0;
+        world.armaSacada = false;
+        world.puxouArma = false;
+    }
 
     public EnemyState enemy(String id) {
         for (EnemyState e : world.enemies) if (e.id.equals(id)) return e;
@@ -218,6 +269,7 @@ public final class Combat {
     public void leaveArea() {
         aliados.encerrar();
         world.enemies.clear();
+        limparBriga();
         world.attackTarget = null;
         world.attackRepeat = false;
         world.dodgeTicks = 0;
@@ -280,7 +332,24 @@ public final class Combat {
         world.encounterLast.put(enc.id(), world.clock.tick());
         chronicle("encontro", enc.id(), "Encontro: " + enc.id() + " (" + count + ")");
         if (events != null) events.add(new SimEvent.EnemiesAppeared(enc.id(), count));
+        if (enc.brawl()) {
+            espalharImprovisos(enc);
+            if (events != null) events.add(new SimEvent.BrawlStarted(enc.id()));
+        }
         return count;
+    }
+
+    /** D-250: os objetos de briga do encontro surgem nos pontos deles; o id vem do encontro e da ordem na lista. */
+    private void espalharImprovisos(EncounterDef enc) {
+        for (int i = 0; i < enc.grabs().size(); i++) {
+            EncounterDef.Grab g = enc.grabs().get(i);
+            String id = enc.id() + ":" + i;
+            world.improvisos.removeIf(o -> o.id().equals(id));
+            Point p = area.get().spots().get(g.at());
+            if (p == null) p = area.get().spawns().get(g.at());
+            if (p != null && content.items().containsKey(g.item()))
+                world.improvisos.add(new World.Improviso(id, g.item(), p.x(), p.y()));
+        }
     }
 
     /** Um dos pontos do encontro; sem nenhum, a uns 12 m do jogador. */
@@ -318,6 +387,10 @@ public final class Combat {
             events.add(new SimEvent.Refused("combate.rendido"));
             return;
         }
+        if (EnemyState.DOWN.equals(e.state)) { // D-250: em quem caiu não se bate
+            events.add(new SimEvent.Refused("combate.caido"));
+            return;
+        }
         world.attackTarget = enemyId;
         world.attackRepeat = hold;
         world.dirX = world.dirY = 0;
@@ -341,7 +414,7 @@ public final class Combat {
             return;
         }
         EnemyState target = enemy(world.attackTarget);
-        if (target == null || !inReach(target)) target = nearestInReach();
+        if (target == null || EnemyState.DOWN.equals(target.state) || !inReach(target)) target = nearestInReach();
         if (target == null) {
             events.add(new SimEvent.Refused("combate.ninguem_ao_alcance"));
             return;
@@ -349,6 +422,7 @@ public final class Combat {
         spend(cost);
         world.cooldowns.put(ability, world.clock.tick() + ticks(HEAVY.equals(ability) ? HEAVY_COOLDOWN : PUSH_COOLDOWN));
         face(target);
+        double intervalo = attackInterval(); // o do que está na mão agora: o golpe pode quebrá-lo ou acabar a briga
         if (HEAVY.equals(ability)) {
             strikeEnemy(target, HEAVY_MULT, true, events);
         } else {
@@ -361,7 +435,7 @@ public final class Combat {
             economy.train(FIGHTING, 0.3);
             events.add(new SimEvent.EnemyChanged(target.id, "empurrado", null));
         }
-        world.attackReadyTick = Math.max(world.attackReadyTick, world.clock.tick() + ticks(attackInterval()));
+        world.attackReadyTick = Math.max(world.attackReadyTick, world.clock.tick() + ticks(intervalo));
     }
 
     /** Onde vai parar quem está em (x, y) e é jogado {@code dist} metros para longe de (deX, deY): até onde o chão deixa. */
@@ -406,11 +480,13 @@ public final class Combat {
         world.hasDestination = false;
     }
 
-    /** O destino de um inimigo rendido (RF-224). */
+    /** O destino de um inimigo rendido (RF-224) ou caído (D-250): o caído só se revista, uma vez, ou se executa. */
     public void resolve(String enemyId, String action, List<SimEvent> events) {
         EnemyState e = enemy(enemyId);
         EnemyDef d = e == null ? null : def(e);
-        if (d == null || !EnemyState.SURRENDERED.equals(e.state)) return;
+        boolean caido = e != null && EnemyState.DOWN.equals(e.state);
+        if (d == null || !caido && !EnemyState.SURRENDERED.equals(e.state)) return;
+        if (caido && (SPARE.equals(action) || ROB.equals(action) && e.revistado)) return;
         if (distJogador(e) > RESOLVE_RANGE) {
             events.add(new SimEvent.Refused("combate.longe"));
             return;
@@ -422,6 +498,11 @@ public final class Combat {
             }
             case ROB -> {
                 loot(e, d, events);
+                if (caido) { // continua no chão
+                    e.revistado = true;
+                    chronicle("combate.saqueou", d.id(), "Revistou " + d.displayName() + ", desacordado");
+                    return;
+                }
                 leave(e, "saqueado", d.line("saqueado"), events);
                 chronicle("combate.saqueou", d.id(), "Tomou o que " + d.displayName() + " levava");
             }
@@ -437,29 +518,83 @@ public final class Combat {
     /**
      * O jogador se rende (fuga e rendição valem para os dois lados): os saqueadores
      * levam parte do dinheiro e vão embora. Animais e o que vive no escuro não aceitam.
+     * Numa briga (D-250), pedir para parar vale para todos os que brigam; só leva dinheiro quem rouba.
      */
     public void surrender(List<SimEvent> events) {
-        List<EnemyState> robbers = new ArrayList<>();
+        boolean briga = emBriga(), perto = false, robs = false;
+        List<EnemyState> param = new ArrayList<>();
         for (EnemyState e : world.enemies) {
             EnemyDef d = def(e);
-            if (d != null && e.hostile() && d.human() && d.robs() && distJogador(e) <= SURRENDER_RANGE) robbers.add(e);
+            if (d == null || !e.hostile() || !d.human()) continue;
+            boolean aoAlcance = distJogador(e) <= SURRENDER_RANGE;
+            if (!briga && !(d.robs() && aoAlcance)) continue;
+            param.add(e);
+            perto |= aoAlcance;
+            robs |= d.robs();
         }
-        if (robbers.isEmpty()) {
+        if (!perto) {
             events.add(new SimEvent.Refused("combate.rendicao_ninguem"));
             return;
         }
-        int lost = robMoney();
+        int lost = robs ? robMoney() : 0;
+        Set<String> encontros = encontrosDe(param);
         world.attackTarget = null;
-        for (EnemyState e : robbers) leave(e, "foi_embora", def(e).line("vence"), events);
-        chronicle("combate.rendeu", "", "Rendeu-se; levaram " + lost + " moedas");
+        for (EnemyState e : param) leave(e, "foi_embora", def(e).line("vence"), events);
+        encerrarBrigaSeAcabou();
+        chronicle("combate.rendeu", "", briga && lost == 0 ? "Pediu para parar" : "Rendeu-se; levaram " + lost + " moedas");
         events.add(new SimEvent.PlayerSurrendered(lost));
+        perdeu(encontros, events);
+    }
+
+    private static Set<String> encontrosDe(List<EnemyState> inimigos) {
+        Set<String> ids = new LinkedHashSet<>();
+        for (EnemyState e : inimigos) if (e.hostile() && e.encounter != null) ids.add(e.encounter);
+        return ids;
+    }
+
+    /** Os encontros de quem ainda luta agora: são os que o jogador perde, se cair (D-250). */
+    public Set<String> encontrosEmLuta() { return encontrosDe(world.enemies); }
+
+    /** O jogador caiu ou pediu para parar: valem os efeitos de {@code onLose} de cada encontro. */
+    public void perdeu(Set<String> encontros, List<SimEvent> events) {
+        for (String id : encontros) {
+            EncounterDef enc = content.encounters().get(id);
+            if (enc != null && enc.onLose() != null) story.applyAll(enc.loseEffects(), null, "olhos", events);
+        }
     }
 
     /** D-250: numa briga, saca ou guarda a arma equipada. */
-    public void sacar(List<SimEvent> events) { }
+    public void sacar(List<SimEvent> events) {
+        if (!emBriga()) return;
+        String arma = armaEquipada();
+        if (arma == null) {
+            world.armaSacada = false;
+            events.add(new SimEvent.Refused("combate.sem_arma"));
+            return;
+        }
+        world.armaSacada = !world.armaSacada;
+        world.improvisoNaMao = null; // para sacar, larga o que agarrou
+        world.improvisoGolpes = 0;
+        events.add(world.armaSacada ? new SimEvent.HandChanged("arma", arma) : new SimEvent.HandChanged("punho", null));
+    }
 
     /** D-250: agarra um objeto de briga do chão. */
-    public void agarrar(String improvisoId, List<SimEvent> events) { }
+    public void agarrar(String improvisoId, List<SimEvent> events) {
+        if (!emBriga()) return;
+        for (World.Improviso o : world.improvisos) {
+            if (!o.id().equals(improvisoId)) continue;
+            if (Math.hypot(o.x() - world.player.x, o.y() - world.player.y) > GRAB_RANGE) {
+                events.add(new SimEvent.Refused("combate.longe"));
+                return;
+            }
+            world.improvisos.remove(o);
+            world.improvisoNaMao = o.item();
+            world.improvisoGolpes = Math.max(1, (int) content.items().get(o.item()).stat("golpes"));
+            world.armaSacada = false; // a mão é uma só
+            events.add(new SimEvent.HandChanged("agarrou", o.item()));
+            return;
+        }
+    }
 
     /** Leva {@link #ROB_FRACTION} do dinheiro (ao menos 1, se houver). Devolve quanto. */
     public int robMoney() {
@@ -581,7 +716,8 @@ public final class Combat {
     private void strikeEnemy(EnemyState e, double mult, boolean heavy, List<SimEvent> events) {
         EnemyDef d = def(e);
         if (d == null) return;
-        desgaste.golpe(events); // F4-04: o golpe gasta a arma, acerte ou erre
+        boolean briga = emBriga();
+        if (!briga || deArmaNaBriga()) desgaste.golpe(events); // F4-04: o golpe gasta a arma, acerte ou erre
         double chance = 0.72 + (luta() - d.skill()) / 200;
         if (darkArea() && !carriesLight()) chance -= 0.2; // no escuro, sem luz, se erra mais
         chance = clamp(chance, 0.15, 0.95);
@@ -596,16 +732,52 @@ public final class Combat {
         economy.train(FIGHTING, 0.5);
         if (heavy) recuar(e, d);
         events.add(new SimEvent.Hit(PLAYER, e.id, dmg, heavy));
+        if (briga && world.improvisoNaMao != null) acertarComImproviso(e, events);
+        else if (briga && deArmaNaBriga() && !world.puxouArma) puxarArma(e, events);
         reagirAoDano(e, d, events);
+    }
+
+    /** D-250: o objeto de briga atordoa, corta o golpe anunciado e, no último acerto que aguenta, quebra. */
+    private void acertarComImproviso(EnemyState e, List<SimEvent> events) {
+        String item = world.improvisoNaMao;
+        ItemDef def = content.items().get(item);
+        double atordoa = def == null ? 0 : def.stat("atordoa");
+        if (atordoa > 0) e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(atordoa));
+        if (EnemyState.WINDUP.equals(e.state)) e.state = EnemyState.CHASE;
+        e.path.clear();
+        if (--world.improvisoGolpes > 0) return;
+        world.improvisoGolpes = 0;
+        world.improvisoNaMao = null;
+        events.add(new SimEvent.HandChanged("quebrou", item));
+    }
+
+    /** D-250: o primeiro acerto de arma numa briga de mão: o ato, uma fala, e daqui em diante eles largam mais cedo. */
+    private void puxarArma(EnemyState atingido, List<SimEvent> events) {
+        world.puxouArma = true;
+        int seen = story.deed(BLADE_DEED);
+        if (seen > 0) events.add(new SimEvent.DeedSeen(BLADE_DEED, seen));
+        EnemyState fala = null;
+        for (EnemyState e : world.enemies) {
+            if (!e.hostile() || def(e) == null || def(e).line("arma") == null) continue;
+            if (fala == null || fala == atingido) fala = e; // de preferência quem não acabou de levar o golpe
+        }
+        if (fala != null) events.add(new SimEvent.EnemyChanged(fala.id, "viu_arma", def(fala).line("arma")));
+    }
+
+    /** Fração da vida em que o inimigo larga a luta: a da ficha, ou mais, se nesta briga saiu arma. */
+    private double flee(EnemyState e, EnemyDef d) {
+        return world.puxouArma && deBriga(e) ? Math.max(d.flee(), Math.min(BLADE_FLEE_MAX, d.flee() * BLADE_FLEE)) : d.flee();
     }
 
     /** Depois de um golpe que tirou vida do inimigo (do jogador ou de um aliado): morre, rende-se ou foge. */
     void reagirAoDano(EnemyState e, EnemyDef d, List<SimEvent> events) {
         if (e.health <= 0) {
-            kill(e, d, "morreu", events);
+            if (d.human()) cair(e, d, events);
+            else kill(e, d, "morreu", events);
             return;
         }
-        if (d.flee() > 0 && e.health <= d.health() * d.flee() && e.hostile()) {
+        double flee = flee(e, d);
+        if (flee > 0 && e.health <= d.health() * flee && e.hostile()) {
             if (d.human() && world.fluxos.de("combate").chance(d.surrender())) {
                 e.state = EnemyState.SURRENDERED;
                 e.path.clear();
@@ -627,10 +799,26 @@ public final class Combat {
 
     /** O último do encontro acaba de parar de lutar por causa de um golpe: valem os efeitos de {@code onWin}. */
     private void venceu(EnemyState ultimo, List<SimEvent> events) {
-        EncounterDef enc = ultimo.encounter == null ? null : content.encounters().get(ultimo.encounter);
+        encerrarBrigaSeAcabou();
+        EncounterDef enc = encontro(ultimo);
         if (enc == null || enc.onWin() == null) return;
         for (EnemyState e : world.enemies) if (enc.id().equals(e.encounter) && e.hostile()) return;
         story.applyAll(enc.winEffects(), null, "olhos", events);
+    }
+
+    /** D-250: gente não morre no golpe: cai desacordada, e isso conta como parar de lutar e treina como o abate. */
+    private void cair(EnemyState e, EnemyDef d, List<SimEvent> events) {
+        boolean lutava = e.hostile();
+        e.state = EnemyState.DOWN;
+        e.health = 1;
+        e.fleeSince = world.clock.tick();
+        e.path.clear();
+        e.moving = false;
+        if (e.id.equals(world.attackTarget)) world.attackTarget = null;
+        economy.train(FIGHTING, 1.0);
+        chronicle("combate.derrubou", d.id(), d.displayName() + " caiu desacordado");
+        events.add(new SimEvent.EnemyChanged(e.id, "caiu", d.line("cai")));
+        if (lutava) venceu(e, events);
     }
 
     void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
@@ -638,10 +826,10 @@ public final class Combat {
         world.enemies.remove(e);
         if (e.id.equals(world.attackTarget)) world.attackTarget = null;
         world.vars.merge(KILLS_VAR + d.id(), 1.0, Double::sum);
-        economy.train(FIGHTING, 1.0);
+        if (!EnemyState.DOWN.equals(e.state)) economy.train(FIGHTING, 1.0); // quem caiu já treinou na queda
         chronicle("combate.abateu", d.id(), d.displayName() + " (" + how + ")");
         events.add(new SimEvent.EnemyChanged(e.id, how, null));
-        loot(e, d, events);
+        if (!e.revistado) loot(e, d, events);
         if (lutava) venceu(e, events);
     }
 
@@ -686,6 +874,9 @@ public final class Combat {
             e.moving = false;
             switch (e.state) {
                 case EnemyState.SURRENDERED -> e.facing = Math.atan2(world.player.y - e.y, world.player.x - e.x);
+                case EnemyState.DOWN -> {
+                    if (now - e.fleeSince >= ticks(DOWN_TIME)) leave(e, "levantou", null, events);
+                }
                 case EnemyState.FLEE, EnemyState.LEAVING -> {
                     if (now - e.fleeSince > ticks(FLEE_TIME) || distJogador(e) > GONE_DISTANCE) {
                         it.remove();
@@ -754,6 +945,7 @@ public final class Combat {
             }
         }
         separate();
+        encerrarBrigaSeAcabou();
         // o fôlego volta depois de um respiro; faminto, volta pela metade (D-046)
         if (now - world.exertTick > ticks(REGEN_DELAY)) {
             double regen = STAMINA_REGEN * DT * (economy.starving() ? 0.5 : 1);
@@ -791,6 +983,7 @@ public final class Combat {
         for (int i = 0; i < all.size(); i++) {
             for (int j = i + 1; j < all.size(); j++) {
                 EnemyState a = all.get(i), b = all.get(j);
+                if (EnemyState.DOWN.equals(a.state) || EnemyState.DOWN.equals(b.state)) continue; // passa-se por cima
                 double dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
                 if (d >= ENEMY_SPACING) continue;
                 if (d < 1e-6) { // exatamente no mesmo ponto: um lado fixo, para continuar determinístico

@@ -236,11 +236,12 @@ public final class Aliados {
             npc.activity = LUTANDO;
             npc.target = null;
             double dist = Math.hypot(inimigo.x - npc.x, inimigo.y - npc.y);
+            if (EnemyState.DOWN.equals(inimigo.state)) continue; // outro aliado acabou de derrubá-lo neste tick
             Long saida = golpeEm.get(id);
             if (saida != null && agora >= saida) {
                 golpeEm.remove(id);
                 golpear(id, f, inimigo, dist, events);
-                if (combat.enemy(inimigo.id) == null) continue;
+                if (combat.enemy(inimigo.id) == null || EnemyState.DOWN.equals(inimigo.state)) continue;
             }
             if (dist <= f.reachOr() * 0.9) {
                 npc.path.clear();

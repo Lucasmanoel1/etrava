@@ -5,6 +5,7 @@ import etrava.sim.api.SimEvent;
 import etrava.sim.api.Simulation;
 import etrava.sim.api.WorldView;
 import etrava.sim.content.ContentDb;
+import etrava.sim.content.EncounterDef;
 import etrava.sim.content.EnemyDef;
 import etrava.sim.rules.Effect;
 import etrava.sim.time.GameClock;
@@ -26,7 +27,8 @@ import java.util.stream.Stream;
 /**
  * Linha de base do combate (R4-01, ARQUITETURA 5.3, PLANO 2.5 A6): N lutas por configuração,
  * jogador da {@link PoliticaDeLuta} contra um bando, e a tabela de vitória, fuga, derrota e empate.
- * Uso: {@code gradlew :tools:lutas [-Pconfig=padrao] [-Plutas=200]}.
+ * Uso: {@code gradlew :tools:lutas [-Pconfig=padrao] [-Plutas=200]}. Com {@code -Pconfig=briga}, mede os encontros
+ * {@code brawl} do conteúdo, cada um na sua área, de punho e agarrando o que houver no chão (D-250).
  */
 public final class Lutas {
     /** Área de campo aberto em que toda luta acontece. */
@@ -67,17 +69,45 @@ public final class Lutas {
         sim.applyNow(List.of(new Effect.Encounter(cfg.encontro())));
         if (v.enemies().isEmpty()) throw new IllegalStateException("o encontro " + cfg.encontro() + " não apareceu");
 
-        PoliticaDeLuta politica = new PoliticaDeLuta(db, cfg.foge());
+        return correr(db, sim, new PoliticaDeLuta(db, cfg.foge()), AREA);
+    }
+
+    /** Uma briga do conteúdo: o jogador começa a uns 4 m de quem a abre, na área dela, com o equipamento da origem. */
+    static Resultado brigar(ContentDb db, EncounterDef enc, int luta, boolean agarra, long semente) {
+        Simulation sim = Simulation.newGame(db, semente, enc.area());
+        sim.combat().leaveArea(); // se a área já recebeu alguém, a medida é só desta briga
+        sim.stateWorld().skills.put("luta", (double) luta);
+        sim.applyNow(List.of(new Effect.Encounter(enc.id())));
+        WorldView v = sim.view();
+        if (v.enemies().isEmpty()) throw new IllegalStateException("a briga " + enc.id() + " não apareceu");
+        EnemyState e = v.enemies().get(0);
+        lugar:
+        for (double dist = 4; dist >= 1; dist -= 0.5) {
+            for (int i = 0; i < 16; i++) {
+                double x = e.x + Math.cos(i * Math.PI / 8) * dist, y = e.y + Math.sin(i * Math.PI / 8) * dist;
+                if (sim.nav().isBlockedAt(x, y) || !sim.nav().lineClear(e.x, e.y, x, y)) continue;
+                sim.stateWorld().player.x = x; // preparação, como nos testes de combate
+                sim.stateWorld().player.y = y;
+                break lugar;
+            }
+        }
+        return correr(db, sim, PoliticaDeLuta.deBriga(db, agarra), enc.area());
+    }
+
+    /** Joga a política até um desfecho. Pedir para parar conta como derrota. */
+    private static Resultado correr(ContentDb db, Simulation sim, PoliticaDeLuta politica, String area) {
+        WorldView v = sim.view();
         long inicio = v.clock().tick();
         for (long t = 0; t < TETO_TICKS; t++) {
-            for (Command c : politica.decidir(v, sim.combat().maxHealth())) sim.submit(c);
+            for (Command c : politica.decidir(v, sim.combat().maxHealth(), sim.combat().naMao())) sim.submit(c);
             List<SimEvent> eventos = sim.step();
             long agora = v.clock().tick() - inicio;
             for (SimEvent e : eventos) {
                 if (e instanceof SimEvent.PlayerDefeated || e instanceof SimEvent.PlayerDied)
                     return new Resultado(Desfecho.DERROTA, 0, agora);
+                if (e instanceof SimEvent.PlayerSurrendered) return new Resultado(Desfecho.DERROTA, v.health(), agora);
             }
-            if (!AREA.equals(v.areaId())) return new Resultado(Desfecho.FUGA, v.health(), agora);
+            if (!area.equals(v.areaId())) return new Resultado(Desfecho.FUGA, v.health(), agora);
             boolean algumHostil = false, algumPerto = false;
             for (EnemyState e : v.enemies()) {
                 if (!e.hostile()) continue;
@@ -152,7 +182,7 @@ public final class Lutas {
             case "padrao" -> true;
             case "ate_o_fim" -> false;
             default -> throw new IllegalArgumentException(
-                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim)");
+                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim, briga)");
         };
         List<Configuracao> out = new ArrayList<>();
         for (int luta : new int[] {5, 30, 60}) {
@@ -176,6 +206,10 @@ public final class Lutas {
                 case "--saida" -> saida = Path.of(args[++i]);
                 default -> { /* ignora */ }
             }
+        }
+        if ("briga".equals(config)) {
+            medirBrigas(conteudo, saida, lutas);
+            return;
         }
         List<Configuracao> configs;
         try {
@@ -232,6 +266,62 @@ public final class Lutas {
         Files.write(saida, md.getBytes(StandardCharsets.UTF_8));
         System.out.print(md);
         System.out.printf(Locale.ROOT, "%nRelatório: %s (%.1f s)%n", saida, (System.nanoTime() - inicio) / 1e9);
+    }
+
+    /** {@code -Pconfig=briga}: cada encontro {@code brawl}, com Luta 5, 30 e 60, de punho e agarrando (D-250). */
+    private static void medirBrigas(Path conteudo, Path saida, int lutas) throws Exception {
+        ContentDb db = ContentDb.load(conteudo);
+        if (!db.problems().isEmpty()) {
+            System.err.println("Conteúdo com problemas; rode gradlew validateContent. " + db.problems());
+            System.exit(1);
+        }
+        StringBuilder md = new StringBuilder(String.format(Locale.ROOT,
+                "# Lutas — configuração briga, %d lutas por linha (sementes 1..%d)%n%n", lutas, lutas));
+        List<EncounterDef> brigas = db.encounters().values().stream().filter(EncounterDef::brawl).toList();
+        if (brigas.isEmpty()) {
+            md.append("nenhum encontro de briga\n");
+        } else {
+            md.append(String.format(Locale.ROOT, "Cada briga na sua área, jogador a uns 4 m, sem sacar arma. Política: esquiva, "
+                    + "pede para parar abaixo de %.0f %% da vida (conta como derrota), senão bate no mais perto. "
+                    + "\"agarrando\": de mão vazia, vai ao improviso mais perto.%n%n", PoliticaDeLuta.FUGA_ABAIXO * 100));
+            md.append("| Luta | encontro | mão | vitória | fuga | derrota | empate | vida média no fim | duração média |\n");
+            md.append("|---:|---|---|---:|---:|---:|---:|---:|---:|\n");
+            ExecutorService pool = Executors.newFixedThreadPool(Math.max(1, Runtime.getRuntime().availableProcessors()));
+            try {
+                for (EncounterDef enc : brigas) {
+                    for (int luta : new int[] {5, 30, 60}) {
+                        for (boolean agarra : new boolean[] {false, true}) {
+                            List<Future<Resultado>> futuros = new ArrayList<>();
+                            for (int s = 1; s <= lutas; s++) {
+                                long semente = s;
+                                futuros.add(pool.submit(() -> brigar(db, enc, luta, agarra, semente)));
+                            }
+                            int[] n = new int[Desfecho.values().length];
+                            double vida = 0, ticks = 0;
+                            for (Future<Resultado> f : futuros) {
+                                Resultado r = f.get();
+                                n[r.desfecho().ordinal()]++;
+                                vida += r.vidaNoFim();
+                                ticks += r.ticks();
+                            }
+                            md.append(String.format(Locale.ROOT,
+                                    "| %d | %s | %s | %.1f %% | %.1f %% | %.1f %% | %.1f %% | %.1f | %.1f s |%n",
+                                    luta, enc.id(), agarra ? "agarrando" : "punho",
+                                    100.0 * n[Desfecho.VITORIA.ordinal()] / lutas, 100.0 * n[Desfecho.FUGA.ordinal()] / lutas,
+                                    100.0 * n[Desfecho.DERROTA.ordinal()] / lutas, 100.0 * n[Desfecho.EMPATE.ordinal()] / lutas,
+                                    vida / lutas, ticks / lutas / GameClock.TICKS_PER_SECOND));
+                        }
+                    }
+                }
+            } finally {
+                pool.shutdown();
+            }
+        }
+        Path pai = saida.toAbsolutePath().getParent();
+        if (pai != null) Files.createDirectories(pai);
+        Files.writeString(saida, md.toString(), StandardCharsets.UTF_8);
+        System.out.print(md);
+        System.out.println("\nRelatório: " + saida);
     }
 
     static String relatorio(String config, int lutas, List<Configuracao> configs, List<int[]> contagens,

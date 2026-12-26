@@ -68,6 +68,8 @@ public final class Simulation {
     /** Derrota não letal: acorda entre tantas horas depois, com esta fração da vida. */
     public static final int DEFEAT_MIN_HOURS = 4, DEFEAT_MAX_HOURS = 8;
     public static final double DEFEAT_HEALTH = 0.3;
+    /** D-250: quem perde uma briga acorda ali mesmo, tantas horas depois. */
+    public static final int BRAWL_HOURS = 1;
     /** Fato que quem acha o jogador desacordado passa a saber (facts.yaml). */
     public static final String FOUND_FACT = "jogador_achado_desacordado";
     /** Distância de um ponto de saída que leva a outra área. */
@@ -433,7 +435,8 @@ public final class Simulation {
      * Vida zero (RF-340/341). Numa área ou contra um inimigo letal, é a morte: o mundo
      * para e a apresentação mostra o que aconteceu com ele. Senão, derrota não letal:
      * saqueadores levam dinheiro e coisas, o personagem acorda horas depois num lugar
-     * plausível, ferido, e o mundo andou sem ele.
+     * plausível, ferido, e o mundo andou sem ele. Perder uma briga (D-250) custa menos: na mesma
+     * área, uma hora depois, sem itens perdidos.
      */
     private void defeat(EnemyState winner, List<SimEvent> events) {
         EnemyDef by = winner == null ? null : content.enemies().get(winner.type);
@@ -447,8 +450,12 @@ public final class Simulation {
             events.add(new SimEvent.PlayerDied(byId, story.composeEpilogue()));
             return;
         }
+        boolean briga = combat.emBriga();
+        java.util.Set<String> encontros = combat.encontrosEmLuta();
         if (aliadoDePe()) { // o grupo arrasta o jogador: sem roubo, no mesmo lugar, 1 a 2 h
-            arrastado(by, byId, events);
+            int hours = briga ? BRAWL_HOURS : 1 + world.fluxos.de("derrota").nextInt(2);
+            levantarNoLugar(byId, hours, 0, content.text("cronica.arrastado", "Derrotado; o grupo o arrastou para longe"),
+                    encontros, events);
             return;
         }
         boolean robbers = false;
@@ -457,9 +464,15 @@ public final class Simulation {
             robbers |= d != null && d.robs() && e.hostile();
         }
         int lost = robbers ? combat.robMoney() : 0;
+        if (briga) {
+            levantarNoLugar(byId, BRAWL_HOURS, lost, content.text("cronica.perdeu_briga", "Perdeu a briga")
+                    + (lost > 0 ? ", e " + lost + " moedas" : ""), encontros, events);
+            return;
+        }
         List<String> items = robbers ? combat.robItems() : List.of();
         long from = world.clock.tick();
         combat.leaveArea();
+        combat.perdeu(encontros, events);
         // acorda num lugar plausível (areas.yaml: wakeAt), horas depois
         String wakeArea = troca.area().id(), wakeSpot = null;
         if (entry != null && entry.wakeAt() != null && entry.wakeAt().indexOf('/') > 0) {
@@ -508,18 +521,18 @@ public final class Simulation {
         return false;
     }
 
-    /** Derrota com companheiro de pé: ele arrasta o jogador para longe; passa 1 a 2 h, sem roubo, no mesmo lugar. */
-    private void arrastado(EnemyDef by, String byId, List<SimEvent> events) {
+    /** Derrota sem sair do lugar: arrastado pelo grupo, ou no fim de uma briga. {@code lost} já foi descontado. */
+    private void levantarNoLugar(String byId, int hours, int lost, String cronica, java.util.Set<String> encontros,
+            List<SimEvent> events) {
         long from = world.clock.tick();
         combat.leaveArea();
-        int hours = 1 + world.fluxos.de("derrota").nextInt(2);
+        combat.perdeu(encontros, events);
         avanco.skipTime(hours * world.clock.ticksPerHour(), false);
         combat.leaveArea(); // ninguém ataca quem acabou de se levantar
         world.health = Math.max(1, Math.round(combat.maxHealth() * DEFEAT_HEALTH));
         world.stamina = combat.maxStamina();
-        chronicle("jogador.derrotado", byId, content.text("cronica.arrastado", "Derrotado; o grupo o arrastou para longe")
-                + " (" + hours + " h)");
-        events.add(new SimEvent.PlayerDefeated(from, world.clock.tick(), 0, List.of(), world.areaId, null, byId));
+        chronicle("jogador.derrotado", byId, cronica + " (" + hours + " h)");
+        events.add(new SimEvent.PlayerDefeated(from, world.clock.tick(), lost, List.of(), world.areaId, null, byId));
     }
 
     // ---------------------------------------------------------------- trabalho e comércio
