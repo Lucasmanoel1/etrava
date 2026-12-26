@@ -632,6 +632,7 @@ public final class Hud implements Disposable {
         if (estado == 2) b.setColor(0.27f, 0.45f, 0.22f, 1f);
         else b.setColor(0.72f, 0.16f, 0.13f, 1f);
         b.draw(tema.pixel(), x, y, fw, h - 1);
+        ocupados.add(new float[] {x - 1, y - 1, w + 2, h + 1});   // o balão sobe em vez de cobrir a barra
         b.setColor(1, 1, 1, 1);
     }
 
