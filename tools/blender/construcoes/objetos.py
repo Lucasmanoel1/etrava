@@ -9,7 +9,7 @@ import math
 import random
 
 import bmesh
-from mathutils import Vector, noise
+from mathutils import Matrix, Vector, noise
 
 from construcoes.casa import _bm_caixa as cx, _diagonal as diag, _objeto_de as ob
 from natureza import decoracao
@@ -505,6 +505,48 @@ def laje(el, fase):
        M["terra"], suave=True)
 
 
+# ---------------------------------------------------------------- briga (BRIGA-04): o que se agarra do chão
+
+def garrafa(el, fase):
+    """Garrafa escura deitada, com rolha e um rótulo claro no bojo (o rótulo é o que se lê no chão escuro).
+    Um pouco maior que a real (45 cm), para ler a zoom 1."""
+    vidro = materiais.material("obj_garrafa", "folha_conifera", k=0.0, oa=0.4, luz_min=0.25, linhas=False)
+    rotulo = materiais.material("obj_garrafa_rotulo", "linho", k=0.0, oa=0.2, luz_min=0.3, linhas=False)
+    rolha = materiais.material("obj_garrafa_rolha", "madeira_clara", k=0.0, oa=0.2, luz_min=0.4, linhas=False)
+    R = Matrix.Translation((0.0, 0.0, 0.078)) @ Matrix.Rotation(math.radians(20), 4, "Z") @ Matrix.Rotation(math.radians(90), 4, "Y")
+
+    def torno(perfil):
+        def f(bm):
+            for (z0, r0), (z1, r1) in zip(perfil, perfil[1:]):
+                _cil(bm, 0, 0, z0, z1, r0, r1, seg=12)
+            bmesh.ops.transform(bm, matrix=R, verts=bm.verts[:])
+        return f
+    ob("garrafa", torno([(-0.24, 0.070), (-0.22, 0.078), (0.05, 0.078), (0.12, 0.034), (0.21, 0.030), (0.235, 0.036)]), vidro, suave=True)
+    ob("garrafa_rotulo", torno([(-0.16, 0.081), (-0.03, 0.081)]), rotulo, suave=True)
+    ob("garrafa_rolha", torno([(0.235, 0.024), (0.275, 0.026)]), rolha)
+
+
+def banquinho(el, fase):
+    """Banquinho de três pés tombado de lado: apoiado na borda do assento e em dois pés."""
+    M = _m()
+    R = Matrix.Rotation(math.radians(22), 4, "Z") @ Matrix.Rotation(math.radians(77), 4, "Y")
+    pes = [(math.radians(a), 0.12, 0.21) for a in (60, 180, 300)]
+
+    def deitar(bm):
+        bmesh.ops.transform(bm, matrix=Matrix.Translation((-0.21, -0.085, 0.12)) @ R, verts=bm.verts[:])
+
+    def assento(bm):
+        _cil(bm, 0, 0, 0.40, 0.465, 0.20, 0.20, seg=14)
+        deitar(bm)
+
+    def pernas(bm):
+        for a, r0, r1 in pes:
+            diag(bm, Vector((r1 * math.cos(a), r1 * math.sin(a), 0.0)), Vector((r0 * math.cos(a), r0 * math.sin(a), 0.42)), 0.055)
+        deitar(bm)
+    ob("banquinho_assento", assento, M["clara"], suave=False)
+    ob("banquinho_pernas", pernas, M["madeira"])
+
+
 FORMAS = {f.__name__: f for f in (cerca, marco, estaca, placa, lapide, barril, caixote, sacos, feno, carroca, poco,
                                   lampiao, banca, tenda, espantalho, banco, bigorna, forja, buraco, terra_remexida,
-                                  entulho, laje)}
+                                  entulho, laje, garrafa, banquinho)}

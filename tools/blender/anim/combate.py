@@ -7,7 +7,7 @@ jogador sai na hora, então o cliente começa do quadro 1, já armando.
 """
 import math
 
-from anim.ciclos import INCLINA, _coluna, _ik_perna, _pe, _suave, _zera, _zera_peito, balanco
+from anim.ciclos import INCLINA, _coluna, _ik_perna, _pe, _planta, _suave, _zera, _zera_peito, balanco
 
 
 def _fase(t):
@@ -83,6 +83,37 @@ def golpe_pesado(c, t, p):
         balanco(c.j["antebraco_" + lado], math.radians(35 + 30 * a - 25 * b))
 
 
+def golpe_soco(c, t, p):
+    """Soco reto de direita (BRIGA-04), de punho limpo. No preparo o ombro direito recua e o punho
+    encosta nas costelas; no impacto (quadro 3) o quadril e o ombro giram juntos, o braço estica reto
+    para a frente na altura do queixo e o calcanhar de trás levanta; fica esticado mais um quadro e
+    volta. A mão esquerda protege o rosto o tempo todo. Ao contrário do corte, o braço nunca sobe
+    acima da cabeça: de longe, corte é um arco e soco é uma linha."""
+    _zera(c)
+    _zera_peito(c)
+    a = _suave(min(1.0, t / 0.34)) if t < 0.5 else 0.0
+    b = 0.0 if t < 0.5 else 1.0 - _suave(max(0.0, (t - 0.68) / 0.32))
+    _guarda(c, avanco=0.13 * b - 0.05 * a, baixa=0.03 * b + 0.02 * a)
+    gq, gp = -8.0 * a + 16.0 * b, -20.0 * a + 26.0 * b
+    _coluna(c, 5.0 + 9.0 * b - 3.0 * a, gq, gp)
+    # os pés ficam no chão apontados para a frente enquanto o quadril gira por cima deles
+    for lado, x, sobe in (("e", 0.16, 0.0), ("d", -0.18, 0.045 * b)):
+        _planta(c, lado, x * c.k, c.tornozelo + sobe * c.k, inclinacao=math.radians(28.0) * (sobe > 0) * b)
+    giro = math.radians(gq + gp)
+    c.j["pescoco"].rotation_euler.z = -0.85 * giro                 # os olhos não saem do outro
+    balanco(c.j["pescoco"], math.radians(5 + 3 * b))
+    d = c.j["braco_d"]                                             # o giro do tronco é desfeito no braço
+    d.rotation_euler = (math.radians(4 * b), 0.0, -giro * b)
+    balanco(d, math.radians(15 - 55 * a + 80 * b))
+    balanco(c.j["antebraco_d"], math.radians(95 + 25 * a - 88 * b))
+    e = c.j["braco_e"]
+    e.rotation_euler = (math.radians(-16), 0.0, -0.8 * giro)
+    balanco(e, math.radians(66 - 8 * b))
+    balanco(c.j["antebraco_e"], math.radians(100 + 8 * b))
+    if getattr(c, "luz_na_mao", False):                            # camada da lamparina: pende a prumo do punho
+        c.j["mao_e"].rotation_euler = (math.radians(16), math.radians(150), 0.0)
+
+
 def dano(c, t, p):
     """Recuo ao levar o golpe: o tronco joga para trás, a cabeça vai junto, os braços sobem um
     pouco e o quadril recua; volta no terceiro quadro."""
@@ -143,7 +174,9 @@ def levantar(c, t, p):
 
 
 CICLOS = {"golpe_corte": golpe_corte, "golpe_estocada": golpe_estocada, "golpe_pesado": golpe_pesado,
+          "golpe_soco": golpe_soco,
           "dano": dano, "cair": cair, "caido": caido, "levantar": levantar}
 # quadros e qps (SPEC-visual §6.2); os golpes andam pela fase do golpe no cliente, não pelo relógio
 QUADROS = {"golpe_corte": (6, 12), "golpe_estocada": (6, 12), "golpe_pesado": (6, 10), "dano": (3, 10),
+           "golpe_soco": (6, 12),
            "cair": (6, 10), "caido": (1, 1), "levantar": (5, 8)}

@@ -1,0 +1,36 @@
+# Brigão (BRIGA-04): estivador de Fornal, vaidoso, que briga de punho no bar e no coreto. Não tem retrato.
+# Silhueta: grande e largo, braço grosso nu do cotovelo para baixo, boné de pala. A camisa clara cortada
+# pelas duas tiras escuras do suspensório é o que o separa do bêbado de longe.
+# Papel `camada` (como o caolho): o `saqueador` do validador exige golpe_corte, e ele não tem arma nenhuma.
+tipo: personagem
+id: brigao
+manifesto: {id: personagem.brigao, papel: camada}
+ficha:
+  idade: 36
+  oficio: estivador
+  traco: suspensório escuro sobre camisa clara de manga arregaçada + boné + lenço vermelho + bigode
+  postura: peito aberto, pés plantados
+  trabalho: nenhum
+pixelorama: true
+quadro: [104, 130]
+ancora: [52, 97]
+direcoes: 8
+animacoes:
+  - {nome: parado, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 8, passada: 1.1}
+  - {nome: correr, quadros: 8, fps: 12, passada: 1.8}
+  - {nome: golpe_soco, quadros: 6, fps: 12}
+  - {nome: dano, quadros: 3, fps: 10}
+  - {nome: cair, quadros: 6, fps: 10}
+  - {nome: caido, quadros: 1, fps: 1}
+corpo: {altura: 1.88, corpo: enorme, cabeca: 1.15, bracos: 1.4, antebracos: 1.45, barriga: 0.6}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: la_crua, manga: arregacada}
+  - {peca: suspensorio, rampa: quase_preto}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.22}
+  - {peca: cabelo, rampa: cabelo_preto, estilo: curto}
+  - {peca: bone, rampa: tecido_cinza, pala: 1.6}
+  - {peca: barba, rampa: cabelo_preto, estilo: bigode}
+  - {peca: lenco_pescoco, rampa: tecido_vermelho}

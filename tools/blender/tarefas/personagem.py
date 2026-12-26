@@ -22,6 +22,24 @@ VIDA = {"sentar": (3, 6), "sentado": (4, 3), "trabalhar_bancada": (8, 7), "traba
 # o que a pessoa leva na mão em qualquer animação (o resto, só trabalhando)
 SEMPRE_NA_MAO = {"bengala", "cajado_trouxa", "lanca", "machadinha", "vara_ferro", "caderno"}
 
+# BRIGA-04: soco é de mão vazia; a arma (da ficha ou da camada da mão direita) some nesses quadros.
+# A lamparina, na mão esquerda, fica: a luz segue a mão.
+DE_MAO_VAZIA = {"golpe_soco"}
+
+
+def _mole(ciclo, graus):
+    """`jeito: {mole: graus}` (BRIGA-04): de pé, o tronco balança de um lado para o outro, a cabeça
+    pende atrasada e os braços caem moles. Só do quadril para cima: os pés não deslizam (VT-15)."""
+    def com_mole(c, t, p):
+        ciclo(c, t, p)
+        s = math.sin(2 * math.pi * t)
+        c.j["tronco"].rotation_euler.x += math.radians(graus) * s
+        c.j["tronco"].rotation_euler.y += math.radians(graus * 0.5) * math.cos(2 * math.pi * t)
+        c.j["cabeca"].rotation_euler.x += math.radians(graus) * math.sin(2 * math.pi * t - 0.9)
+        for lado in ("e", "d"):
+            c.j["antebraco_" + lado].rotation_euler.y *= 0.4
+    return com_mole
+
 
 def animacoes(t):
     """A lista explícita da ficha, ou a do papel (V2): parado, andar (com o jeito do personagem),
@@ -81,12 +99,17 @@ def executar(t):
         quadros = []
         for a in lista:
             ciclo = TODOS[a["nome"]]
+            if t.get("jeito", {}).get("mole") and a["nome"] in ("parado", "andar"):
+                ciclo = _mole(ciclo, t["jeito"]["mole"])
             # a ferramenta do ofício só aparece trabalhando; o que ajuda a andar ou é o papel da
             # pessoa (bengala, cajado, lança da guarda, arma do saqueador) fica sempre (D-113)
             for qual, obs in getattr(c, "ferramentas", []):
                 ver = a["nome"] != "dormir" and qual in SEMPRE_NA_MAO or a["nome"].startswith("trabalhar")
+                ver = ver and a["nome"] not in DE_MAO_VAZIA
                 for ob in obs:
                     ob.hide_render = not ver
+            for ob in getattr(c, "arma_da_camada", []):
+                ob.hide_render = a["nome"] in DE_MAO_VAZIA
             for d in range(direcoes):
                 for f in range(a["quadros"]):
                     ciclo(c, f / a["quadros"], a)
@@ -118,6 +141,9 @@ def executar(t):
                                          k=r.get("k", 0.12), oa=0.7, luz_min=r.get("luz_min", 0.0))
                 fn(c, r, mat)
             novos = [ob for ob in bpy.data.objects if ob not in antes]
+            na_esquerda = bool(cam.get("ferramenta")) and cam.get("mao", "d") == "e"
+            c.arma_da_camada = novos if cam.get("ferramenta") and not na_esquerda else []
+            c.luz_na_mao = na_esquerda
             folhas.append({"nome": "%s_%s" % (t["id"], cam["nome"]), "animacoes": anims,
                            "quadros": fotografar(cam["nome"] + "__")})
             for ob in novos:

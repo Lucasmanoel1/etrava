@@ -1,0 +1,14 @@
+# Ícones do que se agarra numa briga (BRIGA-04). Um modelo por item (itens/modelos.py, função = id do item);
+# 32×32 px de arte, asset icone.<id>. No chão, os mesmos objetos são objeto.<id> (objetos/objetos_briga.yaml).
+tipo: itens
+id: itens_briga
+lado: 32
+ancora: [16, 31]
+recortar: false
+manifesto:
+  - {id: icone.garrafa, folhas: [garrafa]}
+  - {id: icone.banquinho, folhas: [banquinho]}
+elementos:
+  - {nome: garrafa, elev: 15, pose: [0, 18, 0]}
+  - {nome: banquinho, elev: 32, pose: [0, 0, 0]}
+pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

@@ -1,0 +1,12 @@
+# O que se agarra do chão numa briga (BRIGA-04). Sem pegada: são objetos soltos, não móveis.
+tipo: objetos
+id: objetos_briga
+quadro: [64, 64]
+ancora: [32, 40]
+manifesto:
+  - {id: objeto.garrafa, folhas: [garrafa]}
+  - {id: objeto.banquinho, folhas: [banquinho]}
+elementos:
+  - {nome: garrafa, forma: garrafa}
+  - {nome: banquinho, forma: banquinho}
+pixelizador: {ambiente: 0.38, difusa: 0.58}

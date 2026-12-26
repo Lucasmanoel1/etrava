@@ -118,7 +118,9 @@ def colete(c, r, mat):
     ob = _sobre_tronco(c, "colete", mat, 0.012, z0=-0.05, z1=0.92)
     T = c.tronco
     # aberto na frente: a camisa aparece numa faixa de ~3 px
-    _apagar(ob, lambda co: co.x > 0.05 * c.k and abs(co.y) < 0.045 * c.k and co.z > T * 0.15)
+    # (`abertura`: largura da faixa, 1.0 = a de sempre; aberto de vez, desabotoa até a barra)
+    ab = r.get("abertura", 1.0)
+    _apagar(ob, lambda co: co.x > 0.05 * c.k and abs(co.y) < 0.045 * ab * c.k and co.z > T * (0.15 if ab <= 1.0 else -1.0))
     _espessura(ob, 0.03)      # aberto vira casca; sem espessura a pele em voxels o apaga
     _grupo(c, "colete", TRONCO).append(ob)
 
@@ -617,6 +619,27 @@ def chaveiro_cinto(c, r, mat):
                c.j["quadril"], sub=0)
 
 
+def suspensorio(c, r, mat):
+    """BRIGA-04: suspensório do estivador: duas tiras de ~2 px do cós ao ombro, na frente e nas costas."""
+    k, T = c.k, c.tronco
+    for sy in (1, -1):
+        for frente in (1, -1):
+            bm = bmesh.new()
+            ant = None
+            for z, ly, lx, dx in c.secoes_tronco:
+                yc = sy * (0.085 if z < T * 0.95 else 0.075) * k * c.largo
+                x = dx + frente * (lx * math.sqrt(max(0.05, 1.0 - (yc / ly) ** 2)) + 0.010 * k)
+                par = [bm.verts.new((x, yc + s * 0.029 * k, z)) for s in (-1, 1)]
+                if ant:
+                    bm.faces.new((ant[0], ant[1], par[1], par[0]))
+                ant = par
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            ob = geo.objeto("suspensorio_%d_%d" % (sy, frente), bm, mat)
+            _espessura(ob, 0.032 * k)
+            _pai(ob, c.j["tronco"])
+            _grupo(c, "suspensorio", TRONCO).append(ob)
+
+
 PECAS = {
     "saia": (saia, "tecido_marrom"), "corpete": (corpete, "tecido_marrom"), "colete": (colete, "tecido_marrom"),
     "gibao": (gibao, "couro"), "casaco": (casaco, "tecido_cinza"), "capa": (capa, "tecido_marrom"),
@@ -633,5 +656,6 @@ PECAS = {
     "cesto_carregado": (cesto_carregado, "palha"),
     "pasta_carregada": (pasta_carregada, "couro"), "cassetete_cinto": (cassetete_cinto, "madeira_escura"),
     "chaveiro_cinto": (chaveiro_cinto, "latao"),
+    "suspensorio": (suspensorio, "couro"),
     "saco_costas": (saco_costas, "linho"), "trouxa_costas": (trouxa_costas, "la_crua"),
 }

@@ -5,8 +5,10 @@ tipo: personagem
 id: aprendiz_gibao
 manifesto: {id: personagem.aprendiz_gibao, papel: jogador}
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+# BRIGA-04: quadro maior só para caber o braço esticado do golpe_soco; a proporção mantém o chão na mesma
+# distância da âncora que nas camadas (aprendiz_c_*) e nas folhas antigas
+quadro: [88, 110]
+ancora: [44, 87]
 direcoes: 8
 animacoes:
   - {nome: parado, quadros: 8, fps: 5}
@@ -27,6 +29,7 @@ animacoes:
   - {nome: cair, quadros: 6, fps: 10}
   - {nome: caido, quadros: 1, fps: 1}
   - {nome: levantar, quadros: 5, fps: 8}
+  - {nome: golpe_soco, quadros: 6, fps: 12}   # BRIGA-04: no fim, para não mexer nas colunas antigas
 corpo: {altura: 1.68, corpo: magro, cabeca: 1.25}
 cores: {pele: pele_clara}
 roupa:

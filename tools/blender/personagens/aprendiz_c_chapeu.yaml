@@ -28,6 +28,7 @@ animacoes:
   - {nome: cair, quadros: 6, fps: 10}
   - {nome: caido, quadros: 1, fps: 1}
   - {nome: levantar, quadros: 5, fps: 8}
+  - {nome: golpe_soco, quadros: 6, fps: 12}   # BRIGA-04: no fim, para não mexer nas colunas antigas
 corpo: {altura: 1.68, corpo: magro, cabeca: 1.25}
 cores: {pele: pele_clara}
 roupa:

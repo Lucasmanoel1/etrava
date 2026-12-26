@@ -27,7 +27,7 @@ class Corpo:
     def __init__(self, p):
         self.altura = p.get("altura", 1.70)
         k = self.altura / 1.70
-        largo = {"magro": 0.93, "medio": 1.0, "largo": 1.18}[p.get("corpo", "medio")]
+        largo = {"magro": 0.93, "medio": 1.0, "largo": 1.18, "enorme": 1.36}[p.get("corpo", "medio")]
         self.largo = largo
         self.k = k
         self.tornozelo = 0.08 * k
@@ -47,6 +47,7 @@ class Corpo:
         self.largo_quadril = largo * (1.10 if f else 1.0)
         self.barriga = p.get("barriga", 0.0)
         self.bracos = p.get("bracos", 1.0)
+        self.antebracos = p.get("antebracos", 1.0)      # BRIGA-04: antebraço nu e punho grossos (estivador)
         self.curvado = p.get("postura", "ereta") == "curvada"
         self.curvatura = 1.0 if self.curvado else 0.0      # a ficha (jeito.curvatura) pode mudar
         self.rosto = p.get("rosto", 16.0)        # graus de queixo para cima (ver anim.ciclos)
@@ -289,11 +290,12 @@ def montar(p):
             _tubo("pulso_" + lado, c.antebraco * 0.42, 0.045 * c.k, 0.04 * c.k, pele, j["antebraco_" + lado],
                   z0=-c.antebraco * 0.58)
         elif manga == "arregacada":
-            _tubo("antebraco_" + lado, c.antebraco, 0.048 * c.k, 0.04 * c.k, pele, j["antebraco_" + lado])
-            _tubo("punho_" + lado, 0.06 * c.k, 0.06 * c.k, 0.056 * c.k, camisa, j["antebraco_" + lado], z0=0.02, sub=1)
+            Ba = c.antebracos
+            _tubo("antebraco_" + lado, c.antebraco, 0.048 * c.k * Ba, 0.04 * c.k * Ba, pele, j["antebraco_" + lado])
+            _tubo("punho_" + lado, 0.06 * c.k, 0.06 * c.k * Ba, 0.056 * c.k * Ba, camisa, j["antebraco_" + lado], z0=0.02, sub=1)
         else:
             _tubo("antebraco_" + lado, c.antebraco, 0.054 * c.k, 0.045 * c.k, camisa, j["antebraco_" + lado])
-        _bola("mao_" + lado, 0.043 * c.k, pele, j["mao_" + lado], centro=(0.0, 0, -0.035 * c.k),
+        _bola("mao_" + lado, 0.043 * c.k * c.antebracos, pele, j["mao_" + lado], centro=(0.0, 0, -0.035 * c.k),
               escala=(0.9, 0.7, 1.15), sub=1, segs=8)
         ponto("mao_" + lado, j["mao_" + lado], (0, 0, -0.04 * c.k))
 

@@ -1738,6 +1738,26 @@ def broche(el):
     ob("broche_pedra", lambda bm: bola(bm, (0.0, -0.005, 0.014), 0.026, s=(1, 1, 0.6)), pedra, suave=True)
 
 
+def garrafa(el):
+    """BRIGA-04: garrafa escura de vidro grosso, rolhada, com rótulo (a mesma que fica no chão)."""
+    vidro = mat("garrafa_vidro", "folha_conifera", k=0.0, luz_min=0.2)
+    ob("garrafa_vidro", lambda bm: torno(bm, [(0.036, 0.0), (0.042, 0.006), (0.043, 0.13), (0.036, 0.155), (0.018, 0.18),
+                                              (0.016, 0.225), (0.021, 0.23), (0.021, 0.24), (0.015, 0.242)], seg=18), vidro, suave=True)
+    ob("garrafa_rotulo", lambda bm: torno(bm, [(0.0445, 0.045), (0.0445, 0.105)], seg=18), mat("garrafa_rotulo", "linho", k=0.0, luz_min=0.2))
+    ob("garrafa_risco", lambda bm: caixa(bm, (0.0, -0.044, 0.077), (0.04, 0.006, 0.009)), tinta("tecido_vermelho", "garrafa_risco"))
+    ob("garrafa_rolha", lambda bm: torno(bm, [(0.013, 0.24), (0.015, 0.262)], seg=10), mat("garrafa_rolha", "madeira_clara", k=0.0, luz_min=0.4))
+
+
+def banquinho(el):
+    """BRIGA-04: banquinho de três pés, de assento redondo."""
+    clara = mat("banq_assento", "madeira_clara", k=0.3, ruido=1.0, ruido_eixos=(12, 90, 12))
+    escura = mat("banq_pernas", "madeira", k=0.15, luz_min=0.2)
+    ob("banq_assento", lambda bm: torno(bm, [(0.10, 0.20), (0.108, 0.205), (0.108, 0.228), (0.10, 0.234)], seg=22), clara)
+    ob("banq_pernas", lambda bm: [tubo(bm, (0.115 * math.cos(a), 0.115 * math.sin(a), 0.0), (0.062 * math.cos(a), 0.062 * math.sin(a), 0.205),
+                                       0.013, 0.016, seg=8) for a in (math.radians(g) for g in (200, 340, 90))], escura, suave=True)
+    ob("banq_travessas", lambda bm: [tubo(bm, (-0.088, -0.032, 0.085), (0.088, -0.032, 0.085), 0.008, seg=6)], escura)
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}

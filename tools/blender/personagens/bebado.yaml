@@ -1,0 +1,35 @@
+# Bêbado (BRIGA-04): o que acompanha o brigão; ri, erra e cai fácil. Não tem retrato.
+# Silhueta: magro e curvado, cabeça descoberta de cabelo grisalho despenteado, a barra da camisa sobrando embaixo do colete
+# aberto. De pé e andando, o tronco balança (jeito.mole).
+# Papel `camada` (como o caolho): o `saqueador` do validador exige golpe_corte, e ele não tem arma nenhuma.
+tipo: personagem
+id: bebado
+manifesto: {id: personagem.bebado, papel: camada}
+ficha:
+  idade: 41
+  oficio: escriturário despedido
+  traco: colete vinho aberto + camisa para fora da calça + sem chapéu, cabelo grisalho despenteado + barba por fazer
+  postura: mole, ombros caídos, balança parado
+  trabalho: nenhum
+pixelorama: true
+quadro: [104, 130]
+ancora: [52, 97]
+direcoes: 8
+jeito: {curvatura: 1.5, mole: 6}
+animacoes:
+  - {nome: parado, quadros: 8, fps: 5}
+  - {nome: andar, quadros: 8, fps: 7, passada: 0.95}
+  - {nome: correr, quadros: 8, fps: 12, passada: 1.8}
+  - {nome: golpe_soco, quadros: 6, fps: 12}
+  - {nome: dano, quadros: 3, fps: 10}
+  - {nome: cair, quadros: 6, fps: 10}
+  - {nome: caido, quadros: 1, fps: 1}
+corpo: {altura: 1.70, corpo: magro, cabeca: 1.25, rosto: 18}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: longa, barra: 0.24}
+  - {peca: colete, rampa: tecido_vermelho, abertura: 1.15, tons: [0, 3]}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: baguncado}
+  - {peca: barba, rampa: cabelo_grisalho, estilo: por_fazer}
