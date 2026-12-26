@@ -1,6 +1,6 @@
 # PROGRESS — ETRAVA
 
-Última atualização: 2026-12-22
+Última atualização: 2026-12-25
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
@@ -8,7 +8,27 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## O mapa se examina (D-227) — PARADA, para o diretor jogar
+## Etapa 9: os primeiros estreantes (D-229 a D-231) — PARADA, para o diretor jogar
+**Feito (2026-12-25):** quatro agentes revisaram a demo: dois jogaram os primeiros dias (um por origem), um leu o código e um leu 666 textos. Tudo o que acharam foi corrigido, menos o que está em "Não resolvido".
+- **Dormir** pela cama, das 19 às 5 h, nas duas origens; no Cadinho, Ilda aluga cama.
+- **Pergunta já respondida** some por 12 dias, com qualquer redação.
+- **Assembleia de Fornal** aparece para quem pede para ver; **prensa** resolve no dia certo; **falta e multa** têm aviso e desconto.
+- **Dinheiro com destino:** rodada, barril da festa, sal adiantado, caixa da greve, coleta.
+- Mapa de Fornal, caderno, ícones, calendário (o ano começa em Colheita), Celi, Pipo, Lina, Ibbo, Oren, Hask.
+
+**Como ver:** novo jogo; depois das 19 h, clicar na sua cama na oficina. Perguntar algo a Lina e voltar no dia seguinte. Capturas: `gradlew :game-client:captures -Proteiro=estreantes`.
+
+**Testes:** 560 verdes; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 3 sementes, 0 ERROR (a semente 1 repetida no código final); VT-01 411/0; VT-03 e AT-16 ok; cama e portas conferidas com clique real; pacote 0.4.0 refeito e aberto (183 MB). VT-01, AT-16 e as sementes 2 e 3 rodaram antes do último ajuste, que só alargou o clique da cama.
+
+**Não resolvido:**
+- 22 itens usam ícone emprestado; Fornal não tem mapa desenhado, só a lista dos lugares.
+- Os estreantes eram agentes: não ouvem o som nem dizem se é divertido. Não jogaram a festa, a comitiva, viagem nem combate.
+- Quem vira a noite sem jantar amanhece com fome 100 e ganha metade, e o bilhete da paga não diz o motivo.
+- De manhã a praça fica quase vazia, e a abertura promete "gente que fala demais".
+
+**Próximo passo:** o diretor e mais uma pessoa jogarem (`docs/expansao/demo/TESTE.md`), abrir o pacote em outro PC (`OUTRO-PC.md`) e só então criar a etiqueta `v0.4.0`.
+
+## O mapa se examina (D-227)
 **Feito (pedido de 2026-12-22):**
 - **124 coisas para examinar** nas áreas do jogo, com 211 textos que mudam com a hora, o tempo e a história. Clique para ler; **Alt** mostra o nome das que estão por perto.
 - **25 objetos novos** no cenário, em 46 lugares: altar de bonés, amarelinha, quadros de avisos, velas no forno sete, botas na beira do canal.
