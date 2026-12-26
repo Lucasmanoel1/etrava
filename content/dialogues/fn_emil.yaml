@@ -4,6 +4,8 @@
 id: fn_emil
 start:
   - {when: {all: [{flag: carta_de_jonas_chegou}, {not: {flag: emil_leu_carta}}]}, goto: carta}
+  - {when: {all: [{knows: {who: npc, fact: jogador_puxou_arma}}, {not: {flag: fn_emil_disse_briga_arma}}, {not: {arc: {id: c2_irmao, stage: [sumiu, emil_desiste]}}}]}, goto: briga_arma}
+  - {when: {all: [{knows: {who: npc, fact: briga_bar_venceu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_emil_disse_briga_venceu}}, {not: {arc: {id: c2_irmao, stage: [sumiu, emil_desiste]}}}]}, goto: briga_venceu}
   - {when: {flag: carta_de_jonas_chegou}, goto: depois_da_carta}
   - {when: {arc: {id: c2_irmao, stage: emil_desiste}}, goto: desiste}
   - {when: {arc: {id: c2_irmao, stage: na_assembleia}}, goto: falou}
@@ -117,3 +119,10 @@ nodes:
       - {opinion: {npc: npc, add: 5}}
   depois_da_carta:
     text: "Eu li quatro vezes. Come direito, ele diz, e eu como."
+  # D-250: o que comenta das brigas, uma vez cada
+  briga_arma:
+    text: "Eu já bati em muita gente. Com a mão, sempre com a mão. No outro dia eu cumprimento, e você vai cumprimentar quem?"
+    effects: [{setFlag: fn_emil_disse_briga_arma}]
+  briga_venceu:
+    text: "O grandão da briga descarrega comigo. Agora carrega com um braço só, um braço só, e o resto sobra para mim. Da próxima, bate onde não pega saca."
+    effects: [{setFlag: fn_emil_disse_briga_venceu}]

@@ -1,0 +1,62 @@
+# Brigas de mão em Fornal (D-250). Quem estava na sala fica sabendo; o ato puxou_arma (deeds.yaml) usa o primeiro.
+- id: jogador_puxou_arma
+  layer: V0
+  truth: true
+  spread: local
+  tags: [jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina puxou arma numa briga que era de mão."}
+
+- id: briga_bar_venceu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina brigou no bar do Fundo e ficou de pé."}
+
+- id: briga_bar_perdeu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina brigou no bar do Fundo e levou a pior."}
+
+- id: briga_coreto_venceu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina brigou na plateia do Coreto e ficou de pé."}
+
+- id: briga_coreto_perdeu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina brigou na plateia do Coreto e levou a pior."}
+
+- id: cobrador_apanhou
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O cobrador de Cosme Rapp apanhou do aprendiz da oficina na Rua das Lanternas."}
+
+- id: cobrador_bateu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O cobrador de Cosme Rapp alcançou o aprendiz da oficina na Rua das Lanternas."}

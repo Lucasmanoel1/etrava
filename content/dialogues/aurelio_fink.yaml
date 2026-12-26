@@ -2,6 +2,8 @@
 # Quinta-feira a luta é combinada: Davi conta a quem pergunta. Quem acerta duas quintas é notado (aposta_quinta).
 id: aurelio_fink
 start:
+  - {when: {all: [{knows: {who: npc, fact: briga_coreto_venceu}}, {varDay: {name: briga_coreto_dia}}, {not: {flag: aurelio_fink_disse_briga_venceu}}]}, goto: briga_venceu}
+  - {when: {all: [{knows: {who: npc, fact: briga_coreto_perdeu}}, {varDay: {name: briga_coreto_dia}}, {not: {flag: aurelio_fink_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {when: {not: {time: {hourFrom: 18, hourTo: 1}}}, goto: ensaio}
   - {goto: palco}
 nodes:
@@ -84,3 +86,10 @@ nodes:
     effects: [{give: {money: 11}}, {addVar: {name: aposta_quinta, value: 1}}]
   notado:
     text: "Às quintas a sua ficha não corre mais aqui. O camarote perguntou o seu nome, e eu disse que era freguês. Foi o melhor papel da minha vida."
+  # D-250: o que comenta das brigas, uma vez cada
+  briga_venceu:
+    text: "Distinto público, temos concorrência! Duas mesas viraram a cadeira para a sua briga, e nenhuma pagou por ela. Na próxima eu estico uma corda e cobro uma ficha."
+    effects: [{setFlag: aurelio_fink_disse_briga_venceu}]
+  briga_perdeu:
+    text: "Que surra, senhores! Riram mais do que no meu número, e de graça, o que é uma indecência. Se for apanhar de novo, avise antes, que eu mando pintar o cartaz."
+    effects: [{setFlag: aurelio_fink_disse_briga_perdeu}]

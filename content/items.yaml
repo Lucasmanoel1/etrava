@@ -429,3 +429,20 @@
   use:
     - {learn: {who: player, fact: divisa_era_caminho, certainty: read}}
     - {learn: {who: player, fact: firmino_conhece_mortos, certainty: read}}
+
+# ---------- D-250: o que se agarra no chão de uma briga (não vai para a mochila; quebra na mão)
+- id: garrafa
+  name: Garrafa
+  description: "Vazia. Serve uma vez, e depois é vidro."
+  category: improviso
+  weight: 0.6
+  value: 0
+  stats: {dano: 6, golpes: 1, atordoa: 1.2}
+
+- id: banquinho
+  name: Banquinho
+  description: "Três pernas, uma já bamba. Já perdeu briga antes."
+  category: improviso
+  weight: 3
+  value: 0
+  stats: {dano: 5, golpes: 3, atordoa: 0.7}

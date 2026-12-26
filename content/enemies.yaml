@@ -13,7 +13,8 @@
 #   recoil                         quanto o corpo cede ao apanhar: 1 = gente (padrão), mais = leve, menos = pesado
 #   fearsLight                     hesita na luz de uma lamparina
 #   loot / money                   o que leva consigo
-#   lines                          falas: ataque, rende, foge, vence, poupado, saqueado
+#   lines                          falas: ataque, rende, foge, vence, poupado, saqueado, cai (ao cair),
+#                                  arma (quando o jogador puxa arma numa briga de mão; D-250)
 # O texto é provisório até a leitura de tom do diretor.
 
 - id: lobo
@@ -63,6 +64,7 @@
     vence: "Viu? Era só ter dado."
     poupado: "…Não vou esquecer."
     saqueado: "Leva. Leva e some."
+    cai: "Era só a bolsa… só a bolsa…"
 
 # Q-07 (proposta, a aprovar): o que há na estrutura enterrada. Não tem nome, não fala e não
 # se explica. É fibra e terra que se move no escuro; recua diante da lamparina. Ninguém no
@@ -115,6 +117,7 @@
     foge: "Não vale o soldo. Nunca valeu."
     vence: "Viu? Não foi pessoal."
     poupado: "Vou lembrar disso. Não sei se é bom."
+    cai: "Dá baixa… pode me dar baixa…"
 # R6-06: animal de guarda; folha própria (R8-03).
 - id: cao_guarda
   name: Cão de guarda
@@ -138,9 +141,9 @@
   name: Cobrador
   kind: humano
   sprite: personagem.saqueador
-  health: 45
+  health: 24
   damage: 8
-  protection: 1
+  protection: 0
   skill: 25
   speed: 3.6
   reach: 1.5
@@ -159,3 +162,64 @@
     vence: "Isso é o juro. O resto você leva lá."
     poupado: "Você devia ser barbeiro. Tem a mão leve."
     saqueado: "Vai me roubar a comissão? Que mundo."
+    cai: "Isso não estava… no combinado…"
+    arma: "Por soco ele me paga. Por isso aí, não!"
+
+# D-250: briga de bar. A vida deles é o quanto aguentam de soco, não o quanto custa matá-los.
+# Estivador: bate forte, avisa muito, não corre atrás. Trabalha cedo e tem vaidade do braço.
+- id: brigao
+  name: Brigão
+  kind: humano
+  sprite: personagem.brigao
+  health: 18
+  damage: 6
+  protection: 0
+  skill: 18
+  speed: 2.8
+  reach: 1.5
+  attackTime: 2.0
+  windup: 0.7
+  recoil: 0.8
+  aggro: 10
+  leash: 12
+  flee: 0.2
+  surrender: 0.8
+  money: 3
+  lines:
+    ataque: "Você riu de mim. Ri de novo, agora de perto."
+    rende: "Chega, porra. Amanhã eu pego às cinco."
+    foge: "Não vou perder o dia por sua causa."
+    vence: "Viu esse braço? Carrega doze sacas. Você não deu meia."
+    poupado: "Se perguntarem no canal, eu escorreguei."
+    saqueado: "Isso era o almoço da semana, seu rato."
+    cai: "No rosto não… no rosto, não…"
+    arma: "Ei, ei! Era soco! Guarda essa merda!"
+
+# Bêbado: ri, erra, cai fácil e pede desculpa a quem não ofendeu.
+- id: bebado
+  name: Bêbado
+  kind: humano
+  sprite: personagem.bebado
+  health: 10
+  damage: 4
+  protection: 0
+  skill: 5
+  speed: 2.4
+  reach: 1.4
+  attackTime: 1.9
+  windup: 0.55
+  recoil: 1.2
+  aggro: 10
+  leash: 12
+  flee: 0.45
+  surrender: 0.4
+  money: 1
+  lines:
+    ataque: "Foi você! Não foi? Então foi um parecido."
+    rende: "Paz! Paz. Quem estava ganhando?"
+    foge: "Com licença. Desculpa, cadeira. Com licença."
+    vence: "Ganhei? Ganhei! Do que era a briga?"
+    poupado: "Desculpa o que eu falei da sua mãe. Eu falei, não falei?"
+    saqueado: "Leva, leva. Ia virar mijo mesmo."
+    cai: "Quem foi que… apagou a luz…"
+    arma: "Opa. Passou. Passou a bebedeira toda."

@@ -7,3 +7,15 @@
   when: {all: [{flag: divida_cosme}, {not: {varDay: {name: divida_cosme_ate}}}, {time: {hourFrom: 20, hourTo: 5}}]}
   chance: 0.4
   cooldown: 48
+  # D-250: é briga de mão. Perder leva o que há no bolso; a dívida só acaba na barbearia.
+  brawl: true
+  grab:
+    - {item: garrafa, at: roda_2}
+  onWin:
+    - {setVarDay: {name: briga_cobrador_dia, plusDays: 5}}
+    - {learn: {who: player, fact: cobrador_apanhou, certainty: witnessed}}
+    - {learn: {who: cosme_rapp, fact: cobrador_apanhou, certainty: claim}}
+  onLose:
+    - {setVarDay: {name: briga_cobrador_dia, plusDays: 5}}
+    - {learn: {who: player, fact: cobrador_bateu, certainty: witnessed}}
+    - {learn: {who: cosme_rapp, fact: cobrador_bateu, certainty: claim}}

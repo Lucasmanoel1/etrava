@@ -2,6 +2,9 @@
 # Fontes de rua: m_rifa (o bilhete), m_banda, m_gato, m20_carvao (a mediação), m10_escoria, m25_ponte.
 id: fn_ruhl
 start:
+  - {when: {all: [{knows: {who: npc, fact: jogador_puxou_arma}}, {not: {flag: fn_ruhl_disse_briga_arma}}]}, goto: briga_arma}
+  - {when: {all: [{knows: {who: npc, fact: briga_bar_venceu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_ruhl_disse_briga_venceu}}]}, goto: briga_venceu}
+  - {when: {all: [{knows: {who: npc, fact: briga_bar_perdeu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_ruhl_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {when: {all: [{arc: {id: m_banda, stage: toca_na_quarta}}, {not: {flag: ruhl_falou_banda}}]}, goto: banda_tocou}
   - {when: {arc: {id: m_gato, stage: gato_do_bar}}, goto: gato_no_bar}
   - {goto: balcao}
@@ -119,3 +122,13 @@ nodes:
   moinho_de_fora:
     text: "A Nena anda contando de uma menina com uma árvore, lá no interior. Cada vez que conta, a árvore come mais gente. Eu cobro só a cerveja."
     effects: [{learn: {who: player, fact: f7_nalia_moinho, version: fornal, certainty: rumor}}]
+  # D-250: o que comenta das brigas, uma vez cada
+  briga_arma:
+    text: "Soco eu limpo com pano. Arma é guarda na minha porta e uma semana de casa vazia. Faz de novo e bebe no canal."
+    effects: [{setFlag: fn_ruhl_disse_briga_arma}]
+  briga_venceu:
+    text: "Um banco e dois copos. Quem cai não paga e quem foge não volta, então a conta é de quem ficou de pé. Paga bebendo."
+    effects: [{setFlag: fn_ruhl_disse_briga_venceu}]
+  briga_perdeu:
+    text: "Apanhou e ainda me custou o banco bom. O grandão pediu desculpa. Para o banco."
+    effects: [{setFlag: fn_ruhl_disse_briga_perdeu}]

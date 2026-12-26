@@ -273,7 +273,7 @@ Em cada espaço entra um fragmento: o de maior `priority` cuja condição passa.
 - {id: roubo, name: Roubo, fact: jogador_roubou, witness: -30, hearsay: -12}
 ```
 
-Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a contar; quem ouve o rumor perde `hearsay`. Quem não soube não muda. O jogo dispara sozinho três atos: `roubo` (pegar de contêiner com dono), `agressao` (empurrar um NPC, Ctrl + clique) e `execucao` (acabar com um inimigo rendido).
+Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a contar; quem ouve o rumor perde `hearsay`. Quem não soube não muda. O jogo dispara sozinho quatro atos: `roubo` (pegar de contêiner com dono), `agressao` (empurrar um NPC, Ctrl + clique), `execucao` (acabar com um inimigo rendido ou caído) e `puxou_arma` (acertar com arma sacada numa briga de mão, D-250).
 
 ## Itens — `content/items.yaml`
 
@@ -281,7 +281,7 @@ Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a co
 - id: pao
   name: Pão de centeio
   description: "Duro por fora, quase duro por dentro."   # aparece na mochila
-  category: consumivel     # arma | armadura | ferramenta | consumivel | material | mercadoria | documento | especial
+  category: consumivel     # arma | armadura | ferramenta | consumivel | material | mercadoria | documento | especial | improviso
   tags: [sal]              # marcas livres: eventos mexem no preço por elas (E2 sobe tudo com `sal`)
   weight: 0.4              # kg
   value: 2                 # preço-base, antes de opinião, Comércio e eventos
@@ -292,6 +292,8 @@ Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a co
   # dano: da arma na mão · protecao: soma do que se veste · luz: raio no escuro (×0,75 m)
   # carga: capacidade extra · cura: vida devolvida ao usar (unguento)
 ```
+
+**Improviso (D-250).** Objeto que se agarra no chão de uma briga (`grab` do encontro): `category: improviso`, sem `slot`, `value: 0`, `stats: {dano: 6, golpes: 1, atordoa: 1.2}`. Vale `golpes` acertos e quebra; cada acerto atordoa por `atordoa` segundos. Não vai para a mochila.
 
 ## Comerciantes — `content/merchants.yaml`
 
@@ -390,8 +392,11 @@ Peça (nem comida, nem papel, nem item especial) tirada de quem tem dono fica ma
   fearsLight: false        # hesita na luz da lamparina: mais lento, golpeia menos, apanha mais
   loot: [{item: faca}]     # o que leva: fica com o jogador se ele o abater ou saquear
   money: 5
-  lines: {ataque: "…", rende: "…", foge: "…", vence: "…", poupado: "…", saqueado: "…"}
+  lines: {ataque: "…", rende: "…", foge: "…", vence: "…", poupado: "…", saqueado: "…", cai: "…", arma: "…"}
+  # cai: o que resmunga ao cair · arma: quando o jogador puxa arma numa briga de mão
 ```
+
+Gente (`humano`) com a vida em zero cai desacordada, não morre (D-250); matar é o ato separado `execucao`. Para quem luta em `brawl`, `health` é o quanto aguenta de soco (o punho tira cerca de 2 por golpe).
 
 Abater um inimigo soma 1 na variável `abatidos.<id>`. **Nenhum desfecho de arco pode depender disso** (RF-225): o validador exige, para cada desfecho, um caminho cujas condições não peçam `abatidos.*` nem flags `combate*`. Lutar pode ser um caminho, nunca o único.
 
@@ -406,7 +411,13 @@ Abater um inimigo soma 1 na variável `abatidos.<id>`. **Nenhum desfecho de arco
   chance: 0.3              # sorteado ao chegar à área e a cada hora nela — dormindo também
   cooldown: 20             # horas até poder acontecer de novo
   once: false              # true = no máximo uma vez por partida
+  onWin: [{setFlag: x}]    # efeitos quando o último cai, foge ou se rende (opcional)
+  onLose: [{setFlag: y}]   # efeitos quando o jogador cai ou pede para parar (opcional, D-250)
+  brawl: false             # true = briga de mão (D-250)
+  grab: [{item: garrafa, at: balcao}]   # só em briga: itens `improviso` no chão enquanto ela dura
 ```
+
+**Briga (`brawl: true`, D-250).** O jogador luta de punho até sacar a arma; o primeiro acerto com ela é o ato `puxou_arma`. Perder não tira itens, só dinheiro se o inimigo tem `robs`. Exemplos em `content/encounters/fornal_brigas.yaml`; contrato em `docs/expansao/demo/BRIGA.md`.
 
 Um ataque durante o sono ou a espera interrompe o descanso (RF-323). Para forçar um encontro (H4 no M7, por exemplo): efeito `{encounter: lobos_estrada}` — só funciona com o jogador na área do encontro.
 

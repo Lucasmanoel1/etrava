@@ -1,0 +1,49 @@
+# D-250: brigas de mão em Fornal. Ninguém quer matar nem morrer; contrato em docs/expansao/demo/BRIGA.md.
+# Entram pela porta. O varDay marca que a briga é recente: só então comentam (fn_ruhl, fn_emil, davi_roth, aurelio_fink).
+- id: briga_bar
+  area: fornal_bar
+  at: [porta]
+  brawl: true
+  enemies:
+    - {enemy: brigao, qty: 1}
+    - {enemy: bebado, qty: 1}
+  when: {all: [{weekday: [sex, sab]}, {time: {hourFrom: 20, hourTo: 23}}]}
+  chance: 0.15
+  cooldown: 96
+  grab:
+    - {item: garrafa, at: balcao}
+    - {item: banquinho, at: mesa_2}
+  onWin:
+    - {setVarDay: {name: briga_bar_dia, plusDays: 5}}
+    - {learn: {who: player, fact: briga_bar_venceu, certainty: witnessed}}
+    - {learn: {who: fn_ruhl, fact: briga_bar_venceu, certainty: witnessed}}
+    - {learn: {who: fn_emil, fact: briga_bar_venceu, certainty: claim}}
+  onLose:
+    - {setVarDay: {name: briga_bar_dia, plusDays: 5}}
+    - {learn: {who: player, fact: briga_bar_perdeu, certainty: witnessed}}
+    - {learn: {who: fn_ruhl, fact: briga_bar_perdeu, certainty: witnessed}}
+    - {learn: {who: fn_emil, fact: briga_bar_perdeu, certainty: claim}}
+
+- id: briga_coreto
+  area: fornal_coreto
+  at: [porta]
+  brawl: true
+  enemies:
+    - {enemy: brigao, qty: 1}
+    - {enemy: bebado, qty: 1}
+  when: {time: {hourFrom: 20, hourTo: 23}}
+  chance: 0.12
+  cooldown: 96
+  grab:
+    - {item: garrafa, at: mesa}
+    - {item: banquinho, at: plateia_2}
+  onWin:
+    - {setVarDay: {name: briga_coreto_dia, plusDays: 5}}
+    - {learn: {who: player, fact: briga_coreto_venceu, certainty: witnessed}}
+    - {learn: {who: davi_roth, fact: briga_coreto_venceu, certainty: witnessed}}
+    - {learn: {who: aurelio_fink, fact: briga_coreto_venceu, certainty: witnessed}}
+  onLose:
+    - {setVarDay: {name: briga_coreto_dia, plusDays: 5}}
+    - {learn: {who: player, fact: briga_coreto_perdeu, certainty: witnessed}}
+    - {learn: {who: davi_roth, fact: briga_coreto_perdeu, certainty: witnessed}}
+    - {learn: {who: aurelio_fink, fact: briga_coreto_perdeu, certainty: witnessed}}

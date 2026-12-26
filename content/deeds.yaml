@@ -43,3 +43,10 @@
   fact: jogador_praticou
   witness: -6
   hearsay: -3
+
+# Puxar arma numa briga de mão (D-250). O motor dispara no primeiro golpe que acerta com ela sacada.
+- id: puxou_arma
+  name: Arma numa briga
+  fact: jogador_puxou_arma
+  witness: -20
+  hearsay: -8

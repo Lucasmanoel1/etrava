@@ -2,6 +2,9 @@
 # Um desafio por noite; pancada de ringue machuca e não mata (Combat.heal).
 id: davi_roth
 start:
+  - {when: {all: [{knows: {who: npc, fact: jogador_puxou_arma}}, {not: {flag: davi_roth_disse_briga_arma}}]}, goto: briga_arma}
+  - {when: {all: [{knows: {who: npc, fact: briga_coreto_venceu}}, {varDay: {name: briga_coreto_dia}}, {not: {knows: {who: npc, fact: jogador_puxou_arma}}}, {not: {flag: davi_roth_disse_briga_venceu}}]}, goto: briga_venceu}
+  - {when: {all: [{knows: {who: npc, fact: briga_coreto_perdeu}}, {varDay: {name: briga_coreto_dia}}, {not: {flag: davi_roth_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {goto: corda}
 nodes:
   corda:
@@ -98,3 +101,13 @@ nodes:
   ganhou:
     text: "Doze fichas. Conta na minha frente, que lá fora eles contam para você. E não volta todo dia, que um dia te pagam para cair."
     effects: [{give: {money: 12}}, {opinion: {npc: npc, add: 2}}, {opinion: {npc: aurelio_fink, add: 1}}]
+  # D-250: o que comenta das brigas, uma vez cada
+  briga_arma:
+    text: "No ringue me enfaixam a mão, para eu não matar ninguém sem querer. Você puxou arma querendo. Fica do lado que eu escuto."
+    effects: [{setFlag: davi_roth_disse_briga_arma}]
+  briga_venceu:
+    text: "Você baixa a esquerda depois que bate. Aqueles dois não viram. Eu vi, e estava amarrando a bota."
+    effects: [{setFlag: davi_roth_disse_briga_venceu}]
+  briga_perdeu:
+    text: "Você prende o ar quando vem o golpe, e aí dói duas vezes. Solta pela boca. Xingando é mais fácil."
+    effects: [{setFlag: davi_roth_disse_briga_perdeu}]
