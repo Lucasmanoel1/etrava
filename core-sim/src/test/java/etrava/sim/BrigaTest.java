@@ -25,7 +25,7 @@ import org.junit.jupiter.api.io.TempDir;
 /** D-250: briga não é guerra. Gente cai em vez de morrer; punho por padrão, sacar, agarrar, pedir para parar e perder. */
 class BrigaTest {
     private static final String AREA = "estrada", BRIGA = "zz_briga", ROUBO = "zz_briga_roubo", GUERRA = "zz_guerra",
-            LETAL = "zz_briga_letal", GARRAFA = "zz_garrafa", ALIADA = "zz_companheira";
+            LETAL = "zz_briga_letal", NO_ESCURO = "zz_briga_estrutura", GARRAFA = "zz_garrafa", ALIADA = "zz_companheira";
     @TempDir static Path pasta;
     private static ContentDb content;
 
@@ -72,7 +72,9 @@ class BrigaTest {
         String chao = ", brawl: true, grab: [{item: zz_garrafa, at: curva_estrada}, {item: zz_garrafa, at: bosque_sul}]";
         somar(copia, "encounters.yaml", encontro(BRIGA, "zz_brigao", 2, chao + perdeu)
                 + encontro(ROUBO, "zz_ladrao", 1, chao + perdeu) + encontro(LETAL, "zz_matador", 1, chao + perdeu)
-                + encontro(GUERRA, "zz_brigao", 1, perdeu));
+                + encontro(GUERRA, "zz_brigao", 1, perdeu)
+                + encontro(NO_ESCURO, "zz_brigao", 1, ", brawl: true" + perdeu).replace("area: " + AREA, "area: estrutura")
+                        .replace("curva_estrada", "camara_fundo"));
         if (!Files.readString(copia.resolve("deeds.yaml")).contains("id: " + Combat.BLADE_DEED))
             somar(copia, "deeds.yaml", "\n- {id: puxou_arma, name: Puxou arma, witness: -20, hearsay: -5}\n");
         Path extra = Path.of(BrigaTest.class.getResource("/grupo").toURI());
@@ -91,7 +93,7 @@ class BrigaTest {
 
     /** A luta começa com o jogador forte, a faca equipada, ao lado do primeiro; ninguém reage sozinho. */
     private static Simulation luta(String encontro) {
-        Simulation sim = Simulation.newGame(content, 5, AREA);
+        Simulation sim = Simulation.newGame(content, 5, content.encounters().get(encontro).area());
         World w = sim.stateWorld();
         w.skills.put("luta", 80.0);
         w.inventory.put("faca", 1);
@@ -401,11 +403,14 @@ class BrigaTest {
     }
 
     @Test
-    void inimigoLetalContinuaLetal() {
-        Simulation sim = luta(LETAL);
-        cairLutando(sim);
-        assertTrue(sim.view().dead());
-        assertFalse(sim.stateWorld().flag("zz_perdeu"));
+    void inimigoOuAreaLetalContinuaLetal() {
+        for (String encontro : List.of(LETAL, NO_ESCURO)) {
+            Simulation sim = luta(encontro);
+            assertTrue(sim.combat().emBriga());
+            cairLutando(sim);
+            assertTrue(sim.view().dead(), encontro);
+            assertFalse(sim.stateWorld().flag("zz_perdeu"));
+        }
     }
 
     // ---------------------------------------------------------------- save e validador
