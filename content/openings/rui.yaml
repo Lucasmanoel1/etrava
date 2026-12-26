@@ -47,6 +47,11 @@ act2:
   - {text: "O Vicente diz que vai subir. Eu digo que vou descer, para casa.", reply: "E qual dos dois vai primeiro?", back: "Ele. Subir é mais perto."}
   - {text: "Minha mãe mandou um pano bordado. Não sei onde se põe pano bordado num balcão.", reply: "Debaixo do tinteiro.", back: "...É. Assim eu vejo o dia todo."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: visto.bb_cob_cartas}, text: "Você leu? Não faz mal. Ela nunca vai ler essas.", reply: "Manda a comprida.", back: "Essa eu dobrei tanto que não abre mais."}
+  - {when: {here: bv_casa_cobradores}, text: "O risco foi ideia dele. A migalha é ideia minha.", reply: "Ele reclama?", back: "Varre. Do lado dele. Bem forte."}
+  - {when: {here: bv_casa_cobradores}, text: "Aqui eu não conto nada. Hoje entrou um, que é você. ...Viu?", reply: "Sai um, daqui a pouco.", back: "Então fecha certo. Obrigado."}
+  - {when: {here: bv_casa_cobradores}, text: "Pus o pano da minha mãe na mesa. A mesa é um caixote. O pano não sabe.", reply: "Ficou bonito.", back: "Ficou. Eu como longe dele."}
   - {when: {weather: chuva}, text: "Chuva no telhado. É o único barulho que não precisa de conta.", reply: "Então deixa chover.", back: "Está bom assim, não está?"}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cedo assim, eu ainda estou contando o sono que faltou.", reply: "Conta deitado.", back: "Aí ela sai certa demais."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você volta sempre. Já guardo um pedaço do banco.", reply: "É o melhor pedaço?", back: "É o que não balança."}

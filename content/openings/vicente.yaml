@@ -46,6 +46,9 @@ act2:
   - {text: "Um forasteiro perguntou se eu mando no portão. Ainda não, respondi, e gostei do ainda.", reply: "E se um dia for sim?", back: "Então a fila vai ser linda. E mais curta."}
   - {text: "Guardo os papéis dobrados em quatro, sempre do mesmo lado. Papel bem dobrado não perde a vez.", reply: "E se for dobrado errado?", back: "Desdobro. Mas ele fica com a marca."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: visto.bb_cob_balcao}, text: "Você esteve na minha mesa. O tinteiro estava um dedo mais para a esquerda.", reply: "Está um belo balcão.", back: "...Está? A fila cabe, não cabe? Cabem nove."}
+  - {now: true, when: {flag: visto.bb_cob_balcao.fundo}, text: "Aquela letra é treino. Treino não é crime. Eu verifiquei.", reply: "Ficou igual à dele.", back: "Não diga isso alto. Diga outra vez, baixo."}
   - {when: {time: {hourFrom: 19, hourTo: 23}}, text: "Fora do serviço eu ainda sento direito. Não sei sentar torto.", reply: "O banco agradece.", back: "Range igual para todo mundo. Gosto disso nele."}
   - {when: {time: {hourFrom: 6, hourTo: 8}}, text: "Cheguei antes de o portão abrir. Gosto de ver ele acordar.", reply: "E ele acorda bem?", back: "Range uma vez. É bom dia."}
   - {when: {weather: chuva}, text: "Chuva no portão. Lama até a canela, e a fila reta mesmo assim.", reply: "Até a fila tem brio.", back: "Tem lama. Mas reta."}

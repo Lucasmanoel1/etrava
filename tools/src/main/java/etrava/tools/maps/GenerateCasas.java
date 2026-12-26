@@ -8,7 +8,8 @@ import java.util.Arrays;
 
 /**
  * D-239: o interior das casas de gente (content/casas.yaml). Cada casa é montada para quem mora nela: o ofício, o turno
- * e a falta aparecem nos móveis. {@code gradlew :tools:generateCasas} sobrescreve {@code fornal_casa_*.tmj}.
+ * e a falta aparecem nos móveis. {@code gradlew :tools:generateCasas} sobrescreve {@code fornal_casa_*.tmj} e as cinco
+ * casas de Brasa-Velha (D-246).
  * Porta no lado norte, como em todo interior; a parte reservada fica ao sul, mais perto da câmera.
  */
 public final class GenerateCasas {
@@ -23,6 +24,11 @@ public final class GenerateCasas {
         rassen().write(dir.resolve("fornal_casa_rassen.tmj"));
         hask().write(dir.resolve("fornal_casa_hask.tmj"));
         trenk().write(dir.resolve("fornal_casa_trenk.tmj"));
+        mina().write(dir.resolve("bv_casa_mina.tmj"));
+        silvana().write(dir.resolve("bv_casa_silvana.tmj"));
+        teodoro().write(dir.resolve("bv_casa_teodoro.tmj"));
+        quirino().write(dir.resolve("bv_casa_quirino.tmj"));
+        cobradores().write(dir.resolve("bv_casa_cobradores.tmj"));
     }
 
     private static String[] parede(int n, int porta, int... janelas) {
@@ -239,6 +245,112 @@ public final class GenerateCasas {
         m.spot("prelo", 7.2, 4.6);
         m.spot("cama", 2.7, 6.8);
         m.spot("varal", 6.6, 7.0);
+        return m;
+    }
+
+    // ---------------------------------------------------------------- Brasa-Velha (D-246)
+
+    /** Mina, 8 x 7 m: uma cama morna, duas cadeiras para uma pessoa, e a prateleira que ela vê deitada. */
+    static MapBuilder mina() {
+        MapBuilder m = new MapBuilder(10, 9, NONE);
+        m.room(1, 1, 9, 8, TABUAS, parede(8, 4), parede(7, -1, 2));
+        m.prop("bv_m_fogareiro_chapa", 1.7, 1.7);
+        m.prop("bv_m_cadeira_espaldar", 3.1, 1.7);
+        m.prop("bv_m_prateleira_chapa", 7.6, 1.45);
+        m.prop("bv_m_mesa_cadinho", 6.0, 4.2);
+        m.prop("bv_m_banco_tijolo", 6.0, 5.1);
+        m.prop("bv_c_cama_tijolo", 2.1, 7.2);
+        m.prop("bau", 8.3, 7.4);
+        m.prop("barril", 8.4, 3.0);
+        entrada(m, 5.5);
+        m.spot("fogo", 1.9, 2.8);
+        m.spot("mesa", 6.0, 5.8);
+        m.spot("cama", 2.1, 6.3);
+        m.spot("bau", 7.3, 7.2);
+        return m;
+    }
+
+    /** Mestra Silvana, 9 x 7 m: duas estantes de tijolo solto. A casa é pequena para tanto nome. */
+    static MapBuilder silvana() {
+        MapBuilder m = new MapBuilder(11, 9, NONE);
+        m.room(1, 1, 10, 8, LAJOTA, parede(9, 4), parede(7, -1, 3));
+        m.prop("bv_c_tijolos", 2.4, 1.5);
+        m.prop("bv_c_tijolos", 7.4, 1.5);
+        m.prop("bv_m_fogareiro_chapa", 4.2, 1.7);
+        m.prop("bv_m_mesa_cadinho", 7.2, 4.4);
+        m.prop("bv_m_cadeira_espaldar", 7.2, 3.6);
+        m.prop("bv_m_banco_tijolo", 7.2, 5.4);
+        m.prop("bv_c_cama_tijolo", 2.2, 7.2);
+        m.prop("bau", 9.3, 7.4);
+        entrada(m, 5.5);
+        m.spot("fogo", 4.2, 2.8);
+        m.spot("mesa", 5.7, 4.4);
+        m.spot("estante", 2.4, 2.5);
+        m.spot("cama", 2.2, 6.3);
+        return m;
+    }
+
+    /** Teodoro, 9 x 8 m: a loja e o quarto são a mesma mercadoria. Dorme no mostruário. */
+    static MapBuilder teodoro() {
+        MapBuilder m = new MapBuilder(11, 10, NONE);
+        m.room(1, 1, 10, 9, TABUAS, parede(9, 4, 2), parede(8, -1));
+        m.prop("bv_m_fogareiro_chapa", 1.7, 1.7);
+        m.prop("bv_m_prateleira_chapa", 8.4, 1.45);
+        m.prop("bv_c_caixao", 2.4, 4.2);
+        m.prop("bv_m_mesa_cadinho", 7.4, 4.4);
+        m.prop("bv_m_cadeira_espaldar", 7.4, 5.3);
+        m.prop("bv_m_cadeira_espaldar", 6.2, 7.6);
+        m.prop("bv_m_cadeira_espaldar", 7.1, 7.6);
+        m.prop("bv_m_cadeira_espaldar", 8.0, 7.6);
+        m.prop("bv_c_caixao", 2.2, 8.1);
+        m.prop("bau", 9.3, 6.4);
+        entrada(m, 5.5);
+        m.spot("mesa", 7.4, 3.2);
+        m.spot("mostruario", 4.0, 4.4);
+        m.spot("ensaio", 7.1, 6.6);
+        m.spot("cama", 2.2, 7.2);
+        return m;
+    }
+
+    /** Quirino, 8 x 7 m: mapa secando, mapa de molho, mapa por fazer. O chapéu está atrás da porta. */
+    static MapBuilder quirino() {
+        MapBuilder m = new MapBuilder(10, 9, NONE);
+        m.room(1, 1, 9, 8, TABUAS, parede(8, 3, 1), parede(7, -1, 3));
+        m.prop("bv_m_fogareiro_chapa", 1.7, 1.7);
+        m.prop("bv_c_varal_mapas", 7.4, 1.6);
+        m.prop("bv_c_varal_mapas", 7.0, 6.6);
+        m.prop("bv_c_mesa_mapas", 2.4, 4.2);
+        m.prop("bv_c_cama_tijolo", 2.2, 7.2);
+        m.prop("bau", 8.3, 4.2);
+        m.prop("caixote", 5.2, 7.4);
+        entrada(m, 4.5);
+        m.spot("mesa", 3.9, 4.4);
+        m.spot("varal", 7.0, 5.6);
+        m.spot("cama", 2.2, 6.3);
+        m.spot("bau", 7.2, 4.2);
+        return m;
+    }
+
+    /** Rui e Vicente, 10 x 7 m: um risco de giz. A oeste, o balcão que Vicente ainda não tem; a leste, o caixote de Rui. */
+    static MapBuilder cobradores() {
+        MapBuilder m = new MapBuilder(12, 9, NONE);
+        m.room(1, 1, 11, 8, LAJOTA, parede(10, 5, 2, 8), parede(7, -1));
+        m.prop("bv_m_prateleira_chapa", 1.9, 1.45);
+        m.prop("bv_m_mesa_cadinho", 2.6, 4.0);
+        m.prop("bv_m_cadeira_espaldar", 2.6, 3.1);
+        m.prop("bv_m_catre_ferro", 2.2, 7.2);
+        m.prop("bv_c_risco", 4.6, 5.8);
+        m.prop("bv_m_fogareiro_chapa", 4.6, 1.7);
+        m.prop("caixote", 7.6, 4.0);
+        m.prop("bv_m_banco_tijolo", 7.6, 5.0);
+        m.prop("bv_m_catre_ferro", 9.7, 7.2);
+        m.prop("bau", 10.3, 4.6);
+        entrada(m, 6.5);
+        m.spot("balcao", 3.9, 4.0);
+        m.spot("mesa", 7.6, 5.7);
+        m.spot("cama_vicente", 2.2, 6.3);
+        m.spot("cama_rui", 9.7, 6.3);
+        m.spot("bau", 9.2, 4.6);
         return m;
     }
 }

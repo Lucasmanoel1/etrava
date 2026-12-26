@@ -45,13 +45,18 @@ act2:
   - {text: "Juro pelo cheiro de carvão que o mês vai melhorar. O mês passado também jurei.", reply: "E esse jurou de volta?", back: "Esse mês não é de palavra."}
   - {text: "Por minha mãe, que me ensinou a jurar: ninguém regateia como gente com fome. Eu também regateio.", reply: "Então empatamos com fome.", back: "Juro que é a melhor maneira de empatar."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: visto.bb_quirino_chapeu}, text: "Pelo meu chapéu, que Deus o tenha...", reply: "Está atrás da porta.", back: "Não me diga uma coisa dessas. Agora eu vou jurar pelo quê?"}
+  - {now: true, when: {flag: visto.bb_quirino_desenho}, text: "Aquele da parede não está à venda. Nem jurando.", reply: "Quem desenhou?", back: "Olha, um passarinho."}
+  - {when: {here: bv_casa_quirino}, text: "Isso na bacia é chá. O papel bebe e fica com sessenta anos. Eu bebo e fico com sono.", reply: "O mapa é falso, então?", back: "Falso! É jovem. Está amadurecendo."}
+  - {when: {here: bv_casa_quirino}, text: "Desenhei um rio e faltou papel. Pus uma montanha para ele voltar.", reply: "Rio não volta.", back: "Este volta, juro. Teve uma infância difícil."}
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.botas_cobre.fundo}, text: "Você chegou olhando para o pé de todo mundo. Viu as botas da estrada do cobre, então. Com escória na sola.", reply: "Você sabe quem?", back: "Sei contar os que faltam. Não sei escolher qual."}
   - {when: {weather: chuva}, text: "Juro que papel encerado não molha. Mesmo assim, vou cobrir a banca.", reply: "É só para o mapa não ter frio."}
   - {when: {weather: sol}, text: "Pelo sol que está fazendo, a tinta seca antes de eu terminar a letra.", reply: "Então faz letra menor.", back: "Menor ninguém lê, e aí ninguém reclama. Gênio!"}
   - {when: {weather: nublado}, text: "Juro pelo céu fechado que ele abre de tarde. Você trouxe chapéu?", reply: "Não trouxe. O seu apareceu?", back: "Não. Mas ainda juro por ele."}
   - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Juro que abri a banca antes de todo mundo. O Teo diz que não, mas o Teo dorme.", reply: "Quem dorme também madruga."}
-  - {when: {time: {hourFrom: 18, hourTo: 22}}, text: "No Cadinho eu não vendo, só juro. Juro que esta caneca é a primeira.", reply: "A primeira de qual conta?", back: "Da segunda."}
+  - {when: {here: bv_cadinho}, text: "No Cadinho eu não vendo, só juro. Juro que esta caneca é a primeira.", reply: "A primeira de qual conta?", back: "Da segunda."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Para você eu juro em voz baixa, que é como eu juro a verdade.", reply: "Então me diz baixinho: algum presta?", back: "...O do Posto. Conta com ele. Só com ele."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Juro que estou ocupado. Olha, um passarinho.", reply: "Eu vi. Voou para longe.", back: "Para o norte! Juro!"}
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Pela minha mãe, você está com cor de mapa velho. Vai deitar.", reply: "Amarelo e dobrado.", back: "Isso. E leva você até a cama, juro."}

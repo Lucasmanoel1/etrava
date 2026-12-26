@@ -14,7 +14,8 @@ schedule:
   # com a cobrança montada, ele conta no pedágio do vau
   - {from: "07:00", to: "19:00", do: contar, at: cobre_vau/pedagio, when: {flag: rota_cobra}}
   - {from: "07:00", to: "19:00", do: contar, at: bv_rota/balcao}
-  - {from: "19:00", to: "07:00", do: dormir, at: brasa_velha/casa_10_porta, hidden: true}
+  - {from: "19:00", to: "22:00", do: sentar, at: bv_casa_cobradores/mesa}   # D-246
+  - {from: "22:00", to: "07:00", do: dormir, at: bv_casa_cobradores/cama_rui}
 schedules:
   vau:          # B1 `guarda_propria`: a Rota cobra só no vau
     - {from: "07:00", to: "19:00", do: vigiar, at: cobre_vau/passagem}

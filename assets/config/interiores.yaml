@@ -54,3 +54,9 @@ fornal_casa_pruss: {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_casa_rassen: {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_casa_hask: {paredes: caldris, piso: {tabuas: piso_tabua_clara}}
 fornal_casa_trenk: {paredes: caldris, piso: {tabuas: piso_tabua}}
+# D-246: as casas de Brasa-Velha
+bv_casa_mina: {paredes: brasa, piso: {tabuas: piso_tabua}}
+bv_casa_silvana: {paredes: brasa, piso: {lajota: piso_tijolo}}
+bv_casa_teodoro: {paredes: brasa, piso: {tabuas: piso_tabua}}
+bv_casa_quirino: {paredes: brasa, piso: {tabuas: piso_tabua}}
+bv_casa_cobradores: {paredes: brasa, piso: {lajota: piso_tijolo}}

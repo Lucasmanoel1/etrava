@@ -1,0 +1,15 @@
+# D-246: as casas de Brasa-Velha. gradlew :game-client:captures -Proteiro=casas_brasa -Psaida=docs/capturas/casas_brasa
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 90}
+cenas:
+  - {nome: mina, area: brasa_velha, cmds: ["hora 19", "area bv_casa_mina", "zoom 2"]}
+  - {nome: mina_noite, area: brasa_velha, cmds: ["hora 23", "area bv_casa_mina", "zoom 2"]}
+  - {nome: silvana, area: brasa_velha, cmds: ["hora 20", "area bv_casa_silvana", "zoom 2"]}
+  - {nome: silvana_noite, area: brasa_velha, cmds: ["hora 23", "area bv_casa_silvana", "zoom 2"]}
+  - {nome: teodoro, area: brasa_velha, cmds: ["hora 17", "area bv_casa_teodoro", "zoom 2"]}
+  - {nome: teodoro_noite, area: brasa_velha, cmds: ["hora 1", "area bv_casa_teodoro", "zoom 2"]}
+  - {nome: quirino, area: brasa_velha, cmds: ["hora 22", "area bv_casa_quirino", "zoom 2"]}
+  - {nome: quirino_noite, area: brasa_velha, cmds: ["hora 2", "area bv_casa_quirino", "zoom 2"]}
+  - {nome: cobradores, area: brasa_velha, cmds: ["hora 20", "area bv_casa_cobradores", "zoom 2"]}
+  - {nome: cobradores_noite, area: brasa_velha, cmds: ["hora 1", "area bv_casa_cobradores", "zoom 2"]}
+  - {nome: cadinho_bancos, area: brasa_velha, cmds: ["hora 20", "area bv_cadinho", "zoom 2"]}
+  - {nome: voz_surdo, area: brasa_velha, cmds: ["hora 10", "tp 5.2 62", "zoom 2", "ir 5.2 59.7"], quadros: 130}

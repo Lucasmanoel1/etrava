@@ -1,0 +1,13 @@
+{
+  "frame" : [ 135, 99 ],
+  "anchor" : [ 64.0, 66.0 ],
+  "directions" : 1,
+  "animations" : {
+    "parado" : {
+      "start" : 0,
+      "frames" : 1,
+      "fps" : 8.0
+    }
+  },
+  "points" : { }
+}

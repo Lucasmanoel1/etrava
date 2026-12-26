@@ -47,6 +47,11 @@ act2:
   - {text: "Manhã inteira de turno, tarde inteira de sono. Troco a tarde por qualquer coisa.", reply: "Troca por conversa.", back: "Curta?"}
   - {text: "Quem vem da estrada chega com a mão mole. Em uma semana endurece ou vai embora.", reply: "E a minha?", back: "Endureceu. Sua sorte."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: visto.bb_mina_pedras}, text: "Você olhou a prateleira. Todo mundo olha o pão.", reply: "São quatro.", back: "Eu sei contar. Come alguma coisa e não fala nisso."}
+  - {when: {here: bv_casa_mina}, text: "Aquela cadeira não. Essa aqui é de tijolo, mas é minha.", reply: "E aquela?", back: "Aquela está ocupada."}
+  - {when: {here: bv_casa_mina}, text: "Trago um tijolo quente do forno e ponho debaixo da cama. Dura até as três.", reply: "E depois das três?", back: "Depois eu já estou acordada."}
+  - {when: {here: bv_casa_mina}, text: "Ninguém entra aqui. Você está sendo ninguém. Continua assim.", reply: "(não dizer nada)", back: "Isso. Bom."}
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.tigela_caolho}, text: "Você virou a tigela do Caolho para ler embaixo. Todo mundo só lê em cima.", reply: "Do Tavo.", back: "É. A letra de cima é do Nonô. Ninguém disse a ele que a tigela já tinha dono."}
   - {when: {weather: chuva}, text: "Chuva no telhado do forno vira vapor. A gente trabalha dentro de uma nuvem.", reply: "Pelo menos a nuvem é quente."}

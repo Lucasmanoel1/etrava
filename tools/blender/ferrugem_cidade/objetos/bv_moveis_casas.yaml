@@ -1,0 +1,20 @@
+# D-246: móveis das casas de Brasa-Velha. Formas em ferrugem_cidade/moveis_casas.py; pegadas em content/props/brasa_casas.yaml.
+tipo: moveis_brasa
+id: bv_moveis_casas
+quadro: [260, 230]
+ancora: [130, 146]
+manifesto:
+  - {id: prop.bv_c_cama_tijolo, folhas: [bv_c_cama_tijolo]}
+  - {id: prop.bv_c_caixao, folhas: [bv_c_caixao]}
+  - {id: prop.bv_c_tijolos, folhas: [bv_c_tijolos]}
+  - {id: prop.bv_c_mesa_mapas, folhas: [bv_c_mesa_mapas]}
+  - {id: prop.bv_c_varal_mapas, folhas: [bv_c_varal_mapas]}
+  - {id: prop.bv_c_risco, folhas: [bv_c_risco]}
+elementos:
+  - {nome: bv_c_cama_tijolo, forma: cama_tijolo}
+  - {nome: bv_c_caixao, forma: caixao}
+  - {nome: bv_c_tijolos, forma: tijolos}
+  - {nome: bv_c_mesa_mapas, forma: mesa_mapas}
+  - {nome: bv_c_varal_mapas, forma: varal_mapas}
+  - {nome: bv_c_risco, forma: risco}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

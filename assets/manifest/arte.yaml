@@ -5018,11 +5018,11 @@
   file: "arte/personagens/mina.png"
   meta: "arte/personagens/mina.json"
   frame:
-  - 64
-  - 72
+  - 92
+  - 76
   anchor:
-  - 32.0
-  - 67.0
+  - 46.0
+  - 61.0
   directions: 8
   animations:
     parado:
@@ -5046,11 +5046,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/mina.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.moleiro"
   type: "spritesheet"
   file: "arte/personagens/moleiro.png"
@@ -5408,11 +5412,11 @@
   file: "arte/personagens/quirino.png"
   meta: "arte/personagens/quirino.json"
   frame:
-  - 44
-  - 65
+  - 72
+  - 71
   anchor:
-  - 22.0
-  - 61.0
+  - 36.0
+  - 58.0
   directions: 8
   animations:
     parado:
@@ -5436,11 +5440,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/quirino.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.rede_saran"
   type: "spritesheet"
   file: "arte/personagens/rede_saran.png"
@@ -5526,11 +5534,11 @@
   file: "arte/personagens/rui.png"
   meta: "arte/personagens/rui.json"
   frame:
-  - 44
-  - 62
+  - 70
+  - 69
   anchor:
-  - 22.0
-  - 59.0
+  - 35.0
+  - 57.0
   directions: 8
   animations:
     parado:
@@ -5554,11 +5562,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/rui.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.saqueador"
   type: "spritesheet"
   file: "arte/personagens/saqueador.png"
@@ -5705,11 +5717,11 @@
   file: "arte/personagens/silvana.png"
   meta: "arte/personagens/silvana.json"
   frame:
-  - 46
-  - 62
+  - 74
+  - 70
   anchor:
-  - 23.0
-  - 59.0
+  - 37.0
+  - 57.0
   directions: 8
   animations:
     parado:
@@ -5733,11 +5745,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/silvana.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.taberneira"
   type: "spritesheet"
   file: "arte/personagens/taberneira.png"
@@ -5831,11 +5847,11 @@
   file: "arte/personagens/teodoro.png"
   meta: "arte/personagens/teodoro.json"
   frame:
-  - 46
-  - 72
+  - 90
+  - 84
   anchor:
-  - 23.0
-  - 69.0
+  - 45.0
+  - 62.0
   directions: 8
   animations:
     parado:
@@ -5859,11 +5875,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/teodoro.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.tisa"
   type: "spritesheet"
   file: "arte/personagens/tisa.png"
@@ -6084,11 +6104,11 @@
   file: "arte/personagens/vicente.png"
   meta: "arte/personagens/vicente.json"
   frame:
-  - 46
-  - 64
+  - 72
+  - 70
   anchor:
-  - 23.0
-  - 60.0
+  - 36.0
+  - 58.0
   directions: 8
   animations:
     parado:
@@ -6112,11 +6132,15 @@
       start: 23
       frames: 6
       fps: 5.0
+    dormir:
+      start: 29
+      frames: 4
+      fps: 2.0
   role: "comum"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/vicente.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.vulto"
   type: "spritesheet"
   file: "arte/personagens/vulto.png"
@@ -6402,6 +6426,80 @@
     \ pixelizador"
   license: "proprio"
   set: "ferrugem"
+- id: "prop.bv_c_caixao"
+  type: "sprite"
+  file: "arte/objetos/bv_c_caixao.png"
+  anchor:
+  - 64.0
+  - 66.0
+  meta: "arte/objetos/bv_c_caixao.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_c_cama_tijolo"
+  type: "sprite"
+  file: "arte/objetos/bv_c_cama_tijolo.png"
+  anchor:
+  - 64.0
+  - 66.0
+  emissive: "arte/objetos/bv_c_cama_tijolo_brilho.png"
+  meta: "arte/objetos/bv_c_cama_tijolo.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_c_mesa_mapas"
+  type: "sprite"
+  file: "arte/objetos/bv_c_mesa_mapas.png"
+  anchor:
+  - 64.0
+  - 66.0
+  meta: "arte/objetos/bv_c_mesa_mapas.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_c_risco"
+  type: "sprite"
+  file: "arte/objetos/bv_c_risco.png"
+  anchor:
+  - 64.0
+  - 66.0
+  meta: "arte/objetos/bv_c_risco.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_c_tijolos"
+  type: "sprite"
+  file: "arte/objetos/bv_c_tijolos.png"
+  anchor:
+  - 64.0
+  - 66.0
+  emissive: "arte/objetos/bv_c_tijolos_brilho.png"
+  meta: "arte/objetos/bv_c_tijolos.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
+- id: "prop.bv_c_varal_mapas"
+  type: "sprite"
+  file: "arte/objetos/bv_c_varal_mapas.png"
+  anchor:
+  - 64.0
+  - 66.0
+  meta: "arte/objetos/bv_c_varal_mapas.json"
+  scale: 2
+  set: "ferrugem"
+  source: "Blender (tools/blender/ferrugem_cidade/objetos/bv_moveis_casas.yaml) +\
+    \ pixelizador"
+  license: "proprio"
 - id: "prop.bv_cadinho"
   type: "sprite"
   file: "arte/construcoes/bv_cadinho.png"

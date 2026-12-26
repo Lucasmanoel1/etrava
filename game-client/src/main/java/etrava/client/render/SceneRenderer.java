@@ -887,7 +887,8 @@ public final class SceneRenderer implements Disposable {
             float alpha = 1f;
             if (playerDrawn && player != null) { // objeto na frente do jogador e cobrindo-o (RF-023)
                 float ppx = sx(player.x, player.y), ppy = sy(player.x, player.y, 0.9);
-                if (ppx > left + w * 0.12f && ppx < left + w * 0.88f && ppy > bottom + 8 && ppy < bottom + h * 0.92f) {
+                if (ppx > left + w * 0.12f && ppx < left + w * 0.88f && ppy > bottom + 8 && ppy < bottom + h * 0.92f
+                        && (!movel(s) || cobreMovel(s, ppx, ppy))) {
                     // altura em metros = pixels do quadro acima da âncora (altura do manifesto) / Z_PX
                     boolean marcoAlto = sp.anchorY() * px / IsoProjection.Z_PX > MARCO_ALTO_METROS;
                     alpha = marcoAlto ? OCCLUDED_ALPHA_MARCO_ALTO : OCCLUDED_ALPHA;
@@ -1033,6 +1034,14 @@ public final class SceneRenderer implements Disposable {
         }
         if (cama) a.z = ALTURA_COLCHAO;
         a.assento = melhor;
+    }
+
+    private static boolean movel(Static s) { return s.def() != null && ("mobilia".equals(s.def().category()) || "objeto".equals(s.def().category())); }
+
+    /** Pelo tamanho de verdade do móvel (pegada e altura): o quadro da imagem pode ter muita margem vazia (D-246). */
+    private static boolean cobreMovel(Static s, float ppx, float ppy) {
+        return ppx > sx(s.x0(), s.y1()) && ppx < sx(s.x1(), s.y0())
+                && ppy > sy(s.x1(), s.y1(), 0) && ppy < sy(s.x0(), s.y0(), s.def().height());
     }
 
     private void drawActor(ActorDraw a, float animTime, boolean mask) {

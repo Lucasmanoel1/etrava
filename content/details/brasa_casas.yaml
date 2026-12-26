@@ -1,0 +1,125 @@
+# O que se examina nas casas de Brasa-Velha (D-246).
+- id: bb_mina_pedras
+  area: bv_casa_mina
+  at: [7.6, 1.45]
+  name: Prateleira
+  reach: 2.0
+  see:
+    - {text: "Uma faca, um pão embrulhado, e quatro pedras de rio em fila, do tamanho de um punho de criança. O resto da casa tem fuligem. As pedras, não."}
+  deep: {min: 22, text: "A terceira é mais lisa que as outras, de tanto ser pegada. Quem deita naquela cama fica de frente para elas."}
+- id: bb_mina_cadeira
+  area: bv_casa_mina
+  at: [3.1, 1.7]
+  name: Cadeira junto do fogo
+  reach: 1.9
+  see:
+    - {text: "Uma cadeira boa, perto do calor, com um avental de homem dobrado no encosto. O couro foi engraxado há pouco. Ela come no banco."}
+- id: bb_mina_porta
+  area: bv_casa_mina
+  at: [6.6, 1.4]
+  name: Os ferrolhos
+  reach: 1.9
+  see:
+    - {text: "Três ferrolhos. O de cima é de quando ela não alcançava: no batente, bem embaixo, há o buraco de outro, à altura de uma menina."}
+
+- id: bb_silvana_estante
+  area: bv_casa_silvana
+  at: [2.4, 1.5]
+  name: Tijolos com nome
+  reach: 2.0
+  see:
+    - {when: {flag: leu_livro_do_forno}, text: "São os mesmos nomes do livro, na mesma ordem. No livro ela escreve o turno. Aqui, embaixo de cada um, há uma palavra só: \"assobiava\", \"canhoto\", \"devia-me um ovo\"."}
+    - {text: "Um tijolo por pessoa, com o nome a tinta e, embaixo, uma palavra só: \"assobiava\", \"canhoto\", \"devia-me um ovo\". Ela os tira do forno quando a parede é trocada."}
+- id: bb_silvana_cru
+  area: bv_casa_silvana
+  at: [7.4, 1.5]
+  name: Um tijolo cru
+  reach: 2.0
+  see:
+    - {text: "Na prateleira de cima, longe dos outros, um tijolo de barro que ainda não foi ao forno. Não tem tinta."}
+  deep: {min: 22, text: "Tem lápis. O nome é o dela, e a palavra de baixo foi apagada e escrita muitas vezes. Hoje está em branco."}
+- id: bb_silvana_caderno
+  area: bv_casa_silvana
+  at: [7.2, 4.4]
+  name: Caderno na mesa
+  reach: 1.9
+  see:
+    - {text: "Este não é o livro do forno. Uma linha por dia, e quase todos os dias a mesma linha: \"Hoje voltaram todos.\" Ela nunca pôs aspas de repetição."}
+
+- id: bb_teo_caixao
+  area: bv_casa_teodoro
+  at: [2.4, 4.2]
+  name: Caixão de mostruário
+  reach: 2.0
+  see:
+    - text: "Forro vermelho, alça de latão, tampa com plaquinha em branco. Um cartão: \"Experimente. O senhor vai acabar comprando.\""
+      choices:
+        - {text: "(deitar um pouco)", when: {not: {flag: bb_deitou_no_caixao}}, effects: [{setFlag: bb_deitou_no_caixao}, {opinion: {npc: teodoro, add: 3}}], goto: deitou}
+        - {text: "(deixar para mais tarde)"}
+  nodes:
+    deitou: {text: "É mais confortável do que a sua cama. Teodoro tira o chapéu, põe a mão no peito e diz, comovido: \"Era pontual.\" Depois: \"Não se levante já. Combina muito.\""}
+- id: bb_teo_cadeiras
+  area: bv_casa_teodoro
+  at: [7.1, 7.6]
+  name: Três cadeiras
+  reach: 2.0
+  see:
+    - {text: "Três cadeiras voltadas para o lugar onde ele ensaia. Numa há um lenço, noutra um xale. Na terceira ele pôs um prego, em pé, com um laço preto."}
+- id: bb_teo_lista
+  area: bv_casa_teodoro
+  at: [8.4, 1.45]
+  name: Dois livros de contas
+  reach: 1.9
+  see:
+    - {when: {flag: j1_briga_da_divida}, text: "No livro grosso, dois credores riscados e uma linha nova: \"rodada no Cadinho, a mais bonita da minha vida, prejuízo total\"."}
+    - {text: "O grosso é de vendas, e tem uma página usada. O fino está cheio."}
+  deep: {min: 20, text: "No fino só há nomes e datas. São os que saíram pelo portão sem ninguém para dar adeus. Na coluna do preço, em todos: \"cortesia\"."}
+
+- id: bb_quirino_bacia
+  area: bv_casa_quirino
+  at: [2.4, 4.2]
+  name: Mesa de desenhar
+  reach: 2.0
+  see:
+    - {when: {flag: leu_mapa_quirino_b}, text: "Mapas antigos de ontem. Um banho de chá para envelhecer dez anos, dois para trinta. O do Posto não tem cópia aqui, nem rascunho: esse ele não fez."}
+    - {text: "Mapas antigos de ontem. Um banho de chá para envelhecer dez anos, dois para trinta. Num papel de provas ele treina a letra tremida do avô."}
+- id: bb_quirino_chapeu
+  area: bv_casa_quirino
+  at: [5.7, 1.4]
+  name: Um chapéu
+  reach: 1.8
+  see:
+    - {text: "Pendurado num prego, atrás de onde a porta abre, um chapéu. Quem entra tapa ele com a porta. Quem sai está olhando para a rua."}
+- id: bb_quirino_desenho
+  area: bv_casa_quirino
+  at: [1.4, 5.6]
+  name: Papel na parede
+  reach: 2.0
+  see:
+    - {text: "Uma rua só, a carvão, desenhada por criança: sete casas, um cachorro, um forno do tamanho do céu. É o único mapa da casa sem preço no canto."}
+  deep: {min: 18, text: "As sete casas estão no lugar certo, com o número certo de passos entre as portas. Embaixo, na letra de Quirino, a lápis: \"este presta\"."}
+
+- id: bb_cob_risco
+  area: bv_casa_cobradores
+  at: [4.6, 5.4]
+  name: Risco de giz
+  reach: 1.9
+  see:
+    - {when: {any: [{npc: {id: rui, status: departed}}, {npc: {id: vicente, status: departed}}]}, text: "Um risco de giz que ninguém vai refazer. De um lado, o chão varrido. Do outro, um pano bordado, esquecido ou deixado."}
+    - {text: "Um risco de giz, reforçado muitas vezes, divide o quarto. De um lado tudo está em esquadro. Do outro há migalhas até a linha, e nem uma depois dela."}
+- id: bb_cob_balcao
+  area: bv_casa_cobradores
+  at: [2.6, 4.0]
+  name: A mesa de Vicente
+  reach: 2.6
+  see:
+    - {text: "Uma mesa posta como balcão: cadeira atrás, tinteiro à direita, longe do cotovelo. Do lado de cá, no chão, ele marcou a giz onde fica a fila."}
+  deep: {min: 20, text: "Uma folha inteira com a mesma linha, copiada de alguém de letra bonita: \"Recebido. Garran.\" As últimas já enganariam o Garran."}
+- id: bb_cob_cartas
+  area: bv_casa_cobradores
+  at: [7.6, 4.0]
+  name: O caixote de Rui
+  reach: 1.9
+  see:
+    - {text: "Um pano bordado com couves faz de toalha num caixote. Em cima, uma carta começada: \"Mãe, aqui está tudo\". O resto da folha tem contas."}
+  deep: {min: 18, text: "Há outras debaixo, todas começadas. Só numa ele passou de \"tudo\": \"tudo caro, e eu queria\". Dobrou essa em oito."}

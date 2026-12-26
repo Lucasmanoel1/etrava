@@ -29,6 +29,11 @@ act2:
   - {text: "Sal caro, vela cara, papel caro. Só a lembrança continua de graça, e pesa igual.", reply: "Eu ajudo a carregar uma.", back: "Então escuta, um dia desses. É assim que se carrega."}
   - {text: "Hoje ninguém se machucou. Escrevi isso também; é a linha de que eu mais gosto.", reply: "É uma linha bonita.", back: "É a mais curta também."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: visto.bb_silvana_cru.fundo}, text: "O tijolo sem forno é meu. Ainda não achei a palavra.", reply: "\"Lembrava\".", back: "Muito bonita. Muito comprida. Vou pensar."}
+  - {when: {here: bv_casa_silvana}, text: "Aquele ali me devia um ovo. Trinta anos. Eu cobro toda Páscoa.", reply: "E ele paga?", back: "Fica quieto. É o jeito dele de dever."}
+  - {when: {here: bv_casa_silvana}, text: "Dizem que é triste, a minha parede. Triste é parede sem ninguém.", reply: "Está bem acompanhada.", back: "E não fazem barulho com a colher."}
+  - {when: {here: bv_casa_silvana}, text: "Hoje voltaram todos. Escrevi antes do chá, para não dar azar.", reply: "É a melhor linha do dia.", back: "É a única que eu sei de cor."}
   # D-228: reage ao que o jogador examinou ou mexeu; passa na frente das outras, uma vez só
   - {now: true, when: {flag: visto.velas_sete.fundo}, text: "Você ficou de cócoras diante do sete, olhando a cera. Achou o que queria?", reply: "São da mesma mão. Uma vida inteira.", back: "Tem mão que não aprende a parar. Deixa ela."}
   - {when: {weather: chuva}, text: "Chuva no pátio lava a escória. Por um dia o chão fica da cor de antes.", reply: "Que cor era?", back: "Vermelho de tijolo novo. Olha ali."}

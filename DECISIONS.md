@@ -1840,3 +1840,15 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Seis corpos próprios** para os moradores novos, em vez de figurantes repetidos. Quatro móveis novos: mesa de dormente, mudança amarrada (com estado), prelo e esteiras.
 - **Crônicas de referência regravadas:** nenhum arco mudou; entraram as caixas de Olga.
 - **Máquina:** `renderArt` rodado com `-Pprocessos=3`; o `local.properties` ainda diz 5, acima do limite combinado.
+
+## D-246 — As catorze portas de Brasa-Velha
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim ao próximo passo da D-245. Espinha em `docs/expansao/demo/BRASA-CASAS.md`.
+- **Cinco cômodos** (Mina, Silvana, Teodoro, Quirino e a casa que Rui e Vicente dividem) e **nove portas que só respondem**. Descartado: abrir a casa de Juna, que vive nos fornos, e a de Nonô, porque o cão é do arco B2.
+- **Rotinas mudadas** para que alguém esteja acordado em casa: Mina das 18 às 21 h, Silvana até 21h30, Teodoro das 17 às 19 h, Quirino das 22 à meia-noite, Rui até as 22 h. Sem isso, toda casa só teria gente dormindo.
+- **A casa dos cobradores não tem tranca.** De dia se entra; às 19 h Rui acha quem está lá. Se a Rota sair da cidade, a casa fica aberta e vazia.
+- **O reservado dos cobradores é meio quarto:** o lado de Vicente, além de um risco de giz.
+- **As quatro pedras de Mina** são indício, sem dar fato nem confirmar nada: quem já sabe dos quatro da carroça entende.
+- **Seis móveis novos** (cama de tijolo, caixão, estante de tijolos, mesa e varal de mapas, risco de giz) e **seis corpos** refeitos com a pose de dormir.
+- **Banco de tijolo serve de assento** em toda Brasa-Velha: quem bebe perto de um deles se senta.
+- **Móvel e objeto só ficam translúcidos** quando a pegada e a altura cobrem o jogador, não o quadro da imagem, que pode ter margem vazia. O fogareiro de chapa passou a iluminar.
+- **Crônicas de referência regravadas:** só o hash mudou; nenhum arco foi afetado.

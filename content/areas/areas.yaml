@@ -284,6 +284,11 @@
     - {spot: pratico_porta, to: bv_pratico, spawn: porta}
     - {spot: casa_fornos_porta, to: bv_casa_fornos, spawn: porta}
     - {spot: rota_porta, to: bv_rota, spawn: porta}
+    - {spot: casa_2_porta, to: bv_casa_mina, spawn: porta}   # D-246
+    - {spot: casa_5_porta, to: bv_casa_silvana, spawn: porta}
+    - {spot: casa_6_porta, to: bv_casa_teodoro, spawn: porta}
+    - {spot: casa_7_porta, to: bv_casa_quirino, spawn: porta}
+    - {spot: casa_10_porta, to: bv_casa_cobradores, spawn: porta}
   wakeAt: brasa_velha/rua
 
 # R5-11: os cinco interiores de Brasa-Velha. Entra-se por eles pelas portas da cidade (R5-13) ou pelo
@@ -705,3 +710,64 @@
   ambience: amb.interior
   exits:
     - {spot: porta, to: fornal_meio, spawn: casa_tracado_2}
+
+# D-246: as cinco casas de Brasa-Velha que se abrem.
+- id: bv_casa_mina
+  name: A casa de Mina
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_mina.tmj
+  mapPos: [0.61, 0.29]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: casa_2_porta}
+
+- id: bv_casa_silvana
+  name: A casa de Mestra Silvana
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_silvana.tmj
+  mapPos: [0.66, 0.29]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: casa_5_porta}
+
+- id: bv_casa_teodoro
+  name: A casa de Teo das Contas
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_teodoro.tmj
+  mapPos: [0.67, 0.29]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: casa_6_porta}
+
+- id: bv_casa_quirino
+  name: A casa de Quirino
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_quirino.tmj
+  mapPos: [0.68, 0.29]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: casa_7_porta}
+
+- id: bv_casa_cobradores
+  name: A casa dos cobradores
+  place: Brasa-Velha
+  location: brasa_velha
+  map: bv_casa_cobradores.tmj
+  mapPos: [0.69, 0.29]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: brasa_velha, spawn: casa_10_porta}

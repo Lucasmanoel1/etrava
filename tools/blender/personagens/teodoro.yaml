@@ -4,14 +4,15 @@ tipo: personagem
 id: teodoro
 manifesto: {id: personagem.teodoro, papel: comum}
 ficha:
+  dorme: true
   idade: 52
   oficio: vendedor de funerais (a gente viva)
   traco: casaco preto longo + chapéu alto + bigode aparado + livro de contas
   postura: ereta, mãos à frente, passo medido de cortejo
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [120, 104]   # D-246: cabe deitado, de chapéu
+ancora: [60, 80]
 direcoes: 8
 jeito: {passada: 0.9, fps: 7.5, balanco: 0.5}
 corpo: {altura: 1.80, corpo: magro, cabeca: 1.1}

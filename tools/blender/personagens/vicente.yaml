@@ -4,14 +4,15 @@ tipo: personagem
 id: vicente
 manifesto: {id: personagem.vicente, papel: comum}
 ficha:
+  dorme: true
   idade: 38
   oficio: cobrador da Rota
   traco: gibão de couro + faixa da Rota em latão no peito + corpo largo + sorriso de quem já almoçou
   postura: ereta, peito aberto, polegar no cinto
   trabalho: nenhum
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [88, 104]   # D-246: cabe deitado
+ancora: [44, 80]
 direcoes: 8
 jeito: {passada: 1.0, fps: 8.5, balanco: 0.6}
 corpo: {altura: 1.78, corpo: largo, barriga: 0.4, bracos: 1.1, cabeca: 1.15}

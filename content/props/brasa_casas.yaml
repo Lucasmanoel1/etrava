@@ -1,0 +1,8 @@
+# D-246: móveis das casas de Brasa-Velha (formas em tools/blender/ferrugem_cidade/moveis_casas.py). Pegada muda colisão.
+- {id: bv_c_cama_tijolo, category: mobilia, footprint: [2.0, 1.0], height: 0.75, blocks: true}
+- {id: bv_c_caixao, category: mobilia, footprint: [2.0, 1.0], height: 0.9, blocks: true}
+- {id: bv_c_tijolos, category: mobilia, footprint: [2.0, 0.6], height: 1.85, blocks: true,
+   lights: [{offset: [0.7, 0.08, 1.85], radius: 2.2, color: [1.0, 0.72, 0.42]}]}
+- {id: bv_c_mesa_mapas, category: mobilia, footprint: [2.0, 1.0], height: 1.0, blocks: true}
+- {id: bv_c_varal_mapas, category: mobilia, footprint: [2.0, 0.5], height: 1.8, blocks: true}
+- {id: bv_c_risco, category: objeto, footprint: [0.3, 4.0], height: 0.02, blocks: false}

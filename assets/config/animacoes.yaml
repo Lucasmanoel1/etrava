@@ -18,8 +18,8 @@ lugares:
             arvore_velha, arvore_morta, marco, estaca, poco, carroca, barril, fn_carvao, fn_sacaria, fn_varal, fn_tanque]
     terrenos: [plantio]
     alcance: 1.6
-  sentado: {props: [banco, fn_banco_comprido], alcance: 1.6}
-  dormir: {props: [cama, fn_cama_ferro, fn_beliche], alcance: 1.6}
+  sentado: {props: [banco, fn_banco_comprido, bv_m_banco_tijolo], alcance: 1.6}
+  dormir: {props: [cama, fn_cama_ferro, fn_beliche, bv_m_catre_ferro, bv_c_cama_tijolo, bv_c_caixao], alcance: 1.6}
 
 # Golpe do jogador pela arma na mão principal (V3): o item escolhe a animação; sem arma, o punho
 # (corte). O golpe forte (habilidade pesada) é sempre o pesado. Inimigos usam o golpe da folha

@@ -4,14 +4,15 @@ tipo: personagem
 id: mina
 manifesto: {id: personagem.mina, papel: comum}
 ficha:
+  dorme: true
   idade: 26
   oficio: fundidora
   traco: lenço escuro na cabeça + luvas grossas + avental de couro longo claro + vara de ferro (atiçador)
   postura: ereta, ombro baixo, olha de lado; as mãos nunca ficam vazias
   trabalho: nenhum   # a vara fica sempre na mão (com tarefa a ferramenta some do parado, D-113)
 pixelorama: true
-quadro: [64, 80]
-ancora: [32, 72]
+quadro: [120, 104]   # D-246: cabe deitada, com a vara
+ancora: [60, 80]
 direcoes: 8
 jeito: {passada: 1.05, fps: 8.5, balanco: 0.8}
 corpo: {altura: 1.58, corpo: largo, sexo: f, bracos: 1.15, cabeca: 1.15}

@@ -8,7 +8,27 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## As oito portas do Fundo e do Meio de Fornal (D-245) — PARADA
+## As catorze portas de Brasa-Velha (D-246) — PARADA
+**Feito (2026-12-26):** onda 3 de `CASAS-ABERTAS.md`; espinha em `docs/expansao/demo/BRASA-CASAS.md`. Com ela, toda porta do censo responde.
+- **Cinco casas se abrem:** Mina, Mestra Silvana, Teodoro, Quirino e a dos cobradores Rui e Vicente. As outras nove respondem pela porta.
+- **Rotinas novas:** os seis moradores passam a noite em casa e dormem na cama, à vista. Antes sumiam na porta.
+- **Seis móveis:** cama de tijolo morno, caixão, estante de tijolos com nome, mesa e varal de mapas, risco de giz.
+- No Cadinho, quem bebe pode se sentar no banco de tijolo.
+- **Dois defeitos antigos corrigidos** nos interiores da cidade: móvel ficava translúcido sem cobrir o jogador, e o fogareiro aceso não iluminava.
+
+**Como ver:** ir a Brasa-Velha (console: `area brasa_velha`). Teodoro recebe das 17 às 19 h, Silvana das 19 às 21, os cobradores das 19 às 22, Quirino das 22 à meia-noite. Mina, das 18 às 21, só abre a conhecidos: `opiniao mina 12`. Capturas: `docs/capturas/casas_brasa/` (`-Proteiro=casas_brasa`).
+
+**Testes:** 607 verdes (`CasasTest` tem 22); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 416/0; VT-03 192/0; AT-16 ok; 12 capturas, 0 problema de limites. Crônicas de referência regravadas: só o hash mudou.
+
+**Não resolvido:**
+- As falas das catorze portas e as aberturas novas pedem leitura do diretor.
+- Juna, Dalva, Abdon, Tisa e Nonô ainda dormem fora de cena.
+- `local.properties` ainda pede 5 Blender ao mesmo tempo; o limite combinado é 3. Usar `-Pprocessos=3`.
+- Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** com o sim, medir o desempenho e refazer o pacote da demo com as três ondas de casas dentro.
+
+## As oito portas do Fundo e do Meio de Fornal (D-245)
 **Feito (2026-12-26):** onda 2 de `CASAS-ABERTAS.md`; espinha em `docs/expansao/demo/FORNAL-CASAS.md`.
 - **Cinco casas se abrem:** Brill, Olga Pruss, Rassen, Hask e Rosa Trenk. Dois cortiços só respondem pela porta. Hask ganhou casa: a porta dele era um ponto solto no meio da rua.
 - **Seis moradores novos**, com corpo próprio, rotina, falas e recusas. Hask e Trenk jantam, trabalham e dormem em casa.

@@ -1,0 +1,17 @@
+# D-246: o que há para levar nas casas de Brasa-Velha.
+- id: bau_rui
+  name: Baú de Rui
+  at: bv_casa_cobradores/bau
+  owner: rui
+  restockDays: 0
+  items:
+    - {item: camisa_linho, qty: 1}
+    - {item: maca, qty: 1}
+- id: bau_quirino
+  name: Baú roído
+  at: bv_casa_quirino/bau
+  owner: quirino
+  restockDays: 0
+  items:
+    - {item: queijo, qty: 1}
+    - {item: broche, qty: 1}

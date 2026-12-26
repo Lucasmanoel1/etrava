@@ -47,11 +47,16 @@ act2:
   - {text: "O portão vive lotado. Tanta gente se despedindo de graça; lamentável.", reply: "Cobre pelo lenço.", back: "Lenço! Um ramo inteiro parado!"}
   - {text: "Minha bota range no minuto de silêncio. Estou pensando em fazer o silêncio descalço.", reply: "Descalço o silêncio esfria.", back: "Mas ganha verdade."}
 any:
+  # D-246: a casa
+  - {now: true, when: {flag: bb_deitou_no_caixao}, text: "O senhor deitou tão bem! Há gente que leva a vida inteira e não aprende.", reply: "Era macio.", back: "Era? É! Não fale de si no passado, que eu me emociono."}
+  - {now: true, when: {flag: visto.bb_teo_lista.fundo}, text: "O livro fino não é para fregueses. O senhor não leu.", reply: "Não li que era cortesia.", back: "Obrigado. A discrição também não se cobra."}
+  - {when: {here: bv_casa_teodoro}, text: "Estou ensaiando. O senhor faz a viúva ou o primo que chegou tarde?", reply: "O primo.", back: "Chegou cedo demais! Saia e entre outra vez, ofegante."}
+  - {when: {here: bv_casa_teodoro}, text: "Durmo no mostruário. Se eu morrer de noite, já está feito metade do serviço.", reply: "E a outra metade?", back: "O pagamento. Essa é que me preocupa."}
   - {when: {weather: chuva}, text: "Chuva é o tempo certo para uma despedida. Molha o chapéu e ninguém repara no olho.", reply: "Hoje então todo mundo está se despedindo."}
   - {when: {weather: sol}, text: "Sol forte. Tão bonito que dá vontade de encomendar alguma coisa.", reply: "Uma sombra, por favor.", back: "Tenho em preto."}
   - {when: {weather: nublado}, text: "Céu de velório, finalmente. Hoje eu vendo.", reply: "Eu não vim comprar o céu.", back: "Ele é só a vitrine."}
   - {when: {time: {hourFrom: 8, hourTo: 10}}, text: "Primeiro freguês do dia. Não compra nada, mas é o primeiro, e o primeiro dá sorte.", reply: "Dou sorte, então.", back: "E sai barata. Obrigado, senhor."}
-  - {when: {time: {hourFrom: 17, hourTo: 23}}, text: "No Cadinho eu não trabalho. Só observo, com carinho, quem anda precisando.", reply: "E o que o senhor vê?", back: "Que o Quirino vai viver muito. É desanimador."}
+  - {when: {here: bv_cadinho}, text: "No Cadinho eu não trabalho. Só observo, com carinho, quem anda precisando.", reply: "E o que o senhor vê?", back: "Que o Quirino vai viver muito. É desanimador."}
   - {when: {opinion: {npc: npc, min: 25}}, text: "Para o senhor eu faria a despedida quase de graça. Com carinho, cobro pouco.", reply: "Pouco quanto?", back: "O que o senhor quiser que digam. Por palavra."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Ah, o senhor. Ainda vivo, pelo visto.", reply: "Teimosamente.", back: "É uma linda palavra. Posso usar?"}
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "O senhor está corado e suando. Não quero vender nada, mas tenho o catálogo aqui.", reply: "Tire o catálogo da minha frente.", back: "Tirado. Beba água. Isso eu digo de graça."}

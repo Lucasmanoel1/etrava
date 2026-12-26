@@ -11,8 +11,9 @@ about: "Vende funerais para gente viva."
 schedule:
   - {from: "18:00", to: "02:00", do: festejar, at: bv_cadinho/mesa_a, when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}}
   - {from: "08:00", to: "17:00", do: vender, at: brasa_velha/patio_banca_1}
-  - {from: "17:00", to: "23:00", do: beber, at: bv_cadinho/mesa_a}
-  - {from: "23:00", to: "08:00", do: dormir, at: brasa_velha/casa_6_porta, hidden: true}
+  - {from: "17:00", to: "19:00", do: conversar, at: bv_casa_teodoro/ensaio}   # D-246: ensaia para as cadeiras
+  - {from: "19:00", to: "23:00", do: beber, at: bv_cadinho/mesa_a}
+  - {from: "23:00", to: "08:00", do: dormir, at: bv_casa_teodoro/cama}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Tenho um caixão do seu tamanho. Está em promoção até você calar a boca."
   - "Fúnebre é ter que te ouvir de graça."

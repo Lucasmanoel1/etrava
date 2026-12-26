@@ -365,4 +365,56 @@ class CasasTest {
             assertTrue(passos(sim, 400).stream().noneMatch(e -> e instanceof SimEvent.PostoParaFora));
         }
     }
+
+    // ---------------------------------------------------------------- Brasa-Velha (D-246)
+
+    @Test
+    void emBrasaVelhaCadaCasaTemASuaHora() {
+        for (var c : java.util.Map.of("bb_silvana", 20.0, "bb_teodoro", 18.0, "bb_quirino", 22.5, "bb_cobradores", 20.0).entrySet()) {
+            Simulation sim = em("brasa_velha", c.getValue());
+            baterEm(sim, c.getKey());
+            assertTrue(dentro(sim, c.getKey()), c.getKey());
+            assertFalse(sim.stateWorld().flag("casa.intruso"), c.getKey());
+        }
+        Simulation sim = em("brasa_velha", 19.5);
+        assertTrue(baterEm(sim, "bb_mina").stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu p && "mina".equals(p.npcId())));
+        assertFalse(dentro(sim, "bb_mina"), "Mina não abre a quem mal conhece");
+        sim = em("brasa_velha", 19.5);
+        sim.applyNow(List.of(new etrava.sim.rules.Effect.Opinion("mina", 10)));
+        baterEm(sim, "bb_mina");
+        assertTrue(dentro(sim, "bb_mina"));
+    }
+
+    @Test
+    void todaPortaDeBrasaVelhaResponde() {
+        var portas = content.area("brasa_velha").spots().keySet().stream().filter(p -> p.matches("casa_\\d+_porta")).toList();
+        assertEquals(14, portas.size());
+        for (String porta : portas) {
+            CasaDef casa = content.casas().values().stream().filter(c -> ("brasa_velha/" + porta).equals(c.porta())).findFirst().orElseThrow(() -> new AssertionError(porta + " é muda"));
+            for (double hora : new double[] {3, 11}) {
+                if (casa.destrancada()) continue;
+                Simulation sim = em("brasa_velha", hora);
+                assertTrue(baterEm(sim, casa.id()).stream().anyMatch(e -> e instanceof SimEvent.PortaRespondeu), casa.id() + " às " + hora);
+            }
+        }
+    }
+
+    /** Ninguém tranca a casa da Rota: de dia se entra; às sete da noite Rui acha quem está lá. */
+    @Test
+    void ruiAchaQuemEntrouNaCasaDosCobradores() {
+        Simulation sim = em("brasa_velha", 18.8);
+        baterEm(sim, "bb_cobradores");
+        assertTrue(dentro(sim, "bb_cobradores"));
+        List<SimEvent> ev = passos(sim, (int) (0.9 * sim.view().clock().ticksPerHour()));
+        assertTrue(ev.stream().anyMatch(e -> e instanceof SimEvent.DeedSeen d && "invasao".equals(d.deedId())));
+    }
+
+    @Test
+    void oRiscoDeGizTemDono() {
+        Simulation sim = em("brasa_velha", 20);
+        baterEm(sim, "bb_cobradores");
+        ir(sim, 3.9, 4.0);
+        assertTrue(passos(sim, 3).stream().anyMatch(e -> e instanceof SimEvent.AmbientLine l && "rui".equals(l.npcId())));
+        assertTrue(passos(sim, 190).stream().anyMatch(e -> e instanceof SimEvent.PostoParaFora));
+    }
 }

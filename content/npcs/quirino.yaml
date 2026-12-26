@@ -12,7 +12,8 @@ schedule:
   - {from: "18:00", to: "02:00", do: festejar, at: bv_cadinho/mesa_b, when: {all: [{flag: j1_noite_da_despedida}, {not: {flag: j1_noite_encerrada}}]}}
   - {from: "08:00", to: "18:00", do: vender, at: brasa_velha/patio_banca_2}
   - {from: "18:00", to: "22:00", do: beber, at: bv_cadinho/mesa_b}
-  - {from: "22:00", to: "08:00", do: dormir, at: brasa_velha/casa_7_porta, hidden: true}
+  - {from: "22:00", to: "00:00", do: escrever, at: bv_casa_quirino/mesa}   # D-246: envelhece mapa
+  - {from: "00:00", to: "08:00", do: dormir, at: bv_casa_quirino/cama}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Vendo mapa. O do inferno está em promoção, e você já sabe o caminho."
   - "Juro pela minha mãe que não te vi. Viu? Já não te vejo."

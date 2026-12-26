@@ -221,10 +221,13 @@ public final class GenerateBrasaVelha {
         reservas.add(new Caixa(8.2, 36, 11.8, 69));       // a rua do portão, que sobe ao pátio
     }
 
+    /** D-246: Mina, Silvana, Teodoro, Quirino, e a dos dois cobradores. As outras só respondem pela porta. */
+    private static final java.util.Set<Integer> CASAS_QUE_ABREM = java.util.Set.of(2, 5, 6, 7, 10);
+
     /** Casa de morador: a porta ao sul, o ponto casa_N_porta diante dela. */
     private void casa(MapBuilder m, int n, double cx, double cy) {
         if (n > 2) estrutura(m, "bv_casa_tijolo", cx, cy);
-        porta(m, "casa_" + n, cx, cy + 3.0, false);
+        porta(m, "casa_" + n, cx, cy + 3.0, CASAS_QUE_ABREM.contains(n));
     }
 
     /** A trilha de escória batida do pátio ao bairro abandonado do sul: nada pode ficar nela. */

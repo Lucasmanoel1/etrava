@@ -449,3 +449,208 @@
   falas:
     nao: ["Aqui não é cortiço. É residência coletiva. Bom dia.", "Entrega é pela lateral. Visita também. Não temos lateral.", "Os vasos são para olhar da calçada. Já olhou.", "A senhoria pergunta se o senhor é parente, credor ou engano. O último pode ir."]
     dormindo: ["Uma cortina se mexe no segundo andar, e depois no terceiro. Ninguém desce."]
+
+# ---- Brasa-Velha (D-246); espinha em docs/expansao/demo/BRASA-CASAS.md
+- id: bb_mina
+  nome: A casa de Mina
+  porta: brasa_velha/casa_2_porta
+  area: bv_casa_mina
+  moradores: [mina]
+  de: 18
+  ate: 21
+  abre: conhecidos
+  minimo: 12
+  reservado: [1, 6.0, 3.6, 8]
+  paciencia: 1
+  castigo: 3
+  falas:
+    ninguem: ["Ninguém atende. São três fechaduras, e a de baixo é nova.", "Ninguém atende. O tijolo da soleira está gasto só do lado de dentro."]
+    dormindo: ["Nada. Depois um ferrolho, que já estava fechado, fecha mais."]
+    tarde: ["(do outro lado, bem perto da porta) Não.", "O turno é às cinco. Vai embora."]
+    nao: ["Quem é? ...Não perguntei para abrir.", "Se é do forno, falo no forno. Se não é, não falo.", "Bateu, eu ouvi. Agora ouve você: vai."]
+    fora: ["Eu tenho três ferrolhos. Você já conhece os três."]
+    entra: ["Entra. Rápido. (os ferrolhos: um, dois, três)", "Limpa a mão, não o pé. O chão eu lavo.", "Entra. Não senta naquela."]
+    aviso: ["Aí não. Da mesa para cá.", "Não fica entre mim e a porta."]
+    basta: ["Fora. Abre você, que eu não viro as costas."]
+    hora: ["O turno é às cinco. Leva o seu silêncio, que eu fico com o meu.", "Chega de gente por hoje. Não foi ruim."]
+
+- id: bb_silvana
+  nome: A casa de Mestra Silvana
+  porta: brasa_velha/casa_5_porta
+  area: bv_casa_silvana
+  moradores: [silvana]
+  de: 19
+  ate: 21
+  abre: todos
+  reservado: [1, 6.0, 4, 8]
+  paciencia: 2
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. Pela janela se vê uma parede de tijolo dentro da casa, e cada tijolo está virado para a rua."]
+    dormindo: ["Uma vela acesa, e ninguém acordado ao lado dela."]
+    tarde: ["Agora só atendo quem vem dar notícia. Veio dar notícia? Então amanhã.", "Já fechei o dia. Ele não abre duas vezes."]
+    nao: ["Você não entra. Aqui dentro só tem gente que largou o turno sem querer.", "Não. Os que estão aqui não respondem, e você ia falar alto."]
+    fora: ["Ontem você mexeu com quem não pode se defender. Ainda não esqueci."]
+    entra: ["Entre. Dê boa-noite para a parede, se tiver costume.", "Pode entrar. O chá é amargo e só tem uma xícara limpa. É a sua.", "Entre devagar, que a estante balança."]
+    aviso: ["Ali eu durmo. Pouco, mas ali.", "Volte para a luz."]
+    basta: ["Saia. Trinta anos de forno, e o que me queima é falta de modos."]
+    hora: ["Agora eu apago a vela e fico com eles. Boa noite.", "Já fez companhia que chegue. Obrigada. Pode ir."]
+
+- id: bb_teodoro
+  nome: A casa de Teo das Contas
+  porta: brasa_velha/casa_6_porta
+  area: bv_casa_teodoro
+  moradores: [teodoro]
+  de: 17
+  ate: 19
+  abre: todos
+  reservado: [1, 7.0, 4.4, 9]
+  paciencia: 1
+  castigo: 1
+  falas:
+    ninguem: ["Ninguém atende. Um cartão na porta: \"Volto já. Se for urgente, já não é.\""]
+    dormindo: ["Um ronco abafado, como de quem dorme dentro de alguma coisa."]
+    tarde: ["(abafado) A esta hora só por encomenda!"]
+    nao: ["Se for o homem dos pregos, o senhor Teodoro faleceu. Foi lindo.", "Se for o homem do tecido, o senhor Teodoro viajou. Já faleceu para o outro."]
+    fora: ["O senhor foi embora sem se despedir. Logo aqui."]
+    entra: ["Entre, entre! Não repare: aquele é o meu e este é o seu. Quer dizer, à venda.", "Boa tarde! Sente-se numa das cadeiras e finja que me perdeu.", "Entre. Pode encostar na mercadoria. Deitar, só com sinal."]
+    aviso: ["Esse aí não é mostruário. É o usado.", "Nesse eu durmo. É de uma economia espantosa."]
+    basta: ["Queira se retirar. Com dignidade, que eu ensino como: assim, de costas, devagar."]
+    hora: ["Está na hora do Cadinho, onde eu não trabalho. Acompanhe-me até a porta, que é um belo gesto.", "O senhor foi uma plateia excelente. Quase chorou."]
+
+- id: bb_quirino
+  nome: A casa de Quirino
+  porta: brasa_velha/casa_7_porta
+  area: bv_casa_quirino
+  moradores: [quirino]
+  de: 22
+  ate: 0
+  abre: todos
+  reservado: [1, 6.0, 3.8, 8]
+  paciencia: 1
+  castigo: 1
+  falas:
+    ninguem: ["Ninguém atende. Debaixo da porta sai cheiro de chá, muito chá.", "Ninguém atende. Na soleira seca uma folha de papel com uma pedra em cima e o desenho de um rio."]
+    dormindo: ["Alguém jura alguma coisa, dormindo."]
+    tarde: ["Juro que não estou! Volta de noite, que de noite eu também não estou, mas abro."]
+    nao: ["Juro que esta casa é a do lado.", "Se comprou mapa, eu mudei de cidade. Se quer comprar, estou voltando."]
+    fora: ["Ontem você me pôs a jurar que nunca mais. E eu cumpro. Até amanhã."]
+    entra: ["Entra! Não pisa no mar. Esse aí, no chão. Está secando.", "Entra, e juro que isso na bacia é o meu jantar.", "Entra! Você não viu nada. Ainda. Olha para cá primeiro."]
+    aviso: ["Aí é a cama. Embaixo mora o rato, e ele cobra.", "Opa. Esse lado do mapa ainda não foi desenhado."]
+    basta: ["Fora! Juro! E esse juramento é dos que valem!"]
+    hora: ["Amanhã cedo eu preciso jurar em jejum. Vai com a minha mãe. Com Deus. Com os dois.", "A tinta secou, a conversa também. Cuidado com o mar na saída."]
+
+- id: bb_cobradores
+  nome: A casa dos cobradores
+  porta: brasa_velha/casa_10_porta
+  area: bv_casa_cobradores
+  moradores: [rui, vicente]
+  de: 19
+  ate: 22
+  abre: todos
+  destrancada: true
+  reservado: [1, 2.4, 4.5, 8]
+  paciencia: 2
+  castigo: 2
+  falas:
+    ninguem: ["Ninguém atende. A porta não tem tranca. Quem ia roubar a Rota?"]
+    dormindo: ["Um ronco reto, compassado. Outro torto, que para no meio e recomeça."]
+    tarde: ["O dia já fechou. Não me faz abrir de novo.", "Dormi três horas ontem. Hoje eu queria quatro."]
+    nao: ["Não posso. Quer dizer, posso. Não quero.", "Se veio reclamar, é na casa da Rota. Se veio bater, também."]
+    fora: ["O Vicente ainda está endireitando o que você entortou. Hoje não."]
+    entra: ["Entra. Fica do meu lado do risco, que o de lá tem dono.", "Entra. Não tenho nada para oferecer. Senta no nada.", "Entra. Fala baixo, que eu estou somando."]
+    quem: ["Quem... Aqui não tem dinheiro. Todo mundo acha que tem. Sai, antes que o Vicente chegue."]
+    aviso: ["Passou do risco. Ele mede quando chega. Volta, por favor.", "Aí é o lado do Vicente. Ele sabe onde estava cada coisa."]
+    basta: ["Vai embora. Ele vai pôr a culpa em mim, e eu vou deixar."]
+    hora: ["Tenho que escrever. Com gente eu escrevo que está tudo bem.", "Vai. Amanhã às sete eu já estou contando você."]
+
+# ---- as nove que só respondem
+- id: bb_juna
+  nome: A casa de Juna Calder
+  porta: brasa_velha/casa_1_porta
+  de: 5
+  ate: 22
+  abre: ninguem
+  falas:
+    nao: ["Ninguém atende. O capacho nunca foi pisado. Ela mora nos fornos; aqui ela dorme.", "Uma vizinha grita da janela: \"A Juna? Essa casa é onde ela guarda a cama!\"", "Ninguém. Na porta alguém pregou uma ferradura. Do lado de fora, outro alguém a corrigiu a martelo."]
+    dormindo: ["\"Se o forno não caiu, volta às cinco. Se caiu, já ouvi.\""]
+
+- id: bb_dalva
+  nome: A casa de Dalva
+  porta: brasa_velha/casa_3_porta
+  de: 9
+  ate: 23
+  abre: ninguem
+  falas:
+    nao: ["Ninguém atende. A porta está aberta um palmo, presa por uma bota. Só cabe um gato, e é para isso.", "Um homem de cobertor nos ombros abre, vê que não é ela, e fecha.", "Ninguém. Lá dentro cai alguma coisa, e o gato sai muito calmo."]
+    dormindo: ["\"Turno da tarde dorme de manhã, caralho!\"", "Voa um sapato contra a porta. Do lado de dentro."]
+
+- id: bb_abdon
+  nome: A casa de Mestre Abdon
+  porta: brasa_velha/casa_4_porta
+  de: 7
+  ate: 19
+  abre: ninguem
+  falas:
+    nao: ["Uma criada fala pela fresta: \"O mestre não está. Se deve, eu anoto. Se ele deve, o senhor se enganou de porta.\"", "\"Não compramos, não damos, não emprestamos.\" Uma pausa. \"Vendemos.\"", "A aldrava é de latão bom, e está presa com arame. Ela bate do mesmo jeito."]
+    dormindo: ["Moedas, contadas devagar. Param. Uma voz recomeça do um.", "\"Vela também é dinheiro. Boa noite.\""]
+
+- id: bb_tisa
+  nome: Uma casa sem nome na porta
+  porta: brasa_velha/casa_8_porta
+  de: 7
+  ate: 17
+  abre: ninguem
+  falas:
+    nao: ["Ninguém atende. No lugar do nome há um retângulo raspado a faca.", "Um menino sentado no degrau: \"Aqui não mora ninguém.\" E, sem você perguntar: \"E ela não volta às cinco.\""]
+    dormindo: ["\"Quem mandou?\" Você diz que ninguém. \"Então ninguém que entre.\"", "Uma saca é arrastada para longe da porta, e alguém prende a respiração."]
+
+- id: bb_nono
+  nome: A casa de Nonô e do Caolho
+  porta: brasa_velha/casa_9_porta
+  de: 7
+  ate: 19
+  abre: ninguem
+  falas:
+    nao: ["Ninguém. A carvão, na altura do joelho: \"NÃO TEM NINGÉM. SÓ OSSO. O OSSO TEM DONO.\"", "Ninguém. Uma tigela limpa e, ao lado, uma colher. Uma é do cão, e não se sabe qual."]
+    dormindo: ["Um rosnado baixo. Uma voz de menino: \"É só gente, Caolho. Dorme.\"", "\"A senha!\" Você não sabe. \"Eu também esqueci. Então não dá.\""]
+
+- id: bb_partidos
+  nome: A casa das malas
+  porta: brasa_velha/casa_11_porta
+  de: 6
+  ate: 21
+  abre: ninguem
+  falas:
+    nao: ["\"Já dissemos que vamos na primavera!\" \"Qual primavera?\", pergunta outra voz, lá dentro. Brigam. Esquecem de você.", "\"Se é o quarto, já alugamos. Se é o rato, já alugou também.\"", "Uma mulher abre com um bebê num braço e um martelo no outro: \"Escolhe depressa com quem quer falar.\""]
+    dormindo: ["Um bebê chora. Duas pessoas fingem que dormem, cada uma para a outra."]
+
+- id: bb_surdo
+  nome: A casa do caldeireiro surdo
+  porta: brasa_velha/casa_12_porta
+  de: 6
+  ate: 21
+  abre: ninguem
+  falas:
+    nao: ["\"QUÊ?\" Você repete. \"NÃO, OBRIGADO, JÁ JANTEI!\"", "\"NÃO GRITA! EU OUÇO MUITO BEM!\" E não abre.", "Bate, e nada. Uma vizinha: \"Quarenta anos de caldeira. Para ele, você é silêncio.\""]
+    dormindo: ["Ronca como quem martela chapa. Você bate, e a chapa ganha."]
+
+- id: bb_viuvas
+  nome: A casa das três viúvas
+  porta: brasa_velha/casa_13_porta
+  de: 6
+  ate: 21
+  abre: ninguem
+  falas:
+    nao: ["\"É homem?\" \"É.\" \"Bonito?\" Um olho aparece na fresta. \"Não.\" A fresta se fecha.", "\"Estamos de luto!\" Uma gargalhada, lá dentro. \"Uma de nós está de luto!\"", "\"Se é cobrador, morreu. Se é marido, morreu também, graças a Deus.\""]
+    dormindo: ["Uma voz de velha, no escuro: \"Se for ladrão, as pratas são da de baixo.\""]
+
+- id: bb_vazia
+  nome: A casa pregada
+  porta: brasa_velha/casa_14_porta
+  de: 5
+  ate: 22
+  abre: ninguem
+  falas:
+    nao: ["Ninguém. A porta foi pregada por fora, com capricho. O primeiro prego está torto; os outros aprenderam.", "\"Aí ninguém mora\", diz alguém que passa. \"Moravam cinco. O turno da noite não dá para cinco.\""]
+    dormindo: ["Vento lá dentro. A casa está vazia, e mesmo assim você fala baixo."]

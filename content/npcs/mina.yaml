@@ -11,8 +11,9 @@ knows: [mina_evita_pergunta, caolho_era_de_tavo, tavo_criou_mina]
 about: "Fundidora do forno de todos. Não gosta de pergunta sobre de onde veio."
 schedule:
   - {from: "05:00", to: "13:00", do: trabalhar, at: brasa_velha/forno_turno_2}
-  - {from: "13:00", to: "21:00", do: descansar, at: brasa_velha/rua}
-  - {from: "21:00", to: "05:00", do: dormir, at: brasa_velha/casa_2_porta, hidden: true}
+  - {from: "13:00", to: "18:00", do: descansar, at: brasa_velha/rua}
+  - {from: "18:00", to: "21:00", do: sentar, at: bv_casa_mina/mesa}   # D-246
+  - {from: "21:00", to: "05:00", do: dormir, at: bv_casa_mina/cama}
 recusas:   # D-240: o que diz quando não quer conversa
   - "Não me pergunta nada. Não me olha. Não respira tão perto."
   - "Tem boca demais nesta cidade e a sua está na frente."

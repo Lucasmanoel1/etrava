@@ -13,7 +13,7 @@ schedule:
   - {from: "14:00", to: "18:00", do: ajudar, at: cobre_vau/ponte, when: {all: [{flag: j3_obra_no_vau}, {arc: {id: j3_ponte, stage: [obra, entendem_se]}}]}}
   - {from: "07:00", to: "19:00", do: vigiar, at: brasa_velha/portao_guarda}
   - {from: "19:00", to: "23:00", do: beber, at: bv_cadinho/mesa_d}
-  - {from: "23:00", to: "07:00", do: dormir, at: brasa_velha/casa_10_porta, hidden: true}
+  - {from: "23:00", to: "07:00", do: dormir, at: bv_casa_cobradores/cama_vicente}   # D-246
 schedules:
   vau:          # B1 `guarda_propria`: a Rota cobra só no vau
     - {from: "07:00", to: "19:00", do: vigiar, at: cobre_vau/pedagio}
