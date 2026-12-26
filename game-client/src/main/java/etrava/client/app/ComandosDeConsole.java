@@ -564,7 +564,7 @@ public final class ComandosDeConsole {
                                 def.portrait(), def.dialogue(), def.opinion(), def.knows(), def.schedule(), def.status(), def.relations(),
                                 def.faction(), def.about(), def.schedules(), def.scheduleStart(),
                                 new etrava.sim.content.NpcDef.Companion(new etrava.sim.content.NpcDef.Companion.Wage(0, 3), ficha,
-                                        new etrava.sim.content.NpcDef.Companion.Follows(1.6), List.of(), null, true), def.standInFor(), def.quiet()));
+                                        new etrava.sim.content.NpcDef.Companion.Follows(1.6), List.of(), null, true), def.standInFor(), def.quiet(), def.falas()));
                         var ator = w.npcs.get(id);
                         if (ator != null) {
                             ator.areaId = v.areaId();

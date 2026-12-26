@@ -1,0 +1,11 @@
+# D-238: Vitrine dos Penhores Azambuja. Pegada 3 x 1 m, altura 1.3 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_vitrine
+quadro: [258, 180]
+ancora: [129, 108]
+manifesto:
+  - {id: prop.ln_vitrine, folhas: [ln_vitrine]}
+elementos:
+  - {nome: ln_vitrine, forma: vitrine}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

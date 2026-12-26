@@ -875,7 +875,9 @@ public final class EtravaGame extends ApplicationAdapter {
             spot.y = p.y();
             String where = to != null ? to.displayName() : entrada.hoverExit.to();
             boolean leaving = entry != null && entry.interior() || to != null && !to.interior() && !"estrutura".equals(entrada.hoverExit.to());
-            if (headAnchor(spot)) ctx.hud.rotulo(px[0], px[1], ctx.texts.get(leaving ? "porta.ir" : "porta.entrar", where), 1f);
+            var casa = ctx.content.casaDaPorta(v.areaId(), entrada.hoverExit.spot()); // D-239: numa casa de gente se bate
+            if (headAnchor(spot)) ctx.hud.rotulo(px[0], px[1], casa != null ? ctx.texts.get("porta.bater", casa.nome())
+                    : ctx.texts.get(leaving ? "porta.ir" : "porta.entrar", where), 1f);
         }
         // D-227: com Alt, o nome do que há em volta para examinar; sem Alt, só o do que está sob o cursor. O já visto fica apagado
         boolean alt = ctx.mostrarNomes || Gdx.input.isKeyPressed(Input.Keys.ALT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.ALT_RIGHT);
@@ -907,6 +909,15 @@ public final class EtravaGame extends ApplicationAdapter {
 
     private ActorDraw drawOf(String id) {
         for (ActorDraw d : atores.draws) if (id.equals(d.id)) return d;
+        if (id.startsWith("porta:")) { // D-239: a voz atrás da porta de uma casa
+            var casa = ctx.content.casas().get(id.substring(6));
+            if (casa == null || !casa.areaDaPorta().equals(ctx.sim.view().areaId())) return null;
+            var p = ctx.sim.area().spots().get(casa.pontoDaPorta());
+            ActorDraw d = new ActorDraw();
+            d.x = p.x();
+            d.y = p.y();
+            return d;
+        }
         return null;
     }
 

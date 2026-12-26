@@ -1,0 +1,11 @@
+# D-238: Piano de armário com banqueta. Pegada 2 x 1 m, altura 1.5 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_piano
+quadro: [226, 172]
+ancora: [113, 108]
+manifesto:
+  - {id: prop.ln_piano, folhas: [ln_piano]}
+elementos:
+  - {nome: ln_piano, forma: piano}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

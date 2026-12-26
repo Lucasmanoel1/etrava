@@ -1765,3 +1765,18 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Lugares:** o Coreto é azul gasto, com frontão e marquise de bicos de gás; os banhos, azulejo verde-água, arcos embaçados e chaminé; o barbeiro, o poste listrado; Azambuja, as três bolas de latão e vitrine com grade; a pensão, uma cama pintada na tabuleta e cobertor na janela de quem dorme de dia. Nenhum letreiro escrito.
 - **Casas comuns:** andaime, janelas muradas, porão habitado e varal. Falha e remendo de telhado são sorteados por casa.
 - **Nenhuma cor nova** na paleta; pegadas e colisões iguais às do mapa cinza.
+
+## D-238 — Os onze móveis da noite
+- **Data:** 2026-12-25.
+- **O quê:** piano, sofá, biombo, palco, camarote, ringue, banheira, caldeira, cadeira de barbeiro, espelho e vitrine, em módulo próprio do Blender (`moveis_noite.py`), para não refazer a arte antiga. Couro, veludo, vidro e latão; quase nenhum ferro.
+- **Mesmas pegadas** do mapa cinza. O palco e a caldeira têm luz própria. `cinza.yaml` ficou vazio.
+- **Camarote sem teto:** com ele, os assentos sumiam.
+
+## D-239 — Casas abertas: toda porta responde
+- **Data:** 2026-12-25, a pedido do diretor: entrar em toda casa, falar com todos, ser ignorado, recusado ou posto para fora.
+- **Decisão:** a promessa é "toda porta responde", não "toda casa abre". Três degraus: voz atrás da porta, cômodo, pessoa com conversa. Regras em `core-sim` (`Casas`), casas em dados (`casas.yaml`), projeto em `docs/expansao/demo/CASAS-ABERTAS.md`.
+- **Piloto antes da massa:** cinco casas da Rua das Lanternas, com seis moradores novos (provisórios: nomes e falas pedem leitura do diretor).
+- **Falas soltas:** quem não tem conversa escrita diz frases que não se repetem até acabarem. Cumprimentar todo dia abre a porta de quem só recebe conhecidos.
+- **Estado no save sem campo novo:** flags e variáveis `casa.*`; saves antigos continuam abrindo.
+- **Crônicas de referência regravadas:** só o hash mudou, pelos seis NPCs a mais; nenhum acontecimento.
+- **Descartado:** interior gerado por sorteio (móvel sem dono não conta nada) e nome para cada figurante.

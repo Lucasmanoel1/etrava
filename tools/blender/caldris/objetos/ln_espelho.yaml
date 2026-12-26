@@ -1,0 +1,11 @@
+# D-238: Espelho e prateleira do barbeiro. Pegada 2 x 0.5 m, altura 2 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_espelho
+quadro: [210, 184]
+ancora: [105, 124]
+manifesto:
+  - {id: prop.ln_espelho, folhas: [ln_espelho]}
+elementos:
+  - {nome: ln_espelho, forma: espelho}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

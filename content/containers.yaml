@@ -111,3 +111,22 @@
   at: fornal_fundo/cortico_porta
   restockDays: 0
   when: {flag: despejado.prova_quarto}
+
+# D-239: o que há para levar numa casa de gente. Pouco, e faz falta a quem mora.
+- id: lata_porao
+  name: Lata embaixo da cama
+  at: fornal_casa_porao/lata
+  owner: nadia_fenn
+  restockDays: 6
+  items:
+    - {item: pao, qty: 1}
+    - {item: unguento_sal, qty: 1}
+
+- id: bau_turnos
+  name: Baú dos dois
+  at: fornal_casa_turnos/bau
+  owner: karl_moss
+  restockDays: 4
+  items:
+    - {item: carne_salgada, qty: 1}
+    - {item: cerveja, qty: 2}

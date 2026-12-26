@@ -1,13 +1,4 @@
 # D-234: o que está no mapa cinza — tem pegada e altura, ainda não tem arte. O jogo desenha uma caixa com o nome.
-# Apague a entrada quando o pixelizador escrever a verdadeira em arte.yaml.
-- {id: prop.ln_piano, type: cinza}
-- {id: prop.ln_sofa, type: cinza}
-- {id: prop.ln_banheira, type: cinza}
-- {id: prop.ln_caldeira_banho, type: cinza}
-- {id: prop.ln_palco, type: cinza}
-- {id: prop.ln_camarote, type: cinza}
-- {id: prop.ln_ringue, type: cinza}
-- {id: prop.ln_cadeira_barbeiro, type: cinza}
-- {id: prop.ln_espelho, type: cinza}
-- {id: prop.ln_vitrine, type: cinza}
-- {id: prop.ln_biombo, type: cinza}
+# Uma entrada por prop: - {id: prop.xx_nome, type: cinza}. Apague-a quando o pixelizador escrever a verdadeira em
+# arte.yaml: enquanto estiver aqui, a caixa vence a arte. Vazio desde a D-238.
+[]

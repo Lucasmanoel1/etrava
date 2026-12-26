@@ -1,0 +1,18 @@
+# D-238 e D-239: os móveis da Rua das Lanternas e as casas de gente. gradlew :game-client:captures -Proteiro=casas -Psaida=docs/capturas/casas
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 100}
+
+cenas:
+  - {nome: lavadeira, area: fornal_lanternas, cmds: ["hora 10", "area fornal_casa_varal", "zoom 2"]}
+  - {nome: vidraceiro, area: fornal_lanternas, cmds: ["hora 10", "area fornal_casa_vidraceiro", "zoom 2"]}
+  - {nome: dois_turnos, area: fornal_lanternas, cmds: ["hora 19", "area fornal_casa_turnos", "zoom 2"]}
+  - {nome: porao, area: fornal_lanternas, cmds: ["hora 19", "area fornal_casa_porao", "zoom 2"]}
+  - {nome: porta_na_cara, area: fornal_lanternas, cmds: ["hora 10", "tp 51.5 33", "zoom 2", "ir 51.5 30.7"], quadros: 130}
+  - {nome: voz_do_largo, area: fornal_lanternas, cmds: ["hora 10", "tp 80.5 23", "zoom 2", "ir 80.5 20.7"], quadros: 130}
+  - {nome: aviso, area: fornal_casa_varal, cmds: ["tp 4 7.2", "zoom 2"], quadros: 60}
+  - {nome: expulso, area: fornal_casa_varal, cmds: ["tp 4 7.2", "zoom 2"], quadros: 430}
+  - {nome: celeste, area: fornal_celeste, cmds: ["hora 21", "area fornal_celeste", "tp 9 8", "zoom 1"]}
+  - {nome: coreto, area: fornal_coreto, cmds: ["hora 21", "area fornal_coreto", "tp 9 11.8", "zoom 1"]}
+  - {nome: coreto_longe, area: fornal_coreto, cmds: ["hora 21", "area fornal_coreto", "tp 12 9.6", "zoom 0"]}
+  - {nome: banhos, area: fornal_banhos, cmds: ["hora 18", "area fornal_banhos", "tp 7 6.5", "zoom 1"]}
+  - {nome: barbeiro, area: fornal_barbeiro, cmds: ["hora 18", "area fornal_barbeiro", "zoom 1"]}
+  - {nome: penhores, area: fornal_penhores, cmds: ["hora 18", "area fornal_penhores", "zoom 1"]}

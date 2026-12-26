@@ -1,0 +1,48 @@
+# O que se examina dentro das casas de gente (D-239). Diz de quem é a casa sem ninguém contar.
+- id: casa_varal_lencois
+  area: fornal_casa_varal
+  at: [8.2, 5.4]
+  name: Lençóis no varal
+  reach: 2.0
+  see:
+    - {text: "Cada lençol tem um ponto de linha no canto: vermelho, azul, preto. Os vermelhos são quase todos. É a casa ao lado."}
+  deep: {min: 22, text: "Num dos vermelhos a mancha não saiu. Ela dobrou o pano com o lado limpo para fora, com muito cuidado."}
+- id: casa_vidro_espelhos
+  area: fornal_casa_vidraceiro
+  at: [7.4, 2.4]
+  name: Espelho comprido
+  reach: 2.0
+  see:
+    - {text: "O espelho está virado para o outro espelho. A sala parece ter seis janelas, todas dando para esta mesma sala."}
+- id: casa_vidro_bancada
+  area: fornal_casa_vidraceiro
+  at: [3.8, 4.4]
+  name: Recortes de vidro
+  prop: vest_cacos
+  reach: 1.8
+  see:
+    - {text: "Cacos separados por tamanho, em montes. O maior tem um pedaço de letra dourada, de uma vitrine do Meio."}
+- id: casa_turnos_bilhetes
+  area: fornal_casa_turnos
+  at: [4.9, 4.4]
+  name: Bilhetes na mesa
+  prop: vest_carta
+  reach: 1.8
+  see:
+    - {text: "\"Acabou o carvão.\" \"Vi.\" \"A telha.\" \"Eu sei.\" \"Feliz aniversário.\" O último não tem resposta, e a letra é de anteontem."}
+- id: casa_porao_janela
+  area: fornal_casa_porao
+  at: [6.4, 2.6]
+  name: A janela rente ao chão
+  reach: 1.8
+  see:
+    - {when: {time: {hourFrom: 20, hourTo: 5}}, text: "Pela fresta passam sapatos de verniz e, um passo atrás, botas. A rua das Lanternas, vista de baixo."}
+    - {text: "A janela dá para a altura da calçada. Só se veem pés, e ninguém olha para baixo."}
+- id: casa_porao_caixinhas
+  area: fornal_casa_porao
+  at: [5.6, 3.4]
+  name: Pilha de caixinhas
+  prop: vest_ferramentas
+  reach: 1.8
+  see:
+    - {text: "Trabalho de casa: caixinhas de fósforo por colar, e o pote de cola quase seco. No escuro, a ponta dos dedos dela deve brilhar."}

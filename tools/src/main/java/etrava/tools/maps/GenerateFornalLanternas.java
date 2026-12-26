@@ -13,8 +13,8 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * D-234: a Rua das Lanternas (Fornal grande, onda 1), 84 x 50 m, e os seis interiores dela. MAPA CINZA: os props
- * {@code ln_*} ainda não têm arte e aparecem como caixas com o nome (content/props/lanternas.yaml).
+ * D-234: a Rua das Lanternas (Fornal grande, onda 1), 84 x 50 m, e os seis interiores dela. Todo prop {@code ln_*}
+ * tem arte (D-235, D-237, D-238); as pegadas vêm de content/props/lanternas.yaml.
  * {@code gradlew :tools:generateFornalLanternas} sobrescreve {@code fornal_lanternas.tmj} e os interiores.
  *
  * <p>A rua sobe em três degraus para nordeste: do beco do bar (sudoeste) ao largo do teatro (nordeste). A ordem
@@ -178,10 +178,15 @@ public final class GenerateFornalLanternas {
         porta("banhos", 59.5, 20);
         porta("coreto", 71.5, 20);
         m.spot("casa_1", 4.5, 40.7);
+        m.spawn("casa_1", 4.5, 41.9);
         m.spot("casa_2", 22.5, 40.7);
+        m.spawn("casa_2", 22.5, 41.9);
         m.spot("casa_3", 35.5, 30.7);
+        m.spawn("casa_3", 35.5, 31.9);
         m.spot("casa_4", 51.5, 30.7);
+        m.spawn("casa_4", 51.5, 31.9);
         m.spot("casa_5", 80.5, 20.7);
+        m.spawn("casa_5", 80.5, 21.9);
         m.spot("roda_1", 8, 44);
         m.spot("roda_2", 28.5, 38);
         m.spot("roda_3", 46.5, 34);

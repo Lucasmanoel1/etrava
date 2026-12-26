@@ -342,6 +342,17 @@ tasks.register<JavaExec>("generateFornalLanternas") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+// D-239: o interior das casas de gente
+tasks.register<JavaExec>("generateCasas") {
+    group = "assets"
+    description = "Interiores das casas de gente (content/areas/fornal_casa_*.tmj, D-239)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateCasas")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
+
 // F5-05
 tasks.register<JavaExec>("generateFornalMeio") {
     group = "assets"

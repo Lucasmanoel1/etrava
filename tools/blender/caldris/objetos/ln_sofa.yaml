@@ -1,0 +1,11 @@
+# D-238: Sofá de veludo gasto. Pegada 2 x 1 m, altura 1.0 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_sofa
+quadro: [226, 152]
+ancora: [113, 88]
+manifesto:
+  - {id: prop.ln_sofa, folhas: [ln_sofa]}
+elementos:
+  - {nome: ln_sofa, forma: sofa}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

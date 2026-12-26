@@ -1,0 +1,11 @@
+# D-238: Camarote do Coreto. Pegada 3 x 2 m, altura 3 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_camarote
+quadro: [290, 264]
+ancora: [145, 184]
+manifesto:
+  - {id: prop.ln_camarote, folhas: [ln_camarote]}
+elementos:
+  - {nome: ln_camarote, forma: camarote}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

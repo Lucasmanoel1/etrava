@@ -1,0 +1,11 @@
+# D-238: Ringue de fim de noite. Pegada 4 x 4 m, altura 1.65 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_ringue
+quadro: [386, 258]
+ancora: [193, 154]
+manifesto:
+  - {id: prop.ln_ringue, folhas: [ln_ringue]}
+elementos:
+  - {nome: ln_ringue, forma: ringue}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

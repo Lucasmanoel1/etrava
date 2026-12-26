@@ -377,7 +377,7 @@
     - {spot: porta, to: fornal_meio, spawn: tornearia_porta}
 
 
-# D-234: a Rua das Lanternas (Fornal grande, onda 1), em mapa cinza até o diretor aprovar o tamanho.
+# D-234: a Rua das Lanternas (Fornal grande, onda 1).
 - id: fornal_lanternas
   name: A Rua das Lanternas
   place: Fornal
@@ -395,6 +395,11 @@
     - {spot: celeste_porta, to: fornal_celeste, spawn: porta}
     - {spot: banhos_porta, to: fornal_banhos, spawn: porta}
     - {spot: coreto_porta, to: fornal_coreto, spawn: porta}
+    # D-239: casas de gente; quem abre e quando está em casas.yaml
+    - {spot: casa_1, to: fornal_casa_porao, spawn: porta}
+    - {spot: casa_2, to: fornal_casa_turnos, spawn: porta}
+    - {spot: casa_3, to: fornal_casa_varal, spawn: porta}
+    - {spot: casa_4, to: fornal_casa_vidraceiro, spawn: porta}
 
 - id: fornal_pensao
   name: A pensão da cama quente
@@ -467,3 +472,52 @@
   ambience: amb.taverna
   exits:
     - {spot: porta, to: fornal_lanternas, spawn: coreto_porta}
+
+# D-239: o interior das casas de gente (gradlew :tools:generateCasas; regras em casas.yaml).
+- id: fornal_casa_porao
+  name: O porão de Nadia Fenn
+  place: Fornal
+  location: fornal
+  map: fornal_casa_porao.tmj
+  mapPos: [0.53, 0.48]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: casa_1}
+
+- id: fornal_casa_turnos
+  name: A casa dos dois turnos
+  place: Fornal
+  location: fornal
+  map: fornal_casa_turnos.tmj
+  mapPos: [0.55, 0.47]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: casa_2}
+
+- id: fornal_casa_varal
+  name: A casa da lavadeira
+  place: Fornal
+  location: fornal
+  map: fornal_casa_varal.tmj
+  mapPos: [0.56, 0.45]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: casa_3}
+
+- id: fornal_casa_vidraceiro
+  name: A casa do vidraceiro
+  place: Fornal
+  location: fornal
+  map: fornal_casa_vidraceiro.tmj
+  mapPos: [0.58, 0.45]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: casa_4}

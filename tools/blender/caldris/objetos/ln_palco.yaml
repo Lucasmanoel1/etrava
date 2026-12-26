@@ -1,0 +1,11 @@
+# D-238: Palco do Coreto. Pegada 10 x 3 m, altura 3.2 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_palco
+quadro: [546, 400]
+ancora: [273, 256]
+manifesto:
+  - {id: prop.ln_palco, folhas: [ln_palco]}
+elementos:
+  - {nome: ln_palco, forma: palco}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

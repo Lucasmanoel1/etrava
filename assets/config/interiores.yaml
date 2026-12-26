@@ -33,3 +33,8 @@ fornal_coreto:      {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_banhos:      {paredes: caldris, piso: {lajota: piso_tijolo}}
 fornal_pensao:      {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_barbeiro:    {paredes: caldris, piso: {lajota: piso_tijolo}}
+# D-239: as casas de gente
+fornal_casa_varal:      {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_casa_vidraceiro: {paredes: caldris, piso: {tabuas: piso_tabua_clara}}
+fornal_casa_turnos:     {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_casa_porao:      {paredes: caldris, piso: {lajota: piso_pedra}}

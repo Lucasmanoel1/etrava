@@ -79,6 +79,7 @@ public final class Simulation {
     private final World world;
     private final TrocaDeArea troca;
     private final Agendas agendas;
+    private final etrava.sim.casa.Casas casas;
     private final etrava.sim.multidao.Multidao multidao;
 
     private final List<Command> pending = new ArrayList<>();
@@ -104,6 +105,8 @@ public final class Simulation {
         this.combat = new Combat(content, world, story, economy, this::navDaTroca, this::areaDaTroca);
         this.avanco = new Avanco(content, world, story, new Rumores(content, world, story), arcs, economy, combat, buffered, new ApoioDoAvanco());
         this.troca = new TrocaDeArea(content, world, story, combat, buffered, new ApoioDaTroca());
+        this.casas = new etrava.sim.casa.Casas(content, world, story, troca);
+        troca.setCasas(casas);
         this.agendas = new Agendas(content, world, story, troca);
         this.multidao = new etrava.sim.multidao.Multidao(content, world);
         world.figurantes = multidao.lista();
@@ -298,6 +301,7 @@ public final class Simulation {
             acoes.approachDetail(events);
             acoes.approachStrike(events);
             troca.takeExit(events);
+            if (world.dialogue == null && world.trade == null && !combat.inCombat()) casas.passo(events); // D-239
             if (!world.conversaParaMundo() && world.trade == null) {
                 avanco.advanceTo(world.clock.tick() + 1, false);
                 if (world.dialogue == null) story.tickAmbient(events);

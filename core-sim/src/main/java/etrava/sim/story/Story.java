@@ -56,7 +56,8 @@ public final class Story {
     public static final String MET = "conheceu.";
     private static final int LINE_TICKS = 80, AMBIENT_CHECK_TICKS = 25;
     public static final String PLAYER = "player";
-    private static final String THIS_NPC = "npc", SLEEPING = "dormir";
+    private static final String THIS_NPC = "npc";
+    public static final String SLEEPING = "dormir";
 
     /** Como o {@link Story} pede à simulação para agendar efeitos. */
     public interface Scheduler {
@@ -548,7 +549,9 @@ public final class Story {
         NpcDef def = content.npcs().get(npcId);
         DialogueDef dialogue = def == null || def.dialogue() == null ? null : content.dialogues().get(def.dialogue());
         if (dialogue == null) {
-            events.add(new SimEvent.AmbientLine(null, npcId, content.text("npc.sem_conversa", "…")));
+            boolean recusa = def != null && !def.falaList().isEmpty() && world.opinion(npcId) <= REFUSE_OPINION;
+            String texto = recusa ? content.text("npc.recusa", "Com você eu não falo.") : falaSolta(def);
+            events.add(new SimEvent.AmbientLine(null, npcId, texto != null ? texto : content.text("npc.sem_conversa", "…")));
             return false;
         }
         if (world.opinion(npcId) <= REFUSE_OPINION) { // não quer conversa com quem fez o que fez (RF-089)
@@ -568,6 +571,32 @@ public final class Story {
         }
         close(events);
         return false;
+    }
+
+    /** Até onde o costume de cumprimentar leva a estima de um vizinho. */
+    private static final int COSTUME = 10;
+
+    /**
+     * A próxima frase de quem não abre conversa (D-239): a primeira que vale agora e ainda não foi dita; acabando, recomeça.
+     * A primeira do dia conta como cumprimento: quem vê o jogador sempre se acostuma com ele.
+     */
+    private String falaSolta(NpcDef def) {
+        if (def == null || def.falaList().isEmpty()) return null;
+        java.util.Set<String> ditas = world.falasDitas.computeIfAbsent(def.id(), k -> new java.util.LinkedHashSet<>());
+        List<String> valem = new ArrayList<>();
+        for (NpcDef.Fala f : def.falaList()) if (test(f.condition(), def.id())) valem.add(f.text());
+        if (valem.isEmpty()) return null;
+        if (ditas.containsAll(valem)) ditas.removeAll(valem);
+        String texto = valem.stream().filter(t -> !ditas.contains(t)).findFirst().orElseThrow();
+        ditas.add(texto);
+        world.flags.put(MET + def.id(), true);
+        String visto = "cumprimento." + def.id();
+        if (world.var(visto) < world.clock.day()) {
+            world.vars.put(visto, (double) world.clock.day());
+            int estima = world.opinion(def.id());
+            if (estima < COSTUME) addOpinion(def.id(), 1);
+        }
+        return texto;
     }
 
     /** Abre a conversa direto num nó (saída de companheira, R4-06), sem a recusa por opinião. */

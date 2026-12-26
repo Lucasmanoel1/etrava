@@ -36,6 +36,7 @@ public final class TrocaDeArea {
     private final Combat combat;
     private final List<SimEvent> buffered;
     private final Apoio apoio;
+    private etrava.sim.casa.Casas casas;
     private AreaDef area;
     private NavGrid nav;
     /** Estado dos props com que a grade atual foi feita. */
@@ -57,6 +58,8 @@ public final class TrocaDeArea {
             return regiao == null ? World.MOEDA_PADRAO : regiao.moedaOuPadrao();
         };
     }
+
+    public void setCasas(etrava.sim.casa.Casas casas) { this.casas = casas; }
 
     public AreaDef area() { return area; }
 
@@ -193,13 +196,14 @@ public final class TrocaDeArea {
     public void takeExit(List<SimEvent> events) {
         ContentDb.AreaEntry entry = content.areaEntry(area.id());
         if (entry == null || !world.player.moving) return;
-        for (ContentDb.Exit exit : entry.exitList()) {
+        for (ContentDb.Exit exit : saidas(entry)) {
             Point p = area.spots().get(exit.spot());
             if (p == null || Math.hypot(p.x() - world.player.x, p.y() - world.player.y) > Simulation.EXIT_RANGE) continue;
             // seguindo um clique, só entra se o destino era a porta; quem só passa por ela não entra
             if (!world.player.path.isEmpty() && (!world.hasDestination
                     || Math.hypot(p.x() - world.destinationX, p.y() - world.destinationY) > Simulation.EXIT_RANGE * 2)) continue;
             if (!story.test(exit.condition(), null)) continue; // fechada por enquanto
+            if (casas != null && casas.barra(exit, events)) return; // D-239: bateu e não abriram
             if (exit.travel()) { // saída de viagem: oferece os destinos e não troca de área (M6)
                 apoio.stopPlayer();
                 events.add(new SimEvent.TravelOffered(exit.spot(),
@@ -208,8 +212,20 @@ public final class TrocaDeArea {
             }
             List<etrava.sim.rules.Effect> efeitos = exit.effectList();
             if (!efeitos.isEmpty()) story.applyAll(efeitos, null, "saida:" + area.id() + "/" + exit.spot(), events);
-            if (enterArea(exit.to(), exit.spawn(), events)) return;
+            if (enterArea(exit.to(), exit.spawn(), events)) {
+                if (casas != null) casas.entrou(events);
+                return;
+            }
         }
+    }
+
+    /** As saídas de areas.yaml mais as portas das casas sem interior, que só respondem ({@code to} nulo; D-239). */
+    private List<ContentDb.Exit> saidas(ContentDb.AreaEntry entry) {
+        List<ContentDb.Exit> todas = new ArrayList<>(entry.exitList());
+        for (etrava.sim.content.CasaDef c : content.casas().values())
+            if (c.area() == null && c.areaDaPorta().equals(area.id()))
+                todas.add(new ContentDb.Exit(c.pontoDaPorta(), null, null, null, false, null));
+        return todas;
     }
 
     /**
@@ -220,7 +236,7 @@ public final class TrocaDeArea {
         ContentDb.AreaEntry entry = content.areaEntry(area.id());
         if (entry == null) return List.of();
         List<ContentDb.Exit> open = new ArrayList<>();
-        for (ContentDb.Exit exit : entry.exitList()) {
+        for (ContentDb.Exit exit : saidas(entry)) {
             if (area.spots().containsKey(exit.spot()) && story.test(exit.condition(), null)) open.add(exit);
         }
         return open;

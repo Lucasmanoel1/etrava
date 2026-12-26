@@ -1,0 +1,26 @@
+# Nadia Fenn, operária dos fósforos (D-239). Vendeu a fechadura. O lenço no rosto prepara a fábrica da onda 4 (FORNAL-GRANDE.md);
+# aqui ninguém explica o que é.
+id: nadia_fenn
+name: Nadia Fenn
+layer: C
+sprite: personagem.fig_fornal_2
+faction: fornal
+about: "Mora no porão da Rua das Lanternas. Trabalha nos fósforos e fala com a mão na frente da boca."
+schedule:
+  - {from: "09:00", to: "17:00", do: conversar, at: fornal_lanternas/quintal, days: [dom]}
+  - {from: "06:00", to: "17:00", do: trabalhar, at: fornal_fundo/rua_leste, hidden: true}
+  - {from: "17:00", to: "18:30", do: esperar, at: fornal_lanternas/freguesia_1}
+  - {from: "18:30", to: "22:00", do: sentar, at: fornal_casa_porao/caixa}
+  - {from: "22:00", to: "06:00", do: dormir, at: fornal_casa_porao/cama}
+falas:
+  - {when: {remembers: {npc: npc, type: invasao}}, text: "Agora eu escoro a porta com a cama. Durmo pior e a culpa é sua."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Não chega perto."}
+  - {when: {here: fornal_casa_porao}, text: "No inverno a parede chora. Eu ponho a bacia e finjo que é de propósito."}
+  - {when: {here: fornal_casa_porao}, text: "Vendi a fechadura. Quem entrar vai se decepcionar, e isso também protege."}
+  - {when: {here: fornal_casa_porao}, text: "Daqui eu conheço a rua inteira pelo sapato."}
+  - {when: {opinion: {npc: npc, min: 3}}, text: "Você é o da bota gasta do lado de fora. Vejo passar."}
+  - {text: "Desculpa, o que disse? (ajeita o lenço no queixo)"}
+  - {text: "Compro a castanha que quebrou. É mais barata e quebra igual."}
+  - {text: "Não é nada, é dente."}
+  - {text: "Mil e duzentas caixinhas. A última eu colo dormindo."}
+  - {text: "Boa noite. Eu ia andando."}

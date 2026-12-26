@@ -70,6 +70,7 @@ public final class ContentValidator {
             checkPoints(problems, file, "ponto", area.spots(), nav);
         }
         for (NpcDef npc : db.npcs().values()) checkNpc(problems, db, npc);
+        for (etrava.sim.content.CasaDef casa : db.casas().values()) checkCasa(problems, db, casa);
         java.util.Set<String> frasesDePassante = new java.util.HashSet<>();
         for (etrava.sim.content.PassanteDef pd : db.passantes().values()) {
             String file = "passantes.yaml (" + pd.id() + ")";
@@ -232,6 +233,49 @@ public final class ContentValidator {
                             + "' de " + autor + " (" + e.license() + ") não aparece nos créditos");
         }
         return erros;
+    }
+
+    /** Casa (D-239): porta e interior que existem e se ligam, moradores com o que dizer, falas de situações conhecidas. */
+    private static void checkCasa(List<String> problems, ContentDb db, etrava.sim.content.CasaDef casa) {
+        String file = "casas.yaml (" + casa.id() + ")";
+        if (casa.nome() == null) problems.add(file + ": sem nome");
+        if (casa.porta() == null || casa.porta().indexOf('/') < 1) {
+            problems.add(file + ": 'porta' precisa ser area/ponto");
+            return;
+        }
+        AreaDef rua = db.area(casa.areaDaPorta());
+        if (rua == null || !rua.spots().containsKey(casa.pontoDaPorta())) problems.add(file + ": porta inexistente '" + casa.porta() + "'");
+        if (casa.abre() == null || !List.of("todos", "conhecidos", "ninguem").contains(casa.abre()))
+            problems.add(file + ": 'abre' desconhecido '" + casa.abre() + "'");
+        if (casa.de() < 0 || casa.de() > 23 || casa.ate() < 0 || casa.ate() > 24) problems.add(file + ": hora fora de 0 a 24");
+        if (casa.falas() != null) for (var f : casa.falas().entrySet()) {
+            if (!etrava.sim.content.CasaDef.SITUACOES.contains(f.getKey())) problems.add(file + ": situação desconhecida '" + f.getKey() + "'");
+            if (f.getValue() == null || f.getValue().isEmpty()) problems.add(file + ": sem falas em '" + f.getKey() + "'");
+        }
+        for (String id : casa.gente()) {
+            NpcDef npc = db.npcs().get(id);
+            if (npc == null) problems.add(file + ": morador inexistente '" + id + "'");
+            else if (npc.dialogue() == null && npc.falaList().isEmpty()) problems.add(file + ": '" + id + "' não tem nada a dizer (dialogue ou falas)");
+            else if (casa.area() != null && npc.blocks().stream().noneMatch(b -> b.wellFormed() && casa.area().equals(b.area())))
+                problems.add(file + ": '" + id + "' nunca está em casa");
+        }
+        if (casa.area() == null) return;
+        AreaDef dentro = db.area(casa.area());
+        if (dentro == null) {
+            problems.add(file + ": interior inexistente '" + casa.area() + "'");
+            return;
+        }
+        if (casa.gente().isEmpty()) problems.add(file + ": casa com interior e sem morador");
+        if (db.areaEntry(casa.area()).exitList().stream().noneMatch(x -> casa.areaDaPorta().equals(x.to())))
+            problems.add(file + ": o interior não tem saída para " + casa.areaDaPorta());
+        ContentDb.AreaEntry entrada = db.areaEntry(casa.areaDaPorta());
+        if (entrada != null && entrada.exitList().stream().noneMatch(x -> casa.area().equals(x.to()) && casa.pontoDaPorta().equals(x.spot())))
+            problems.add(file + ": a porta não leva ao interior em areas.yaml");
+        if (casa.reservado() != null) {
+            if (casa.reservado().length != 4) problems.add(file + ": 'reservado' tem quatro números");
+            else for (Point p : dentro.spawns().values())
+                if (casa.noReservado(p.x(), p.y())) problems.add(file + ": quem entra já cai na parte reservada");
+        }
     }
 
     /** Agenda: blocos bem formados, apontando para pontos que existem, cobrindo as 24 horas. */

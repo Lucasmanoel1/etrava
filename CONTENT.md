@@ -60,6 +60,18 @@ schedule:
   - {from: "21:00", to: "06:00", do: dormir, at: vila_ref/moinho_porta, hidden: true}
 ```
 
+**Falas soltas** (D-239), para quem não tem `dialogue`: o NPC diz a primeira que ainda não disse e cuja condição vale; as de `when` vêm antes. A primeira conversa do dia conta como cumprimento (+1 de opinião, até 10).
+
+```yaml
+falas:
+  - {when: {here: fornal_casa_varal}, text: "Se vai ficar em pé, segura esta ponta."}
+  - {text: "Agora não, que esfria."}
+```
+
+## Casas de gente — `content/casas.yaml` (D-239)
+
+Quem mora, quando recebe e até onde a visita vai. Os campos estão comentados no topo do arquivo; as situações de fala são `ninguem, dormindo, tarde, nao, fora, entra, quem, aviso, basta, hora`, e a que faltar usa `casa.<situação>` de `textos.yaml`. Sem `area`, a casa só responde pela porta e aparece no mapa sem saída em `areas.yaml`. Com `area`, o interior sai de `gradlew :tools:generateCasas` e precisa da saída `porta` para a rua. `effects` pode abrir uma casa com a flag `casa.convidado.<id>`. Projeto: `docs/expansao/demo/CASAS-ABERTAS.md`.
+
 ## Diálogos — `content/dialogues/<id>.yaml`
 
 ```yaml

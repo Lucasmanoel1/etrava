@@ -7357,6 +7357,17 @@
   source: "Blender (tools/blender/interiores/moveis_fogo.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "prop.ln_banheira"
+  type: "sprite"
+  file: "arte/objetos/ln_banheira.png"
+  anchor:
+  - 29.0
+  - 41.0
+  meta: "arte/objetos/ln_banheira.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_banheira.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.ln_banhos"
   type: "sprite"
   file: "arte/construcoes/ln_banhos_a.png"
@@ -7380,6 +7391,51 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_barbeiro.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_biombo"
+  type: "sprite"
+  file: "arte/objetos/ln_biombo.png"
+  anchor:
+  - 29.0
+  - 70.0
+  meta: "arte/objetos/ln_biombo.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_biombo.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_cadeira_barbeiro"
+  type: "sprite"
+  file: "arte/objetos/ln_cadeira_barbeiro.png"
+  anchor:
+  - 23.0
+  - 49.0
+  meta: "arte/objetos/ln_cadeira_barbeiro.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_cadeira_barbeiro.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_caldeira_banho"
+  type: "sprite"
+  file: "arte/objetos/ln_caldeira_banho.png"
+  anchor:
+  - 58.0
+  - 71.0
+  emissive: "arte/objetos/ln_caldeira_banho_brilho.png"
+  meta: "arte/objetos/ln_caldeira_banho.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_caldeira_banho.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_camarote"
+  type: "sprite"
+  file: "arte/objetos/ln_camarote.png"
+  anchor:
+  - 79.0
+  - 124.0
+  meta: "arte/objetos/ln_camarote.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_camarote.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.ln_casa_andaime"
   type: "sprite"
@@ -7457,6 +7513,17 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_coreto.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.ln_espelho"
+  type: "sprite"
+  file: "arte/objetos/ln_espelho.png"
+  anchor:
+  - 38.0
+  - 74.0
+  meta: "arte/objetos/ln_espelho.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_espelho.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.ln_fundos_a"
   type: "sprite"
   file: "arte/construcoes/ln_fundos_a_a.png"
@@ -7487,6 +7554,18 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_fundos_b.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.ln_palco"
+  type: "sprite"
+  file: "arte/objetos/ln_palco.png"
+  anchor:
+  - 208.0
+  - 190.0
+  emissive: "arte/objetos/ln_palco_brilho.png"
+  meta: "arte/objetos/ln_palco.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_palco.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.ln_penhores"
   type: "sprite"
   file: "arte/construcoes/ln_penhores_a.png"
@@ -7510,6 +7589,50 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/ln_pensao.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_piano"
+  type: "sprite"
+  file: "arte/objetos/ln_piano.png"
+  anchor:
+  - 37.0
+  - 61.0
+  meta: "arte/objetos/ln_piano.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_piano.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_ringue"
+  type: "sprite"
+  file: "arte/objetos/ln_ringue.png"
+  anchor:
+  - 127.0
+  - 105.0
+  meta: "arte/objetos/ln_ringue.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_ringue.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_sofa"
+  type: "sprite"
+  file: "arte/objetos/ln_sofa.png"
+  anchor:
+  - 43.0
+  - 45.0
+  meta: "arte/objetos/ln_sofa.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_sofa.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.ln_vitrine"
+  type: "sprite"
+  file: "arte/objetos/ln_vitrine.png"
+  anchor:
+  - 61.0
+  - 62.0
+  meta: "arte/objetos/ln_vitrine.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/objetos/ln_vitrine.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.luz_buraco"
   type: "sprite"

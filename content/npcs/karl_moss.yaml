@@ -1,0 +1,21 @@
+# Karl Moss, foguista do turno da noite (D-239). Vive ao contrário da rua.
+id: karl_moss
+name: Karl Moss
+layer: C
+sprite: personagem.fig_fornal_3
+faction: fornal
+about: "Foguista da noite. Dorme quando a rua acorda."
+relations: [{npc: ivo_brandt, kind: amizade}]
+schedule:
+  - {from: "06:00", to: "14:00", do: dormir, at: fornal_casa_turnos/cama_2}
+  - {from: "14:00", to: "17:00", do: consertar, at: fornal_casa_turnos/mesa_2}
+  - {from: "17:00", to: "19:30", do: sentar, at: fornal_casa_turnos/mesa_2}
+  - {from: "19:30", to: "06:00", do: trabalhar, at: fornal_fundo/caldeiraria_porta, hidden: true}
+falas:
+  - {text: "Bom dia. É de tarde? Bom dia assim mesmo."}
+  - {text: "Fala baixo. Não tem ninguém dormindo, é costume."}
+  - {text: "De noite a caldeira conversa. De dia eu não tenho assunto."}
+  - {text: "O Ivo ronca. Não sei, nunca ouvi. Ele deixou escrito."}
+  - {text: "Faz quatro meses que não vejo o sol inteiro. Ele está bem?"}
+  - {text: "(boceja no meio da sua frase)"}
+  - {text: "Se quiser sentar, senta. Se quiser conversar, o Ivo chega às seis."}

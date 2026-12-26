@@ -109,6 +109,7 @@ public final class ContentDb {
     private final Map<String, CrowdDef> crowds = new LinkedHashMap<>();
     private final Map<String, PassanteDef> passantes = new LinkedHashMap<>();
     private final Map<String, DetailDef> details = new LinkedHashMap<>();
+    private final Map<String, CasaDef> casas = new LinkedHashMap<>();
     private final Map<String, List<DetailDef>> detailsByArea = new LinkedHashMap<>();
     private EconomyDef economy = EconomyDef.PADRAO;
     private TravelDef travel = TravelDef.PADRAO;
@@ -289,6 +290,7 @@ public final class ContentDb {
                 "faixa de multidão");
         list(contentDir, "passantes", new TypeReference<List<PassanteDef>>() {}, PassanteDef::id, passantes,
                 "frases de passante");
+        list(contentDir, "casas", new TypeReference<List<CasaDef>>() {}, CasaDef::id, casas, "casa");
         list(contentDir, "world/news", new TypeReference<List<NewsDef>>() {}, NewsDef::id, news, "correio");
         Path travelFile = contentDir.resolve(TRAVEL_FILE);
         if (Files.exists(travelFile)) {
@@ -551,6 +553,19 @@ public final class ContentDb {
 
     /** Frases soltas dos figurantes por área e hora (content/passantes.yaml). */
     public Map<String, PassanteDef> passantes() { return passantes; }
+
+    /** Casas de gente (content/casas.yaml, D-239). */
+    public Map<String, CasaDef> casas() { return casas; }
+    /** A casa cujo interior é esta área, ou null. */
+    public CasaDef casaDaArea(String area) {
+        for (CasaDef c : casas.values()) if (area != null && area.equals(c.area())) return c;
+        return null;
+    }
+    /** A casa cuja porta é este ponto desta área, ou null. */
+    public CasaDef casaDaPorta(String area, String ponto) {
+        for (CasaDef c : casas.values()) if (c.porta().equals(area + "/" + ponto)) return c;
+        return null;
+    }
 
     /** Caravanas (content/world/caravans). */
     public Map<String, CaravanDef> caravans() { return caravans; }

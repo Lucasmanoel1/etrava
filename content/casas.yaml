@@ -1,0 +1,105 @@
+# Casas de gente (D-239): quem mora, quando recebe, até onde a visita vai. Interior em areas.yaml + GenerateCasas.
+#   porta:       area/ponto da rua; area: interior (sem area, a casa só responde pela porta)
+#   moradores:   na ordem em que falam pela casa; ninguém em casa e acordado = ninguém atende
+#   de, ate:     horas em que recebe
+#   abre:        todos | conhecidos (opinião >= minimo) | ninguem; a flag casa.convidado.<id> abre sempre
+#   destrancada: vazia, a porta abre, e quem entra é intruso (ato `invasao` quando o dono chega)
+#   reservado:   [x0, y0, x1, y1]: ali o dono avisa uma vez e depois põe para fora
+#   paciencia:   horas de jogo até a visita acabar; castigo: dias sem abrir depois de pôr para fora
+#   falas:       ninguem, dormindo, tarde, nao, fora, entra, quem, aviso, basta, hora (faltando, textos.yaml casa.*)
+
+- id: ln_varal
+  nome: A casa da lavadeira
+  porta: fornal_lanternas/casa_3
+  area: fornal_casa_varal
+  moradores: [marga_wenk, otto_wenk]
+  de: 6
+  ate: 20
+  abre: todos
+  reservado: [1, 6, 11, 9]
+  paciencia: 2
+  falas:
+    ninguem: ["Ninguém atende. No varal da janela, a roupa pinga na calçada."]
+    dormindo: ["Uma tosse, lá dentro. Ninguém se levanta."]
+    tarde: ["Roupa só de dia! Quem lava dorme!", "Se for camisa, amanhã. Se for desculpa, também."]
+    nao: ["Você não. A roupa desta casa não é minha, e eu respondo por ela."]
+    fora: ["Hoje já entrou uma vez. Chegou."]
+    entra: ["Entra e fecha, que a fuligem vem junto.", "Entra. Não encosta nos lençóis, são da Celeste.", "Pode entrar. Senta não, que o banco está molhado."]
+    aviso: ["Atrás do lençol é onde a gente dorme. Volta para cá.", "Ei. Do varal para lá é quarto."]
+    basta: ["Eu avisei. Rua, e devagar para não derrubar nada."]
+    hora: ["Olha, a água esfriou e a conversa também. Até outro dia.", "Preciso do espaço que você está ocupando. Vai com calma."]
+
+- id: ln_vidraceiro
+  nome: A casa das janelas tapadas
+  porta: fornal_lanternas/casa_4
+  area: fornal_casa_vidraceiro
+  moradores: [anton_grau]
+  de: 9
+  ate: 17
+  abre: conhecidos
+  minimo: 4
+  reservado: [6.2, 5.8, 9, 8]
+  paciencia: 1
+  castigo: 3
+  falas:
+    ninguem: ["Ninguém atende. Não há janela por onde olhar: estão todas com tijolo."]
+    dormindo: ["Nada. Encostando o ouvido, um ronco curto e regular."]
+    tarde: ["Está fechado. Está fechado até quando está aberto."]
+    nao: ["Não.", "Não conheço essa batida.", "Se é o fiscal das janelas, conte de novo: zero.", "Vá bater em porta que abre."]
+    fora: ["Reconheço a batida. Por isso não abro."]
+    entra: ["Entre. Olhe o que quiser, toque em nada.", "Você, de novo. Feche a porta, que a luz entra."]
+    aviso: ["Aí atrás não tem espelho. Não tem o que ver."]
+    basta: ["Fora. Eu não tapei seis janelas para olharem por dentro."]
+    hora: ["Já vi você bastante. Pode ir."]
+
+- id: ln_turnos
+  nome: A casa dos dois turnos
+  porta: fornal_lanternas/casa_2
+  area: fornal_casa_turnos
+  moradores: [ivo_brandt, karl_moss]
+  de: 5
+  ate: 22
+  abre: todos
+  paciencia: 4
+  falas:
+    ninguem: ["Ninguém atende. A porta está presa com um arame, pelo lado de fora."]
+    dormindo: ["Um ronco para, muda de lado e recomeça. Alguém trabalha à noite."]
+    tarde: ["Amanhã!", "Tem gente dormindo e gente querendo dormir!"]
+    nao: ["Não tem ninguém. Nem eu."]
+    fora: ["Você outra vez? Não."]
+    entra: ["Está aberta.", "Hum.", "Se veio cobrar, é o outro que mora aqui."]
+    basta: ["Aqui não tem nada, e você ainda quis levar. Rua."]
+    hora: ["Você ainda está aí? A cama é por turno, o chão também.", "Vai. Amanhã eu acordo antes de você."]
+
+- id: ln_porao
+  nome: O porão
+  porta: fornal_lanternas/casa_1
+  area: fornal_casa_porao
+  moradores: [nadia_fenn]
+  de: 18
+  ate: 21
+  abre: conhecidos
+  minimo: 4
+  destrancada: true
+  paciencia: 1
+  castigo: 2
+  falas:
+    dormindo: ["Lá embaixo uma cadeira raspa o chão: alguém escora a porta para dormir."]
+    tarde: ["Agora não. Por favor."]
+    nao: ["Quem é? Não. Deixa no degrau.", "Eu não abro à noite. Nada pessoal."]
+    fora: ["Eu sei quem é. Vai embora."]
+    entra: ["Cuidado com o terceiro degrau, ele não existe.", "Entra. Não repara. Quer dizer, repara e não fala."]
+    quem: ["Quem é você? O que está fazendo aqui?"]
+    basta: ["Sai. Não tenho fechadura, mas tenho garganta."]
+    hora: ["Eu entro às seis. Desculpa. Preciso dormir."]
+
+# Sem interior ainda: só a voz atrás da porta.
+- id: ln_andaime_largo
+  nome: A casa do andaime
+  porta: fornal_lanternas/casa_5
+  de: 8
+  ate: 20
+  abre: ninguem
+  falas:
+    nao: ["Não compro, não vendo e não assino.", "O pedreiro? Morreu, casou ou foi para o Meio. O andaime ficou.", "Pela porta não! Está escorada por dentro.", "Se é por causa do barulho do teatro, também acho."]
+    dormindo: ["Uma luz se apaga no andar de cima. Era essa a resposta."]

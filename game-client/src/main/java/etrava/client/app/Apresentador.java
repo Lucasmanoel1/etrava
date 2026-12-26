@@ -127,6 +127,16 @@ public final class Apresentador {
                     ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
                     ctx.balloons.add(new Object[] {l.npcId(), l.text(), (2.2f + l.text().length() * 0.045f) * ctx.settings.velocidadeTexto});
                 }
+                case SimEvent.PortaRespondeu p -> { // D-239: bateu; ou a voz sai pela porta, ou se conta o que se percebe
+                    ctx.audio.sfx("sfx.porta", 0.45f, 0.7f);
+                    if (p.npcId() == null && ctx.content.casas().get(p.casaId()).area() != null) showNotice(p.text());
+                    else vozNaPorta(p.casaId(), p.text());
+                }
+                case SimEvent.PostoParaFora p -> {
+                    ctx.balloons.clear();
+                    vozNaPorta(p.casaId(), p.text());
+                    showNotice(ctx.texts.get(p.semRancor() ? "casa.saiu" : "casa.expulso", nomeDoNpc(p.npcId())));
+                }
                 case SimEvent.FactLearned f -> {
                     showNotice(ctx.texts.get("caderno.atualizado"));
                     ctx.audio.ui("sfx.ui.anotado");
@@ -299,6 +309,13 @@ public final class Apresentador {
         } else return;
         corpos.add(new Object[] {d, 0f, dura});
         if (ctx.scene != null) ctx.scene.particulas.queda(d.x, d.y);
+    }
+
+    /** D-239: um balão preso à porta da casa (id {@code porta:<casa>}, ver EtravaGame.drawOf). */
+    private void vozNaPorta(String casaId, String texto) {
+        String id = "porta:" + casaId;
+        ctx.balloons.removeIf(b -> b[0].equals(id));
+        ctx.balloons.add(new Object[] {id, texto, (2.4f + texto.length() * 0.05f) * ctx.settings.velocidadeTexto});
     }
 
     /** R4-07: o nome do NPC para os avisos do grupo. */

@@ -20,6 +20,12 @@ public sealed interface SimEvent {
     /** O caderno ganhou uma entrada nova. */
     record FactLearned(String factId, String version) implements SimEvent {}
 
+    /** A porta de uma casa respondeu e não abriu (D-239); {@code npcId} nulo = ninguém falou, só se ouve ou se vê. */
+    record PortaRespondeu(String casaId, String npcId, String text) implements SimEvent {}
+
+    /** O morador pôs o jogador para fora (D-239); {@code semRancor}: a visita só passou da hora. */
+    record PostoParaFora(String casaId, String npcId, String text, boolean semRancor) implements SimEvent {}
+
     record DialogueOpened(String npcId) implements SimEvent {}
 
     record DialogueClosed(String npcId) implements SimEvent {}

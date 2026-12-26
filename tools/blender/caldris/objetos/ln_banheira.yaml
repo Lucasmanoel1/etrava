@@ -1,0 +1,11 @@
+# D-238: Banheira de zinco esmaltado. Pegada 1 x 2 m, altura 0.95 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_banheira
+quadro: [226, 150]
+ancora: [113, 86]
+manifesto:
+  - {id: prop.ln_banheira, folhas: [ln_banheira]}
+elementos:
+  - {nome: ln_banheira, forma: banheira}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

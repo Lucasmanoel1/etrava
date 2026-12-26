@@ -1,0 +1,11 @@
+# D-238: Cadeira de barbeiro. Pegada 1 x 1 m, altura 1.4 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_cadeira_barbeiro
+quadro: [194, 152]
+ancora: [97, 96]
+manifesto:
+  - {id: prop.ln_cadeira_barbeiro, folhas: [ln_cadeira_barbeiro]}
+elementos:
+  - {nome: ln_cadeira_barbeiro, forma: cadeira_barbeiro}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

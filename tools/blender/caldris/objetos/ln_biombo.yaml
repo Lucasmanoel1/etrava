@@ -1,0 +1,11 @@
+# D-238: Biombo de três folhas. Pegada 2 x 0.5 m, altura 1.85 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_biombo
+quadro: [210, 178]
+ancora: [105, 118]
+manifesto:
+  - {id: prop.ln_biombo, folhas: [ln_biombo]}
+elementos:
+  - {nome: ln_biombo, forma: biombo}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

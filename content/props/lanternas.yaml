@@ -1,6 +1,5 @@
-# D-234: a Rua das Lanternas (Fornal grande, onda 1). MAPA CINZA: sem arte ainda; o jogo desenha a caixa da
-# pegada e da altura, com o nome (manifesto: assets/manifest/cinza.yaml). Quando a arte de um deles chegar pelo
-# pixelizador, apague a entrada dele em cinza.yaml. A pegada só muda até o diretor aprovar o tamanho.
+# A Rua das Lanternas (Fornal grande, onda 1): fachadas (D-235, D-237) e móveis (D-238). Pegadas aprovadas no mapa cinza (D-234):
+# mudar uma delas muda colisão.
 - id: ln_casa_andaime
   category: construcao
   footprint: [5.0, 6.0]
@@ -102,11 +101,15 @@
   footprint: [2.0, 2.0]
   height: 2.4
   blocks: true
+  lights:
+    - {offset: [0.0, 1.0, 0.35], radius: 3.4, color: [0.78, 0.84, 0.5]}
 - id: ln_palco
   category: mobilia
   footprint: [10.0, 3.0]
   height: 0.9
   blocks: true
+  lights:
+    - {offset: [0.0, 1.0, 1.3], radius: 6.0, color: [0.82, 0.84, 0.56]}
 - id: ln_camarote
   category: mobilia
   footprint: [3.0, 2.0]

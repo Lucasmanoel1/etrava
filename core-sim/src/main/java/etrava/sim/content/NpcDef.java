@@ -27,15 +27,23 @@ import java.util.function.Predicate;
  * @param scheduleStart conjunto de agenda em vigor no início; ausente = {@code padrao}
  * @param companion pode entrar no grupo do jogador (R4-02); nulo = não é companheiro
  * @param quiet     fatos que conhece e nunca conta como novidade (D-231)
+ * @param falas    o que responde quem não puxa conversa (sem {@code dialogue}, D-239): uma linha por vez, em balão
  * @param standInFor id de origem (opcional): na partida dessa origem este NPC não existe; nas outras é um NPC comum
  */
 public record NpcDef(String id, String name, String layer, String sprite, String portrait, String dialogue,
         int opinion, List<String> knows, List<Block> schedule, String status, List<Relation> relations,
         String faction, String about, Map<String, List<Block>> schedules, String scheduleStart,
-        Companion companion, String standInFor, List<String> quiet) {
+        Companion companion, String standInFor, List<String> quiet, List<Fala> falas) {
 
     /** Fato que esta pessoa conhece e não conta por conta própria. */
     public boolean cala(String fato) { return quiet != null && quiet.contains(fato); }
+
+    /** Uma frase solta de quem não abre conversa; {@code when} opcional. */
+    public record Fala(String text, JsonNode when) {
+        public Condition condition() { return Rules.condition(when); }
+    }
+
+    public List<Fala> falaList() { return falas != null ? falas : List.of(); }
 
     /** Este NPC não existe na partida cuja origem é {@code origem} (ele ocupa o lugar do protagonista, F1-02). */
     public boolean ausenteNaOrigem(String origem) { return standInFor != null && standInFor.equals(origem); }

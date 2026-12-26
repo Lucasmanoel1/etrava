@@ -1,0 +1,28 @@
+# Anton Grau, vidraceiro velho (D-239). Murou as próprias janelas quando passaram a cobrar por elas; faz espelho com o vidro
+# que sobrou. Só abre para quem já viu várias vezes.
+id: anton_grau
+name: Anton Grau
+layer: C
+sprite: personagem.fig_fornal_5
+faction: fornal
+about: "Vidraceiro. Mora numa casa sem nenhuma janela."
+schedule:
+  - {from: "07:00", to: "12:00", do: trabalhar, at: fornal_casa_vidraceiro/bancada}
+  - {from: "12:00", to: "13:00", do: comer, at: fornal_casa_vidraceiro/cadeira}
+  - {from: "13:00", to: "17:00", do: trabalhar, at: fornal_casa_vidraceiro/bancada}
+  - {from: "17:00", to: "19:00", do: comer, at: fornal_lanternas/freguesia_2}
+  - {from: "19:00", to: "21:00", do: sentar, at: fornal_casa_vidraceiro/cadeira}
+  - {from: "21:00", to: "07:00", do: dormir, at: fornal_casa_vidraceiro/cama}
+falas:
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Saia da minha frente. Está fazendo sombra."}
+  - {when: {here: fornal_casa_vidraceiro}, text: "Seis janelas. A Companhia cobrava por cada uma. Agora cobra por nenhuma."}
+  - {when: {here: fornal_casa_vidraceiro}, text: "Espelho não paga. Eles ainda não perceberam que é uma janela para dentro."}
+  - {when: {here: fornal_casa_vidraceiro}, text: "Esse aí tem um defeito. Mostra a pessoa um pouco depois."}
+  - {when: {here: fornal_casa_vidraceiro}, text: "O barbeiro me encomendou um. Quebrou, pagou, encomendou outro. Bom freguês."}
+  - {when: {opinion: {npc: npc, min: 3}}, text: "Você cumprimenta e vai embora. É raro. Normalmente ficam."}
+  - {when: {opinion: {npc: npc, min: 3}}, text: "Trabalho das nove às cinco. Se bater, eu talvez escute."}
+  - {text: "Não."}
+  - {text: "Estou comendo."}
+  - {text: "Você passou ontem também?"}
+  - {text: "O vidro daquele poste é meu. O de cima. O de baixo é ruim, é de outro."}
+  - {text: "Boa noite. Era isso?"}

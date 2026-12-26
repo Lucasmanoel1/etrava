@@ -1,0 +1,11 @@
+# D-238: Caldeira de cobre dos banhos. Pegada 2 x 2 m, altura 2.4 m.
+# Formas em caldris/moveis_noite.py; pegada em content/props/lanternas.yaml.
+tipo: moveis_noite
+id: ln_caldeira_banho
+quadro: [258, 224]
+ancora: [129, 152]
+manifesto:
+  - {id: prop.ln_caldeira_banho, folhas: [ln_caldeira_banho]}
+elementos:
+  - {nome: ln_caldeira_banho, forma: caldeira_banho}
+pixelizador: {ambiente: 0.30, difusa: 0.52}

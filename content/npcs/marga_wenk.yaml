@@ -1,0 +1,31 @@
+# Marga Wenk, lavadeira (D-239). Lava para a Casa de Dona Celeste e para meia rua. Fala enquanto trabalha, sem parar por ninguém.
+id: marga_wenk
+name: Marga Wenk
+layer: C
+sprite: personagem.fig_fornal_4
+faction: fornal
+about: "Lavadeira da Rua das Lanternas. Sabe de quem é cada camisa e não diz."
+relations: [{npc: otto_wenk, kind: familia}]
+schedule:
+  - {from: "06:00", to: "12:00", do: lavar, at: fornal_casa_varal/tanque}
+  - {from: "12:00", to: "13:00", do: comer, at: fornal_casa_varal/mesa}
+  - {from: "13:00", to: "14:00", do: cuidar, at: fornal_casa_varal/lencois}
+  - {from: "14:00", to: "17:00", do: conversar, at: fornal_lanternas/quintal}
+  - {from: "17:00", to: "19:00", do: preparar, at: fornal_casa_varal/fogao}
+  - {from: "19:00", to: "21:00", do: jantar, at: fornal_casa_varal/mesa}
+  - {from: "21:00", to: "06:00", do: dormir, at: fornal_casa_varal/cama_1}
+falas:
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Fala daí mesmo. Eu escuto bem de longe."}
+  - {when: {opinion: {npc: npc, max: -5}}, text: "Conto os lençóis quando você sai. Só para você saber."}
+  - {when: {here: fornal_casa_varal}, text: "Se vai ficar em pé, segura esta ponta. Não, a outra."}
+  - {when: {here: fornal_casa_varal}, text: "Esta camisa tem batom de dois tons. Eu lavo, não conto."}
+  - {when: {all: [{here: fornal_casa_varal}, {time: {hourFrom: 17, hourTo: 21}}]}, text: "A sopa é para dois. Dá para três se você não tiver fome."}
+  - {when: {here: fornal_casa_varal}, text: "O Otto dorme ali atrás. Diz que não ronca. O lençol balança sozinho, então."}
+  - {when: {weather: sol}, text: "Domingo com sol seca tudo antes do almoço. Não me segura, que isso é uma vez no mês."}
+  - {when: {weather: fumaca}, text: "Com essa fumaça eu lavo de manhã e lavo de novo de tarde. Pagam uma vez."}
+  - {when: {weather: chuva_fina}, text: "Chuva de Fornal suja mais que o dono."}
+  - {text: "Sabão subiu, água não. Ainda não pensaram nisso."}
+  - {text: "Se é fiado, não. Se é recado, deixa na bacia."}
+  - {text: "Quarenta lençóis por semana, só da casa vizinha. Gente que dorme muito, dizem."}
+  - {text: "Minha mão? É assim desde os doze. Já não arde."}
+  - {text: "Agora não, que esfria."}

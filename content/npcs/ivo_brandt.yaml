@@ -1,0 +1,23 @@
+# Ivo Brandt, descarregador, turno do dia (D-239). Divide a casa com Karl Moss, que quase nunca vê.
+id: ivo_brandt
+name: Ivo Brandt
+layer: C
+sprite: personagem.fig_fornal_6
+faction: fornal
+about: "Descarrega no armazém, de dia. Divide a casa com um homem que só conhece dormindo."
+relations: [{npc: karl_moss, kind: amizade}]
+schedule:
+  - {from: "09:00", to: "18:00", do: conversar, at: fornal_lanternas/roda_1, days: [dom]}
+  - {from: "05:30", to: "18:00", do: trabalhar, at: fornal_fundo/armazem_porta, hidden: true}
+  - {from: "18:00", to: "22:00", do: sentar, at: fornal_casa_turnos/mesa_1}
+  - {from: "22:00", to: "05:30", do: dormir, at: fornal_casa_turnos/cama_1}
+falas:
+  - {when: {here: fornal_casa_turnos}, text: "Tem caneca limpa? Também procuro."}
+  - {when: {here: fornal_casa_turnos}, text: "Moro com o Karl há três anos. Conversa mesmo, tivemos duas."}
+  - {when: {here: fornal_casa_turnos}, text: "(empurra um pedaço de pão para o canto da mesa e não diz para quem é)"}
+  - {when: {here: fornal_casa_turnos}, text: "Ele deixa bilhete. \"Acabou o carvão.\" Eu respondo: \"Vi.\""}
+  - {when: {weather: sol}, text: "Domingo e sol. Não sei o que fazer com as mãos."}
+  - {text: "Hoje foram duzentas sacas. Não pergunta de quê."}
+  - {text: "Opa. Conheço você? Não? Então boa noite."}
+  - {text: "Se vir o Karl acordado, diz que ele me deve um sabão."}
+  - {text: "Tô com o corpo aqui e as costas no armazém."}

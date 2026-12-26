@@ -1,0 +1,26 @@
+# Otto Wenk, 17 anos, ajudante na caldeiraria (D-239). Filho de Marga. Não quer conversa com ninguém que a mãe conheça.
+id: otto_wenk
+name: Otto Wenk
+layer: C
+sprite: personagem.fig_fornal_1
+faction: fornal
+about: "Filho da lavadeira. Trabalha na caldeiraria e chega sem vontade de falar."
+relations: [{npc: marga_wenk, kind: familia}]
+schedule:
+  - {from: "09:00", to: "13:00", do: dormir, at: fornal_casa_varal/cama_2, days: [dom]}
+  - {from: "13:00", to: "19:00", do: conversar, at: fornal_lanternas/roda_2, days: [dom]}
+  - {from: "05:30", to: "17:30", do: trabalhar, at: fornal_fundo/caldeiraria_porta, hidden: true}
+  - {from: "17:30", to: "19:30", do: conversar, at: fornal_lanternas/roda_2}
+  - {from: "19:30", to: "22:00", do: jantar, at: fornal_casa_varal/mesa}
+  - {from: "22:00", to: "05:30", do: dormir, at: fornal_casa_varal/cama_2}
+falas:
+  - {when: {here: fornal_casa_varal}, text: "(continua comendo)"}
+  - {when: {here: fornal_casa_varal}, text: "Mãe, quem é esse?"}
+  - {when: {here: fornal_casa_varal}, text: "Vai demorar?"}
+  - {text: "Que foi?"}
+  - {text: "Se foi minha mãe que mandou, já tô indo."}
+  - {text: "Não me chama de aprendiz. Aprendiz ganha menos."}
+  - {text: "(olha por cima do seu ombro, para quem vem atrás)"}
+  - {text: "Tenho dezessete. Pra máquina eu tenho vinte."}
+  - {text: "Tá."}
+  - {text: "Lavadeira todo mundo cumprimenta. O filho dela, ninguém sabe o nome."}

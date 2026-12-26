@@ -8,7 +8,28 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal grande, onda 1: a rua inteira com arte e o dia de sol (D-236, D-237) — PARADA, para o diretor olhar
+## Fornal grande, onda 1: móveis e piloto das casas abertas (D-238, D-239) — PARADA, para o diretor andar
+**Feito (2026-12-25):**
+- **Os onze móveis:** não há mais bloco cinza na Rua das Lanternas nem nos seis interiores.
+- **Casas abertas:** as cinco casas comuns da rua respondem à porta. Em quatro se entra; seis moradores novos, com rotina e falas soltas. Eles recusam, ignoram, avisam e põem para fora.
+- **Projeto do objetivo longo** (toda porta responde): `docs/expansao/demo/CASAS-ABERTAS.md`.
+
+**Como ver:** novo jogo com **O operário de Fornal**, beco depois do bar, Rua das Lanternas. Bater na casa do varal de dia e passar dos lençóis; bater na casa das janelas tapadas; descer ao porão antes das 18 h. Capturas: `docs/capturas/casas/` (`-Proteiro=casas`).
+
+**A decidir:** o tom está certo (seis segundos de aviso, um a três dias de porta fechada)? A próxima onda é Covelas?
+
+**Testes:** 573 verdes (novo: `CasasTest`, 10); `validateContent` 0 aviso; fumaça 38 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 414/0; VT-03 192/0; AT-16 ok; 14 capturas, 0 problema de limites. Crônicas de referência regravadas: só o hash mudou.
+
+**Não resolvido:**
+- Nomes e falas dos seis moradores pedem leitura do diretor.
+- Os moradores usam o corpo de figurantes que já existiam: o mesmo rosto pode passar na rua.
+- Os seis lugares da noite (Casa de Dona Celeste, pensão e os outros) ainda não têm gente com nome.
+- Ao sul a rua acaba num muro sobre o escuro. A roupa da corda não balança.
+- Desempenho não medido; pacote 0.4.0 não refeito.
+
+**Próximo passo:** com o sim, o fundo ao sul e a gente da Casa de Dona Celeste e da pensão; depois as casas de Covelas.
+
+## Fornal grande, onda 1: a rua inteira com arte e o dia de sol (D-236, D-237)
 **Feito (2026-12-25):**
 - **Dia de sol em Fornal:** o domingo costuma abrir, com luz própria, gente à toa na rua e falas de quem mora lá.
 - **As dez fachadas que faltavam:** Coreto, banhos, barbeiro, penhores, pensão, três casas comuns e dois corpos de fundos. Não há mais bloco cinza na rua; nos interiores ainda há 11 móveis.
