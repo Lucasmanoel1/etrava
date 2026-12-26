@@ -330,26 +330,27 @@ dependencies {
     testRuntimeOnly("com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop")
 }
 
-// R5-17: medição de desempenho numa área e lugar escolhidos, em tela cheia (no monitor de 1920 × 1080 da
-// máquina de referência). gradlew :game-client:bench -Parea=brasa_velha -Pcmds="tp 60 17;hora 21;zoom 1" [-Psegundos=10]
+// R5-17: medição de desempenho numa área e lugar escolhidos, em 1920 × 1080, com a janela oculta (D-248);
+// -Ptela mede em tela cheia, no monitor principal. gradlew :game-client:bench -Parea=brasa_velha -Pcmds="tp 60 17;hora 21;zoom 1" [-Psegundos=10]
 // O resultado (média, 1 % pior, chamadas por quadro) vai para o log, numa linha "BENCH".
 tasks.register<JavaExec>("bench") {
     group = "verification"
-    description = "Mede o desempenho (--bench) numa área, em tela cheia; -Parea, -Pcmds (separados por ;), -Psegundos."
+    description = "Mede o desempenho (--bench) numa área, com a janela oculta (-Ptela: em tela cheia); -Parea, -Pcmds (separados por ;), -Psegundos."
     val user = layout.buildDirectory.dir("bench/user").get().asFile
     val area = (findProperty("area") as String?) ?: "vila"
     val cmds = ((findProperty("cmds") as String?) ?: "").split(";").map { it.trim() }.filter { it.isNotEmpty() }
     val segundos = (findProperty("segundos") as String?) ?: "10"
+    val tela = hasProperty("tela")
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set(mainClassName)
     workingDir = rootDir
     jvmArgs("-Detrava.home=${rootDir.absolutePath}", "-Detrava.userdir=${user.absolutePath}",
         "-Dstdout.encoding=UTF-8", "-Dstderr.encoding=UTF-8")
-    args(listOf("--debug", "--area=$area", "--bench=$segundos") + cmds.map { "--cmd=$it" })
+    args(listOf("--debug", "--area=$area", "--bench=$segundos") + (if (tela) emptyList() else listOf("--hidden")) + cmds.map { "--cmd=$it" })
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
     doFirst {
         user.deleteRecursively()
-        File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0,\"telaCheia\":true}") }
+        File(user, "opcoes.json").apply { parentFile.mkdirs(); writeText("{\"volumeGeral\":0.0,\"telaCheia\":$tela}") }
     }
 }
 

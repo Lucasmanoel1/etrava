@@ -1858,3 +1858,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Decisão:** o pacote 0.4.0 é refeito com as três ondas de casas; a versão não muda, porque a etiqueta `v0.4.0` ainda não saiu.
 - **Decisão:** com `--bench`, a janela em tela cheia não minimiza ao perder o foco, e medida com janela 0x0 sai marcada como INVÁLIDO. O jogo normal continua minimizando.
 - **Alternativa descartada:** medir com a janela oculta enquanto o diretor usa o PC (o número não se compara com os anteriores, em 1920×1080 e máquina livre).
+
+## D-248 — O bench mede com a janela oculta
+- **Data:** 2026-12-26. Pedido do diretor: não ocupar a tela principal dele.
+- **Decisão:** `gradlew :game-client:bench` roda oculto, sem moldura, em 1920×1080; `-Ptela` mede em tela cheia. Substitui a alternativa descartada na D-247: as quatro cenas já medidas em 22/12 deram números próximos, então o método serve para comparar.
+- **Cuidado:** fixar o zoom em `-Pcmds` (`zoom 1`). Com a janela já grande, o jogo abre mais perto e o FPS sai maior.
+- **Alternativa descartada:** abrir no segundo monitor (1440×900, tamanho diferente, e ainda aparece e tira o foco).

@@ -33,6 +33,11 @@ public final class Lwjgl3Launcher {
         if (options.hidden()) config.setInitialVisible(false);
         // medindo em tela cheia, perder o foco minimizava a janela e a medida não valia (D-247)
         if (options.bench() > 0) config.setAutoIconify(false);
+        // medida sem ocupar a tela: oculta, sem moldura e no tamanho da máquina de referência
+        if (options.bench() > 0 && options.hidden()) {
+            config.setDecorated(false);
+            config.setWindowedMode(1920, 1080);
+        }
 
         try {
             new Lwjgl3Application(new EtravaGame(options), config);

@@ -13,7 +13,7 @@ Opções: `-Psementes=20`, `-Pthreads=4`, `-Ppolitica=curioso`.
 `gradlew :game-client:fumaca`, `vt01`, `vt03` e `at16`, um de cada vez e com outros jogos fechados.
 
 ## 3. Desempenho
-`gradlew :game-client:bench` ocupa a tela cheia: rodar com a máquina livre.
+`gradlew :game-client:bench -Parea=vila -Pcmds="hora 12;zoom 1"` mede em 1920×1080 com a janela oculta. Fixar sempre o zoom. `-Ptela` mede em tela cheia.
 
 ## 4. Duas pessoas jogando
 Cada uma joga cerca de 40 minutos, uma por origem, sem ajuda. Quem conhece o jogo fica com Fornal; quem nunca viu, com Covelas. Não explique nada: o que a pessoa não entender é o resultado do teste.

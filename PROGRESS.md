@@ -11,16 +11,28 @@
 ## O pacote da demo com as casas (D-247) — PARADA
 **Feito (2026-12-26):**
 - **Pacote 0.4.0 refeito** com as três ondas de casas, a Rua das Lanternas e os serviços da noite: `game-client/build/package/DividaDeSal-0.4.0-win.zip`, 187 MB.
-- **`bench` corrigido:** em tela cheia, perder o foco minimizava a janela e a medida saía com 0x0. Agora ele não minimiza e marca como INVÁLIDO se acontecer. A correção ainda não foi provada em tela cheia.
+- **`bench` sem ocupar a tela (D-248):** mede em 1920×1080 com a janela oculta; `-Ptela` volta à tela cheia. Medida com janela 0x0 sai marcada como INVÁLIDO.
+- **Desempenho medido** (RX 6650 XT, 5 s por cena, média / 1 % pior em FPS; antes: 22/12, em tela cheia):
+
+| Cena | Agora | Antes |
+|---|---|---|
+| Vila, meio-dia, zoom 1 | 446 / 229 | 378 / 244 |
+| Vila, meio-dia, vista mais aberta | 236 / 140 | sem medida |
+| Brasa-Velha, 22 h | 1237 / 634 | 1318 / 664 |
+| Fornal, o Meio, meio-dia | 1649 / 683 | 1741 / 855 |
+| Fornal, o Fundo, 22 h | 1190 / 649 | 1223 / 659 |
+| Rua das Lanternas, 22 h, vista mais aberta | 952 / 531 | sem medida |
+| Casa de Silvana, 20 h | 2391 / 872 | sem medida |
+
 - `OUTRO-PC.md` citava o executável e a pasta de logs com o nome antigo.
 
 **Testes:** 607 verdes; `validateContent` 0 aviso; `testePacote` ok (40 s, 4 áreas, 0 ERROR, janela oculta). Fumaça, VT-01, VT-03, AT-16 e `testeDaDemo` não foram repetidos: valem os da D-246, e o código mudou só no `--bench`.
 
 **Não resolvido:**
-- **Desempenho não medido:** a medição foi interrompida a pedido do diretor, que estava usando o PC. Não abrir o jogo na tela sem combinar. Com a máquina livre: `gradlew :game-client:bench -Parea=fornal_lanternas -Pcmds="hora 22;tp 62 24;zoom 0"`, e também vila, Brasa-Velha, Meio e Fundo.
+- O desempenho foi medido com o PC em uso e só nesta placa; falta uma máquina fraca.
 - As falas das casas pedem leitura do diretor.
 
-**Próximo passo:** medir com o PC livre; duas pessoas jogarem (`docs/expansao/demo/TESTE.md`); abrir o pacote noutro PC (`OUTRO-PC.md`); só então a etiqueta `v0.4.0`.
+**Próximo passo:** duas pessoas jogarem (`docs/expansao/demo/TESTE.md`); abrir o pacote noutro PC (`OUTRO-PC.md`); só então a etiqueta `v0.4.0`.
 
 ## As catorze portas de Brasa-Velha (D-246)
 **Feito (2026-12-26):** onda 3 de `CASAS-ABERTAS.md`; espinha em `docs/expansao/demo/BRASA-CASAS.md`. Com ela, toda porta do censo responde.
