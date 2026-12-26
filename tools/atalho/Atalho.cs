@@ -48,7 +48,7 @@ static class Atalho {
 
     static bool Compilar() {
         try {
-            var p = new ProcessStartInfo("cmd.exe", "/c \"gradlew.bat :game-client:prepararJogo -q --console=plain > \"" + Log + "\" 2>&1\"");
+            var p = new ProcessStartInfo("cmd.exe", "/c \"\"" + Path.Combine(Raiz, "gradlew.bat") + "\" :game-client:prepararJogo -q --console=plain > \"" + Log + "\" 2>&1\"");
             p.WorkingDirectory = Raiz;
             p.UseShellExecute = false;
             p.CreateNoWindow = true;
