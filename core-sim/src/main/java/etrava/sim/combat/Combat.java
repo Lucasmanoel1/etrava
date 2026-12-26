@@ -348,8 +348,17 @@ public final class Combat {
             Point p = area.get().spots().get(g.at());
             if (p == null) p = area.get().spawns().get(g.at());
             if (p != null && content.items().containsKey(g.item()))
-                world.improvisos.add(new World.Improviso(id, g.item(), p.x(), p.y()));
+                world.improvisos.add(aoLado(id, g.item(), p));
         }
+    }
+
+    /** O ponto do mapa costuma ter alguém em cima: o objeto fica a um passo dele, no primeiro chão livre, a começar pela frente da tela. */
+    private World.Improviso aoLado(String id, String item, Point p) {
+        for (int i = 0; i < 8; i++) {
+            double a = Math.PI / 4 * (i + 1), x = p.x() + Math.cos(a) * 0.9, y = p.y() + Math.sin(a) * 0.9;
+            if (!nav.get().isBlockedAt(x, y) && nav.get().lineClear(p.x(), p.y(), x, y)) return new World.Improviso(id, item, x, y);
+        }
+        return new World.Improviso(id, item, p.x(), p.y());
     }
 
     /** Um dos pontos do encontro; sem nenhum, a uns 12 m do jogador. */

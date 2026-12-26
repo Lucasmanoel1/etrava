@@ -155,6 +155,7 @@ public final class Apresentador {
                 }
                 case SimEvent.AmbientLine l -> {
                     boolean resposta = l.ambientId() == null; // ao jogador: conversa de fundo não passa por cima (D-240)
+                    if (!resposta && ctx.sim.combat().inCombat()) break; // D-250: ninguém joga conversa fora no meio da pancadaria
                     if (!resposta && ctx.balloons.stream().anyMatch(b -> b.length > 3 && b[0].equals(l.npcId()))) break;
                     ctx.balloons.removeIf(b -> b[0].equals(l.npcId()));
                     float tempo = (2.2f + l.text().length() * 0.045f) * ctx.settings.velocidadeTexto;
@@ -233,8 +234,11 @@ public final class Apresentador {
                     if (a.encounterId().startsWith("lobos")) ctx.audio.sfx("sfx.combate.uivo");
                     if (a.encounterId().startsWith("vulto")) ctx.audio.sfx("sfx.fenomeno.eco");
                 }
-                case SimEvent.BrawlStarted b -> showNotice(ctx.texts.get(
+                case SimEvent.BrawlStarted b -> {
+                    ctx.balloons.removeIf(x -> ctx.sim.stateWorld().npcs.containsKey((String) x[0])); // a sala se cala
+                    showNotice(ctx.texts.get(
                         ctx.sim.view().equipment().get("mainHand") != null ? "briga.comecou" : "briga.comecou_sem_arma"));
+                }
                 case SimEvent.HandChanged h -> {
                     var item = h.itemId() == null ? null : ctx.content.items().get(h.itemId());
                     String nome = item != null ? item.displayName() : String.valueOf(h.itemId());
