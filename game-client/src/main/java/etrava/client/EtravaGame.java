@@ -928,7 +928,7 @@ public final class EtravaGame extends ApplicationAdapter {
         for (EnemyState e : v.enemies()) {
             if (!EnemyState.DOWN.equals(e.state) || !alt && !e.id.equals(entrada.hoverEnemy)) continue;
             var def = ctx.content.enemies().get(e.type);
-            ctx.camera.worldPxToScreen(IsoProjection.sx(e.x, e.y), IsoProjection.sy(e.x, e.y, 0) + 46, px);
+            ctx.camera.worldPxToScreen(IsoProjection.sx(e.x, e.y), IsoProjection.sy(e.x, e.y, 0) + 60, px);
             ctx.hud.rotulo(px[0], px[1], (def != null ? def.displayName() : e.type) + " " + ctx.texts.get("combate.caido_rotulo"), 1f);
         }
         for (var o : v.improvisos()) {
