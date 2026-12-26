@@ -66,6 +66,8 @@ public final class Combat {
     public static final double DODGE_DISTANCE = 2.6, DODGE_TIME = 0.3;
     /** Distância para resolver o destino de um rendido, render-se, ou empurrar um NPC. */
     public static final double RESOLVE_RANGE = 4, SURRENDER_RANGE = 9, STRIKE_RANGE = 2.2;
+    /** D-250: segundos de combate que quem caiu fica desacordado antes de se levantar e ir embora. */
+    public static final double DOWN_TIME = 45;
     /** Fugitivos e quem vai embora somem depois disto, ou quando ficam longe. */
     public static final double FLEE_TIME = 6, GONE_DISTANCE = 16;
     /** Distância mínima entre dois inimigos, em metros. */
@@ -318,6 +320,10 @@ public final class Combat {
             events.add(new SimEvent.Refused("combate.rendido"));
             return;
         }
+        if (EnemyState.DOWN.equals(e.state)) { // D-250: em quem caiu não se bate
+            events.add(new SimEvent.Refused("combate.caido"));
+            return;
+        }
         world.attackTarget = enemyId;
         world.attackRepeat = hold;
         world.dirX = world.dirY = 0;
@@ -341,7 +347,7 @@ public final class Combat {
             return;
         }
         EnemyState target = enemy(world.attackTarget);
-        if (target == null || !inReach(target)) target = nearestInReach();
+        if (target == null || EnemyState.DOWN.equals(target.state) || !inReach(target)) target = nearestInReach();
         if (target == null) {
             events.add(new SimEvent.Refused("combate.ninguem_ao_alcance"));
             return;
@@ -406,11 +412,13 @@ public final class Combat {
         world.hasDestination = false;
     }
 
-    /** O destino de um inimigo rendido (RF-224). */
+    /** O destino de um inimigo rendido (RF-224) ou caído (D-250): o caído só se revista, uma vez, ou se executa. */
     public void resolve(String enemyId, String action, List<SimEvent> events) {
         EnemyState e = enemy(enemyId);
         EnemyDef d = e == null ? null : def(e);
-        if (d == null || !EnemyState.SURRENDERED.equals(e.state)) return;
+        boolean caido = e != null && EnemyState.DOWN.equals(e.state);
+        if (d == null || !caido && !EnemyState.SURRENDERED.equals(e.state)) return;
+        if (caido && (SPARE.equals(action) || ROB.equals(action) && e.revistado)) return;
         if (distJogador(e) > RESOLVE_RANGE) {
             events.add(new SimEvent.Refused("combate.longe"));
             return;
@@ -422,6 +430,11 @@ public final class Combat {
             }
             case ROB -> {
                 loot(e, d, events);
+                if (caido) { // continua no chão
+                    e.revistado = true;
+                    chronicle("combate.saqueou", d.id(), "Revistou " + d.displayName() + ", desacordado");
+                    return;
+                }
                 leave(e, "saqueado", d.line("saqueado"), events);
                 chronicle("combate.saqueou", d.id(), "Tomou o que " + d.displayName() + " levava");
             }
@@ -602,7 +615,8 @@ public final class Combat {
     /** Depois de um golpe que tirou vida do inimigo (do jogador ou de um aliado): morre, rende-se ou foge. */
     void reagirAoDano(EnemyState e, EnemyDef d, List<SimEvent> events) {
         if (e.health <= 0) {
-            kill(e, d, "morreu", events);
+            if (d.human()) cair(e, d, events);
+            else kill(e, d, "morreu", events);
             return;
         }
         if (d.flee() > 0 && e.health <= d.health() * d.flee() && e.hostile()) {
@@ -633,15 +647,30 @@ public final class Combat {
         story.applyAll(enc.winEffects(), null, "olhos", events);
     }
 
+    /** D-250: gente não morre no golpe: cai desacordada, e isso conta como parar de lutar e treina como o abate. */
+    private void cair(EnemyState e, EnemyDef d, List<SimEvent> events) {
+        boolean lutava = e.hostile();
+        e.state = EnemyState.DOWN;
+        e.health = 1;
+        e.fleeSince = world.clock.tick();
+        e.path.clear();
+        e.moving = false;
+        if (e.id.equals(world.attackTarget)) world.attackTarget = null;
+        economy.train(FIGHTING, 1.0);
+        chronicle("combate.derrubou", d.id(), d.displayName() + " caiu desacordado");
+        events.add(new SimEvent.EnemyChanged(e.id, "caiu", d.line("cai")));
+        if (lutava) venceu(e, events);
+    }
+
     void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
         boolean lutava = e.hostile();
         world.enemies.remove(e);
         if (e.id.equals(world.attackTarget)) world.attackTarget = null;
         world.vars.merge(KILLS_VAR + d.id(), 1.0, Double::sum);
-        economy.train(FIGHTING, 1.0);
+        if (!EnemyState.DOWN.equals(e.state)) economy.train(FIGHTING, 1.0); // quem caiu já treinou na queda
         chronicle("combate.abateu", d.id(), d.displayName() + " (" + how + ")");
         events.add(new SimEvent.EnemyChanged(e.id, how, null));
-        loot(e, d, events);
+        if (!e.revistado) loot(e, d, events);
         if (lutava) venceu(e, events);
     }
 
@@ -686,6 +715,9 @@ public final class Combat {
             e.moving = false;
             switch (e.state) {
                 case EnemyState.SURRENDERED -> e.facing = Math.atan2(world.player.y - e.y, world.player.x - e.x);
+                case EnemyState.DOWN -> {
+                    if (now - e.fleeSince >= ticks(DOWN_TIME)) leave(e, "levantou", null, events);
+                }
                 case EnemyState.FLEE, EnemyState.LEAVING -> {
                     if (now - e.fleeSince > ticks(FLEE_TIME) || distJogador(e) > GONE_DISTANCE) {
                         it.remove();
@@ -791,6 +823,7 @@ public final class Combat {
         for (int i = 0; i < all.size(); i++) {
             for (int j = i + 1; j < all.size(); j++) {
                 EnemyState a = all.get(i), b = all.get(j);
+                if (EnemyState.DOWN.equals(a.state) || EnemyState.DOWN.equals(b.state)) continue; // passa-se por cima
                 double dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
                 if (d >= ENEMY_SPACING) continue;
                 if (d < 1e-6) { // exatamente no mesmo ponto: um lado fixo, para continuar determinístico
