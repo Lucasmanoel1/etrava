@@ -1,0 +1,25 @@
+# D-234: o que está no mapa cinza — tem pegada e altura, ainda não tem arte. O jogo desenha uma caixa com o nome.
+# Apague a entrada quando o pixelizador escrever a verdadeira em arte.yaml.
+- {id: prop.ln_casa_andaime, type: cinza}
+- {id: prop.ln_casa_janela_tapada, type: cinza}
+- {id: prop.ln_casa_varal, type: cinza}
+- {id: prop.ln_casa_porao, type: cinza}
+- {id: prop.ln_fundos_a, type: cinza}
+- {id: prop.ln_fundos_b, type: cinza}
+- {id: prop.ln_pensao, type: cinza}
+- {id: prop.ln_barbeiro, type: cinza}
+- {id: prop.ln_penhores, type: cinza}
+- {id: prop.ln_casa_celeste, type: cinza}
+- {id: prop.ln_banhos, type: cinza}
+- {id: prop.ln_coreto, type: cinza}
+- {id: prop.ln_piano, type: cinza}
+- {id: prop.ln_sofa, type: cinza}
+- {id: prop.ln_banheira, type: cinza}
+- {id: prop.ln_caldeira_banho, type: cinza}
+- {id: prop.ln_palco, type: cinza}
+- {id: prop.ln_camarote, type: cinza}
+- {id: prop.ln_ringue, type: cinza}
+- {id: prop.ln_cadeira_barbeiro, type: cinza}
+- {id: prop.ln_espelho, type: cinza}
+- {id: prop.ln_vitrine, type: cinza}
+- {id: prop.ln_biombo, type: cinza}

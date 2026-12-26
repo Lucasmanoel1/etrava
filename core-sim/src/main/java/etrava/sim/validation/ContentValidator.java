@@ -64,6 +64,9 @@ public final class ContentValidator {
             }
             NavGrid nav = area.buildNavGrid(db.props());
             checkPoints(problems, file, "spawn", area.spawns(), nav);
+            // sem o ponto 'jogador', quem entra sem ponto de chegada cai no centro do mapa (TrocaDeArea; D-234)
+            if (!area.spawns().containsKey(AreaDef.PLAYER_SPAWN) && nav.isBlockedAt(area.width() / 2.0, area.height() / 2.0))
+                problems.add(file + ": sem spawn '" + AreaDef.PLAYER_SPAWN + "' e com o centro do mapa bloqueado");
             checkPoints(problems, file, "ponto", area.spots(), nav);
         }
         for (NpcDef npc : db.npcs().values()) checkNpc(problems, db, npc);

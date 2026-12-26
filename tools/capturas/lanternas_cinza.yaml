@@ -1,0 +1,23 @@
+# D-234: a Rua das Lanternas em mapa cinza. gradlew :game-client:captures -Proteiro=lanternas_cinza -Psaida=docs/capturas/lanternas
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: trecho1_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 12 44", "zoom 1"]}
+  - {nome: trecho1_noite, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 12 44", "zoom 1"]}
+  - {nome: subida, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 28.5 39", "zoom 1"]}
+  - {nome: trecho2_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 43.5 34", "zoom 1"]}
+  - {nome: trecho2_noite, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 43.5 34", "zoom 1"]}
+  - {nome: largo_dia, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 68 25", "zoom 1"]}
+  - {nome: largo_noite, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 68 25", "zoom 1"]}
+  - {nome: largo_longe, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 66 26", "zoom 0"]}
+  - {nome: longe_oeste, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 22 38", "zoom 0"]}
+  - {nome: quintal, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 46 40", "zoom 1"]}
+  - {nome: ladeira, area: fornal_lanternas, cmds: ["hora 10", "area fornal_lanternas", "tp 80 38", "zoom 1"]}
+  - {nome: perto, area: fornal_lanternas, cmds: ["hora 22", "area fornal_lanternas", "tp 43.5 32.5", "zoom 2"]}
+  - {nome: celeste, area: fornal_celeste, cmds: ["hora 21", "area fornal_celeste", "tp 5.5 4", "zoom 1"]}
+  - {nome: penhores, area: fornal_penhores, cmds: ["hora 21", "area fornal_penhores", "tp 5.5 4", "zoom 2"]}
+  - {nome: coreto, area: fornal_coreto, cmds: ["hora 21", "area fornal_coreto", "tp 4.5 4", "zoom 1"]}
+  - {nome: banhos, area: fornal_banhos, cmds: ["hora 21", "area fornal_banhos", "tp 6.5 4", "zoom 2"]}
+  - {nome: pensao, area: fornal_pensao, cmds: ["hora 21", "area fornal_pensao", "tp 6.5 4", "zoom 2"]}
+  - {nome: barbeiro, area: fornal_barbeiro, cmds: ["hora 21", "area fornal_barbeiro", "tp 5.5 4", "zoom 2"]}
+  - {nome: beco_no_fundo, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 37.5 25", "zoom 2"]}

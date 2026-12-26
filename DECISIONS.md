@@ -1737,4 +1737,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 ## D-233 — A demo fecha maior, e só depois vem a loja
 - **Data:** 2026-12-25. O jogo será pago, na Steam; nada de itch.io antes.
 - **Decisão:** `demo/FECHAMENTO.md` (ordem até a etiqueta), `demo/FORNAL-GRANDE.md` (quatro bairros, 23 lugares, em ondas com portão visual) e `v0.5/PLANO.md` (o submundo como centro da 0.5; a política vira consequência). A etiqueta v0.4.0 espera a cidade.
-- **[A APROVAR]** os três planos, antes de qualquer mapa ou arte.
+- **Aprovado** pelo diretor em 2026-12-25.
+
+## D-234 — A Rua das Lanternas sobe em degraus, e o que falta de arte aparece em cinza
+- **Data:** 2026-12-25.
+- **Traçado:** três trechos, cada um recuado para o norte em relação ao anterior, com casas só do lado norte e muro baixo ou quintal ao sul. Na câmera do jogo, uma casa tapa o que está a noroeste dela; assim nenhuma cobre a rua. Descartado: rua com casas dos dois lados (10 m de fachada escondem 15 m de rua) e largo recuado entre duas casas (metade dele sumiria).
+- **Ligação:** pela boca do beco do bar e pela ponta leste do Fundo. No Fundo só entraram pontos; terreno e colisão conferidos iguais aos de antes. A saída do beco fica na boca, porque o fundo dele é tapado pelo cortiço.
+- **Bloco cinza:** entrada `type: cinza` no manifesto (`cinza.yaml`) mais a pegada do prop; o cliente desenha a caixa com nome, andares e porta. Serve para as próximas ondas. Descartado: reusar as casas prontas (não mostraria o tamanho das novas).
+- **Validador:** área sem o ponto `jogador` e com o centro bloqueado agora é erro. Sem isso, quem entrava sem ponto de chegada caía dentro de uma casa; o `ChaosTest` achou.

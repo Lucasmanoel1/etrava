@@ -1,0 +1,138 @@
+# D-234: a Rua das Lanternas (Fornal grande, onda 1). MAPA CINZA: sem arte ainda; o jogo desenha a caixa da
+# pegada e da altura, com o nome (manifesto: assets/manifest/cinza.yaml). Quando a arte de um deles chegar pelo
+# pixelizador, apague a entrada dele em cinza.yaml. A pegada só muda até o diretor aprovar o tamanho.
+- id: ln_casa_andaime
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 9.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_casa_janela_tapada
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 8.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_casa_varal
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 9.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_casa_porao
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 10.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_fundos_a
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 12.0
+  blocks: true
+- id: ln_fundos_b
+  category: construcao
+  footprint: [6.0, 6.0]
+  height: 10.5
+  blocks: true
+- id: ln_pensao
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 10.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_barbeiro
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 6.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_penhores
+  category: construcao
+  footprint: [7.0, 6.0]
+  height: 9.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 5.0, color: [0.78, 0.84, 0.5]}
+- id: ln_casa_celeste
+  category: construcao
+  footprint: [11.0, 8.0]
+  height: 11.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 4.4, 2.4], radius: 7.0, color: [0.78, 0.84, 0.5]}
+- id: ln_banhos
+  category: construcao
+  footprint: [9.0, 8.0]
+  height: 7.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 4.4, 2.4], radius: 7.0, color: [0.78, 0.84, 0.5]}
+- id: ln_coreto
+  category: construcao
+  footprint: [13.0, 10.0]
+  height: 12.5
+  blocks: true
+  lights:
+    - {offset: [0.0, 5.4, 2.4], radius: 7.0, color: [0.78, 0.84, 0.5]}
+- id: ln_piano
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 1.4
+  blocks: true
+- id: ln_sofa
+  category: mobilia
+  footprint: [2.0, 1.0]
+  height: 0.9
+  blocks: true
+- id: ln_banheira
+  category: mobilia
+  footprint: [1.0, 2.0]
+  height: 0.8
+  blocks: true
+- id: ln_caldeira_banho
+  category: mobilia
+  footprint: [2.0, 2.0]
+  height: 2.4
+  blocks: true
+- id: ln_palco
+  category: mobilia
+  footprint: [10.0, 3.0]
+  height: 0.9
+  blocks: true
+- id: ln_camarote
+  category: mobilia
+  footprint: [3.0, 2.0]
+  height: 3.0
+  blocks: true
+- id: ln_ringue
+  category: mobilia
+  footprint: [4.0, 4.0]
+  height: 0.6
+  blocks: true
+- id: ln_cadeira_barbeiro
+  category: mobilia
+  footprint: [1.0, 1.0]
+  height: 1.4
+  blocks: true
+- id: ln_espelho
+  category: mobilia
+  footprint: [2.0, 0.5]
+  height: 2.0
+  blocks: true
+- id: ln_vitrine
+  category: mobilia
+  footprint: [3.0, 1.0]
+  height: 1.2
+  blocks: true
+- id: ln_biombo
+  category: mobilia
+  footprint: [2.0, 0.5]
+  height: 1.8
+  blocks: true

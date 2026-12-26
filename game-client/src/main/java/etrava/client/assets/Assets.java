@@ -676,6 +676,7 @@ public final class Assets implements Disposable {
                 missing(key, "ID fora do manifesto");
                 return new Sprite[] {placeholderSprite()};
             }
+            if (CINZA.equals(e.type())) return new Sprite[] {placeholderSprite()}; // mapa cinza: ainda sem arte, de propósito
             java.util.List<String> files = e.variants() != null && !e.variants().isEmpty() ? e.variants()
                     : java.util.Collections.singletonList(e.file());
             java.util.List<Sprite> list = new java.util.ArrayList<>();
@@ -725,6 +726,21 @@ public final class Assets implements Disposable {
             if (list.isEmpty()) list.add(placeholderSprite());
             return list.toArray(new Sprite[0]);
         });
+    }
+
+    /** Tipo de entrada do manifesto para o que está no mapa cinza: declarado, com pegada, e ainda sem arte (D-234). */
+    private static final String CINZA = "cinza";
+
+    /** O sprite deste ID é o xadrez de "não há imagem"? */
+    public boolean semArte(Sprite s) {
+        return s.region().getTexture() == checker;
+    }
+
+    /** O volume de um prop sem arte: uma caixa cinza com a pegada e a altura dele e o nome na face da porta. */
+    public Sprite caixaCinza(etrava.sim.content.PropDef def) {
+        Texture t = textures.computeIfAbsent("(caixa cinza " + def.id() + ")", k -> CaixaCinza.textura(def));
+        float base = (float) ((def.width() + def.depth()) * 16);
+        return new Sprite(new TextureRegion[] {new TextureRegion(t)}, null, base, t.getHeight() - base / 2, 2, 1f, Map.of());
     }
 
     private Sprite placeholderSprite() {

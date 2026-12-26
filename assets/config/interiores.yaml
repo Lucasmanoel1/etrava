@@ -26,3 +26,10 @@ fornal_dormitorio:  {paredes: caldris, piso: {tabuas: piso_tabua}}
 fornal_lavanderia:  {paredes: caldris, piso: {lajota: piso_tijolo}}
 fornal_armazem:     {paredes: caldris, piso: {lajota: piso_tijolo}}
 fornal_tornearia:   {paredes: caldris, piso: {lajota: piso_tijolo}}
+# D-234: a Rua das Lanternas
+fornal_celeste:     {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_penhores:    {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_coreto:      {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_banhos:      {paredes: caldris, piso: {lajota: piso_tijolo}}
+fornal_pensao:      {paredes: caldris, piso: {tabuas: piso_tabua}}
+fornal_barbeiro:    {paredes: caldris, piso: {lajota: piso_tijolo}}

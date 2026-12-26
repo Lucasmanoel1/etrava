@@ -331,6 +331,17 @@ tasks.register<JavaExec>("generateFornalFundo") {
     javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
 }
 
+// D-234
+tasks.register<JavaExec>("generateFornalLanternas") {
+    group = "assets"
+    description = "Gera a Rua das Lanternas e os seis interiores dela (content/areas/fornal_*.tmj). Sobrescreve os arquivos."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("etrava.tools.maps.GenerateFornalLanternas")
+    args(rootProject.file("content/areas").absolutePath)
+    jvmArgs("-Dstdout.encoding=UTF-8")
+    javaLauncher.set(javaToolchains.launcherFor(java.toolchain))
+}
+
 // F5-05
 tasks.register<JavaExec>("generateFornalMeio") {
     group = "assets"

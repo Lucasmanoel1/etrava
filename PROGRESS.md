@@ -8,7 +8,24 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Nome novo, executável e planos (D-232, D-233) — PARADA, para o diretor aprovar os planos
+## Fornal grande, onda 1: a Rua das Lanternas em mapa cinza (D-234) — PARADA, para o diretor andar
+**Feito (2026-12-25):** os três planos da D-233 aprovados ("gostei do que você planejou sobre a política"). Rua nova de 84 × 50 m, em três degraus (rua pobre, rua das casas da noite, largo do teatro), com quintal, seis interiores nos quais já se entra (pensão, barbeiro, penhores, Casa de Dona Celeste, banhos, Coreto) e movimento que cresce às 17 e às 20 h. O que não tem arte aparece como bloco cinza com nome, no tamanho real.
+
+**Como ver:** novo jogo com **O operário de Fornal**; sair da oficina, ir para leste até o beco logo depois do bar e clicar na entrada. A outra ponta sai no extremo leste do Fundo. Melhor depois das 20 h. Capturas: `docs/capturas/lanternas/contato.png` (`-Proteiro=lanternas_cinza`).
+
+**A decidir:** o tamanho (rua, largo e cômodos) está bom, grande ou pequeno?
+
+**Testes:** 561 verdes (novo: `LanternasTest` anda a rua inteira e entra e sai das seis portas); `validateContent` 0 aviso; fumaça 34 áreas × 3 sementes, 0 falha; VT-01 406/0; VT-03 192/0; AT-16 ok. Depois disso só uma casa dos fundos andou 1 m; aí rodaram de novo o validador, `LanternasTest`, `MultidaoTest` e as capturas.
+
+**Não resolvido:**
+- Ninguém com nome mora ali ainda: não há fala, serviço nem horário de porta.
+- Ao sul a rua acaba num muro sobre o escuro; falta o desenho dos telhados do Fundo lá embaixo.
+- A entrada do beco só se percebe passando o mouse; na arte ganha uma lanterna.
+- O desempenho não foi medido: com blocos cinza a medida não vale.
+
+**Próximo passo:** com o tamanho aprovado, a arte de duas fachadas (Casa de Dona Celeste e uma casa comum), e parar de novo. O pacote 0.4.0 não foi refeito; não refazer enquanto houver bloco cinza.
+
+## Nome novo, executável e planos (D-232, D-233) — aprovados
 **Feito (2026-12-25):** o jogo virou **Dívida de Sal** e a vila, **Covelas**; logotipo e ícone novos; "Dívida de Sal.exe" na área de trabalho, que sempre abre a versão atual do `main`.
 
 **A aprovar:** `docs/expansao/demo/FECHAMENTO.md`, `docs/expansao/demo/FORNAL-GRANDE.md`, `docs/expansao/v0.5/PLANO.md`.

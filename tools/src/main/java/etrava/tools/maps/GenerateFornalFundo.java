@@ -233,6 +233,11 @@ public final class GenerateFornalFundo {
         m.spot("banco_cais_2", 71.0, 52.4);
         m.spot("mureta", 36.0, 34.5);
 
+        // D-234: as duas pontas da Rua das Lanternas (só pontos; a colisão aprovada não muda)
+        m.spot("beco_lanternas", 37.5, 22.8);
+        m.spawn("beco_lanternas", 37.5, 24.6);
+        m.spawn("rua_leste", 92.0, 29.0);
+
         conferirAlcance(m);
         return m;
     }

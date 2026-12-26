@@ -433,3 +433,60 @@
     - [entrada, beira_estrada, encruzilhada, saida_leste]
     - [estrada_norte, encruzilhada, estrada_sul]
     - [estrada_sul, posto_porta, saida_leste]
+
+# D-234: a Rua das Lanternas. De dia, quase ninguém e gente lavando; depois do apito das 20 h, a rua enche.
+- area: fornal_lanternas   # dia
+  de: 5
+  ate: 17
+  quantos: 5
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [beco, casa_1]
+    - [beco, roda_2, casa_4]
+    - [ladeira, casa_5]
+    - [pensao_porta, beco]
+    - [ladeira, banhos_porta]
+  paradas:
+    - {ponto: tanque_1, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
+    - {ponto: tanque_2, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_fornal_4]}
+    - {ponto: quintal, quantos: 2, jeito: roda, faz: conversar}
+
+- area: fornal_lanternas   # fim de tarde
+  de: 17
+  ate: 20
+  quantos: 10
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [beco, roda_2, penhores_porta]
+    - [beco, barbeiro_porta]
+    - [ladeira, banhos_porta]
+    - [pensao_porta, beco]
+    - [ladeira, roda_4, casa_3]
+  paradas:
+    - {ponto: roda_1, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: freguesia_1, quantos: 1, jeito: roda, faz: esperar}
+    - {ponto: roda_5, quantos: 2, jeito: roda, faz: conversar}
+
+- area: fornal_lanternas   # noite
+  de: 20
+  ate: 3
+  quantos: 22
+  aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_2, personagem.fig_fornal_3, personagem.fig_fornal_4, personagem.fig_fornal_5, personagem.fig_fornal_6, personagem.fig_fornal_7, personagem.fig_fornal_8]
+  rotas:
+    - [beco, roda_2, celeste_porta]
+    - [beco, roda_2, roda_4, coreto_porta]
+    - [ladeira, roda_5, coreto_porta]
+    - [ladeira, roda_4, celeste_porta]
+    - [beco, barbeiro_porta]
+    - [pensao_porta, roda_3, coreto_porta]
+    - [celeste_porta, casa_2]
+    - [ladeira, roda_3, beco]
+  paradas:
+    - {ponto: roda_1, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_2, quantos: 2, jeito: roda, faz: conversar}
+    - {ponto: roda_3, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
+    - {ponto: roda_4, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: roda_5, quantos: 3, jeito: roda, faz: conversar}
+    - {ponto: fila_teatro, quantos: 6, jeito: fila, faz: esperar, olhar: fila_teatro_fim, raio: 0.9}
+    - {ponto: freguesia_1, quantos: 1, jeito: roda, faz: esperar}
+    - {ponto: freguesia_2, quantos: 2, jeito: roda, faz: esperar}

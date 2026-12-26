@@ -2,6 +2,8 @@
 
 Pedido do diretor (2026-12-25): Covelas pode ser pequena; Fornal é a parte avançada do mundo e precisa parecer cidade, com casas e lugares para ir, realista e sem nada genérico. Vale qualquer coisa que existia numa cidade industrial, inclusive bordel.
 
+**Estado:** plano aprovado em 2026-12-25. Onda 1 em mapa cinza, esperando o diretor andar nela (D-234).
+
 ## Hoje
 Duas áreas de rua (o Fundo, 96 × 59 m, e o Meio, 84 × 40 m) e nove interiores. Quase toda fachada é a mesma casa repetida, e não há onde gastar uma noite fora do bar.
 

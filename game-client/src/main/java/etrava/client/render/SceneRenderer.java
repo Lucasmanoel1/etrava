@@ -291,6 +291,7 @@ public final class SceneRenderer implements Disposable {
             String spriteId = def == null ? "prop." + p.propId()
                     : variants ? def.spriteFor(def.initialState()) : def.spriteId();
             Assets.Sprite sprite = pick(casca != null ? casca.sprite(spriteId) : spriteId, p.x(), p.y());
+            if (def != null && assets.semArte(sprite)) sprite = assets.caixaCinza(def);
             statics.add(new Static(sprite, p.x(), p.y(), p.x() - hw, p.y() - hd, p.x() + hw, p.y() + hd, p.x() + p.y(),
                     variants ? p.key() : null, def, 1f, phaseOf(p.x(), p.y()), vento.de(spriteId)));
             if (def == null) continue;

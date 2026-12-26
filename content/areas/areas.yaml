@@ -261,6 +261,8 @@
     - {spot: dormitorio_porta, to: fornal_dormitorio, spawn: porta}   # D-211
     - {spot: armazem_porta, to: fornal_armazem, spawn: porta}
     - {spot: lavanderia_porta, to: fornal_lavanderia, spawn: porta}
+    - {spot: beco_lanternas, to: fornal_lanternas, spawn: beco}       # D-234
+    - {spot: rua_leste, to: fornal_lanternas, spawn: ladeira}
 
 # F5-05: o Meio de Fornal (56 x 40 m).
 - id: fornal_meio
@@ -374,3 +376,94 @@
   exits:
     - {spot: porta, to: fornal_meio, spawn: tornearia_porta}
 
+
+# D-234: a Rua das Lanternas (Fornal grande, onda 1), em mapa cinza até o diretor aprovar o tamanho.
+- id: fornal_lanternas
+  name: A Rua das Lanternas
+  place: Fornal
+  location: fornal
+  map: fornal_lanternas.tmj
+  mapPos: [0.56, 0.47]
+  music: musica.fornal
+  ambience: amb.fornal_rua
+  exits:
+    - {spot: beco, to: fornal_fundo, spawn: beco_lanternas}
+    - {spot: ladeira, to: fornal_fundo, spawn: rua_leste}
+    - {spot: pensao_porta, to: fornal_pensao, spawn: porta}
+    - {spot: barbeiro_porta, to: fornal_barbeiro, spawn: porta}
+    - {spot: penhores_porta, to: fornal_penhores, spawn: porta}
+    - {spot: celeste_porta, to: fornal_celeste, spawn: porta}
+    - {spot: banhos_porta, to: fornal_banhos, spawn: porta}
+    - {spot: coreto_porta, to: fornal_coreto, spawn: porta}
+
+- id: fornal_pensao
+  name: A pensão da cama quente
+  place: Fornal
+  location: fornal
+  map: fornal_pensao.tmj
+  mapPos: [0.54, 0.48]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: pensao_porta}
+
+- id: fornal_barbeiro
+  name: O barbeiro
+  place: Fornal
+  location: fornal
+  map: fornal_barbeiro.tmj
+  mapPos: [0.55, 0.48]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: barbeiro_porta}
+
+- id: fornal_penhores
+  name: Penhores Azambuja
+  place: Fornal
+  location: fornal
+  map: fornal_penhores.tmj
+  mapPos: [0.56, 0.46]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: penhores_porta}
+
+- id: fornal_celeste
+  name: A Casa de Dona Celeste
+  place: Fornal
+  location: fornal
+  map: fornal_celeste.tmj
+  mapPos: [0.57, 0.46]
+  interior: true
+  music: musica.taverna
+  ambience: amb.taverna
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: celeste_porta}
+
+- id: fornal_banhos
+  name: Os banhos públicos
+  place: Fornal
+  location: fornal
+  map: fornal_banhos.tmj
+  mapPos: [0.58, 0.44]
+  interior: true
+  music: musica.casa
+  ambience: amb.interior
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: banhos_porta}
+
+- id: fornal_coreto
+  name: O Coreto
+  place: Fornal
+  location: fornal
+  map: fornal_coreto.tmj
+  mapPos: [0.59, 0.44]
+  interior: true
+  music: musica.taverna
+  ambience: amb.taverna
+  exits:
+    - {spot: porta, to: fornal_lanternas, spawn: coreto_porta}
