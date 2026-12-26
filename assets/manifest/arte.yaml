@@ -748,6 +748,17 @@
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.banquinho"
+  type: "sprite"
+  file: "arte/itens/banquinho.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/banquinho.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_briga.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.bilhete_avel"
   type: "sprite"
   file: "arte/itens/bilhete_avel.png"
@@ -1088,6 +1099,17 @@
   scale: 2
   set: "comum"
   source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.garrafa"
+  type: "sprite"
+  file: "arte/itens/garrafa.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/garrafa.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_briga.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.gibao_couro"
   type: "sprite"
@@ -1585,6 +1607,28 @@
   source: "Blender (tools/blender/natureza/salgueiro.yaml) + pixelizador"
   license: "proprio"
   set: "ferrugem"
+- id: "objeto.banquinho"
+  type: "sprite"
+  file: "arte/objetos/banquinho.png"
+  anchor:
+  - 13.0
+  - 13.0
+  meta: "arte/objetos/banquinho.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/objetos_briga.yaml) + pixelizador"
+  license: "proprio"
+- id: "objeto.garrafa"
+  type: "sprite"
+  file: "arte/objetos/garrafa.png"
+  anchor:
+  - 13.0
+  - 13.0
+  meta: "arte/objetos/garrafa.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/objetos/objetos_briga.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.abdon"
   type: "spritesheet"
   file: "arte/personagens/abdon.png"
@@ -1796,10 +1840,10 @@
   file: "arte/personagens/aprendiz.png"
   meta: "arte/personagens/aprendiz.json"
   frame:
-  - 64
-  - 71
+  - 84
+  - 72
   anchor:
-  - 32.0
+  - 42.0
   - 63.0
   directions: 8
   animations:
@@ -1869,20 +1913,24 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "jogador"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_avental"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_avental.png"
   meta: "arte/personagens/aprendiz_avental.json"
   frame:
-  - 64
-  - 71
+  - 84
+  - 72
   anchor:
-  - 32.0
+  - 42.0
   - 63.0
   directions: 8
   animations:
@@ -1952,11 +2000,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "jogador"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_avental.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_cajado"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_cajado_cajado.png"
@@ -2035,11 +2087,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_cajado.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_capuz"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_capuz_capuz.png"
@@ -2118,11 +2174,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_capuz.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_chapeu"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_chapeu_chapeu.png"
@@ -2201,11 +2261,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_chapeu.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_faca"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_faca_faca.png"
@@ -2284,20 +2348,24 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_faca.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_gibao"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_gibao.png"
   meta: "arte/personagens/aprendiz_gibao.json"
   frame:
-  - 64
-  - 71
+  - 84
+  - 72
   anchor:
-  - 32.0
+  - 42.0
   - 63.0
   directions: 8
   animations:
@@ -2367,11 +2435,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "jogador"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_gibao.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_lamparina"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_lamparina_lamparina.png"
@@ -2450,11 +2522,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_lamparina.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_lanca_curta"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_lanca_curta_lanca_curta.png"
@@ -2533,11 +2609,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_lanca_curta.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_machadinha"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_machadinha_machadinha.png"
@@ -2616,11 +2696,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_machadinha.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.aprendiz_martelo"
   type: "spritesheet"
   file: "arte/personagens/aprendiz_c_martelo_martelo.png"
@@ -2699,11 +2783,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "camada"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/aprendiz_c_martelo.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.avel"
   type: "spritesheet"
   file: "arte/personagens/avel.png"
@@ -2755,6 +2843,53 @@
   source: "Blender (tools/blender/personagens/avel.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "personagem.bebado"
+  type: "spritesheet"
+  file: "arte/personagens/bebado.png"
+  meta: "arte/personagens/bebado.json"
+  frame:
+  - 88
+  - 70
+  anchor:
+  - 44.0
+  - 63.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 7.0
+      stride: 0.95
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.8
+    golpe_soco:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/bebado.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.belmiro"
   type: "spritesheet"
   file: "arte/personagens/belmiro.png"
@@ -2838,6 +2973,53 @@
   scale: 2
   set: "comum"
   source: "Blender (tools/blender/personagens/bento.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.brigao"
+  type: "spritesheet"
+  file: "arte/personagens/brigao.png"
+  meta: "arte/personagens/brigao.json"
+  frame:
+  - 102
+  - 77
+  anchor:
+  - 51.0
+  - 69.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.2165
+    correr:
+      start: 16
+      frames: 8
+      fps: 12.0
+      stride: 1.9906
+    golpe_soco:
+      start: 24
+      frames: 6
+      fps: 12.0
+    dano:
+      start: 30
+      frames: 3
+      fps: 10.0
+    cair:
+      start: 33
+      frames: 6
+      fps: 10.0
+    caido:
+      start: 39
+      frames: 1
+      fps: 1.0
+  role: "camada"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/brigao.yaml) + pixelizador"
   license: "proprio"
 - id: "personagem.cao"
   type: "spritesheet"
@@ -5278,10 +5460,10 @@
   file: "arte/personagens/operario.png"
   meta: "arte/personagens/operario.json"
   frame:
-  - 72
-  - 73
+  - 86
+  - 74
   anchor:
-  - 36.0
+  - 43.0
   - 65.0
   directions: 8
   animations:
@@ -5351,11 +5533,15 @@
       start: 87
       frames: 5
       fps: 8.0
+    golpe_soco:
+      start: 92
+      frames: 6
+      fps: 12.0
   role: "jogador"
   scale: 2
+  set: "comum"
   source: "Blender (tools/blender/personagens/operario.yaml) + pixelizador"
   license: "proprio"
-  set: "comum"
 - id: "personagem.pipo"
   type: "spritesheet"
   file: "arte/personagens/pipo.png"
