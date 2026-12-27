@@ -1,0 +1,12 @@
+# Bordas e passagens. Só desenho e interface: nada aqui muda mapa, colisão ou simulação.
+# Por área:
+#   mata   tiles de floresta além da borda do mapa (o padrão é 14); os primeiros ficam claros e o resto some devagar
+#   saidas por ponto de saída de areas.yaml: `rumo` para onde se anda, em metros (x, y); `placa` onde fica a
+#          placa de madeira (opcional). A saída ganha cursor de caminho, nome na beira da tela e área clicável larga.
+vila:
+  mata: 30
+  saidas:
+    saida_estrada: {rumo: [1, 0], placa: [61.4, 28.8]}
+estrada:
+  saidas:
+    saida_vila: {rumo: [-1, 0], placa: [2.6, 19.8]}

@@ -29,7 +29,7 @@ import java.util.Locale;
 public final class Ui {
     /** Os cursores do tema (SPEC-visual §8.3). */
     public enum Tipo {
-        APONTAR, FALAR, ENTRAR, PEGAR, ATACAR, ESPERAR;
+        APONTAR, FALAR, ENTRAR, PEGAR, ATACAR, ESPERAR, CAMINHO_NE, CAMINHO_SE, CAMINHO_SO, CAMINHO_NO;
 
         String nome() { return name().toLowerCase(Locale.ROOT); }
     }

@@ -40,11 +40,6 @@ pecas:
   ui.sol: {}
   ui.lua: {}
   ui.bolsa: {}
-  ui.custo_sono: {}
-  ui.custo_calor: {}
-  ui.custo_memoria: {}
-  ui.custo_vigor: {}
-  ui.custo_anos: {}
   ui.vida: {}
   ui.folego: {}
   ui.encaixe_cabeca: {}
@@ -58,6 +53,10 @@ pecas:
   ui.cursor_pegar: {}
   ui.cursor_atacar: {}
   ui.cursor_esperar: {}
+  ui.cursor_caminho_ne: {}
+  ui.cursor_caminho_se: {}
+  ui.cursor_caminho_so: {}
+  ui.cursor_caminho_no: {}
 cursores:
   ui.cursor_apontar: {ponto: [1, 1]}
   ui.cursor_falar: {ponto: [16, 16]}
@@ -65,6 +64,10 @@ cursores:
   ui.cursor_pegar: {ponto: [16, 16]}
   ui.cursor_atacar: {ponto: [16, 16]}
   ui.cursor_esperar: {ponto: [16, 16]}
+  ui.cursor_caminho_ne: {ponto: [16, 16]}
+  ui.cursor_caminho_se: {ponto: [16, 16]}
+  ui.cursor_caminho_so: {ponto: [16, 16]}
+  ui.cursor_caminho_no: {ponto: [16, 16]}
 cores:
   tinta: "241C18"
   tinta_suave: "5A4232"

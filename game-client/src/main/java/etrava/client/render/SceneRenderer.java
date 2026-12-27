@@ -233,6 +233,8 @@ public final class SceneRenderer implements Disposable {
 
     /** Largura, em tiles, da faixa desenhada além da borda do mapa nas áreas ao ar livre (D-079). */
     private static final int MARGIN = 14;
+    /** A área tem mata funda além da borda ({@link Passagens}). */
+    private boolean nevoa;
 
     /**
      * @param outdoor área ao ar livre: o chão continua além da borda do mapa, escurecendo, com mato cada vez
@@ -257,6 +259,10 @@ public final class SceneRenderer implements Disposable {
         }
         int margin = !outdoor ? 0 : baixo.chao >= 0 ? baixo.chao : MARGIN;
         int apaga = margin == MARGIN ? MARGIN : margin + 1; // em quantos tiles o chão de fora some
+        Passagens passagens = Passagens.carregar(assets.root(), area.id());
+        boolean funda = outdoor && passagens.mata() > 0;
+        if (funda) margin = passagens.mata();
+        nevoa = funda;
         List<Decoration.Borda> borda = outdoor ? Decoration.borda(assets.root()) : List.of();
         for (int ty = -margin; ty < area.height() + margin; ty++) {
             for (int tx = -margin; tx < area.width() + margin; tx++) {
@@ -264,7 +270,11 @@ public final class SceneRenderer implements Disposable {
                 String terrain = area.terrainAt(cx, cy); // fora do mapa, repete a borda: a estrada segue adiante
                 if (AreaDef.NO_TERRAIN.equals(terrain)) continue;
                 int out = Math.max(Math.max(-tx, tx - (area.width() - 1)), Math.max(-ty, ty - (area.height() - 1)));
-                float shade = out <= 0 ? 1f : (float) Math.pow(Math.max(0f, 1f - out / (float) apaga), 1.6);
+                float shade = out <= 0 ? 1f : funda ? claridadeDaMata(out, margin)
+                        : (float) Math.pow(Math.max(0f, 1f - out / (float) apaga), 1.6);
+                // o vão da trilha: um pouco mais claro, sem árvore, para a saída se ver de longe
+                double vao = out > 0 ? vaoDaSaida(passagens, tx + 0.5, ty + 0.5) : 99;
+                if (vao < 4) shade = Math.min(1f, shade + 0.25f * (float) (1 - vao / 4));
                 // V6: chão próprio da área, se o manifesto tiver tile.<terreno>.<área> (a estrutura)
                 Assets.Tiles t = assets.tiles(assets.temEntrada("tile." + terrain + "." + area.id())
                         ? terrain + "." + area.id() : casca != null ? casca.piso(terrain) : terrain);
@@ -272,7 +282,7 @@ public final class SceneRenderer implements Disposable {
                 tiles.add(new TileDraw(tx, ty, t.variants()[Math.floorMod(hash, t.variants().length)], t.priority(), shade,
                         t.px(), t.world()));
                 // mato na faixa de fora: mais fechado quanto mais longe, e nunca em cima da estrada
-                if (out > 1 && "grama".equals(terrain) && Math.floorMod(hash >> 4, 100) < 2 + out * 2) {
+                if (out > 1 && vao > 5 && "grama".equals(terrain) && Math.floorMod(hash >> 4, 100) < Math.min(2 + out * 2, funda ? 32 : 100)) {
                     double x = tx + 0.5, y = ty + 0.5;
                     String especie = Math.floorMod(hash >> 11, 2) == 0 ? "prop.arvore" : "prop.arvore_b";
                     Assets.Sprite tree = pick(especie, x, y);
@@ -281,11 +291,11 @@ public final class SceneRenderer implements Disposable {
                             phaseOf(x, y), vento.de(especie)));
                 }
                 // V4: sub-bosque além da borda — arbustos, samambaia, capim e troncos caídos
-                if (out >= 1 && "grama".equals(terrain)) {
+                if (out >= 1 && out <= 16 && "grama".equals(terrain)) { // mais longe, as copas cobrem o chão
                     int k = 0;
                     for (Decoration.Borda b : borda) {
                         k++;
-                        if (out < b.desde()) continue;
+                        if (out < b.desde() || vao < 2.5 && b.sprite().contains("arbusto")) continue;
                         java.util.SplittableRandom r = new java.util.SplittableRandom(hash * 31L + k * 977L);
                         double ch = b.chance() * Math.min(1.0, (out - b.desde() + 1) / 5.0);
                         int n = (int) Math.floor(ch + r.nextDouble());
@@ -297,6 +307,12 @@ public final class SceneRenderer implements Disposable {
                     }
                 }
             }
+        }
+        for (Passagens.Saida s : passagens.saidas().values()) { // a placa na beira: só desenho, sem colisão
+            if (s.placa() == null) continue;
+            double x = s.placa()[0], y = s.placa()[1];
+            Assets.Sprite sp = pick("prop.placa", x, y);
+            statics.add(new Static(sp, x, y, x - 0.15, y - 0.15, x + 0.15, y + 0.15, x + y, null, null, 1f, 0f));
         }
         // terrenos de prioridade maior são desenhados depois e avançam sobre os vizinhos
         tiles.sort(Comparator.comparingInt(TileDraw::priority));
@@ -690,6 +706,35 @@ public final class SceneRenderer implements Disposable {
         batch.draw(texture, 0, 0, width, height, 0, 0, texture.getWidth(), texture.getHeight(), false, true);
     }
 
+    /** Mata funda: claro nos primeiros 3 tiles, depois some devagar até o fim. */
+    private static float claridadeDaMata(int out, int fundo) {
+        int claro = 3;
+        if (out <= claro) return 1f - 0.1f * out / claro;
+        float t = Math.max(0f, 1f - (out - claro) / (float) (fundo - claro));
+        return 0.9f * (float) Math.pow(t, 1.5);
+    }
+
+    /** Distância, em metros, de um ponto fora do mapa ao eixo de uma saída; 99 se não está à frente de nenhuma. */
+    private double vaoDaSaida(Passagens passagens, double x, double y) {
+        double melhor = 99;
+        for (var e : passagens.saidas().entrySet()) {
+            var p = area.spots().get(e.getKey());
+            if (p == null) continue;
+            Passagens.Saida s = e.getValue();
+            double dx = x - p.x(), dy = y - p.y();
+            if (dx * s.rumoX() + dy * s.rumoY() > 0)
+                melhor = Math.min(melhor, Math.abs(dx * s.rumoY() - dy * s.rumoX()));
+        }
+        return melhor;
+    }
+
+    /** A cor de um tile ou objeto pela claridade; na mata funda, o escuro puxa para o verde-azulado. */
+    private void tingir(float shade, float alpha) {
+        if (nevoa) batch.setColor(shade * (0.6f + 0.4f * shade), shade * (0.85f + 0.15f * shade),
+                shade * (0.95f + 0.05f * shade), alpha);
+        else batch.setColor(shade, shade, shade, alpha);
+    }
+
     private void drawGround(float[] b) {
         // os tiles estão em ordem de prioridade; cada grupo de terreno novo (textura de mundo) sai em
         // duas passadas — com o anel da borda e depois só o miolo (GroundMasks)
@@ -712,7 +757,7 @@ public final class SceneRenderer implements Disposable {
                         TextureRegion m = casca != null ? casca.mascara() : ground.mask(t.tx(), t.ty(), pass == 0);
                         float w = m.getRegionWidth() * 2f, h = m.getRegionHeight() * 2f;
                         if (cx + w / 2 < b[0] || cx - w / 2 > b[2] || cy + h / 2 < b[1] || cy - h / 2 > b[3]) continue;
-                        batch.setColor(t.shade(), t.shade(), t.shade(), 1f);
+                        tingir(t.shade(), 1f);
                         batch.draw(m, cx - w / 2, cy - h / 2, w, h);
                     }
                 }
@@ -724,7 +769,7 @@ public final class SceneRenderer implements Disposable {
                     float cx = sx(t.tx() + 0.5, t.ty() + 0.5), cy = sy(t.tx() + 0.5, t.ty() + 0.5, 0);
                     float w = t.region().getRegionWidth() * t.px(), h = t.region().getRegionHeight() * t.px();
                     if (cx + w / 2 < b[0] || cx - w / 2 > b[2] || cy + h / 2 < b[1] || cy - h / 2 > b[3]) continue;
-                    batch.setColor(t.shade(), t.shade(), t.shade(), 1f);
+                    tingir(t.shade(), 1f);
                     batch.draw(t.region(), cx - w / 2, cy - h / 2, w, h);
                 }
             }
@@ -816,7 +861,7 @@ public final class SceneRenderer implements Disposable {
             float bottom = snap(sy(s.x(), s.y(), 0) - (hq - sp.anchorY() * px) + hq - sm.dy() * px - h);
             if (left + w < b[0] || left > b[2] || bottom + h < b[1] || bottom > b[3]) continue;
             usarShader(region, px, false);
-            batch.setColor(s.shade(), s.shade(), s.shade(), 1f);
+            tingir(s.shade(), 1f);
             batch.draw(region, left, bottom, w, h);
         }
         batch.setColor(1f, 1f, 1f, 1f);
@@ -916,7 +961,7 @@ public final class SceneRenderer implements Disposable {
                     batch.draw(sp.glow()[f], left, bottom, w, h);
                 }
             } else {
-                batch.setColor(s.shade(), s.shade(), s.shade(), alpha);
+                tingir(s.shade(), alpha);
                 vento.desenhar(batch, region, left, bottom, w, h, px, planta, s.x(), s.y(), s.phase());
             }
         }

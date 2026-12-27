@@ -1914,3 +1914,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Quem repara:** os 13 que dão serviço e o Belmiro, uma fala cada, na primeira conversa comum depois da surra (fala de história passa na frente). O aviso de fim de serviço diz por que veio menos.
 - **Como:** uma aflição a mais (`mao_machucada`, origem `vigor`, que nenhuma prática usa hoje). Se um dia houver prática com custo de vigor, separar.
 - **Descartado:** perda de dano na luta (castiga quem já está perdendo) e cura por item (o tempo basta na demo).
+
+## D-254 — Mata funda e passagens pela beira (amostra em Covelas)
+- **Data:** 2026-12-27. Pedido do diretor: demo mais bela, sem sistema novo.
+- **Mata:** em Covelas, 30 tiles além da borda (eram 14), claros nos primeiros e escurecendo para um verde-azulado.
+- **Passagem:** Covelas ↔ Posto ganha placa, cursor de caminho, nome na beira da tela, vão clicável e um escurecer na chegada, sem som de porta.
+- **Só desenho** (`assets/config/passagens.yaml`): mapa, colisão e `core-sim` não mudam.
+- **Medido** (borda oeste, 1920×1080, jogo oculto): de 383 para 307 quadros em média; pior 1 % de 226 para 147.
+- **Fornal:** o diretor pediu replanejamento (parede invisível ao lado do cortiço, poucas casas e ruas). Fica como etapa 2 do plano, primeiro em mapa cinza; a regra "áreas aprovadas não mudam de colisão" de `FORNAL-GRANDE.md` deixa de valer. As ondas 2 a 4 ficam para depois da demo.

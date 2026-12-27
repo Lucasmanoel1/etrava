@@ -775,6 +775,10 @@ public final class EtravaGame extends ApplicationAdapter {
     /** Os bilhetes de aviso ficam por cima de tudo (painéis inclusive), no alto à direita. */
     private void drawAvisos() {
         ctx.hud.inicio(batch, Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), escalaK);
+        if (ctx.chegadaT > 0) {
+            ctx.hud.chegada(ctx.chegadaNome, Math.min(1f, ctx.chegadaT / (ctx.CHEGADA * 0.7f)));
+            ctx.chegadaT -= Math.min(Gdx.graphics.getDeltaTime(), 0.05f); // o primeiro quadro da área nova é longo
+        }
         ctx.hud.avisos(Gdx.graphics.getDeltaTime());
         ctx.hud.fim();
     }
@@ -902,6 +906,7 @@ public final class EtravaGame extends ApplicationAdapter {
                 ctx.hud.rotulo(px[0], px[1], sinal == null ? nome : nome + " · " + ctx.texts.get("aflicao." + sinal.tag()), 1f);
             }
         }
+        if (v.dialogue() == null && v.trade() == null) placasDeSaida(v);
         if (entrada.hoverExit != null) {
             var p = ctx.sim.area().spots().get(entrada.hoverExit.spot());
             var to = ctx.content.areaEntry(entrada.hoverExit.to());
@@ -951,6 +956,25 @@ public final class EtravaGame extends ApplicationAdapter {
     }
 
     /** Põe em {@code px} o ponto da tela logo acima da cabeça de quem está em {@code who}; false se está fora da tela. */
+    /** Perto de uma saída pela beira, o nome do lugar aparece do lado da tela para onde ela leva. */
+    private void placasDeSaida(WorldView v) {
+        var eu = atores.draws.isEmpty() ? null : atores.draws.get(0);
+        if (eu == null) return;
+        int w = Gdx.graphics.getWidth(), h = Gdx.graphics.getHeight();
+        for (var exit : ctx.sim.openExits()) {
+            var saida = entrada.passagem(exit.spot());
+            if (saida == null || entrada.hoverExit != null && entrada.hoverExit.spot().equals(exit.spot())) continue;
+            var p = ctx.sim.area().spots().get(exit.spot());
+            double d = Math.hypot(p.x() - eu.x, p.y() - eu.y);
+            var to = ctx.content.areaEntry(exit.to());
+            if (d > 12 || to == null) continue;
+            double x = p.x() + saida.rumoX() * 2, y = p.y() + saida.rumoY() * 2;
+            ctx.camera.worldPxToScreen(IsoProjection.sx(x, y), IsoProjection.sy(x, y, 0), px);
+            ctx.hud.rotulo(Math.max(w * 0.12f, Math.min(w * 0.88f, px[0])), Math.max(h * 0.2f, Math.min(h * 0.82f, px[1])),
+                    to.place() != null ? to.place() : to.displayName(), (float) Math.min(1, (12 - d) / 4));
+        }
+    }
+
     private boolean headAnchor(ActorDraw who) {
         ctx.camera.worldPxToScreen(IsoProjection.sx(who.x, who.y), IsoProjection.sy(who.x, who.y, 0) + 122, px);
         return px[0] > -40 && px[0] < Gdx.graphics.getWidth() + 40 && px[1] > -40 && px[1] < Gdx.graphics.getHeight() + 40;

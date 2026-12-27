@@ -80,6 +80,7 @@ final class Pecas {
         l.add(cursor("pegar", cursorPegar(), 16, 16));
         l.add(cursor("atacar", cursorAtacar(), 16, 16));
         l.add(cursor("esperar", cursorEsperar(), 16, 16));
+        for (String canto : new String[] {"ne", "se", "so", "no"}) l.add(cursor("caminho_" + canto, cursorCaminho(canto), 16, 16));
         return l;
     }
 
@@ -750,6 +751,22 @@ final class Pecas {
         for (int x = 18; x <= 28; x++) {                       // sombra sob a seta
             if (f.tem(x, 17) && !f.tem(x, 18)) f.pinta(x, 17, G8);
         }
+        return f.renderizar();
+    }
+
+    /** A saída pela beira: uma seta grossa apontando o rumo, com duas pegadas atrás. Desenhada para sudeste e espelhada. */
+    private static Pix cursorCaminho(String canto) {
+        boolean oeste = canto.endsWith("o"), norte = canto.startsWith("n");
+        Forma f = new Forma(32, 32, P3, G8);
+        for (int y = 0; y < 32; y++)
+            for (int x = 0; x < 32; x++) {
+                // eixo da seta: a diagonal de 2:1 do isométrico
+                double ax = x - 16, ay = y - 16, ao = (2 * ax + ay) / Math.sqrt(5), lado = Math.abs(-ax + 2 * ay) / Math.sqrt(5);
+                boolean haste = ao >= -5 && ao <= 4 && lado <= 2.2;
+                boolean ponta = ao > 3 && ao <= 13 && lado <= (13 - ao) * 0.85;
+                boolean pegada = Math.hypot(ax + 11, ay + 3) <= 2.0 || Math.hypot(ax + 7, ay + 9) <= 2.0;
+                if (haste || ponta || pegada) f.px(oeste ? 31 - x : x, norte ? 31 - y : y);
+            }
         return f.renderizar();
     }
 

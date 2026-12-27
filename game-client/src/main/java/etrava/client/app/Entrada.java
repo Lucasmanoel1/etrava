@@ -79,10 +79,27 @@ public final class Entrada extends InputAdapter {
             else if (hoverEnemy != null) tipo = etrava.client.ui.Ui.Tipo.ATACAR;
             else if (hoverNpc != null) tipo = etrava.client.ui.Ui.Tipo.FALAR;
             else if (hoverContainer != null || hoverCaixa != null || hoverBancada != null || hoverDetalhe != null) tipo = etrava.client.ui.Ui.Tipo.PEGAR;
-            else if (hoverExit != null) tipo = etrava.client.ui.Ui.Tipo.ENTRAR;
+            else if (hoverExit != null) {
+                var saida = passagem(hoverExit.spot());
+                tipo = saida == null ? etrava.client.ui.Ui.Tipo.ENTRAR
+                        : etrava.client.ui.Ui.Tipo.valueOf("CAMINHO_" + saida.canto().toUpperCase(java.util.Locale.ROOT));
+            }
         }
         ctx.hud.ui().cursor(tipo);
     }
+
+    /** A saída pela beira naquele ponto da área atual, ou null se é porta, escada ou buraco. */
+    public etrava.client.render.Passagens.Saida passagem(String spot) {
+        String area = ctx.sim.view().areaId();
+        if (!area.equals(passagensDe)) {
+            passagensDe = area;
+            passagens = etrava.client.render.Passagens.carregar(ctx.assets.root(), area);
+        }
+        return passagens.saidas().get(spot);
+    }
+
+    private String passagensDe;
+    private etrava.client.render.Passagens passagens;
 
     /** O mouse está sobre algum ator tocável da interface (painel, botão, console)? */
     public boolean overInterface() {
@@ -175,7 +192,19 @@ public final class Entrada extends InputAdapter {
         for (var exit : ctx.sim.openExits()) {
             var p = ctx.sim.area().spots().get(exit.spot());
             float fx = IsoProjection.sx(p.x(), p.y()), fy = IsoProjection.sy(p.x(), p.y(), 0);
-            if (px[0] > fx - 34 && px[0] < fx + 34 && px[1] > fy - 14 && px[1] < fy + 120) hoverExit = exit;
+            if (passagem(exit.spot()) == null && px[0] > fx - 34 && px[0] < fx + 34 && px[1] > fy - 14 && px[1] < fy + 120)
+                hoverExit = exit;
+        }
+        if (hoverExit == null) { // saída pela beira: vale o vão inteiro, do ponto para fora
+            ctx.camera.screenToWorld(Gdx.input.getX(), Gdx.input.getY(), worldPoint);
+            for (var exit : ctx.sim.openExits()) {
+                var saida = passagem(exit.spot());
+                if (saida == null) continue;
+                var p = ctx.sim.area().spots().get(exit.spot());
+                double dx = worldPoint[0] - p.x(), dy = worldPoint[1] - p.y();
+                double ao = dx * saida.rumoX() + dy * saida.rumoY(), lado = Math.abs(dx * saida.rumoY() - dy * saida.rumoX());
+                if (ao > -2 && ao < 8 && lado < 3) hoverExit = exit;
+            }
         }
         if (hoverExit != null) hoverBicho = null;
         if (hoverBicho != null) return;

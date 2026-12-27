@@ -123,7 +123,18 @@ public final class Apresentador {
                     acoes.rebuildScene();
                     corpos.clear();
                     ultimoInimigo.clear();
-                    ctx.audio.sfx("sfx.porta", 0.7f, 1f);
+                    // pela beira não há porta: escurece um instante e diz onde se chegou
+                    var de = etrava.client.render.Passagens.carregar(ctx.assets.root(), a.fromArea());
+                    boolean pelaBeira = de.saidas().keySet().stream().anyMatch(spot -> {
+                        var area = ctx.content.areaEntry(a.fromArea());
+                        return area != null && area.exitList().stream()
+                                .anyMatch(x -> x.spot().equals(spot) && a.toArea().equals(x.to()));
+                    });
+                    var chegou = ctx.content.areaEntry(a.toArea());
+                    if (pelaBeira && chegou != null) {
+                        ctx.chegadaT = Contexto.CHEGADA;
+                        ctx.chegadaNome = chegou.place() != null ? chegou.place() : chegou.displayName();
+                    } else ctx.audio.sfx("sfx.porta", 0.7f, 1f);
                     acoes.autosave();
                 }
                 case SimEvent.PlaceDiscovered p -> {

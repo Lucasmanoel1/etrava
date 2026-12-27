@@ -8,6 +8,15 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
+## Mata funda e passagens (D-254) — PARADA
+**Feito (2026-12-27):** etapa 1 do acabamento visual (amostra em Covelas).
+
+**Como ver:** `gradlew captures -Proteiro=bordas`; antes e depois em `docs/capturas/bordas/`. No jogo: borda oeste de Covelas e a saída para o Posto.
+
+**Não resolvido:** o cursor e o vão clicável não aparecem em captura; só jogando.
+
+**Próximo passo:** com o sim, etapa 2: Fornal replanejada em mapa cinza (ruas com quarteirões, sem parede invisível, o Meio refeito). Depois: estrada e trechos, Brasa-Velha.
+
 ## A ferida que fica (D-253) — PARADA
 **Feito (2026-12-27):** etapa 5, a última do combate de `demo/FECHAMENTO.md`.
 - Quem fica com menos de um terço da vida sai com a mão machucada: o trabalho paga 60 % por três dias.

@@ -232,6 +232,16 @@ public final class Hud implements Disposable {
         b.setColor(1, 1, 1, 1);
     }
 
+    /** Chegada por uma saída pela beira: a tela escura que clareia, com o nome do lugar no meio. */
+    public void chegada(String nome, float alfa) {
+        b.setColor(0.02f, 0.03f, 0.02f, alfa);
+        b.draw(tema.pixel(), 0, 0, largura, altura);
+        b.setColor(1, 1, 1, 1);
+        tmp.set(cClara.r, cClara.g, cClara.b, Math.min(1f, alfa * 1.4f));
+        lay.setText(claro, nome, tmp, largura, Align.center, false);
+        claro.draw(b, lay, 0, Math.round(altura * 0.62f));
+    }
+
     // ---------------------------------------------------------------- pé da tela: barra de ação
 
     /** Os encaixes da barra de ação, da esquerda para a direita. */

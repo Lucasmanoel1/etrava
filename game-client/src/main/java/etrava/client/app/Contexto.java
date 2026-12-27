@@ -50,6 +50,10 @@ public final class Contexto {
     public Texts texts;
     /** D-215 (console `carinho`): quadros que ainda valem para achar um bicho manso por perto. */
     public int procurarBicho;
+    /** Segundos que ainda faltam do escurecer de chegada, e o nome do lugar. */
+    public float chegadaT;
+    public String chegadaNome;
+    public static final float CHEGADA = 1.1f;
     /** Legendas sobre quem fala: {NPC, texto, segundos restantes}. */
     public final List<Object[]> balloons = new ArrayList<>();
     /** Fala com o passante mais perto (vezes, aparência ou null), para console e capturas (D-240); posta pela Entrada. */
