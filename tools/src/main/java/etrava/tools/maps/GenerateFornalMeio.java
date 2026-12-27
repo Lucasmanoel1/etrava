@@ -209,6 +209,30 @@ public final class GenerateFornalMeio {
         m.spawn("casa_tracado_2", 28.5, 32.9);
         m.spot("casa_tracado_1_fora", 25.3, 32.4);
 
+        // D-257: gente à porta (figurantes), quintais cheios e soleiras
+        m.spot("vizinha_1", 63.0, 32.0);
+        m.spot("vizinha_2", 60.5, 60.0);
+        m.spot("vizinha_3", 90.0, 60.0);
+        Enchimento.quintal(m, 1, 16, 13, 25, 21);
+        Enchimento.quintal(m, 22, 16, 71, 24, 22);
+        Enchimento.quintal(m, 80, 16, 95, 25, 23);
+        Enchimento.quintal(m, 1, 46, 13, 53, 24);
+        Enchimento.quintal(m, 22, 46, 42, 53, 25);
+        Enchimento.quintal(m, 58, 46, 71, 53, 26);
+        Enchimento.quintal(m, 80, 46, 95, 53, 27);
+        Enchimento.soleiras(m, 1, 47, 8, 31);
+        Enchimento.soleiras(m, 52, 95, 8, 32);
+        Enchimento.soleiras(m, 2, 14, 31, 33);
+        Enchimento.soleiras(m, 21, 72, 31, 34);
+        Enchimento.soleiras(m, 79, 95, 31, 35);
+        Enchimento.soleiras(m, 2, 14, 59, 36);
+        Enchimento.soleiras(m, 21, 43, 59, 37);
+        Enchimento.soleiras(m, 57, 72, 59, 38);
+        Enchimento.soleiras(m, 79, 95, 59, 39);
+        for (double[] p : new double[][] {{13.5, 65.4}, {56.5, 65.4}, {77.5, 65.4}, {8.5, 14.4}, {66.5, 14.4}, {88.5, 14.4},
+                {44.5, 57.5}, {74.5, 44.4}})
+            Enchimento.monte(m, p[0], p[1]);
+
         conferirAlcance(m);
         return m;
     }

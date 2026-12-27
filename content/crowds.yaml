@@ -62,6 +62,10 @@
     - [chegada, rua_leste]
     - [oficina_porta, bar_porta]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_4, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: carga_1, quantos: 2, jeito: fileira, faz: carregar, olhar: carga_2, aparencias: [personagem.fig_fornal_1, personagem.fig_fornal_3, personagem.fig_fornal_6]}
     - {ponto: carvao_1, quantos: 2, jeito: roda, faz: carregar, raio: 0.9, aparencias: [personagem.fig_fornal_3, personagem.fig_fornal_4]}
     - {ponto: carvao_2, quantos: 1, jeito: roda, faz: carregar, aparencias: [personagem.fig_fornal_3]}
@@ -100,6 +104,10 @@
     - [chegada, rua_leste]
     - [oficina_porta, bar_porta]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_4, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: roda_1, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
     - {ponto: roda_2, quantos: 3, jeito: roda, faz: conversar}
     - {ponto: roda_3, quantos: 3, jeito: roda, faz: conversar}
@@ -166,6 +174,9 @@
     - [tornearia_porta, freguesia_2, escada_fundo]
     - [oficina_oeste, vista, cortico_meio]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: carvao_1, quantos: 2, jeito: roda, faz: carregar, raio: 0.9, aparencias: [personagem.fig_fornal_3]}
     - {ponto: carvao_2, quantos: 1, jeito: roda, faz: carregar, aparencias: [personagem.fig_fornal_3]}
     - {ponto: sacas, quantos: 1, jeito: roda, faz: carregar, aparencias: [personagem.fig_fornal_3]}
@@ -197,6 +208,9 @@
     - [tornearia_porta, freguesia_2, escada_fundo]
     - [oficina_oeste, vista, cortico_meio]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: freguesia_1, quantos: 2, jeito: fileira, faz: esperar, olhar: roda_1}
     - {ponto: freguesia_2, quantos: 1, jeito: roda, faz: esperar}
     - {ponto: freguesia_3, quantos: 2, jeito: fileira, faz: esperar, olhar: roda_1}
@@ -508,6 +522,10 @@
     - [bar_porta, mureta, casa_leste_2]
     - [rua_sul, roda_sul, cortico_sul]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_4, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: roda_1, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
     - {ponto: roda_2, quantos: 3, jeito: roda, faz: conversar}
     - {ponto: roda_3, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
@@ -536,6 +554,9 @@
     - [rua_leste, roda_4, escada_fundo]
     - [cortico_meio, freguesia_5, vista]
   paradas:
+    - {ponto: vizinha_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_2, quantos: 1, jeito: roda, faz: esperar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
+    - {ponto: vizinha_3, quantos: 2, jeito: roda, faz: conversar, raio: 0.6, aparencias: [personagem.fig_fornal_4, personagem.fig_fornal_7]}
     - {ponto: roda_1, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}
     - {ponto: roda_2, quantos: 3, jeito: roda, faz: conversar}
     - {ponto: roda_3, quantos: 4, jeito: roda, faz: conversar, raio: 1.0}

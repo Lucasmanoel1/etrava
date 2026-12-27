@@ -271,6 +271,29 @@ public final class GenerateFornalFundo {
         m.spot("casa_leste_2_fora", 73.4, 33.4);
         m.spot("cortico_sul_fora", 8.2, 72.4);
 
+        // D-257: gente à porta (figurantes), quintais cheios e soleiras
+        m.spot("vizinha_1", 9.0, 33.1);
+        m.spot("vizinha_2", 89.5, 33.1);
+        m.spot("vizinha_3", 21.0, 72.1);
+        m.spot("vizinha_4", 97.0, 72.1);
+        Enchimento.quintal(m, 1, 15, 21, 30, 1);
+        Enchimento.quintal(m, 30, 15, 43, 25, 2);
+        Enchimento.quintal(m, 48, 15, 78, 25, 3);
+        Enchimento.quintal(m, 87, 15, 111, 25, 4);
+        Enchimento.quintal(m, 17, 54, 35, 64, 5);
+        Enchimento.quintal(m, 73, 54, 81, 64, 6);
+        Enchimento.quintal(m, 89, 54, 111, 64, 7);
+        Enchimento.soleiras(m, 1, 111, 8, 11);
+        Enchimento.soleiras(m, 2, 22, 32, 12);
+        Enchimento.soleiras(m, 29, 79, 32, 13);
+        Enchimento.soleiras(m, 86, 111, 32, 14);
+        Enchimento.soleiras(m, 2, 10, 71, 15);
+        Enchimento.soleiras(m, 16, 36, 71, 16);
+        Enchimento.soleiras(m, 72, 110, 71, 17);
+        for (double[] p : new double[][] {{6.5, 77.4}, {44.5, 77.4}, {57.5, 77.4}, {86.5, 77.4}, {96.5, 37.0}, {105.5, 40.5},
+                {3.5, 52.5}, {76.5, 52.5}})
+            Enchimento.monte(m, p[0], p[1]);
+
         conferirAlcance(m);
         return m;
     }

@@ -1940,3 +1940,10 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Sem mudar o mapa:** mesmas pegadas. As portas que se abrem ficam no meio da fachada desenhada.
 - **Mantido:** o cortiço do jogador, o bar, as oficinas com forja, a assembleia, a caldeiraria e as casas das Lanternas.
 - **Descartado:** só variar a semente das fachadas antigas (continuaria tudo roxo).
+
+## D-257 — Fornal cheio
+- **Data:** 2026-12-27. O "continua" do diretor valeu como sim às cores (D-256).
+- **O quê:** `Enchimento.java` espalha peças que já existiam, com semente fixa: soleiras, quintais e montes de carga. Vizinhas à porta são figurantes em `crowds.yaml`.
+- **Colisão:** o que encosta nas fachadas não bloqueia; os montes bloqueiam um tile cada peça e o gerador recusa monte perto de ponto marcado.
+- **Canto preto:** os blocos de telhados do leste começam 8 m para dentro do mapa; o chão cobre a sobra.
+- **Descartado:** trouxas às portas (liam como mancha azul); arte nova.

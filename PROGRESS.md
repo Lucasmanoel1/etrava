@@ -8,7 +8,18 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal com cor (D-256) — PARADA
+## Fornal cheio (D-257) — PARADA
+**Feito (2026-12-27):** soleiras com vasos, baldes e lenha; quintais com varais, carvão, sacaria e tanques; montes de carga nas ruas largas; vizinhas paradas à porta (figurantes, de dia e no fim de turno); canto preto do canal fechado.
+
+**Como ver:** jogar com a origem de Fornal; imagens em `docs/capturas/fornal_cheio/` (`contato.png`).
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. VT-01, VT-03, AT-16 e as sementes 2 e 3 não foram repetidos.
+
+**Não resolvido:** as peças miúdas são as dos vestígios e não se examinam aqui; o pátio das fábricas e a Rua de Baixo ainda têm trechos largos; roteiros de captura antigos de Fornal com coordenadas velhas.
+
+**Próximo passo:** o diretor anda por Fornal e julga; depois, item seguinte de `demo/FECHAMENTO.md` (polimento).
+
+## Fornal com cor (D-256) — aprovado por "continua"
 **Feito (2026-12-27):** dez fachadas novas no Fundo e no Meio: cal, ocre, verde, tijolo vermelho e chapa, de 2 a 4 andares, com telhado de duas águas. Mesmas pegadas; o "continua" valeu como sim ao tamanho (D-255).
 
 **Como ver:** jogar com a origem de Fornal; imagens em `docs/capturas/fornal_cores/` (`contato.png`). Refazer: `gradlew captures -Proteiro=fornal_cinza`.
