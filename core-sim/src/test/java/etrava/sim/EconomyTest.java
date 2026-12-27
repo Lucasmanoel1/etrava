@@ -304,6 +304,7 @@ class EconomyTest {
                 .filter(e -> e instanceof SimEvent.JobFinished).findFirst().orElseThrow();
         double oficio = 20;
         assertEquals(Math.round(8 * (1 + oficio / 100 * Economy.PAY_SKILL_BONUS) * 0.5), done.pay());
+        assertEquals(List.of(new SimEvent.Menos("fome", 0)), done.menos(), "o bilhete diz por quê"); // D-262
         assertEquals(100, sim.view().hunger(), 1e-9);
     }
 

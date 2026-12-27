@@ -189,11 +189,13 @@ public final class Apresentador {
                 case SimEvent.JobFinished j -> {
                     var job = ctx.content.jobs().get(j.jobId());
                     String hours = String.format(Locale.ROOT, "%.1f", j.hours()).replace('.', ',');
-                    showNotice(ctx.texts.get(j.interrupted() ? "trabalho.interrompido" : "trabalho.feito",
-                            job != null ? job.displayName() : j.jobId(), hours, ctx.ui.coins(j.pay())));
+                    String bilhete = ctx.texts.get(j.interrupted() ? "trabalho.interrompido" : "trabalho.feito",
+                            job != null ? job.displayName() : j.jobId(), hours, ctx.ui.coins(j.pay()));
+                    if (!j.menos().isEmpty()) bilhete += " " + ctx.texts.get("paga.menos", j.menos().stream()
+                            .map(m -> ctx.texts.get("paga.motivo." + m.motivo(), ctx.ui.coins(m.moedas())))
+                            .collect(java.util.stream.Collectors.joining(", ")));
+                    showNotice(bilhete);
                     if (j.pay() > 0) ctx.audio.sfx("sfx.moedas");
-                    if (ctx.sim.view().afflictions("player").containsKey(etrava.sim.combat.Combat.WOUND))
-                        showNotice(ctx.texts.get("trabalho.mao")); // D-253: diz por que veio menos
                     if (j.heard() != null) {
                         var giver = ctx.content.npcs().get(j.giver());
                         ctx.balloons.add(new Object[] {"jogador", ctx.texts.get("trabalho.ouviu",
@@ -208,8 +210,6 @@ public final class Apresentador {
                     if (g.money() != 0) ctx.audio.sfx("sfx.moedas", 0.8f, 1f);
                 }
                 case SimEvent.ShiftMissed s -> showNotice(ctx.texts.get("turno.faltou", ctx.ui.coins(s.multa())));
-                case SimEvent.DebtPaid d -> showNotice(ctx.texts.get("turno.descontou", ctx.ui.coins(d.valor())));
-                case SimEvent.QuotaMissed q -> showNotice(ctx.texts.get("turno.cota", ctx.ui.coins(q.multa())));
                 case SimEvent.JobRefused r -> showNotice(ctx.texts.get("trabalho.recusado"));
                 case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
                 case SimEvent.Hit h -> {

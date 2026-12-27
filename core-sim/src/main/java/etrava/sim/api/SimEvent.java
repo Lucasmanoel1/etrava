@@ -121,9 +121,17 @@ public sealed interface SimEvent {
      * Um trabalho terminou (ou foi interrompido).
      *
      * @param heard texto da novidade que quem deu o trabalho contou, ou null
+     * @param menos por que a paga veio menor que a cheia, na ordem em que pesou; vazia se nada tirou
      */
-    record JobFinished(String jobId, double hours, int pay, boolean interrupted, String giver, String heard)
-            implements SimEvent {}
+    record JobFinished(String jobId, double hours, int pay, boolean interrupted, String giver, String heard,
+            java.util.List<Menos> menos) implements SimEvent {}
+
+    /**
+     * Um motivo de paga menor: {@code fome}, {@code imprevisto}, {@code cota}, {@code falta} ou o nome do estágio de
+     * uma aflição que rende menos ({@code exausto}, {@code mao_ferida}). {@code moedas} é o que saiu, quando o desconto
+     * é em moedas (cota e falta); senão 0.
+     */
+    record Menos(String motivo, int moedas) {}
 
     /** O trabalho não pôde começar (fora de hora, quem dá o trabalho não está, já foi feito hoje). */
     record JobRefused(String jobId) implements SimEvent {}

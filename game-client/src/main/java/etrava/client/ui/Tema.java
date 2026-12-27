@@ -712,7 +712,7 @@ public final class Tema implements Disposable {
             }
             case "ui.seta", "ui.setas", "ui.aviso", "ui.losango_ponta", "ui.divisoria_ornada", "ui.deslizante_pino", "ui.medalhao",
                     "ui.dado_1", "ui.dado_2", "ui.dado_3", "ui.dado_4", "ui.dado_5", "ui.dado_6", "ui.dado_coberto",
-                    "ui.encaixe_acao", "ui.encaixe_peq", "ui.ic_golpe", "ui.ic_pesado", "ui.ic_empurrao", "ui.ic_esquiva", "ui.ic_render" -> {
+                    "ui.encaixe_acao", "ui.encaixe_peq", "ui.custo_sono", "ui.custo_calor", "ui.custo_memoria", "ui.custo_vigor", "ui.custo_anos", "ui.ic_golpe", "ui.ic_pesado", "ui.ic_empurrao", "ui.ic_esquiva", "ui.ic_render" -> {
                 Texture t = ornado(id.substring(3));
                 yield t == null ? null : new com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable(new TextureRegion(t));
             }

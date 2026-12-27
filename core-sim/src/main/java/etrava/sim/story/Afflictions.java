@@ -62,6 +62,11 @@ public final class Afflictions {
         return f;
     }
 
+    /** Os estágios que fazem o dono render menos no trabalho (D-262). */
+    public List<String> quePesam(String owner) {
+        return estagios(owner).stream().filter(s -> s.workFactor() < 1).map(AfflictionDef.Stage::tag).toList();
+    }
+
     /** Soma ao humor de quem carrega aflições. */
     public int mood(String owner) {
         int m = 0;

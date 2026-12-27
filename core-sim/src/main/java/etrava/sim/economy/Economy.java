@@ -628,9 +628,18 @@ public final class Economy {
                 * story.afflictions().workFactor(PLAYER)); // S1-05: quem está exausto rende menos
         Double extra = world.vars.remove(PAGA_DO_IMPREVISTO); // D-226: o que o jogador fez no meio do serviço
         if (extra != null) pay = (int) Math.round(pay * Math.max(0, extra));
+        List<SimEvent.Menos> menos = new ArrayList<>(); // D-262: o bilhete diz por que veio menos
+        if (hungry) menos.add(new SimEvent.Menos("fome", 0));
+        for (String tag : story.afflictions().quePesam(PLAYER)) menos.add(new SimEvent.Menos(tag, 0));
+        if (extra != null && extra < 1) menos.add(new SimEvent.Menos("imprevisto", 0));
+        int antes = events.size();
         Turno turnos = new Turno(content, world, story); // F4-02: o turno tem cota e multa
         etrava.sim.content.ShiftDef turno = turnos.doTrabalho(job.id());
         if (turno != null) pay = turnos.terminar(turno, hoursWorked, skill("oficio"), skill("vigor"), pay, events);
+        for (SimEvent e : events.subList(antes, events.size())) {
+            if (e instanceof SimEvent.QuotaMissed q && q.multa() > 0) menos.add(new SimEvent.Menos("cota", q.multa()));
+            if (e instanceof SimEvent.DebtPaid d) menos.add(new SimEvent.Menos("falta", d.valor()));
+        }
         world.somar(pay);
         world.jobDay.put(job.id(), world.clock.day());
         for (Map.Entry<String, Double> t : job.trainMap().entrySet()) train(t.getKey(), t.getValue() * hoursWorked);
@@ -646,6 +655,6 @@ public final class Economy {
         }
         world.chronicle.add(new ChronicleEntry(world.clock.tick(), "trabalho", job.id(),
                 String.format(java.util.Locale.ROOT, "%s: %.1f h, %d moedas", job.displayName(), hoursWorked, pay)));
-        return new SimEvent.JobFinished(job.id(), hoursWorked, pay, interrupted, job.giver(), heard);
+        return new SimEvent.JobFinished(job.id(), hoursWorked, pay, interrupted, job.giver(), heard, List.copyOf(menos));
     }
 }
