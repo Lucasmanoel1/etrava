@@ -10,7 +10,7 @@ start:
   - {goto: turno}
 nodes:
   turno:
-    text: "Se for falar do turno, fala trabalhando. Eu falo assim."
+    text: "Turno? Fala enquanto a mão trabalha. Parado eu não converso."
     choices:
       - {text: "Passo depois."}
   espera_quarta:
@@ -62,7 +62,7 @@ nodes:
     choices:
       - {text: "Ferro bom não para."}
   depois_denuncia:
-    text: "Falamos na quarta. A Companhia mandou conferir e eles conferem devagar. Pelo menos agora está no papel."
+    text: "Falamos na quarta. A Companhia mandou conferir, e eles conferem devagar."
     choices:
       - {text: "Pelo menos a queixa ficou no papel."}
   depois_linha:

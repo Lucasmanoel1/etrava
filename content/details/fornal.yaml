@@ -16,7 +16,7 @@
         - {text: "(tirar o chapéu e seguir)"}
   nodes:
     deixou: {text: "Uma mulher que passava com um cesto diminui o passo, só isso. No Fundo é quase um abraço."}
-    pegou: {text: "Três fichas. São mais pesadas do que as outras, ou são os olhos. Do outro lado do canal um menino para de brincar e entra em casa para contar."}
+    pegou: {text: "Três fichas. Pesam mais do que as suas, ou parece. Do outro lado da rua um menino para de brincar e entra em casa para contar."}
 - id: amarelinha_fundo
   area: fornal_fundo
   at: [24.0, 37.5]
@@ -33,7 +33,7 @@
   prop: vest_mural
   reach: 2.0
   see:
-    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um aviso da Companhia, com multa em número. Por cima, à mão, um só verbo: \"Parem\". A Companhia arranca de manhã, e de noite ele volta."}
+    - {when: {arc: {id: c3_tracado, stage: [greve_em_pauta, greve_de_pe]}}, text: "Um aviso da Companhia, com o valor da multa. Por cima, à mão: \"Parem\". Arrancam de manhã. De noite está lá outra vez."}
     - when: {arc: {id: c3_tracado, stage: [edital, votada]}}
       text: "\"Traçado leste: moradores serão informados.\" Embaixo alguém escreveu, com letra de criança: \"quando?\"."
       effects: [{learn: {who: player, fact: casas_do_fundo, certainty: read}}]
@@ -125,7 +125,7 @@
 - id: garrafas_bar
   area: fornal_fundo
   at: [35.2, 32.5]
-  name: Garrafas atrás do bar
+  name: Garrafas do bar
   prop: vest_garrafas
   see:
     - {text: "Ruhl paga um quarto de ficha por garrafa devolvida, e os meninos vendem a ele as que ele mesmo jogou fora."}
@@ -154,7 +154,7 @@
   see:
     - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Lá em cima o Alto está aceso, janela por janela. Lá embaixo o Fundo também, mas é o ferro."}
     - {when: {weather: [fumaca]}, text: "A fumaça do Fundo sobe até aqui e para, por educação. O Alto fica limpo por cima dela."}
-    - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Os bancos estão todos de costas para lá."}
+    - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Ninguém pôs banco deste lado."}
 - id: banco_apaixonados
   area: fornal_meio
   at: [57.0, 40.5]
@@ -198,7 +198,7 @@
   prop: vest_cesto_macas
   see:
     - {when: {flag: pegou_maca_meio}, text: "Maçãs contadas. A vendedora agora deixa o cesto do outro lado."}
-    - text: "Maçãs do interior. Aqui custam o que lá custa um dia. A vendedora está de costas, brigando com um troco."
+    - text: "Maçãs do interior. Aqui uma custa o que lá custa um dia de trabalho. A vendedora está de costas, brigando com um troco."
       choices:
         - {text: "(pegar uma)", effects: [{give: {item: maca, qty: 1}}, {setFlag: pegou_maca_meio}], goto: pegou}
         - {text: "(pôr de volta a que caiu)", goto: devolveu}
@@ -225,7 +225,7 @@
   at: [6.0, 3.5]
   name: A mesa do quarto
   see:
-    - {text: "Uma perna calçada com papel dobrado. Se desdobrar, é o contrato. Se tirar, a mesa cai."}
+    - {text: "Uma perna calçada com papel dobrado. Desdobrado, é o contrato. Tirado, a mesa cai."}
 - id: prensa_det
   area: fornal_caldeiraria
   at: [14.5, 8.0]

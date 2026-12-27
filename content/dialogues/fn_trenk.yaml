@@ -163,7 +163,7 @@ nodes:
         goto: caixa_cheia
       - {text: "Não tenho isso para dar."}
   caixa_cheia:
-    text: "Trinta e quatro. Contei duas vezes. O botão eu deixo, que veio de alguém."
+    text: "Trinta e quatro. Agora a panela dura. O botão eu deixo, que veio de alguém."
   piquete:
     text: "Aqui o turno é pouco e o frio é muito. A guarda passa de hora em hora, só olhando."
     choices:

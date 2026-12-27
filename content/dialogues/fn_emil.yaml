@@ -87,7 +87,7 @@ nodes:
         goto: carimbo
       - {text: "Vai com cuidado."}
   carimbo:
-    text: "Olha à vontade. Um círculo dentro de outro e nenhuma letra. Papel da Companhia com carimbo que não é da Companhia."
+    text: "Olha bem. Um círculo dentro de outro e nenhuma letra. Papel da Companhia com carimbo que não é da Companhia."
     effects: [{learn: {who: player, fact: papel_com_dois_carimbos, certainty: claim}}]
   levar:
     text: "Então vamos. Pelo menos o salão inteiro vai saber que ele existiu."

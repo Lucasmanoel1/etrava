@@ -4,7 +4,7 @@ start:
   - {goto: oi}
 nodes:
   oi:
-    text: "Fala rápido, que eu nunca paro no mesmo lugar. A mãe cuida disso."
+    text: "Pergunta andando, que eu nunca paro no mesmo lugar. A mãe cuida disso."
     choices:
       - {text: "Cansada?", alts: ["Já cansou disto aqui?"], goto: cansada}
       - {text: "O que andam dizendo?", alts: ["O que corre nas mesas?", "Ouviu alguma coisa boa?"], goto: novidades}
@@ -36,7 +36,7 @@ nodes:
     effects: [{learn: {who: player, fact: cachorro_escondido, certainty: claim}}]
   novidades:
     gossip: nada
-    text: "Nas mesas, dizem:"
+    text: "O que sobrou de mesa em mesa:"
     choices:
       - {text: "Mais alguma?", goto: novidades}
       - {text: "Hm."}

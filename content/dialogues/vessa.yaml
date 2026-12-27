@@ -121,7 +121,7 @@ nodes:
 
   # ------------------------------------------------------------ Capítulo II: companheira
   viagem:
-    text: "Estou contando. Pode falar."
+    text: "Vou contando os marcos. Fala, que eu não perco a conta."
     choices:
       - {text: "Como está o braço?", alts: ["E o braço, dói?", "O braço melhorou?"], goto: braco}
       - {text: "Por que saiu da milícia?", alts: ["E a milícia, por que largou?", "Você era da milícia. O que houve?"], goto: nao_conta_viagem}

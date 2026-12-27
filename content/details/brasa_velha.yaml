@@ -6,7 +6,7 @@
   prop: vest_velas
   reach: 2.0
   see:
-    - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Alguém acende toda noite e nunca é visto. Do forno morto vem um calor pouco, de bicho dormindo."}
+    - {when: {time: {hourFrom: 19, hourTo: 5}}, text: "Alguém acende toda noite e nunca é visto. Do forno morto vem um calor fraco, de bicho dormindo."}
     - text: "Tocos de vela diante do forno morto. Cera de muitos anos, uma por cima da outra. Ninguém varre."
       effects: [{learn: {who: player, fact: no_sete_nao_se_cava, certainty: witnessed}}]
   deep: {min: 26, text: "Na cera mais antiga há marcas de dedo, de quando estava mole. São todas da mesma mão, e a mão foi envelhecendo."}
@@ -35,7 +35,7 @@
   at: [24.4, 15.2]
   name: A bigorna da rua
   see:
-    - {text: "Fica na rua para quem precisar. Está presa com corrente, que também é boa, e o cadeado é do vizinho que não precisou."}
+    - {text: "Fica na rua para quem precisar. A corrente também é boa, e a chave está com o vizinho que menos precisa."}
 - id: mural_brasa
   area: brasa_velha
   at: [28.4, 32.6]
@@ -48,7 +48,7 @@
       effects: [{learn: {who: player, fact: assembleia_marcada, certainty: read}}]
     - {when: {arc: {id: b1_rota, stage: [tomada]}}, text: "Só há um papel, e é da Rota. Os outros foram arrancados com os pregos."}
     - {when: {arc: {id: j1_funeral, stage: [convites]}}, text: "Um convite de enterro com data marcada. A morta assina embaixo e pede que levem apetite."}
-    - {text: "Troco carvão por aula de leitura. Troco aula de leitura por carvão. As duas letras são iguais: ninguém respondeu, e a pessoa insistiu."}
+    - {text: "Troco carvão por aula de leitura. Troco aula de leitura por carvão. A letra é a mesma: ninguém respondeu, e a pessoa insistiu."}
 - id: amarelinha_brasa
   area: brasa_velha
   at: [30.6, 30.6]
@@ -56,7 +56,7 @@
   prop: vest_amarelinha
   reach: 2.4
   see:
-    - {text: "Amarelinha riscada com escória. As casas têm nome de forno. Na sétima todos pulam por cima, e as marcas de pé provam."}
+    - {text: "Amarelinha riscada com escória. As casas têm nome de forno. A sétima todos pulam: é só ver as pegadas."}
 - id: tigela_caolho
   area: brasa_velha
   at: [74.0, 14.8]
@@ -173,4 +173,4 @@
   name: O cofre da Rota
   see:
     - {text: "Ferro grosso, três fechaduras. O chão em volta está gasto de um lado só: quem abre, abre sozinho."}
-  deep: {min: 25, text: "Atrás do cofre, na parede, um prego e um saco pequeno, sem número e sem nome.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: claim}}]}
+  deep: {min: 25, text: "Atrás do cofre, pendurado num prego, um saco pequeno, sem número e sem nome.", effects: [{learn: {who: player, fact: garran_tira_da_conta, certainty: claim}}]}

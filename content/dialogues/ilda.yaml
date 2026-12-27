@@ -41,12 +41,12 @@ nodes:
       - {text: "Bom proveito a todos."}
   novidades:
     gossip: nada
-    text: "Pelas mesas, dizem:"
+    text: "Entre uma concha e outra, escutei:"
     choices:
       - {text: "E o que mais?", goto: novidades}
       - {text: "Hm."}
   nada:
-    text: "Hoje só o de sempre. Que a sopa é rala. Não é, é do tamanho do bolso."
+    text: "Nada novo. Reclamam que a sopa é rala. Rala é a paga, a sopa só acompanha."
   convite:
     text: "O Teo me vendeu isso com uma cara de enterro que quase me convenceu. Eu pago minha conta, mas gosto de festa."
     effects: [{learn: {who: player, fact: ilda_despedida_viva, certainty: claim}}]

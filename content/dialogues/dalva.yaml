@@ -7,7 +7,7 @@ start:
   - {goto: forno}
 nodes:
   forno:
-    text: "Turno da tarde é forno com sono. Fala logo, que o fole não espera."
+    text: "Turno da tarde é forno com sono. Se cochilar, ele apaga. Que foi?"
     choices:
       - text: "Preciso de braço no fole?"
         alts: ["O fole quer mais um braço?", "Tem vaga no fole hoje?"]
@@ -23,7 +23,7 @@ nodes:
   fole:
     text: "Então puxa. Não olha a brasa, olha o ritmo."
   carvao:
-    text: "Carvão primeiro. Moeda, quando a estrada deixa."
+    text: "Aqui se vê muito carvão antes de ver moeda. Moeda vem de carroça, quando vem."
     effects: [{learn: {who: player, fact: turno_paga_em_carvao, certainty: claim}}]
   mina:
     text: "Ficou olhando o fogo e perdeu a hora. Ela, que nunca perde. Eu cubro e não pergunto."

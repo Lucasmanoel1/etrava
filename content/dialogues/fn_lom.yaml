@@ -58,7 +58,7 @@ nodes:
     effects: [{learn: {who: player, fact: fm_banda_ensaia, certainty: rumor}}]
   despejo:
     keep: true   # diz como reaver o quarto: não dá lugar às aberturas
-    text: "Chaves trocadas. O baú está na calçada, com tudo dentro. Se precisar, pague a semana inteira, sem desconto."
+    text: "Chaves trocadas. O baú está na calçada, com tudo dentro. Se quiser voltar, pague a semana inteira, sem desconto."
   ponte_reaberta:
     text: "A ponte abriu para quem anda a pé, uma pessoa por vez. Pelo menos agora quem atrasa o aluguel não tem desculpa de canal."
     effects: [{learn: {who: player, fact: fm_ponte_reaberta, certainty: claim}}]

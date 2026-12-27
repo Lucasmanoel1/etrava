@@ -169,11 +169,12 @@ public final class Entrada extends InputAdapter {
                     best = d.x + d.y;
                     hoverEnemy = d.id;
                 }
-            } else if (hoverEnemy == null && (hoverNpc == null || d.x + d.y > best)) { // se houver dois, o da frente
+            } else if ((hoverEnemy == null || caido(hoverEnemy)) && (hoverNpc == null || d.x + d.y > best)) { // se houver dois, o da frente
                 best = d.x + d.y;
                 hoverNpc = d.id;
             }
         }
+        if (hoverNpc != null && caido(hoverEnemy)) hoverEnemy = null; // quem caiu não rouba o clique de gente
         if (hoverObjeto != null) { // o objeto só perde para quem ainda luta
             EnemyState e = hoverEnemy == null ? null : ctx.sim.combat().enemy(hoverEnemy);
             if (e != null && e.hostile()) hoverObjeto = null;
@@ -203,7 +204,8 @@ public final class Entrada extends InputAdapter {
                 var p = ctx.sim.area().spots().get(exit.spot());
                 double dx = worldPoint[0] - p.x(), dy = worldPoint[1] - p.y();
                 double ao = dx * saida.rumoX() + dy * saida.rumoY(), lado = Math.abs(dx * saida.rumoY() - dy * saida.rumoX());
-                if (ao > -2 && ao < 8 && lado < 3) hoverExit = exit;
+                // D-258: do ponto para fora, e estreito: antes, um passo ali perto já trocava de área
+                if (ao > -0.5 && ao < 8 && lado < 2) hoverExit = exit;
             }
         }
         if (hoverExit != null) hoverBicho = null;

@@ -8,7 +8,22 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Fornal cheio (D-257) — PARADA
+## Revisão por agentes (D-258) — PARADA
+**Feito (2026-12-27):** três agentes, a pedido do diretor.
+- **Exames:** 190 objetos e 381 textos lidos, 24 trechos corrigidos.
+- **Falas:** 27 trocas em frases repetidas entre pessoas.
+- **Bugs:** save de antes da D-255 prendia gente em parede (esquema 11); corpo caído roubava o clique; o vão da saída pegava passos comuns.
+
+**Testes:** `gradlew test` verde (10 crônicas regravadas: só o hash); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. O clique e o vão só se conferem jogando.
+
+**Para o diretor decidir:**
+- Sair andando no meio de uma briga de bar não tem consequência. Deixar assim?
+- A mão machucada conta por virada de dia: apanhar tarde da noite dura pouco mais de 2 dias.
+- O texto fundo do feno (Posto) entrega nome e segredo, não só a pista. Manter?
+- "Alguém..." e "Ninguém..." abrem muitos exames; em sequência viram fórmula.
+- "Até mais." aparece 19 vezes nas escolhas do jogador.
+
+## Fornal cheio (D-257) — aprovado por "continua"
 **Feito (2026-12-27):** soleiras com vasos, baldes e lenha; quintais com varais, carvão, sacaria e tanques; montes de carga nas ruas largas; vizinhas paradas à porta (figurantes, de dia e no fim de turno); canto preto do canal fechado.
 
 **Como ver:** jogar com a origem de Fornal; imagens em `docs/capturas/fornal_cheio/` (`contato.png`).

@@ -72,9 +72,9 @@
       choices:
         - {text: "(levar as moedas)", effects: [{give: {money: 4}}, {setFlag: roubou_trouxa}], goto: levou}
         - {text: "(amarrar de novo e pôr no galho, à vista)", goto: amarrou}
-    levou: {text: "A linha da costura era vermelha. Quem costurou contava com você, ou com alguém como você."}
+    levou: {text: "A linha era vermelha, e os pontos, bem apertados. Quem costurou não queria perder nenhuma."}
     amarrou: {text: "O pano azul se vê de longe. É o máximo que se pode fazer por quem não responde."}
-    chamou: {text: "O mato escuta, com educação. Um pássaro começa e desiste."}
+    chamou: {text: "O mato não responde. Um pássaro começa a cantar e desiste."}
 - id: banca_ibbo
   area: estrada
   at: [61.0, 26.4]
@@ -179,7 +179,7 @@
   name: Vara de pesca
   prop: vest_pesca
   see:
-    - {text: "Vara fincada, linha na água, ninguém por perto. O pescador do vau pesca assim: volta à noite e pergunta ao rio."}
+    - {text: "Vara fincada, linha na água, ninguém por perto. O pescador do vau pesca assim: larga a linha e só volta de noite."}
 
 # ---------- a estrutura: nada se explica
 - id: fibra_escada

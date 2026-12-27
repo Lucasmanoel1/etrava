@@ -69,7 +69,7 @@ nodes:
     goto: fim
   fala_companhia:
     speaker: fn_adal
-    text: "Anotado. A administração lembra de quem pesa os dois lados."
+    text: "Muito sensato. A administração gosta de quem pesa os dois lados."
     effects:
       - {setFlag: assembleia_voto_ouvida}
       - {setFlag: falou_pela_companhia}

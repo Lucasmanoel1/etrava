@@ -15,7 +15,7 @@ nodes:
   custo:
     text: "Pouco, se a caravana chega inteira. Caro, se não chega. Eu só quero que seja pouco."
   sal:
-    text: "O sal vem mais barato com a Rota. Dois cobres por saco, e eu conto duas vezes."
+    text: "O sal vem mais barato com a Rota. Dois cobres por saco, e eu conto saco por saco."
     effects: [{learn: {who: player, fact: sal_mais_barato_com_a_rota, certainty: claim}}]
   conta:
     keep: true   # "Quem anota?" depende desta fala (a conta que não fecha)

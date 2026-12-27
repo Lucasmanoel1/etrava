@@ -11,7 +11,7 @@ start:
   - {goto: sofa}
 nodes:
   sofa:
-    text: "Senta. Sentar é de graça até a Celeste olhar."
+    text: "Sentar é de graça até a Celeste olhar."
     choices:
       - {text: "Quanto falta?", when: {arc: {id: l1_lidia, stage: conta}}, goto: quanto}
       - text: "Tenho vinte fichas que não estão fazendo nada."

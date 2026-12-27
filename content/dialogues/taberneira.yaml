@@ -143,7 +143,7 @@ nodes:
 
   # ---- Capítulo II (R6-18)
   taxa_grao:
-    text: "Nove sacos de grão, contados duas vezes na praça. O homem anotou e foi embora sem tomar nem água. Eu servi assim mesmo, que servir não é pagar."
+    text: "Nove sacos de grão, contados na praça para quem quisesse ver. O homem anotou e foi embora sem tomar nem água. Eu servi assim mesmo, que servir não é pagar."
     effects: [{setFlag: marta_falou_taxa}, {learn: {who: player, fact: vila_pagou_grao, certainty: claim}}]
     goto: balcao
   taxa_resmungando:

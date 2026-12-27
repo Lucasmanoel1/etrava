@@ -43,7 +43,7 @@ import java.util.zip.ZipOutputStream;
  */
 public final class SaveGame {
     /** Aumenta a cada mudança incompatível no formato de state.json. */
-    public static final int SCHEMA_VERSION = 10;
+    public static final int SCHEMA_VERSION = 11;
     public static final String EXTENSION = ".etrava";
 
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -138,7 +138,30 @@ public final class SaveGame {
         /** 9 → 10 (S1-02): entram aflições e práticas conhecidas; o padrão é vazio, então nada a escrever. */
         @Override public int from() { return 9; }
         @Override public void apply(ObjectNode state) {}
+    }, new Migration() {
+        /**
+         * 10 → 11 (D-258): o Fundo e o Meio de Fornal mudaram de lugar (D-255). Quem estava neles perde a posição e o
+         * caminho, e {@code Simulation.fromWorld} o repõe onde a agenda manda; o jogador só perde o caminho.
+         */
+        @Override public int from() { return 10; }
+        @Override public void apply(ObjectNode state) {
+            for (Map.Entry<String, JsonNode> e : state.path("npcs").properties()) {
+                if (!(e.getValue() instanceof ObjectNode n) || !replanejada(n.path("area").asText())) continue;
+                n.putArray("path");
+                boolean noGrupo = false;
+                for (JsonNode p : state.path("party")) noGrupo |= p.asText().equals(e.getKey());
+                if (!noGrupo && "present".equals(n.path("status").asText("present"))) n.putNull("area");
+            }
+            if (replanejada(state.path("meta").path("area").asText()) && state.path("player") instanceof ObjectNode j) {
+                j.putArray("path");
+                j.put("hasDestination", false);
+            }
+        }
     });
+
+    private static boolean replanejada(String area) {
+        return area.equals("fornal_fundo") || area.equals("fornal_meio");
+    }
 
     /** Troca, em qualquer texto do estado, os ids e os "area/ponto" das áreas que mudaram de nome no M7. */
     private static void renameAreas(JsonNode node) {

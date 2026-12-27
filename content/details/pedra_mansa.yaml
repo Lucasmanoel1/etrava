@@ -81,7 +81,7 @@
     - when: {weekday: [qui]}
       text: "Um dos barris está com a tampa solta e o balde do poço ao lado. O balde está molhado, e hoje é quinta."
       effects: [{learn: {who: player, fact: marta_agua_na_cerveja, certainty: witnessed}}]
-    - {text: "Barris vazios, à espera da carroça. O cheiro é de cerveja velha e de promessa velha."}
+    - {text: "Barris vazios, à espera da carroça. Cheiram a cerveja velha."}
 - id: garrafas_taverna
   area: vila
   at: [49.8, 30.6]
@@ -97,7 +97,7 @@
   prop: vest_lenha
   reach: 1.9
   see:
-    - {text: "Lenha de freixo, rachada fina, como Marta gosta. Entre os paus há uma meia de criança e um ninho de rato, um dentro do outro."}
+    - {text: "Lenha de freixo, rachada fina, como Marta gosta. Entre os paus há uma meia de criança com um ninho de rato dentro."}
 
 # ---------- casas
 - id: vasos_odila
@@ -106,7 +106,7 @@
   name: Vasos da curandeira
   prop: vest_vasos
   see:
-    - {when: {knows: {who: curandeira, fact: horta_rachou}}, text: "Dois vasos secaram do lado que dá para a horta. O terceiro, do outro lado, está florido. Odila ainda não os tirou daí. Talvez queira olhar."}
+    - {when: {knows: {who: curandeira, fact: horta_rachou}}, text: "Dois vasos secaram do lado que dá para a horta. O terceiro, do outro lado, está florido. Odila ainda não tirou os secos. Talvez queira ficar olhando."}
     - {text: "Arruda, losna e uma terceira que ela não vende. Se perguntar, Odila diz que é tempero."}
   deep: {min: 25, text: "A terceira planta está quase sem folha de um lado. É para dor que não se conta ao marido."}
 - id: batente_casa_vazia
@@ -129,7 +129,7 @@
       choices:
         - {text: "(levar)", effects: [{setFlag: pegou_o_cavalo}], goto: levou}
         - {text: "(deixar)"}
-    - {text: "Um cavalo de madeira, com uma roda a menos. Está aqui há mais anos do que uma criança dura."}
+    - {text: "Um cavalo de madeira, com uma roda a menos. Está aqui há mais tempo do que dura uma infância."}
   nodes:
     levou: {text: "Pesa quase nada. A sela já foi vermelha, e a barriga está lisa de tanto colo."}
 - id: tigela_gato
@@ -215,7 +215,7 @@
     - {when: {all: [{prop: {key: arvore_nalia, state: viva}}, {time: {hourFrom: 21, hourTo: 5}}]}, text: "Não há vento, e as folhas mexem. Na janela do moinho a luz está acesa."}
     - {when: {prop: {key: arvore_nalia, state: viva}}, text: "Folha nova em galho morto. É bonito, e por algum motivo você não encosta."}
     - {when: {arc: {id: a1_nalia, stage: [arvore_morre]}}, text: "Secou de um dia para o outro. As folhas não caíram: ficaram, marrons, como se ainda esperassem ordem."}
-    - {text: "Seca há mais tempo do que Nalia tem de vida. A terra em volta está regada."}
+    - {text: "Seca desde antes de Nalia nascer. A terra em volta está regada."}
   deep: {min: 26, when: {not: {prop: {key: arvore_nalia, state: cortada}}}, text: "Na casca, à altura de uma menina, a madeira está lisa e escura. É onde ela encosta a testa.", effects: [{opinion: {npc: nalia, add: 1}}]}
 - id: balde_nalia
   area: vila

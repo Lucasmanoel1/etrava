@@ -86,7 +86,7 @@ nodes:
     choices:
       - {text: "Fica entre nós, seu Gerst."}
   depois_denuncia:
-    text: "Falaram na quarta, e a Companhia mandou conferir o lote. Máquina não melhora com conferência."
+    text: "Falaram na quarta. Agora vão olhar o lote, de óculos no nariz e carimbo na mão, e máquina não sara com isso."
     choices:
       - {text: "O que se disse na quarta fica dito."}
   depois_linha:

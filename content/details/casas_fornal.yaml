@@ -5,8 +5,8 @@
   name: Marca de giz na parede
   reach: 1.8
   see:
-    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "O número de giz está riscado, com data. Por cima pregaram uma tábua. É boa madeira, bem cortada."}
-    - {when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}, text: "Um número em giz azul no tijolo, entre as duas portas. O da direita ninguém tocou. Em volta do da esquerda esfregaram, e só espalhou."}
+    - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "Os números de giz estão riscados, com data. Por cima pregaram uma tábua. É boa madeira, bem cortada."}
+    - {when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}, text: "Dois números de giz azul na parede, um para cada porta. O da direita ninguém tocou. O da esquerda esfregaram, e só espalhou."}
     - {text: "Entre as duas portas, um risco de giz azul, na altura de uma régua de agrimensor. Não diz nada ainda."}
 
 - id: fc_brill_mesa
@@ -51,7 +51,7 @@
   reach: 1.8
   see:
     - {when: {arc: {id: c3_tracado, stage: [sem_greve, greve_perdida, greve_acordo, greve_rachou]}}, text: "O prego do meio ela levou."}
-    - {text: "Três pregos na parede, sem nada pendurado. Já estavam aqui, e ela não quis se acostumar."}
+    - {text: "Três pregos na parede, que já estavam quando ela chegou. Não pendurou nada. Pendurar era ficar."}
 
 - id: fc_rassen_retrato
   area: fornal_casa_rassen
@@ -104,7 +104,7 @@
   reach: 1.9
   see:
     - {when: {time: {hourFrom: 19, hourTo: 21}}, text: "Um baque, um rangido, papel. Um baque, um rangido, papel. Do lado de cá, um copo está emborcado bem rente à parede."}
-    - {text: "Nesta mesa há um copo emborcado, rente à parede da vizinha. Está limpo, e a borda marcou o papel de tanto encostar."}
+    - {text: "Um copo emborcado na mesa, junto da parede da vizinha. Está limpo. No papel da parede há rodelas, do tamanho da boca dele."}
 
 - id: fc_trenk_prelo
   area: fornal_casa_trenk

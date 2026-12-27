@@ -1947,3 +1947,10 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Colisão:** o que encosta nas fachadas não bloqueia; os montes bloqueiam um tile cada peça e o gerador recusa monte perto de ponto marcado.
 - **Canto preto:** os blocos de telhados do leste começam 8 m para dentro do mapa; o chão cobre a sobra.
 - **Descartado:** trouxas às portas (liam como mancha azul); arte nova.
+
+## D-258 — Revisão por agentes: textos, falas e três bugs
+- **Data:** 2026-12-27. O diretor pediu mais trabalho meu e menos do PC dele.
+- **Save:** esquema 11. Quem estava no Fundo ou no Meio perde posição e caminho e é reposto pela agenda; quem vai no grupo fica.
+- **Clique:** inimigo caído só recebe o clique se não houver gente no mesmo lugar.
+- **Vão de saída:** do ponto para fora (0,5 m de folga, antes 2) e 2 m de lado (antes 3).
+- **Não mexido:** sair da briga andando e a contagem da mão machucada, que são escolha do diretor.

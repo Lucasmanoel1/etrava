@@ -71,4 +71,4 @@ nodes:
       - {text: "Ele é de Covelas.", goto: de_pedra_mansa}
       - {text: "Certificado e anotado."}
   de_pedra_mansa:
-    text: "Hoje ele é de onde o edital mandar. Perguntas por escrito, em duas vias."
+    text: "Hoje ele é de onde o edital mandar. Para discordar há formulário."

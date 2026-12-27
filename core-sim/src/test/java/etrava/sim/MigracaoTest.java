@@ -223,10 +223,16 @@ class MigracaoTest {
         Simulation sim = Simulation.load(content, antigo);
         assertTrue(sim.stateWorld().afflictions.isEmpty());
         assertTrue(sim.stateWorld().practices.isEmpty());
+        // D-258: quem estava na Fornal antiga foi reposto num ponto do mapa novo, não dentro de um prédio
+        for (var npc : sim.stateWorld().npcs.values()) {
+            if (!npc.present() || npc.areaId == null || !npc.areaId.matches("fornal_(fundo|meio)")) continue;
+            assertTrue(content.area(npc.areaId).spots().values().stream()
+                    .anyMatch(p -> Math.hypot(p.x() - npc.x, p.y() - npc.y) < 3), npc.id + " fora dos pontos");
+        }
         sim.fastForward(2 * Math.round(sim.view().clock().ticksPerDay()));
         Path novo = dir.resolve(nome + ".etrava");
         sim.save(novo, "2026-01-01");
-        assertEquals(10, entrada(novo, "meta.json").path("schemaVersion").asInt());
+        assertEquals(SaveGame.SCHEMA_VERSION, entrada(novo, "meta.json").path("schemaVersion").asInt());
         Simulation volta = Simulation.load(content, novo);
         assertEquals(sim.stateHash(), volta.stateHash());
 

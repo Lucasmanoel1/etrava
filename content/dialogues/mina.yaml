@@ -43,7 +43,7 @@ nodes:
     text: "Era. Ele me deu o fogo e ensinou a não sair dele de noite. Morreu sem reclamar do turno."
     effects: [{setFlag: mina_falou_tavo}, {opinion: {npc: npc, add: 4}}]
   corta:
-    text: "Daqui é onde eu estou. O carvão não espera."
+    text: "Daqui é onde eu estou. E o carvão está baixando."
     onLeave: [{opinion: {npc: npc, add: -1}}]
     choices:
       - {text: "Tavo dizia que você chegou pequena.", goto: corta_dois}

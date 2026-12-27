@@ -72,7 +72,7 @@
 - id: meio_dia_todo
   areas: [fornal_meio]
   falas:
-    - "Licença, que a cesta é pesada e o dono é chato."
+    - "Dá passagem, a cesta é pesada e o dono dela é chato."
     - "Não compro, não vendo, só passo."
     - "Preço de batata subiu de novo. Subiu a batata, eu fiquei."
     - "Se for o sindicato, eu tenho pressa. Se for a Companhia, mais ainda."
@@ -142,7 +142,7 @@
   falas:
     - "O forno não espera. Eu também não."
     - "Se for ferro, é com o entreposto."
-    - "Cuidado com a escória no chão, que ela corta bota."
+    - "Olha o chão. Essa escória abre bota que nem faca."
     - "Aqui todo mundo tosse. A gente reconhece pelo som."
     - "Perdi a sobrancelha em março. Está voltando."
     - "De Covelas? Lá ainda tem árvore, dizem."
@@ -180,7 +180,7 @@
   falas:
     - "De noite dá para ver o que o forno anda queimando."
     - "Uma caneca e cama. Talvez duas."
-    - "Fala baixo, que o turno de madrugada está dormindo."
+    - "O turno da madrugada está dormindo. Acorda um e você vê."
     - "Se escutar o apito, já é tarde para correr."
 
 # ---------------------------------------------------------------- a estrada (D-215)
@@ -406,7 +406,7 @@
     - "Olhar também gasta, meu bem. Paga ou desvia."
     - "Sobe quem paga, desce quem terminou. Você está no meio da escada."
     - "Você tem cara de quem chora depois. Eu cobro a mais por isso."
-    - "Minha mãe acha que eu costuro. Fala baixo."
+    - "Minha mãe acha que eu costuro. Deixa ela achar."
     - "Não faço, não beijo e não vou com bêbado. Boa noite."
     - "Vai me salvar? Entra na fila, atrás do sacerdote e do poeta."
     - "Quem me bateu ontem usava anel. Se vir um homem de anel e nariz quebrado, manda lembrança."
@@ -541,7 +541,7 @@
     - "Quem para pra conversar na estrada tem amigo no mato."
     - "Não estou sozinho. Estou, mas não era pra você saber."
     - "Já me roubaram as botas duas vezes. Essas têm bosta dentro, pode levar."
-    - "Enterrei a mulher no marco de trás. Hoje não quero companhia."
+    - "A minha mulher ficou debaixo do marco de trás. Hoje não quero companhia."
     - "Dorme com o dinheiro no cu, moço. É o único conselho que presta."
 
 - id: jovem_cidade
@@ -557,7 +557,7 @@
     - "Sei assoviar, cuspir longe e fazer conta. Você sabe o quê?"
     - "Me chamam de ei. Você podia inventar outro."
     - "Já vi um dedo sem dono. Não era o meu, eu contei."
-    - "Tá olhando o quê?"
+    - "Que foi, tio? Perdeu alguma coisa?"
 
 - id: jovem_insistencia
   areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_caldeiraria, fornal_armazem, fornal_oficina, fornal_tornearia, fornal_assembleia, brasa_velha, estrada]

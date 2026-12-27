@@ -13,12 +13,12 @@ nodes:
       - {text: "O que dizem na estrada?", alts: ["O que contam os carroceiros?", "Ouviu algo na estrada?"], goto: novidades}
       - {text: "Desculpa."}
   servico:
-    text: "Sempre tem. Sal não anda sozinho."
+    text: "Enquanto tiver sal, tem. Sal não anda sozinho."
   rastros:
     text: "Ela acha tudo. Eu só acho o saco."
   novidades:
     gossip: nada
-    text: "Quem passa diz:"
+    text: "Peguei de passagem:"
     choices:
       - {text: "E mais?", goto: novidades}
       - {text: "Hm."}
