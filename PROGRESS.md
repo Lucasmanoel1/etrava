@@ -8,7 +8,27 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Briga não é guerra (D-250) — PARADA
+## Armas que se jogam diferente (D-251) — PARADA
+**Feito (2026-12-26):** etapa 3 do combate de `demo/FECHAMENTO.md`.
+- **Faca** curta e rápida, melhor em quem ergueu o braço; **martelo** lento, abre a guarda; **lança curta** alcança longe e segura quem avança, ruim de perto. Cajado ganhou alcance; machadinha ficou igual.
+- **Guarda:** saqueador e desertor às vezes erguem os braços depois de apanhar. A placa ganha contorno de aço; o golpe comum mostra "aparou". Martelo, Q, E ou objeto de briga abrem.
+- **Onde achar a lança:** banca do Posto e penhores de Azambuja (16 fichas). Antes não se conseguia.
+
+**Como ver:** na estrada, console (F1): `dar lanca_curta`, `equipar lanca_curta`, `encontro saqueadores_estrada`; `guarda` faz todos erguerem os braços. Capturas: `docs/capturas/armas/` (`-Proteiro=armas`). Medida: `gradlew :tools:lutas -Pconfig=armas`.
+
+**Testes:** 637 verdes; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 433/0; VT-03 192/0; AT-16 ok. A bateria do jogo oculto rodou com o martelo em dano 7; o valor final é 6, e os testes, as partidas e as capturas foram repetidos com ele.
+
+**Bateria mais rápida:** as etapas do jogo oculto têm pastas próprias e rodam em até três processos `gradlew` ao mesmo tempo (`fumacaSemente1` + `vt03` + `at16`; `fumacaSemente2` + `vt01`; `fumacaSemente3`): 7 min em vez de 17.
+
+**Não resolvido:**
+- Se as três armas parecem diferentes na mão só se julga jogando.
+- A pose de guarda some atrás da placa quando o inimigo está logo abaixo do jogador; o contorno de aço é o aviso principal.
+- O robô não sabe manter distância: a lança rende mais na mão de gente do que na medida.
+- O pacote 0.4.0 é anterior às etapas 1 a 3 do combate.
+
+**Próximo passo:** com o sim, etapa 4 do combate (gente com medo: cada adversário tem coragem; derrubar o valentão espanta os outros).
+
+## Briga não é guerra (D-250)
 **Feito (2026-12-26):** etapa 2 do combate de `demo/FECHAMENTO.md`; contrato e espinha em `demo/BRIGA.md`.
 - **Gente cai, não morre:** fica desacordada 45 s, pode ser revistada uma vez e vai embora. Matar é um ato à parte, com confirmação. Bicho e vulto morrem como antes.
 - **Briga de mão:** punho por padrão, X saca a arma, R pede para parar. Garrafa e banquinho se agarram no chão, atordoam e quebram. Perder custa 1 h; dinheiro, só com quem rouba.

@@ -178,11 +178,19 @@ public final class Lutas {
      * {@code saqueador} até o R6 criar o inimigo desertor.
      */
     static List<Configuracao> configuracoes(String nome) {
+        if ("armas".equals(nome)) { // D-251: cada arma contra um, dois e quem se guarda
+            List<Configuracao> armas = new ArrayList<>();
+            for (int luta : new int[] {5, 30})
+                for (String arma : new String[] {"martelo", "faca", "machadinha", "cajado", "lanca_curta"})
+                    for (Object[] b : new Object[][] {{"lobo", 2}, {"saqueador", 1}, {"saqueador", 2}, {"desertor", 1}})
+                        armas.add(new Configuracao(luta, (String) b[0], (int) b[1], arma + " × " + b[1] + " " + b[0], false, arma));
+            return armas;
+        }
         boolean foge = switch (nome) {
             case "padrao" -> true;
             case "ate_o_fim" -> false;
             default -> throw new IllegalArgumentException(
-                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim, briga)");
+                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim, armas, briga)");
         };
         List<Configuracao> out = new ArrayList<>();
         for (int luta : new int[] {5, 30, 60}) {

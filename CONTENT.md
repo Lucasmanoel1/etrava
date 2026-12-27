@@ -290,6 +290,9 @@ Disparado por `{deed: roubo}`. Quem viu perde `witness` de opinião e passa a co
   use: [{learn: {who: player, fact: x, certainty: read}}]   # efeitos ao usar (opcional)
   stats: {dano: 3, protecao: 1, luz: 6, carga: 6, cura: 20}
   # dano: da arma na mão · protecao: soma do que se veste · luz: raio no escuro (×0,75 m)
+  # só de arma (D-251): alcance (m; padrão 1,6) · ritmo (s entre golpes; sem ele, sai do peso) · folego (custo; padrão 10)
+  #   quebra: 1 = abre guarda · brecha: × dano em quem arma um golpe ou está tonto
+  #   afasta: m que o golpe segura quem avança; em troca, dói a metade a menos de 1,15 m
   # carga: capacidade extra · cura: vida devolvida ao usar (unguento)
 ```
 
@@ -383,6 +386,7 @@ Peça (nem comida, nem papel, nem item especial) tirada de quem tem dono fica ma
   attackTime: 1.6          # segundos entre golpes
   windup: 0.5              # o golpe é anunciado e sai depois disto: é a janela da esquiva
   recoil: 1                # quanto o corpo cede (golpe pesado empurra 0,9 m × isto): 1 = gente; mais = leve; menos = pesado
+  guard: 0.25              # chance de erguer a guarda depois de um golpe comum (padrão 0; D-251)
   aggro: 8                 # a que distância percebe o jogador
   leash: 20                # quanto se afasta de onde apareceu antes de desistir
   flee: 0.35               # com 35% da vida, foge…

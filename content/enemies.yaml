@@ -11,6 +11,7 @@
 #   lethal                         perder para ele é morrer (RF-341). Áreas também podem ser letais.
 #   robs                           vencendo, leva dinheiro e coisas; também aceita a rendição do jogador
 #   recoil                         quanto o corpo cede ao apanhar: 1 = gente (padrão), mais = leve, menos = pesado
+#   guard                          chance de levantar a guarda depois de um golpe comum (0 a 1; D-251)
 #   fearsLight                     hesita na luz de uma lamparina
 #   loot / money                   o que leva consigo
 #   lines                          falas: ataque, rende, foge, vence, poupado, saqueado, cai (ao cair),
@@ -48,6 +49,7 @@
   reach: 1.5
   attackTime: 1.6
   windup: 0.5
+  guard: 0.25
   aggro: 8
   leash: 20
   flee: 0.35
@@ -103,6 +105,7 @@
   reach: 1.7
   attackTime: 1.6
   windup: 0.55
+  guard: 0.5
   aggro: 9
   leash: 18
   flee: 0.3

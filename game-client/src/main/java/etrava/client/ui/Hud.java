@@ -576,10 +576,14 @@ public final class Hud implements Disposable {
 
     // ---------------------------------------------------------------- combate: placa do inimigo e número de dano
 
+    /** O contorno de quem está em guarda (D-251). */
+    private static final Color ACO = new Color(0.62f, 0.72f, 0.8f, 1f);
+
     /**
      * Placa do inimigo (maquete U0): o nome em cima e a barra de vida embaixo, centrada em ({@code sx}, {@code sy})
      * (pixels de tela, y para cima). {@code estado}: 0 comum, 1 golpe a caminho (nome avermelhado e brilho vermelho
-     * pulsando em volta), 2 inimigo manso (barra verde). Entra nos ocupados: um balão desenhado depois sobe.
+     * pulsando em volta), 2 inimigo manso (barra verde),
+     * 3 em guarda (contorno de aço, parado; D-251). Entra nos ocupados: um balão desenhado depois sobe.
      */
     public void barraInimigo(float sx, float sy, String nome, float frac, int estado) {
         float s0 = pequena(claro, 0.8f);
@@ -596,6 +600,10 @@ public final class Hud implements Disposable {
                 b.setColor(0.9f, 0.16f, 0.1f, pulso * (0.55f - i * 0.14f));
                 moldura(x - i, y - i, w + 2 * i, h + 2 * i, 1);
             }
+            b.setColor(1, 1, 1, 1);
+        } else if (estado == 3) {
+            b.setColor(ACO);
+            moldura(x - 2, y - 2, w + 4, h + 4, 2);
             b.setColor(1, 1, 1, 1);
         }
         peca("ui.placa", x, y, w, h, 1f);
@@ -624,6 +632,9 @@ public final class Hud implements Disposable {
         if (x < 0 || x + w > largura || y < 0 || y + h > altura) return;
         if (estado == 1) {
             b.setColor(0.9f, 0.16f, 0.1f, 0.6f + 0.4f * MathUtils.sin(relogioT * 12f));
+            moldura(x - 2, y - 2, w + 4, h + 4, 1);
+        } else if (estado == 3) {
+            b.setColor(ACO);
             moldura(x - 2, y - 2, w + 4, h + 4, 1);
         }
         b.setColor(0.055f, 0.03f, 0.027f, 1f);

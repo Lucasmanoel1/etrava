@@ -45,6 +45,7 @@
     - {item: faca, min: 1, max: 2}
     - {item: machadinha, min: 0, max: 1}
     - {item: cajado, min: 1, max: 2}
+    - {item: lanca_curta, min: 1, max: 1}
     - {item: gibao_couro, min: 0, max: 1}
     - {item: capuz_la, min: 1, max: 2}
     - {item: chapeu_feltro, min: 1, max: 2}

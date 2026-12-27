@@ -465,6 +465,18 @@ public final class ComandosDeConsole {
                 ctx.sim.submit(new Command.Grab(id));
                 return "agarrar " + id;
             }
+            case "guarda": // D-251 (depuração, capturas): quem luta ergue a guarda
+                for (var e : v.enemies()) if (e.hostile()) {
+                    e.state = EnemyState.GUARD;
+                    e.hitTick = v.clock().tick() + Math.round(etrava.sim.combat.Combat.GUARD_TIME * etrava.sim.time.GameClock.TICKS_PER_SECOND);
+                }
+                return "guarda erguida";
+            case "bater": { // D-251 (capturas): um golpe comum, que não erra por falta de Luta, no de pé mais perto
+                ctx.sim.stateWorld().skills.put("luta", 100.0);
+                v.enemies().stream().filter(EnemyState::hostile).min(java.util.Comparator.comparingDouble(
+                        e -> Math.hypot(e.x - v.playerX(), e.y - v.playerY()))).ifPresent(e -> ctx.sim.submit(new Command.Attack(e.id, true)));
+                return "";
+            }
             case "derrubar": { // D-250 (depuração, capturas): o inimigo de pé mais perto fica com vida 1 e o jogador bate até ele cair
                 EnemyState alvo = null;
                 for (var e : v.enemies())

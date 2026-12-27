@@ -35,24 +35,23 @@ class DesgasteTest {
     }
 
     @Test
-    void facaPerdeOCorteEm40Golpes() {
+    void facaPerdeOCorteEm80Golpes() {
         Simulation sim = sim();
         World w = sim.stateWorld();
         sim.applyNow(List.of(new Effect.Give("faca", 1, 0)));
         step(sim, new Command.Equip("faca"));
         Desgaste d = new Desgaste(content, w);
         List<SimEvent> eventos = new ArrayList<>();
-        for (int i = 0; i < 20; i++) d.golpe(eventos);
+        for (int i = 0; i < 40; i++) d.golpe(eventos);
         assertEquals(50.0, d.de("faca"), 1e-9);
         assertEquals(List.of(new SimEvent.ItemWorn("faca", 50)), eventos);
         assertEquals(1.0, d.fator("faca"), 1e-9, "a 50 % ainda corta inteiro");
-        for (int i = 0; i < 19; i++) d.golpe(eventos);
-        assertEquals(1, eventos.size(), "39 golpes: só a marca de 50 %");
+        for (int i = 0; i < 39; i++) d.golpe(eventos);
+        assertEquals(1, eventos.size(), "79 golpes: só a marca de 50 %");
         d.golpe(eventos);
         assertEquals(100.0, d.de("faca"), 1e-9);
         assertEquals(new SimEvent.ItemWorn("faca", 100), eventos.get(1));
         assertEquals(0.5, d.fator("faca"), 1e-9, "a 100 % o dano cai à metade");
-        assertEquals(1.5, 3.0 * d.fator("faca"), 1e-9);
         d.golpe(eventos); // não quebra, não passa de 100 e não repete o evento
         assertEquals(100.0, d.de("faca"), 1e-9);
         assertEquals(2, eventos.size());

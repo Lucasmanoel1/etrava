@@ -16,6 +16,7 @@ nodes:
         when: {all: [{knows: {who: player, fact: l1_conta}}, {not: {knows: {who: player, fact: l1_alianca}}}]}
         goto: alianca
       - {text: "E se a coisa não for minha?", goto: sem_dono}
+      - {text: "E essa lança na parede?", when: {not: {flag: comprou_lanca_azambuja}}, goto: lanca}
       - {text: "Só entrei para sair do frio."}
   regra:
     text: "Pago pouco, guardo sete dias, devolvo por um pouco mais. Depois disso é da vitrine, e a vitrine não tem coração."
@@ -28,5 +29,15 @@ nodes:
     text: "Loja nenhuma daqui compra o que reconhece. Eu reconheço tudo. Primeiro me mostra que você é homem de voltar para buscar o que deixa. Depois a gente fala de coisa sem história."
   sem_dono_amigo:
     text: "Então não me diga de quem é. O que veio de longe eu pago inteiro. O que é de gente daqui sai pelo canal, e o canal cobra metade."
+  lanca:
+    text: "De um guarda de caravana. Deixou por uma semana, em março. Ou arrumou outra, ou não precisa mais. Dezesseis."
+    choices:
+      - text: "Dezesseis. Fico com ela."
+        when: {has: {money: 16}}
+        effects: [{take: {money: 16}}, {give: {item: lanca_curta}}, {setFlag: comprou_lanca_azambuja}]
+        goto: lanca_vendida
+      - {text: "Deixa aí. Vai que ele volta."}
+  lanca_vendida:
+    text: "Na rua, ponta para baixo. Quem anda com ela em pé está pedindo assunto."
   berco:
     text: "De um casal do cortiço. Ela vem ver toda sexta, do lado de fora. Eu já baixei o preço três vezes e ela não entrou."

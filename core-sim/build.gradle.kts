@@ -13,7 +13,7 @@ dependencies {
 
 tasks.test {
     finalizedBy(tasks.jacocoTestReport)
-    maxParallelForks = 4 // as classes de teste não dividem estado
+    maxParallelForks = 6 // as classes de teste não dividem estado
     // crônicas de referência (P1-00): mudou uma, os testes rodam de novo
     inputs.dir("src/test/resources/referencia").withPropertyName("referencia").optional()
 }

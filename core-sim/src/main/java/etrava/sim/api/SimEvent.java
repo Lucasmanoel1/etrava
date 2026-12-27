@@ -141,7 +141,8 @@ public sealed interface SimEvent {
     record EnemiesAppeared(String encounterId, int count) implements SimEvent {}
 
     /**
-     * Um inimigo mudou de situação: fugiu, rendeu, morreu, poupado, saqueado, executado, desistiu, foi_embora, caiu, levantou.
+     * Um inimigo mudou de situação: fugiu, rendeu, morreu, poupado, saqueado, executado, desistiu, foi_embora, caiu, levantou,
+     * e no golpe (D-251, antes do {@link Hit} dele): guardou, aparou, guarda_quebrada, brecha.
      *
      * @param line fala dele nesse momento, ou null
      */

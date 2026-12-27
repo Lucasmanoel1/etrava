@@ -1,0 +1,10 @@
+# D-251: armas que se jogam diferente e a guarda. gradlew :game-client:captures -Proteiro=armas -Psaida=docs/capturas/armas
+# "guarda" (console) põe os inimigos de guarda erguida.
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: guarda, area: estrada, quadros: 16, cmds: ["hora 17.5", "encontro saqueadores_estrada", "puxar 1.5", "@12 guarda", "zoom 2"]}
+  - {nome: guarda_barra_fina, area: estrada, quadros: 16, cmds: ["hora 17.5", "encontro saqueadores_estrada", "encontro saqueadores_estrada", "encontro saqueadores_estrada", "puxar 1.6", "@12 guarda", "zoom 2"]}
+  - {nome: martelo_abre, area: estrada, quadros: 22, cmds: ["hora 17.5", "encontro saqueadores_estrada", "puxar 1.4", "@12 guarda", "@14 bater", "zoom 2"], sequencia: {inicio: 12, passo: 2, quadros: 12}}
+  - {nome: faca_apara, area: estrada, quadros: 22, cmds: ["hora 17.5", "dar faca", "equipar faca", "encontro saqueadores_estrada", "puxar 1.2", "@12 guarda", "@14 bater", "zoom 2"]}
+  - {nome: lanca_longe, area: estrada, quadros: 22, cmds: ["hora 17.5", "dar lanca_curta", "equipar lanca_curta", "encontro saqueadores_estrada", "puxar 2.3", "@6 bater", "zoom 2"], sequencia: {inicio: 4, passo: 2, quadros: 12}}
+  - {nome: mochila_lanca, area: vila, quadros: 30, cmds: ["hora 12", "dar lanca_curta", "dar faca", "mochila"]}

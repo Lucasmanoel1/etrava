@@ -830,7 +830,7 @@ public final class EtravaGame extends ApplicationAdapter {
             boolean windup = EnemyState.WINDUP.equals(e.state);
             boolean meek = !e.hostile();
             String nome = def.displayName() + (EnemyState.SURRENDERED.equals(e.state) ? " " + ctx.texts.get("combate.rendido_rotulo") : "");
-            int estado = windup ? 1 : meek ? 2 : 0;
+            int estado = windup ? 1 : meek ? 2 : EnemyState.GUARD.equals(e.state) ? 3 : 0;
             if (inteira) ctx.hud.barraInimigo(px[0], px[1], nome, frac, estado); // U3: a placa já leva o nome
             else ctx.hud.barraFina(px[0], px[1], frac, estado);
         }
@@ -845,10 +845,10 @@ public final class EtravaGame extends ApplicationAdapter {
             ActorDraw d = drawOf((String) f[0]);
             if (d == null) continue;
             float rise = (1.1f - (float) f[2]) * 30;
-            // U3: o número nasce sobre a placa do inimigo (que fica a 108 px de arte do chão), um pouco à direita
+            // U3: o número nasce sobre a placa do inimigo (que fica a 108 px de arte do chão), um pouco à direita; palavra, que é larga, nasce acima do nome
             boolean inimigo = (int) f[3] != 0;
             ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + (inimigo ? 108 : 92), px);
-            ctx.hud.numero(px[0] + (inimigo ? 30 * escalaK : 0), px[1] + (inimigo ? 26 * escalaK : 0) + rise * escalaK, (String) f[1], (int) f[3] == 0, (boolean) f[4], (float) f[2]);
+            ctx.hud.numero(px[0] + (inimigo ? 30 * escalaK : 0), px[1] + (inimigo ? (((String) f[1]).length() > 3 ? 44 : 26) * escalaK : 0) + rise * escalaK, (String) f[1], (int) f[3] == 0, (boolean) f[4], (float) f[2]);
         }
     }
 

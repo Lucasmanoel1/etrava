@@ -317,6 +317,8 @@ public final class Atores {
                 d.attack = (float) Math.max(0, Math.min(0.499, 0.5 * (1 - left / total)));
                 if (ctx.scene != null) ctx.scene.particulas.ameaca(d.x, d.y, e.facing,
                         (def != null ? def.reachOr() : 1.4) * 1.3, Math.max(0, Math.min(1, 1 - left / total)));
+            } else if (EnemyState.GUARD.equals(e.state)) {
+                d.attack = 0f; // D-251: o primeiro quadro do golpe é a guarda, de braços erguidos
             } else if (strike != null) {
                 d.attack = 0.5f + 0.499f * (1f - strike / etrava.client.app.Apresentador.STRIKE_TIME);
             }

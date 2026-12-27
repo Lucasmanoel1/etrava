@@ -201,8 +201,11 @@ public final class Apresentador {
                 case SimEvent.DeedSeen d -> showNotice(ctx.texts.get("ato.visto"));
                 case SimEvent.Hit h -> {
                     String who = h.target();
+                    boolean aparou = mudou(events, who, "aparou"), abriu = mudou(events, who, "guarda_quebrada");
+                    String numero = String.valueOf(Math.max(1, Math.round(h.damage())));
                     floaters.add(new Object[] {who, h.damage() <= 0 ? ctx.texts.get("combate.errou")
-                            : String.valueOf(Math.max(1, Math.round(h.damage()))), 1.1f, Combat.PLAYER.equals(who) ? 0 : 1, h.heavy() && h.damage() > 0});
+                            : aparou ? ctx.texts.get("combate.aparou") : abriu ? numero + ", " + ctx.texts.get("combate.abriu") : numero,
+                            1.1f, Combat.PLAYER.equals(who) ? 0 : 1, h.damage() > 0 && !aparou && (h.heavy() || abriu || mudou(events, who, "brecha"))});
                     if (h.damage() > 0) {
                         flashes.put(who, 0.25f);
                         if (h.heavy() && !Combat.PLAYER.equals(who)) deslizar(who);
@@ -221,6 +224,7 @@ public final class Apresentador {
                         }
                     }
                     if (h.damage() <= 0) ctx.audio.sfx("sfx.combate.golpe");
+                    else if (aparou) ctx.audio.sfx("sfx.combate.impacto.pancada", 0.6f, 1.5f); // seco: não entrou
                     else { // D-249: o som é da arma; por cima, o corpo do vulto ou a voz do jogador
                         ctx.audio.sfx(Combat.PLAYER.equals(h.attacker())
                                 ? animacoesCfg.somDaArma(maoDoGolpe)
@@ -259,6 +263,11 @@ public final class Apresentador {
                     if ("empurrado".equals(c.what())) {
                         deslizar(c.enemyId());
                         ctx.audio.sfx("sfx.combate.impacto.punho", 1f, 0.8f);
+                    }
+                    if ("guarda_quebrada".equals(c.what())) {
+                        ctx.audio.sfx("sfx.combate.impacto.pancada", 1f, 0.7f);
+                        if (mudou(events, c.enemyId(), "empurrado")) // sem golpe, o aviso vai sozinho
+                            floaters.add(new Object[] {c.enemyId(), ctx.texts.get("combate.abriu"), 1.1f, 1, true});
                     }
                     if ("morreu".equals(c.what()) || "executado".equals(c.what())) deixarCorpo(c.enemyId());
                     if (c.line() != null) {
@@ -347,6 +356,12 @@ public final class Apresentador {
                 default -> { /* nada a fazer na apresentação */ }
             }
         }
+    }
+
+    /** D-251: neste tick, algo aconteceu com ele no golpe (aparou, guarda_quebrada, brecha, empurrado). */
+    private static boolean mudou(List<SimEvent> events, String id, String what) {
+        for (SimEvent e : events) if (e instanceof SimEvent.EnemyChanged c && c.enemyId().equals(id) && c.what().equals(what)) return true;
+        return false;
     }
 
     /** D-249: a posição já mudou na simulação; na tela, o corpo desliza de onde estava até lá. */

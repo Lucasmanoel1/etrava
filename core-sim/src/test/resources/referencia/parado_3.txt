@@ -1,5 +1,5 @@
 # ETRAVA crônica de referência — parado, semente 3, 30 dias
-hash: d4b14c134fd8be3d8148bdc0e4b4501f3fbd62fe9e39f560f523636a436b4877
+hash: 80d8f322c8a162ab829168be84205dbd4d6502dd62dcd383f9f4a67938d85d86
 arco a1_nalia: antes d1 06:00 → restauracao d2 18:00 → insonia d5 08:00 → vozes d9 07:00 → impasse d12 20:00 → pai_corta_arvore d24 00:00 → desfecho ambiguo
 arco a2_avel: antes d1 06:00 → estranho_chega d2 07:00 → comitiva d8 08:00 → carta d18 12:00 → encontrado d19 22:00 → desfecho ambiguo
 arco a3_estrutura: antes d1 06:00 → desabamento d12 03:00 → tapado d19 11:00 → desfecho ambiguo

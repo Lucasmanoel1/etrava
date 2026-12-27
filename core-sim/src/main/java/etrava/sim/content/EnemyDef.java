@@ -24,13 +24,14 @@ import java.util.Map;
  * @param robs       quando vence (ou o jogador se rende), leva o dinheiro
  * @param fearsLight hesita na luz de uma lamparina: mais lento, golpeia menos, apanha mais
  * @param recoil     quanto o corpo cede a um golpe: 1 = gente; mais = leve; menos = pesado (vazio = 1; D-249)
+ * @param guard      chance (0..1) de levantar a guarda depois de levar um golpe comum (D-251; vazio = nunca)
  * @param loot       o que leva consigo; vai para o jogador se ele o saquear ou abater
  * @param money      moedas que leva consigo
  * @param lines      falas curtas: ataque, rende, foge, vence, poupado
  */
 public record EnemyDef(String id, String name, String kind, String sprite, double health, double damage,
         double protection, double skill, double speed, double reach, double attackTime, double windup, double aggro,
-        double leash, double flee, double surrender, boolean lethal, boolean robs, boolean fearsLight, double recoil,
+        double leash, double flee, double surrender, boolean lethal, boolean robs, boolean fearsLight, double recoil, double guard,
         List<ItemDef.Stack> loot, int money, Map<String, String> lines) {
 
     public static final List<String> KINDS = List.of("animal", "humano", "estranho");

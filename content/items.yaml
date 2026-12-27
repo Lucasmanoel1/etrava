@@ -5,6 +5,9 @@
 #   food:     quanto a fome cai ao comer
 #   use:      efeitos ao usar (vocabulário de CONTENT.md)
 #   stats:    números para o combate e a escuridão (M6): dano, protecao, luz; `carga` soma à capacidade
+#             D-251, só de arma: alcance (m, padrão 1,6), ritmo (s entre golpes; sem ele, sai do peso), folego (custo,
+#             padrão 10), quebra (1 = abre guarda), brecha (× dano em quem arma um golpe ou está tonto),
+#             afasta (m que o golpe segura quem avança; em troca, dói a metade com ele colado)
 #   durability / repairWith / repairSkill: usos até 100 % de desgaste (ausente = não gasta); materiais do conserto (padrão sucata); Ofício mínimo (padrão 10)
 # O ícone é o asset icone.<id> (placeholder até a arte existir).
 # Documentos e itens especiais entram no M7, com A2 e A3.
@@ -184,22 +187,22 @@
 # ---------- ferramentas, armas e roupa
 - id: martelo
   name: Martelo de oficina
-  description: "O cabo tem a forma da sua mão. Ou o contrário."
+  description: "O cabo tem a forma da sua mão. Ou o contrário. Lento, e braço erguido não segura."
   category: ferramenta
   slot: mainHand
   weight: 1.2
   value: 9
-  stats: {dano: 5}
+  stats: {dano: 6, ritmo: 0.9, folego: 13, quebra: 1}
 
 - id: faca
   name: Faca de ofício
-  description: "Corta corda, couro e pão, nessa ordem de frequência."
+  description: "Corta corda, couro e pão, nessa ordem de frequência. Curta e rápida: o melhor lugar dela é embaixo de um braço que subiu."
   category: arma
   slot: mainHand
   weight: 0.3
   value: 6
-  stats: {dano: 3}
-  durability: 40            # F4-04: 40 golpes até perder o corte
+  stats: {dano: 3.5, alcance: 1.4, ritmo: 0.4, folego: 6, brecha: 1.8}
+  durability: 80            # F4-04, D-251: 80 golpes (bate o dobro das outras) até perder o corte
   repairWith: [ferro, sucata]
 
 - id: machadinha
@@ -220,7 +223,7 @@
   slot: mainHand
   weight: 1.8
   value: 4
-  stats: {dano: 4}
+  stats: {dano: 5, alcance: 2}
   durability: 50
 
 - id: lamparina
@@ -310,12 +313,12 @@
 # ---------- M7: equipamento
 - id: lanca_curta
   name: Lança curta
-  description: "Ponta de ferro num cabo de freixo. Mantém a briga a um braço e meio de distância."
+  description: "Ponta de ferro num cabo de freixo. Mantém a briga a um braço e meio de distância. Se chegarem mais perto que isso, é só um pau."
   category: arma
   slot: mainHand
   weight: 2.2
   value: 18
-  stats: {dano: 6}
+  stats: {dano: 7, alcance: 2.4, ritmo: 0.9, folego: 11, afasta: 0.6}
 
 - id: avental_couro
   name: Avental de couro

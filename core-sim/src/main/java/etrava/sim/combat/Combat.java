@@ -65,6 +65,13 @@ public final class Combat {
      * O golpe comum só sacode o corpo na tela: empurrar a cada golpe tirava o alvo do alcance e punia quem ataca.
      */
     public static final double HEAVY_RECOIL = 0.9, HEAVY_STAGGER = 0.6;
+    /**
+     * D-251: a guarda do inimigo: quanto dura (s), a fração do golpe comum que passa por ela, e quanto fica aberto (s)
+     * quem a perde para um golpe pesado, um empurrão, um improviso ou uma arma com {@code quebra}.
+     */
+    public static final double GUARD_TIME = 1.5, GUARD_LEAK = 0.25, GUARD_BROKEN = 1.2;
+    /** D-251: arma com {@code afasta} não tem ponta a menos desta distância (m), e o golpe perde esta fração. */
+    public static final double TOO_CLOSE = 1.15, TOO_CLOSE_MULT = 0.5, HOLD_STAGGER = 0.3;
     public static final double DODGE_DISTANCE = 2.6, DODGE_TIME = 0.3;
     /** Distância para resolver o destino de um rendido, render-se, ou empurrar um NPC. */
     public static final double RESOLVE_RANGE = 4, SURRENDER_RANGE = 9, STRIKE_RANGE = 2.2;
@@ -132,10 +139,24 @@ public final class Combat {
         return def != null && def.stat("dano") > 0 ? def.stat("dano") * desgaste.fator(item) : FIST_DAMAGE;
     }
 
-    /** Segundos entre golpes: armas mais pesadas são mais lentas. */
+    /** Um número (stats) do que está na mão agora, ou {@code padrao} se ele não o tem (D-251). */
+    private double daArma(String stat, double padrao) {
+        String item = naMao();
+        ItemDef def = item == null ? null : content.items().get(item);
+        return def != null && def.stat(stat) > 0 ? def.stat(stat) : padrao;
+    }
+
+    /** Até onde chega o golpe do jogador, com o que ele tem na mão. */
+    public double playerReach() { return daArma("alcance", PLAYER_REACH); }
+
+    /** Fôlego de um golpe comum, com o que ele tem na mão. */
+    public double attackCost() { return daArma("folego", ATTACK_COST); }
+
+    /** Segundos entre golpes: o {@code ritmo} da arma; sem ele, armas mais pesadas são mais lentas. */
     public double attackInterval() {
         String item = naMao();
         ItemDef def = item == null ? null : content.items().get(item);
+        if (def != null && def.stat("ritmo") > 0) return def.stat("ritmo");
         return 0.5 + (def != null ? def.weight() * 0.12 : 0);
     }
 
@@ -190,7 +211,8 @@ public final class Combat {
         for (EnemyState e : world.enemies) {
             EnemyDef d = def(e);
             if (d == null || !e.hostile()) continue;
-            if (EnemyState.CHASE.equals(e.state) || EnemyState.WINDUP.equals(e.state) || distJogador(e) <= d.aggroOr())
+            if (EnemyState.CHASE.equals(e.state) || EnemyState.WINDUP.equals(e.state)
+                    || EnemyState.GUARD.equals(e.state) || distJogador(e) <= d.aggroOr())
                 return true;
         }
         return false;
@@ -435,14 +457,16 @@ public final class Combat {
         if (HEAVY.equals(ability)) {
             strikeEnemy(target, HEAVY_MULT, true, events);
         } else {
+            boolean guardava = EnemyState.GUARD.equals(target.state);
             Point p = afastado(target.x, target.y, world.player.x, world.player.y, PUSH_DISTANCE);
             target.x = p.x();
             target.y = p.y();
             target.staggerUntil = world.clock.tick() + ticks(PUSH_STAGGER);
-            if (EnemyState.WINDUP.equals(target.state)) target.state = EnemyState.CHASE; // o golpe dele se perde
+            interromper(target); // o golpe dele se perde
             target.path.clear();
             economy.train(FIGHTING, 0.3);
             events.add(new SimEvent.EnemyChanged(target.id, "empurrado", null));
+            if (guardava) events.add(new SimEvent.EnemyChanged(target.id, "guarda_quebrada", null));
         }
         world.attackReadyTick = Math.max(world.attackReadyTick, world.clock.tick() + ticks(intervalo));
     }
@@ -465,7 +489,12 @@ public final class Combat {
         e.y = p.y();
         e.path.clear();
         e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(HEAVY_STAGGER));
-        if (EnemyState.WINDUP.equals(e.state)) e.state = EnemyState.CHASE;
+        interromper(e);
+    }
+
+    /** O que ele armava, golpe ou guarda, se perde. */
+    private static void interromper(EnemyState e) {
+        if (EnemyState.WINDUP.equals(e.state) || EnemyState.GUARD.equals(e.state)) e.state = EnemyState.CHASE;
     }
 
     public void dodge(double dx, double dy, List<SimEvent> events) {
@@ -691,8 +720,9 @@ public final class Combat {
         world.player.moving = false;
         face(target);
         if (world.clock.tick() < world.attackReadyTick) return false;
-        if (world.stamina < ATTACK_COST) return false; // sem fôlego: espera recuperar
-        spend(ATTACK_COST);
+        double custo = attackCost();
+        if (world.stamina < custo) return false; // sem fôlego: espera recuperar
+        spend(custo);
         world.attackReadyTick = world.clock.tick() + ticks(attackInterval());
         strikeEnemy(target, 1, false, events);
         if (!world.attackRepeat) world.attackTarget = null;
@@ -700,7 +730,10 @@ public final class Combat {
     }
 
     private boolean inReach(EnemyState e) {
-        return distJogador(e) <= PLAYER_REACH;
+        double d = distJogador(e);
+        if (d > playerReach()) return false;
+        // D-251: arma comprida não espeta através de parede nem de mesa
+        return d <= PLAYER_REACH || nav.get().lineClear(world.player.x, world.player.y, e.x, e.y);
     }
 
     private EnemyState nearestInReach() {
@@ -736,14 +769,53 @@ public final class Combat {
         }
         double dmg = weaponDamage() * (0.85 + world.fluxos.de("combate").nextDouble() * 0.3) * (1 + luta() / 100) * mult;
         if (d.fearsLight() && carriesLight() && distJogador(e) <= lightRadius()) dmg *= 1.5;
+        boolean guardava = EnemyState.GUARD.equals(e.state);
+        boolean quebra = guardava && (heavy || daArma("quebra", 0) > 0 || briga && world.improvisoNaMao != null);
+        boolean brecha = daArma("brecha", 0) > 0
+                && (EnemyState.WINDUP.equals(e.state) || world.clock.tick() < e.staggerUntil);
+        if (brecha) dmg *= daArma("brecha", 1);
+        double afasta = daArma("afasta", 0);
+        boolean colado = afasta > 0 && !heavy && distJogador(e) < TOO_CLOSE;
+        if (colado) dmg *= TOO_CLOSE_MULT;
+        if (guardava && !quebra) dmg *= GUARD_LEAK;
         dmg = Math.max(1, dmg - d.protection());
         e.health -= dmg;
         economy.train(FIGHTING, 0.5);
         if (heavy) recuar(e, d);
+        if (quebra) {
+            interromper(e);
+            e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(GUARD_BROKEN));
+            events.add(new SimEvent.EnemyChanged(e.id, "guarda_quebrada", null));
+        } else if (guardava) events.add(new SimEvent.EnemyChanged(e.id, "aparou", null));
+        else if (brecha) events.add(new SimEvent.EnemyChanged(e.id, "brecha", null));
+        if (afasta > 0 && !heavy && !colado && !guardava) segurarLonge(e, d, afasta);
         events.add(new SimEvent.Hit(PLAYER, e.id, dmg, heavy));
         if (briga && world.improvisoNaMao != null) acertarComImproviso(e, events);
         else if (briga && deArmaNaBriga() && !world.puxouArma) puxarArma(e, events);
         reagirAoDano(e, d, events);
+        if (!heavy && !guardava) levantarGuarda(e, d, events);
+    }
+
+    /** D-251: a ponta da lança segura quem avança: ele cede {@code dist} metros (conforme o corpo) e para um instante. */
+    private void segurarLonge(EnemyState e, EnemyDef d, double dist) {
+        if (e.health <= 0 || !EnemyState.CHASE.equals(e.state)) return; // quem já desce o braço não para na ponta
+        Point p = afastado(e.x, e.y, world.player.x, world.player.y, dist * d.recoilOr());
+        e.x = p.x();
+        e.y = p.y();
+        e.path.clear();
+        e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(HOLD_STAGGER * d.recoilOr()));
+    }
+
+    /** D-251: quem sabe se defender ergue os braços depois de um golpe comum, se não estava golpeando nem tonto. */
+    private void levantarGuarda(EnemyState e, EnemyDef d, List<SimEvent> events) {
+        long now = world.clock.tick();
+        if (d.guard() <= 0 || !EnemyState.CHASE.equals(e.state) || now < e.staggerUntil) return;
+        if (!world.fluxos.de("combate").chance(d.guard())) return;
+        e.state = EnemyState.GUARD;
+        e.hitTick = now + ticks(GUARD_TIME);
+        e.path.clear();
+        e.moving = false;
+        events.add(new SimEvent.EnemyChanged(e.id, "guardou", null));
     }
 
     /** D-250: o objeto de briga atordoa, corta o golpe anunciado e, no último acerto que aguenta, quebra. */
@@ -752,7 +824,7 @@ public final class Combat {
         ItemDef def = content.items().get(item);
         double atordoa = def == null ? 0 : def.stat("atordoa");
         if (atordoa > 0) e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(atordoa));
-        if (EnemyState.WINDUP.equals(e.state)) e.state = EnemyState.CHASE;
+        interromper(e);
         e.path.clear();
         if (--world.improvisoGolpes > 0) return;
         world.improvisoGolpes = 0;
@@ -923,6 +995,11 @@ public final class Combat {
                         e.state = EnemyState.CHASE;
                         if (strike(e, wa, d, lit, events)) winner = e;
                     }
+                }
+                case EnemyState.GUARD -> {
+                    Alvo ga = alvo(e);
+                    e.facing = Math.atan2(ga.y() - e.y, ga.x() - e.x);
+                    if (now >= e.hitTick) e.state = EnemyState.CHASE;
                 }
                 default -> { // perseguindo
                     if (now < e.staggerUntil) break;

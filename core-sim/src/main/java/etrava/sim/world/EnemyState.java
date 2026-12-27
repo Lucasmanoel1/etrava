@@ -15,7 +15,9 @@ public final class EnemyState implements ActorView {
     public static final String IDLE = "parado", CHASE = "perseguindo", WINDUP = "golpeando", FLEE = "fugindo",
             SURRENDERED = "rendido", RETURN = "voltando", LEAVING = "indo_embora",
             /** D-250: gente sem vida cai desacordada; não luta, não anda, e levanta depois ({@code fleeSince} = quando caiu). */
-            DOWN = "caido";
+            DOWN = "caido",
+            /** D-251: braços erguidos até {@link #hitTick}: não golpeia, e o golpe comum quase não entra. */
+            GUARD = "guardando";
 
     public final String id;
     /** Tipo, em content/enemies.yaml. */
@@ -31,7 +33,7 @@ public final class EnemyState implements ActorView {
     public double homeX, homeY;
     /** Tick a partir do qual pode começar outro golpe. */
     public long nextAttackTick;
-    /** Tick em que o golpe anunciado acerta (estado {@link #WINDUP}). */
+    /** Tick em que o golpe anunciado acerta (estado {@link #WINDUP}) ou em que a guarda baixa ({@link #GUARD}). */
     public long hitTick;
     /** Atordoado (empurrão) até este tick: não anda nem golpeia. */
     public long staggerUntil;

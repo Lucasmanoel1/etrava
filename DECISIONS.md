@@ -1884,3 +1884,16 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Placas:** com quatro ou mais inimigos à vista, só o alvo, o apontado e quem apanhou há pouco mostram o nome; os outros, uma barra fina.
 - **Descartado:** subir o dano do punho (ficaria melhor que a faca) e trocar o ringue de Davi por luta em tempo real (D-242 continua).
 - **Arte:** `golpe_soco` foi acrescentado às 12 folhas do jogador sem refazer os quadros antigos. Um `renderArt -Pforce` mudaria a queda do aprendiz, porque o kit mudou depois daquelas folhas.
+
+## D-251 — Armas que se jogam diferente, e a guarda (combate, etapa 3)
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim.
+- **Faca:** alcance 1,4 m, um golpe a cada 0,4 s, pouco fôlego; dói 1,8 vez mais em quem arma um golpe ou está tonto. Dura 80 golpes em vez de 40, porque bate o dobro.
+- **Martelo:** um golpe a cada 0,9 s, mais fôlego, e abre a guarda. Dano de 5 para 6.
+- **Lança curta:** alcance 2,4 m; o golpe segura quem avança. A menos de 1,15 m, dói a metade. Não atravessa parede nem mesa. Dano de 6 para 7.
+- **Cajado:** alcance 2 m, dano de 4 para 5. **Machadinha:** igual; é a arma sem truque.
+- **Guarda, nova:** saqueador (25 %) e desertor (50 %) erguem os braços por 1,5 s depois de um golpe comum. Só passa um quarto do dano. Martelo, golpe pesado, empurrão e objeto de briga abrem a guarda, e o inimigo fica 1,2 s exposto. Sem guarda, quebrar guarda não significaria nada.
+- **Quem não se guarda:** bicho, vulto e quem briga de soco, para não mexer na dificuldade da D-250.
+- **A lança não se conseguia em lugar nenhum.** Agora está na banca do Posto e na parede de Azambuja (16 fichas, uma só).
+- **Medido** (200 lutas por linha, robô): com o martelo inicial, tudo parecido com antes, menos três saqueadores com Luta 30, de 15,5 para 35 % de vitória. Com dano 7 ia a 46,5 %, e por isso ficou em 6.
+- **Referência regravada:** nas dez crônicas só mudou o hash, por causa do estoque do Posto.
+- **Descartado:** folha nova de guarda no Blender; o primeiro quadro do golpe já é a pose de braços erguidos.
