@@ -19,7 +19,7 @@ nodes:
         alts: ["Viu a Mina?", "Como vai a Mina?"]
         when: {arc: {id: b2_carroca, stage: [pressao, averiguada]}}
         goto: mina
-      - {text: "Até mais."}
+      - {text: "Vai dormir, Dalva."}
   fole:
     text: "Então puxa. Não olha a brasa, olha o ritmo."
   carvao:

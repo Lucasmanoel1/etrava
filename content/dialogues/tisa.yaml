@@ -12,7 +12,7 @@ nodes:
     choices:
       - {text: "E o seu nome?", alts: ["Como te chamam?", "Você tem nome?"], goto: nome}
       - {text: "Pesa muito, o que você carrega?", alts: ["O que vai no saco?", "Muito peso hoje?"], goto: peso}
-      - {text: "Até mais."}
+      - {text: "Não atrapalho o peso."}
   nome:
     text: "Nome é coisa que se empresta. Sal, não."
   peso:

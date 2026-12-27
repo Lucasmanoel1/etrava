@@ -31,10 +31,10 @@
 
 **Para o diretor decidir:**
 - ~~Sair andando no meio de uma briga de bar não tem consequência.~~ Resolvido na D-259.
-- A mão machucada conta por virada de dia: apanhar tarde da noite dura pouco mais de 2 dias.
-- O texto fundo do feno (Posto) entrega nome e segredo, não só a pista. Manter?
-- "Alguém..." e "Ninguém..." abrem muitos exames; em sequência viram fórmula.
-- "Até mais." aparece 19 vezes nas escolhas do jogador.
+- ~~Mão machucada por virada de dia.~~ Decidido: fica (2 a 3 dias bastam).
+- ~~Feno do Posto entregava nome e segredo.~~ Decidido: só as pistas.
+- ~~"Alguém..." abrindo exames.~~ São 6 em 190, espalhados: ficam.
+- ~~"Até mais." 19 vezes.~~ Trocadas por despedidas de cada conversa.
 
 ## Fornal cheio (D-257) — aprovado por "continua"
 **Feito (2026-12-27):** soleiras com vasos, baldes e lenha; quintais com varais, carvão, sacaria e tanques; montes de carga nas ruas largas; vizinhas paradas à porta (figurantes, de dia e no fim de turno); canto preto do canal fechado.

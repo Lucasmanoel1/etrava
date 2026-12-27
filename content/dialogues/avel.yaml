@@ -35,7 +35,7 @@ nodes:
         channels: [dialogue, npc, caderno]
         goto: papeis
       - {text: "De onde a gente veio, tio?", goto: origem}
-      - {text: "Até mais."}
+      - {text: "Vou indo, tio."}
 
   noite:
     text: "Apaga a vela quando deitar. Vela não cresce em árvore."
@@ -132,7 +132,7 @@ nodes:
         alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
-      - {text: "Até mais."}
+      - {text: "Depois a gente fala."}
   depois_encontro:
     keep: true   # "O que ele queria?" depende desta fala
     text: "Ele foi embora. Era o que tinha de ser."
@@ -142,7 +142,7 @@ nodes:
         alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
-      - {text: "Até mais."}
+      - {text: "Fica bem, tio."}
   queria:
     text: "Saber se uma pessoa estava viva. Eu disse o que sabia, que é pouco."
 
@@ -157,7 +157,7 @@ nodes:
         alts: ["Vou para o eixo.", "Deixa o eixo comigo."]
         when: {job: oficina}
         effects: [{startJob: oficina}]
-      - {text: "Até mais."}
+      - {text: "Volto mais tarde."}
 
   # ---- Capítulo II (R7-04): o acampamento do vau, A2 = averiguacao. Frases curtas; Aurel por perto.
   guardado:
@@ -170,7 +170,7 @@ nodes:
         when: {knows: {who: player, fact: eram_quatro}}
         goto: guardado_criancas
       - {text: "Posso trazer alguma coisa?", alts: ["Precisa de alguma coisa?", "O que eu trago para você?"], goto: guardado_lima}
-      - {text: "Até mais."}
+      - {text: "Descansa, tio."}
   guardado_bem:
     text: "Come e dorme. O homem ali anota tudo, até isso."
   guardado_mir:

@@ -14,7 +14,7 @@ nodes:
       - text: "Passou uma carroça e você não contou."
         when: {arc: {id: m29_cochilo, stage: cochila}}
         goto: cochilo
-      - {text: "Até mais."}
+      - {text: "Boa contagem."}
   conta:
     text: "O que passa. É só isso. Eu não cobro. Eu conto. Ele que cobra."
   vau:
@@ -29,7 +29,7 @@ nodes:
       - text: "E a ponte do vau?"
         when: {flag: j3_obra_no_vau}
         goto: ponte
-      - {text: "Até mais."}
+      - {text: "Vou passando."}
   ele:
     text: "O papel. O nome no alto do papel. Eu só tenho o dedo na linha."
     effects: [{learn: {who: player, fact: recibo_da_rota, certainty: claim}}]

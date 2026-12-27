@@ -11,7 +11,7 @@ nodes:
     choices:
       - {text: "Quanto custa a Rota?", alts: ["A Rota inteira, sai por quanto?", "Em cobre: quanto vale a Rota?"], goto: custo}
       - {text: "E o sal?", alts: ["E o sal, como vai na conta?", "Me diz a linha do sal."], goto: sal}
-      - {text: "Até mais."}
+      - {text: "Fico devendo a conversa."}
   custo:
     text: "Pouco, se a caravana chega inteira. Caro, se não chega. Eu só quero que seja pouco."
   sal:
@@ -24,7 +24,7 @@ nodes:
       - text: "Quem anota?"
         effects: [{learn: {who: player, fact: garran_tira_da_conta, version: abdon, certainty: claim}}]
         goto: anota
-      - {text: "Até mais."}
+      - {text: "Vou deixar o senhor contar."}
   anota:
     text: "Garran. E o que sobra entre um número e outro, ele sabe para onde vai."
   assembleia:

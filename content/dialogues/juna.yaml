@@ -19,7 +19,7 @@ nodes:
         when: {flag: caolho_festa}
         goto: cao
       - {text: "Garran?", goto: garran}
-      - {text: "Até mais."}
+      - {text: "Deixo os fornos com você."}
   mesa:
     text: "Três mestres numa mesa. Dois discordam e eu desempato, ou o contrário, depende do dia."
     effects: [{learn: {who: player, fact: tres_mestres_decidem, certainty: claim}}]
@@ -44,7 +44,7 @@ nodes:
       - {learn: {who: juna, fact: recado_de_avel, certainty: witnessed}}
     choices:
       - {text: "Quando eu o vir, eu digo.", goto: forno}
-      - {text: "Até mais."}
+      - {text: "Até o próximo fogo."}
   sem_mesa:
     text: "A mesa agora é de outro. Eu fico com o forno, que é o que sempre foi meu."
   assembleia:

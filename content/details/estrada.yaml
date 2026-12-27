@@ -88,7 +88,7 @@
   name: O feno do Posto
   see:
     - {text: "Alguém dorme aqui algumas noites por semana. Tem cobertor dobrado, vela e um livro sem capa, aberto na mesma página há dias."}
-  deep: {min: 22, text: "O livro é de contas dos Cantões, para quem está aprendendo. Tobias levanta dois fardos de uma vez e lê com o dedo."}
+  deep: {min: 22, text: "O livro é de contas dos Cantões, para quem está aprendendo, e a margem tem marca de dedo sujo até a metade. Os fardos em volta foram arrumados de dois em dois."}
 - id: marco_cobre_a
   area: cobre_trecho_a
   at: [24.6, 18.4]

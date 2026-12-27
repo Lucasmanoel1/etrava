@@ -17,7 +17,7 @@ nodes:
         alts: ["Precisa de alguém para um serviço?", "Tem roupa para levar à lavanderia?"]
         when: {job: roupa_cortico}
         effects: [{startJob: roupa_cortico}]
-      - {text: "Até mais."}
+      - {text: "Vou antes que vire aluguel."}
   atraso:
     text: "Três dias de graça, depois eu troco a fechadura. Não é maldade, é a conta que tenho com o telhado."
   rua:

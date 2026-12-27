@@ -1965,3 +1965,10 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 
 ## D-260 — GitHub sempre em dia
 - **Data:** 2026-12-27. Pedido do diretor: todo commit sobe para `origin/main`, com as etiquetas.
+
+## D-261 — As quatro pendências da revisão (delegadas)
+- **Data:** 2026-12-27. "De resto você decide."
+- **Mão machucada:** continua contando por virada de dia.
+- **Feno do Posto:** o texto fundo dá pistas (marca de dedo, fardos aos pares), sem nome.
+- **"Até mais.":** 19 escolhas viraram despedidas próprias de cada conversa.
+- **Exames começando em "Alguém":** ficam; são poucos e distantes.
