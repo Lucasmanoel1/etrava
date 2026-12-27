@@ -1906,3 +1906,11 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Chefe não é mais forte.** Com vida 48 e dano 9, saqueador e cabeça davam 25,5 % de vitória com Luta 5, contra 62 % do bando antigo. Com vida 38 e dano 8 dão 51,5 %.
 - **Medido** (200 lutas por linha): com Luta 60, mirar o cabo vence 73,5 % (três desertores comuns, 51 %). Com Luta 5 e 30, mirar o chefe não rende mais que bater no mais perto. Brigas de punho com Luta 5: bar 52 %, coreto 47 %.
 - **Descartado:** coragem sorteada por pessoa (o jogador não teria como aprender a regra); barra de moral na tela (a palavra "vacilou" e a fala bastam).
+
+## D-253 — A ferida que fica (combate, etapa 5)
+- **Data:** 2026-12-27. O "continua" do diretor valeu como sim.
+- **Quando:** quem apanha até ficar com menos de um terço da vida (luta ou briga) sai com a mão machucada. Vencendo ou perdendo. Pedir para parar antes disso evita.
+- **O que custa:** a paga do trabalho cai para 60 % por três dias. Apanhar de novo renova, não soma. A cota do turno não muda: paga menor e multa pela mesma mão seria punir duas vezes.
+- **Quem repara:** os 13 que dão serviço e o Belmiro, uma fala cada, na primeira conversa comum depois da surra (fala de história passa na frente). O aviso de fim de serviço diz por que veio menos.
+- **Como:** uma aflição a mais (`mao_machucada`, origem `vigor`, que nenhuma prática usa hoje). Se um dia houver prática com custo de vigor, separar.
+- **Descartado:** perda de dano na luta (castiga quem já está perdendo) e cura por item (o tempo basta na demo).

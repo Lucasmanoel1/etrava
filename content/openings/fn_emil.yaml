@@ -67,3 +67,4 @@ any:
   - {when: {opinion: {npc: npc, min: 25}}, text: "Você é gente boa. Eu digo alto, para o mercado ouvir.", reply: "O mercado inteiro ouviu. O canal também."}
   - {when: {opinion: {npc: npc, max: -15}}, text: "Estou carregando. Se for coisa sua, fala de longe.", reply: "Falo de longe: bom serviço!"}
   - {when: {flag: operario_de_fornal}, text: "Você é do cortiço, já te vi no corredor. Eu sou o que bate a cabeça na viga.", reply: "Eu sou o que ouve a viga."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "A MÃO! Olha essa mão! Em quem você bateu, numa parede?", reply: "Na parede eu ganhava.", back: "Caixa de baixo é minha hoje. Só hoje!"}

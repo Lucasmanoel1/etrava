@@ -57,3 +57,4 @@ any:
   - {when: {afflicted: {who: player, id: esquecimento}}, text: "Quer que eu escreva alguma coisa no seu braço? Eu escrevo no meu tudo o que esqueço.", reply: "Escreve que eu volto.", back: "Vai ficar torto. Pronto."}
   - {when: {flag: esteve_fora}, text: "Veio da estrada? Quantos passos, mais ou menos? Desculpa, é vício.", reply: "Uns muitos.", back: "Muitos mil. Vou aceitar. Vou dormir mal."}
   - {when: {flag: operario_de_fornal}, text: "Você também passou por Fornal. A fuligem demora a sair do cabelo, eu sei.", reply: "O seu ainda tem?", back: "Atrás da orelha. Nunca sai tudo."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Essa mão não segura estaca. Segura pergunta, no máximo.", reply: "Segura a corda, pelo menos.", back: "A corda reclama, mas aceita."}

@@ -67,3 +67,4 @@ any:
   - {when: {here: vila_casa_bento}, only: true, text: "Fiz o almoço. Não pergunta o que era, que até eu larguei de perguntar.", reply: "O cheiro é de quê?", back: "De pressa."}
   - {when: {here: vila_casa_bento}, only: true, text: "Remendei a camisa do menino. Uma manga ficou mais curta, ele que dobre o outro braço.", reply: "E ele aceitou?", back: "Aceitou, que é a única limpa."}
   - {when: {here: vila_casa_bento}, only: true, text: "Panela grande demais, caneca pequena demais. Nunca acerto o tamanho das coisas desta casa.", reply: "E o sal da comida?", back: "Menos ainda."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Briga se paga duas vezes: na hora e na enxada.", reply: "Ainda dou conta.", back: "Da metade do canteiro. A outra metade espera você sarar."}

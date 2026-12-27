@@ -1,0 +1,6 @@
+# D-253: a ferida que fica. gradlew :game-client:captures -Proteiro=mao -Psaida=docs/capturas/mao
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: surra, area: estrada, quadros: 140, cmds: ["hora 17.5", "saude 36", "encontro saqueadores_estrada", "puxar 1.2", "zoom 2"]}
+  - {nome: avel_repara, area: oficina, quadros: 260, cmds: ["hora 10", "falar avel", "@90 escolher 3", "@100 aflicao player mao_machucada 3", "@110 falar avel"]}
+  - {nome: rendeu_menos, area: oficina, quadros: 200, cmds: ["hora 7", "aflicao player mao_machucada 3", "trabalhar oficina", "@60 escolher 1", "@90 escolher 1", "@120 escolher 1"]}

@@ -59,3 +59,4 @@ any:
   - {when: {flag: esteve_fora}, text: "Andou longe. Trouxe alguma coisa para vender, ou só o cansaço?", reply: "Só o cansaço. Quanto você dá?", back: "Nada. Já tenho estoque."}
   - {when: {flag: sal_subiu}, text: "Agora me cumprimentam perguntando o preço do sal. Antes era bom dia.", reply: "Bom dia.", back: "...Bom dia. Olha só. Doeu nada."}
   - {when: {arc: {id: p1_taxa, stage: [paga_grao, paga_resmungando, manda_embora]}}, text: "Carroceiro agora chega reclamando de taxa antes do bom dia. Eu reclamo do preço, e empatamos.", reply: "E quem ganhou a reclamação?", back: "A taxa."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Essa mão vale menos hoje. Não me olha assim, eu só avalio.", reply: "E amanhã?", back: "Amanhã sobe um pouco. Depois de amanhã a gente conversa."}

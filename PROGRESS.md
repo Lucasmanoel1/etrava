@@ -8,7 +8,23 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Gente com medo (D-252) — PARADA
+## A ferida que fica (D-253) — PARADA
+**Feito (2026-12-27):** etapa 5, a última do combate de `demo/FECHAMENTO.md`.
+- Quem fica com menos de um terço da vida sai com a mão machucada: o trabalho paga 60 % por três dias.
+- Os 13 que dão serviço e o Belmiro reparam, e o aviso da paga diz o motivo.
+
+**Como ver:** console (F1): `aflicao player mao_machucada 3`, depois converse duas vezes com quem dá serviço. Capturas: `docs/capturas/mao/` (`-Proteiro=mao`).
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. VT-01, VT-03, AT-16 e as sementes 2 e 3 não foram repetidos desde a D-251.
+
+**Não resolvido:**
+- As 14 falas novas pedem leitura do diretor.
+- Se três dias e 60 % pesam na medida certa só se sabe jogando.
+- O pacote 0.4.0 é anterior às cinco etapas do combate.
+
+**Próximo passo:** com o sim, item 3 de `demo/FECHAMENTO.md`: Fornal grande, ondas 2 a 4 (antes, refazer o pacote se alguém for testar).
+
+## Gente com medo (D-252)
 **Feito (2026-12-27):** etapa 4 do combate de `demo/FECHAMENTO.md`.
 - **Coragem:** ver um companheiro cair assusta. Quem aguenta, vacila; quem não aguenta, rende-se ou foge. Só gente.
 - **Quem puxa o bando:** Cabeça do bando (estrada, Posto), Cabo sem baixa (portão de Brasa-Velha) e o brigão nas brigas. Derrubá-lo espanta os outros.

@@ -68,3 +68,4 @@ any:
   - {when: {flag: braco_perdido}, only: true, text: "Senta, se for ficar. Eu não estou para conversa.", reply: "Fico calado.", back: "...Está bem. Fica."}
   - {when: {flag: braco_perdido}, only: true, text: "Hoje eu só atendo. Não me pergunta como estou.", reply: "Eu espero lá fora, então."}
   - {when: {flag: braco_perdido}, only: true, text: "Tem dia em que o ofício pesa mais que a mão. Hoje é um.", reply: "Eu levo os baldes hoje.", back: "Leva. E não derrama. ...Obrigado."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Que beleza de mão. Bateu em quem, num santo de pedra?", reply: "Ele começou.", back: "Três dias sem fazer força. Você vai fazer, eu sei, e depois vem chorar."}

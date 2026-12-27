@@ -57,3 +57,4 @@ any:
   - {when: {flag: sal_de_fora}, text: "Hoje eu não barganho. Nem com parente.", reply: "Então fico do lado, sem preço.", back: "...Obrigada. Isso não tem na tabela."}
   - {when: {flag: aprendiz_de_avel}, text: "Covelas compra pouco sal e paga direito. Minha mãe gostava de gente de lá.", reply: "A gente salga pouco e conversa muito.", back: "Ela dizia o contrário. Que vocês calavam bem."}
   - {when: {flag: operario_de_fornal}, text: "Fornal paga com moeda dura e reclama em voz alta. Já negociei com gente pior.", reply: "Com quem foi pior?", back: "Com um primo. Levei o sal e ele, a cadeira."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Meu pai dizia: quem chega de mão inchada pede desconto ou pede serviço.", reply: "Vim pelo serviço.", back: "Que bom, porque desconto eu não dava."}

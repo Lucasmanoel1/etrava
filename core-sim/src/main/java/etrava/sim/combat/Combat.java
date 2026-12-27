@@ -43,6 +43,9 @@ public final class Combat {
     public static final String EXECUTION_DEED = "execucao", AGGRESSION_DEED = "agressao";
     /** D-250: puxar arma numa briga de mão; e a categoria dos itens que se agarram no chão dela. */
     public static final String BLADE_DEED = "puxou_arma", IMPROVISED = "improviso";
+    /** D-253: a ferida que fica (afflictions.yaml); quem apanha até menos desta fração da vida sai com ela. */
+    public static final String WOUND = "mao_machucada";
+    public static final double WOUND_AT = 1.0 / 3, WOUND_DAYS = 3;
     /** Variável com quantos de cada inimigo o jogador abateu: {@code abatidos.<tipo>}. */
     public static final String KILLS_VAR = "abatidos.";
     public static final String FIGHTING = "luta";
@@ -1104,7 +1107,15 @@ public final class Combat {
         world.health = Math.max(0, world.health - dmg);
         economy.train(Economy.VIGOR, 0.1);
         events.add(new SimEvent.Hit(e.id, PLAYER, dmg, false));
+        if (world.health < maxHealth() * WOUND_AT) machucar(events);
         return world.health <= 0;
+    }
+
+    /** D-253: a surra deixa a mão machucada por {@link #WOUND_DAYS} dias; apanhar de novo renova, não soma. */
+    private void machucar(List<SimEvent> events) {
+        if (!content.afflictions().containsKey(WOUND)) return;
+        double falta = WOUND_DAYS - story.afflictions().qty(etrava.sim.story.Afflictions.PLAYER, WOUND);
+        if (falta > 0) story.afflictions().add(etrava.sim.story.Afflictions.PLAYER, WOUND, falta, events);
     }
 
     /** Dois inimigos não ocupam o mesmo lugar: quem encosta é afastado, sem entrar em parede. */

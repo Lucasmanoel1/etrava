@@ -181,6 +181,8 @@ public final class Apresentador {
                     showNotice(ctx.texts.get(j.interrupted() ? "trabalho.interrompido" : "trabalho.feito",
                             job != null ? job.displayName() : j.jobId(), hours, ctx.ui.coins(j.pay())));
                     if (j.pay() > 0) ctx.audio.sfx("sfx.moedas");
+                    if (ctx.sim.view().afflictions("player").containsKey(etrava.sim.combat.Combat.WOUND))
+                        showNotice(ctx.texts.get("trabalho.mao")); // D-253: diz por que veio menos
                     if (j.heard() != null) {
                         var giver = ctx.content.npcs().get(j.giver());
                         ctx.balloons.add(new Object[] {"jogador", ctx.texts.get("trabalho.ouviu",

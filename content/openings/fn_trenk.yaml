@@ -70,3 +70,4 @@ any:
   - {when: {arc: {id: c3_tracado, stage: greve_acordo}}, text: "Estou cansada de outro jeito. Do jeito que dá para dormir.", reply: "Dorme. A gente guarda o salão."}
   - {when: {arc: {id: c3_tracado, stage: greve_rachou}}, text: "Cumprimento todo mundo do mesmo jeito, os que voltaram e os que não. Deu trabalho aprender.", reply: "Vi. E aprendi também."}
   - {when: {arc: {id: c3_tracado, stage: sem_greve}}, text: "A assembleia de quarta foi curta. Tem quarta que é melhor ser curta.", reply: "Curta e com todo mundo inteiro."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Mão fechada que não abre. Anotei.", reply: "Anotou para quê?", back: "Para saber quem trabalha machucado porque não pode parar."}

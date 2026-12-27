@@ -85,3 +85,4 @@ any:
   - {when: {here: vila_casa_vazia}, only: true, text: "Pisa leve. Passei a vassoura agora.", reply: "Ando pela beirada."}
   - {when: {here: vila_casa_vazia}, only: true, text: "Não mexe em nada. Está tudo onde fica.", reply: "Só estou olhando.", back: "Olha com as mãos atrás das costas."}
   - {when: {here: vila_casa_vazia}, only: true, text: "Aqui não tem maçã, nem banco, nem prosa. Tem chão.", reply: "O chão está bonito.", back: "Está limpo. Já serve."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Cinco dedos, e três trabalhando. Contei de longe.", reply: "Os outros dois voltam logo.", back: "Então hoje a cesta é de três dedos. A paga também."}

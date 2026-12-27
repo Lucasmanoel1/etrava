@@ -56,3 +56,4 @@ any:
   - {when: {flag: esteve_fora}, text: "Andou estrada? Tem cara. A minha é essa desde sempre.", reply: "E nunca tirou férias dela?", back: "Do quê? Da cara?"}
   - {when: {job: guarda_caravana}, text: "Guarda meu chega na hora. A carroça sai com você ou sem você.", reply: "Chego antes do sol.", back: "Antes da mula. O sol atrasa."}
   - {when: {flag: operario_de_fornal}, text: "Gente de Fornal anda rápido na estrada. Deve ser pressa de turno.", reply: "É medo do apito.", back: "Aqui apito só a roda."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Mão inchada não amarra carga. Carga solta é moeda no barranco.", reply: "Amarro com a outra.", back: "Com a outra você amarra metade e recebe parecido."}

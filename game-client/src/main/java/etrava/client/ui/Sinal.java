@@ -28,6 +28,7 @@ public record Sinal(String tag, String tipo, int grau) {
 
     /** Cor que multiplica o corpo e o retrato: sem sono, apagado e frio; com febre, corado. Mais grau, mais forte. */
     public float[] tom() {
+        if ("vigor".equals(tipo)) return new float[] {1f, 1f, 1f}; // D-253: mão machucada não muda a cor do corpo
         float f = Math.min(3, grau) / 3f;
         return "calor".equals(tipo) ? new float[] {1f, 1f - 0.30f * f, 1f - 0.42f * f}
                 : new float[] {1f - 0.36f * f, 1f - 0.27f * f, 1f - 0.14f * f};

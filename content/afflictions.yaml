@@ -26,3 +26,10 @@
     - {min: 1, tag: falha}
     - {min: 2, tag: vazio, mood: -10}
   recoversPerDay: 0
+
+# D-253: a ferida que fica. Não vem de prática: o combate a dá a quem apanha feio (Combat.WOUND).
+- id: mao_machucada
+  from: vigor
+  stages:
+    - {min: 1, tag: mao_ferida, work: 0.6}
+  recoversPerDay: 1

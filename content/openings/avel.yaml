@@ -74,3 +74,4 @@ any:
   - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "O rio faz barulho a noite toda. Já sei de cor.", reply: "Lá em casa o silêncio é maior."}
   - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Me deram água e o canto da tenda. Do resto eu não falo aqui.", reply: "Falo eu, então. A oficina está de pé.", back: "É bom ouvir."}
   - {when: {all: [{here: cobre_vau}, {arc: {id: a2_avel, stage: averiguacao}}]}, only: true, text: "Contei as estacas da cerca. Vinte e duas. Não serve para nada, mas passa a hora.", reply: "Vinte e duas aí. Aqui eu conto os dias.", back: "Não conta. Trabalha."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Deixa ver a mão. Não fecha. Com essa você não pega a lima fina.", reply: "Pego a grossa.", back: "Pega devagar. Peça estragada custa mais que dia perdido."}

@@ -61,3 +61,4 @@ any:
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Você está com olho de segundo turno. Conheço.", reply: "E tem cura?", back: "Terceiro turno."}
   - {when: {flag: esteve_fora}, text: "Estrada boa? Não conta, que eu fico com inveja.", reply: "Então digo que foi horrível.", back: "Obrigada. Mentiroso."}
   - {when: {flag: operario_de_fornal}, text: "De Fornal? Lá deixam escolher o turno, ou também é sorteio de azar?", reply: "É sorteio. Eles só não dizem.", back: "Então é igual. Só muda o apito."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Com essa mão no fole, você puxa e o fogo ri.", reply: "Puxo com o corpo.", back: "Puxa. Quando doer, não me conta, só não para."}

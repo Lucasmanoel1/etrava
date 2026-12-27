@@ -69,3 +69,4 @@ any:
   - {when: {arc: {id: c1_prensa, stage: denunciada}}, text: "Desde aquela quarta, me olham diferente na saída. Ainda não sei de que lado.", reply: "Do lado de quem estava lá, talvez."}
   - {when: {arc: {id: c1_prensa, stage: linha_parada}}, text: "Ficou uma folha em branco no livro. É a folha mais cara que eu já vi.", reply: "E o senhor vai escrever o quê nela?", back: "Não vou. É essa a despesa."}
   - {when: {arc: {id: c1_prensa, stage: peca_ruim}}, text: "Lavo as mãos duas vezes depois do turno. Não adianta, mas eu lavo.", reply: "Eu também não sei onde ela fica."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "A mão. Quem foi não me interessa. Quanto você produz com ela, me interessa.", reply: "Produzo o que der.", back: "O que der vai para a lousa. Eu assino o que estiver lá."}

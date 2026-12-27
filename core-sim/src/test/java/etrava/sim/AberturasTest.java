@@ -95,7 +95,7 @@ class AberturasTest {
             for (Path p : arquivos.toList()) for (String linha : java.nio.file.Files.readAllLines(p)) {
                 if (!linha.contains("now: true")) continue;
                 n++;
-                if (linha.contains("arc: {id:")) continue; // reação a um estágio de arco: o validador confere
+                if (linha.contains("arc: {id:") || linha.contains("afflicted:")) continue; // estágio de arco ou aflição: o validador confere
                 var usa = java.util.regex.Pattern.compile("flag: ([\\w.]+)").matcher(linha);
                 assertTrue(usa.find(), linha);
                 do assertTrue(marcas.contains(usa.group(1)), p.getFileName() + ": marca sem dono " + usa.group(1)); while (usa.find());

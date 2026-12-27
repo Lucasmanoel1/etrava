@@ -59,3 +59,4 @@ any:
   - {when: {arc: {id: m25_ponte, stage: [fechada, segue_fechada]}}, text: "Com a ponte fechada, sobra gente na minha calçada. Calçada eu ainda não alugo.", reply: "Não dê a ideia a si mesma.", back: "Já dei."}
   - {when: {afflicted: {who: player, id: insonia, min: 2}}, text: "Ouvi você andar a noite inteira. Assoalho também gasta.", reply: "Desculpe. Hoje eu ando na cama."}
   - {when: {afflicted: {who: player, id: febre, min: 2}}, text: "Se for febre, fique no quarto. Se for o calor da caldeira, fique também.", reply: "Fico. Se eu não descer amanhã, bata.", back: "Bato. E abro."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Mão inchada. Sangue na minha escada é cobrado à parte.", reply: "Já parou de sangrar.", back: "Então só não pingue. E pegue o balde com a outra."}

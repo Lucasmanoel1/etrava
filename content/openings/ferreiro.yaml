@@ -71,3 +71,4 @@ any:
   - {when: {here: vila_casa_doran}, only: true, text: "A mão aqui fica sem saber o que segurar. Dei uma colher para ela.", reply: "É para comer ou para ocupar?", back: "Para ela não ir no fogo."}
   - {when: {here: vila_casa_doran}, only: true, text: "Fogo de casa é fogo bobo. Esquenta sopa e não entorta nada.", reply: "É o descanso dele."}
   - {when: {here: vila_casa_doran}, only: true, text: "Entrou, repara pouco. Varri do meu jeito.", reply: "Está limpo.", back: "Não exagera."}
+  - {when: {afflicted: {who: player, id: mao_machucada}}, now: true, text: "Juntas inchadas. Martelo não perdoa.", reply: "Aguento.", back: "Aguenta torto. Prego torto eu não pago inteiro."}
