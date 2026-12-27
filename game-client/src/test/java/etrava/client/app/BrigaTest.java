@@ -50,7 +50,7 @@ class BrigaTest {
         while (!Files.isDirectory(raiz.resolve("content"))) raiz = raiz.getParent();
         Texts t = new Texts(raiz.resolve("content"));
         for (String chave : List.of("combate.caido", "combate.caido_rotulo", "combate.sem_arma", "briga.comecou", "briga.comecou_sem_arma",
-                "briga.sacar", "briga.guardar", "briga.agarrou", "briga.quebrou", "briga.pediu", "briga.pediu_custou", "briga.perdeu",
+                "briga.sacar", "briga.guardar", "briga.agarrou", "briga.quebrou", "briga.pediu", "briga.pediu_custou", "briga.perdeu", "briga.fugiu",
                 "briga.acorda", "caido.titulo", "caido.texto", "caido.texto_revistado", "caido.saquear", "caido.executar", "caido.dica",
                 "caido.confirma.titulo", "caido.confirma.texto", "caido.confirma.nao", "caido.confirma.sim"))
             assertNotEquals(chave, t.get(chave), chave);

@@ -69,7 +69,7 @@ class BrigaTest {
         somar(copia, "items.yaml", ITENS);
         somar(copia, "enemies.yaml", INIMIGOS);
         String perdeu = ", onWin: [{setFlag: zz_venceu}], onLose: [{setFlag: zz_perdeu}]";
-        String chao = ", brawl: true, grab: [{item: zz_garrafa, at: curva_estrada}, {item: zz_garrafa, at: bosque_sul}]";
+        String chao = ", brawl: true, onFlee: [{setFlag: zz_fugiu}], grab: [{item: zz_garrafa, at: curva_estrada}, {item: zz_garrafa, at: bosque_sul}]";
         somar(copia, "encounters.yaml", encontro(BRIGA, "zz_brigao", 2, chao + perdeu)
                 + encontro(ROUBO, "zz_ladrao", 1, chao + perdeu) + encontro(LETAL, "zz_matador", 1, chao + perdeu)
                 + encontro(GUERRA, "zz_brigao", 1, perdeu)
@@ -346,6 +346,62 @@ class BrigaTest {
         assertTrue(w.improvisos.isEmpty());
         assertNull(w.improvisoNaMao);
         assertEquals("faca", sim.combat().naMao());
+    }
+
+    // ---------------------------------------------------------------- largar no meio (D-259)
+
+    private static long fugas(List<SimEvent> ev) {
+        return ev.stream().filter(SimEvent.BrawlFled.class::isInstance).count();
+    }
+
+    @Test
+    void sairPelaPortaNoMeioDaBrigaEFuga() {
+        Simulation sim = luta(BRIGA);
+        for (EnemyState e : sim.stateWorld().enemies) e.state = EnemyState.CHASE;
+        List<SimEvent> ev = passo(sim, new Command.EnterArea("vila", null));
+        assertEquals(1, fugas(ev), "fuga: " + ev);
+        assertTrue(sim.stateWorld().flag("zz_fugiu"));
+        assertFalse(sim.stateWorld().flag("zz_venceu"));
+        assertFalse(sim.stateWorld().flag("zz_perdeu"));
+    }
+
+    @Test
+    void sairSemNinguemTerVindoNaoEFuga() {
+        Simulation sim = luta(BRIGA);
+        for (EnemyState e : sim.stateWorld().enemies) e.state = EnemyState.IDLE;
+        assertEquals(0, fugas(passo(sim, new Command.EnterArea("vila", null))));
+        assertFalse(sim.stateWorld().flag("zz_fugiu"));
+    }
+
+    @Test
+    void correrAteTodosDesistiremEFugaUmaVezSo() {
+        Simulation sim = luta(BRIGA);
+        World w = sim.stateWorld();
+        for (EnemyState e : w.enemies) {
+            e.state = EnemyState.CHASE;
+            e.staggerUntil = 0;
+            e.homeX = e.x + 500; // muito além da coleira: desiste no primeiro passo
+        }
+        List<SimEvent> ev = new ArrayList<>(sim.step());
+        for (int i = 0; i < 20; i++) ev.addAll(sim.step());
+        assertEquals(1, fugas(ev), "fuga: " + ev);
+        assertTrue(w.flag("zz_fugiu"));
+        assertTrue(w.enemies.stream().noneMatch(EnemyState::hostile), "vão embora");
+    }
+
+    @Test
+    void fugirDaBrigaDeFornalCustaNome() {
+        Simulation sim = Simulation.newGame(content, 5, "fornal_bar");
+        sim.applyNow(List.of(new Effect.Encounter("briga_bar")));
+        for (EnemyState e : sim.stateWorld().enemies) e.state = EnemyState.CHASE;
+        passo(sim, new Command.EnterArea("fornal_fundo", null));
+        for (String quem : List.of("player", "fn_ruhl"))
+            assertTrue(sim.vale(new etrava.sim.rules.Condition.Knows(quem, "briga_bar_fugiu")), quem);
+        assertTrue(sim.vale(new etrava.sim.rules.Condition.VarDay("briga_fugiu_dia", 0)), "a rua comenta por uns dias");
+        var rua = new etrava.sim.multidao.FalasDeRua(content, new java.util.Random(1));
+        assertNotNull(rua.solta("personagem.operario", "fornal_fundo", 10, sim::vale), "alguém fala sem ser clicado");
+        Simulation limpo = Simulation.newGame(content, 5, "fornal_fundo");
+        assertNull(rua.solta("personagem.operario", "fornal_fundo", 10, limpo::vale));
     }
 
     // ---------------------------------------------------------------- render-se e perder

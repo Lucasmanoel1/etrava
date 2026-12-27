@@ -606,6 +606,31 @@ public final class Combat {
         }
     }
 
+    /**
+     * D-259: o jogador vai sair da área. Briga que já tinha começado de verdade (alguém vinha atrás, armava o golpe
+     * ou se guardava) conta como fuga; quem só entrou e saiu sem ser notado não fugiu de nada.
+     */
+    public void deixarBrigaParaTras(List<SimEvent> events) {
+        Set<String> ids = new LinkedHashSet<>();
+        for (EnemyState e : world.enemies) if (deBriga(e) && atracado(e)) ids.add(e.encounter);
+        for (String id : ids) fugiu(id, events);
+    }
+
+    /** Ainda está em cima do jogador: persegue, arma o golpe ou se guarda. */
+    private static boolean atracado(EnemyState e) {
+        return EnemyState.CHASE.equals(e.state) || EnemyState.WINDUP.equals(e.state) || EnemyState.GUARD.equals(e.state);
+    }
+
+    /** O jogador se livrou da briga {@code id}: os que sobraram vão embora e valem os efeitos de {@code onFlee}. */
+    private void fugiu(String id, List<SimEvent> events) {
+        EncounterDef enc = content.encounters().get(id);
+        if (enc == null) return;
+        for (EnemyState e : world.enemies) if (id.equals(e.encounter) && e.hostile()) leave(e, "foi_embora", null, events);
+        events.add(new SimEvent.BrawlFled(id));
+        chronicle("combate.fugiu_da_briga", id, "Saiu no meio de uma briga");
+        if (enc.onFlee() != null) story.applyAll(enc.fleeEffects(), null, "olhos", events);
+    }
+
     /** D-250: numa briga, saca ou guarda a arma equipada. */
     public void sacar(List<SimEvent> events) {
         if (!emBriga()) return;
@@ -990,6 +1015,7 @@ public final class Combat {
         EnemyState winner = null;
         boolean spoke = false;
         aliados.tick(events);
+        Set<String> desistiram = new LinkedHashSet<>(); // D-259: brigas de que alguém ficou para trás
         for (Iterator<EnemyState> it = world.enemies.iterator(); it.hasNext(); ) {
             EnemyState e = it.next();
             EnemyDef d = def(e);
@@ -1054,7 +1080,8 @@ public final class Combat {
                     if (Math.hypot(e.x - e.homeX, e.y - e.homeY) > d.leashOr() || dist(e, alvo(e)) > d.aggroOr() * 2.2) {
                         e.state = EnemyState.RETURN; // desistiu: o jogador fugiu
                         e.path.clear();
-                        events.add(new SimEvent.EnemyChanged(e.id, "desistiu", null));
+                        if (deBriga(e)) desistiram.add(e.encounter);
+                        else events.add(new SimEvent.EnemyChanged(e.id, "desistiu", null));
                         break;
                     }
                     double reach = d.reachOr();
@@ -1078,6 +1105,9 @@ public final class Combat {
             }
         }
         separate();
+        // um que fica para trás não é fuga: só quando ninguém da mesma briga ainda vem atrás
+        desistiram.removeIf(id -> world.enemies.stream().anyMatch(e -> id.equals(e.encounter) && atracado(e)));
+        for (String id : desistiram) fugiu(id, events);
         encerrarBrigaSeAcabou();
         // o fôlego volta depois de um respiro; faminto, volta pela metade (D-046)
         if (now - world.exertTick > ticks(REGEN_DELAY)) {

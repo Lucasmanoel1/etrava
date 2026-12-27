@@ -59,3 +59,30 @@
   lines:
     - {speaker: fn_ruhl, text: "Meia hora e a casa enche. Bota a cerveja na mesa e a conversa vem junto."}
     - {speaker: fn_ruhl, text: "Dizem que bar escuta tudo. Escuta, mas só devolve pelo preço."}
+
+# D-259: a rua falando de quem largou a briga
+- id: fn_fuga_na_boca_de_manha
+  participants: [fn_lom, fn_ambulante]
+  when: {all: [{time: {hourFrom: 8, hourTo: 10}}, {varDay: {name: briga_fugiu_dia}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: fn_ambulante, text: "Dona Lom, aquele seu inquilino. Diz que corre."}
+    - {speaker: fn_lom, text: "No aluguel ele nunca correu de mim."}
+    - {speaker: fn_ambulante, text: "De dois bêbados correu. Passou pelo meu cesto e nem olhou o preço."}
+
+- id: fn_fuga_na_ronda
+  participants: [fn_ambulante, fn_varn]
+  when: {all: [{time: {hourFrom: 16, hourTo: 18}}, {varDay: {name: briga_fugiu_dia}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: fn_ambulante, text: "Cabo, correr de briga dá multa?"}
+    - {speaker: fn_varn, text: "Correr, não. Brigar dá. Aquele rapaz fez meio serviço."}
+    - {speaker: fn_ambulante, text: "Então o senhor multa a metade?"}
+    - {speaker: fn_varn, text: "Anoto a metade."}
+
+- id: fn_fuga_no_balcao
+  participants: [fn_ruhl]
+  when: {all: [{time: {hourFrom: 19, hourTo: 23}}, {varDay: {name: briga_fugiu_dia}}]}
+  cooldownHours: 48
+  lines:
+    - {speaker: fn_ruhl, text: "Quem sair antes de a briga acabar, fecha a porta. Não é para todo mundo, é para um."}

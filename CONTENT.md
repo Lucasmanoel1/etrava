@@ -418,6 +418,7 @@ Abater um inimigo soma 1 na variável `abatidos.<id>`. **Nenhum desfecho de arco
   onWin: [{setFlag: x}]    # efeitos quando o último cai, foge ou se rende (opcional)
   onLose: [{setFlag: y}]   # efeitos quando o jogador cai ou pede para parar (opcional, D-250)
   brawl: false             # true = briga de mão (D-250)
+  onFlee: []               # efeitos quando o jogador larga a briga no meio (opcional, só em brawl; D-259)
   grab: [{item: garrafa, at: balcao}]   # só em briga: itens `improviso` no chão enquanto ela dura
 ```
 

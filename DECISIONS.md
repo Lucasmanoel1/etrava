@@ -1954,3 +1954,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Clique:** inimigo caído só recebe o clique se não houver gente no mesmo lugar.
 - **Vão de saída:** do ponto para fora (0,5 m de folga, antes 2) e 2 m de lado (antes 3).
 - **Não mexido:** sair da briga andando e a contagem da mão machucada, que são escolha do diretor.
+
+## D-259 — Largar a briga custa o nome
+- **Data:** 2026-12-27. Pedido do diretor: fugir dá má reputação, com gente falando de você e para você.
+- **O que é fugir:** sair da área, ou ficar fora do alcance de todos, depois de alguém já ter vindo para cima. Entrar e sair sem ser notado não conta; pedir para parar (R) continua sendo perder, não fugir.
+- **Preço:** ato `fugiu_briga` (quem viu -8, quem ouve -4), grupo `turno` -2, o fato corre como boato.
+- **A boca do povo, sete dias:** passantes soltam frase sem ser clicados (`solto: true`, uma a cada 18 s) e respondem com desprezo ao clique; três conversas de rua; Ruhl, Emil, Davi, Aurélio e Cosme cobram, uma vez por fuga.
+- **Cobrador incluído:** correr dele salva o bolso, mas a rua vê.
+- **Descartado:** marcador ou número de reputação na tela; o que se vê é o jeito das pessoas.
+
+## D-260 — GitHub sempre em dia
+- **Data:** 2026-12-27. Pedido do diretor: todo commit sobe para `origin/main`, com as etiquetas.

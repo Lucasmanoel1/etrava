@@ -2,6 +2,7 @@
 # Dívida de jogo: flag divida_cosme, prazo no var divida_cosme_ate. Vencida, o cobrador anda na rua (encounters/lanternas.yaml).
 id: cosme_rapp
 start:
+  - {when: {all: [{knows: {who: npc, fact: cobrador_fugiu}}, {varDay: {name: briga_cobrador_dia}}, {flag: divida_cosme}, {not: {flag: cosme_rapp_disse_briga_fugiu}}]}, goto: briga_fugiu}
   - {when: {all: [{knows: {who: npc, fact: cobrador_apanhou}}, {varDay: {name: briga_cobrador_dia}}, {flag: divida_cosme}, {not: {flag: cosme_rapp_disse_briga_venceu}}]}, goto: briga_venceu}
   - {when: {all: [{knows: {who: npc, fact: cobrador_bateu}}, {varDay: {name: briga_cobrador_dia}}, {flag: divida_cosme}, {not: {flag: cosme_rapp_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {when: {all: [{flag: divida_cosme}, {not: {varDay: {name: divida_cosme_ate}}}]}, goto: venceu}
@@ -69,6 +70,9 @@ nodes:
   fundo:
     text: "Uma mesa, três copos e muito marido. Começa às sete da noite. Traz ficha, que aliança o Azambuja compra."
   # D-250: o que comenta das brigas, uma vez cada
+  briga_fugiu:
+    text: "O rapaz disse que você corre bonito. A Rua das Lanternas inteira disse também, com a janela aberta. Perna não abate dívida."
+    effects: [{setFlag: cosme_rapp_disse_briga_fugiu}]
   briga_venceu:
     text: "O rapaz voltou torto, e cobrador torto não corre. Arranquei o dente dele sem cobrar, que é a única folga que eu dou. As suas catorze continuam catorze."
     effects: [{setFlag: cosme_rapp_disse_briga_venceu}]

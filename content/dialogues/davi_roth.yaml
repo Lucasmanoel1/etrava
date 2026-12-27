@@ -3,6 +3,7 @@
 id: davi_roth
 start:
   - {when: {all: [{knows: {who: npc, fact: jogador_puxou_arma}}, {not: {flag: davi_roth_disse_briga_arma}}]}, goto: briga_arma}
+  - {when: {all: [{knows: {who: npc, fact: briga_coreto_fugiu}}, {varDay: {name: briga_coreto_dia}}, {not: {flag: davi_roth_disse_briga_fugiu}}]}, goto: briga_fugiu}
   - {when: {all: [{knows: {who: npc, fact: briga_coreto_venceu}}, {varDay: {name: briga_coreto_dia}}, {not: {knows: {who: npc, fact: jogador_puxou_arma}}}, {not: {flag: davi_roth_disse_briga_venceu}}]}, goto: briga_venceu}
   - {when: {all: [{knows: {who: npc, fact: briga_coreto_perdeu}}, {varDay: {name: briga_coreto_dia}}, {not: {flag: davi_roth_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {goto: corda}
@@ -105,6 +106,9 @@ nodes:
   briga_arma:
     text: "No ringue me enfaixam a mão, para eu não matar ninguém sem querer. Você puxou arma querendo. Fica do lado que eu escuto."
     effects: [{setFlag: davi_roth_disse_briga_arma}]
+  briga_fugiu:
+    text: "Bom de perna você é. Pena que a corda tem quatro lados e nenhum dá para a rua."
+    effects: [{setFlag: davi_roth_disse_briga_fugiu}]
   briga_venceu:
     text: "Você baixa a esquerda depois que bate. Aqueles dois não viram. Eu vi, e estava amarrando a bota."
     effects: [{setFlag: davi_roth_disse_briga_venceu}]

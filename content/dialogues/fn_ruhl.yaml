@@ -3,6 +3,7 @@
 id: fn_ruhl
 start:
   - {when: {all: [{knows: {who: npc, fact: jogador_puxou_arma}}, {not: {flag: fn_ruhl_disse_briga_arma}}]}, goto: briga_arma}
+  - {when: {all: [{knows: {who: npc, fact: briga_bar_fugiu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_ruhl_disse_briga_fugiu}}]}, goto: briga_fugiu}
   - {when: {all: [{knows: {who: npc, fact: briga_bar_venceu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_ruhl_disse_briga_venceu}}]}, goto: briga_venceu}
   - {when: {all: [{knows: {who: npc, fact: briga_bar_perdeu}}, {varDay: {name: briga_bar_dia}}, {not: {flag: fn_ruhl_disse_briga_perdeu}}]}, goto: briga_perdeu}
   - {when: {all: [{arc: {id: m_banda, stage: toca_na_quarta}}, {not: {flag: ruhl_falou_banda}}]}, goto: banda_tocou}
@@ -126,6 +127,9 @@ nodes:
   briga_arma:
     text: "Soco eu limpo com pano. Arma é guarda na minha porta e uma semana de casa vazia. Faz de novo e bebe no canal."
     effects: [{setFlag: fn_ruhl_disse_briga_arma}]
+  briga_fugiu:
+    text: "Olha o corredor. Largou o banco virado, a porta aberta e dois homens sem ter em quem bater. Sobrou para o meu copo."
+    effects: [{setFlag: fn_ruhl_disse_briga_fugiu}]
   briga_venceu:
     text: "Um banco e dois copos. Quem cai não paga e quem foge não volta, então a conta é de quem ficou de pé. Paga bebendo."
     effects: [{setFlag: fn_ruhl_disse_briga_venceu}]

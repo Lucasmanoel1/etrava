@@ -256,6 +256,7 @@ public final class Apresentador {
                     showNotice(ctx.texts.get(
                         ctx.sim.view().equipment().get("mainHand") != null ? "briga.comecou" : "briga.comecou_sem_arma"));
                 }
+                case SimEvent.BrawlFled f -> showNotice(ctx.texts.get("briga.fugiu"));
                 case SimEvent.HandChanged h -> {
                     var item = h.itemId() == null ? null : ctx.content.items().get(h.itemId());
                     String nome = item != null ? item.displayName() : String.valueOf(h.itemId());

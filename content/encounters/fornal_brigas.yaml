@@ -23,6 +23,17 @@
     - {learn: {who: player, fact: briga_bar_perdeu, certainty: witnessed}}
     - {learn: {who: fn_ruhl, fact: briga_bar_perdeu, certainty: witnessed}}
     - {learn: {who: fn_emil, fact: briga_bar_perdeu, certainty: claim}}
+  # D-259: largar no meio pega mal com quem viu e com o turno
+  onFlee:
+    - {setVarDay: {name: briga_fugiu_dia, plusDays: 7}}
+    - {setVarDay: {name: briga_bar_dia, plusDays: 5}}
+    - {setFlag: {name: fn_ruhl_disse_briga_fugiu, value: false}}
+    - {setFlag: {name: fn_emil_disse_briga_fugiu, value: false}}
+    - {learn: {who: player, fact: briga_bar_fugiu, certainty: witnessed}}
+    - {learn: {who: fn_ruhl, fact: briga_bar_fugiu, certainty: witnessed}}
+    - {learn: {who: fn_emil, fact: briga_bar_fugiu, certainty: claim}}
+    - {deed: fugiu_briga}
+    - {group: {id: turno, add: -2}}
 
 - id: briga_coreto
   area: fornal_coreto
@@ -47,3 +58,14 @@
     - {learn: {who: player, fact: briga_coreto_perdeu, certainty: witnessed}}
     - {learn: {who: davi_roth, fact: briga_coreto_perdeu, certainty: witnessed}}
     - {learn: {who: aurelio_fink, fact: briga_coreto_perdeu, certainty: witnessed}}
+  # D-259: largar no meio pega mal com quem viu e com o turno
+  onFlee:
+    - {setVarDay: {name: briga_fugiu_dia, plusDays: 7}}
+    - {setVarDay: {name: briga_coreto_dia, plusDays: 5}}
+    - {setFlag: {name: davi_roth_disse_briga_fugiu, value: false}}
+    - {setFlag: {name: aurelio_fink_disse_briga_fugiu, value: false}}
+    - {learn: {who: player, fact: briga_coreto_fugiu, certainty: witnessed}}
+    - {learn: {who: davi_roth, fact: briga_coreto_fugiu, certainty: witnessed}}
+    - {learn: {who: aurelio_fink, fact: briga_coreto_fugiu, certainty: witnessed}}
+    - {deed: fugiu_briga}
+    - {group: {id: turno, add: -2}}

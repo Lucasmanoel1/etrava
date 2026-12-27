@@ -958,6 +958,7 @@ final class NarrativeValidator {
             condition("encounters.yaml", where, enc.condition());
             effects("encounters.yaml", where, enc.winEffects(), "encontro:" + enc.id());
             effects("encounters.yaml", where, enc.loseEffects(), "encontro:" + enc.id());
+            effects("encounters.yaml", where, enc.fleeEffects(), "encontro:" + enc.id());
             for (EncounterDef.Grab g : enc.grabs()) { // D-250
                 ItemDef item = db.items().get(g.item());
                 item("encounters.yaml", where, g.item());

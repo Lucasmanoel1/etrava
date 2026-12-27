@@ -1,0 +1,6 @@
+# D-259: quem larga a briga. gradlew :game-client:captures -Proteiro=fuga -Psaida=docs/capturas/fuga
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 105}
+
+cenas:
+  # a briga começa no bar, um passo para eles virem, e o jogador sai pela porta
+  - {nome: aviso, area: fornal_fundo, cmds: ["hora 10", "area fornal_bar", "avancar 0.001", "@6 encontro briga_bar", "@6 puxar 1.2", "@40 inimigos", "@41 area fornal_fundo", "@45 tp 40 34", "@45 zoom 1"]}

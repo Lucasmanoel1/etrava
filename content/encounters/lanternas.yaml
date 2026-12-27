@@ -19,3 +19,12 @@
     - {setVarDay: {name: briga_cobrador_dia, plusDays: 5}}
     - {learn: {who: player, fact: cobrador_bateu, certainty: witnessed}}
     - {learn: {who: cosme_rapp, fact: cobrador_bateu, certainty: claim}}
+  # D-259: largar no meio pega mal com quem viu e com o turno
+  onFlee:
+    - {setVarDay: {name: briga_fugiu_dia, plusDays: 7}}
+    - {setVarDay: {name: briga_cobrador_dia, plusDays: 5}}
+    - {setFlag: {name: cosme_rapp_disse_briga_fugiu, value: false}}
+    - {learn: {who: player, fact: cobrador_fugiu, certainty: witnessed}}
+    - {learn: {who: cosme_rapp, fact: cobrador_fugiu, certainty: claim}}
+    - {deed: fugiu_briga}
+    - {group: {id: turno, add: -2}}

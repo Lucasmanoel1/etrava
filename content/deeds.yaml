@@ -50,3 +50,10 @@
   fact: jogador_puxou_arma
   witness: -20
   hearsay: -8
+
+# Largar uma briga no meio (D-259). Ninguém chama de crime; só ficam olhando de outro jeito.
+- id: fugiu_briga
+  name: Fuga de briga
+  fact: jogador_fugiu_briga
+  witness: -8
+  hearsay: -4

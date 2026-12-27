@@ -151,6 +151,9 @@ public sealed interface SimEvent {
     /** D-250: começou uma briga (e não uma luta de vida ou morte). */
     record BrawlStarted(String encounterId) implements SimEvent {}
 
+    /** D-259: o jogador largou uma briga no meio; a sala viu, e isso corre. */
+    record BrawlFled(String encounterId) implements SimEvent {}
+
     /** D-250: o que o jogador tem na mão mudou no meio da briga: {@code arma} | {@code punho} | {@code agarrou} | {@code quebrou}. */
     record HandChanged(String what, String itemId) implements SimEvent {}
 

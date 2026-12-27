@@ -31,7 +31,7 @@ public final class FalasDeRua {
     /** O que diz quem tem esta aparência ao {@code vez}-ésimo clique; null = nada escrito para ele aqui. */
     public String responde(String aparencia, String area, int hora, int vez, Predicate<Condition> vale) {
         for (int v = Math.min(vez, PassanteDef.VEZES); v >= 1; v--) {
-            String f = tira(aparencia, area, hora, v, false, vale);
+            String f = tira(aparencia, area, hora, v, false, false, vale);
             if (f != null) return f;
         }
         return null;
@@ -39,15 +39,20 @@ public final class FalasDeRua {
 
     /** O comentário de quem está ao lado vendo o jogador insistir; null = ninguém comenta. */
     public String plateia(String aparencia, String area, int hora, Predicate<Condition> vale) {
-        return tira(aparencia, area, hora, 1, true, vale);
+        return tira(aparencia, area, hora, 1, true, false, vale);
     }
 
-    private String tira(String aparencia, String area, int hora, int vez, boolean plateia, Predicate<Condition> vale) {
+    /** O que alguém diz ao jogador que passa, sem ser chamado (D-259); null = ninguém tem o que dizer. */
+    public String solta(String aparencia, String area, int hora, Predicate<Condition> vale) {
+        return tira(aparencia, area, hora, 1, false, true, vale);
+    }
+
+    private String tira(String aparencia, String area, int hora, int vez, boolean plateia, boolean solto, Predicate<Condition> vale) {
         FiguraDef figura = content.figuras().get(aparencia);
         List<String> tipos = figura == null ? List.of() : figura.tipoList();
         List<String> comuns = new ArrayList<>(), particulares = new ArrayList<>();
         for (PassanteDef p : content.passantes().values()) {
-            if (p.plateia() != plateia || p.daVez() != vez || !p.vale(area, hora) || !p.serve(tipos)) continue;
+            if (p.plateia() != plateia || p.solto() != solto || p.daVez() != vez || !p.vale(area, hora) || !p.serve(tipos)) continue;
             if (p.when() != null && !vale.test(p.condition())) continue;
             (p.particular() ? particulares : comuns).addAll(p.falaList());
         }

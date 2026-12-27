@@ -8,6 +8,7 @@
 #   when:    condição (ex.: {flag: operario_de_fornal}, para falar da origem do jogador); sem chance nem roll
 #   vez:     1 (padrão), 2 ou 3: quantas vezes o jogador já clicou na mesma pessoa
 #   plateia: true = quem diz é alguém ao lado, na terceira insistência
+#   solto:   true = dita sem clique, por quem o jogador passa perto (D-259)
 #   falas:   o validador recusa frase repetida
 #
 # Linguagem sem filtro, por decisão do diretor (D-240). O ódio é do personagem, nunca do narrador; as ofensas a povos são
@@ -656,3 +657,31 @@
     - "Olha lá, levou um fora e continua em pé."
     - "Se fosse comigo já estava sem dente."
     - "É assim que começa. Depois acham no canal."
+
+# ---------------------------------------------------------------- quem largou a briga (D-259)
+# Sete dias de boca. Os soltos saem sozinhos, para o jogador que passa; os outros respondem ao clique.
+- id: fugiu_passando
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  when: {varDay: {name: briga_fugiu_dia}}
+  solto: true
+  falas:
+    - "Olha o Ligeiro."
+    - "Corre não, que hoje ninguém vai te bater."
+    - "A porta é ali, caso precise."
+    - "Ei, campeão. Campeão de corrida."
+    - "Deixou a briga e levou as pernas, né?"
+    - "Segura o banco, que ele já vai embora."
+    - "Te vi passar ontem. Só o vulto."
+    - "Quer treinar soco? Primeiro tem que ficar parado."
+    - "Cuidado, rapaz: tem um bêbado ali na frente."
+
+- id: fugiu_respondendo
+  areas: [fornal_fundo, fornal_meio, fornal_lanternas, fornal_bar, fornal_dormitorio, fornal_lavanderia, fornal_coreto, fornal_banhos]
+  when: {varDay: {name: briga_fugiu_dia}}
+  falas:
+    - "Contigo eu não bebo. Na hora do aperto eu fico sozinho."
+    - "Meu primo correu uma vez. Chamam ele de Corrido até hoje, e ele tem neto."
+    - "Não é da minha conta. Mas comentei com três."
+    - "Fugiu? Fez bem, mas fez feio."
+    - "No turno andam perguntando se você corre assim quando a prensa estoura."
+    - "Minha filha viu. Disse que você pulou o balde sem olhar, e ficou impressionada com o balde."

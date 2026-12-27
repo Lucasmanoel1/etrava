@@ -60,3 +60,38 @@
   tags: [fornal, jogador]
   versions:
     - {id: base, text: "O cobrador de Cosme Rapp alcançou o aprendiz da oficina na Rua das Lanternas."}
+
+- id: jogador_fugiu_briga
+  layer: V0
+  truth: true
+  spread: local
+  tags: [jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina larga briga no meio e sai correndo."}
+
+- id: briga_bar_fugiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina correu de uma briga no bar do Fundo."}
+
+- id: briga_coreto_fugiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina correu de uma briga na plateia do Coreto."}
+
+- id: cobrador_fugiu
+  layer: V0
+  truth: true
+  spread: local
+  chapter: cap1_fornal
+  tags: [fornal, jogador]
+  versions:
+    - {id: base, text: "O aprendiz da oficina correu do cobrador de Cosme Rapp na Rua das Lanternas."}

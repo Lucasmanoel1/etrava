@@ -8,7 +8,20 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Revisão por agentes (D-258) — PARADA
+## Largar a briga (D-259) — PARADA
+**Feito (2026-12-27):** sair no meio de uma briga (pela porta ou correndo até desistirem) custa opinião de quem viu, nome no turno e sete dias de boca do povo: passantes falam sem ser clicados, há conversas de rua e Ruhl, Emil, Davi, Aurélio e Cosme comentam.
+
+**Como ver:** puxe uma briga no bar do Fundo (sex ou sáb, 20–23 h; ou console F1 `encontro briga_bar`), deixe virem e saia pela porta. Captura: `gradlew captures -Proteiro=fuga` (`docs/capturas/fuga/aviso.png`).
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha. Fumaça, VT e AT-16 não repetidos.
+
+**Para o diretor julgar:** as falas novas; se o preço e os sete dias pesam na medida (só jogando).
+
+**GitHub:** `origin/main` em dia; daqui em diante todo commit sobe (D-260).
+
+**Próximo passo:** `demo/FECHAMENTO.md`, item 3 (Fornal, polimento).
+
+## Revisão por agentes (D-258) — aprovada por "continua"
 **Feito (2026-12-27):** três agentes, a pedido do diretor.
 - **Exames:** 190 objetos e 381 textos lidos, 24 trechos corrigidos.
 - **Falas:** 27 trocas em frases repetidas entre pessoas.
@@ -17,7 +30,7 @@
 **Testes:** `gradlew test` verde (10 crônicas regravadas: só o hash); `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. O clique e o vão só se conferem jogando.
 
 **Para o diretor decidir:**
-- Sair andando no meio de uma briga de bar não tem consequência. Deixar assim?
+- ~~Sair andando no meio de uma briga de bar não tem consequência.~~ Resolvido na D-259.
 - A mão machucada conta por virada de dia: apanhar tarde da noite dura pouco mais de 2 dias.
 - O texto fundo do feno (Posto) entrega nome e segredo, não só a pista. Manter?
 - "Alguém..." e "Ninguém..." abrem muitos exames; em sequência viram fórmula.

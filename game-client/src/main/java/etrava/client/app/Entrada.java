@@ -129,6 +129,7 @@ public final class Entrada extends InputAdapter {
         seguirBancada(v);
         seguirBicho(v);
         seguirObjeto(v);
+        comentarAoPassar(v);
         if (v.dead() || ctx.ui.epilogueOpen()) return;
         if (conversaModal(v) || v.trade() != null || ctx.ui.notebookOpen() || ctx.ui.inventoryOpen() || ctx.ui.characterOpen() || ctx.ui.bancadaOpen()
                 || (ctx.console != null && ctx.console.isOpen())) return;
@@ -581,6 +582,27 @@ public final class Entrada extends InputAdapter {
             balaoDeRua(d.id, comentario);
             return;
         }
+    }
+
+    private static final float ALCANCE_DO_COMENTARIO = 3.5f;
+    private static final long ENTRE_COMENTARIOS_MS = 18_000;
+    private long proximoComentario;
+
+    /** D-259: quem tem o que dizer do jogador não espera ser clicado. Um de cada vez, com um bom intervalo. */
+    private void comentarAoPassar(WorldView v) {
+        long agora = com.badlogic.gdx.utils.TimeUtils.millis();
+        if (agora < proximoComentario || v.dead() || conversaModal(v) || v.clock() == null || atores.draws.isEmpty()) return;
+        if (falasDeRua == null) falasDeRua = new etrava.sim.multidao.FalasDeRua(ctx.content, new java.util.Random());
+        ActorDraw eu = atores.draws.get(0);
+        for (ActorDraw d : atores.draws) {
+            if (!Atores.ehFigurante(d.id) || Math.hypot(d.x - eu.x, d.y - eu.y) > ALCANCE_DO_COMENTARIO) continue;
+            String texto = falasDeRua.solta(d.sprite, v.areaId(), v.clock().hour(), ctx.sim::vale);
+            if (texto == null) continue;
+            balaoDeRua(d.id, texto);
+            proximoComentario = agora + ENTRE_COMENTARIOS_MS;
+            return;
+        }
+        proximoComentario = agora + 400; // ninguém por perto com o que dizer: olha de novo daqui a pouco
     }
 
     private String cutucar(int vezes, String aparencia) {

@@ -15,6 +15,8 @@ Regra da etapa: numa briga ninguém quer morrer nem matar. Matar gente passa a s
 - Render-se (R) vale contra qualquer gente da briga: param. Só leva dinheiro quem tem `robs`.
 - Perder: sem perder itens (dinheiro só com `robs`), acorda na mesma área, 1 h depois. Área ou inimigo letal continua letal. `onLose` roda ao cair e ao pedir para parar.
 
+**Largar no meio (D-259).** Sair da área ou escapar do alcance de todos, com a briga já começada, roda `onFlee`: ato `fugiu_briga`, fato próprio do encontro, `briga_fugiu_dia` por 7 dias.
+
 ## Espinha
 | Encontro | Onde e quando | Quem | O que se agarra |
 |---|---|---|---|

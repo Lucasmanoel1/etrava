@@ -18,9 +18,10 @@ import java.util.List;
  * @param vez     1 (padrão) no primeiro clique na mesma pessoa, 2 no segundo, 3 daí em diante
  * @param plateia quem diz não é o incomodado, é alguém ao lado, vendo o jogador insistir
  * @param falas   as frases, curtas
+ * @param solto   dita sem clique, por quem o jogador passa perto (D-259)
  */
 public record PassanteDef(String id, List<String> areas, Integer de, Integer ate, List<String> quem, JsonNode when,
-        Integer vez, boolean plateia, List<String> falas) {
+        Integer vez, boolean plateia, List<String> falas, boolean solto) {
     public static final int VEZES = 3;
 
     public List<String> areaList() { return areas != null ? areas : List.of(); }

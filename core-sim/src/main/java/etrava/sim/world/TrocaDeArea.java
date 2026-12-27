@@ -172,6 +172,7 @@ public final class TrocaDeArea {
     public boolean enterArea(String areaId, String spawn, List<SimEvent> events) {
         if (content.area(areaId) == null || areaId.equals(world.areaId)) return false;
         String from = world.areaId;
+        combat.deixarBrigaParaTras(events); // D-259: antes de tudo, com a sala ainda no lugar
         for (ActorState npc : world.npcs.values()) if (!npc.path.isEmpty() && !world.noGrupo(npc.id)) apoio.arriveAtTarget(npc);
         combat.leaveArea();
         loadArea(areaId);
