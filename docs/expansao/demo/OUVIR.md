@@ -1,0 +1,238 @@
+# O que ouvir e aprovar
+
+Gerado por `python tools/scripts/lista_audio.py`. Os arquivos ficam em `assets/`; abra e ouça.
+Marque ao lado: **fica**, **troca** ou **tira** (e o porquê em duas palavras).
+**Provisório** quer dizer som feito por código, que ainda não tem gravação no lugar.
+
+## Músicas
+
+- [ ] `musica.casa` Toca em: A casa da Rota, A casa da assembleia, A casa da curandeira, A casa da lavadeira e mais 35.
+  - `assets/audio/livre/musica/lord_of_the_land.ogg`
+  - `assets/audio/livre/musica/village_consort.ogg`
+- [ ] `musica.combate`
+  - `assets/audio/livre/musica/crossing_the_chasm.ogg`
+  - `assets/audio/livre/musica/five_armies.ogg`
+  - `assets/audio/livre/musica/prelude_and_action.ogg`
+- [ ] `musica.estrada` Toca em: A estrada do cobre (descampado), A estrada do cobre (subida), A estrada e o Posto da Encruzilhada, Brasa-Velha e mais 1.
+  - `assets/audio/livre/musica/moorland.ogg`
+  - `assets/audio/livre/musica/skye_cuillin.ogg`
+  - `assets/audio/livre/musica/dark_times.ogg`
+- [ ] `musica.fornal` Toca em: A Rua das Lanternas, A caldeiraria, A tornearia de Trenk, O Fundo e mais 2.
+  - `assets/audio/livre/musica/industrial_revolution.ogg`
+  - `assets/audio/livre/musica/long_note_four.ogg`
+  - `assets/audio/livre/musica/dark_walk.ogg`
+- [ ] `musica.menu`
+  - `assets/audio/livre/musica/heavy_heart.ogg`
+- [ ] `musica.noite`
+  - `assets/audio/livre/musica/evening_fall_harp.ogg`
+  - `assets/audio/livre/musica/midnight_tale.ogg`
+  - `assets/audio/livre/musica/decline.ogg`
+- [ ] `musica.ruina` Toca em: A estrutura enterrada.
+  - `assets/audio/livre/musica/ossuary_5_rest.ogg`
+  - `assets/audio/livre/musica/ossuary_6_air.ogg`
+  - `assets/audio/livre/musica/gathering_darkness.ogg`
+  - `assets/audio/livre/musica/rites.ogg`
+- [ ] `musica.taverna` Toca em: A Casa de Dona Celeste, A taverna, O Cadinho, O Coreto e mais 1.
+  - `assets/audio/livre/musica/master_of_the_feast.ogg`
+  - `assets/audio/livre/musica/folk_round.ogg`
+  - `assets/audio/livre/musica/achaidh_cheide.ogg`
+  - `assets/audio/livre/musica/thatched_villagers.ogg`
+- [ ] `musica.vila` Toca em: Covelas.
+  - `assets/audio/livre/musica/angevin_b.ogg`
+  - `assets/audio/livre/musica/suonatore_di_liuto.ogg`
+  - `assets/audio/livre/musica/teller_of_the_tales.ogg`
+  - `assets/audio/livre/musica/pippin_the_hunchback.ogg`
+
+## Ambientes
+
+- [ ] `amb.chuva`
+  - `assets/audio/livre/ambiente/chuva.ogg`
+- [ ] `amb.chuva.dentro`
+  - `assets/audio/livre/ambiente/chuva_dentro.ogg`
+- [ ] `amb.estrada.dia`
+  - `assets/audio/livre/ambiente/estrada_dia.ogg`
+- [ ] `amb.estrada.noite`
+  - `assets/audio/livre/ambiente/estrada_noite.ogg`
+- [ ] `amb.fabrica` Toca em: A caldeiraria, A tornearia de Trenk.
+  - `assets/audio/livre/ambiente/fabrica.ogg`
+- [ ] `amb.fornal_rua` Toca em: A Rua das Lanternas, O Fundo, O Meio.
+  - `assets/audio/livre/ambiente/fornal_rua.ogg`
+- [ ] `amb.interior` Toca em: A casa da Rota, A casa da assembleia, A casa da curandeira, A casa da lavadeira e mais 36.
+  - `assets/audio/livre/ambiente/interior.ogg`
+- [ ] `amb.lugar.fogo`
+  - `assets/audio/livre/ambiente/lugar_fogo.ogg`
+- [ ] `amb.lugar.moinho`
+  - `assets/audio/livre/ambiente/lugar_moinho.ogg`
+- [ ] `amb.ruina` Toca em: A estrutura enterrada.
+  - `assets/audio/livre/ambiente/ruina.ogg`
+- [ ] `amb.taverna` Toca em: A Casa de Dona Celeste, A taverna, O Cadinho, O Coreto e mais 1.
+  - `assets/audio/livre/ambiente/taverna.ogg`
+- [ ] `amb.vila.dia`
+  - `assets/audio/livre/ambiente/vila_dia.ogg`
+- [ ] `amb.vila.noite`
+  - `assets/audio/livre/ambiente/vila_noite.ogg`
+
+## Efeitos
+
+- [ ] `sfx.bicho.asas`
+  - `assets/audio/livre/efeitos/bicho_asas_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_asas_2.ogg`
+- [ ] `sfx.bicho.cao`
+  - `assets/audio/livre/efeitos/bicho_cao_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_cao_2.ogg`
+  - `assets/audio/livre/efeitos/bicho_cao_3.ogg`
+- [ ] `sfx.bicho.corvo`
+  - `assets/audio/livre/efeitos/bicho_corvo_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_corvo_2.ogg`
+- [ ] `sfx.bicho.galinha`
+  - `assets/audio/livre/efeitos/bicho_galinha_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_galinha_2.ogg`
+  - `assets/audio/livre/efeitos/bicho_galinha_3.ogg`
+  - `assets/audio/livre/efeitos/bicho_galinha_4.ogg`
+- [ ] `sfx.bicho.galo`
+  - `assets/audio/livre/efeitos/bicho_galo_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_galo_2.ogg`
+- [ ] `sfx.bicho.gato`
+  - `assets/audio/livre/efeitos/bicho_gato_1.ogg`
+  - `assets/audio/livre/efeitos/bicho_gato_2.ogg`
+- [ ] `sfx.bicho.ovelha`
+  - `assets/audio/livre/efeitos/bicho_ovelha_1.ogg`
+- [ ] `sfx.bicho.ronrom`
+  - `assets/audio/livre/efeitos/bicho_ronrom_1.ogg`
+- [ ] `sfx.combate.acerto`
+  - `assets/audio/livre/efeitos/combate_acerto_1.ogg`
+  - `assets/audio/livre/efeitos/combate_acerto_2.ogg`
+  - `assets/audio/livre/efeitos/combate_acerto_3.ogg`
+- [ ] `sfx.combate.dano`
+  - `assets/audio/livre/efeitos/combate_dano_1.ogg`
+  - `assets/audio/livre/efeitos/combate_dano_2.ogg`
+  - `assets/audio/livre/efeitos/combate_dano_3.ogg`
+  - `assets/audio/livre/efeitos/combate_dano_4.ogg`
+  - `assets/audio/livre/efeitos/combate_dano_5.ogg`
+  - `assets/audio/livre/efeitos/combate_dano_6.ogg`
+- [ ] `sfx.combate.esquiva`
+  - `assets/audio/livre/efeitos/combate_esquiva_1.ogg`
+  - `assets/audio/livre/efeitos/combate_esquiva_2.ogg`
+  - `assets/audio/livre/efeitos/combate_esquiva_3.ogg`
+- [ ] `sfx.combate.golpe`
+  - `assets/audio/livre/efeitos/combate_golpe_1.ogg`
+  - `assets/audio/livre/efeitos/combate_golpe_2.ogg`
+  - `assets/audio/livre/efeitos/combate_golpe_3.ogg`
+- [ ] `sfx.combate.impacto.corte`
+  - `assets/audio/livre/efeitos/combate_impacto_corte_1.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_corte_2.ogg`
+- [ ] `sfx.combate.impacto.pancada`
+  - `assets/audio/livre/efeitos/combate_impacto_pancada_1.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_pancada_2.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_pancada_3.ogg`
+- [ ] `sfx.combate.impacto.punho`
+  - `assets/audio/livre/efeitos/combate_impacto_punho_1.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_punho_2.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_punho_3.ogg`
+- [ ] `sfx.combate.impacto.terra`
+  - `assets/audio/livre/efeitos/combate_impacto_terra_1.ogg`
+  - `assets/audio/livre/efeitos/combate_impacto_terra_2.ogg`
+- [ ] `sfx.combate.lobo`
+  - `assets/audio/livre/efeitos/combate_lobo_1.ogg`
+  - `assets/audio/livre/efeitos/combate_lobo_2.ogg`
+  - `assets/audio/livre/efeitos/combate_lobo_3.ogg`
+  - `assets/audio/livre/efeitos/combate_lobo_4.ogg`
+- [ ] `sfx.combate.uivo`
+  - `assets/audio/livre/efeitos/combate_uivo_1.ogg`
+- [ ] `sfx.combate.vulto`
+  - `assets/audio/livre/efeitos/combate_vulto_1.ogg`
+  - `assets/audio/livre/efeitos/combate_vulto_2.ogg`
+  - `assets/audio/livre/efeitos/combate_vulto_3.ogg`
+  - `assets/audio/livre/efeitos/combate_vulto_4.ogg`
+  - `assets/audio/livre/efeitos/combate_vulto_5.ogg`
+- [ ] `sfx.comer`
+  - `assets/audio/livre/efeitos/comer_1.ogg`
+  - `assets/audio/livre/efeitos/comer_2.ogg`
+  - `assets/audio/livre/efeitos/comer_3.ogg`
+  - `assets/audio/livre/efeitos/comer_4.ogg`
+- [ ] `sfx.copo`
+  - `assets/audio/livre/efeitos/copo_1.ogg`
+- [ ] `sfx.dados`
+  - `assets/audio/livre/efeitos/dados_1.ogg`
+  - `assets/audio/livre/efeitos/dados_2.ogg`
+  - `assets/audio/livre/efeitos/dados_3.ogg`
+- [ ] `sfx.derrota` (**provisório**)
+  - `assets/audio/efeitos/derrota.ogg`
+- [ ] `sfx.fenomeno.arvore` (**provisório**)
+  - `assets/audio/efeitos/arvore.ogg`
+- [ ] `sfx.fenomeno.eco` (**provisório**)
+  - `assets/audio/efeitos/eco.ogg`
+- [ ] `sfx.item`
+  - `assets/audio/livre/efeitos/item_1.ogg`
+  - `assets/audio/livre/efeitos/item_2.ogg`
+  - `assets/audio/livre/efeitos/item_3.ogg`
+  - `assets/audio/livre/efeitos/item_4.ogg`
+  - `assets/audio/livre/efeitos/item_5.ogg`
+- [ ] `sfx.moedas`
+  - `assets/audio/livre/efeitos/moedas_1.ogg`
+  - `assets/audio/livre/efeitos/moedas_2.ogg`
+  - `assets/audio/livre/efeitos/moedas_3.ogg`
+  - `assets/audio/livre/efeitos/moedas_4.ogg`
+  - `assets/audio/livre/efeitos/moedas_5.ogg`
+- [ ] `sfx.oficio.agua`
+  - `assets/audio/livre/efeitos/oficio_agua_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_agua_2.ogg`
+  - `assets/audio/livre/efeitos/oficio_agua_3.ogg`
+- [ ] `sfx.oficio.fardo`
+  - `assets/audio/livre/efeitos/oficio_fardo_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_fardo_2.ogg`
+  - `assets/audio/livre/efeitos/oficio_fardo_3.ogg`
+- [ ] `sfx.oficio.louca`
+  - `assets/audio/livre/efeitos/oficio_louca_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_louca_2.ogg`
+  - `assets/audio/livre/efeitos/oficio_louca_3.ogg`
+  - `assets/audio/livre/efeitos/oficio_louca_4.ogg`
+- [ ] `sfx.oficio.madeira`
+  - `assets/audio/livre/efeitos/oficio_madeira_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_madeira_2.ogg`
+  - `assets/audio/livre/efeitos/oficio_madeira_3.ogg`
+- [ ] `sfx.oficio.martelo`
+  - `assets/audio/livre/efeitos/oficio_martelo_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_martelo_2.ogg`
+- [ ] `sfx.oficio.papel`
+  - `assets/audio/livre/efeitos/oficio_papel_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_papel_2.ogg`
+- [ ] `sfx.oficio.terra`
+  - `assets/audio/livre/efeitos/oficio_terra_1.ogg`
+  - `assets/audio/livre/efeitos/oficio_terra_2.ogg`
+  - `assets/audio/livre/efeitos/oficio_terra_3.ogg`
+- [ ] `sfx.passo.madeira`
+  - `assets/audio/livre/efeitos/passo_madeira_1.ogg`
+  - `assets/audio/livre/efeitos/passo_madeira_2.ogg`
+  - `assets/audio/livre/efeitos/passo_madeira_3.ogg`
+  - `assets/audio/livre/efeitos/passo_madeira_4.ogg`
+- [ ] `sfx.passo.pedra`
+  - `assets/audio/livre/efeitos/passo_pedra_1.ogg`
+  - `assets/audio/livre/efeitos/passo_pedra_2.ogg`
+  - `assets/audio/livre/efeitos/passo_pedra_3.ogg`
+  - `assets/audio/livre/efeitos/passo_pedra_4.ogg`
+- [ ] `sfx.passo.terra`
+  - `assets/audio/livre/efeitos/passo_terra_1.ogg`
+  - `assets/audio/livre/efeitos/passo_terra_2.ogg`
+  - `assets/audio/livre/efeitos/passo_terra_3.ogg`
+  - `assets/audio/livre/efeitos/passo_terra_4.ogg`
+  - `assets/audio/livre/efeitos/passo_terra_5.ogg`
+- [ ] `sfx.porta`
+  - `assets/audio/livre/efeitos/porta_1.ogg`
+  - `assets/audio/livre/efeitos/porta_2.ogg`
+  - `assets/audio/livre/efeitos/porta_3.ogg`
+- [ ] `sfx.trabalho`
+  - `assets/audio/livre/efeitos/trabalho_1.ogg`
+  - `assets/audio/livre/efeitos/trabalho_2.ogg`
+  - `assets/audio/livre/efeitos/trabalho_3.ogg`
+- [ ] `sfx.ui.anotado`
+  - `assets/audio/livre/efeitos/ui_anotado_1.ogg`
+- [ ] `sfx.ui.clique`
+  - `assets/audio/livre/efeitos/ui_clique_1.ogg`
+  - `assets/audio/livre/efeitos/ui_clique_2.ogg`
+  - `assets/audio/livre/efeitos/ui_clique_3.ogg`
+- [ ] `sfx.ui.pagina`
+  - `assets/audio/livre/efeitos/ui_pagina_1.ogg`
+  - `assets/audio/livre/efeitos/ui_pagina_2.ogg`
+  - `assets/audio/livre/efeitos/ui_pagina_3.ogg`
+  - `assets/audio/livre/efeitos/ui_pagina_4.ogg`
