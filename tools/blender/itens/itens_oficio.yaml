@@ -1,0 +1,54 @@
+# Ícones dos itens (D-262): peças de ofício, papéis e cadernos que ainda eram placeholder. Um modelo por item
+# (itens/modelos.py, função = id do item); 32×32 px de arte, asset icone.<id>.
+tipo: itens
+id: itens_oficio
+lado: 32
+ancora: [16, 31]
+recortar: false
+manifesto:
+  - {id: icone.sucata, folhas: [sucata]}
+  - {id: icone.rebite, folhas: [rebite]}
+  - {id: icone.grampo, folhas: [grampo]}
+  - {id: icone.fivela, folhas: [fivela]}
+  - {id: icone.gancho, folhas: [gancho]}
+  - {id: icone.cunha, folhas: [cunha]}
+  - {id: icone.corrente, folhas: [corrente]}
+  - {id: icone.dobradica, folhas: [dobradica]}
+  - {id: icone.ferradura, folhas: [ferradura]}
+  - {id: icone.cabo_ferramenta, folhas: [cabo_ferramenta]}
+  - {id: icone.faca_simples, folhas: [faca_simples]}
+  - {id: icone.engrenagem_boa, folhas: [engrenagem_boa]}
+  - {id: icone.aviso_entreposto, folhas: [aviso_entreposto]}
+  - {id: icone.bilhete_quirino, folhas: [bilhete_quirino]}
+  - {id: icone.carta_cap1, folhas: [carta_cap1]}
+  - {id: icone.carta_cap1_fornal, folhas: [carta_cap1_fornal]}
+  - {id: icone.edital_tracado, folhas: [edital_tracado]}
+  - {id: icone.papel_rota, folhas: [papel_rota]}
+  - {id: icone.papel_transferencia, folhas: [papel_transferencia]}
+  - {id: icone.caderno_garran, folhas: [caderno_garran]}
+  - {id: icone.livro_do_forno, folhas: [livro_do_forno]}
+  - {id: icone.tabela_turnos, folhas: [tabela_turnos]}
+elementos:
+  - {nome: sucata, elev: 55, pose: [0, 0, 0]}
+  - {nome: rebite, elev: 60, pose: [0, 0, 0]}
+  - {nome: grampo, elev: 65, pose: [0, 0, 20]}
+  - {nome: fivela, elev: 60, pose: [0, 0, 15]}
+  - {nome: gancho, elev: 65, pose: [0, 0, -20]}
+  - {nome: cunha, elev: 40, pose: [0, 0, 25]}
+  - {nome: corrente, elev: 60, pose: [0, 0, 0]}
+  - {nome: dobradica, elev: 60, pose: [0, 0, 12]}
+  - {nome: ferradura, elev: 65, pose: [0, 0, 15]}
+  - {nome: cabo_ferramenta, elev: 55, pose: [0, 0, 35]}
+  - {nome: faca_simples, elev: 60, pose: [0, 0, 35]}
+  - {nome: engrenagem_boa, elev: 52, pose: [0, 0, 8]}
+  - {nome: aviso_entreposto, elev: 65, pose: [0, 0, -7]}
+  - {nome: bilhete_quirino, elev: 65, pose: [0, 0, 8]}
+  - {nome: carta_cap1, elev: 62, pose: [0, 0, -10]}
+  - {nome: carta_cap1_fornal, elev: 60, pose: [0, 0, 12]}
+  - {nome: edital_tracado, elev: 68, pose: [0, 0, 6]}
+  - {nome: papel_rota, elev: 68, pose: [0, 0, -4]}
+  - {nome: papel_transferencia, elev: 58, pose: [0, 0, -14]}
+  - {nome: caderno_garran, elev: 55, pose: [0, 0, 20]}
+  - {nome: livro_do_forno, elev: 55, pose: [0, 0, -18]}
+  - {nome: tabela_turnos, elev: 62, pose: [0, 0, 0]}
+pixelizador: {ambiente: 0.40, difusa: 0.55, limiar_profundidade: 0.06}

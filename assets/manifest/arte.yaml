@@ -748,6 +748,17 @@
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.aviso_entreposto"
+  type: "sprite"
+  file: "arte/itens/aviso_entreposto.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/aviso_entreposto.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.banquinho"
   type: "sprite"
   file: "arte/itens/banquinho.png"
@@ -770,6 +781,17 @@
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.bilhete_quirino"
+  type: "sprite"
+  file: "arte/itens/bilhete_quirino.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/bilhete_quirino.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.biscoito"
   type: "sprite"
   file: "arte/itens/biscoito.png"
@@ -802,6 +824,28 @@
   scale: 2
   set: "comum"
   source: "Blender (tools/blender/itens/itens_lanternas.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.cabo_ferramenta"
+  type: "sprite"
+  file: "arte/itens/cabo_ferramenta.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/cabo_ferramenta.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.caderno_garran"
+  type: "sprite"
+  file: "arte/itens/caderno_garran.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/caderno_garran.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.cajado"
   type: "sprite"
@@ -869,6 +913,28 @@
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.carta_cap1"
+  type: "sprite"
+  file: "arte/itens/carta_cap1.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/carta_cap1.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.carta_cap1_fornal"
+  type: "sprite"
+  file: "arte/itens/carta_cap1_fornal.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/carta_cap1_fornal.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.carta_iria"
   type: "sprite"
   file: "arte/itens/carta_iria.png"
@@ -979,6 +1045,17 @@
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.corrente"
+  type: "sprite"
+  file: "arte/itens/corrente.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/corrente.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.couro"
   type: "sprite"
   file: "arte/itens/couro.png"
@@ -990,6 +1067,28 @@
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.cunha"
+  type: "sprite"
+  file: "arte/itens/cunha.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/cunha.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.dobradica"
+  type: "sprite"
+  file: "arte/itens/dobradica.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/dobradica.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.edital_caldris"
   type: "sprite"
   file: "arte/itens/edital_caldris.png"
@@ -1001,6 +1100,28 @@
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.edital_tracado"
+  type: "sprite"
+  file: "arte/itens/edital_tracado.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/edital_tracado.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.engrenagem_boa"
+  type: "sprite"
+  file: "arte/itens/engrenagem_boa.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/engrenagem_boa.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.ervas"
   type: "sprite"
   file: "arte/itens/ervas.png"
@@ -1056,6 +1177,17 @@
   source: "Blender (tools/blender/itens/itens_equipamento.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.faca_simples"
+  type: "sprite"
+  file: "arte/itens/faca_simples.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/faca_simples.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.farinha"
   type: "sprite"
   file: "arte/itens/farinha.png"
@@ -1067,6 +1199,17 @@
   source: "Blender (tools/blender/itens/itens_materiais.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.ferradura"
+  type: "sprite"
+  file: "arte/itens/ferradura.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/ferradura.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.ferro"
   type: "sprite"
   file: "arte/itens/ferro.png"
@@ -1089,6 +1232,17 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.fivela"
+  type: "sprite"
+  file: "arte/itens/fivela.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/fivela.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.gaita_damiao"
   type: "sprite"
   file: "arte/itens/gaita_damiao.png"
@@ -1099,6 +1253,17 @@
   scale: 2
   set: "comum"
   source: "Blender (tools/blender/itens/itens_demo3.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.gancho"
+  type: "sprite"
+  file: "arte/itens/gancho.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/gancho.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
   license: "proprio"
 - id: "icone.garrafa"
   type: "sprite"
@@ -1122,6 +1287,17 @@
   source: "Blender (tools/blender/itens/itens_roupa.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.grampo"
+  type: "sprite"
+  file: "arte/itens/grampo.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/grampo.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.lamparina"
   type: "sprite"
   file: "arte/itens/lamparina.png"
@@ -1221,6 +1397,17 @@
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.livro_do_forno"
+  type: "sprite"
+  file: "arte/itens/livro_do_forno.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/livro_do_forno.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.livro_enterros"
   type: "sprite"
   file: "arte/itens/livro_enterros.png"
@@ -1375,6 +1562,28 @@
   source: "Blender (tools/blender/itens/itens_documentos.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.papel_rota"
+  type: "sprite"
+  file: "arte/itens/papel_rota.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/papel_rota.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.papel_transferencia"
+  type: "sprite"
+  file: "arte/itens/papel_transferencia.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/papel_transferencia.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.pele_lobo"
   type: "sprite"
   file: "arte/itens/pele_lobo.png"
@@ -1430,6 +1639,17 @@
   source: "Blender (tools/blender/itens/itens_comida.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.rebite"
+  type: "sprite"
+  file: "arte/itens/rebite.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/rebite.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.recibo_rota"
   type: "sprite"
   file: "arte/itens/recibo_rota.png"
@@ -1507,6 +1727,28 @@
   source: "Blender (tools/blender/itens/itens_ferrugem.yaml) + pixelizador"
   license: "proprio"
   set: "comum"
+- id: "icone.sucata"
+  type: "sprite"
+  file: "arte/itens/sucata.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/sucata.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
+- id: "icone.tabela_turnos"
+  type: "sprite"
+  file: "arte/itens/tabela_turnos.png"
+  anchor:
+  - 16.0
+  - 31.0
+  meta: "arte/itens/tabela_turnos.json"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/itens/itens_oficio.yaml) + pixelizador"
+  license: "proprio"
 - id: "icone.tracado_agrimensora"
   type: "sprite"
   file: "arte/itens/tracado_agrimensora.png"

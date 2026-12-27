@@ -1758,6 +1758,325 @@ def banquinho(el):
     ob("banq_travessas", lambda bm: [tubo(bm, (-0.088, -0.032, 0.085), (0.088, -0.032, 0.085), 0.008, seg=6)], escura)
 
 
+# ================================================================== D-262: peças, papéis e cadernos do ofício
+
+def _ferro_claro(nome="peca"):
+    """Ferro de peça pequena: mais claro que o das armas, para não virar mancha na mochila."""
+    return mat(nome, "cabelo_grisalho", k=0.1, tons=[0, 3], ruido=70)
+
+
+def sucata(el):
+    velho = mat("sucata_ferrugem", "ferrugem", k=0.3, ruido=60)
+    liso = _ferro_claro("sucata_ferro")
+    ob("sucata_chapa", lambda bm: prisma(bm, [(-0.07, -0.03), (0.02, -0.055), (0.05, -0.005), (0.0, 0.04),
+                                              (-0.06, 0.025)], 0.0, 0.012), velho)
+    ob("sucata_cano", lambda bm: cano(bm, [(-0.085, 0.035, 0.02), (0.01, -0.005, 0.03), (0.085, -0.035, 0.022),
+                                           (0.095, 0.01, 0.022)], 0.011, seg=7), liso, suave=True)
+    ob("sucata_aro", lambda bm: toro(bm, (0.04, 0.038, 0.014), 0.028, 0.008, seg=14, segr=5, arco=math.radians(250)), velho)
+
+
+def rebite(el):
+    metal = _ferro_claro("rebite")
+
+    def punhado(bm):
+        for (x, y, ang) in ((-0.042, 0.012, 20), (0.012, -0.03, -40), (0.04, 0.028, 80)):
+            a = math.radians(ang)
+            d = Vector((math.cos(a), math.sin(a), 0))
+            c = Vector((x, y, 0.012))
+            tubo(bm, c - d * 0.02, c + d * 0.022, 0.0095, seg=8)
+            tubo(bm, c - d * 0.03, c - d * 0.018, 0.022, 0.018, seg=10)
+    ob("rebites", punhado, metal, suave=False)
+
+
+def grampo(el):
+    metal = _ferro_claro("grampo")
+    # travessa reta e duas pontas afiadas: não se confunde com a ferradura
+    ob("grampo", lambda bm: [tubo(bm, (-0.06, 0.035, 0.012), (0.06, 0.035, 0.012), 0.012, seg=7)] + [
+        cano(bm, [(x, 0.042, 0.012), (x, -0.01, 0.012), (x, -0.052, 0.012)], [0.012, 0.011, 0.001], seg=7)
+        for x in (-0.054, 0.054)], metal)
+
+
+def fivela(el):
+    latao = mat("fivela_latao", "latao", k=0.15, ruido=60)
+    ferro_ = _ferro_claro("fivela_pino")
+    ob("fivela_aro", lambda bm: cano(bm, [(-0.052, -0.042, 0.01), (0.04, -0.042, 0.01), (0.058, -0.02, 0.01),
+                                          (0.058, 0.02, 0.01), (0.04, 0.042, 0.01), (-0.052, 0.042, 0.01),
+                                          (-0.052, -0.046, 0.01)], 0.0095, seg=7), latao, suave=True)
+    ob("fivela_pino", lambda bm: cano(bm, [(-0.052, 0.0, 0.016), (0.02, 0.0, 0.022), (0.072, 0.0, 0.018)],
+                                      [0.009, 0.0075, 0.004], seg=7), ferro_, suave=True)
+    ob("fivela_tira", lambda bm: caixa(bm, (-0.075, 0.0, 0.006), (0.052, 0.05, 0.008)),
+       mat("fivela_couro", "couro", k=0.2, tons=[1, 4]))
+
+
+def gancho(el):
+    metal = _ferro_claro("gancho")
+    ob("gancho", lambda bm: cano(bm, [(0.0, 0.095, 0.012), (0.0, -0.015, 0.012), (-0.008, -0.055, 0.012),
+                                      (-0.035, -0.072, 0.012), (-0.062, -0.055, 0.012), (-0.066, -0.02, 0.012),
+                                      (-0.056, 0.008, 0.012)], [0.012, 0.012, 0.012, 0.012, 0.011, 0.009, 0.003], seg=8),
+       metal, suave=True)
+    ob("gancho_olhal", lambda bm: toro(bm, (0.0, 0.112, 0.012), 0.018, 0.0085, seg=14, segr=6), metal, suave=True)
+
+
+def cunha(el):
+    pau = mat("cunha_pau", "madeira_clara", k=0.25, ruido=1.0, ruido_eixos=(6, 90, 90))
+    topo = mat("cunha_topo", "palha", k=0.2, tons=[2, 5])
+
+    def corpo(bm):
+        pts = [(-0.085, -0.04), (0.095, -0.004), (0.095, 0.006), (-0.085, 0.04)]
+        prisma(bm, pts, 0.0, 0.05)
+        pintar(bm, lambda c, f: 1 if c.x < -0.08 else 0)
+    ob("cunha", corpo, [pau, topo])
+
+
+def corrente(el):
+    metal = _ferro_claro("corrente")
+
+    def elos(bm):
+        pts = [(-0.082, 0.036, 0), (-0.042, 0.012, 1), (0.0, -0.004, 0), (0.042, -0.014, 1), (0.084, -0.038, 0)]
+        for i, (x, y, em_pe) in enumerate(pts):
+            R = Matrix.Rotation(math.radians(-27), 4, "Z")
+            if em_pe:
+                R = R @ Matrix.Rotation(math.radians(72), 4, "X")
+            M = R @ Matrix.Diagonal((1.35, 1.0, 1.0, 1.0))
+            toro(bm, (x, y, 0.016), 0.022 + 0.002 * (i % 2), 0.0075, seg=14, segr=5, M=M)
+    ob("corrente", elos, metal, suave=True)
+
+
+def dobradica(el):
+    metal = _ferro_claro("dobradica")
+    furo = tinta("quase_preto", "dobradica_furo")
+
+    def abas(bm):
+        caixa(bm, (-0.04, 0.0, 0.004), (0.062, 0.11, 0.008))
+        caixa(bm, (0.04, 0.0, 0.004), (0.062, 0.11, 0.008))
+    ob("dobradica_abas", abas, metal)
+    ob("dobradica_pino", lambda bm: [tubo(bm, (0, a, 0.012), (0, b, 0.012), 0.014, seg=10)
+                                     for a, b in ((-0.062, -0.024), (-0.018, 0.018), (0.024, 0.062))], metal, suave=True)
+    ob("dobradica_furos", lambda bm: [torno(bm, [(0.01, 0.0), (0.01, 0.0095)], seg=10, c=(x, y, 0.0))
+                                      for x in (-0.043, 0.043) for y in (-0.03, 0.03)], furo)
+
+
+def ferradura(el):
+    metal = _ferro_claro("ferradura")
+    furo = tinta("quase_preto", "ferradura_furo")
+    fora = [(0.0, 0.085), (0.045, 0.072), (0.07, 0.03), (0.066, -0.03), (0.055, -0.08), (0.03, -0.08),
+            (0.038, -0.03), (0.04, 0.015), (0.026, 0.045), (0.0, 0.055)]
+    ob("ferradura", lambda bm: [prisma(bm, fora, 0.0, 0.014),
+                                prisma(bm, [(-x, y) for x, y in reversed(fora)], 0.0, 0.014)], metal)
+    ob("ferradura_cravos", lambda bm: [torno(bm, [(0.006, 0.0), (0.006, 0.0155)], seg=8, c=(s * x, y, 0.0))
+                                       for s in (-1, 1) for x, y in ((0.03, 0.062), (0.054, 0.015), (0.048, -0.045))], furo)
+
+
+def cabo_ferramenta(el):
+    ob("cabo_pau", lambda bm: cano(bm, [(-0.17, 0.0, 0.02), (-0.14, 0.0, 0.02), (-0.02, 0.004, 0.02),
+                                        (0.11, -0.003, 0.02), (0.165, 0.0, 0.02)], [0.026, 0.019, 0.018, 0.022, 0.024], seg=10),
+       _madeira(), suave=True)
+    ob("cabo_amarra", lambda bm: tubo(bm, (-0.125, 0.0, 0.02), (-0.06, 0.003, 0.02), 0.022, seg=10),
+       mat("cabo_couro", "couro", k=0.1, tons=[1, 4]), suave=True)
+
+
+def faca_simples(el):
+    cabo = mat("faca_s_cabo", "madeira_clara", k=0.15, ruido=1.0, ruido_eixos=(6, 90, 90))
+    ob("faca_s_cabo", lambda bm: barra(bm, (-0.13, 0, 0.012), (-0.02, 0, 0.012), 0.034, 0.02), cabo)
+    ob("faca_s_fio", lambda bm: [caixa(bm, (x, 0, 0.012), (0.012, 0.038, 0.024)) for x in (-0.075, -0.032)],
+       mat("faca_s_fio", "palha", k=0.0, tons=[1, 4]))
+    ob("faca_s_lamina", lambda bm: prisma(bm, [(-0.02, 0.018), (0.09, 0.02), (0.135, -0.012), (-0.02, -0.014)],
+                                          0.008, 0.015), _fio())
+
+
+def engrenagem_boa(el):
+    metal = _ferro_claro("engrenagem")
+    marca = tinta("quase_preto", "engrenagem_marca")
+    pts = []
+    for i in range(10):
+        a = 2 * math.pi * i / 10
+        for da, r in ((-0.2, 0.062), (-0.11, 0.086), (0.11, 0.086), (0.2, 0.062)):
+            pts.append((r * math.cos(a + da), r * math.sin(a + da)))
+    ob("engrenagem", lambda bm: prisma(bm, pts, 0.0, 0.026), metal)
+    ob("engrenagem_cubo", lambda bm: torno(bm, [(0.031, 0.026), (0.029, 0.036), (0.022, 0.037)], seg=18), metal, suave=True)
+    ob("engrenagem_eixo", lambda bm: torno(bm, [(0.013, 0.03), (0.013, 0.0385)], seg=12), marca)
+    ob("engrenagem_selo", lambda bm: caixa(bm, (0.0, -0.047, 0.027), (0.018, 0.012, 0.002)), marca)
+
+
+# ---------- papéis: a silhueta e a mancha de cor é que os distinguem
+
+def _folha(nome, material, w, h, escrita, linhas_y, x0, x1, seed, extra_cor=None, manter=None, outros=()):
+    rng = random.Random(seed)
+    linhas = faixas(linhas_y, 0.0075, x0, x1, rng, var=0.3)
+
+    def cor(x, y):
+        k = extra_cor(x, y) if extra_cor else 0
+        return k if k else (1 if linhas(x, y) else 0)
+    return _papel(nome, material, -w / 2, w / 2, -h / 2, h / 2, manter=manter,
+                  z=lambda x, y: 0.003 * noise.noise(Vector((x * 9, y * 9, seed))), cor=cor, extra=(escrita, *outros))
+
+
+def aviso_entreposto(el):
+    papel = mat("aviso", "linho", k=0.05, tons=[3, 5], luz_min=0.2)
+    escrita = tinta("quase_preto", "aviso_tinta")
+
+    def manter(x, y):     # canto de baixo à esquerda arrancado
+        return (x + 0.085) + (y + 0.11) > 0.05 + 0.008 * math.sin(x * 240)
+    _folha("aviso", papel, 0.17, 0.22, escrita, [0.045, 0.02, -0.005, -0.03, -0.055], -0.06, 0.062, 41, manter=manter,
+           extra_cor=lambda x, y: 1 if abs(y - 0.075) < 0.01 and abs(x) < 0.05 else 0)
+    ob("aviso_cera", lambda bm: torno(bm, [(0.02, 0.0), (0.022, 0.007), (0.012, 0.011)], seg=12, c=(0.0, 0.102, 0.003)),
+       mat("aviso_cera", "tecido_vermelho", k=0.1, tons=[1, 4]), suave=True)
+
+
+def bilhete_quirino(el):
+    papel = mat("retalho", "palha", k=0.15, tons=[2, 5], ruido=40)
+    escrita = tinta("tecido_marrom", "retalho_tinta")
+    rio = tinta("tecido_azul", "retalho_rio")
+
+    def manter(x, y):     # retalho: bordas irregulares
+        return (abs(x) < 0.086 + 0.006 * math.sin(y * 90)) and (abs(y) < 0.064 + 0.005 * math.sin(x * 70)) and x - y < 0.125
+
+    def extra_cor(x, y):
+        if abs(y - (0.03 + 0.02 * math.sin(x * 45))) < 0.005 and x > -0.03:
+            return 2      # o rio do mapa, no avesso
+        if any(abs(y - k) < 0.0038 and -0.055 < x < 0.035 for k in (-0.03, -0.042)):
+            return 1      # sublinhado forte
+        return 0
+    _folha("retalho", papel, 0.2, 0.15, escrita, [0.006, -0.014], -0.06, 0.05, 43, extra_cor=extra_cor, manter=manter,
+           outros=(rio,))
+
+
+def carta_cap1(el):
+    papel = mat("envelope", "linho", k=0.05, tons=[3, 5], luz_min=0.2)
+    dobra = tinta("tecido_cinza", "envelope_dobra")
+    nome = tinta("tecido_marrom", "envelope_nome")
+
+    def cor(x, y):
+        if y > -0.005 and abs(y - (0.058 - abs(x) * 0.6)) < 0.0035:
+            return 1      # a aba
+        return 2 if abs(y + 0.04) < 0.0045 and -0.04 < x < 0.035 else 0
+    _papel("envelope", papel, -0.095, 0.095, -0.062, 0.062, z=lambda x, y: 0.0, cor=cor, extra=(dobra, nome))
+    ob("envelope_cera", lambda bm: torno(bm, [(0.02, 0.0), (0.022, 0.006), (0.013, 0.01), (0.0, 0.01)], seg=12,
+                                         c=(0.0, 0.0, 0.002)), mat("envelope_cera", "tecido_vermelho", k=0.1, tons=[1, 4]),
+       suave=True)
+
+
+def carta_cap1_fornal(el):
+    papel = mat("pardo", "palha", k=0.1, tons=[1, 4], ruido=40)
+    vinco = tinta("tecido_marrom", "pardo_vinco")
+    lapis = tinta("quase_preto", "pardo_lapis")
+
+    def cor(x, y):
+        if abs(x) < 0.0028 or abs(y - 0.012) < 0.0028:
+            return 1
+        return 2 if abs(y + 0.035) < 0.0045 and -0.055 < x < -0.008 else (2 if abs(y + 0.05) < 0.0035 and -0.045 < x < -0.018 else 0)
+    _papel("pardo", papel, -0.072, 0.072, -0.085, 0.085, z=lambda x, y: 0.01 * abs(x) / 0.072 + 0.006 * abs(y) / 0.085,
+           cor=cor, extra=(vinco, lapis))
+    ob("pardo_marca", lambda bm: torno(bm, [(0.018, 0.0), (0.018, 0.002)], seg=10, c=(0.036, 0.048, 0.01)),
+       mat("pardo_marca", "tecido_azul", k=0.0, tons=[1, 4]))
+
+
+def edital_tracado(el):
+    papel = mat("tracado_ed", "flor_branca", k=0.05)
+    escrita = tinta("quase_preto", "tracado_ed_tinta")
+    fresca = tinta("tecido_azul", "tracado_ed_nova")
+
+    def manter(x, y):     # arrancado em cima, do canto da esquerda
+        return (-x - 0.02) + (y - 0.06) < 0.045 + 0.008 * math.sin(y * 260)
+
+    def extra_cor(x, y):
+        if abs(y - 0.082) < 0.011 and -0.02 < x < 0.062:
+            return 1
+        return 2 if abs(y + 0.088) < 0.0065 and -0.062 < x < 0.04 else 0
+    _folha("tracado_ed", papel, 0.16, 0.23, escrita, [0.045, 0.022, -0.001, -0.024, -0.047], -0.062, 0.062, 47,
+           extra_cor=extra_cor, manter=manter, outros=(fresca,))
+
+
+def papel_rota(el):
+    papel = mat("rota_folha", "linho", k=0.05, tons=[2, 5], luz_min=0.15)
+    escrita = tinta("tecido_marrom", "rota_tinta")
+    _folha("rota_folha", papel, 0.2, 0.17, escrita, [0.035, 0.01, -0.015, -0.04], -0.065, 0.065, 53,
+           extra_cor=lambda x, y: 1 if abs(y - 0.058) < 0.008 and abs(x) < 0.04 else 0)
+    pregos_ = (((-0.082, 0.068), "cabelo_grisalho"), ((0.082, 0.068), "cabelo_grisalho"),
+               ((-0.082, -0.068), "cabelo_grisalho"), ((0.082, -0.068), "ferrugem"))
+    for i, ((x, y), rampa) in enumerate(pregos_):
+        ob("rota_prego%d" % i, lambda bm, x=x, y=y: torno(bm, [(0.013, 0.0), (0.011, 0.009), (0.0, 0.011)], seg=10,
+                                                          c=(x, y, 0.002)), mat("rota_" + rampa, rampa, k=0.0), suave=True)
+
+
+def papel_transferencia(el):
+    papel = mat("transf", "linho", k=0.3, tons=[2, 5], ruido=50, luz_min=0.1)
+    escrita = tinta("tecido_marrom", "transf_tinta")
+    vinco = tinta("tecido_cinza", "transf_vinco")
+    carimbo = tinta("tecido_vermelho", "transf_carimbo")
+    rng = random.Random(59)
+    linhas = faixas([0.075, 0.055, 0.015, -0.005, -0.025], 0.007, -0.05, 0.05, rng, var=0.35)
+
+    def cor(x, y):
+        if abs(y - 0.037) < 0.003 or abs(y + 0.045) < 0.003:
+            return 2
+        if (x - 0.025) ** 2 + (y + 0.078) ** 2 < 0.02 ** 2:
+            return 3
+        return 1 if linhas(x, y) else 0
+
+    def relevo(x, y):     # dobrado em três e amassado
+        t = ((y + 0.11) / 0.073) % 2.0
+        return 0.014 * (t if t <= 1 else 2 - t) + 0.005 * noise.noise(Vector((x * 22, y * 22, 1)))
+    _papel("transf", papel, -0.072, 0.072, -0.11, 0.11, z=relevo, cor=cor, extra=(escrita, vinco, carimbo))
+
+
+# ---------- cadernos e a tábua
+
+def _caderno(nome, capa, w, h, e, giro=0.0):
+    folhas = mat(nome + "_folhas", "linho", k=0.3, ruido=1.0, ruido_eixos=(4, 4, 300), tons=[2, 5])
+    cant = 0.018
+
+    def capas(bm):
+        for z in (0.004, e - 0.004):
+            prisma(bm, [(-w / 2, -h / 2), (w / 2 - cant, -h / 2), (w / 2, -h / 2 + cant), (w / 2, h / 2 - cant),
+                        (w / 2 - cant, h / 2), (-w / 2, h / 2)], z - 0.004, z + 0.004)
+        tubo(bm, (-w / 2, -h / 2, e / 2), (-w / 2, h / 2, e / 2), e / 2, seg=10)
+    ob(nome + "_capa", capas, capa)
+    ob(nome + "_folhas", lambda bm: caixa(bm, (-0.004, 0, e / 2), (w - 0.016, h - 0.014, e - 0.012)), folhas)
+
+
+def caderno_garran(el):
+    capa = mat("garran", "couro", k=0.45, ruido=30, tons=[0, 3])
+    _caderno("garran", capa, 0.13, 0.17, 0.04)
+    ob("garran_tira", lambda bm: caixa(bm, (0.012, 0.0, 0.0415), (0.02, 0.178, 0.004)),
+       mat("garran_tira", "quase_preto", k=0.0))
+    ob("garran_racha", lambda bm: cano(bm, [(-0.05, 0.05, 0.041), (-0.025, 0.028, 0.041), (-0.032, 0.0, 0.041),
+                                            (-0.012, -0.03, 0.041)], 0.0035, seg=4),
+       mat("garran_racha", "palha", k=0.0, tons=[0, 3]))
+
+
+def livro_do_forno(el):
+    capa = mat("forno_capa", "tecido_cinza", k=0.4, ruido=45, tons=[1, 4])
+    _caderno("forno", capa, 0.15, 0.2, 0.048)
+    ob("forno_rotulo", lambda bm: caixa(bm, (0.004, 0.035, 0.0488), (0.085, 0.05, 0.002)),
+       mat("forno_rotulo", "palha", k=0.1, tons=[2, 5]))
+    ob("forno_letras", lambda bm: [caixa(bm, (0.004, y, 0.0502), (0.062, 0.007, 0.001)) for y in (0.046, 0.026)],
+       tinta("quase_preto", "forno_letras"))
+    ob("forno_fita", lambda bm: caixa(bm, (0.035, -0.105, 0.02), (0.016, 0.042, 0.004)),
+       mat("forno_fita", "tecido_vermelho", k=0.0))
+
+
+def tabela_turnos(el):
+    pau = mat("tabela_pau", "madeira", k=0.2, ruido=1.0, ruido_eixos=(6, 90, 90))
+    lousa = mat("tabela_lousa", "ardosia", k=0.15, ruido=30)
+    giz = tinta("flor_branca", "tabela_giz")
+    apagado = tinta("pedra_clara", "tabela_apagado")
+    ob("tabela_moldura", lambda bm: caixa(bm, (0.0, 0.0, 0.006), (0.2, 0.16, 0.012)), pau)
+
+    def cor(x, y):
+        if abs(x + 0.022) < 0.003 or abs(y - 0.03) < 0.003:
+            return 1
+        for ly in (0.008, -0.016, -0.04):
+            if abs(y - ly) < 0.004 and -0.068 < x < -0.036:
+                return 2      # os três nomes apagados
+            if abs(y - ly) < 0.004 and -0.008 < x < 0.062 - ly:
+                return 1
+        return 1 if abs(y - 0.048) < 0.005 and -0.055 < x < 0.05 else 0
+    _papel("tabela", lousa, -0.082, 0.082, -0.062, 0.062, z=lambda x, y: 0.0135, cor=cor, extra=(giz, apagado))
+    ob("tabela_cordao", lambda bm: cano(bm, [(-0.06, 0.08, 0.008), (0.0, 0.112, 0.008), (0.06, 0.08, 0.008)], 0.005, seg=5),
+       mat("tabela_cordao", "palha", k=0.0, tons=[1, 4]))
+
+
 MODELOS = {nome: f for nome, f in globals().items()
            if callable(f) and not nome.startswith("_") and getattr(f, "__module__", None) == __name__
            and f.__code__.co_varnames[:1] == ("el",)}
