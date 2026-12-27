@@ -264,6 +264,8 @@ public final class Apresentador {
                         deslizar(c.enemyId());
                         ctx.audio.sfx("sfx.combate.impacto.punho", 1f, 0.8f);
                     }
+                    if ("hesitou".equals(c.what()))   // D-252: viu o companheiro cair e parou um instante
+                        floaters.add(new Object[] {c.enemyId(), ctx.texts.get("combate.hesitou"), 1.1f, 1, false});
                     if ("guarda_quebrada".equals(c.what())) {
                         ctx.audio.sfx("sfx.combate.impacto.pancada", 1f, 0.7f);
                         if (mudou(events, c.enemyId(), "empurrado")) // sem golpe, o aviso vai sozinho

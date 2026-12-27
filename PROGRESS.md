@@ -1,6 +1,6 @@
 # PROGRESS — Dívida de Sal (nome interno: ETRAVA)
 
-Última atualização: 2026-12-26
+Última atualização: 2026-12-27
 
 ## Estado atual
 - **Fase atual:** **E — expansão** (D-142). Documentos em `docs/expansao/` (ler `README.md` e `QUADRO.md`).
@@ -8,7 +8,24 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Armas que se jogam diferente (D-251) — PARADA
+## Gente com medo (D-252) — PARADA
+**Feito (2026-12-27):** etapa 4 do combate de `demo/FECHAMENTO.md`.
+- **Coragem:** ver um companheiro cair assusta. Quem aguenta, vacila; quem não aguenta, rende-se ou foge. Só gente.
+- **Quem puxa o bando:** Cabeça do bando (estrada, Posto), Cabo sem baixa (portão de Brasa-Velha) e o brigão nas brigas. Derrubá-lo espanta os outros.
+
+**Como ver:** na estrada, console (F1): `encontro saqueadores_posto`, `puxar 1.4`; `derrubar saqueador` faz os outros vacilarem, `derrubar cabeca_bando` faz largarem. Capturas: `docs/capturas/medo/` (`-Proteiro=medo`). Medida: `gradlew :tools:lutas -Pconfig=medo`.
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. VT-01, VT-03, AT-16 e as sementes 2 e 3 não foram repetidos.
+
+**Não resolvido:**
+- Se o susto se percebe jogando, e se as falas soam bem, só o diretor julga.
+- Com Luta 5 e 30, mirar o chefe não é melhor que bater no mais perto; a vantagem só aparece com Luta alta.
+- Lutas de três contra um estreante sozinho continuam sem vitória no robô (já era assim).
+- O pacote 0.4.0 é anterior às etapas 1 a 4 do combate.
+
+**Próximo passo:** com o sim, etapa 5 do combate (ferida que fica: mão machucada rende menos no trabalho, e alguém repara).
+
+## Armas que se jogam diferente (D-251)
 **Feito (2026-12-26):** etapa 3 do combate de `demo/FECHAMENTO.md`.
 - **Faca** curta e rápida, melhor em quem ergueu o braço; **martelo** lento, abre a guarda; **lança curta** alcança longe e segura quem avança, ruim de perto. Cajado ganhou alcance; machadinha ficou igual.
 - **Guarda:** saqueador e desertor às vezes erguem os braços depois de apanhar. A placa ganha contorno de aço; o golpe comum mostra "aparou". Martelo, Q, E ou objeto de briga abrem.

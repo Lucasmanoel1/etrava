@@ -17,7 +17,7 @@ Hoje: golpe, golpe pesado, empurrão, esquiva e rendição, com poucos adversár
 1. **Peso:** aviso claro antes de cada golpe inimigo, pausa curta no impacto, recuo, som por material. **Feita** (D-249).
 2. **Briga não é guerra:** punho, garrafa e banco; quem apanha foge ou pede para parar; matar passa a ser escolha, não acidente. **Feita** (D-250).
 3. **Armas que se jogam diferente:** faca (perto e rápida), martelo (lenta, quebra guarda), lança curta (distância). **Feita** (D-251), na parada para jogar.
-4. **Gente com medo:** cada adversário tem coragem; derrubar o valentão espanta os outros.
+4. **Gente com medo:** cada adversário tem coragem; derrubar o valentão espanta os outros. **Feita** (D-252), na parada para jogar.
 5. **Ferida que fica:** mão machucada rende menos no trabalho, e alguém repara.
 
 Medida: um estreante vence a primeira briga em até três tentativas e sabe dizer por que perdeu a anterior.

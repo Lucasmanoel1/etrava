@@ -77,6 +77,8 @@ public final class Combat {
     public static final double RESOLVE_RANGE = 4, SURRENDER_RANGE = 9, STRIKE_RANGE = 2.2;
     /** D-250: segundos de combate que quem caiu fica desacordado antes de se levantar e ir embora. */
     public static final double DOWN_TIME = 45;
+    /** D-252: quanto para (s) quem vê um companheiro cair e ainda não desistiu. */
+    public static final double HESITATE_TIME = 0.8;
     /** D-250: alcance para agarrar um objeto de briga; e o {@code flee} de quem viu a arma sair: multiplicado, até o teto. */
     public static final double GRAB_RANGE = 2.2, BLADE_FLEE = 2, BLADE_FLEE_MAX = 0.9;
     /** Fugitivos e quem vai embora somem depois disto, ou quando ficam longe. */
@@ -859,21 +861,7 @@ public final class Combat {
         }
         double flee = flee(e, d);
         if (flee > 0 && e.health <= d.health() * flee && e.hostile()) {
-            if (d.human() && world.fluxos.de("combate").chance(d.surrender())) {
-                e.state = EnemyState.SURRENDERED;
-                e.path.clear();
-                e.moving = false;
-                world.attackTarget = null;
-                world.attackRepeat = false;
-                chronicle("combate.rendido", d.id(), d.displayName() + " se rendeu");
-                events.add(new SimEvent.EnemyChanged(e.id, "rendeu", d.line("rende")));
-            } else {
-                e.state = EnemyState.FLEE;
-                e.fleeSince = world.clock.tick();
-                e.path.clear();
-                chronicle("combate.fugiu", d.id(), d.displayName() + " fugiu");
-                events.add(new SimEvent.EnemyChanged(e.id, "fugiu", d.line("foge")));
-            }
+            largar(e, d, null, events);
             venceu(e, events);
         }
     }
@@ -899,7 +887,61 @@ public final class Combat {
         economy.train(FIGHTING, 1.0);
         chronicle("combate.derrubou", d.id(), d.displayName() + " caiu desacordado");
         events.add(new SimEvent.EnemyChanged(e.id, "caiu", d.line("cai")));
-        if (lutava) venceu(e, events);
+        if (lutava) {
+            abalar(e, d, events);
+            venceu(e, events);
+        }
+    }
+
+    /**
+     * D-252: quem vê um companheiro do mesmo encontro cair leva um susto do tamanho de quem caiu. Aguentando,
+     * para um instante e perde o golpe que armava; no limite da coragem, rende-se ou foge. Só a queda (ou a
+     * execução) assusta: rendição e fuga não, para não virar efeito dominó.
+     *
+     * @return quantos largaram a luta
+     */
+    private int abalar(EnemyState caido, EnemyDef quem, List<SimEvent> events) {
+        int largaram = 0;
+        boolean falou = false;
+        for (EnemyState e : world.enemies) {
+            EnemyDef d = def(e);
+            if (e == caido || d == null || d.courage() <= 0 || quem.dreadOr() <= 0 || !e.hostile()
+                    || !java.util.Objects.equals(e.encounter, caido.encounter)) continue;
+            e.abalo += quem.dreadOr();
+            if (e.abalo < d.courage()) {
+                e.staggerUntil = Math.max(e.staggerUntil, world.clock.tick() + ticks(HESITATE_TIME));
+                interromper(e);
+                e.path.clear();
+                events.add(new SimEvent.EnemyChanged(e.id, "hesitou", null));
+                continue;
+            }
+            String fala = falou ? null : d.line("medo"); // num bando, só o primeiro diz por quê
+            falou = true;
+            largar(e, d, fala, events);
+            largaram++;
+        }
+        return largaram;
+    }
+
+    /** O inimigo desiste: rende-se (gente, pela chance dele) ou foge. {@code fala} nula = a fala de sempre. */
+    private void largar(EnemyState e, EnemyDef d, String fala, List<SimEvent> events) {
+        if (d.human() && world.fluxos.de("combate").chance(d.surrender())) {
+            e.state = EnemyState.SURRENDERED;
+            e.path.clear();
+            e.moving = false;
+            if (e.id.equals(world.attackTarget)) {
+                world.attackTarget = null;
+                world.attackRepeat = false;
+            }
+            chronicle("combate.rendido", d.id(), d.displayName() + " se rendeu");
+            events.add(new SimEvent.EnemyChanged(e.id, "rendeu", fala != null ? fala : d.line("rende")));
+        } else {
+            e.state = EnemyState.FLEE;
+            e.fleeSince = world.clock.tick();
+            e.path.clear();
+            chronicle("combate.fugiu", d.id(), d.displayName() + " fugiu");
+            events.add(new SimEvent.EnemyChanged(e.id, "fugiu", fala != null ? fala : d.line("foge")));
+        }
     }
 
     void kill(EnemyState e, EnemyDef d, String how, List<SimEvent> events) {
@@ -911,7 +953,9 @@ public final class Combat {
         chronicle("combate.abateu", d.id(), d.displayName() + " (" + how + ")");
         events.add(new SimEvent.EnemyChanged(e.id, how, null));
         if (!e.revistado) loot(e, d, events);
-        if (lutava) venceu(e, events);
+        // D-252: ver executar quem já estava no chão também assusta
+        boolean assustou = (lutava || "executado".equals(how)) && abalar(e, d, events) > 0;
+        if (lutava || assustou) venceu(e, events);
     }
 
     private void loot(EnemyState e, EnemyDef d, List<SimEvent> events) {

@@ -12,10 +12,13 @@
 #   robs                           vencendo, leva dinheiro e coisas; também aceita a rendição do jogador
 #   recoil                         quanto o corpo cede ao apanhar: 1 = gente (padrão), mais = leve, menos = pesado
 #   guard                          chance de levantar a guarda depois de um golpe comum (0 a 1; D-251)
+#   courage / dread                sustos que aguenta antes de largar a luta (vazio = não se abala); quanto a queda
+#                                  dele assusta os companheiros (vazio = 1; 2 ou mais puxa o bando) (D-252)
 #   fearsLight                     hesita na luz de uma lamparina
 #   loot / money                   o que leva consigo
 #   lines                          falas: ataque, rende, foge, vence, poupado, saqueado, cai (ao cair),
-#                                  arma (quando o jogador puxa arma numa briga de mão; D-250)
+#                                  arma (quando o jogador puxa arma numa briga de mão; D-250),
+#                                  medo (ao desistir porque um companheiro caiu; D-252)
 # O texto é provisório até a leitura de tom do diretor.
 
 - id: lobo
@@ -50,6 +53,7 @@
   attackTime: 1.6
   windup: 0.5
   guard: 0.25
+  courage: 2
   aggro: 8
   leash: 20
   flee: 0.35
@@ -67,6 +71,7 @@
     poupado: "…Não vou esquecer."
     saqueado: "Leva. Leva e some."
     cai: "Era só a bolsa… só a bolsa…"
+    medo: "Derrubou. Derrubou mesmo. Eu não vi nada."
 
 # Q-07 (proposta, a aprovar): o que há na estrutura enterrada. Não tem nome, não fala e não
 # se explica. É fibra e terra que se move no escuro; recua diante da lamparina. Ninguém no
@@ -106,6 +111,7 @@
   attackTime: 1.6
   windup: 0.55
   guard: 0.5
+  courage: 2
   aggro: 9
   leash: 18
   flee: 0.3
@@ -121,6 +127,7 @@
     vence: "Viu? Não foi pessoal."
     poupado: "Vou lembrar disso. Não sei se é bom."
     cai: "Dá baixa… pode me dar baixa…"
+    medo: "De novo, não. Eu já vi isso acabar."
 # R6-06: animal de guarda; folha própria (R8-03).
 - id: cao_guarda
   name: Cão de guarda
@@ -158,6 +165,7 @@
   surrender: 0.7
   robs: true
   money: 3
+  courage: 2
   lines:
     ataque: "O Cosme mandou perguntar pela saúde. A sua."
     rende: "Está bem! Eu digo que não te achei."
@@ -183,6 +191,8 @@
   attackTime: 2.0
   windup: 0.7
   recoil: 0.8
+  courage: 3
+  dread: 2
   aggro: 22
   leash: 24
   flee: 0.2
@@ -196,6 +206,7 @@
     poupado: "Se perguntarem no canal, eu escorreguei."
     saqueado: "Isso era o almoço da semana, seu rato."
     cai: "No rosto não… no rosto, não…"
+    medo: "Me tira dessa. Carrego saca, não carrego defunto."
     arma: "Ei, ei! Era soco! Guarda essa merda!"
 
 # Bêbado: ri, erra, cai fácil e pede desculpa a quem não ofendeu.
@@ -212,6 +223,8 @@
   attackTime: 1.9
   windup: 0.55
   recoil: 1.2
+  courage: 2
+  dread: 0
   aggro: 22
   leash: 24
   flee: 0.45
@@ -225,4 +238,72 @@
     poupado: "Desculpa o que eu falei da sua mãe. Eu falei, não falei?"
     saqueado: "Leva, leva. Ia virar mijo mesmo."
     cai: "Quem foi que… apagou a luz…"
+    medo: "O grandão caiu? Então eu nunca estive aqui."
     arma: "Opa. Passou. Passou a bebedeira toda."
+
+# D-252: quem puxa o bando. Não aguenta mais que os outros, mas a queda dele os espanta.
+- id: cabeca_bando
+  name: Cabeça do bando
+  kind: humano
+  sprite: personagem.saqueador_b
+  health: 38
+  damage: 8
+  protection: 1
+  skill: 20
+  speed: 3.5
+  reach: 1.6
+  attackTime: 1.6
+  windup: 0.55
+  recoil: 0.8
+  guard: 0.15
+  courage: 4
+  dread: 3
+  aggro: 8
+  leash: 20
+  flee: 0.2
+  surrender: 0.4
+  robs: true
+  loot:
+    - {item: faca}
+    - {item: biscoito}
+  money: 9
+  lines:
+    ataque: "Eu falo, eles batem. Hoje eu também bato."
+    rende: "Está certo. Está certo. Eles não precisam saber como foi."
+    foge: "Vocês seguram. Eu volto com mais."
+    vence: "Conta para quem quiser. Diz que fui eu."
+    poupado: "Poupar é pior, sabia? Eles viram."
+    saqueado: "A parte deles também está aí. Agora explica você."
+    cai: "Levanta, seus… levanta vocês…"
+
+- id: cabo_desertor
+  name: Cabo sem baixa
+  kind: humano
+  sprite: personagem.desertor_b
+  health: 44
+  damage: 9
+  protection: 1
+  skill: 26
+  speed: 3.4
+  reach: 1.7
+  attackTime: 1.7
+  windup: 0.6
+  recoil: 0.8
+  guard: 0.3
+  courage: 4
+  dread: 3
+  aggro: 9
+  leash: 18
+  flee: 0.2
+  surrender: 0.5
+  robs: true
+  loot:
+    - {item: faca}
+  money: 8
+  lines:
+    ataque: "Formação! Vocês dois, por fora. Esse é meu."
+    rende: "Baixa a arma. É ordem. A minha também."
+    foge: "Recuar não é correr. Recuar não é correr."
+    vence: "Anota: resistência fraca."
+    poupado: "Um oficial teria me enforcado. Você não é oficial."
+    cai: "Segurem a linha… que linha…"

@@ -21,7 +21,8 @@
   area: estrada
   at: [curva_estrada, bosque_sul]
   enemies:
-    - {enemy: saqueador, qty: 2}
+    - {enemy: saqueador, qty: 1}
+    - {enemy: cabeca_bando, qty: 1}
   when: {all: [{time: {hourFrom: 16, hourTo: 23}}, {not: {arc: {id: h4_posto, stage: [defendido]}}}]}
   chance: 0.10
   cooldown: 48
@@ -31,7 +32,8 @@
   area: estrada
   at: [encruzilhada, bosque_sul]
   enemies:
-    - {enemy: saqueador, qty: 3}
+    - {enemy: saqueador, qty: 2}
+    - {enemy: cabeca_bando, qty: 1}
   when: {arc: {id: h4_posto, stage: ataque}}
   chance: 1.0
   cooldown: 24

@@ -477,10 +477,10 @@ public final class ComandosDeConsole {
                         e -> Math.hypot(e.x - v.playerX(), e.y - v.playerY()))).ifPresent(e -> ctx.sim.submit(new Command.Attack(e.id, true)));
                 return "";
             }
-            case "derrubar": { // D-250 (depuração, capturas): o inimigo de pé mais perto fica com vida 1 e o jogador bate até ele cair
+            case "derrubar": { // D-250 (depuração, capturas): derrubar [TIPO] → o inimigo de pé mais perto fica com vida 1 e o jogador bate até ele cair
                 EnemyState alvo = null;
                 for (var e : v.enemies())
-                    if (e.hostile() && (alvo == null || Math.hypot(e.x - v.playerX(), e.y - v.playerY())
+                    if (e.hostile() && (p.length < 2 || e.type.equals(p[1])) && (alvo == null || Math.hypot(e.x - v.playerX(), e.y - v.playerY())
                             < Math.hypot(alvo.x - v.playerX(), alvo.y - v.playerY()))) alvo = e;
                 if (alvo == null) return "ninguém para derrubar";
                 alvo.health = 1;

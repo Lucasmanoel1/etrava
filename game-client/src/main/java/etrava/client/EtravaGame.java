@@ -822,8 +822,8 @@ public final class EtravaGame extends ApplicationAdapter {
             ActorDraw d = drawOf(e.id);
             var def = ctx.content.enemies().get(e.type);
             if (d == null || def == null || EnemyState.DOWN.equals(e.state) || Math.hypot(d.x - me.x, d.y - me.y) > light) continue;
-            boolean inteira = etrava.client.app.Briga.placaInteira(hostis, e.id.equals(alvo), e.id.equals(entrada.hoverEnemy),
-                    apres.apanharam.containsKey(e.id));
+            boolean inteira = def.lidera() && e.hostile() || etrava.client.app.Briga.placaInteira(hostis, e.id.equals(alvo),
+                    e.id.equals(entrada.hoverEnemy), apres.apanharam.containsKey(e.id)); // D-252: quem puxa o bando se vê sempre
             if (inteira != (volta == 1)) continue;
             ctx.camera.worldPxToScreen(IsoProjection.sx(d.x, d.y), IsoProjection.sy(d.x, d.y, 0) + 108, px);
             float frac = (float) Math.max(0, e.health / def.health());

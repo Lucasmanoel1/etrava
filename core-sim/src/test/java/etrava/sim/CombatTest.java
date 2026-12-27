@@ -114,7 +114,7 @@ class CombatTest {
 
     @Test
     void conteudoDoM6CarregaEValida() {
-        assertEquals(8, content.enemies().size()); // R6-06: cao_guarda; D-242: cobrador; D-250: brigao e bebado
+        assertEquals(10, content.enemies().size()); // R6-06: cao_guarda; D-242: cobrador; D-250: brigao e bebado
         assertTrue(content.enemies().get("saqueador").human());
         assertTrue(content.enemies().get("vulto").fearsLight());
         assertEquals(15, content.encounters().size()); // R6: desertores e cão do entreposto; D-242: cobrador; D-250: bar e Coreto

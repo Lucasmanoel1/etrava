@@ -43,6 +43,8 @@ public final class EnemyState implements ActorView {
     public long fleeSince;
     /** Quem ele persegue: id de um aliado ou {@code jogador}; nulo = o jogador (R4-02, A5). */
     public String alvo;
+    /** D-252: sustos que já levou vendo os companheiros caírem. */
+    public int abalo;
     /** D-250: o jogador já revistou este caído. */
     public boolean revistado;
     public final Deque<Point> path = new ArrayDeque<>();

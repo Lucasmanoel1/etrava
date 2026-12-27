@@ -488,6 +488,7 @@ public final class SaveGame {
                     .put("staggerUntil", e.staggerUntil).put("pathTick", e.pathTick).put("fleeSince", e.fleeSince);
             if (e.alvo != null) n.put("alvo", e.alvo); // R4-02: ausente = o jogador
             if (e.revistado) n.put("revistado", true); // D-250: ausente = não
+            if (e.abalo > 0) n.put("abalo", e.abalo); // D-252
             ArrayNode path = n.putArray("path");
             for (Point p : e.path) path.addArray().add(p.x()).add(p.y());
         }
@@ -725,6 +726,7 @@ public final class SaveGame {
             e.fleeSince = n.path("fleeSince").asLong();
             e.alvo = text(n, "alvo");
             e.revistado = n.path("revistado").asBoolean();
+            e.abalo = n.path("abalo").asInt();
             for (JsonNode p : n.path("path")) e.path.add(new Point(p.get(0).asDouble(), p.get(1).asDouble()));
             w.enemies.add(e);
         }

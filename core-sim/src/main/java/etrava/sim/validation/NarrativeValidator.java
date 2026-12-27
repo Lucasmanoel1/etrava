@@ -929,6 +929,8 @@ final class NarrativeValidator {
             if (e.surrender() > 0 && !e.human())
                 warnings.add("enemies.yaml: " + where + ": só humanos se rendem; 'surrender' não tem efeito");
             if (e.guard() < 0 || e.guard() > 1) errors.add("enemies.yaml: " + where + ": guard vai de 0 a 1");
+            if (e.courage() < 0 || e.dreadOr() < 0)
+                errors.add("enemies.yaml: " + where + ": courage e dread não podem ser negativos");
             for (ItemDef.Stack s : e.lootList()) item("enemies.yaml", where, s.item());
             humans |= e.human();
         }

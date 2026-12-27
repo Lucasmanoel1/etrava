@@ -1,0 +1,7 @@
+# D-252: gente com medo. gradlew :game-client:captures -Proteiro=medo -Psaida=docs/capturas/medo
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 40}
+cenas:
+  - {nome: bando_com_cabeca, area: estrada, quadros: 16, cmds: ["hora 17.5", "encontro saqueadores_posto", "puxar 1.6", "zoom 2"]}
+  - {nome: um_cai_o_outro_vacila, area: estrada, quadros: 40, cmds: ["hora 17.5", "encontro saqueadores_posto", "puxar 1.4", "@6 derrubar saqueador", "zoom 2"], sequencia: {inicio: 8, passo: 4, quadros: 8}}
+  - {nome: cabeca_cai_bando_larga, area: estrada, quadros: 44, cmds: ["hora 17.5", "encontro saqueadores_posto", "puxar 1.4", "@6 derrubar cabeca_bando", "zoom 2"], sequencia: {inicio: 8, passo: 4, quadros: 10}}
+  - {nome: cabo_desertor, area: brasa_velha, quadros: 16, cmds: ["hora 15", "encontro desertores_portao", "puxar 1.8", "zoom 2"]}

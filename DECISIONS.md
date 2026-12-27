@@ -1897,3 +1897,12 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Medido** (200 lutas por linha, robô): com o martelo inicial, tudo parecido com antes, menos três saqueadores com Luta 30, de 15,5 para 35 % de vitória. Com dano 7 ia a 46,5 %, e por isso ficou em 6.
 - **Referência regravada:** nas dez crônicas só mudou o hash, por causa do estoque do Posto.
 - **Descartado:** folha nova de guarda no Blender; o primeiro quadro do golpe já é a pose de braços erguidos.
+
+## D-252 — Gente com medo (combate, etapa 4)
+- **Data:** 2026-12-27. O "continua" do diretor valeu como sim.
+- **Coragem:** quantos sustos o inimigo aguenta. Só a queda (ou a execução) de um companheiro do mesmo encontro assusta; rendição e fuga não, para não virar dominó. Quem aguenta, vacila 0,8 s e perde o golpe que armava; quem não aguenta rende-se ou foge.
+- **Só gente.** Lobo, cão e vulto não se abalam: com o lobo se abalando, a caça de pele cairia pela metade.
+- **Quem puxa o bando:** Cabeça do bando (estrada e Posto) e Cabo sem baixa (portão de Brasa-Velha) no lugar de um dos comuns; nas brigas, o brigão. A queda dele pesa mais e a placa com o nome nunca se esconde. Folhas que já existiam (`saqueador_b`, `desertor_b`).
+- **Chefe não é mais forte.** Com vida 48 e dano 9, saqueador e cabeça davam 25,5 % de vitória com Luta 5, contra 62 % do bando antigo. Com vida 38 e dano 8 dão 51,5 %.
+- **Medido** (200 lutas por linha): com Luta 60, mirar o cabo vence 73,5 % (três desertores comuns, 51 %). Com Luta 5 e 30, mirar o chefe não rende mais que bater no mais perto. Brigas de punho com Luta 5: bar 52 %, coreto 47 %.
+- **Descartado:** coragem sorteada por pessoa (o jogador não teria como aprender a regra); barra de moral na tela (a palavra "vacilou" e a fala bastam).

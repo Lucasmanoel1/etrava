@@ -37,6 +37,8 @@ public final class PoliticaDeLuta {
     private final boolean foge;
     private final boolean briga, agarra;
     private boolean fugindo;
+    /** D-252: vai primeiro em quem puxa o bando. */
+    boolean miraOChefe;
     /** Improviso → tick em que começou a ir até ele. */
     private final Map<String, Long> buscando = new HashMap<>();
     /** Inimigo → tick do golpe contra o qual já se esquivou (uma esquiva por golpe anunciado). */
@@ -126,6 +128,8 @@ public final class PoliticaDeLuta {
         double melhor = Double.MAX_VALUE;
         for (EnemyState e : hostis) {
             double dist = Math.hypot(e.x - px, e.y - py);
+            EnemyDef d = conteudo.enemies().get(e.type);
+            if (miraOChefe && d != null && d.lidera()) dist = -1;
             if (dist < melhor) {
                 melhor = dist;
                 alvo = e;

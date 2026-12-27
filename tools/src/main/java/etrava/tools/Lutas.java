@@ -38,6 +38,9 @@ public final class Lutas {
     /** O jogador fugiu quando está a mais de leash + isto de todos os inimigos hostis. */
     static final double FOLGA_DA_FUGA = 5;
 
+    /** D-252: fim do nome do bando nas linhas em que o robô vai direto em quem o puxa. */
+    static final String MIRA = " (mira o chefe)";
+
     enum Desfecho { VITORIA, FUGA, DERROTA, EMPATE }
 
     /** Uma configuração: Luta do jogador, bando (inimigo, quantos, como aparece na tabela), se foge e arma extra. */
@@ -69,7 +72,9 @@ public final class Lutas {
         sim.applyNow(List.of(new Effect.Encounter(cfg.encontro())));
         if (v.enemies().isEmpty()) throw new IllegalStateException("o encontro " + cfg.encontro() + " não apareceu");
 
-        return correr(db, sim, new PoliticaDeLuta(db, cfg.foge()), AREA);
+        PoliticaDeLuta politica = new PoliticaDeLuta(db, cfg.foge());
+        politica.miraOChefe = cfg.bando().endsWith(MIRA);
+        return correr(db, sim, politica, AREA);
     }
 
     /** Uma briga do conteúdo: o jogador começa a uns 4 m de quem a abre, na área dela, com o equipamento da origem. */
@@ -142,9 +147,11 @@ public final class Lutas {
             feitos.add(c.encontro());
             yaml.append("- id: ").append(c.encontro()).append('\n')
                     .append("  area: ").append(AREA).append('\n')
-                    .append("  enemies:\n")
-                    .append("    - {enemy: ").append(c.inimigo()).append(", qty: ").append(c.quantos()).append("}\n")
-                    .append("  chance: 0\n")
+                    .append("  enemies:\n");
+            String[] tipos = c.inimigo().split("\\+"); // "a+b": quantos de a, e um de b (D-252)
+            for (int i = 0; i < tipos.length; i++)
+                yaml.append("    - {enemy: ").append(tipos[i]).append(", qty: ").append(i == 0 ? c.quantos() : 1).append("}\n");
+            yaml.append("  chance: 0\n")
                     .append("  cooldown: 0\n");
         }
         Files.writeString(tmp.resolve("encounters.yaml"), yaml, StandardCharsets.UTF_8, StandardOpenOption.APPEND);
@@ -186,11 +193,24 @@ public final class Lutas {
                         armas.add(new Configuracao(luta, (String) b[0], (int) b[1], arma + " × " + b[1] + " " + b[0], false, arma));
             return armas;
         }
+        if ("medo".equals(nome)) { // D-252: o bando de antes contra o bando com quem o puxa
+            List<Configuracao> medo = new ArrayList<>();
+            for (int luta : new int[] {5, 30, 60})
+                for (Object[] b : new Object[][] {{"saqueador", 2, "2 saqueadores"}, {"saqueador+cabeca_bando", 1, "saqueador e cabeça"},
+                        {"saqueador", 3, "3 saqueadores"}, {"saqueador+cabeca_bando", 2, "2 saqueadores e cabeça"},
+                        {"desertor", 3, "3 desertores"}, {"desertor+cabo_desertor", 2, "2 desertores e cabo"}})
+                {
+                    medo.add(new Configuracao(luta, (String) b[0], (int) b[1], (String) b[2], true, null));
+                    if (((String) b[0]).contains("+"))
+                        medo.add(new Configuracao(luta, (String) b[0], (int) b[1], b[2] + MIRA, true, null));
+                }
+            return medo;
+        }
         boolean foge = switch (nome) {
             case "padrao" -> true;
             case "ate_o_fim" -> false;
             default -> throw new IllegalArgumentException(
-                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim, armas, briga)");
+                    "Configuração desconhecida: " + nome + " (disponíveis: padrao, ate_o_fim, armas, medo, briga)");
         };
         List<Configuracao> out = new ArrayList<>();
         for (int luta : new int[] {5, 30, 60}) {

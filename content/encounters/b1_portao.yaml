@@ -5,7 +5,8 @@
   area: brasa_velha
   at: [portao]
   enemies:
-    - {enemy: desertor, qty: 3}
+    - {enemy: desertor, qty: 2}
+    - {enemy: cabo_desertor, qty: 1}
   when: {flag: so_pelo_arco_b1}
   chance: 1
   cooldown: 0
