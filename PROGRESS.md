@@ -8,7 +8,26 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## O golpe tem peso (D-249) — PARADA
+## Briga não é guerra (D-250) — PARADA
+**Feito (2026-12-26):** etapa 2 do combate de `demo/FECHAMENTO.md`; contrato e espinha em `demo/BRIGA.md`.
+- **Gente cai, não morre:** fica desacordada 45 s, pode ser revistada uma vez e vai embora. Matar é um ato à parte, com confirmação. Bicho e vulto morrem como antes.
+- **Briga de mão:** punho por padrão, X saca a arma, R pede para parar. Garrafa e banquinho se agarram no chão, atordoam e quebram. Perder custa 1 h; dinheiro, só com quem rouba.
+- **Três brigas:** bar de Fornal (sexta e sábado, 20–23 h), Coreto (20–23 h) e o cobrador da Rua das Lanternas.
+- **Arte:** `golpe_soco` nas folhas do jogador, brigão, bêbado, garrafa e banquinho.
+- **Placas:** com quatro ou mais inimigos à vista, só os que importam mostram o nome; os outros, uma barra fina.
+
+**Como ver:** no bar de Fornal, console (F1): `encontro briga_bar`. Capturas: `docs/capturas/briga/` (`gradlew captures -Proteiro=briga`).
+
+**Testes:** 629 verdes; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas × 3 sementes, 0 falha, 0 ERROR; VT-01 414/0; VT-03 192/0; AT-16 ok (os 3 avisos de asset ausente são do próprio teste).
+
+**Não resolvido:**
+- Se a briga é divertida e se a dificuldade está certa (robô de punho: 49,5 % no bar) só se julga jogando.
+- As falas da briga pedem leitura do diretor.
+- O pacote 0.4.0 é anterior às etapas 1 e 2 do combate; refazer antes de entregar a quem vai testar.
+
+**Próximo passo:** com o sim, etapa 3 do combate (armas que se jogam diferente: faca, martelo e lança curta).
+
+## O golpe tem peso (D-249)
 **Feito (2026-12-26):** etapa 1 do combate de `demo/FECHAMENTO.md`.
 - **Aviso no chão:** uma cunha sai do inimigo para quem ele vai acertar e termina de encher quando o golpe sai. Lobo e cão avisam por mais tempo, e a voz do bicho agora vem no começo do golpe.
 - **Impacto:** a tela para por um instante (0,05 a 0,11 s). Golpe comum sacode o corpo; golpe pesado (Q) joga o inimigo 0,9 m para trás e corta o golpe que ele armava. Lobo cede mais, vulto cede menos (`recoil` em `enemies.yaml`).

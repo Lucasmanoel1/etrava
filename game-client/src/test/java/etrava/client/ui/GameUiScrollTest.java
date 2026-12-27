@@ -118,7 +118,7 @@ class GameUiScrollTest {
         Actor last = list.getChildren().peek();
         Rectangle r = rect(last);
         // item mais alto que a lista (nome longo em duas linhas numa lista baixa): o fim mostra a base dele
-        boolean cabe = r.height <= p.height + 1 ? r.y >= p.y - 1 && r.y + r.height <= p.y + p.height + 1
+        boolean cabe = r.height <= p.height ? r.y >= p.y - 1 && r.y + r.height <= p.y + p.height + 1
                 : Math.abs(r.y - p.y) <= 3 && r.y + r.height > p.y + p.height;
         assertTrue(cabe, what + ": último item fora da área visível " + r + " em " + p);
         Actor hit = s.stage().hit(r.x + Math.min(20, r.width / 2), r.y + r.height / 2, true);

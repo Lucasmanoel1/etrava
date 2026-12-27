@@ -27,8 +27,9 @@ class ServicosDaNoiteTest {
     private static Simulation em(String area, int hora, int fichas, long semente) {
         Simulation sim = Simulation.newGame(content, semente, "fornal_lanternas", Simulation.PACE_NORMAL, "fornal");
         ate(sim, hora);
-        passo(sim, new Command.EnterArea(area, null));
         World w = sim.stateWorld();
+        w.encounterLast.put("briga_coreto", Long.MAX_VALUE / 2); // D-250: aqui se mede o serviço, sem briga na plateia
+        passo(sim, new Command.EnterArea(area, null));
         w.somar(fichas - w.dinheiro());
         return sim;
     }

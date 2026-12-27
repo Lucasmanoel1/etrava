@@ -1873,3 +1873,14 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Motivo do comum não empurrar:** medido em 200 lutas por linha, 0,15 a 0,2 m por golpe tirava o alvo do alcance; contra três saqueadores, com Luta 30, a vitória caía de 15,5 % para 3 %. Sem isso, a tabela contra gente fica igual à de antes.
 - **Aviso mais longo em bicho:** lobo de 0,35 para 0,45 s; cão de 0,40 para 0,45 s. A voz do bicho passou do acerto para o começo do golpe: também é aviso.
 - **Som por material** (`som_por_item` e `som_por_inimigo` em `animacoes.yaml`): punho, corte, pancada e o corpo de terra do vulto. Fontes CC0 que já estavam no projeto.
+
+## D-250 — Briga não é guerra (combate, etapa 2)
+- **Data:** 2026-12-26. O "continua" do diretor valeu como sim, com pedido de usar subagentes. Contrato e espinha em `docs/expansao/demo/BRIGA.md`; quatro cartões (núcleo, tela, conteúdo, arte).
+- **Gente cai, não morre**, em qualquer luta: fica desacordada 45 s, pode ser revistada uma vez e vai embora. Matar é um ato à parte, com confirmação na tela. Bicho e vulto continuam morrendo. O saque deixou de ser automático contra gente.
+- **Encontro `brawl`:** punho por padrão, mesmo com arma equipada; X saca. O primeiro acerto com arma comete `puxou_arma`, e quem briga larga mais cedo. Garrafa e banquinho se agarram no chão, atordoam e quebram.
+- **Perder uma briga custa pouco:** acorda no mesmo lugar, 1 h depois; dinheiro só se vai com quem rouba.
+- **Três brigas:** bar de Fornal (sexta e sábado), Coreto e o cobrador de Cosme.
+- **Dificuldade medida** (400 lutas, robô que esquiva bem, Luta 5, de punho): bar 49,5 %, Coreto 46,5 %, cobrador 69,3 %. Agarrando: 99,3, 98,8 e 87,3 %. As lutas comuns deram a mesma tabela de antes.
+- **Placas:** com quatro ou mais inimigos à vista, só o alvo, o apontado e quem apanhou há pouco mostram o nome; os outros, uma barra fina.
+- **Descartado:** subir o dano do punho (ficaria melhor que a faca) e trocar o ringue de Davi por luta em tempo real (D-242 continua).
+- **Arte:** `golpe_soco` foi acrescentado às 12 folhas do jogador sem refazer os quadros antigos. Um `renderArt -Pforce` mudaria a queda do aprendiz, porque o kit mudou depois daquelas folhas.
