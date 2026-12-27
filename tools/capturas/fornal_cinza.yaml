@@ -1,0 +1,20 @@
+# D-255: o Fundo e o Meio replanejados. gradlew :game-client:captures -Proteiro=fornal_cinza -Psaida=docs/capturas/fornal_novo
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 120}
+
+cenas:
+  - {nome: chegada, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 4.5 36.5", "zoom 1"]}
+  - {nome: cortico, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 40 34", "zoom 1"]}
+  - {nome: cortico_noite, area: fornal_fundo, cmds: ["hora 21", "area fornal_fundo", "tp 40 34", "zoom 1"]}
+  - {nome: ladeira, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 25.5 14", "zoom 1"]}
+  - {nome: rua_caldeiras, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 60 11.5", "zoom 1"]}
+  - {nome: rua_leste, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 106 37", "zoom 1"]}
+  - {nome: cais, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 32 51", "zoom 1"]}
+  - {nome: patio, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 50 62", "zoom 1"]}
+  - {nome: rua_baixo, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 20 75", "zoom 1"]}
+  - {nome: fundo_longe, area: fornal_fundo, cmds: ["hora 10", "area fornal_fundo", "tp 45 40", "zoom 0"]}
+  - {nome: meio_tracado, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 30 11.5", "zoom 1"]}
+  - {nome: meio_largo, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 40 36", "zoom 1"]}
+  - {nome: meio_leste, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 75.5 33", "zoom 1"]}
+  - {nome: meio_patio, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 50 52", "zoom 1"]}
+  - {nome: meio_oficinas, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 24 63", "zoom 1"]}
+  - {nome: meio_longe, area: fornal_meio, cmds: ["hora 10", "area fornal_meio", "tp 45 40", "zoom 0"]}

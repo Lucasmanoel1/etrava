@@ -39,7 +39,7 @@ grades:
   - prefixo: fundo_rua   # F2-07: a rua de paralelepípedo do Fundo de Fornal, no ponto rua
     # etapa 8 (D-209): sem figurantes; a multidão do Fundo cercava o jogador e a medida virava sorte
     area: fornal_fundo
-    cmds: ["tp 25.5 28.5", "multidao 0"]
+    cmds: ["tp 25.5 36.5", "multidao 0"]
     horas: [0, 5.5, 6.5, 9, 12, 18.5, 19.5, 21]
     zooms: [1, 2, 3, 4]
   - prefixo: lanternas_rua   # D-234: diante da casa maior; nenhuma parede pode ficar na frente

@@ -2,7 +2,7 @@
 # ---------- o Fundo
 - id: altar_bones
   area: fornal_fundo
-  at: [39.9, 34.2]
+  at: [46.4, 32.6]
   name: Bonés num caixote
   prop: vest_altar
   reach: 2.0
@@ -19,7 +19,7 @@
     pegou: {text: "Três fichas. São mais pesadas do que as outras, ou são os olhos. Do outro lado do canal um menino para de brincar e entra em casa para contar."}
 - id: amarelinha_fundo
   area: fornal_fundo
-  at: [23.4, 30.6]
+  at: [24.0, 37.5]
   name: Riscos de giz
   prop: vest_amarelinha
   reach: 2.4
@@ -28,7 +28,7 @@
     - {text: "Uma amarelinha de oito casas. No lugar de \"céu\" escreveram \"Meio\"."}
 - id: mural_fundo
   area: fornal_fundo
-  at: [44.6, 28.2]
+  at: [48.2, 32.6]
   name: Quadro de avisos
   prop: vest_mural
   reach: 2.0
@@ -43,14 +43,14 @@
     - {text: "Aluga-se cama por turno: quem sai de manhã, quem entra de noite. Vende-se berço, sem uso."}
 - id: vasos_cortico
   area: fornal_fundo
-  at: [11.6, 24.6]
+  at: [36.6, 32.5]
   name: Vasos na porta
   prop: vest_vasos
   see:
     - {text: "Tomateiros em lata de óleo. Hedda Lom cobra aluguel deles também: meia ficha, por \"uso da luz\". Pagam."}
 - id: tigela_caldeira
   area: fornal_fundo
-  at: [23.6, 14.6]
+  at: [23.6, 16.0]
   name: Lata de sobra
   prop: vest_tigela
   see:
@@ -62,7 +62,7 @@
     - {text: "Sobra de marmita numa lata de borda lixada, para não cortar língua de bicho. Está cheia. Ainda não veio ninguém comer."}
 - id: engrenagem_fundo
   area: fornal_fundo
-  at: [28.4, 12.6]
+  at: [28.4, 9.2]
   name: Engrenagem no lixo
   prop: vest_engrenagem
   see:
@@ -72,7 +72,7 @@
   deep: {min: 24, text: "O carimbo do lote foi limado, mas mal. Ainda se lê a letra do almoxarifado da Companhia.", effects: [{learn: {who: player, fact: peca_barata, certainty: claim}}]}
 - id: pesca_canal
   area: fornal_fundo
-  at: [40.8, 44.6]
+  at: [40.8, 49.7]
   name: Vara de pesca no canal
   prop: vest_pesca
   see:
@@ -88,14 +88,14 @@
     nada: {text: "Vem o anzol, limpo e quente."}
 - id: parapeito_riscos
   area: fornal_fundo
-  at: [50.0, 35.8]
+  at: [50.0, 40.9]
   name: Riscos no parapeito
   see:
     - {when: {arc: {id: c2_irmao, stage: [sumiu, emil_sabe, na_assembleia, emil_desiste, carta_de_jonas]}}, text: "Riscos no ferro, de cinco em cinco: dias. Os últimos são recentes e de outra mão, mais larga. Emil para aqui na volta do mercado."}
     - {text: "Riscos no ferro, de cinco em cinco: dias. A conta para no meio de uma semana."}
 - id: ponte_cordao
   area: fornal_fundo
-  at: [64.0, 35.5]
+  at: [66.0, 41.5]
   name: A ponte de ferro
   reach: 2.4
   see:
@@ -103,14 +103,14 @@
     - {text: "Os rebites têm a data da fundição e as iniciais de quem os bateu. Um deles bateu as iniciais de outra pessoa, dentro de um coração torto."}
 - id: botas_canal
   area: fornal_fundo
-  at: [73.6, 44.6]
+  at: [73.6, 49.7]
   name: Botas na beira do canal
   prop: vest_botas
   see:
     - {text: "Botas de turno, viradas para a água. O guarda anotou \"achado\". Alguém pôs uma flor de papel dentro da esquerda."}
 - id: carvao_catado
   area: fornal_fundo
-  at: [33.5, 48.0]
+  at: [39.5, 53.8]
   name: A pilha de carvão
   reach: 2.4
   see:
@@ -118,20 +118,20 @@
     - {text: "Marcas de mão pequena no pó, até a altura de um menino em cima de outro."}
 - id: sopa_fundo
   area: fornal_fundo
-  at: [57.0, 48.5]
+  at: [49.0, 63.0]
   name: A banca da sopa
   see:
     - {text: "\"Quem não tem, diz que esqueceu.\" Está escrito na tábua há tanto tempo que virou o nome da sopa."}
 - id: garrafas_bar
   area: fornal_fundo
-  at: [37.0, 24.6]
+  at: [35.2, 32.5]
   name: Garrafas atrás do bar
   prop: vest_garrafas
   see:
     - {text: "Ruhl paga um quarto de ficha por garrafa devolvida, e os meninos vendem a ele as que ele mesmo jogou fora."}
 - id: roda_carrinho
   area: fornal_fundo
-  at: [84.0, 30.6]
+  at: [95.0, 38.0]
   name: Roda de carrinho
   prop: vest_roda
   see:
@@ -139,7 +139,7 @@
 # ---------- o Meio
 - id: mural_meio
   area: fornal_meio
-  at: [44.0, 27.3]
+  at: [44.0, 33.0]
   name: A lousa dos avisos
   see:
     - when: {arc: {id: c3_tracado, stage: [edital, votada, greve_em_pauta, greve_de_pe]}}
@@ -148,7 +148,7 @@
     - {text: "Cotação do carvão, hora do concerto, falecimentos. Os três têm o mesmo tamanho de letra."}
 - id: vista_parapeito
   area: fornal_meio
-  at: [24.0, 10.6]
+  at: [24.0, 66.4]
   name: A vista do parapeito
   reach: 2.0
   see:
@@ -157,13 +157,13 @@
     - {text: "Daqui se vê o Fundo inteiro e não se ouve nada. Os bancos estão todos de costas para lá."}
 - id: banco_apaixonados
   area: fornal_meio
-  at: [57.0, 29.5]
+  at: [57.0, 40.5]
   name: Banco riscado
   see:
     - {text: "Dois nomes e uma data. Depois um nome só, e a mesma data, do ano seguinte."}
 - id: carta_meio
   area: fornal_meio
-  at: [39.4, 28.6]
+  at: [39.4, 39.0]
   name: Papéis sob uma pedra
   prop: vest_carta
   see:
@@ -171,20 +171,20 @@
   deep: {min: 27, text: "Há dois carimbos em cada folha. O da Companhia você conhece. O outro é redondo e não tem nome nenhum.", effects: [{learn: {who: player, fact: papel_com_dois_carimbos, certainty: read}}]}
 - id: casa_hask_det
   area: fornal_meio
-  at: [57.2, 19.6]
+  at: [22.2, 31.6]
   name: A porta de Hask
   see:
     - {text: "Porta limpa, capacho gasto, três pares de sapatos de criança. Na caixa do correio, um envelope da Companhia, fechado há dias."}
 - id: vasos_meio
   area: fornal_meio
-  at: [70.8, 20.8]
+  at: [37.0, 31.7]
   name: Vasos de flor
   prop: vest_vasos
   see:
     - {text: "Flor de verdade. No Meio se rega de manhã, para que vejam."}
 - id: cavalete_assembleia
   area: fornal_meio
-  at: [52.8, 27.6]
+  at: [53.8, 32.2]
   name: Tábuas serradas
   prop: vest_cavalete
   reach: 1.9
@@ -193,7 +193,7 @@
     - {text: "Estão fazendo bancos para a assembleia. São compridos. Trenk conta com muita gente, ou com gente que senta junto."}
 - id: fogareiro_mercado
   area: fornal_meio
-  at: [28.6, 36.6]
+  at: [27.8, 43.0]
   name: Cesto caído
   prop: vest_cesto_macas
   see:

@@ -124,10 +124,10 @@ class MultidaoTest {
         Simulation sim = Simulation.newGame(content, 5, AREA);
         var mundo = sim.view();
         NavGrid aberta = content.area(AREA).buildNavGrid(content.props());
-        assertFalse(aberta.isBlockedAt(64, 35.5));
+        assertFalse(aberta.isBlockedAt(66, 41.5));
         NavGrid fechada = content.area(AREA).buildNavGrid(content.props(), java.util.Map.of("ponte_do_canal", "fechada"));
-        assertTrue(fechada.isBlockedAt(64, 35.5) && fechada.isBlockedAt(63, 35.5) && fechada.isBlockedAt(65, 35.5));
-        assertFalse(fechada.isBlockedAt(26, 39.5));
+        assertTrue(fechada.isBlockedAt(66, 41.5) && fechada.isBlockedAt(65, 41.5) && fechada.isBlockedAt(67, 41.5));
+        assertFalse(fechada.isBlockedAt(32, 45.5));
         assertEquals(AREA, mundo.areaId());
     }
 

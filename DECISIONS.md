@@ -1922,3 +1922,15 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Só desenho** (`assets/config/passagens.yaml`): mapa, colisão e `core-sim` não mudam.
 - **Medido** (borda oeste, 1920×1080, jogo oculto): de 383 para 307 quadros em média; pior 1 % de 226 para 147.
 - **Fornal:** o diretor pediu replanejamento (parede invisível ao lado do cortiço, poucas casas e ruas). Fica como etapa 2 do plano, primeiro em mapa cinza; a regra "áreas aprovadas não mudam de colisão" de `FORNAL-GRANDE.md` deixa de valer. As ondas 2 a 4 ficam para depois da demo.
+
+## D-255 — Fornal replanejada: o Fundo e o Meio em quarteirões
+- **Data:** 2026-12-27. Etapa 2 do plano; o "continua" do diretor valeu como sim.
+- **Problema:** parede invisível ao lado do cortiço, prédios soltos num tabuleiro, poucas ruas; o Meio pior.
+- **Fundo:** de 96 × 59 para 112 × 84 m. Rua das Caldeiras, Rua do Cortiço, canal, cais, pátio das fábricas e Rua de Baixo, ligadas por travessas. O cortiço do jogador fica no meio de um quarteirão.
+- **Meio:** de 84 × 40 para 96 × 70 m. Rua do Traçado, largo da assembleia e do mercado e Rua das Oficinas, com travessas e um pátio.
+- **Fechamento:** nenhuma rua acaba no vazio (guarda-corpo, muro, grade, portão, canal); além das bordas, telhados (`telhados.yaml`).
+- **Ruas paralelas afastadas:** um prédio de 10 m esconde cerca de 15 m atrás dele; no intervalo há quintais fechados.
+- **Arte:** nenhuma nova. São as fachadas que já existiam (Fornal e Lanternas), emendadas; a variedade vem depois do sim no tamanho.
+- **Preservado:** pontos, portas, interiores, gente e falas. Mudaram de lugar os objetos de examinar e dois bandos de bichos. Save antigo em Fornal que caia em parede volta ao ponto de chegada.
+- **Descartado:** ruas paralelas coladas com a fachada do lado de cá esmaecida (a rua sumiria quase inteira).
+

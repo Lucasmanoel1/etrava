@@ -401,7 +401,7 @@ grupos:
   - area: fornal_fundo
     especies: [bicho.gato_cinza]
     quantos: 1
-    em: [25.5, 12.2]
+    em: [27, 8.2]
     raio: 0
     alto: 10.7
     de: 0
@@ -458,7 +458,7 @@ grupos:
   - area: fornal_fundo
     especies: [bicho.rato]
     quantos: 3
-    em: [53, 46.6]   # na luz do poste, entre os bancos e o cais
+    em: [46, 51]   # na luz do poste do cais
     raio: 2.4
     de: 20.5
     ate: 5

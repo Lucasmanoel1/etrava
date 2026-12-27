@@ -8,7 +8,18 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
-## Mata funda e passagens (D-254) — PARADA
+## Fornal replanejada (D-255) — PARADA no tamanho
+**Feito (2026-12-27):** o Fundo (112 × 84 m) e o Meio (96 × 70 m) redesenhados em quarteirões, com as fachadas que já existiam. Sem arte nova.
+
+**Como ver:** jogar com a origem de Fornal; `gradlew captures -Proteiro=fornal_cinza`; imagens em `docs/capturas/fornal_novo/`.
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR; VT-03 192/0; Fundo a 1439 quadros em média (1920×1080). Crônicas de referência regravadas: só o hash mudou. VT-01, AT-16 e as sementes 2 e 3 não foram repetidos.
+
+**Não resolvido:** fachadas repetidas; quintais e algumas ruas largas ainda vazios; os roteiros de captura antigos de Fornal apontam para coordenadas do mapa velho.
+
+**Próximo passo:** o diretor anda e aprova o tamanho; depois, fachadas novas e variadas.
+
+## Mata funda e passagens (D-254) — aprovada por "continua"
 **Feito (2026-12-27):** etapa 1 do acabamento visual (amostra em Covelas).
 
 **Como ver:** `gradlew captures -Proteiro=bordas`; antes e depois em `docs/capturas/bordas/`. No jogo: borda oeste de Covelas e a saída para o Posto.
