@@ -69,6 +69,15 @@ def _materiais():
         "papel": mt("cn_papel", "linho", k=0.3, ruido=7.0, oa=0.7, tons=[0, 4]),
         "vermelho": mt("cn_vermelho", "tecido_vermelho", k=0.2, oa=0.7, tons=[1, 3]),
         "vazio": mt("cn_vazio", "quase_preto", k=0.0, oa=0.0, linhas=False, contorno=False),
+        # D-256: paredes e telhado que quebram o roxo do tijolo (campos `tijolo`, `cinta` e `telhado` da ficha)
+        "cal": mt("cn_cal", "reboco", k=0.45, textura="reboco.png", escala=0.45, oa=1.0, tons=[1, 3],
+                  linhas=False, escala2=0.09, peso2=0.4),
+        "ocre": mt("cn_ocre", "terra_seca", k=0.45, textura="reboco.png", escala=0.45, oa=1.0, tons=[1, 4],
+                   linhas=False, escala2=0.09, peso2=0.4),
+        "verde": mt("cn_verde", "tecido_oliva", k=0.45, textura="reboco.png", escala=0.45, oa=1.0, tons=[2, 4],
+                    linhas=False, escala2=0.09, peso2=0.4, luz_min=0.1),
+        "zinco": mt("cn_zinco", "ferrugem", k=0.5, textura="chapa.png", escala=0.3, oa=0.9, tons=[0, 2]),
+        "telha": mt("cn_telha", "ferrugem", k=0.8, textura="lousa.png", escala=0.75, oa=1.0, tons=[0, 3], linhas=False),
     }
 
 
@@ -707,6 +716,7 @@ def _geminada(p):
     S, E = _sistema("S", x0, x1, y0, y1), _sistema("E", x0, x1, y0, y1)
     L, D = x1 - x0, y1 - y0
     m = p.get("tijolo", "tijolo")
+    cinta, telhado = p.get("cinta", "tijolo"), p.get("telhado", "lousa")
     beiral, cume = p["beiral"], p["altura"]
     b0, nand = p.get("base", 0.25), p.get("andares", 3)
     h = (beiral - b0) / nand
@@ -725,7 +735,7 @@ def _geminada(p):
     zt = lambda y: beiral + inc * ((y - y0) if y <= ym else (y1 - y))
     xa, xb = x0 + 0.24, x1 - 0.24
     for ya, yb in ((y0 - 0.2, ym), (y1 + 0.1, ym)):
-        o.solido("lousa", [Vector((xa, ya, zt(ya))), Vector((xa, yb, zt(yb))), Vector((xa, yb, zt(yb) - 0.12)), Vector((xa, ya, zt(ya) - 0.12))],
+        o.solido(telhado, [Vector((xa, ya, zt(ya))), Vector((xa, yb, zt(yb))), Vector((xa, yb, zt(yb) - 0.12)), Vector((xa, ya, zt(ya) - 0.12))],
                  [Vector((xb, ya, zt(ya))), Vector((xb, yb, zt(yb))), Vector((xb, yb, zt(yb) - 0.12)), Vector((xb, ya, zt(ya) - 0.12))])
     _bm_caixa(o.bm("pedra"), xa, xb, ym - 0.1, ym + 0.1, cume - 0.05, cume + 0.07)
 
@@ -748,8 +758,12 @@ def _geminada(p):
         o.caixa("ferro", S, 0.06, 0.24, 0.0, 0.12, z, z + 0.08)
     for k in range(1, nand):
         for P, comp in ((S, L), (E, D)):
-            o.caixa("tijolo", P, 0.0, comp, 0.0, 0.05, b0 + k * h - 0.07, b0 + k * h + 0.07)
-    _recozidos("recozidos", [(S, 0.0, L, b0 + 0.15, lambda u: beiral - 0.3), (E, 0.0, D, b0 + 0.15, lambda u: beiral - 0.1)], 34, M, rng, p.get("fuligem", 0.5))
+            o.caixa(cinta, P, 0.0, comp, 0.0, 0.05, b0 + k * h - 0.07, b0 + k * h + 0.07)
+    if p.get("descascado"):      # reboco caído, com o tijolo por baixo
+        for P, comp, nome in ((S, L, "S"), (E, D, "E")):
+            _manchas(o, "tijolo_q", P, [tuple(q[1:]) for q in p["descascado"] if q[0] == nome])
+    else:
+        _recozidos("recozidos", [(S, 0.0, L, b0 + 0.15, lambda u: beiral - 0.3), (E, 0.0, D, b0 + 0.15, lambda u: beiral - 0.1)], 34, M, rng, p.get("fuligem", 0.5))
 
     # porta: três tábuas, bandeira de vidro, degrau gasto e bem esfregado
     if p.get("porta"):

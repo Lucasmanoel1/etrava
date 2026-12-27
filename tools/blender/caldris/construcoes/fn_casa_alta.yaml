@@ -1,0 +1,25 @@
+# Casa estreita e alta de tijolo vermelho, quatro andares (D-256). Pegada 5 × 6 m. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: fn_casa_alta
+manifesto: {id: prop.fn_casa_alta}
+quadro: [640, 700]
+ancora: [250, 590]
+largura: 5.0
+profundidade: 6.0
+altura: 12.2
+corpo: [4.6, 5.4, -0.2, -0.25]
+andares: 4
+beiral: 10.4
+semente: 233
+fuligem: 0.70
+tijolo: tijolo_q
+cinta: pedra
+telhado: lousa
+porta: {pos: 2.4}
+janela: [0.8, 1.2]
+grade: {S: [1.1, 3.6], E: [1.3, 3.9], modos: [apagada, gas, manta, tapada, apagada]}
+lampiao: [3.5, 2.1]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

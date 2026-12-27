@@ -285,3 +285,75 @@
     aberta: prop.vazio
     fechada: prop.fn_cordao
   livreEm: [aberta]
+
+# D-256: fachadas variadas (mesmas pegadas das que substituem)
+- id: fn_casa_cal
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 9.6
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_casa_ocre
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 8.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_casa_verde
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 9.9
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_casa_alta
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 12.2
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_casa_zinco
+  category: construcao
+  footprint: [5.0, 6.0]
+  height: 7.6
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_comodos_cal
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 12.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_comodos_vermelho
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 10.2
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_comodos_ocre
+  category: construcao
+  footprint: [8.0, 6.0]
+  height: 10.0
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_armazem_verde
+  category: construcao
+  footprint: [12.0, 6.0]
+  height: 8.4
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}
+- id: fn_armazem_vermelho
+  category: construcao
+  footprint: [12.0, 6.0]
+  height: 10.4
+  blocks: true
+  lights:
+    - {offset: [0.0, 3.4, 2.4], radius: 3.6, color: [0.78, 0.84, 0.5]}

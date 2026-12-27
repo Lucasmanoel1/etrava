@@ -1,0 +1,27 @@
+# Correr de lojas sob sobrado verde (D-256). Pegada 12 × 6 m. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: fn_armazem_verde
+manifesto: {id: prop.fn_armazem_verde}
+quadro: [920, 700]
+ancora: [330, 530]
+largura: 12.0
+profundidade: 6.0
+altura: 8.4
+corpo: [11.4, 5.4, -0.2, -0.25]
+andares: 2
+beiral: 6.6
+semente: 281
+fuligem: 0.40
+tijolo: verde
+cinta: pedra
+telhado: telha
+descascado: [[S, 0.7, 1.1, 0.45, 0.6, 3], [S, 10.8, 3.4, 0.35, 0.45, 8], [E, 1.4, 0.9, 0.6, 0.5, 4], [E, 3.9, 3.0, 0.45, 0.4, 6]]
+porta: {pos: 5.7}
+grade: {S: [1.3, 3.5, 5.7, 7.9, 10.1], E: [1.3, 3.9], modos: [apagada, gas, apagada, manta]}
+loja:
+  - {pos: 2.4, largura: 3.2, coisas: venda}
+  - {pos: 8.9, largura: 3.2, coisas: venda}
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

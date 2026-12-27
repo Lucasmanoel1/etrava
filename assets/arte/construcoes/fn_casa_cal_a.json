@@ -1,0 +1,21 @@
+{
+  "frame" : [ 498, 395 ],
+  "anchor" : [ 168.0, 320.0 ],
+  "directions" : 1,
+  "animations" : {
+    "parado" : {
+      "start" : 0,
+      "frames" : 1,
+      "fps" : 1.0
+    }
+  },
+  "points" : {
+    "parado/0/0" : {
+      "fumaca0" : [ 251.4, 27.3 ]
+    }
+  },
+  "world" : {
+    "fumaca0" : [ 1.78, -0.825, 11.05 ],
+    "luz0" : [ -0.1, 3.05, 2.2 ]
+  }
+}

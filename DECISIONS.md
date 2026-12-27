@@ -1934,3 +1934,9 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Preservado:** pontos, portas, interiores, gente e falas. Mudaram de lugar os objetos de examinar e dois bandos de bichos. Save antigo em Fornal que caia em parede volta ao ponto de chegada.
 - **Descartado:** ruas paralelas coladas com a fachada do lado de cá esmaecida (a rua sumiria quase inteira).
 
+## D-256 — Fornal com cor: dez fachadas novas
+- **Data:** 2026-12-27. O "continua" do diretor valeu como sim ao tamanho (D-255).
+- **O quê:** dez fichas `geminada` (5, 8 e 12 m) em cal, ocre, verde gasto, tijolo vermelho e chapa; telhado de lousa, telha ou chapa. Materiais novos em `casa_noite.py` e campos `cinta`, `telhado` e `descascado`.
+- **Sem mudar o mapa:** mesmas pegadas. As portas que se abrem ficam no meio da fachada desenhada.
+- **Mantido:** o cortiço do jogador, o bar, as oficinas com forja, a assembleia, a caldeiraria e as casas das Lanternas.
+- **Descartado:** só variar a semente das fachadas antigas (continuaria tudo roxo).

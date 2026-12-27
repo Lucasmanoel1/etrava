@@ -1,0 +1,25 @@
+# Depósito de tijolo vermelho, três andares de janelas miúdas (D-256). Pegada 12 × 6 m. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: fn_armazem_vermelho
+manifesto: {id: prop.fn_armazem_vermelho}
+quadro: [920, 700]
+ancora: [330, 530]
+largura: 12.0
+profundidade: 6.0
+altura: 10.4
+corpo: [11.4, 5.4, -0.2, -0.25]
+andares: 3
+beiral: 8.6
+semente: 293
+fuligem: 0.75
+tijolo: tijolo_q
+cinta: pedra
+telhado: chapa
+porta: {pos: 5.7}
+janela: [0.75, 1.1]
+grade: {S: [1.0, 2.6, 4.2, 7.2, 8.8, 10.4], E: [1.3, 3.9], modos: [apagada, apagada, gas, tapada, murada]}
+lampiao: [6.7, 2.1]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

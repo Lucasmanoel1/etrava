@@ -1,0 +1,27 @@
+# Sobrado caiado, descascando, com varal (D-256). Pegada 5 × 6 m. Campos: caldris/casa_noite.py.
+tipo: casa_noite
+forma: geminada
+id: fn_casa_cal
+manifesto: {id: prop.fn_casa_cal}
+quadro: [640, 600]
+ancora: [250, 490]
+largura: 5.0
+profundidade: 6.0
+altura: 9.6
+corpo: [4.6, 5.4, -0.2, -0.25]
+andares: 3
+beiral: 7.9
+semente: 201
+fuligem: 0.40
+tijolo: cal
+cinta: pedra
+telhado: telha
+descascado: [[S, 0.7, 1.1, 0.45, 0.6, 3], [S, 3.8, 3.4, 0.35, 0.45, 8], [E, 1.4, 0.9, 0.6, 0.5, 4], [E, 3.9, 3.0, 0.45, 0.4, 6]]
+porta: {pos: 2.4}
+grade: {S: [1.1, 3.6], E: [1.3, 3.9], modos: [apagada, gas, apagada, trapo]}
+varal:
+  - {de: 0.35, ate: 4.3, z: 5.2, pecas: [[lencol, linho], [calca, azul], [camisa, linho], [meia, marrom]]}
+baldes: [3.7]
+variantes:
+  - nome: a
+pixelizador: {ambiente: 0.30, difusa: 0.52}

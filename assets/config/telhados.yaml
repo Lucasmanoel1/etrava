@@ -20,7 +20,7 @@ fornal_lanternas:
 
 # D-255: o Fundo e o Meio replanejados: além das bordas do mapa a cidade continua em telhados
 fornal_fundo:
-  casas: [ln_fundos_a, ln_fundos_b, ln_casa_porao, ln_fundos_a, fn_cortico, ln_casa_varal, fn_casa_turno]
+  casas: [ln_fundos_a, ln_fundos_b, ln_casa_porao, fn_comodos_vermelho, fn_cortico, fn_casa_cal, fn_casa_ocre, fn_casa_turno]
   desce: -8
   perto: 0.74
   longe: 0.14
@@ -33,7 +33,7 @@ fornal_fundo:
   beco: [0, 0.4]
   ruas: 0.3
 fornal_meio:
-  casas: [ln_fundos_a, ln_fundos_b, ln_casa_porao, ln_fundos_a, fn_cortico, ln_casa_varal, fn_casa_turno]
+  casas: [ln_fundos_a, ln_fundos_b, ln_casa_porao, fn_comodos_vermelho, fn_cortico, fn_casa_cal, fn_casa_ocre, fn_casa_turno]
   desce: -7
   perto: 0.66
   longe: 0.12

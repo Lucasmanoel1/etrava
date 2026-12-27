@@ -64,8 +64,8 @@ public final class GenerateFornalFundo {
 
     private static double largura(String id) {
         return switch (id) {
-            case "fn_cortico" -> 8;
-            case "fn_oficinas", "fn_caldeiraria" -> 12;
+            case "fn_cortico", "fn_comodos_cal", "fn_comodos_vermelho", "fn_comodos_ocre" -> 8;
+            case "fn_oficinas", "fn_caldeiraria", "fn_armazem_verde", "fn_armazem_vermelho" -> 12;
             case "fn_bar" -> 7;
             case "fn_casa_assembleia" -> 10;
             case "fn_escada_meio" -> 4;
@@ -115,19 +115,19 @@ public final class GenerateFornalFundo {
         abrir(m, 1, 71, 111, 73, LAJOTA);     // Rua de Baixo
         abrir(m, 1, 73, 111, 78, TERRA);
 
-        // ---- fachadas emendadas
-        fileira(m, 1, 8, "ln_casa_porao", "fn_casa_turno", "ln_casa_varal", "fn_casa_turno",
-                "fn_caldeiraria", "ln_casa_andaime", "fn_casa_turno", "fn_cortico", "ln_barbeiro", "fn_casa_turno",
-                "ln_casa_janela_tapada", "fn_oficinas", "fn_casa_turno", "ln_casa_porao", "fn_cortico", "ln_casa_varal");
-        fileira(m, 2, 32, "fn_casa_turno", "fn_casa_turno", "fn_casa_turno", "fn_casa_turno");   // 2..22
+        // ---- fachadas emendadas (D-256: cores e alturas misturadas; porta que abre fica no meio da fachada)
+        fileira(m, 1, 8, "ln_casa_porao", "fn_casa_cal", "ln_casa_varal", "fn_casa_alta",
+                "fn_caldeiraria", "ln_casa_andaime", "fn_casa_ocre", "fn_comodos_vermelho", "ln_barbeiro", "fn_casa_verde",
+                "ln_casa_janela_tapada", "fn_armazem_verde", "fn_casa_zinco", "ln_casa_porao", "fn_comodos_cal", "fn_casa_ocre");
+        fileira(m, 2, 32, "fn_casa_ocre", "fn_casa_alta", "fn_casa_verde", "fn_casa_cal");     // 2..22
         fileira(m, 29, 32, "fn_bar", "fn_cortico");                                            // 29..44: o cortiço do jogador
-        fileira(m, 47, 32, "fn_casa_turno", "fn_cortico", "fn_escada_meio", "fn_casa_turno", "fn_casa_turno",
+        fileira(m, 47, 32, "fn_casa_zinco", "fn_comodos_vermelho", "fn_escada_meio", "fn_casa_cal", "fn_casa_verde",
                 "ln_casa_andaime");                                                            // 47..79
-        fileira(m, 86, 32, "fn_oficinas", "fn_cortico", "ln_casa_varal");                      // 86..111
-        fileira(m, 2, 71, "fn_cortico");
-        fileira(m, 16, 71, "fn_casa_turno", "ln_casa_porao", "ln_casa_varal", "fn_casa_turno");  // 16..36
-        fileira(m, 72, 71, "ln_casa_andaime", "fn_casa_turno");                                  // 72..82
-        fileira(m, 88, 71, "fn_oficinas", "fn_casa_turno", "ln_casa_janela_tapada");             // 88..110
+        fileira(m, 86, 32, "fn_oficinas", "fn_comodos_ocre", "fn_casa_alta");                  // 86..111
+        fileira(m, 2, 71, "fn_comodos_ocre");
+        fileira(m, 16, 71, "fn_casa_cal", "ln_casa_porao", "ln_casa_varal", "fn_casa_zinco");   // 16..36
+        fileira(m, 72, 71, "ln_casa_andaime", "fn_casa_alta");                                  // 72..82
+        fileira(m, 88, 71, "fn_armazem_vermelho", "fn_casa_ocre", "ln_casa_janela_tapada");     // 88..110
 
         // ---- nada acaba no vazio: grade nas pontas, muro no fundo do bairro e nos quintais
         for (double x : new double[] {0.75, 111.25}) {

@@ -7505,6 +7505,31 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_armario.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_armazem_verde"
+  type: "sprite"
+  file: "arte/construcoes/fn_armazem_verde_a.png"
+  anchor:
+  - 277.0
+  - 381.0
+  emissive: "arte/construcoes/fn_armazem_verde_a_brilho.png"
+  meta: "arte/construcoes/fn_armazem_verde_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_armazem_verde.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_armazem_vermelho"
+  type: "sprite"
+  file: "arte/construcoes/fn_armazem_vermelho_a.png"
+  anchor:
+  - 277.0
+  - 438.0
+  emissive: "arte/construcoes/fn_armazem_vermelho_a_brilho.png"
+  meta: "arte/construcoes/fn_armazem_vermelho_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_armazem_vermelho.yaml) +\
+    \ pixelizador"
+  license: "proprio"
 - id: "prop.fn_balcao_bar"
   type: "sprite"
   file: "arte/objetos/fn_balcao_bar.png"
@@ -7668,6 +7693,18 @@
   set: "caldris"
   source: "Blender (tools/blender/caldris/objetos/fn_carvao.yaml) + pixelizador"
   license: "proprio"
+- id: "prop.fn_casa_alta"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_alta_a.png"
+  anchor:
+  - 168.0
+  - 392.0
+  emissive: "arte/construcoes/fn_casa_alta_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_alta_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_alta.yaml) + pixelizador"
+  license: "proprio"
 - id: "prop.fn_casa_assembleia"
   type: "sprite"
   file: "arte/construcoes/fn_casa_assembleia_a.png"
@@ -7679,6 +7716,30 @@
   scale: 2
   set: "caldris"
   source: "Blender (tools/blender/caldris/construcoes/fn_casa_assembleia.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_casa_cal"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_cal_a.png"
+  anchor:
+  - 168.0
+  - 320.0
+  emissive: "arte/construcoes/fn_casa_cal_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_cal_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_cal.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_casa_ocre"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_ocre_a.png"
+  anchor:
+  - 168.0
+  - 275.0
+  emissive: "arte/construcoes/fn_casa_ocre_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_ocre_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_ocre.yaml) + pixelizador"
   license: "proprio"
 - id: "prop.fn_casa_turno"
   type: "sprite"
@@ -7695,6 +7756,67 @@
   source: "Blender (tools/blender/caldris/construcoes/fn_casa_turno.yaml) + pixelizador"
   license: "proprio"
   set: "caldris"
+- id: "prop.fn_casa_verde"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_verde_a.png"
+  anchor:
+  - 168.0
+  - 328.0
+  emissive: "arte/construcoes/fn_casa_verde_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_verde_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_verde.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_casa_zinco"
+  type: "sprite"
+  file: "arte/construcoes/fn_casa_zinco_a.png"
+  anchor:
+  - 168.0
+  - 265.0
+  emissive: "arte/construcoes/fn_casa_zinco_a_brilho.png"
+  meta: "arte/construcoes/fn_casa_zinco_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_casa_zinco.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_comodos_cal"
+  type: "sprite"
+  file: "arte/construcoes/fn_comodos_cal_a.png"
+  anchor:
+  - 216.0
+  - 452.0
+  emissive: "arte/construcoes/fn_comodos_cal_a_brilho.png"
+  meta: "arte/construcoes/fn_comodos_cal_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_comodos_cal.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_comodos_ocre"
+  type: "sprite"
+  file: "arte/construcoes/fn_comodos_ocre_a.png"
+  anchor:
+  - 216.0
+  - 396.0
+  emissive: "arte/construcoes/fn_comodos_ocre_a_brilho.png"
+  meta: "arte/construcoes/fn_comodos_ocre_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_comodos_ocre.yaml) + pixelizador"
+  license: "proprio"
+- id: "prop.fn_comodos_vermelho"
+  type: "sprite"
+  file: "arte/construcoes/fn_comodos_vermelho_a.png"
+  anchor:
+  - 216.0
+  - 401.0
+  emissive: "arte/construcoes/fn_comodos_vermelho_a_brilho.png"
+  meta: "arte/construcoes/fn_comodos_vermelho_a.json"
+  scale: 2
+  set: "caldris"
+  source: "Blender (tools/blender/caldris/construcoes/fn_comodos_vermelho.yaml) +\
+    \ pixelizador"
+  license: "proprio"
 - id: "prop.fn_cordao"
   type: "sprite"
   file: "arte/objetos/fn_cordao.png"

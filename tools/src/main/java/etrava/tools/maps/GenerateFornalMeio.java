@@ -52,8 +52,8 @@ public final class GenerateFornalMeio {
         double x = x0;
         for (String id : ids) {
             double w = switch (id) {
-                case "fn_cortico" -> 8;
-                case "fn_oficinas" -> 12;
+                case "fn_cortico", "fn_comodos_cal", "fn_comodos_vermelho", "fn_comodos_ocre" -> 8;
+                case "fn_oficinas", "fn_armazem_verde", "fn_armazem_vermelho" -> 12;
                 case "fn_casa_assembleia" -> 10;
                 default -> 5;
             };
@@ -94,19 +94,19 @@ public final class GenerateFornalMeio {
         abrir(m, 1, 61, 95, 64, TERRA);
         m.rect(0, 0, W, 2, MapBuilder.NONE);  // além do muro do norte, o Alto (F5-10)
 
-        // ---- fachadas emendadas
-        fileira(m, 1, 8, "fn_casa_turno", "ln_casa_varal", "fn_cortico", "ln_casa_porao", "fn_casa_turno",
-                "ln_casa_andaime", "fn_cortico", "fn_casa_turno");                               // 1..47
-        fileira(m, 52, 8, "fn_casa_turno", "fn_cortico", "ln_casa_janela_tapada", "fn_casa_turno", "fn_oficinas",
+        // ---- fachadas emendadas (D-256)
+        fileira(m, 1, 8, "fn_casa_alta", "ln_casa_varal", "fn_comodos_cal", "ln_casa_porao", "fn_casa_ocre",
+                "ln_casa_andaime", "fn_comodos_ocre", "fn_casa_cal");                            // 1..47
+        fileira(m, 52, 8, "fn_casa_verde", "fn_comodos_vermelho", "ln_casa_janela_tapada", "fn_casa_ocre", "fn_armazem_vermelho",
                 "ln_casa_porao", "ln_barbeiro");                                                 // 52..97
         fileira(m, 2, 31, "fn_oficinas");                                                        // 2..14
-        fileira(m, 21, 31, "fn_casa_turno", "fn_casa_turno", "fn_cortico", "ln_casa_varal",
-                "fn_casa_assembleia", "ln_casa_porao", "fn_casa_turno", "fn_cortico");           // 21..72
-        fileira(m, 79, 31, "fn_oficinas", "fn_casa_turno");                                      // 79..96
-        fileira(m, 2, 59, "fn_oficinas");
-        fileira(m, 21, 59, "fn_casa_turno", "fn_oficinas", "ln_casa_andaime");                   // 21..43
-        fileira(m, 57, 59, "ln_casa_varal", "fn_casa_turno", "ln_casa_janela_tapada");           // 57..72
-        fileira(m, 79, 59, "fn_cortico", "fn_cortico");                                          // 79..95
+        fileira(m, 21, 31, "fn_casa_cal", "fn_casa_verde", "fn_comodos_ocre", "ln_casa_varal",
+                "fn_casa_assembleia", "ln_casa_porao", "fn_casa_alta", "fn_comodos_cal");        // 21..72
+        fileira(m, 79, 31, "fn_oficinas", "fn_casa_ocre");                                       // 79..96
+        fileira(m, 2, 59, "fn_armazem_verde");
+        fileira(m, 21, 59, "fn_casa_zinco", "fn_armazem_vermelho", "ln_casa_andaime");           // 21..43
+        fileira(m, 57, 59, "ln_casa_varal", "fn_casa_cal", "ln_casa_janela_tapada");             // 57..72
+        fileira(m, 79, 59, "fn_comodos_vermelho", "fn_comodos_cal");                             // 79..95
 
         // ---- o que fecha
         for (double x : new double[] {0.75, 95.25}) {
