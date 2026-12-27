@@ -34,3 +34,8 @@
   file: ilustracoes/origem_fornal.png
   source: "Captura do próprio jogo (roteiro u2, cena fonte_fornal) recortada por tools/ilustracoes/origens.py (U2)"
   license: "proprio"
+- id: ilustracao.cidade_fornal
+  type: illustration
+  file: ilustracoes/cidade_fornal.png
+  source: "Desenhado por tools/ilustracoes/mapa_fornal.py a partir dos mapas do jogo (D-262)"
+  license: "proprio"

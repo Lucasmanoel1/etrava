@@ -47,6 +47,14 @@ public final class ImportIllustrations {
                     .append("  license: \"Dreamina — conferir termos de uso comercial antes do release\"\n");
             System.out.println("Ilustração importada: " + name);
         }
-        Files.writeString(assets.resolve("manifest/ilustracoes.yaml"), sb.toString(), StandardCharsets.UTF_8);
+        // D-262: as entradas que não vêm da Dreamina (recortes do jogo, plantas desenhadas) continuam no manifesto
+        Path manifesto = assets.resolve("manifest/ilustracoes.yaml");
+        if (Files.exists(manifesto)) {
+            for (String bloco : Files.readString(manifesto, StandardCharsets.UTF_8).replace("\r\n", "\n").split("(?m)^(?=- id: )")) {
+                if (bloco.startsWith("- id: ") && !bloco.contains("Dreamina")
+                        && files.stream().noneMatch(f -> bloco.contains("ilustracoes/" + f.getFileName() + "\n"))) sb.append(bloco);
+            }
+        }
+        Files.writeString(manifesto, sb.toString(), StandardCharsets.UTF_8);
     }
 }

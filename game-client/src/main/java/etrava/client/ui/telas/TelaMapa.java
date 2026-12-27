@@ -2,6 +2,12 @@ package etrava.client.ui.telas;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.math.Rectangle;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -36,6 +42,7 @@ import java.util.List;
  * trocam de aba e Enter abre a focada.
  */
 public final class TelaMapa {
+    private static final Logger LOG = LoggerFactory.getLogger(TelaMapa.class);
     /** As abas, na ordem. */
     public static final int COMARCA = 0, REGIAO = 1;
     private static final String[] NOMES = {"comarca", "regiao"};
@@ -77,11 +84,13 @@ public final class TelaMapa {
     public void montar(WorldView view) {
         ultima = view;
         raiz.clearChildren();
-        boolean semMapa = semIlustracao(view); // D-231: região sem mapa desenhado (Caldris) mostra só a lista dos lugares
-        if (semMapa) aba = COMARCA;
+        JsonNode cidade = cidade(view); // D-262: cidade com planta própria (Fornal) mostra a planta, sem abas
+        boolean semMapa = cidade == null && semIlustracao(view); // D-231: região sem mapa desenhado mostra só a lista
+        boolean semAbas = semMapa || cidade != null;
+        if (semAbas) aba = COMARCA;
         var tema = c.tema;
         Stage stage = c.stage;
-        Texture arte = c.assets.texture("ilustracao.mapa");
+        Texture arte = c.assets.texture(cidade != null ? "ilustracao.cidade_" + lugarAtual(view).id() : "ilustracao.mapa");
         float aspecto = arte == null ? 16f / 9f : (float) arte.getWidth() / arte.getHeight();
 
         int[] pm = tema.pad("ui.painel_madeira"), pr = tema.pad("ui.moldura_retrato"), pa = tema.pad("ui.aba");
@@ -93,16 +102,17 @@ public final class TelaMapa {
         float livreA = stage.getHeight() * 0.94f - pm[2] - pm[3] - pr[2] - pr[3] - (lh + 12) - (abaA + 4) - (lh + 8);
         float w = Math.max(80, Math.min(livreL, livreA * aspecto)), h = w / aspecto;
 
-        Group mapa = semMapa ? lista(view, w, h) : aba == REGIAO ? regiao(view, w, h) : comarca(view, arte, w, h);
+        Group mapa = cidade != null ? planta(view, cidade, arte, w, h)
+                : semMapa ? lista(view, w, h) : aba == REGIAO ? regiao(view, w, h) : comarca(view, arte, w, h);
 
         foco = c.ui.foco();
-        Table painel = c.ui.painel(semMapa ? lugarAtual(view).displayName() : c.texts.get("mapa.titulo"));
+        Table painel = c.ui.painel(semAbas ? lugarAtual(view).displayName() : c.texts.get("mapa.titulo"));
         Table abas = new Table();
         abas.left().bottom();
         float textoMax = 0; // as abas com a mesma largura; a atual um pouco mais comprida e mais alta, como no caderno
         for (String n : NOMES) textoMax = Math.max(textoMax, new GlyphLayout(tema.fonte, c.texts.get("mapa.aba." + n)).width);
         float abaLarg = (float) Math.ceil(textoMax) + pa[0] + pa[1] + 2;
-        for (int i = 0; i < NOMES.length && !semMapa; i++) {
+        for (int i = 0; i < NOMES.length && !semAbas; i++) {
             final int destino = i;
             TextButton b = new TextButton(c.texts.get("mapa.aba." + NOMES[i]), tema.aba);
             b.setChecked(i == aba);
@@ -142,6 +152,85 @@ public final class TelaMapa {
         LocationDef l = lugarAtual(view);
         var reg = l == null || l.region() == null ? null : c.content.regions().get(l.region());
         return reg != null && reg.map() == null;
+    }
+
+    /** O pedaço de {@code config/mapa_cidade.yaml} do lugar atual, se ele tem planta desenhada; senão null. */
+    private JsonNode cidade(WorldView view) {
+        LocationDef l = lugarAtual(view);
+        if (l == null || !c.assets.temEntrada("ilustracao.cidade_" + l.id())) return null;
+        try {
+            JsonNode n = new ObjectMapper(new YAMLFactory()).readTree(c.assets.root().resolve("config/mapa_cidade.yaml").toFile()).get(l.id());
+            return n;
+        } catch (java.io.IOException e) {
+            LOG.warn("mapa_cidade.yaml ilegível ({}): a cidade fica sem planta", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * D-262: a planta da cidade. O nome dos bairros por onde o jogador já passou e um ponto em cada porta por onde já
+     * entrou; o nome do lugar aparece onde cabe sem cobrir outro. "Você" fica no bairro ou na porta de onde se está.
+     */
+    private Group planta(WorldView view, JsonNode cidade, Texture arte, float w, float h) {
+        Group mapa = new Group();
+        mapa.setSize(w, h);
+        Image img = new Image(arte);
+        img.setSize(w, h);
+        img.setTouchable(Touchable.disabled);
+        mapa.addActor(img);
+        List<Marca> bairros = new ArrayList<>(), portas = new ArrayList<>();
+        for (var e : cidade.path("bairros").properties()) {
+            var area = c.content.areaEntries().get(e.getKey());
+            boolean aqui = e.getKey().equals(view.areaId());
+            if (area == null || (!aqui && !view.flag("visitou." + e.getKey()))) continue;
+            JsonNode b = e.getValue();
+            bairros.add(new Marca((b.path(0).asDouble() + b.path(2).asDouble()) / 2, b.path(1).asDouble(), area.displayName(), aqui));
+        }
+        for (var e : cidade.path("portas").properties()) {
+            var area = c.content.areaEntries().get(e.getKey());
+            boolean aqui = e.getKey().equals(view.areaId());
+            if (area == null || (!aqui && !view.flag("visitou." + e.getKey()))) continue;
+            JsonNode em = e.getValue().path("em");
+            portas.add(new Marca(em.path(0).asDouble(), em.path(1).asDouble(), area.displayName(), aqui));
+        }
+        portas.sort(java.util.Comparator.comparing((Marca m) -> !m.aqui()));
+        List<Rectangle> ocupado = new ArrayList<>();
+        for (Marca m : bairros) etiqueta(mapa, m, w, h, ocupado, false);
+        for (Marca m : portas) ocupado.add(new Rectangle((float) (m.x() * w) - 3, (float) ((1 - m.y()) * h) - 3, 6, 6));
+        for (Marca m : portas) {
+            Image ponto = new Image(c.tema.peca(m.aqui() ? "ui.barra_vida" : "ui.barra_fundo"));
+            ponto.setBounds((float) (m.x() * w) - 3, (float) ((1 - m.y()) * h) - 3, 6, 6);
+            ponto.setTouchable(Touchable.disabled);
+            mapa.addActor(ponto);
+        }
+        for (Marca m : portas) etiqueta(mapa, m, w, h, ocupado, true);
+        return mapa;
+    }
+
+    /** Uma etiqueta acima, abaixo ou ao lado do ponto, no primeiro canto livre; sem canto, a de quem está "aqui" fica acima. */
+    private void etiqueta(Group mapa, Marca m, float w, float h, List<Rectangle> ocupado, boolean noPonto) {
+        var tema = c.tema;
+        Table etiqueta = c.ui.fundo(m.aqui() ? "ui.botao_sobre" : "ui.pergaminho_escuro");
+        etiqueta.pad(1, 4, 2, 4);
+        etiqueta.setTouchable(Touchable.disabled);
+        etiqueta.add(new Label(m.aqui() ? c.texts.get("mapa.voce", m.nome()) : m.nome(), m.aqui() ? tema.ferrugem : tema.tinta));
+        etiqueta.pack();
+        float x = (float) (m.x() * w), y = (float) ((1 - m.y()) * h), lw = etiqueta.getWidth(), lh = etiqueta.getHeight();
+        float[][] cantos = noPonto
+                ? new float[][] {{x - lw / 2, y + 5}, {x - lw / 2, y - 5 - lh}, {x + 6, y - lh / 2}, {x - 6 - lw, y - lh / 2},
+                        {x + 2, y + 5}, {x - 2 - lw, y + 5}, {x + 2, y - 5 - lh}, {x - 2 - lw, y - 5 - lh}}
+                : new float[][] {{x - lw / 2, y - lh / 4}};
+        Rectangle escolhido = null;
+        for (float[] p : cantos) {
+            Rectangle r = new Rectangle(Math.round(Math.min(w - lw, Math.max(0, p[0]))),
+                    Math.round(Math.min(h - lh, Math.max(0, p[1]))), lw, lh);
+            if (ocupado.stream().noneMatch(r::overlaps)) { escolhido = r; break; }
+            if (escolhido == null && m.aqui()) escolhido = r;
+        }
+        if (escolhido == null) return; // sem lugar: fica só o ponto
+        ocupado.add(escolhido);
+        etiqueta.setPosition(escolhido.x, escolhido.y);
+        mapa.addActor(etiqueta);
     }
 
     /** Sem mapa desenhado: a folha com os nomes de onde o jogador já passou, na ordem do conteúdo. */

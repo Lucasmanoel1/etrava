@@ -1,0 +1,139 @@
+# Gerado por tools/ilustracoes/mapa_fornal.py (D-262). Não edite à mão.
+fornal:
+  bairros:
+    fornal_fundo:
+    - 0.0269
+    - 0.4944
+    - 0.4577
+    - 0.9611
+    fornal_lanternas:
+    - 0.4885
+    - 0.4167
+    - 0.9731
+    - 0.6917
+    fornal_meio:
+    - 0.0269
+    - 0.0389
+    - 0.3962
+    - 0.4278
+  portas:
+    fornal_armazem:
+      bairro: fornal_fundo
+      em:
+      - 0.3919
+      - 0.6761
+    fornal_assembleia:
+      bairro: fornal_meio
+      em:
+      - 0.2154
+      - 0.215
+    fornal_banhos:
+      bairro: fornal_lanternas
+      em:
+      - 0.8317
+      - 0.4392
+    fornal_bar:
+      bairro: fornal_fundo
+      em:
+      - 0.1519
+      - 0.6761
+    fornal_barbeiro:
+      bairro: fornal_lanternas
+      em:
+      - 0.5894
+      - 0.6058
+    fornal_caldeiraria:
+      bairro: fornal_fundo
+      em:
+      - 0.1308
+      - 0.5444
+    fornal_casa_brill:
+      bairro: fornal_fundo
+      em:
+      - 0.2827
+      - 0.6761
+    fornal_casa_hask:
+      bairro: fornal_meio
+      em:
+      - 0.1173
+      - 0.215
+    fornal_casa_porao:
+      bairro: fornal_lanternas
+      em:
+      - 0.5144
+      - 0.6058
+    fornal_casa_pruss:
+      bairro: fornal_fundo
+      em:
+      - 0.3019
+      - 0.6761
+    fornal_casa_rassen:
+      bairro: fornal_fundo
+      em:
+      - 0.05
+      - 0.8928
+    fornal_casa_trenk:
+      bairro: fornal_meio
+      em:
+      - 0.1365
+      - 0.215
+    fornal_casa_turnos:
+      bairro: fornal_lanternas
+      em:
+      - 0.6183
+      - 0.6058
+    fornal_casa_varal:
+      bairro: fornal_lanternas
+      em:
+      - 0.6933
+      - 0.5225
+    fornal_casa_vidraceiro:
+      bairro: fornal_lanternas
+      em:
+      - 0.7856
+      - 0.5225
+    fornal_celeste:
+      bairro: fornal_lanternas
+      em:
+      - 0.7394
+      - 0.5225
+    fornal_coreto:
+      bairro: fornal_lanternas
+      em:
+      - 0.901
+      - 0.4392
+    fornal_dormitorio:
+      bairro: fornal_fundo
+      em:
+      - 0.2423
+      - 0.6761
+    fornal_lavanderia:
+      bairro: fornal_fundo
+      em:
+      - 0.0981
+      - 0.8928
+    fornal_oficina:
+      bairro: fornal_fundo
+      em:
+      - 0.0827
+      - 0.6761
+    fornal_penhores:
+      bairro: fornal_lanternas
+      em:
+      - 0.6587
+      - 0.5225
+    fornal_pensao:
+      bairro: fornal_lanternas
+      em:
+      - 0.5519
+      - 0.6058
+    fornal_quarto:
+      bairro: fornal_fundo
+      em:
+      - 0.1808
+      - 0.6761
+    fornal_tornearia:
+      bairro: fornal_meio
+      em:
+      - 0.365
+      - 0.215

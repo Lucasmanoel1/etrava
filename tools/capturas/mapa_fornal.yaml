@@ -1,0 +1,5 @@
+# D-262: a planta de Fornal. gradlew captures -Proteiro=mapa_fornal
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 60}
+cenas:
+  - {nome: chegada, area: vila, cmds: ["origem fornal", "fechar", "area fornal_fundo jogador", "mapa"]}
+  - {nome: andado, area: vila, cmds: ["origem fornal", "fechar", "area fornal_meio escada_fundo", "area fornal_assembleia porta", "area fornal_lanternas beco", "area fornal_celeste porta", "area fornal_banhos porta", "area fornal_fundo jogador", "area fornal_armazem porta", "area fornal_caldeiraria porta", "area fornal_quarto porta", "area fornal_bar porta", "mapa"]}
