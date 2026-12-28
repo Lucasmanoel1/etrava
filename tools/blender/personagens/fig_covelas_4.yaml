@@ -1,0 +1,24 @@
+# fig_covelas_4 (D-262): figurante de Covelas. Linho, lã e palha; roupa de roça, sem o escuro das cidades.
+tipo: personagem
+id: fig_covelas_4
+manifesto: {id: personagem.fig_covelas_4, papel: comum}
+ficha:
+  dorme: true
+  idade: 12
+  oficio: menino de recado
+  traco: camisa vermelha gasta + calça curta + cabelo desgrenhado
+  postura: quase correndo
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 1.1, fps: 8, balanco: 1.0}
+corpo: {altura: 1.4, corpo: magro, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_vermelho, manga: arregacada}
+  - {peca: calca, rampa: tecido_marrom}
+  - {peca: botas, rampa: couro, altura: 0.10}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: baguncado}
+  - {peca: bolsa_oficio, rampa: couro}

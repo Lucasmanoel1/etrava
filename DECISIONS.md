@@ -1972,3 +1972,12 @@ Decisões marcadas **[A APROVAR]** ainda dependem do usuário.
 - **Feno do Posto:** o texto fundo dá pistas (marca de dedo, fardos aos pares), sem nome.
 - **"Até mais.":** 19 escolhas viraram despedidas próprias de cada conversa.
 - **Exames começando em "Alguém":** ficam; são poucos e distantes.
+
+## D-262 — Polimento do fechamento da demo
+- **Data:** 2026-12-27. O "continua" do diretor valeu como sim ao D-259/D-261; item 4 de `demo/FECHAMENTO.md` (as ondas 2 a 4 de Fornal ficaram para depois da demo, D-254).
+- **Ícones:** os 22 itens sem arte ganharam modelo próprio (`itens/itens_oficio.yaml`).
+- **Bilhete da paga:** um aviso só com os motivos (fome, cansaço, mão, imprevisto, cota, falta); o núcleo informa (`JobFinished.menos`). Saíram os avisos soltos de cota, desconto e mão.
+- **Ícones de custo:** os desenhos existiam e o tema não os carregava (quadrado desde a S3).
+- **Planta de Fornal:** desenhada por script a partir da colisão dos três mapas de rua; a tela do mapa mostra bairros e portas por onde se passou. Sem Dreamina. **Descartado:** ilustração pintada, que não bateria com as ruas.
+- **Manhã em Covelas:** duas bancas e figurantes novos (5 aparências), fila no poço, feira e gente saindo para a lavoura, das 5 às 10 h; pouco de dia, ninguém à noite. As bancas são colisão nova; save antigo parado ali volta ao ponto de chegada. O formato do save não mudou.
+- **Áudio:** `demo/OUVIR.md`, gerado dos manifestos.

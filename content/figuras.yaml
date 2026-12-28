@@ -14,3 +14,8 @@
 - {id: personagem.fig_brasa_3, tipos: [homem, velho, pele_clara]}
 - {id: personagem.fig_brasa_4, tipos: [jovem]}
 - {id: personagem.fig_brasa_5, tipos: [velha, pele_clara]}
+- {id: personagem.fig_covelas_1, tipos: [homem, pele_clara]}
+- {id: personagem.fig_covelas_2, tipos: [mulher, pele_clara]}
+- {id: personagem.fig_covelas_3, tipos: [velho, pele_clara]}
+- {id: personagem.fig_covelas_4, tipos: [jovem]}
+- {id: personagem.fig_covelas_5, tipos: [velha, pele_clara]}

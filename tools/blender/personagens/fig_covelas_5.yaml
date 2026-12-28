@@ -1,0 +1,24 @@
+# fig_covelas_5 (D-262): figurante de Covelas. Linho, lã e palha; roupa de roça, sem o escuro das cidades.
+tipo: personagem
+id: fig_covelas_5
+manifesto: {id: personagem.fig_covelas_5, papel: comum}
+ficha:
+  dorme: true
+  idade: 57
+  oficio: vendedora de banca
+  traco: xale vermelho + saia marrom + cabelo grisalho preso
+  postura: parada, mãos à frente
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.8, fps: 8, balanco: 1.0}
+corpo: {altura: 1.56, corpo: largo, sexo: f, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho}
+  - {peca: saia, rampa: tecido_marrom, comprimento: longa}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: preso}
+  - {peca: xale, rampa: tecido_vermelho}

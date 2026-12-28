@@ -685,3 +685,45 @@
     - "Fugiu? Fez bem, mas fez feio."
     - "No turno andam perguntando se você corre assim quando a prensa estoura."
     - "Minha filha viu. Disse que você pulou o balde sem olhar, e ficou impressionada com o balde."
+
+# ---------------------------------------------------------------- Covelas (D-262)
+
+- id: covelas_dia_todo
+  areas: [vila]
+  falas:
+    - "Bom dia. Ou boa tarde, conforme a fome."
+    - "O poço está fundo este mês. Puxa mais corda."
+    - "Se é o ferreiro que procura, segue o barulho."
+    - "Aqui todo mundo sabe o que você comeu ontem."
+    - "Cuidado com a galinha parda. Ela morde."
+    - "Gente de fora dorme na taverna. Gente daqui também, às vezes."
+
+- id: covelas_manha
+  areas: [vila]
+  de: 5
+  ate: 10
+  falas:
+    - "Quem chega tarde na feira leva o que sobrou."
+    - "Três ovos por uma moeda. Ontem eram quatro."
+    - "Água primeiro, conversa depois."
+    - "O sereno não secou. A enxada entra que é uma beleza."
+    - "Sal caro desse jeito, a gente vai curtir o quê?"
+    - "Vai para a estrada? Volta antes do escuro."
+
+- id: covelas_manha_jovem
+  areas: [vila]
+  quem: [jovem]
+  falas:
+    - "Não posso parar. Deram o recado e já esqueci metade."
+    - "Se perguntarem, eu fui direto."
+    - "Vi um bicho no celeiro. Deste tamanho."
+
+- id: covelas_tarde
+  areas: [vila]
+  de: 10
+  ate: 19
+  falas:
+    - "A feira já foi. Sobrou o cheiro."
+    - "Sol nas costas e o dia pela metade."
+    - "O moinho parou de novo ou sou eu que não escuto?"
+    - "Antes da noite eu quero a lenha dentro."

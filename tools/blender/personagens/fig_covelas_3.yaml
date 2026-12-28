@@ -1,0 +1,24 @@
+# fig_covelas_3 (D-262): figurante de Covelas. Linho, lã e palha; roupa de roça, sem o escuro das cidades.
+tipo: personagem
+id: fig_covelas_3
+manifesto: {id: personagem.fig_covelas_3, papel: comum}
+ficha:
+  dorme: true
+  idade: 63
+  oficio: velho de banco
+  traco: cabelo branco + manta crua sobre os ombros
+  postura: encurvado, devagar
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.75, fps: 8, balanco: 1.0}
+corpo: {altura: 1.66, corpo: magro, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: tecido_marrom}
+  - {peca: calca, rampa: tecido_cinza}
+  - {peca: botas, rampa: couro, altura: 0.16}
+  - {peca: cabelo, rampa: cabelo_grisalho, estilo: curto}
+  - {peca: manta, rampa: la_crua}

@@ -1,0 +1,6 @@
+# D-262: Covelas de manhã. gradlew captures -Proteiro=praca
+padrao: {semente: 5, tamanho: [1280, 720], quadros: 400}
+cenas:
+  - {nome: praca, area: vila, cmds: ["hora 6.5", "tp 31 34", "zoom 1"]}
+  - {nome: praca_perto, area: vila, cmds: ["hora 7", "tp 31 34", "zoom 2"]}
+  - {nome: saida, area: vila, cmds: ["hora 6.5", "tp 54 32", "zoom 1"]}

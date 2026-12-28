@@ -8,6 +8,28 @@
 - **Moinho** (D-163): pás afastadas do beiral, não entram mais no telhado (`e722dde`).
 - Etiqueta `v0.1.5` criada no fim do P0.
 
+## Polimento (D-262) — PARADA
+**Feito (2026-12-27):** item 4 de `demo/FECHAMENTO.md`.
+- 22 itens com ícone próprio.
+- Planta desenhada de Fornal no mapa (M).
+- Manhã cheia na praça de Covelas: feira, fila no poço, saída para o campo.
+- Bilhete da paga diz por que veio menos.
+- Ícones de sono, calor, memória, mão e anos, que apareciam como quadrado.
+- Lista de músicas e sons: `docs/expansao/demo/OUVIR.md` (64 sons, 3 ainda provisórios).
+
+**Como ver:** Covelas às 7 h (`gradlew captures -Proteiro=praca`); com a origem de Fornal, tecla M (`-Proteiro=mapa_fornal`); ícones: console (F1) `dar sucata`, `dar caderno_garran`; bilhete: `-Proteiro=mao`.
+
+**Testes:** `gradlew test` verde; `validateContent` 0 aviso; `testeDaDemo` 120 partidas, 0 falha; fumaça 57 áreas, semente 1, 0 falha, 0 ERROR. VT-01, VT-03, AT-16 e as sementes 2 e 3 não foram repetidos.
+
+**Problemas conhecidos:**
+- Atlas em 11 páginas de um lote de 12 (aviso no log): antes de mais arte grande, dividir o conjunto.
+- Na planta de Fornal, lugar sem espaço para o nome fica só com o ponto.
+- O pacote 0.4.0 é anterior ao combate, à Fornal nova e a este polimento.
+
+**Para o diretor:** ouvir e marcar `OUVIR.md`; ler os textos de exame (parte humana do item 4); julgar as falas de Covelas.
+
+**Próximo passo:** com o sim, item 5 de `demo/FECHAMENTO.md` (gente jogando): refazer o pacote antes.
+
 ## Largar a briga (D-259) — PARADA
 **Feito (2026-12-27):** sair no meio de uma briga (pela porta ou correndo até desistirem) custa opinião de quem viu, nome no turno e sete dias de boca do povo: passantes falam sem ser clicados, há conversas de rua e Ruhl, Emil, Davi, Aurélio e Cosme comentam.
 

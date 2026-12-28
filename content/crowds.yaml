@@ -629,3 +629,43 @@
   saidas: [porta]
   paradas:
     - {ponto: banco, quantos: 1, jeito: roda, faz: esperar}
+
+# ---------------------------------------------------------------- Covelas (D-262): a manhã tem feira, fila no poço e
+# gente saindo para a lavoura; de dia fica o pouco de sempre; à noite ninguém (a vila se recolhe).
+- area: vila
+  de: 5
+  ate: 10
+  quantos: 9
+  aparencias: [personagem.fig_covelas_1, personagem.fig_covelas_2, personagem.fig_covelas_3, personagem.fig_covelas_4, personagem.fig_covelas_5]
+  rotas:
+    - [casa_lauro, praca_norte, feira_roda, poco]
+    - [casa_anselmo, praca_norte, saida_estrada]
+    - [casa_celi, praca_banco, praca, taverna_porta]
+    - [oficina_porta, praca, campo_gil]
+    - [casa_bento, campo_bento]
+    - [casa_doran, oficina_fora, praca, saida_estrada]
+    - [curandeira_porta, praca_banco, feira_compra_1]
+    - [casa_gil, taverna_fora, saida_estrada]
+  saidas: [casa_lauro, casa_anselmo, casa_celi]
+  paradas:
+    - {ponto: feira_vende_1, quantos: 1, jeito: roda, faz: esperar, aparencias: [personagem.fig_covelas_5]}
+    - {ponto: feira_vende_2, quantos: 1, jeito: roda, faz: cuidar, aparencias: [personagem.fig_covelas_1, personagem.fig_covelas_3]}
+    - {ponto: feira_compra_1, quantos: 2, jeito: roda, faz: conversar, raio: 0.6}
+    - {ponto: feira_compra_2, quantos: 1, jeito: roda, faz: esperar}
+    - {ponto: poco_fila, quantos: 3, jeito: fila, faz: esperar, olhar: poco_fila_fim, raio: 0.9}
+    - {ponto: saida_roda, quantos: 2, jeito: roda, faz: conversar, aparencias: [personagem.fig_covelas_1, personagem.fig_covelas_3]}
+    - {ponto: saida_carga, quantos: 1, jeito: roda, faz: carregar, aparencias: [personagem.fig_covelas_1]}
+
+- area: vila
+  de: 10
+  ate: 19
+  quantos: 3
+  aparencias: [personagem.fig_covelas_1, personagem.fig_covelas_2, personagem.fig_covelas_3, personagem.fig_covelas_4]
+  rotas:
+    - [casa_lauro, praca_norte, poco]
+    - [casa_celi, praca, saida_estrada]
+    - [casa_bento, campo_bento]
+    - [oficina_porta, praca, taverna_porta]
+  saidas: [casa_lauro, casa_celi]
+  paradas:
+    - {ponto: feira_roda, quantos: 2, jeito: roda, faz: conversar}

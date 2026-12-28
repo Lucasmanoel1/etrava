@@ -206,7 +206,22 @@ public final class GenerateRegion {
             thing(m, "lampiao", l[0], l[1]);
 
 
+        // D-262: a feira no lado norte e oeste da praça; vazia o resto do dia, cheia de manhã (crowds.yaml)
+        thing(m, "banca", 27.0, 29.6);
+        thing(m, "banca", 30.6, 29.0);
+        thing(m, "sacos", 25.2, 30.4);
+        thing(m, "caixote", 32.3, 28.9);
+
         // ---- pontos (agendas, trabalhos, saídas)
+        m.spot("feira_vende_1", 27.0, 28.5);
+        m.spot("feira_vende_2", 30.6, 27.9);
+        m.spot("feira_compra_1", 27.2, 31.0);
+        m.spot("feira_compra_2", 30.8, 30.4);
+        m.spot("feira_roda", 31.6, 32.4);
+        m.spot("poco_fila", 34.4, 34.9);
+        m.spot("poco_fila_fim", 34.4, 37.2);
+        m.spot("saida_roda", 56.5, 30.6);
+        m.spot("saida_carga", 59.5, 29.4);
         m.spot("praca", 30.0, 33.6);
         m.spot("praca_banco", 28.5, 35.4);
         m.spot("praca_norte", 32.5, 27.6);

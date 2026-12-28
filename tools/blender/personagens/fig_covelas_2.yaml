@@ -1,0 +1,25 @@
+# fig_covelas_2 (D-262): figurante de Covelas. Linho, lã e palha; roupa de roça, sem o escuro das cidades.
+tipo: personagem
+id: fig_covelas_2
+manifesto: {id: personagem.fig_covelas_2, papel: comum}
+ficha:
+  dorme: true
+  idade: 29
+  oficio: mulher da água
+  traco: lenço cru na cabeça + saia oliva + avental claro
+  postura: passo firme
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 0.95, fps: 8, balanco: 1.0}
+corpo: {altura: 1.62, corpo: medio, sexo: f, cabeca: 1.25}
+cores: {pele: pele_clara}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: saia, rampa: tecido_oliva, comprimento: longa}
+  - {peca: avental, rampa: la_crua, comprimento: longo}
+  - {peca: botas, rampa: couro, altura: 0.12}
+  - {peca: cabelo, rampa: cabelo_ruivo, estilo: preso}
+  - {peca: lenco_cabeca, rampa: linho}

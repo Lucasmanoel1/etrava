@@ -1,0 +1,25 @@
+# fig_covelas_1 (D-262): figurante de Covelas. Linho, lã e palha; roupa de roça, sem o escuro das cidades.
+tipo: personagem
+id: fig_covelas_1
+manifesto: {id: personagem.fig_covelas_1, papel: comum}
+ficha:
+  dorme: true
+  idade: 38
+  oficio: lavrador
+  traco: chapéu de palha + colete marrom + camisa de linho arregaçada
+  postura: passo largo de roça
+  trabalho: trabalhar_chao
+pixelorama: true
+quadro: [88, 104]   # D-243: cabe deitado
+ancora: [44, 80]
+direcoes: 8
+jeito: {passada: 1.0, fps: 8, balanco: 1.0}
+corpo: {altura: 1.76, corpo: largo, cabeca: 1.25}
+cores: {pele: pele_media}
+roupa:
+  - {peca: camisa, rampa: linho, manga: arregacada}
+  - {peca: colete, rampa: tecido_marrom}
+  - {peca: calca, rampa: tecido_oliva}
+  - {peca: botas, rampa: couro, altura: 0.20}
+  - {peca: cabelo, rampa: cabelo_castanho, estilo: curto}
+  - {peca: chapeu_aba, rampa: palha}

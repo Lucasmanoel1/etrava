@@ -4128,6 +4128,236 @@
   set: "comum"
   source: "Blender (tools/blender/personagens/fig_brasa_5.yaml) + pixelizador"
   license: "proprio"
+- id: "personagem.fig_covelas_1"
+  type: "spritesheet"
+  file: "arte/personagens/fig_covelas_1.png"
+  meta: "arte/personagens/fig_covelas_1.json"
+  frame:
+  - 76
+  - 75
+  anchor:
+  - 38.0
+  - 62.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 1.0353
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_covelas_1.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_covelas_2"
+  type: "spritesheet"
+  file: "arte/personagens/fig_covelas_2.png"
+  meta: "arte/personagens/fig_covelas_2.json"
+  frame:
+  - 78
+  - 72
+  anchor:
+  - 39.0
+  - 57.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9053
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_covelas_2.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_covelas_3"
+  type: "spritesheet"
+  file: "arte/personagens/fig_covelas_3.png"
+  meta: "arte/personagens/fig_covelas_3.json"
+  frame:
+  - 70
+  - 69
+  anchor:
+  - 35.0
+  - 58.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.7324
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_covelas_3.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_covelas_4"
+  type: "spritesheet"
+  file: "arte/personagens/fig_covelas_4.png"
+  meta: "arte/personagens/fig_covelas_4.json"
+  frame:
+  - 60
+  - 60
+  anchor:
+  - 30.0
+  - 50.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.9059
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_covelas_4.yaml) + pixelizador"
+  license: "proprio"
+- id: "personagem.fig_covelas_5"
+  type: "spritesheet"
+  file: "arte/personagens/fig_covelas_5.png"
+  meta: "arte/personagens/fig_covelas_5.json"
+  frame:
+  - 76
+  - 70
+  anchor:
+  - 38.0
+  - 55.0
+  directions: 8
+  animations:
+    parado:
+      start: 0
+      frames: 8
+      fps: 5.0
+    andar:
+      start: 8
+      frames: 8
+      fps: 8.0
+      stride: 0.7341
+    sentar:
+      start: 16
+      frames: 3
+      fps: 6.0
+    sentado:
+      start: 19
+      frames: 4
+      fps: 3.0
+    trabalhar_chao:
+      start: 23
+      frames: 8
+      fps: 6.0
+    conversar:
+      start: 31
+      frames: 6
+      fps: 5.0
+    dormir:
+      start: 37
+      frames: 4
+      fps: 2.0
+  role: "comum"
+  scale: 2
+  set: "comum"
+  source: "Blender (tools/blender/personagens/fig_covelas_5.yaml) + pixelizador"
+  license: "proprio"
 - id: "personagem.fig_fornal_1"
   type: "spritesheet"
   file: "arte/personagens/fig_fornal_1.png"
